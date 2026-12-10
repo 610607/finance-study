@@ -249,3 +249,256 @@ zh/ch39_consumption.tex (theory tested against data, debates ending “至今没
 - Who paid includes who the speaker blames: Bouey puts the costs down to inflation having been allowed to get out
   of hand.
 - STYLE.md §7.1 applies to teaching figures too: a panel's second series is AMBER, dashed, with squares.
+
+## 第 46 章 `ch:floating` 布雷顿森林解体与浮动汇率 (`zh/ch46_floating.tex`)
+
+A history-and-theory chapter. The guide question asks why the dollar was cut loose from gold and why floating
+exchange rates “overshoot”. The history runs from the closing of the gold window on 15 August 1971 through the
+Smithsonian agreement (18 December 1971), the snake (April 1972) and the second devaluation (February 1973) to
+general floating (March 1973) and its legal acceptance at Jamaica (January 1976). The theory is Dornbusch's
+overshooting model (1976). The test is how floating rates behaved: far more volatile than prices, and (Meese and
+Rogoff 1983) no better forecast by the models than by a random walk. Model chapters: zh/ch36_brettonwoods.tex (the
+system to 15 August 1971; its legacy hands the break-up on: do not retell Triffin, the gold pool or its debates),
+zh/ch37_mundell.tex (the open-economy IS–LM, Canada's float, the trilemma: point back), zh/ch05_external.tex (the
+real exchange rate `eq:external-real`, PPP `eq:external-ppp`, UIP `eq:external-uip` and its failure: reuse, do not
+re-derive), zh/ch45_monetarism.tex (the chapter before; its ending hands over this chapter's question), and
+zh/ch38_phillips.tex / zh/ch44_naturalrate.tex for a model tested against data.
+
+- Neighbours:
+  - Earlier chapters own: Ch 5 the exchange-rate definitions, PPP, UIP and the forward-premium puzzle
+    (`sec:external-rates`, `sec:external-test`); Ch 23 the gold standard; Ch 36 Bretton Woods to 15 August 1971
+    (the par values, the gold pool, the two-tier market, the mark's floats of 1969 and May 1971, the debate 缺陷在设计还是
+    在美国的政策 and whether surplus countries should adjust); Ch 37 Mundell–Fleming, Canada 1950–1962 and the debate
+    whether Canada's float was a success; Ch 42 Japan's 360 yen and its high growth; Ch 45 the money targets of
+    1975–1999, the SNB and the Bundesbank. FORWARD_REFS rows point here from Ch 5, 36, 37, 42 and 45: read each with
+    its passage and keep it (Ch 37: Canada's float of the 1950s as the precedent, and overshooting with slow prices
+    and rational expectations; Ch 42: the yen's move to floating closing the single-rate years; Ch 45: the Swiss
+    exchange-rate target of October 1978 told here).
+  - Later chapters own: Ch 47 the oil shocks (OPEC's prices and the petrodollars: a clause at the end), Ch 48 rational
+    expectations (Dornbusch's “consistent expectations” are perfect foresight: say so and point forward, do not
+    teach rational expectations here), Ch 49 the Volcker disinflation (the dollar's rise of 1980–1985 at most a
+    clause), Ch 58 the Plaza agreement and Japan's bubble, Ch 60 the European Monetary System of 1979 and the euro,
+    Ch 61 emerging-market crises, the hierarchy chapter (the dollar's role). Each at most a sentence.
+- Owns:
+  - the decision of August 1971, from the records: the Camp David meeting of 13–15 August (who was there by the
+    President's Daily Diary; State and the NSC not represented; Connally as the architect of the package in the
+    tapes of 2 August; Burns's lonely attempt to keep the gold window open as the FRUS editor summarizes Haldeman's
+    notes; Stein's recollection that it was unclear whether closing the window meant floating); the address of
+    Sunday 15 August, 9 p.m. (its words on convertibility, “devaluation” and the surcharge); the BIS's account of
+    the run that preceded it (the 1970 deficit, the opposite monetary policies of 1969–1970, the congressional
+    sub-committee report of 6 August);
+  - the Smithsonian agreement and its collapse: Connally's G-10 package of 30 November (the 11% demand), the US
+    projection of a $13 billion swing against the IMF–OECD $9 billion, the realignment table (a table in the
+    chapter: BIS 1972's “Realignment of leading currencies”, with the source and its notes), Nixon's “most significant
+    monetary agreement in the history of the world”, the wider margins, sterling's float of June 1972, the February
+    1973 devaluation, the joint float of March 1973 (the date discrepancy among the sources: say so), Kissinger's
+    political reasons as FRUS quotes him, Jamaica (BIS 1976);
+  - the model: Dornbusch (1976) in the book's notation (Appendix B: $e$ the home-currency price of foreign
+    currency, $q$ the real rate, $i^{f}$ the foreign interest rate, $P^{f}$, $\E_t$; logs in lower case only if
+    the text says so once and keeps it; give Dornbusch's own symbols in a sentence): UIP, regressive expectations
+    that are consistent with the model's own path (perfect foresight), money-market equilibrium with the price level
+    fixed in the short run, slow price adjustment; the long run (PPP and money neutrality, back to Ch 5 and Ch 45),
+    the impact of a money increase and the overshooting result (the exchange rate jumps by more than the money
+    increase, by the factor $1+1/(\lambda\theta)$ in Dornbusch's symbols), then appreciation while prices rise; the
+    variable-output case that dampens it (Part V) in a sentence. A worked example with teaching inputs (state them)
+    and a figure of the time paths of $e$, $p$ and $i$ after a money increase;
+  - compare box 固定汇率下的调整与浮动汇率下的调整 (PLAN): who moves (reserves and money stock under a peg, the exchange
+    rate under a float), how fast, who bears it, with the chapter's own cases;
+  - case boxes, non-Anglo-American (PLAN): 日本 · 1971—1973 · 360 日元的终结 (the Bank of Japan's history and the
+    1972 white paper: the market kept open by the Finance Minister's decision, nearly $4 billion bought in 11 days,
+    the float of 28 August, 308 yen at the Smithsonian, the float of February 1973; who paid: the reserves bought at
+    the old rate, exporters and the small export districts that cut piece rates and lengthened hours; Sasaki's
+    later view as the history reports it); 欧洲 · 1972—1976 · 蛇形浮动 (the Council resolution of 21 March 1972 in
+    the Official Journal, the snake in the tunnel from 24 April 1972, who joined and who left when, the joint float,
+    the EMCF; the Swiss franc's float of January 1973 and the SNB's exchange-rate target of October 1978 through Rich
+    2003, the story Ch 45 left here). The EMS of 1979 is Ch 60's: a clause;
+  - the data test: monthly exchange rates and consumer prices from the BIS Data Portal (bilateral rates against
+    the dollar, long CPI series): the volatility of monthly changes in the nominal and the real rate (Ch 5's $q$)
+    against that of relative prices, before (1960–1970) and after (1974–1985) the break, computed in the check
+    script and stated as the book's computation; Meese and Rogoff's finding in their words (short phrases) and
+    their Table 1; what the overshooting model can and cannot explain of the pattern;
+  - debates (each ending “至今没有定论。”; not the Ch 36 or Ch 37 debates): candidates, chosen by what the sources
+    support: why the Smithsonian rates lasted only fourteen months (rates not moved enough, the US not adjusting,
+    the speculation the wider margins invited: the BIS 1973, the Bank of Japan's history, the FRUS records); whether
+    the overshooting model explains floating-rate volatility (Dornbusch's claim against Meese and Rogoff, and the
+    reasons the IFDP gives for unstable structure); whether floating rates should be managed (the US policy of
+    non-intervention and Kissinger's aims in March 1973; the G-10's agreement of 16 March that floating could be
+    managed by intervention; why other countries would not let their currencies float freely in 1971, BIS 1972;
+    Switzerland's return to an exchange-rate target in 1978). Give each side only as a source states it.
+- Who decided and who paid: name the decision-makers from the records (Nixon, Connally, Shultz, Burns and Volcker
+  at Camp David; the G-10 ministers and governors; Japan's Finance Minister Mizuta and Governor Sasaki; the
+  Council and governments of the Six; Aichi in 1973); who paid: the trading partners hit by the 10% surcharge, the
+  central banks that bought dollars at the old rates (Germany, Japan, Switzerland: the BIS figures), Japan's small
+  exporters and their workers (the 1972 white paper), exporters under a rising currency (the BIS 1972 on political
+  opposition from exporters). Say so with the sources' words and numbers, no stronger than the sources.
+- Data and sources: start from `docs/agent_prompts/ch46_research.md` (the editor's research, collected before the
+  writer started; confirm every fact on the document). Terms: US government works (FRUS, the Public Papers via the
+  American Presidency Project: public domain); the BIS (publications: limited extracts with the BIS cited and the
+  translation statement; statistics: the Data Portal's terms, verbatim); the Bank of Japan (source “Bank of
+  Japan”; its history: short phrases); the Cabinet Office (as for Ch 44); EUR-Lex (Decision 2011/833/EU,
+  acknowledge the source); Dornbusch (JPE, © University of Chicago) and Meese–Rogoff (JIE, © North-Holland) read in
+  third-party copies, to verify only, never committed, short phrases; the IFDP's cover note on references.
+- Figures: exchange rates of the yen, the mark, the Swiss franc and sterling against the dollar, monthly, 1965–1985
+  (index or log scale, with 15 August 1971, 18 December 1971 and 19 March 1973 marked); the overshooting paths
+  (teaching model); the volatility comparison (nominal, real and relative prices, before and after).
+- Ending: return to the opening and hand over Ch 47's question “油价冲击为什么同时推高通胀和失业？产油国为什么会被“资源诅咒”？”
+  (read its stub's guide box and copy the question exactly). A link to oil (OPEC's prices were set in dollars) only
+  with a source, or marked 本书的解读.
+- Labels: `sec:floating-…`, `eq:floating-…`, `fig:floating_…`, `tab:floating-…`, `ex:floating-…`.
+- Length: 8,000–9,000 characters of main text.
+
+### Carried over from the editor's round on Chapter 46
+
+- A takeaway or an ending says no more than the body. “The decision was made at Camp David” was wrong by the chapter's
+  own story (the programme was agreed on 2 and 12 August; FRUS says Camp David was to detail it); “the dollar did not
+  buy less” was the book asserting Nixon's claim against the BIS's own words on import prices. Re-read the takeaways
+  and the ending against the sections before finishing.
+- When a secondary source and a primary document disagree on a date, find the primary (the statute, the decree, the
+  minutes) and follow it; name the other date in the 史料说明. The BIS printed 3 April 1972 for a law approved on
+  31 March.
+- Two sources that seem to disagree may describe the same rule in two ways (±1.125% from a common midline is at most
+  2.25% between any two currencies). Work it out before calling it a discrepancy.
+- A data artefact that drives a computed result belongs in the main text, in a clause, where the result is stated
+  (the yen recorded at its parity for ten years; the UK CPI's coarse rounding), not only in the 史料说明.
+- Watch sentences that state the opposite of what is meant (“央行不必等汇率离开中心 1% 就入市”); read each 本书的解读
+  sentence once for its direction.
+- A figure that marks a point the text does not mention: say it in the text or leave the mark out.
+- A chapter's pages in a shared bibliography item go into that item as “第 NN 章另用第 … 页（PDF 第 … 页）”, after the
+  earlier chapters' pages, so that every chapter's check still finds its own pages.
+
+## 第 47 章 `ch:oil` 石油危机与滞胀 (`zh/ch47_oil.tex`)
+
+A history-theory-and-test chapter in two halves. The guide question asks why an oil shock raises inflation and
+unemployment together, and why oil producers fall under a “resource curse”. The first half is the importers' side:
+the shocks of 1973–1974 and 1979–1980, the supply shock in Ch 44's Phillips curve, and the choice to accommodate or
+resist. The second half is the producers' side: where the money went (petrodollar recycling, a hand-over to
+Ch 51), Corden and Neary's model of the Dutch disease, and whether the resource curse is real. Model chapters:
+zh/ch44_naturalrate.tex (the expectations-augmented curve `eq:naturalrate-curve`, the accelerationist form
+`eq:naturalrate-accel`, the sacrifice ratio `eq:naturalrate-sacrifice` and Okun's law `eq:phillips-okun`: extend
+them, do not re-derive), zh/ch05_external.tex (the real exchange rate `eq:external-real`), zh/ch46_floating.tex
+(the chapter before; its ending hands over this chapter's question), zh/ch41_development.tex and
+zh/ch40_solow.tex (growth regressions with PWT and WDI: the data-test machinery), and zh/ch45_monetarism.tex for a
+case box built on a central bank's own history.
+
+- Neighbours:
+  - Earlier chapters own: Ch 5 the real exchange rate and the current account; Ch 13 Spain's dependence on silver
+    revenue (its row points here: governments that live on a volatile revenue from under the ground); Ch 7 Athens'
+    Laurion windfall (share it out or invest it: its row points here); Ch 38 the word “stagflation” and the drift of
+    the menu; Ch 42 Japan's high growth to 1973 (its row: the oil shock as the end of high growth, 3% a year against
+    8.9%: keep Ch 42's numbers as Ch 42 states them); Ch 44 the 1970s test, Friedman's (1976) view that the oil
+    crisis alone cannot explain the rise of inflation and unemployment, and Gordon and King's (1982) sacrifice ratio
+    (`gordon1982`: a different paper from Gordon 1975); Ch 45 the money targets, the Bundesbank's from December 1974
+    and the SNB's, and Switzerland's output fall of 7.5% in 1975 (Rich 2003); Ch 46 the end of Bretton Woods and
+    general floating from March 1973 (OPEC's prices were set in dollars: say so only with a source). FORWARD_REFS
+    rows point here from Ch 7, 13, 38, 42, 44, 45 and 46 (Ch 46's ending: the Bank of Japan's remark that oil
+    producers holding dollars were likely to sell them): read each with its passage and keep it.
+  - Later chapters own: Ch 48 rational expectations (the ending hands over); Ch 49 the Volcker disinflation of
+    1979–1982 and the Bundesbank's credibility (1979 here only as the second shock; Volcker in a clause); Ch 50 the
+    budget constraint; Ch 51 Latin America's debt crisis (the syndicated loans, floating rates and Mexico 1982: here
+    one paragraph on recycling and the BIS's warning of 1980, no more); Ch 53 real business cycles (oil as a
+    technology shock: at most a clause); Ch 55 supply shocks in the three-equation model; Ch 62 the oil exporters'
+    surpluses of the 2000s; Ch 74 the energy shock of 2021–2023; Ch 78 supply shocks and “looking through” them.
+    Each at most a sentence.
+- Owns:
+  - the first shock, from the records: the war of 6 October 1973 and the WSAG's view of an embargo (FRUS); the Gulf
+    producers' posted-price decision of 16 October and OAPEC's production cuts of 17 October (“not less than 5% a
+    month”), the embargo on the United States and the Netherlands, the November cut of 25%; the Tehran price of 23
+    December; the scale (Hamilton's 7.5% of world output; the BIS's “take” of $1.75 → $7; the CIA's and the BIS's
+    estimates of the importers' extra bill and its size relative to GNP). The price numbers differ among the sources
+    ($5.11 or $5.12; $11.65 or $11.60): say which source gives which, or round with a footnote;
+  - the model: add a supply-shock term to Ch 44's curve ($\pi_t=\pi^{e}_t-\alpha(u_t-u^{n})+\varepsilon_t$ as written, not $s_t$: Appendix B's $s$ is the primary surplus; or the form the
+    writer derives; say it is the book's extension and why: a rise in the real price of an imported input raises
+    firms' costs at a given unemployment), and a demand side that policy controls (Gordon's nominal-income growth, or
+    Ch 44's own devices). Show the two extreme policies: hold nominal demand (inflation rises on impact, unemployment
+    rises, then both return as the shock passes) and accommodate fully (unemployment unchanged, inflation higher
+    and, with adaptive expectations, it stays higher: Gordon's “permanent” case). The terms-of-trade loss (a tax paid
+    to the producers, BIS 1980; about 3% of GNP for Europe and Japan, the CIA in January 1974, and Japan's 3% of GNE,
+    the Bank of Japan): why no policy can restore the real income lost. A worked example with teaching inputs
+    (state them) and a figure of the paths under the two policies;
+  - compare boxes (PLAN): 需求冲击 vs 供给冲击 (the sign of the comovement of inflation and unemployment; what a
+    monetary contraction does to each); 迁就 vs 不迁就 (BIS 1980's own sentence on accommodation and resistance and
+    Gordon's conclusions, with the countries that did each, from the BIS 1980 statement that most countries chose to
+    support demand in 1973–74);
+  - the countries' responses and results (goal 2): inflation and growth in the G7 and Switzerland, 1970–1985, with
+    both shocks marked (WDI consumer prices, PWT 10.01 growth: WDI's 1970s growth rates for Switzerland and Japan are
+    unreliable, see ch47_research.md); what the BIS says each did in 1973–74 and in 1979–80; no ranking beyond what
+    the numbers and the BIS support;
+  - case box, non-Anglo-American (PLAN): 日本 · 1973—1980 · 两次石油危机 (the Bank of Japan's history: the 2-point
+    discount-rate rise of 22 December 1973, 狂乱物价 and its origin in Fukuda's words of 12 January 1974, the run on
+    the Toyokawa credit union, wholesale prices +37% and the first negative growth since 1947, the wage round of
+    1974; then the second shock: the 予防的 stance of 1979 against the money growth of 1971–72, and the outcome;
+    who paid: households and wage earners in 1974, the unemployed);
+  - petrodollar recycling (goal 3): OPEC's current surplus of about $70 billion in 1974, its placement (the BIS:
+    dollar and sterling reserves, the bulk in the Euro-currency market, US banks' loans), the non-oil developing
+    countries' deficit; BIS 1980's warning that recycling would be harder the second time and that the banks were
+    already burdened with third-world risks. Hand over to Ch 51 in a sentence, with the PLAN's words (浮动利率银团贷款,
+    1982 年墨西哥): do not tell the debt crisis;
+  - the model of the Dutch disease (goal 4): Corden and Neary's three sectors (a booming energy sector and
+    manufactures, both traded at world prices, and non-traded services), the real exchange rate as the relative price
+    of non-traded to traded goods (relate it to Ch 5's $q$ in a sentence; do not reuse $q$ for it), the
+    resource-movement effect and the spending effect, direct and indirect de-industrialization. Paraphrase only (the
+    IIASA paper's cover forbids quotation without permission), set it up in the book's own notation with a worked
+    example and a figure or a table of the two effects;
+  - case boxes, non-Anglo-American (PLAN): 荷兰 · 1959—1982 · 格罗宁根的天然气 (the Slochteren field of 1959,
+    Hutchison's BIS paper, WDI's manufacturing share and fuel exports; Hutchison's conclusion as he states it: for
+    the Netherlands little systematic, long-term harm to manufacturing, the effects early, episodic and transitory) and 尼日利亚 · 1970—1985 · 石油繁荣 (WDI's export composition:
+    fuel 58% → 93% of merchandise exports, food and raw materials down to a few percent; Budina, Pang and van
+    Wijnbergen on spending volatility and debt overhang: the windfall spent by 1976, capital spending six times its
+    1970 level, debt and reserves 1980–83). Who paid: as the sources say; a claim about farmers or workers needs a
+    source that says it;
+  - the data test (goal 4): does resource dependence predict slower growth, and does the answer depend on the
+    period? Resource rents (WDI, % of GDP, measured at the start of each window) against PWT growth per head with
+    log initial income, for 1970–1990 and 1990–2019, computed in the check script and stated as the book's
+    computation; set against Sachs and Warner's coefficient (their Table 1; one standard deviation is about 0.9
+    points a year) and against the counterexamples (Botswana, Norway, Malaysia). State the sample, mark the Gulf
+    states, and say what a cross-country regression cannot show (causality, the quality of institutions);
+  - debates (each ending “至今没有定论。”): whether oil caused the Great Stagflation (Barsky and Kilian's monetary
+    alternative against Hamilton's record of shocks and recessions; Bernanke, Gertler and Watson on the monetary
+    response; Blanchard and Galí's four reasons why the 2000s differed); whether the resource curse is real and what
+    carries it (Sachs and Warner; Mehlum, Moene and Torvik's institutions; Budina et al.'s volatility and
+    Hutchison's weak evidence against the Dutch disease as the channel). Give each side only as a source states it.
+- Who decided and who paid: name the decision-makers from the records (the OAPEC ministers in Kuwait on 17 October
+  1973 and King Faisal and Yamani as FRUS names them; the Shah at Tehran on 23 December; Nixon and Kissinger;
+  Japan's Finance Minister Fukuda and the Bank of Japan's Policy Board and governors, Sasaki and Morinaga, with dates
+  from an authority record; the BIS's “main industrial countries”); who paid: the importers' consumers (the
+  terms-of-trade “tax”), the non-oil developing countries (the BIS's deficits; India's plan in the Shah's words as
+  Helms reports them), Japan's households and wage earners in 1974, the unemployed of 1974–1975 and 1980–1982 in the
+  importing countries, and in Nigeria those the sources name. No stronger than the sources.
+- Data and sources: start from `docs/agent_prompts/ch47_research.md` (the editor's research, collected while Ch 46
+  was written; confirm every fact on the document). Terms: US government works (FRUS: public domain); the BIS
+  (publications: limited extracts with the BIS cited and the translation statement); the Bank of Japan (source
+  “Bank of Japan”; its history: short phrases); NBER working papers (the © notice exactly as printed, short
+  sections); Brookings Papers (short phrases); the IIASA paper (no quotation); the Oslo memorandum (no licence:
+  short phrases); the World Bank PRWP (CC BY 3.0 IGO) and the Pink Sheet and WDI (CC BY 4.0); PWT 10.01 (CC BY 4.0,
+  its citation).
+- Figures: the real and nominal price of crude oil, 1960–2024 (Pink Sheet; 1973–74 and 1979–80 shaded); inflation
+  and growth of the major countries, 1970–1985; the teaching model's paths under accommodation and non-accommodation;
+  the Dutch-disease effects; the data-test scatter for the two windows; Nigeria's export composition if it adds to the
+  text.
+- Ending: return to the opening and hand over Ch 48's question “人们会预期政策时，政策还有效吗？用历史数据估计的模型，为什么会在
+  政策改变后失效？” (read its stub's guide box and copy the question exactly). A link from the shocks to rational
+  expectations (the models of the 1960s failed in the 1970s) only with a source, or marked 本书的解读.
+- Labels: `sec:oil-…`, `eq:oil-…`, `fig:oil_…`, `tab:oil-…`, `ex:oil-…`.
+- Length: 8,000–9,000 characters of main text (two halves: keep each to its goals; the history of the embargo is
+  context, not the chapter).
+
+### Carried over from the editor's round on Chapter 47
+
+- Before using a symbol, check Appendix B's table (`tab:app-symbols`): $s$ is the primary surplus, so Chapter 47's
+  supply shock is $\varepsilon_t$ (NARRATIVE: when symbols collide, change the symbol). Chapter 55 should keep
+  $\varepsilon_t$ for a supply shock.
+- When the book contrasts its own model with a source's result, read the source's conditions first. Gordon's
+  “the price level, not the rate” is for a temporary shock (the crop failure ends and prices fall back); the
+  chapter's example, where the oil price never falls back, is his permanent case, not “more extreme”. Show the other
+  case with the model when it is one line of arithmetic.
+- One source that gives two numbers for what looks like the same thing (the Bank of Japan's 3% and 2.0%): find its
+  definitions (a footnote, a table note, the next page) and say in the text how they differ.
+- A person named in an earlier chapter is named the same way, with the same source for the name (佐佐木直, note 44 of
+  the Bank of Japan's history, p. 318).
+- One bibliography item per work: the later chapter's sections and pages of the same volume go into the earlier item
+  (`boj1986`), even when they come from other PDF files.
+- A compare box sets the two sides against each other: a row whose two cells are both about one side (the CIA's
+  two views of the oil shock) does not belong in it.
+- “Who paid” names those who bore a cost; a group that gained in the source (wage earners' 32.9% in 1974) is not
+  listed there.
+- A coefficient is “significant” only under the standard errors the chapter uses elsewhere (robust in both windows).
