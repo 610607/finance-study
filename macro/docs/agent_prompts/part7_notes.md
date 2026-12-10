@@ -42,7 +42,7 @@ moderation; Ch 74 inflation in the 2020s.
 Everything under "Rules carried over from the rewrite of Chapter 26" and every "Carried over from the
 editor's round on Chapter NN" section of `docs/agent_prompts/part5_notes.md` (Chapters 27–34) and of
 `docs/agent_prompts/part6_notes.md` (Chapters 35–43), with part6_notes' "Rules carried over from Part 5",
-applies to Part 7. Read them all before writing. Place names follow STYLE.md §3 (台湾、香港 without prefix).
+applies to Part 7. From 2026-12-10 they are condensed in `docs/STYLE.md` §12, which is the version to read; the sections stay as the record of where each rule came from, and a new general rule goes into §12, not here. Place names follow STYLE.md §3 (台湾、香港 without prefix).
 
 ## 第 44 章 `ch:naturalrate` 自然率与附加预期的菲利普斯曲线 (`zh/ch44_naturalrate.tex`)
 
