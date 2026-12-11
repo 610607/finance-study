@@ -1,0 +1,49 @@
+{
+ "title": "Lucas (1973), Tables 1 and 2: descriptive statistics 1952-67 and the estimates of 1953-67 for eighteen countries",
+ "source": "Robert E. Lucas, Jr., 'Some International Evidence on Output-Inflation Tradeoffs', American Economic Review 63(3), June 1973, pp. 326-334, Tables 1 (p. 331) and 2 (pp. 332-333)",
+ "url": "https://www.aeaweb.org/aer/top20/63.3.326-334.pdf",
+ "series": "country; from Table 1 (1952-67): mean_dy (mean of Δy_t, the growth of real GNP), mean_dp (mean of ΔP_t, the rate of inflation), var_yc (variance of y_ct, cyclical output), var_dp (variance of ΔP_t), var_dx (variance of Δx_t, the growth of nominal GNP); from Table 2 (1953-67): pi (Lucas's π, the coefficient of Δx_t in his equation (11) for y_ct) and pi_se (its standard error), lambda (λ, the coefficient of y_c,t-1) and lambda_se. Logs, annual data; values as printed (repr of the float).",
+ "retrieved": "2026-12-10",
+ "license": "Short quotations and the numbers of two tables, for teaching and criticism; the tables are not reproduced as images. The book cites Lucas (1973) under the figure and in the bibliography (lucas1973).",
+ "used_in": [
+  48
+ ],
+ "fetch": "data/fetch/ratex48.py",
+ "citation": "Lucas, Robert E., Jr. (1973), American Economic Review 63(3): 326-334 (bibitem lucas1973 of Chapter 48)",
+ "notes": "data/fetch/ratex48.py reads the two tables from the layout text of PDF pp. 6-7 (pdftotext -layout) after checking the two titles as the text layer prints them ('definitions'). Table 2 prints each standard error under its estimate, in parentheses; its three R2 columns are not kept. The countries are kept in the order and the spelling of the tables.",
+ "definitions": {
+  "titles": [
+   "TABLE1-DESCRIPTIVESTATISTICS, 1952-67",
+   "STATISTICS BY COUNTRY, 1953-67"
+  ],
+  "countries": [
+   "Argentina",
+   "Austria",
+   "Belgium",
+   "Canada",
+   "Denmark",
+   "West Germany",
+   "Guatemala",
+   "Honduras",
+   "Ireland",
+   "Italy",
+   "Netherlands",
+   "Norway",
+   "Paraguay",
+   "Puerto Rico",
+   "Sweden",
+   "United Kingdom",
+   "United States",
+   "Venezuela"
+  ]
+ },
+ "documents": {
+  "lucas1973_48": {
+   "url": "https://www.aeaweb.org/aer/top20/63.3.326-334.pdf",
+   "format": "pdf",
+   "sha256": "83e4787ef37be3a80e5b8332a048af69e3a118497f75b2b55644fabfcff73064",
+   "version": "Robert E. Lucas, Jr., 'Some International Evidence on Output-Inflation Tradeoffs', American Economic Review 63(3), June 1973, pp. 326-334 (the AEA's copy in its 'Top 20' collection; printed page = PDF page + 325)",
+   "retrieved": "2026-12-10"
+  }
+ }
+}

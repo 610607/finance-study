@@ -502,3 +502,35 @@ case box built on a central bank's own history.
 - “Who paid” names those who bore a cost; a group that gained in the source (wage earners' 32.9% in 1974) is not
   listed there.
 - A coefficient is “significant” only under the standard errors the chapter uses elsewhere (robust in both windows).
+
+## 第 48 章 `ch:ratex` 理性预期与卢卡斯批判 (`zh/ch48_ratex.tex`)
+
+Written by the editor in one project thread (2026-12-11) without a separate writer brief; the research record is
+`docs/agent_prompts/ch48_research.md`. A theory chapter with one case: the Edgartown conference of June 1978 as the
+opening; Muth's definition and the cobweb; Lucas's imperfect-information supply in the form of Lucas (1973) with
+its eighteen-country test; Sargent and Wallace's policy-ineffectiveness result and Fischer's contracts as the
+counter-example; the Lucas critique with a simulation and Lucas's investment-credit ratios; the Argentine
+*tablita* of 1978–1981 as the case of a pre-announced rule that was not believed; two debates (what the trade-off
+depends on: Ball, Mankiw and Romer against Lucas; whether markets always clear: Solow and B. M. Friedman against
+Lucas and Sargent). Hands Chapter 49 its question.
+
+### Carried over from the editor's round on Chapter 48
+
+- A fixed-point equation solved for a figure or an example can have several roots: check uniqueness over the whole
+  range drawn (sign changes on a grid, and the iteration converges to the same root), and choose the teaching
+  parameters so that it holds. `eq:ratex-psi` has three roots for part of the axis with γ = 10.
+- A paraphrase is never set in quotation marks, and an author's view or advice is attributed (“他说”, “按……的说
+  法”), not stated as fact. Where a source qualifies a claim (the BCRA's “Si bien ha tenido alguna influencia…”),
+  keep the qualification.
+- Name a summary or a reading of the book's own as such (本书的概括, 本书的解读), also when it joins two sources.
+- When two series give different numbers for the same year (Ramos and WDI for inflation and growth), say which
+  one the text uses and give the other in the 史料说明.
+- Check the unit of a WDI series before quoting a level: PA.NUS.FCRF is in today's pesos after redenominations
+  (1.317 × 10⁻⁸ per dollar in 1979); use its changes, and explain the level if it is printed.
+- Run the mutation test twice: change numbers in a copy of the chapter, then change them in the chapter and in the
+  check script's phrase together, so that only the computed values can catch them.
+- A footnote belongs to the sentence its mark stands on: read the mark's place on the page image before using the
+  note (the BCRA's note 3 of 1978 extends the public-utility tariffs, not the exchange-rate schedule).
+- Keep a source's hedges and conditions in the paraphrase (“似乎”, “按某种标准衡量”, “若能成功”, a lag-structure
+  caveat before a “several times greater”), and give a debate's reply with the concession (Lucas and Sargent on
+  Fischer's contracts: modified conclusions, but information sets taken as independent of the regime).
