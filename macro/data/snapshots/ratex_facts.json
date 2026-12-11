@@ -1,0 +1,170 @@
+{
+ "title": "Rational expectations and the Lucas critique: quotations of the Federal Reserve Bank of Boston's conference volume 'After the Phillips Curve' (Edgartown, June 1978: Morris, Lucas and Sargent with their reply, B. M. Friedman, Solow), Muth (1961), Lucas (1973), Lucas (1976), Sargent and Wallace (1974), Fischer (1977), Ball, Mankiw and Romer (1988), Ades, Kiguel and Liviatan (1993), the Memorias of the Banco Central de la Republica Argentina for 1978, 1980 and 1981, the Nobel press release of 1995, the licences of the Nobel site and of the World Development Indicators, and the records of the persons named",
+ "source": "bostonfed.org (Conference Series No. 19); extranet.parisschoolofeconomics.eu (Muth, JSTOR copy); aeaweb.org (Lucas 1973); e-web.sgh.waw.pl (Lucas 1976, scan); minneapolisfed.org (Working Paper 25, scan); economics.mit.edu (Fischer, JSTOR copy); brookings.edu (BPEA 1988:1); documents1.worldbank.org (WPS 1087); bcra.gob.ar (Memorias, scans); nobelprize.org; api.worldbank.org; id.loc.gov",
+ "url": "https://www.bostonfed.org/economic/conf/conf19/conf19.pdf",
+ "series": "id, dynasty (the country), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch48.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'cover', 'title page', 'JSTOR cover' or 'contents' with the PDF page; the page of the text version of WPS 1087; 'web page', 'API record' or 'authority record'), quote (verbatim from the text layer or the text file, including its misreadings, or typed from the page image for the sources of format 'image'), note (what the row says)",
+ "retrieved": "2026-12-10",
+ "license": "Short quotations for teaching and criticism; no photographs are used and no chart or table of any source is reproduced as an image (the figures of the chapter are drawn from the book's own calculations, the numbers of Lucas's Tables 1 and 2 and the World Bank's data). The Federal Reserve Bank of Boston's conference volume, the Federal Reserve Bank of Minneapolis's working paper, Muth (Econometrica), Lucas (1973, American Economic Review), Lucas (1976, Carnegie-Rochester Conference Series), Fischer (Journal of Political Economy), Ball, Mankiw and Romer (Brookings Papers on Economic Activity), Ades, Kiguel and Liviatan (World Bank WPS 1087, whose text version states no licence) and the Memorias of the Banco Central de la Republica Argentina: no terms of reuse were found for these copies; short phrases only, the rest paraphrased, each source named in the text and the bibliography. The copies of Muth and Fischer are JSTOR downloads posted on university sites: the book uses them to check its quotations and gives the published pages; it does not distribute them. The Nobel press release (rows nb_*): the Nobel site says 'You are allowed to quote and re-publish excerpts of press releases, popular science background and scientific background from the Nobel Foundation and the Nobel Prize-awarding institutions.' (row nbc_quote); the book quotes short excerpts and names the source and the site's copyright line, 'Copyright © Nobel Prize Outreach 2026', in the bibliography. World Bank data (ratex_wdi): the metadata of PA.NUS.FCRF give 'License_Type CC BY-4.0 License_URL https://datacatalog.worldbank.org/public-licenses#cc-by' (row wdi_license); the book credits the World Development Indicators and says that the ratios are its own calculation. The authority records of the Library of Congress (rows loc_*) are public data.",
+ "used_in": [
+  48
+ ],
+ "fetch": "data/fetch/ratex48.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 48 (references_zh.tex): boston1978, muth1961, lucas1973, lucas1976, sargentwallace1974, fischer1977, bmr1988, wps1087, bcra1978, bcra1980, bcra1981, nobel1995, wdi48, loc48.",
+ "notes": "Every quotation of a source that is not 'image' is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, tags removed from web pages, all strings of a JSON record, the text file as it is; whitespace and Unicode compatibility forms normalized), so the misreadings of the scans stay in the quotations. Named misreadings: 'X' for 'Y' (row): 'LucasSargent' for 'Lucas-Sargent' (mo_tenyears); 'Eo' for 'E.' (ls_title); 'noffeedback' for 'no-feedback' (ls_xpercent); 'maeroeconomic' for 'macroeconomic' (ls_fn13a); 'I t' for 'It' (mu_notassert); 'Output-InflationTradeofs' for 'Output-Inflation Tradeoffs' (l73_title); '*' for 'π' (l73_range); 'TABLE1-DESCRIPTIVESTATISTICS' for 'TABLE 1-DESCRIPTIVE STATISTICS' (l73_t1head); 'ax' for 'σx' (bmr_004); 'IIrflation' for 'Inflation' (kl_infl); 'j' for '|' (kl_t1head). The text layer of Ball, Mankiw and Romer runs words together ('distinguishbetween', 'meaninflationfrom5 percentto 10percent'); Muth's prints u_t as 'ut' and a dash as a hyphen ('term-representing'); a sentence of Lucas (1973) and one of Lucas and Sargent run over a page break and are quoted as two rows (l73_us_a and l73_us_b, the word 'nomi-'/'nal' split as printed; ls_activist and ls_xpercent). The conference volume prints no number on the first page of Morris's remarks (p. 7 by the contents, row c19_toc) and '6O' for 60 on PDF p. 57. The rows of the sources lucas1976img_48, sw1974img_48, bcra1978img_48, bcra1980img_48 and bcra1981img_48 (scans without a text layer) are typed from page images rendered with pdftoppm (100-140 dpi); tesseract (eng, spa) only found the passages, and every quotation and number was read on the image. Sargent and Wallace's typescript numbers its pages '- 2 -'; the Memorias print the page number at the foot. Lucas's equation (13) is written in the book with the symbols of Chapter 48 (θγ for his θβ, π_t - π̄ for his p_t - p_{t-1} - π). Readings of the numbers (checks/check_ch48.py, READINGS): ls_contracts, ls_fn13a, lr_caution, mu_nerlove: none (the figures are the numbers of references); kl_temporary: none (the '6' after 'investment' is the mark of note 6); bmr_corr: none (the '3' of 'Figure3' names the figure); l73_1972: the year only (the '(3)' is an equation number); l73_data, l73_range and l76_offon: with the numbers written in words ('eighteen', 'sixteen', 'two', 'one'), and '1951-67' read as 1951 and 67; l76_rates: the two rates only (the '[15]' is a reference); loc_muth_note: the year of birth only (the pages of the book the record cites are not read); b78_tariffs, b78_fn, b80_deficit, b81_gdp and b81_reserves: the Spanish figures, with a decimal comma and a point between thousands ('7.288,3' is 7288.3). Inflation measures differ: Ramos's table in WPS 1087 gives 159.5% for Argentina in 1979 (kl_infl), the World Development Indicators' GDP deflator 147.4% (ratex_wdi); the text says which it uses. The Library of Congress gives no dates for Frank E. Morris (loc_morris: president of the Federal Reserve Bank of Boston 1968-1988) and no year of death for John F. Muth (loc_muth, loc_muth_note); the book writes 生卒年未详 and 卒年未详. Lucas's Nobel study of 1972 (nb_1972) and his '1972 papers' (l73_1972) were not read: the book describes them by these two rows only. The published version of Sargent and Wallace (Journal of Political Economy 83, 1975, pp. 241-254, row ls_ref30) was not obtained; the book reads the working paper of April 1974.",
+ "sources": {
+  "conf19_48": {
+   "url": "https://www.bostonfed.org/economic/conf/conf19/conf19.pdf",
+   "format": "pdf",
+   "sha256": "279b73b6c91f79e3ce1122057b5b5efef3f0cc08c2bb123a60cb48c357e8a229",
+   "version": "After the Phillips Curve: Persistence of High Inflation and High Unemployment, Proceedings of a Conference Held at Edgartown, Massachusetts, June 1978, Federal Reserve Bank of Boston Conference Series No. 19 (scan with a text layer on the Bank's site; printed page = PDF page + 1 for the foreword, + 3 for pp. 49-83, + 4 for pp. 203-205)",
+   "retrieved": "2026-12-10"
+  },
+  "muth1961_48": {
+   "url": "https://extranet.parisschoolofeconomics.eu/docs/guesnerie-roger/muth61.pdf",
+   "format": "pdf",
+   "sha256": "87bdeb18b0a2f4c9a49367b2008bae701d7dc85d4e2eac45c2db343cd7e26429",
+   "version": "John F. Muth, 'Rational Expectations and the Theory of Price Movements', Econometrica 29(3), July 1961, pp. 315-335: a JSTOR copy (PDF p. 1 JSTOR's cover; printed page = PDF page + 313), used to check the quotations only",
+   "retrieved": "2026-12-10"
+  },
+  "lucas1973_48": {
+   "url": "https://www.aeaweb.org/aer/top20/63.3.326-334.pdf",
+   "format": "pdf",
+   "sha256": "83e4787ef37be3a80e5b8332a048af69e3a118497f75b2b55644fabfcff73064",
+   "version": "Robert E. Lucas, Jr., 'Some International Evidence on Output-Inflation Tradeoffs', American Economic Review 63(3), June 1973, pp. 326-334 (the AEA's copy in its 'Top 20' collection; printed page = PDF page + 325)",
+   "retrieved": "2026-12-10"
+  },
+  "lucas1976img_48": {
+   "url": "https://e-web.sgh.waw.pl/atoroj/makroekonomia_zaawansowana/lucas76.pdf",
+   "format": "image",
+   "sha256": "a2c821583f1e52532039324884d8dbc701d6663429d7b7b801e4fd26541a25d4",
+   "version": "Robert E. Lucas, Jr., 'Econometric Policy Evaluation: A Critique', Carnegie-Rochester Conference Series on Public Policy 1 (1976), pp. 19-46: a scan without a text layer posted for a course at SGH Warsaw (28 PDF pages; printed page = PDF page + 18), read on images rendered with pdftoppm at 140 dpi; tesseract only found the passages",
+   "retrieved": "2026-12-10"
+  },
+  "sw1974img_48": {
+   "url": "https://www.minneapolisfed.org/research/wp/wp25.pdf",
+   "format": "image",
+   "sha256": "c94fffc7beec9482c97ab844cfcac9f90577e0ec313eadf791c30259b14ff7a3",
+   "version": "Thomas J. Sargent and Neil Wallace, '\"Rational\" Expectations, the Optimal Monetary Instrument and the Optimal Money Supply Rule', Federal Reserve Bank of Minneapolis Working Paper 25, April 1974: a typescript scan without a text layer (the URL redirects to researchdatabase.minneapolisfed.org; printed page = PDF page - 2), read on images rendered with pdftoppm at 100 dpi",
+   "retrieved": "2026-12-10"
+  },
+  "fischer1977_48": {
+   "url": "https://economics.mit.edu/sites/default/files/2023-05/fischer_long-term_contracts.pdf",
+   "format": "pdf",
+   "sha256": "0d5fc80ced6926c28dd627657e6232e4ba35d86ff07c7143e588d06b1286a0e2",
+   "version": "Stanley Fischer, 'Long-Term Contracts, Rational Expectations, and the Optimal Money Supply Rule', Journal of Political Economy 85(1), February 1977, pp. 191-205: a JSTOR copy on the MIT economics site (PDF p. 1 JSTOR's cover; printed page = PDF page + 189), used to check the quotations only",
+   "retrieved": "2026-12-10"
+  },
+  "bmr1988_48": {
+   "url": "https://www.brookings.edu/wp-content/uploads/1988/01/1988a_bpea_ball_mankiw_romer_akerlof_rose_yellen.pdf",
+   "format": "pdf",
+   "sha256": "fe935b16c1233627bc97c6988552676b64cfe39c9fa0f7471456c2e508325068",
+   "version": "Laurence Ball, N. Gregory Mankiw and David Romer, 'The New Keynesian Economics and the Output-Inflation Trade-off', Brookings Papers on Economic Activity 1988:1, pp. 1-82, with the comments of Akerlof, Rose and Yellen (scan with a text layer that runs words together; printed page = PDF page)",
+   "retrieved": "2026-12-10"
+  },
+  "wps1087_48": {
+   "url": "https://documents1.worldbank.org/curated/en/643451468770970477/text/multi0page.txt",
+   "format": "txt",
+   "sha256": "00d8bd6f6927b56d192420f72dd536c6556d0edaed709f3ae7b323ef36355522",
+   "version": "Alberto F. Ades, Miguel A. Kiguel and Nissan Liviatan, 'Exchange-Rate-Based Stabilization: Tales from Europe and Latin America', World Bank Policy Research Working Paper WPS 1087, February 1993: the text version on the World Bank's Documents and Reports site (ISO-8859-1; the page numbers of the paper stand on lines of their own at the head of pp. 2-39)",
+   "retrieved": "2026-12-10"
+  },
+  "bcra1978img_48": {
+   "url": "https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/Memorias/mem1978.pdf",
+   "format": "image",
+   "sha256": "59f3fed0bcd47f0a2ba34b454fe4b8d605d586d822c5b68c0b4d278d05b350d7",
+   "version": "Banco Central de la República Argentina, Memoria Anual 1978: a scan without a text layer (printed page = PDF page - 3), read on images rendered with pdftoppm at 110 dpi; tesseract (spa) only found the passages",
+   "retrieved": "2026-12-10"
+  },
+  "bcra1980img_48": {
+   "url": "https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/Memorias/mem1980.pdf",
+   "format": "image",
+   "sha256": "8be3811376851a173c99d0cafbb3b53746b663cd47b549ab22ea607bd6a04812",
+   "version": "Banco Central de la República Argentina, Memoria Anual 1980: a scan without a text layer (printed page = PDF page - 3), read on images rendered with pdftoppm at 110 dpi",
+   "retrieved": "2026-12-10"
+  },
+  "bcra1981img_48": {
+   "url": "https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/Memorias/mem1981.pdf",
+   "format": "image",
+   "sha256": "cb9a3e7628d5faad548ac3c10c29210acc79c598e35adee9b3d363fe90747e11",
+   "version": "Banco Central de la República Argentina, Memoria Anual 1981: a scan without a text layer (printed page = PDF page - 3), read on images rendered with pdftoppm at 110 dpi",
+   "retrieved": "2026-12-11"
+  },
+  "nobel1995_48": {
+   "url": "https://www.nobelprize.org/prizes/economic-sciences/1995/press-release/",
+   "format": "html",
+   "sha256": "4b59011641b8d64d9a22b906384131cbebe22415a17051fb254ccd785ab2ffe3",
+   "version": "The Royal Swedish Academy of Sciences, press release of 10 October 1995 (web page)",
+   "retrieved": "2026-12-10"
+  },
+  "nobelcopy_48": {
+   "url": "https://www.nobelprize.org/about/copyright-information/",
+   "format": "html",
+   "sha256": "c065760ad2294b7ee143eab030ebb71afd4894d0ce1e446926b374fe096d7c08",
+   "version": "Nobel Prize Outreach, 'Copyright information' (web page)",
+   "retrieved": "2026-12-11"
+  },
+  "wdimeta_48": {
+   "url": "https://api.worldbank.org/v2/sources/2/series/PA.NUS.FCRF/metadata?format=json",
+   "format": "json",
+   "sha256": "e80d5198e894380f9987104cb503671d005cb89a8fd49c175e8757a26035ba5d",
+   "version": "World Development Indicators API (v2), the metadata of PA.NUS.FCRF",
+   "retrieved": "2026-12-11"
+  },
+  "loc_lucas48": {
+   "url": "https://id.loc.gov/authorities/names/n80129812.madsrdf.json",
+   "format": "json",
+   "sha256": "8bca84f137fb2db315b561bc392b433b089e792052fc3b9a72757e23aef4b30a",
+   "version": "Library of Congress Name Authority File, record n80129812 (MADS/RDF JSON)",
+   "retrieved": "2026-12-10"
+  },
+  "loc_sargent48": {
+   "url": "https://id.loc.gov/authorities/names/n78082475.madsrdf.json",
+   "format": "json",
+   "sha256": "3c69a5ba09f6d423a980dcadc473af8876273477de8c7632b96b73030c5e6d5a",
+   "version": "Library of Congress Name Authority File, record n78082475 (MADS/RDF JSON)",
+   "retrieved": "2026-12-10"
+  },
+  "loc_wallace48": {
+   "url": "https://id.loc.gov/authorities/names/n85314000.madsrdf.json",
+   "format": "json",
+   "sha256": "00a3506a175a28ce95d4ef65e88dae19f47d6a2db7bb6eb02f34204fcb1c2f0f",
+   "version": "Library of Congress Name Authority File, record n85314000 (MADS/RDF JSON)",
+   "retrieved": "2026-12-10"
+  },
+  "loc_muth48": {
+   "url": "https://id.loc.gov/authorities/names/nr00012436.madsrdf.json",
+   "format": "json",
+   "sha256": "2dba8913a8564c72c6a2a251eddf7de02aadb5213cd9e70085a828f22dee32e0",
+   "version": "Library of Congress Name Authority File, record nr00012436 (MADS/RDF JSON)",
+   "retrieved": "2026-12-10"
+  },
+  "loc_morris48": {
+   "url": "https://id.loc.gov/authorities/names/no2001060550.madsrdf.json",
+   "format": "json",
+   "sha256": "cdf325e14aef0fbd9d9dba99b9e4d4d8a6c378e2351cc345386a832773f840ae",
+   "version": "Library of Congress Name Authority File, record no2001060550 (MADS/RDF JSON)",
+   "retrieved": "2026-12-10"
+  },
+  "loc_solow48": {
+   "url": "https://id.loc.gov/authorities/names/n50013075.madsrdf.json",
+   "format": "json",
+   "sha256": "dd3c5e0e5a7c8f643f46fee2e46b825efac5c95616a221cb5f14fbd7c2506a80",
+   "version": "Library of Congress Name Authority File, record n50013075 (MADS/RDF JSON)",
+   "retrieved": "2026-12-10"
+  },
+  "loc_videla48": {
+   "url": "https://id.loc.gov/authorities/names/n78015352.madsrdf.json",
+   "format": "json",
+   "sha256": "1f3770219571322c958e12daa0720afaac6bc8e39b8359a7225ff30d5356b791",
+   "version": "Library of Congress Name Authority File, record n78015352 (MADS/RDF JSON)",
+   "retrieved": "2026-12-10"
+  },
+  "loc_mdh48": {
+   "url": "https://id.loc.gov/authorities/names/n82056834.madsrdf.json",
+   "format": "json",
+   "sha256": "a080f01757eef20e55785ac6c64991970ad232fadc94f49f50df621b7f6784a9",
+   "version": "Library of Congress Name Authority File, record n82056834 (MADS/RDF JSON)",
+   "retrieved": "2026-12-10"
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "title": "World Development Indicators: Argentina 1970-1990, the GDP deflator, the official exchange rate, GDP growth and external debt",
+ "source": "World Bank, World Development Indicators (source 2 of the API v2, lastupdated 2026-11-11)",
+ "url": "https://api.worldbank.org/v2/",
+ "series": "indicator, countrycode, country, year, value: the observations of the API that are not empty. The indicators, in the API's words: NY.GDP.DEFL.KD.ZG ('Inflation, GDP deflator (annual %)'); PA.NUS.FCRF ('Official exchange rate (LCU per US$, period average)'); NY.GDP.MKTP.KD.ZG ('GDP growth (annual %)'); DT.DOD.DECT.CD ('External debt stocks, total (DOD, current US$)'). The consumer-price index (FP.CPI.TOTL.ZG) has no observation for Argentina in these years, so the GDP deflator stands for inflation.",
+ "retrieved": "2026-12-11",
+ "license": "CC BY 4.0: the metadata of PA.NUS.FCRF give 'License_Type CC BY-4.0 License_URL https://datacatalog.worldbank.org/public-licenses#cc-by' (row wdi_license of ratex_facts). The book credits the World Bank's World Development Indicators in the text and the bibliography (wdi48) and says that the depreciations and the ratios are its own calculation.",
+ "used_in": [
+  48
+ ],
+ "fetch": "data/fetch/ratex48.py",
+ "citation": "World Bank, World Development Indicators, API v2, lastupdated 2026-11-11 (bibitem wdi48 of Chapter 48)",
+ "notes": "The API returns the series of the whole period in one page (per_page=20000; data/fetch/ratex48.py checks 'pages' = 1). A value is stored as the API gives it (repr of the float). The exchange rate is in the API's local currency units of today (pesos of 1992 and later) for every year; the book uses only its ratios between years.",
+ "definitions": {
+  "NY.GDP.DEFL.KD.ZG": "Inflation, GDP deflator (annual %)",
+  "PA.NUS.FCRF": "Official exchange rate (LCU per US$, period average)",
+  "NY.GDP.MKTP.KD.ZG": "GDP growth (annual %)",
+  "DT.DOD.DECT.CD": "External debt stocks, total (DOD, current US$)"
+ },
+ "documents": {
+  "wdidefl_48": {
+   "url": "https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.DEFL.KD.ZG?format=json&per_page=20000&date=1970:1990",
+   "format": "json",
+   "sha256": "6b1f1a1e5976994cee9bc91f2e2cbb752b4db26cc782dc3ffd90c7fc304b87c3",
+   "version": "World Bank, World Development Indicators API (v2), NY.GDP.DEFL.KD.ZG, Argentina 1970-1990, lastupdated 2026-11-11",
+   "retrieved": "2026-12-11"
+  },
+  "wdifx_48": {
+   "url": "https://api.worldbank.org/v2/country/ARG/indicator/PA.NUS.FCRF?format=json&per_page=20000&date=1970:1990",
+   "format": "json",
+   "sha256": "33458868146649325fb5e67a716a8d72a406e2a1d83d81474be813c9f45acdf6",
+   "version": "World Bank, World Development Indicators API (v2), PA.NUS.FCRF, Argentina 1970-1990, lastupdated 2026-11-11",
+   "retrieved": "2026-12-11"
+  },
+  "wdigdp_48": {
+   "url": "https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=20000&date=1970:1990",
+   "format": "json",
+   "sha256": "40de4a860c8251d736d4a88e7913311933a54318abb63b45d5fe07dbe79167d4",
+   "version": "World Bank, World Development Indicators API (v2), NY.GDP.MKTP.KD.ZG, Argentina 1970-1990, lastupdated 2026-11-11",
+   "retrieved": "2026-12-11"
+  },
+  "wdidebt_48": {
+   "url": "https://api.worldbank.org/v2/country/ARG/indicator/DT.DOD.DECT.CD?format=json&per_page=20000&date=1970:1990",
+   "format": "json",
+   "sha256": "6e062eb75c831f9973040ebe9ffa785f51d406123704b47fe1a045e466882a62",
+   "version": "World Bank, World Development Indicators API (v2), DT.DOD.DECT.CD, Argentina 1970-1990, lastupdated 2026-11-11",
+   "retrieved": "2026-12-11"
+  }
+ }
+}

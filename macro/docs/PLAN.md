@@ -858,6 +858,7 @@
 - **案例**：阿根廷 1978 年预先公布汇率路径的稳定计划
 - **对照框候选**：适应性预期 vs 理性预期；预期到的政策 vs 未预期到的政策
 - **前置**：第 44 章（自然率与附加预期的菲利普斯曲线），第 38 章（菲利普斯曲线与宏观计量模型）
+- **已写成（2026-12）**：以 1978 年 6 月波士顿联邦储备银行在埃德加敦的会议开场（会议文集《菲利普斯曲线之后》：莫里斯说一个新学派正围绕理性预期形成，十年后他已快退休；卢卡斯与萨金特的《凯恩斯主义宏观经济学之后》说 1960 年代后期的模型预言 4\% 的失业与 4\% 的通胀可以并存，结果失业是 1930 年代以来最高，“大规模的计量经济学失败”；B. M. Friedman 与索洛的回应，“子弹却是真的”），以第 47 章交来的问题结束开场。五节：当时的世界（克莱因以来的大模型；诺贝尔奖新闻稿说弗里德曼与菲尔普斯假定的是适应性预期）；预期怎样写进模型（穆思 1961 年的定义 `eq:ratex-re`，蛛网 `eq:ratex-cobweb` 与 `ex:ratex-cobweb`、`fig:ratex_cobweb`，适应性预期 `eq:ratex-adaptive`，对照框与误区框“理性预期就是人人全知”）；不完全信息下的供给（卢卡斯 1973 年的模型 `eq:ratex-supply`、`eq:ratex-output`、`eq:ratex-psi`，18 国的检验与 `fig:ratex_lucas73`，`ex:ratex-psi` 取 $\gamma=5$、$\tau^{2}=0.0001$，因为 $\gamma=10$ 时式 `eq:ratex-psi` 在一段方差上有三个根）；政策无效命题（萨金特与华莱士 1974 年的工作论文，`eq:ratex-rule`、`eq:ratex-sw`，Fischer 1977 年的两期合同作反例，对照框“两种预期下的反馈规则”）；卢卡斯批判（1976 年的论文，`eq:ratex-lucas76` 与模拟 `fig:ratex_critique`，投资抵免的两个比值 7 与 4.5，与古德哈特定律和第 38 章的问题合在一起）。案例框：阿根廷 1978—1981 年预先公布的汇率表（中央银行 1978、1980、1981 年的年报，Ades—Kiguel—Liviatan 的世界银行工作论文 1087 号，世界发展指标）。争论两题：交替关系随什么而变（Ball—Mankiw—Romer 1988；Barro 的被预期货币增长与 Small 的意见）、市场是不是时时出清（索洛、B. M. Friedman 的鞋匠、卢卡斯与萨金特的答复），都以“至今没有定论。”结束。史料说明框记版本、页码与两处数字的出入（Ramos 与世界发展指标的增长率、汇率的单位）。今天还剩什么：1995 年的诺贝尔奖、霍尔与多恩布什、实际经济周期与新凯恩斯主义两支、萨金特的恶性通胀研究与利率规则，以卢卡斯 1976 年论委托与规则的话收束，交出第 49 章的问题。数据：`ratex_facts`、`ratex_lucas73`、`ratex_wdi`（`data/fetch/ratex48.py`）；校验 `checks/check_ch48.py`。
 
 #### 第 49 章 `ch:credibility` 规则、可信度与沃尔克反通胀 — `zh/ch49_credibility.tex`
 *Rules, credibility and the Volcker disinflation*
@@ -1475,6 +1476,9 @@ ex:floating-overshoot
 sec:oil-world sec:oil-model sec:oil-policy sec:oil-recycling sec:oil-dutch sec:oil-test sec:oil-debate sec:oil-legacy
 eq:oil-curve eq:oil-choice eq:oil-tot tab:oil-dutch fig:oil_price fig:oil_paths fig:oil_g7 fig:oil_curse
 ex:oil-paths ex:oil-dutch
+sec:ratex-world sec:ratex-muth sec:ratex-lucas sec:ratex-sw sec:ratex-critique sec:ratex-debate sec:ratex-legacy
+eq:ratex-cobweb eq:ratex-re eq:ratex-adaptive eq:ratex-supply eq:ratex-output eq:ratex-psi eq:ratex-rule eq:ratex-sw eq:ratex-lucas76 fig:ratex_cobweb fig:ratex_lucas73 fig:ratex_critique
+ex:ratex-cobweb ex:ratex-psi
 
 ch:intro ch:accounts ch:prices ch:money ch:external ch:mesopotamia ch:greekroman ch:qinhan ch:india ch:islamic ch:medieval ch:songming ch:silver ch:africa ch:finrevolution ch:mercantilism ch:tokugawa ch:smith ch:bullion ch:say ch:divergence ch:marx ch:goldstandard ch:periphery ch:wicksell ch:weimar ch:interwar ch:depressionus
 ch:depressionworld ch:alternatives ch:soviet ch:generaltheory ch:islm ch:warfinance ch:reconstruction ch:brettonwoods ch:mundell ch:phillips ch:consumption ch:solow ch:development ch:eastasia ch:planned ch:naturalrate ch:monetarism ch:floating ch:oil ch:ratex ch:credibility ch:budget ch:latamdebt ch:hyperinflation ch:rbc ch:newkeynesian ch:consensus ch:endogenous
