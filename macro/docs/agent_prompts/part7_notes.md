@@ -621,3 +621,33 @@ model) and the Brady plan; two debates (external shocks or policy; whether the F
 - Every number a figure labels is in the text (the marginal value 0.6 at $D=40$ is now in the example).
 - Review fixes lengthen paragraphs: rerun `tools/readability.py` after applying them and split what went over target
   at a turn of the story, each part keeping its own `% 据:` line (STYLE §12.5).
+
+## 第 52 章 `ch:hyperinflation` 恶性通胀怎样开始、怎样结束 (`zh/ch52_hyperinflation.tex`)
+
+Written by the editor in the same project thread as Chapters 49–51, begun while Chapter 51 was in review; the research
+record is `docs/agent_prompts/ch52_research.md`. The last chapter of Part 7 and of Book 3; the author asked to pause
+after it (“第三卷写完后暂停”, 2026-12-13). One model (Cagan's money demand, the Laffer curve of seigniorage, the two
+steady states and adaptive expectations, solved with SciPy) and a history of stabilizations: Sargent's 1920s, Bolivia
+and Israel in 1985, Argentina's and Brazil's repeated plans, the Real Plan's unit before the money, Hungary 1946,
+Zimbabwe and Venezuela. Hands Chapter 53 its question (“衰退会不会只是经济对技术冲击的最优反应？”).
+
+### Carried over from the editor's round on Chapter 52
+
+- A conclusion a source draws for one case stays with that case: Sargent's “three things at once” is about Germany;
+  the text had extended it to all four of his stabilizations in the debate, the legacy and the takeaways. Name the
+  country each time the statement comes back.
+- A title that counts (“四次”) promises all of them: when the sources in hand cover only some, say so where the count
+  is given (“本节只讲其中三次”), rather than leave the reader to look for the fourth.
+- A database's outlier against everything else is checked against a second database before it is drawn: the WEO's
+  Israel for 1980 (316.6%) is out of line with the World Bank's 131.0% while the other years agree within 3 points;
+  the figure starts in 1981 and the 史料说明 gives both numbers. The second database goes into the snapshot with its
+  licence row, so the check can assert the disagreement.
+- Before adding a row, look for it in the snapshots of other chapters (`ids also in other snapshots` from the
+  builder): Koech's sentence on what Zimbabwe lost was already `ko_wiped` in `intro_facts`; it is reused (REUSED)
+  and only its continuation is a new row.
+- A chapter about a disaster says who bore it: the human cost (savings wiped out, those on fixed incomes, Zimbabwe
+  set back half a century) was missing until the review.
+- An event a source tells after another is not dated by the order of the telling: Boughton's strike and state of
+  siege are now “Boughton 还提到”, not “then”.
+- A check's forbidden word can bite a legitimate use: “Hanke” is barred to keep the Hanke–Krus table out, so Koech's
+  citation of Hanke (2008) is given as “他转述的估计”.

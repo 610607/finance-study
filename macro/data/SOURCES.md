@@ -442,7 +442,7 @@ These are the sources the chapters are expected to use. For each one, check the 
 | Measuring the natural rate of interest | Federal Reserve Bank of New York | https://www.newyorkfed.org/research/policy/rstar | Holston–Laubach–Williams estimates and code | 70 |
 | ECB Data Portal | European Central Bank | https://data.ecb.europa.eu | euro-area money, rates, balance sheets | 60, 66, 69 |
 | World Population Prospects | United Nations | https://population.un.org/wpp/ | population estimates and projections | 79, 84 |
-| World hyperinflations table | S. H. Hanke and N. Krus (2013) | (book chapter; verify the published table) | peak monthly inflation of hyperinflations | 26, 52 |
+| World hyperinflations table | S. H. Hanke and N. Krus (2013) | (book chapter; verify the published table) | peak monthly inflation of hyperinflations; not used in Chapter 52 (cato.org refused automated visits; the copies are not used), which uses Koech's Table 1 after Bernholz | 26 |
 | Reinhart–Rogoff data | C. M. Reinhart and K. S. Rogoff | https://carmenreinhart.com | public debt, defaults and crises over centuries | 13, 51, 61, 68, 83 |
 | Chinese monetary history | 彭信威《中国货币史》and specialist studies | (verify edition) | premodern Chinese money, prices and silver | 8, 12, 13, 17 |
 | National statistical offices and central banks | e.g. NBS China, Bank of Japan, Banco Central de la República Argentina | — | country chapters and cases | as needed |

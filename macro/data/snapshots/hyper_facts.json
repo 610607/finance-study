@@ -1,0 +1,192 @@
+{
+  "title": "Hyperinflation, how it starts and how it ends: quotations of Bolivia's Decreto Supremo 21060 (1985), Boughton's histories of the IMF (Silent Revolution, 2001, chapters 10-11; Tearing Down Walls, 2012, chapter 9), Argentina's Ley 23.928 (1991), Brazil's Lei 9.069 (1995), Kiguel and Liviatan (1992), Easterly, Mauro and Schmidt-Hebbel (1992), Goodfriend (1979), the Bank of Israel's Annual Report 1985, the Magyar Nemzeti Bank's 70 Years of the Forint (2016), Koech (2011), two IMF press releases on Zimbabwe (2019), the IMF's terms for data, the World Bank's metadata, IBGE's open data plan, and the records of the persons named",
+  "source": "importlicensing.wto.org (the decree); imf.org (the IMF's histories, press releases and terms); argentina.gob.ar; camara.leg.br; documents.worldbank.org; fraser.stlouisfed.org (Goodfriend 1979, Koech 2011); boi.org.il; mnb.hu; api.worldbank.org; ibge.gov.br; id.loc.gov",
+  "url": "https://www.imf.org/external/pubs/ft/history/2012/pdf/c9.pdf",
+  "series": "id, dynasty (the country, or WD for the world), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch52.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'PDF p. N' for the decree, Easterly et al., the IBGE plan; 'web page', 'heading', 'JSON' or 'authority record'; for Goodfriend (1979) the page and 'read on the page image'), quote (verbatim from the text layer or the web page, including its misreadings, or typed from the page image for the sources of format 'image'), note (what the row says)",
+  "retrieved": "2026-12-13",
+  "license": "Short quotations for teaching and criticism; no photograph is used and no chart or table of any source is reproduced as an image (the figures of the chapter are drawn from the IMF's World Economic Outlook database, the World Bank's data, IBGE's SIDRA and the book's own calculations). The decree, the two laws and the IMF's press releases are official texts, quoted briefly in translation with their articles or dates. Boughton's histories of the IMF (the copyright page of Silent Revolution prints '©2001 International Monetary Fund'), the World Bank's papers, Goodfriend's working paper, the Bank of Israel's report, the Magyar Nemzeti Bank's volume and Koech's article: short phrases in Chinese translation, the pages cited. The table of the largest hyperinflations that the Magyar Nemzeti Bank's volume reproduces (row mnb_otherstable) is not used. The IMF's data: its special terms let users 'download, extract, copy, create derivative works, publish, distribute, and use Data' with attribution, and name the World Economic Outlook database among the Data (rows imf_dataterms, imf_attrib, imf_weo); the book credits the IMF. The World Bank's data: 'CC BY-4.0' with the licence page https://datacatalog.worldbank.org/public-licenses#cc-by (rows wdi52_license, wdi52_license_url for NY.GDP.DEFL.KD.ZG; wdicpi52_license, wdicpi52_license_url for FP.CPI.TOTL.ZG). IBGE: its open data plan defines open data as 'disponibilizados sob licença aberta que permita sua livre utilização' and lists SIDRA among its instruments (rows ibge_open, ibge_sidra). The authority records of the Library of Congress (rows loc_*) are public data.",
+  "used_in": [
+    52
+  ],
+  "fetch": "data/fetch/hyper52.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 52 (references_zh.tex): ds21060, boughton2001, boughton2012, ley23928, lei9069, kiguel1992, easterly1992, goodfriend1979, boi1985, mnb2016, koech2011, imfpr19189, imfpr19355, weo2026, wdi52, ibge1737, loc52.",
+  "notes": "Every quotation of a source of format pdf, html or json is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, tags removed from web pages, all strings of a JSON record; whitespace and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), so the misreadings of the text layers stay in the quotations, and each was also found on the one PDF page its juan column gives. The IMF's edition of Silent Revolution prints the fractions as '!/': '27!/2' for 27½, '4!/4' for 4¼ (bo10_psbr), '5!/2' (bo10_argdeficit), '12!/2' (bo10_brazil3). Three scans are treated as read from page images (format 'image'): Kiguel and Liviatan (1992), Easterly, Mauro and Schmidt-Hebbel (1992) and the Bank of Israel's Annual Report 1985. Each quotation is typed with its spacing from the page and was found by the builder in the text layer of its PDF page once spaces, hyphens and soft hyphens are removed and these misreadings of the layer corrected (layer → page): Kiguel and Liviatan: '*rheprograms' → 'The programs', 'prograrn' → 'program', 'Edxperience' → 'Experience', and the running heads 'REVERSING', 'FISCAL ASPECTS.' and 'SUBSTITUTING FOR FISCAL ADJUSTMENT.' that the layer puts inside the paragraphs, removed; Easterly et al.: 'need t raise' → 'need to raise', 'Rodrfguez' → 'Rodríguez', 'Laffer-cu-ve' → 'Laffer-curve', 'conventionai' → 'conventional', 'y' → 'γ' (twice) and 'pi-' → 'pi max' (the subscript of the page); the Bank of Israel: the letter swaps 'inlfation', 'ifrst', 'pirce', 'ifscal', 'deifcit', 'peirod', 'duirng', 'irse', 'tirpatrite', 'hypeirnlfation', 'soairng', 'conifdence', 'pirncipal', 'ifnanc', 'lfuctuate', 'pirvate', 'steirlize', 'detirmental', 'seirously', 'vairables', 'contirb', 'pirmairly', 'expeirence', 'tirmming', and 'aj the' → 'at the', 'NISI.' → 'NIS 1.', '0-0-1' → 'COL', '.rate' → 'rate'. The sentence of Easterly et al. on the six countries without a Laffer curve (ems_six, PDF p. 21) was read on the page image only: the text layer garbles it beyond these corrections, and the builder does not check it. Goodfriend (1979) is a scan whose text layer cannot be read: every quotation (rows gf_*) was typed from the page image and is not checked by the builder; its tables print the coefficient of expected inflation with its sign, negative (gf_t1_at: -3.09 for Austria), and the chapter writes α as a positive number. Goodfriend's Table 2 reproduces Cagan's estimates and bands from Cagan (1956), Table 3, page 43 (gf_t2_src); Cagan's book itself was not obtained, and the chapter cites the values through Goodfriend. Readings of the numbers (checks/check_ch52.py, READINGS): ds_sign: the day and the year in Spanish words; ds_art75: '0,30' with the decimal comma; ley_art1: '10.000' with the thousands point; ley_sancion: the day and the year of '27-03-1991'; lei_title: the day and the year, not the number of the law; bo_shambles, bo10_arg8, bo10_cruzado_base, tdw_cavallo, tdw_47, kl_onlytwo, kl_nonpersistent, kl_twoeq, ems_11, ems_six, boi_grant, boi_reasons, boi_twelve: the number words; tdw_cardoso: 'fourth' as 4 and 'six'; bo_tin: 'one-third'; tdw_collapse: 'three-fourths'; kl_quarter: 'a quarter'; bo10_brazil3, bo10_psbr and bo10_argdeficit: the fractions as above and, in bo10_brazil3, 'three'; ko_t1_hu2: the layer of Koech's Table 1 drops the superscript, '1.295x1016' for 1.295 × 10^16 (ko_t1_hu2); gf_t1_at, gf_t2_at, gf_t2_de, gf_t3_at: the coefficient and its band or standard error, not the years of the sample; gf_t2_gr, gf_t2_hu, gf_t2_pl, gf_t2_ru: the coefficient only; loc_alfonsin_d, loc_alfonsin_e, loc_menem_d, loc_menem_e, loc_cardoso_d: the year of the date; loc_menemnote: the two years. No number is read in lei_modify (the paragraph sign), kl_single (the 1980s) and gf_antic (t+1), nor in the rows whose quotations print none. Rows reused from other snapshots, which the chapter cites without fetching again: Sargent (1982) through weimar_facts (rows s_*) and the summary of Fischer, Sahay and Végh (2002) (rows fsv_*); Koech's Table 1, his definition and the dates of Zimbabwe through intro_facts (rows ko_t1, ko_t1_col, ko_t1_de, ko_t1_zw, ko_cso, ko_march07); Boughton's 23,500 per cent, the other paths of Brazil and Sachs's April 1985 through latamdebt_facts (bo_23500, br_else, sa88_april). The rows of Koech here (ko_*) are the other countries of his Table 1 and his text. The measures of Bolivia's inflation differ between the sources and the chapter says which is which: Boughton's 23,500 per cent over the twelve months before the new government (bo_23500), Sachs's 24,000 per cent for August 1985 (sa88_april of latamdebt_facts), the WEO's annual average. The two speeds of the Hungarian doubling, 'not even 11 hours' (mnb_record) and every 15 hours in the foreword (mnb_15h), are both given. The Library of Congress gives Menem's year of birth as 'probably 1930, possibly 1935' (loc_menemnote); the book writes 1930 and says so. Hanke and Krus's table of hyperinflations was not used: the site that hosts it refused the request, and its copies on other sites, including the table the Magyar Nemzeti Bank reproduces, were left aside.",
+  "sources": {
+    "ds21060_52": {
+      "url": "https://www.importlicensing.wto.org/sites/default/files/members/14/Decreto%20Supremo%20No.21060_29.08.1985.pdf",
+      "format": "pdf",
+      "sha256": "f668f8df117a6065e8e4ffcbe2338e1c82ed7eb84922439a0609f1fdbcc7d331",
+      "version": "Bolivia, Decreto Supremo No 21060 of 29 August 1985, the transcription that Bolivia filed with the World Trade Organization's import licensing site (45 pages, with the index of the Gaceta Oficial de Bolivia, año XXV, nos. 1430-1432, La Paz, September 1985; cited by PDF page)",
+      "retrieved": "2026-12-13"
+    },
+    "bo10_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/ch10.pdf",
+      "format": "pdf",
+      "sha256": "e6e9b64da488d8352c645a2185eb8eb24ecc3cd934f6f1f5b3b76c385680f6ed",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), chapter 10, 'Growth, the Elusive Goal: 1985-87' (printed page = PDF page + 414); the same file as latamdebt_facts",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "bo11_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/ch11.pdf",
+      "format": "pdf",
+      "sha256": "810c5277b0e67c1d4fbfc2f38ae0392bb910d45d8a9dad35b332a5a40d5606cf",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), chapter 11, 'Debt Denouement, 1987-89' (printed page = PDF page + 476); the same file as latamdebt_facts",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "tdw09_52": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2012/pdf/c9.pdf",
+      "format": "pdf",
+      "sha256": "ce92e2abbd8b74ca54db31203910bbc3efdecdbe3f3db904d8391f8a912c03b1",
+      "version": "James M. Boughton, Tearing Down Walls: The International Monetary Fund 1990-1999 (Washington, DC: International Monetary Fund, 2012), chapter 9, 'Five Fat Years: Recovery from the Debt Crisis, 1990-94' (printed page = PDF page + 408)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "ley23928_52": {
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-23928-328/texto",
+      "format": "html",
+      "sha256": "2235a93d9dc5a1a8ba62c8a2961a4ae2dae2d74a9bf8e359dd2f6fdde5b885b7",
+      "version": "Argentina, Ley 23.928, Convertibilidad del Austral, sanctioned 27 March 1991, the original text on the Ministry of Justice's site (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "lei9069_52": {
+      "url": "https://www2.camara.leg.br/legin/fed/lei/1995/lei-9069-29-junho-1995-372117-publicacaooriginal-1-pl.html",
+      "format": "html",
+      "sha256": "239288e9340c6a6c90c01caab83c5d4758d27513f1109b5d408694a4b73d7936",
+      "version": "Brazil, Lei no 9.069 of 29 June 1995 (the Plano Real), the original text on the Chamber of Deputies' site (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "kl1992_52": {
+      "url": "https://documents1.worldbank.org/curated/en/701181468331760038/pdf/770680JRN0WBRO0Box0377291B00PUBLIC0.pdf",
+      "format": "image",
+      "sha256": "53cee3b7ffaf4cb9f963e5a7cb08ce9bc53d95b1e46bafc11800b84a459734da",
+      "version": "Miguel A. Kiguel and Nissan Liviatan, 'When Do Heterodox Stabilization Programs Work? Lessons from Experience', The World Bank Research Observer 7(1), January 1992, pp. 35-57 (printed page = PDF page + 34), a scan whose text layer runs words together and misreads some letters, so its quotations are treated as read from the page images (format image): each is typed from the page and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the misreadings corrected before the comparison are listed in the notes",
+      "retrieved": "2026-12-13"
+    },
+    "ems1992_52": {
+      "url": "https://documents.worldbank.org/curated/en/231991468741361962/pdf/multi0page.pdf",
+      "format": "image",
+      "sha256": "421d323653d9a3c5e7c0086170e8c582dd8fd66cb2c067e30b6ab46c255a88b3",
+      "version": "William Easterly, Paolo Mauro and Klaus Schmidt-Hebbel, 'Money Demand and Seigniorage-Maximizing Inflation', Policy Research Working Papers WPS 1049, The World Bank, November 1992 (38 PDF pages; cited by PDF page), a scan whose text layer runs words together and garbles the symbols, so its quotations are treated as read from the page images (format image): each is typed from the page and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the corrections are listed in the notes",
+      "retrieved": "2026-12-13"
+    },
+    "gf1979_52": {
+      "url": "https://fraser.stlouisfed.org/files/docs/historical/frbrich/wp/frbrich_wp79-5.pdf",
+      "format": "image",
+      "sha256": "5d97f078034a2b01d14468a1fceec68a94395ee6dcb0f63001e4e5e8028f7c75",
+      "version": "Marvin Goodfriend, 'An Alternate Method of Estimating the Cagan Money Demand Function in Hyperinflation under Rational Expectations', Federal Reserve Bank of Richmond Working Paper 79-5, September 1979 (a scan on FRASER, 28 PDF pages, printed page = PDF page - 1); the text layer is unreadable, so every quotation was typed from the page image and the builder does not check it",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "boi1985_52": {
+      "url": "https://www.boi.org.il/media/dvspbz5g/pe_1.pdf",
+      "format": "image",
+      "sha256": "7a7d6fc838033e720ab37cd71e0f391565bb7ac9fbd04e7d79b8634e0cf30483",
+      "version": "Bank of Israel, Annual Report 1985, chapter I, 'The Economy: Developments and Policies' (18 pages, printed page = PDF page), a scan whose text layer swaps letters ('pirce' for 'price'), so its quotations are treated as read from the page images (format image): each is typed from the page and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the swaps corrected before the comparison are listed in the notes",
+      "retrieved": "2026-12-13"
+    },
+    "mnb2016_52": {
+      "url": "https://www.mnb.hu/letoltes/mnb-70-years-of-the-forint-road-from-hyperinflation-to-price-stability.pdf",
+      "format": "pdf",
+      "sha256": "bfb5026c9930a8e6716c9bf3a04c40d13b8e7ce15838d86470b370726a5bec5f",
+      "version": "Magyar Nemzeti Bank, 70 Years of the Forint: Road from Hyperinflation to Price Stability (Budapest, September 2016); chapter II, 'Post-war inflation and the introduction of the forint', by Zoltán Eperjesi, Zoltán Horváth and Kitti Vajda, and the foreword (printed page = PDF page - 2)",
+      "retrieved": "2026-12-13"
+    },
+    "koech2011": {
+      "url": "https://fraser.stlouisfed.org/files/docs/publications/frbdal_gmpi/frbdal_gmpiAR11.pdf",
+      "format": "pdf",
+      "sha256": "42d9741b8630ed0bc57724eaa72db09f4a4625a90fa1a70e14c094775a14b7c9",
+      "version": "J. Koech, 'Hyperinflation in Zimbabwe', Federal Reserve Bank of Dallas, Globalization and Monetary Policy Institute 2011 Annual Report (published February 2012), pp. 2-12; PDF of the whole report on FRASER (printed page = PDF page - 2); the same file as intro_facts",
+      "retrieved": "2026-10-14",
+      "user_agent": "curl/8.5.0"
+    },
+    "imf19189_52": {
+      "url": "https://www.imf.org/en/News/Articles/2019/05/31/pr19189-zimbabwe-imf-managing-director-approves-a-staff-monitored-program",
+      "format": "html",
+      "sha256": "f3dfd98f4c1b68c532e1a570e190897ec1866ca5c5357d4b2c8dab011ded86b7",
+      "version": "International Monetary Fund, Press Release No. 19/189, 'Zimbabwe: IMF Managing Director Approves a Staff-Monitored Program', May 31, 2019 (web page)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "imf19355_52": {
+      "url": "https://www.imf.org/en/News/Articles/2019/09/26/pr19355-zimbabwe-imf-staff-concludes-visit-art-consult-discuss-1st-rev-staff-mon-program",
+      "format": "html",
+      "sha256": "9f64b0d83948c2a8df06c46f3580c32071e310b85f384715ed3b1cdbb131c278",
+      "version": "International Monetary Fund, Press Release No. 19/355, on the staff visit to Zimbabwe, September 26, 2019 (web page)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "imfcopy_52": {
+      "url": "https://www.imf.org/en/About/copyright-and-terms",
+      "format": "html",
+      "sha256": "c1d932fb11f68f22c37e576486d5674e1a6edba729e8fae6f24355155dabf0b8",
+      "version": "International Monetary Fund, 'Copyright and Usage', with the special terms for statistical data (web page)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "wdimeta_52": {
+      "url": "https://api.worldbank.org/v2/sources/2/series/NY.GDP.DEFL.KD.ZG/metadata?format=json",
+      "format": "json",
+      "sha256": "3325c65dbce087438a5ed1d7a9936f51979abf03153718c9090313cc897d34a2",
+      "version": "World Bank, World Development Indicators API (v2), the metadata of NY.GDP.DEFL.KD.ZG",
+      "retrieved": "2026-12-13"
+    },
+    "wdicpimeta_52": {
+      "url": "https://api.worldbank.org/v2/sources/2/series/FP.CPI.TOTL.ZG/metadata?format=json",
+      "format": "json",
+      "sha256": "32934d850d21ee8d2bf8cc1225851faddfbbd0afd11b4c007cc8a22fcde114b6",
+      "version": "World Bank, World Development Indicators API (v2), the metadata of FP.CPI.TOTL.ZG",
+      "retrieved": "2026-12-13"
+    },
+    "ibgepda_52": {
+      "url": "https://www.ibge.gov.br/np_download/novoportal/documentos_institucionais/Plano_de_Dados_Abertos_IBGE_2018_2019.pdf",
+      "format": "pdf",
+      "sha256": "4c6e4cf3583c79944a9ee4f8405871f2cfc68adcd50829bbcbfcec8c48855b32",
+      "version": "Instituto Brasileiro de Geografia e Estatística, Plano de Dados Abertos 2018-2019 (cited by PDF page)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_pazestenssoro52": {
+      "url": "https://id.loc.gov/authorities/names/n85047739.madsrdf.json",
+      "format": "json",
+      "sha256": "b5cd1725d62f590bb87b4a2182244c0a62b08d8c24d5a04a7e2b1fbaa4a5e566",
+      "version": "Library of Congress Name Authority File, record n85047739 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_alfonsin52": {
+      "url": "https://id.loc.gov/authorities/names/n82002125.madsrdf.json",
+      "format": "json",
+      "sha256": "9b0d9df7937de25e09059d6b19976b5b214d285a4f126b8fb21545a856e99c91",
+      "version": "Library of Congress Name Authority File, record n82002125 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_menem52": {
+      "url": "https://id.loc.gov/authorities/names/n86125059.madsrdf.json",
+      "format": "json",
+      "sha256": "ecde8685bbf2fda01f2d6103c36612f6a63cc725206de4f17a671e26f72cfc7b",
+      "version": "Library of Congress Name Authority File, record n86125059 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_collor52": {
+      "url": "https://id.loc.gov/authorities/names/n81105791.madsrdf.json",
+      "format": "json",
+      "sha256": "d9bf28ab309e2ca038ae8fa124c80e444ff134a368bd643de8a0cf463d82950d",
+      "version": "Library of Congress Name Authority File, record n81105791 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_cavallo52": {
+      "url": "https://id.loc.gov/authorities/names/n82156852.madsrdf.json",
+      "format": "json",
+      "sha256": "082f264de12246d25a890f6f1b5c86b4a003da2d12346ff439187fd5fe92e360",
+      "version": "Library of Congress Name Authority File, record n82156852 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_cardoso52": {
+      "url": "https://id.loc.gov/authorities/names/n79055584.madsrdf.json",
+      "format": "json",
+      "sha256": "f36c729e409dc438ae4aa9d8dd4676f9958f34394fa7e3aba562ad9133623f8e",
+      "version": "Library of Congress Name Authority File, record n79055584 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    }
+  }
+}
