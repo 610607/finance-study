@@ -229,7 +229,7 @@ def read_text(rid: str, text: str) -> list[float]:
 MISPRINTS = [("fd_interest", "1978Œ80", "'1978Œ80' for '1978–80'"),
              ("bo_825", "$8!/4", "'$8!/4' for '$8¼'"),
              ("bo_phone", "Volcker,20", "'Volcker,20' for 'Volcker,'")]
-N_QUOTED = 169
+N_QUOTED = 170
 IMAGES = ("da1984_51", "sachs1985_51", "sachs1986_51", "br1988_51", "sachs1988_51")
 
 
@@ -585,7 +585,7 @@ def guide(F, Y, Q):
     assert f"\\guidequestion{{{GUIDE}}}" in t and GUIDE == PREV
     assert chapter("ch50_budget").rstrip().endswith(PREV)                      # 第 50 章交来的问题
     assert "\\guideprereq{\\chref{ch:oil}\\enspace\\nameref{ch:oil}；\\chref{ch:credibility}\\enspace" \
-           "\\nameref{ch:credibility}}" in t
+           "\\nameref{ch:credibility}；\\chref{ch:budget}\\enspace\\nameref{ch:budget}}" in t   # 式 51.1 照第 50 章
     said("追踪石油美元回流、浮动利率银团贷款与 1982 年墨西哥危机", F["fd_aug12"][1])
     has("da85_title", "GOOD-BYE FINANCIAL REPRESSION")
     said("分析智利“芝加哥小子”改革与 1982 年的金融崩溃（Díaz-Alejandro 1985）", F["bo_aug5"][1], F["da85_journal"][1])
@@ -654,7 +654,7 @@ def world(F, Y, Q):
     said("到 1978 年底，美国的八家货币中心银行对拉美的贷款约 360 亿美元，平均约相当于它们资本与准备金的 208\\%", M[0], M[1] * 1e9,
          M[4])
     has("fd_burns", "Columbia University", "April 12")
-    said("1977 年 4 月 12 日在哥伦比亚大学说", F["fd_burns"][0], month("fd_burns", "April"), F["fd_burns"][1])
+    said("1977 年 4 月 12 日在哥伦比亚大学讲话", F["fd_burns"][0], month("fd_burns", "April"), F["fd_burns"][1])
     has("fd_burns_q", "forced to borrow heavily", "more generously than is prudent")
     has("fd_seidman", "economic counselor to President Ford")
     has("fd_patriotic", "patriotic duty", "Administration, including me")
@@ -662,18 +662,22 @@ def world(F, Y, Q):
     said("1979 年，货币监理署对限制银行向单一借款人放款数额的法律作了新的解释", F["fd_occ"][0])
     said("几乎所有货币中心银行都会违反 10\\% 的上限", F["fd_occ10"][0])
     has("bo_wriston", "most quotable example")
-    said("Boughton 说这是 1980 年代初流行看法里最常被引的一句", F["bo_wriston"][0])
+    said("Boughton 说这是 1980 年代初流行看法里最出名的一句", F["bo_wriston"][0])
     has("bo_profitable", "highly profitable", "inadequately assessed")
     said("到 1970 年代末，发展中国家能在扩张很快的国际私人信贷市场上自由借钱", F["bo_negative"][0])
     has("bo_negative", "negative in real terms")
     neg = [y for y in range(1971, 1983) if real_rate()[y] < 0]
     assert neg == [1975, 1977], neg
     said("六个月期欧洲美元存款利率 1975 年与 1977 年是负的（本书的计算）", *neg)
+    rr = real_rate()
+    assert rr.loc[1981:1984].min() > 6 and rr.loc[1985] < 6, rr.loc[1981:1986]
+    said("按美国的消费物价扣除通胀，它 1981—1984 年每年都在 6\\% 以上（本书的计算）", 1981, 1984, 6)
     said("\\chref{ch:development}说，巴西与墨西哥在进口替代的年代里增长并不慢，账到 1980 年以后才来",
          int(re.search(r"账在后来才来，(\d{4}) 年以后", chapter("ch41_development")).group(1)))
     said("1985 年比较拉美与东亚时说", year_of("sachs1985_51"))
     has("sa85_tradables", "export industries")
-    has("sa85_flight", "Argentina, Mexico, and Venezuela")
+    has("sa85_flight", "Argentina, Mexico, and Venezuela", "overvalued exchange rates", "encouraged capital flight")
+    say("他说，拉美高估的汇率又鼓励了资本外逃")
 
 
 def arithmetic_section(F, Y, Q):
@@ -689,8 +693,8 @@ def arithmetic_section(F, Y, Q):
     R = rates()["eurodollar6m_pct"]
     g = {cc: 100 * ((arc(BX, cc, 1980) / arc(BX, cc, 1976)) ** (1 / 4) - 1) for cc in ("ARG", "BRA", "CHL")}
     assert min(g.values()) > R.loc[1977:1980].max()                              # every year's rate, not only the mean
-    said("1977—1980 年，六个月期欧洲美元存款利率平均约 10.3\\%，阿根廷、巴西与智利以美元计的出口每年平均增长 24.3\\%、19.8\\% 与 "
-         "26.8\\%", 1977, 1980, R.loc[1977:1980].mean(), g["ARG"], g["BRA"], g["CHL"])
+    said("1977—1980 年，六个月期欧洲美元存款利率平均约 10.3\\%（本书的计算）", 1977, 1980, R.loc[1977:1980].mean())
+    said("同一时期，阿根廷、巴西与智利以美元计的出口每年平均增长 24.3\\%、19.8\\% 与 26.8\\%", g["ARG"], g["BRA"], g["CHL"])
     assert all(arc(BX, cc, 1982) < arc(BX, cc, 1981) for cc in ("ARG", "BRA", "CHL"))
     said("1980 年代初，世界衰退，商品价格下跌，美元升值，$x$ 掉了下来，1982 年这三国的出口都下降了", F["fd_fed"][0], 1982)
     said("与 1999 年 4 月版的世界发展指标数据库存档（偿债率）", 1999, 4)
@@ -733,8 +737,13 @@ def example_brazil(F, Y, Q):
     A, Fm = F["sa86_arith"], F["sa86_formula"]
     assert [Fm[0], Fm[1], Fm[2]] == [S["debt"], S["r"], S["g"]] == [F["sa86_60"][0] / 100, A[1] / 100, A[0] / 100]
     assert np.isclose(S["debt"] * (S["r"] - S["g"]) * 100, Fm[3]) and Fm[3] == F["sa86_attainable"][0]
-    said("外债约占 GNP 的 60\\%。设正常时期的趋势增长率是每年 4\\%，含手续费与利差的实际利率是 8\\%，要让债务与 GNP 之比不变，"
-         "每年要向外国净转移 0.60 乘以 0.08 减 0.04，即 GNP 的 2.4\\%", F["sa86_60"][0], A[0], A[1], *Fm)
+    said("外债约占 GNP 的 60\\%。设正常时期的趋势增长率是每年 4\\%，含手续费与利差的实际利率是 8\\%", F["sa86_60"][0], A[0], A[1])
+    said("要让债务与 GNP 之比不变，每年要向外国净转移的资源是债务率乘以利率与增长率之差，即 60\\% 乘以 4 个百分点，等于 GNP 的 2.4\\%",
+         100 * Fm[0], 100 * (Fm[1] - Fm[2]), Fm[3])
+    # Sachs drops the 1 + g of Ch 50's s* = (r - g)/(1 + g) b; with it the transfer is 2.3 %
+    s_star = 100 * S["debt"] * (S["r"] - S["g"]) / (1 + S["g"])
+    assert round(s_star, 1) == 2.3 and round(s_star, 1) < Fm[3]
+    said("这是略去分母 $1+g$ 的近似，照\\chref{ch:budget}的 $s^{*}$ 算是 2.3\\%", 1, s_star)
     assert np.isclose(S["debt"] * S["r"] * 100, F["sa86_48"][0])
     said("就要转移全部利息，即 GNP 的 4.8\\%", F["sa86_48"][0])
     has("sa86_painful", "far more painful", "per capita consumption")
@@ -765,7 +774,8 @@ def y1982(F, Y, Q):
     say("商品价格八年里第二次下跌")
     said("对墨西哥这样的产油国，1982 年油价大跌", F["fd_oil"][0])
     has("fd_oil2", "lower oil prices")
-    said("它还说，1979—1982 年流向发展中国家的新银行贷款", *F["fd_newloans"])
+    has("fd_scholars", "Many scholars")
+    said("许多学者还指出，1979—1982 年流向发展中国家的新银行贷款", *F["fd_newloans"])
     tds = {cc: arc(TDS, cc, 1982) for cc in ("BRA", "CHL", "MEX", "ARG", "KOR")}
     said("1982 年，巴西是 81.8\\%，智利 71.3\\%，墨西哥 51.0\\%，阿根廷 50.0\\%，韩国 22.8\\%", 1982, *tds.values())
     assert list(tds) == sorted(tds, key=lambda c: -tds[c])                         # in descending order
@@ -799,19 +809,26 @@ def y1982(F, Y, Q):
     said("商品出口 210 亿美元，公共部门外债的计划偿债额 160 亿美元", F["bo_21bn"][0] * 1e9, F["bo_21bn"][1] * 1e9)
     said("出口收入 180 亿美元，计划偿债额 150 亿美元以上", F["bo_brazil"][1] * 1e9, F["bo_brazil"][2] * 1e9)
     has("bo_brazil", "not a shortage of real resources")
-    said("Eichengreen 与 Kenen 1994 年说", F["bo_ek_year"][0])
+    said("Eichengreen 与 Kenen 1994 年把含义概括为", F["bo_ek_year"][0])
+    has("bo_ek_year", "summarized the implications")
     has("bo_ek", "debt-reducing strategy", "debt-raising strategy")
     has("bo_ambiguity", "ambiguity of the distinction")
     said("这样算，1980 年代没有一个拉美重债国面临偿付能力危机", F["bo_strict"][0])
     has("bo_notfeasible", "not feasible within the available time horizon")
+    has("bo_premise", "inaccurately formulated", "underlying premise is still valid", "political feasibility")
+    has("bo_premise2", "real economic costs of the increased indebtedness", "first few years")
+    say("他也承认，说这是偿付能力危机的批评，提法虽然不准，背后的前提仍然成立")
+    say("所需调整在政治上能不能做到，危机头几年追加的贷款使债务增加的实际代价有多大")
     said("Cline 1983 年就指出", F["bo_cline"][0])
 
 
 def chile(F, Y, Q):
     said("\\begin{case}{智利 · 1979—1983 · “芝加哥小子”与银行崩溃}", F["bo_jun29"][0], F["da85_takeover"][0])
     C = F["bo_coup"]
-    said("1973 年 9 月 11 日政变上台以后", C[1], month("bo_coup", "September"), C[0])
-    has("bo_chicago", "University of Chicago")
+    said("1973 年 9 月 11 日，皮诺切特", C[1], month("bo_coup", "September"), C[0])
+    has("bo_coup", "violent overthrow", "democratically elected")
+    has("bo_chicago", "University of Chicago", "Catholic University in Santiago", "were not imported")
+    said("1970 年代中期起，经济政策交给了一批智利经济学家", F["bo_chicago"][0])
     has("da85_osorno", "Banco Osorno")
     said("1985 年说，1977 年一家重要的银行，奥索尔诺银行", year_of("da1985_51"), F["da85_osorno"][0])
     has("da85_insured", "fully insured")
@@ -833,8 +850,10 @@ def chile(F, Y, Q):
     has("bo_jun13", "Sunday evening, June 13")
     assert day(A[1], month("bo_jun13", "June"), J[0]) == "Sunday"
     assert (dt.date(int(A[1]), 8, int(A[0])) - dt.date(int(A[1]), 6, int(J[0]) + 1)).days == A[2]   # 52 days
-    said("1982 年 6 月 13 日星期日，比索贬值到每美元 46 比索；8 月 5 日，外汇储备急降，失业率升到 20\\%", A[1],
-         month("bo_jun13", "June"), J[0], J[1], month("bo_aug5", "August"), A[0], F["bo_float"][0])
+    said("1982 年 6 月 13 日星期日，比索贬值到每美元 46 比索", A[1], month("bo_jun13", "June"), J[0], J[1])
+    has("bo_aug5", "crawling peg", "after its initiation")                       # 此后改回爬行钉住
+    say("此后改回爬行钉住")
+    said("8 月 5 日，外汇储备急降，失业率升到 20\\%", month("bo_aug5", "August"), A[0], F["bo_float"][0])
     E = F["da85_7480"]
     said("到 1983 年 1 月，官方汇率已在每美元 74—80 比索之间", E[3], month("da85_7480", "January"), E[1], E[2])
     said("1982 年实际 GNP 下降约 14\\%", F["da85_14gnp"][1], F["da85_14gnp"][0])
@@ -851,6 +870,9 @@ def chile(F, Y, Q):
     g82, g83 = wdi(GROWTH, "CHL", 1982), wdi(GROWTH, "CHL", 1983)
     assert g82 < 0 and g83 < 0
     said("智利的 GDP 1982 年下降 11.5\\%，1983 年又降 4.9\\%", 1982, g82, 1983, g83)
+    assert -g82 < F["da85_14gnp"][0], (g82, F["da85_14gnp"])            # the GDP fell less than the GNP
+    said("1982 年的降幅比上面迪亚斯—亚历杭德罗说的 GNP 小", 1982)
+    say("GNP 要从 GDP 里减去付给国外的利息等净要素支出，那一年利息正重（本书的解读）")
     has("bo_fiscal", "sustainable fiscal and monetary policies", "weak banking system")
 
 
@@ -860,8 +882,8 @@ def lost(F, Y, Q):
     said("这些变化的幅度远远超出 1982 年任何人的预见", F["bo_foresaw"][0])
     P = F["bo_forecast"]
     has("bo_forecast", "zero growth in 1983")
-    said("1982 年底基金组织人员的预测是，墨西哥 1983 年零增长，1984 年增长 3\\%，1985 年 6\\%；三年实际只增长了 2\\%，预测是 9\\%",
-         P[0], P[1], P[3], P[2], P[5], P[4], F["bo_mexico2"][0], F["bo_mexico2"][1])
+    said("1982 年底基金组织人员的预测是，墨西哥 1983 年零增长，1984 年增长 3\\%，1985 年 6\\%", P[0], P[1], P[3], P[2], P[5], P[4])
+    said("三年实际只增长了 2\\%，预测是 9\\%", F["bo_mexico2"][0], F["bo_mexico2"][1])
     assert 0 + P[2] + P[4] == F["bo_mexico2"][1]                                    # 0 + 3 + 6 = 9
     assert "constant 2015 US$" in data_meta(WDI)["definitions"][GDPPC]
     said("(a) 按 2015 年不变美元计的人均 GDP，1980 年为 100", 2015, 1980, 100)
@@ -874,9 +896,14 @@ def lost(F, Y, Q):
          ix["KOR"])
     kor = [wdi(GCF, "KOR", y) for y in range(1980, 1990)]
     assert min(kor) > 30
-    said("墨西哥从 1981 年的 25.9\\% 降到 1983 年的 19.8\\%，阿根廷从 1980 年的 25.3\\% 降到 1985 年的 17.6\\%，韩国在 1980 年代一直在"
-         "三成以上", 1981, wdi(GCF, "MEX", 1981), 1983, wdi(GCF, "MEX", 1983), 1980, wdi(GCF, "ARG", 1980), 1985,
-         wdi(GCF, "ARG", 1985), 1980)
+    said("墨西哥从 1981 年的 25.9\\% 降到 1983 年的 19.8\\%，阿根廷从 1980 年的 25.3\\% 降到 1985 年的 17.6\\%", 1981,
+         wdi(GCF, "MEX", 1981), 1983, wdi(GCF, "MEX", 1983), 1980, wdi(GCF, "ARG", 1980), 1985, wdi(GCF, "ARG", 1985))
+    said("韩国在 1980 年代一直在三成以上", 1980)
+    # Ch 48 names this chapter for Argentina's debt: the archive's stock at the end of 1990 against 1981
+    arg = arc(DOD, "ARG", 1990) / arc(DOD, "ARG", 1981) - 1
+    assert 0.7 < arg < 0.8                                                          # 七成多
+    said("按世界银行的存档，\\chref{ch:ratex}讲过的阿根廷外债，1990 年底是 622.3 亿美元，比 1981 年底多七成多", 1990,
+         arc(DOD, "ARG", 1990), 1981)
     said("萨克斯 1986 年解释了投资为什么起不来", year_of("sachs1986_51"))
     has("sa86_overhang", "beyond its direct budgetary burden")
     has("sa86_citibank", "Citibank")
@@ -889,8 +916,9 @@ def lost(F, Y, Q):
          F["bo_6bn"][0], F["bo_20bn"][0] * 1e9)
     has("bo_mulford", "summer of 1985")
     has("bo_mulford_role", "Assistant Secretary for International Affairs")
-    said("这个数是德拉罗西埃 1985 年夏天向财政部主管国际事务的助理部长提出的，银行对这 15 个国家的贷款只增加不到 3\\%",
-         F["bo_mulford"][0], F["bo_3pc"][0], F["bo_3pc"][1])
+    said("这个数是德拉罗西埃 1985 年夏天向财政部主管国际事务的助理部长提出的", F["bo_mulford"][0])
+    has("bo_3pc", "If the goal could be achieved")
+    said("目标即使达到，银行对 15 个重债国的贷款也只增加不到 3\\%", F["bo_3pc"][0], F["bo_3pc"][1])
     # the box of Korea and Brazil (Sachs's Table 4: Latin America Argentina, Brazil, ...; East Asia Indonesia, Korea, ...)
     T = F["sa85_t4_title"]
     has("sa85_t4_heads", "Cumulative current account deficit, 1970-80 (percentage of 1981 GDP)", "Debt-GDP ratio, 1981",
@@ -942,7 +970,8 @@ def brady(F, Y, Q):
     said("国家每年能付的数在 0 到 100 之间均匀分布", 0, TOP)
     said("圆点是面值 80 与回购一半后的 40", BUY["D"], BUY["after"])
     assert BUY["after"] == BUY["D"] / 2
-    said("1988 年说，债务国用市场价格回购自己的债", year_of("br1988_51"))
+    said("1988 年指出了回购里的一个陷阱", year_of("br1988_51"))
+    say("债务国用市场价格回购自己的债，付的是债务的平均价值，减掉的却是边际价值，而后者小于前者")
     has("br_average", "average value of debt")
     Bo = F["br_bolivia"]
     has("br_donated", "donated funds")
@@ -953,19 +982,26 @@ def brady(F, Y, Q):
     has("br_sept1986", "September 1986")
     assert np.isclose(C6[1] * C6[0] / 100, C6[2]) and np.isclose(C11[1] * C11[2] / 100, C11[3], atol=0.05)
     assert C11[1] == Bo[4] - Bo[2] and C6[1] == Bo[4]
-    said("1986 年 9 月回购开始讨论的时候，它的债卖每美元 6 美分，6.70 亿美元的市值是 4020 万美元；回购以后，剩下的 3.62 亿美元卖 11 "
-         "美分，市值 3980 万美元", F["br_sept1986"][0], month("br_sept1986", "September"), C6[0], C6[1] * 1e6, C6[2] * 1e6,
-         C11[1] * 1e6, C11[2], C11[3] * 1e6)
+    said("1986 年 9 月回购开始讨论的时候，它的债卖每美元 6 美分，6.70 亿美元的市值是 4020 万美元", F["br_sept1986"][0],
+         month("br_sept1986", "September"), C6[0], C6[1] * 1e6, C6[2] * 1e6)
+    said("回购以后，剩下的 3.62 亿美元卖 11 美分，市值 3980 万美元", C11[1] * 1e6, C11[2], C11[3] * 1e6)
     M = F["br_12pc"]
     assert np.isclose((C6[2] - C11[3]) * 1e6, M[0]) and np.isclose(100 * M[0] / (M[2] * 1e6), M[1], atol=0.05)
     assert round(100 * (C6[2] - C11[3]) / C6[2]) == F["br_halved"][0]
     said("面值几乎减半，市值只减了 1\\%，40 万美元的边际减债只是回购花费的 1.2\\%", F["br_halved"][0], M[0], M[1])
+    has("br_thin", "thinness of the Bolivian debt market")
+    say("他们也提醒，玻利维亚债务的市场很薄，这个算法要打些折扣")
     has("br_natural", "would go up after the repurchase")
+    has("br_else", "something else", "severe hyperinflation in early 1986", "six-year slump")
+    B = F["br_else"]
+    assert B[-2:] == [1986, 1987], B
+    said("他们也承认，债价上涨可能另有原因，比如玻利维亚 1986 年初结束了严重的恶性通胀，经济在六年的衰退以后于 1987 年恢复增长",
+         B[-2], B[-1])
     has("br_post", "post-repurchase price")
     # ex:latamdebt-buyback
     D, X = BUY["D"], BUY["D"] - BUY["after"]
     b = buyback(D, X)
-    said("国家能付的数 $Y$ 在 0 到 100 之间均匀分布，债务面值为 $D$ 时，债权人预期收回 $v(D)=E[\\min(D,Y)]=D-D^{2}/200$"
+    said("国家能付的数 $Y$ 在 0 到 100 之间均匀分布，债务面值为 $D$ 时，债权人预期收回 $v(D)=\\E[\\min(D,Y)]=D-D^{2}/200$"
          "（$D\\le100$）", 0, TOP, 2 * TOP, TOP)
     said("（1）$D=80$ 时", D)
     said("（2）国家用自己的储备按市场价格买回 40", X)
@@ -976,7 +1012,10 @@ def brady(F, Y, Q):
     said("（3）债权人原来预期收回 48，现在拿到 32 的现金，剩下的债还值 32，合计 64，多得 16；国家的预期偿付从 48 降到 32，少付 16，却先付了 "
          "32 的现金，净亏 16", b["before"], b["cash"], b["after"], b["cash"] + b["after"], b["creditors"], b["before"],
          b["after"], b["before"] - b["after"], b["cash"], b["country"])
-    said("储备若本来就拿不走，这 32 就是白送的", b["cash"])
+    said("此时的边际价值是 $v'(40)=1-40/100=0.6$", D - X, 1, D - X, TOP, marginal(D - X))
+    assert np.isclose(b["cash"], 2 * (b["before"] - b["after"])) and np.isclose(b["creditors"], b["cash"] / 2)
+    said("这 32 的现金只换回 16 的减债", b["cash"], b["before"] - b["after"])
+    say("另一半等于白送给了债权人")
     # Brady
     Bd = F["bd_date"]
     has("bd_date", "Friday")
@@ -997,8 +1036,8 @@ def brady(F, Y, Q):
     G = F["fd_191"]
     assert np.isclose(G[3] * G[2] / 100, G[4], atol=0.5)
     has("fd_cline", "William R. Cline")
-    said("1989—1994 年的布雷迪协议，私人贷款人减免的债务约为 1910 亿美元未偿贷款的 32\\%，即约 610 亿美元，涉及 18 个国家", G[0],
-         G[1], G[3] * 1e9, G[2], G[4] * 1e9, G[5])
+    said("1989—1994 年的布雷迪协议，私人贷款人减免的债务约为 1910 亿美元未偿贷款的 32\\%", G[0], G[1], G[3] * 1e9, G[2])
+    said("这约是 610 亿美元，涉及 18 个国家", G[4] * 1e9, G[5])
     has("fd_shareholders", "shareholders of lending banks")
     has("fd_nofail", "no money-center bank failed")
     # the deeper box
@@ -1021,6 +1060,8 @@ def debate(F, Y, Q):
     said("变成了 1930 年代初以来前所未有的发展危机", F["da84_crisis"][0])
     has("da84_crisis", "breakdown of")
     has("kr84_head", "Paul R. Krugman")
+    has("kr84_pale", "A major theme of this paper is the argument that")
+    say("他说，论文的一个主要论点是，债务国的过错")
     said("债务国的过错比起 1979—1982 年的外部冲击是小巫见大巫", F["kr84_pale"][0], 1900 + F["kr84_pale"][1])
     has("kr84_tornado", "tornado", "Dorothy")
     has("kr84_tough", "Tough-minded Brazil and Chile", "spendthrift Mexico and wacko Argentina")
@@ -1090,6 +1131,13 @@ def deeper(F, Y, Q):
     said("巴西 1981 年的比率按存档算是 302.5\\%（\\exref{ex:latamdebt-brazil}用四舍五入以后的数，算出 302.6\\%），萨克斯的表是 "
          "298.7\\%", 1981, 100 * E["d"], 100 * E["dp"], F["sa85_t4_la_dx"][1])
     assert round(100 * E["d"], 1) != round(100 * E["dp"], 1)                    # the two differ in the last digit
+    K = brazil()["kor82"]
+    said("韩国差得多，存档的比率是 124.1\\%，萨克斯的表是 76.6\\%", 100 * K["d"], F["sa85_t4_as_dx"][1])
+    sachs_ratio = F["sa85_t4_as_dx"][1] / F["sa85_t4_la_dx"][1]                    # Korea against Brazil, Sachs
+    arc_ratio = K["d"] / E["d"]                                                     # the same, the archive
+    assert 0.23 < sachs_ratio < 0.27 and 0.37 < arc_ratio < 0.43                  # 约四分之一，约五分之二
+    say("按萨克斯是巴西的约四分之一，按存档约五分之二（本书的计算）",
+        "韩国的负担只有巴西的约四分之一（本书的计算）。换成世界银行的存档，这个比例约是五分之二（本书的计算）")
     m = re.search(r"外债从 (\d{4}) 年的 ([\d.]+) 亿美元增加到 (\d{4}) 年的 ([\d.]+) 亿美元", chapter("ch48_ratex"))
     for y, v in ((int(m.group(1)), float(m.group(2))), (int(m.group(3)), float(m.group(4)))):
         assert 0.003 < abs(arc(DOD, "ARG", y) / 1e8 / v - 1) < 0.03, y                 # 略有出入
@@ -1108,6 +1156,11 @@ def legacy(F, Y, Q):
     said("腓力二世的债权人 1575 年平均收回 62\\%，1596 年收回 80\\%", 1575, 62, 1596, 80)        # EVENTS
     assert 30 <= F["fd_191"][2] < 35
     say("布雷迪计划减免了约三成")
+    B = F["br_bolivia"]
+    cents = 100 * B[0] / B[2]                                                       # $34 million for $308 million
+    assert round(cents) == F["br_11cents"][2]                                       # the post-repurchase price
+    assert 0.85 < 1 - B[0] / B[2] < 0.9                                             # 近九成
+    said("玻利维亚 1988 年回购的那部分，每美元只付约 11 美分，等于减了近九成", B[1], cents)
     has("bd_barrier", "substantial barrier to debt reduction")
     has("fd_reserves", "did not require that large reserves be set aside")
     has("fd_double", "more than dou")
@@ -1118,7 +1171,8 @@ def takeaways(F, Y, Q):
     # the takeaway repeats the key equation without its surplus n*
     assert "d_{t+1}=\\frac{1+i}{1+x}d_t-n_t" in EQ_DYN.replace("\\,", "")
     said("美元外债的动态是 $d_{t+1}=\\frac{1+i}{1+x}d_t-n_t$", 1, 1)
-    said("分母是美元出口；1970 年代末 $i<x$，债务按出口算会自己变轻，1980 年代初 $i$ 升", F["fd_fed2"][0], F["fd_fed"][0])
+    said("分母是美元出口；1970 年代末 $i<x$，没有不含利息的赤字，债务按出口算就会自己变轻，1980 年代初 $i$ 升", F["fd_fed2"][0],
+         F["fd_fed"][0])
     said("1982 年又遇上美元升值、商品与石油价格下跌", F["fd_aug12"][1])
     assert index80("KOR", 1990) > 200 and index80("BRA", 1990) < 100
     said("1990 年的人均收入是 1980 年的两倍多，巴西还低于 1980 年", 1990, 1980, 1980)
@@ -1139,6 +1193,8 @@ def selfcheck(F, Y, Q):
     said("\\item $0.60\\times(0.06-0.04)=1.2\\%$ 的 GNP", S["debt"], S["r2"], S["g"], 100 * S["debt"] * (S["r2"] - S["g"]))
     D = BUY["self"]
     said("\\item $v(60)=60-3600/200=42$，价格 0.70，边际价值 0.4", D, D, D ** 2, 2 * TOP, value(D), value(D) / D, marginal(D))
+    said("迪亚斯—亚历杭德罗与萨克斯怎样解释 1982 年以后拉美的危机？韩国的对照更支持哪一方？", F["fd_aug12"][1])
+    say("韩国受的冲击不小，却没有重新安排债务，更支持萨克斯一方（本书的解读）")
 
 
 def ending(F, Y, Q):
@@ -1498,7 +1554,7 @@ def counts() -> None:
         assert main_.count(words) >= k, (words, main_.count(words))
     # sentences: one semicolon at most
     for s in re.split(r"(?<=[。？！])|\n", re.sub(r"“[^”]*”", "“”", main_)):
-        assert s.count("；") <= 1, s
+        assert s.count("；") <= 1 or s.startswith("\\guideprereq{"), s          # the list of chapters is no sentence
     # the boxes the editor asks for
     assert t.count("\\begin{compare}") == 2 and t.count("\\begin{case}") == 1 and t.count("\\begin{pitfall}") == 0
     assert t.count("\\begin{deeper}[史料说明]") == 1 and t.count("\\begin{deeper}") == 2

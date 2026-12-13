@@ -593,3 +593,31 @@ of 1981–1983 as the case; two debates (crowding out; whether tight money can w
   (STYLE §12.6).
 - Seigniorage is what new base money buys, a real resource, not the new money itself.
 - Explain a currency at its first use in the chapter (里拉), even if earlier chapters have used it.
+
+## 第 51 章 `ch:latamdebt` 拉美债务危机与“失去的十年” (`zh/ch51_latamdebt.tex`)
+
+Written by the editor in the same project thread as Chapters 49 and 50, begun while Chapter 50 was in review (the
+author, 2026-12-13: “审稿同时开始下一章”“在同一个thread”“之后都这样错开做”); the research record is
+`docs/agent_prompts/ch51_research.md`. A history chapter with one model: Silva Herzog's Thursday of 12 August 1982
+as the opening; Chapter 50's equation with dollar exports as the denominator (`eq:latamdebt-dynamics`), Brazil and
+Korea from the World Bank archive of April 1999; Mexico and concerted lending, liquidity against solvency, Chile's
+banks as the case; the lost decade with Korea as the contrast; the overhang, Bulow and Rogoff's buyback (a teaching
+model) and the Brady plan; two debates (external shocks or policy; whether the Fund helped the banks). Hands Chapter
+52 its question with Bolivia's hyperinflation of 1984.
+
+### Carried over from the editor's round on Chapter 51
+
+- A quotation row must carry what the sentence frames it as: “他把论文的主旨概括为” needs Krugman's “A major theme of
+  this paper is…”, “许多学者还指出” needs the FDIC's “Many scholars point to…”. Lengthen the row (or add one) rather
+  than keep a frame the quotation does not show; then the check `has()` the framing words.
+- Give a source's own qualifications of its result beside the result: Bulow and Rogoff's thin market and their
+  “something else” (Bolivia's stabilization), Boughton's concession that the critics' premise is valid (STYLE §12.1).
+- When a scan's text layer misreads a word inside a quotation (“LatinAmnerica”), read the quotation on the image and
+  give the page as a string that says so; do not copy the misreading and do not call it a misprint of the source.
+- Two declines of the same year from two sources (Chile 1982: GNP −14% against GDP −11.5%) are reconciled in a clause
+  where the second appears, not only in the 史料说明.
+- A panel title that names a period must hold for all of it: “1981 年以后实际利率在 6% 以上” failed in 1985; the
+  title now names 1981–84 and the check asserts 1985 is below.
+- Every number a figure labels is in the text (the marginal value 0.6 at $D=40$ is now in the example).
+- Review fixes lengthen paragraphs: rerun `tools/readability.py` after applying them and split what went over target
+  at a turn of the story, each part keeping its own `% 据:` line (STYLE §12.5).

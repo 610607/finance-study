@@ -111,7 +111,7 @@ def latamdebt_rates():
     a1.set_xticks(range(1971, 1993, 5))
     a1.set_ylim(-4, 19)
     a1.set_ylabel("%")
-    _title(a1, T("(a) 1981 年以后，实际利率升到 6% 以上", "(a) From 1981 the real rate is above 6%"))
+    _title(a1, T("(a) 1981—1984 年，实际利率都在 6% 以上", "(a) 1981–84: the real rate above 6%"))
 
     _grid(a2, "y")
     t = np.arange(C.TDS_FROM, 1991)
