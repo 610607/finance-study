@@ -1,4 +1,5 @@
-% 第 52 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 52 章”，写法见 docs/STYLE.md。
+% 第 52 章。数字与教学模型：checks/check_ch52.py；图：figsrc/fig_ch52.py。
+% 史料：hyper_facts（取数脚本 data/fetch/hyper52.py），另用 weimar_facts 与 intro_facts 里萨金特、Fischer 等人与 Koech 的行；数据：hyper_weo、hyper_wdi 与 hyper_ipca（同一脚本）。
 \chapter{恶性通胀怎样开始、怎样结束}\label{ch:hyperinflation}
 
 \begin{chapterguide}
@@ -12,4 +13,295 @@
 \guideprereq{\chref{ch:weimar}\enspace\nameref{ch:weimar}；\chref{ch:budget}\enspace\nameref{ch:budget}；\chref{ch:ratex}\enspace\nameref{ch:ratex}}
 \end{chapterguide}
 
-\chapterstub
+1985 年 8 月 29 日，玻利维亚总统帕斯·埃斯登索罗（Víctor Paz Estenssoro，1907—2001）在拉巴斯的政府宫签署了第 21060 号最高法令\cite{ds21060,loc52}。法令的前言写道，通胀最主要的原因，是公共部门持续扩大的财政赤字\cite{ds21060}。它说，这个赤字用正常的财政收入填不上，只好向国内借债，这样的借债不但不合法，在眼下的恶性通胀里也难以为继\cite{ds21060}。第 1 条规定，比索对美元实行单一、真实而灵活的汇率，比索是玻利维亚的货币\cite{ds21060}。第 2 条说，官方汇率就是中央银行在拉巴斯公开出售外汇的加权平均价\cite{ds21060}。第 75 条让国家石油公司每半个月调整一次国内油价，辛烷值 82 到 85 的汽油，每升零售价按 30 美分折成比索\cite{ds21060}。
+% 据: ds_sign, ds_president, ds_considerando, ds_considerando2, ds_art1, ds_art2, ds_art75, loc_paz
+
+Boughton 为国际货币基金组织写的官方史记下了这时的局面\cite{boughton2001}。通胀从 1982 年每年将近 300\% 升到 1984 年的 2,000\% 以上，在新政府推出新政策以前的 12 个月里达到 23,500\%\cite{boughton2001}。三年里，人均 GDP 从 570 美元降到 470 美元，以美元计的商品出口跌了 20\%\cite{boughton2001}。公共部门的外债从 GDP 的 39\% 升到 133\%，这期间并没有新借外债\cite{boughton2001}。一年多来，玻利维亚没有向商业银行付过利息\cite{boughton2001}。
+% 据: bo_aug29, bo_23500, bo_shambles, bo_debt133, bo_nointerest
+
+按基金组织《世界经济展望》的数据库，玻利维亚的消费物价 1985 年平均上涨 11,749.6\%，1986 年 273.3\%，1987 年只有 14.6\%\cite{weo2026}。可是 Kiguel 与 Liviatan 提醒，一个稳定计划能不能成功，一开始总是难以预料\cite{kiguel1992}。玻利维亚这次成功以前，几次失败的稳定努力与它并没有太大的不同；它自己到这年年底也遭遇了严重的反复，恶性通胀短暂重现\cite{kiguel1992}。阿根廷与巴西在同一个十年里试了一次又一次，到 1989—1990 年还是陷进了恶性通胀\cite{kiguel1992}。为什么有的国家一夜之间止住了恶性通胀，有的却反复失败？
+% 据: kl_predict, kl_bolivia, kl_bolivia2, kl_argbra
+
+\section{当时的世界}\label{sec:hyperinflation-world}
+
+\chref{ch:weimar}讲过卡甘（Phillip Cagan, 1927—2012）的定义。物价第一次每月上涨 50\% 以上的那个月，恶性通胀开始；月涨幅降到 50\% 以下并且保持一年，恶性通胀就在降下来的前一个月结束\cite{cagan1956,fischer2002}。每月 50\%，一年就是约 130 倍。Koech 转录了 Bernholz 的表，列出 30 次恶性通胀，有 5 次在 1980 年代至 1990 年代初的拉丁美洲：玻利维亚 1984—1986 年，尼加拉瓜 1986—1989 年，秘鲁 1988—1990 年，阿根廷 1989—1990 年，巴西 1989—1993 年\cite{koech2011}。以色列不在表里，它的月通胀没有到过 50\%。Fischer、Sahay 与 Végh 把每年超过 100\% 的通胀叫作很高的通胀，以色列 1980 年代前期就属于这一类\cite{fischer2002,weo2026}。
+% 据: fsv_cagan, ko_t1, ko_t1_bol, ko_t1_nic, ko_t1_per, ko_t1_arg, ko_t1_bra, ko_30, fsv_veryhigh
+
+\begin{table}[htbp]
+\caption{几次恶性通胀里最高的月通胀率}\label{tab:hyperinflation-peaks}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+国家 & 年份 & 最高的月通胀率（\%） \\\midrule
+德国 & 1920—1923 & 29,525.71 \\
+奥地利 & 1921—1922 & 124.27 \\
+波兰 & 1921—1924 & 187.54 \\
+苏联 & 1922—1924 & 278.72 \\
+匈牙利 & 1923—1924 & 82.18 \\
+匈牙利 & 1945—1946 & $1.295\times10^{16}$ \\
+中国 & 1947—1949 & 4,208.73 \\
+玻利维亚 & 1984—1986 & 120.39 \\
+尼加拉瓜 & 1986—1989 & 126.62 \\
+秘鲁 & 1988—1990 & 114.12 \\
+阿根廷 & 1989—1990 & 196.6 \\
+巴西 & 1989—1993 & 84.32 \\
+津巴布韦 & 2007—2009 & 2,600.2 \\
+\bottomrule
+\end{tabularx}
+\datasource{Koech（2011）表 1，转录自 Bernholz（2003）表 2.1，共 30 次，这里选 13 次。津巴布韦是统计局最后一次公布的月度数字（2008 年 7 月），估计的数字高得多\cite{koech2011}。}
+\end{table}
+% 据: ko_t1, ko_t1_col, ko_t1_de, ko_t1_at, ko_t1_pl, ko_t1_su, ko_t1_hu1, ko_t1_hu2, ko_t1_cn, ko_t1_bol, ko_t1_nic, ko_t1_per, ko_t1_arg, ko_t1_bra, ko_t1_zw, ko_cso, ko_t1_src
+
+钱是从哪里印出来的？Koech 说，恶性通胀大多伴随着货币的急速增加，为的是给战争、革命、帝国瓦解与新国家建立带来的巨额财政赤字融资\cite{koech2011}。1920 年代中欧的几次是这样。1980 年代的拉美没有打大仗，借不到钱的原因是\chref{ch:latamdebt}的债务危机。Boughton 说，玻利维亚 1982 年 10 月军人交出政权以后，民选政府很快拖欠了前一年重新安排的外债，从此几乎借不到外部资金\cite{boughton2001}。政府却想把公共支出维持在远超过自己收入能力的水平，结果必然是通胀猛升\cite{boughton2001}。
+% 据: ko_war3, ko_war, ko_war2, bo_oct82, bo_arrears81, bo_noaccess, bo_spending
+
+阿根廷与巴西的赤字更大。Boughton 说，两国的通胀都被工资与其他价格普遍的指数化延续下去，问题的核心却是财政失衡\cite{boughton2001}。巴西 1985 年的公共部门借款需要是 GDP 的 27.5\%，去掉通胀的影响，运营赤字仍有 4.25\%\cite{boughton2001}。按 Kiguel 与 Liviatan 的定义，运营差额是基本差额减去公债的实际偿付成本\cite{kiguel1992}。通胀很高时，公债的名义利息大半是在补偿通胀，借款需要把\chref{ch:prices}费雪关系里的通胀部分也记成了赤字，所以两个数差得这么远（本书的解读）。阿根廷民选政府接手的赤字是 1983 年 GDP 的 18\%，1984 年压到 13\%，1985 年 5.5\%，仍然高得难以顺利融资\cite{boughton2001}。以色列 1980—1984 年公共部门的国内赤字，每年约相当于 GNP 的 12\%\cite{boi1985}。Easterly、Mauro 与 Schmidt-Hebbel 1992 年说，经济学家有广泛的共识，高通胀常常是因为政府需要铸币税来填补很大的预算赤字\cite{easterly1992}。
+% 据: bo10_indexation, bo10_psbr, kl_operational, bo10_argdeficit, boi_deficit12, ems_consensus
+
+\fig{hyper_peaks}{1980—2022 年几个国家的年通胀率（消费物价的年平均涨幅；阿根廷是 GDP 平减指数的涨幅），纵轴按 1 加通胀率取对数。(a) 1980—1996 年的拉丁美洲与以色列；(b) 2000—2022 年的津巴布韦与委内瑞拉。数据：国际货币基金组织，《世界经济展望》2026 年 10 月版数据库；世界银行，世界发展指标（阿根廷）\cite{weo2026,wdi52}。}{fig:hyper_peaks}
+
+\section{卡甘的货币需求}\label{sec:hyperinflation-cagan}
+
+\chref{ch:intro}说过，印钞的限制在于新发的货币有没有人愿意按现在的价格持有。卡甘问的是，人们愿意持有多少。通胀越高，持有货币越吃亏。Easterly 等人说，持有货币一期的正确代价，是通胀率除以 1 加通胀率\cite{easterly1992}。月通胀 50\% 时，这个代价是三分之一，手里的钱每月被征去三分之一（本书的计算）。\chref{ch:tokugawa}的元禄改铸，铸币税率约 32\%，那是一次；恶性通胀里，差不多每个月来一次（本书的解读）。
+% 据: ems_opportunity
+
+卡甘的货币需求函数，Goodfriend 1979 年写作：实际货币量的对数，等于一个常数减去 $\alpha$ 乘以预期的下月通胀率，再加一个看不见的扰动\cite{goodfriend1979}。他说，$\alpha$ 就是实际货币需求的对数对预期通胀的斜率\cite{goodfriend1979}。下面略去扰动，记 $m_t=M_t/P_t$ 为实际货币量，$\pi$ 为按对数计的月通胀率，即 $\pi_t=\ln(P_t/P_{t-1})$。政府每月印出的钱按当月物价能买到的东西，就是\chref{ch:weimar}的铸币税；通胀稳定、实际货币量不变时，它等于 $\pi$ 乘以 $m$（本书的推导）。于是
+\begin{keyeq}
+\ln m_t=\gamma-\alpha\,\pi^{e}_{t},\qquad S(\pi)=\pi\,m=\pi\exp(\gamma-\alpha\pi),\qquad \pi^{\max}=\frac{1}{\alpha}.\label{eq:hyperinflation-cagan}
+\end{keyeq}
+$S$ 是每月的铸币税，$\pi^{e}$ 是预期的通胀，$\gamma$ 是常数。$\exp$ 是指数函数，这里不写成 $e$，因为本书的 $e$ 是汇率。通胀一高，税率 $\pi$ 上去了，税基 $m$ 却按指数缩小。铸币税先升后降，像一条拉弗曲线，在 $\pi=1/\alpha$ 处最高（本书的推导）。Easterly 等人也说，用卡甘的形式，收入最多的通胀率就是通胀系数的倒数；这种简单的代价是函数形式限制很强，它假定货币需求对通胀的半弹性不变\cite{easterly1992}。
+% 据: gf_eq1, gf_vt, gf_lambda, gf_antic, gf_alpha, ems_pimax
+
+卡甘自己估计了 $\alpha$，Goodfriend 在表 2 里转录了：奥地利 8.55，德国 5.46，希腊 4.09，匈牙利 8.70，波兰 2.30，俄国 3.06\cite{goodfriend1979,cagan1956}。匈牙利是 1920 年代那一次。换成普通的月通胀率，收入最多的一点在奥地利是 12.4\%，德国 20.1\%，希腊 27.7\%，匈牙利 12.2\%，波兰 54.5\%，俄国 38.7\%（本书的计算）。除了波兰，都低于卡甘给恶性通胀定的门槛 50\%。若人们预期的就是每月 50\% 以上的通胀，政府从印钞得到的反而比在门槛以下时少（本书的推导）。
+% 据: gf_t2_title, gf_t2_at, gf_t2_de, gf_t2_gr, gf_t2_hu, gf_t2_pl, gf_t2_ru, gf_t2_src
+
+\begin{example}{同一个赤字，两种通胀}\label{ex:hyperinflation-two}
+取德国的 $\alpha=5.46$，把零通胀时的实际货币量记为 1，即 $\exp(\gamma)=1$。政府每月的赤字相当于它的 4\%，全靠印钞。（1）稳定的月通胀有几个？各是多少？那时的实际货币量是多少？（2）铸币税最多能收多少？（3）赤字是 2\% 或 6\% 时呢？
+\solution （1）解 $\pi\exp(-5.46\pi)=0.04$，有两个根：$\pi=0.0536$ 与 $\pi=0.4386$，即月通胀 5.5\% 与 55.1\%。实际货币量分别是零通胀时的 74.6\% 与 9.1\%（本书的计算）。（2）$\pi=1/5.46$ 时，$S=1/(5.46\,\mathrm{e})\approx6.74\%$，对应月通胀 20.1\%（本书的计算）。（3）赤字 2\% 时，两个稳态是月通胀 2.3\% 与 88.3\%；6\% 时是 11.5\% 与 33.1\%（本书的计算）。赤字越大，两个稳态越靠近，到 6.74\% 合而为一；再大就没有稳态，只能靠越来越快的通胀来收（本书的推导）。同一个 4\% 的赤字，既可以配 5.5\% 的通胀，也可以配 55.1\%，落在哪一个，要看人们怎样预期。
+\end{example}
+
+预期怎样调整？\chref{ch:naturalrate}用过最简单的\textbf{适应性预期}，按过去的通胀修正对将来的预期。写成连续时间，预期每月按实际通胀与预期之差的一个比例 $\beta$ 修正。把它与式~\eqref{eq:hyperinflation-cagan} 和赤字的融资合起来，可以推出：$\alpha\beta<1$ 时，低的那个稳态是稳定的，高的不稳定；预期一旦越过高的稳态，通胀就越来越快（本书的推导）。$\alpha\beta>1$ 时，两个稳态的稳定性对调（本书的推导）。Easterly 等人引 Kiguel 1989 年的看法说，政府要的铸币税超过最高点，只能靠不断加速的通胀来收\cite{easterly1992}。他们还说，Rodríguez 1991 年把通胀高于收入最多的一点，当作恶性通胀的定义\cite{easterly1992}。
+% 据: ems_kiguel89, ems_rodriguez
+
+\begin{deeper}[卡甘的稳定条件]
+赤字 $d$ 全靠印钞，就是 $\dot M/P=d$，货币的增长率 $\mu=d/m$。物价的增长率等于货币的增长率减去实际货币量的增长率，由式~\eqref{eq:hyperinflation-cagan}，$\pi=d/m+\alpha\dot\pi^{e}$。适应性预期是 $\dot\pi^{e}=\beta(\pi-\pi^{e})$。两式消去 $\pi$，得
+\[
+(1-\alpha\beta)\,\dot\pi^{e}=\beta\bigl(d\exp(\alpha\pi^{e}-\gamma)-\pi^{e}\bigr).
+\]
+右边括号里的函数在 $\pi^{e}=0$ 时为正，在低的稳态处向下穿过零，在高的稳态处向上穿过零。$\alpha\beta<1$ 时，左边的系数为正，$\pi^{e}$ 在两个稳态之间往低处走，在高的稳态以上往上走，越走越快。$\alpha\beta>1$ 时系数为负，方向全反，高的稳态反而稳定（本书的推导）。$\alpha$ 大，人们对通胀敏感；$\beta$ 大，预期调整得快。两者都大，一点通胀就让人们抛掉货币，物价比货币涨得更快，铸币税反而收得少，预期又随之上调（本书的解读）。
+
+本书用 SciPy 的 \texttt{solve\_ivp} 按 $\alpha=5.46$、$d=0.04$ 积分这个方程：$\beta=0.1$ 时 $\alpha\beta=0.546$，从 30\% 出发的预期降到低的稳态，从 50\% 出发的越过高的稳态，一路加速；$\beta=0.3$ 时 $\alpha\beta=1.638$，从两处出发都走向高的稳态（本书的计算）。卡甘的 $\beta$ 本书没有取得，这些数只是为了演示。Kiguel 与 Liviatan 引 Bruno 与 Fischer 的研究说，同一个预算赤字可以配两个均衡\cite{kiguel1992}。
+\end{deeper}
+% 据: kl_twoeq
+
+\fig{hyper_cagan}{卡甘模型。(a) 稳态的铸币税（零通胀时实际货币量的百分比，每月）与月通胀率，$\alpha=5.46$；横线是 4\% 的赤字，两个交点是\exref{ex:hyperinflation-two}的两个稳态，最高点在月通胀 20.1\% 处。(b) 赤字 4\% 时预期通胀的路径：$\beta=0.1$（实线）从 30\% 出发回到 5.5\%，从 50\% 出发一路上升；$\beta=0.3$（AMBER 虚线）从两处出发都走向 55.1\%。本书用 SciPy 计算，参数为教学假设，$\alpha$ 取卡甘对德国的估计\cite{goodfriend1979}。}{fig:hyper_cagan}
+
+稳定以后，同样的模型说明钱为什么可以多印。预期的通胀从每月 55.1\% 降到零，人们愿意持有的实际货币量从 9.1\% 回到 100\%，约为原来的 11 倍（本书的计算）。这时货币增加，物价未必涨。\chref{ch:weimar}说，1923 年德国稳定以后钞票增加，也没有带来新的通胀。可是这个空间是一次性的。Boughton 说，巴西 1986 年 3、4 月物价大体未动，基础货币两个月增加了 36\%，其中一部分是币制改革后的重新货币化，当局很容易高估它的程度与持续的时间\cite{boughton2001}。
+% 据: bo10_cruzado_base, bo10_remonetize
+
+\section{萨金特的四次}\label{sec:hyperinflation-four}
+
+萨金特（Thomas J. Sargent，1943 年生）1982 年的论文，题为《四次大通胀的终结》\cite{sargent1982,loc48}。\chref{ch:weimar}讲了其中的德国，又用一个案例框讲了奥地利与匈牙利。那一章引过他对德国的结论：政府不再向中央银行追加借款，预算转为平衡，通胀停止，三件事同时而且突然地发生\cite{sargent1982}。这里把几次放在一起看。
+% 据: s_three
+
+几次的做法有共同之处。奥地利政府答应设立一家独立的新中央银行，不再有大额赤字，也不再靠中央银行的垫款弥补赤字\cite{sargent1982}。匈牙利的新中央银行不得再向政府追加贷款，除非有足额的黄金或外汇票据作担保\cite{sargent1982}。德国的地租马克有两道上限：发行总额 32 亿，借给政府的至多 12 亿\cite{sargent1982}。萨金特说，德国政府为平衡预算采取了一系列有意的、永久性的增税与削减开支的行动\cite{sargent1982}。奥地利与匈牙利还从国外借到了钱，德国没有\cite{sargent1982,bresciani1937}。
+% 据: s_auscommit, s_hungarybank, s_limits, s_budgetscope, s_ausloan, s_hungary
+
+物价停得很快。Koech 说，过去那些长期的通胀，是靠设立独立的中央银行、改变财政体制、建立可信的汇率稳定机制稳住的，多数情况下汇率一稳，物价几乎一夜之间就稳住了\cite{koech2011}。他引 Végh 1991 年的数字举例：稳定以前的 12 个月里，匈牙利与德国的月通胀平均是 19,800\% 与 455.1\%，稳定以后一年里降到 1.3\% 与 0.3\%\cite{koech2011}。按数量级，这里的匈牙利是 1946 年那一次（本书的解读）。萨金特看重的是体制，人们相信规则变了，预期就立刻跟着变。这是\chref{ch:ratex}理性预期的推论（本书的解读）。奥地利的克朗在 1922 年 8 月突然稳住，比日内瓦的议定书还早\cite{sargent1982}。
+% 据: ko_vegh, ko_vegh2, ko_stabilized, ko_overnight, s_ausabrupt, s_ausaug
+
+同样的做法也出现在别处。\chref{ch:soviet}讲过苏联的办法：稳定的切尔文银行券与急剧贬值的旧卢布并行流通，1924 年 3 月旧卢布按 5 万个 1923 年版换一个新卢布收回。Koech 的表里，苏联 1922—1924 年的月通胀最高是 278.72\%\cite{koech2011}。\chref{ch:reconstruction}讲过 1948—1949 年的三次：西德砍掉了过剩的货币，日本的道奇预算从盈余开始，中国的金圆券冻结物价而不平衡预算，几个月就崩溃了。Koech 的表里，中国 1947—1949 年的月通胀最高是 4,208.73\%\cite{koech2011}。
+% 据: ko_t1_su, ko_t1_cn
+
+\section{1985 年：玻利维亚与以色列}\label{sec:hyperinflation-1985}
+
+玻利维亚的新政策是一下子推出的。Boughton 说，汇率放开浮动，与黑市汇率合一\cite{boughton2001}。公共部门价格里隐含的巨额补贴，比如很低的石油价格，大部分取消了\cite{boughton2001}。拓宽税基的改革正在实施\cite{boughton2001}。法令还放开了进口，只有危害公共卫生或国家安全的除外；一切进口都要缴 10\% 的关税\cite{ds21060}。公共与私营部门的企业和单位，可以在严格遵守《劳动总法》的前提下，自由订立或解除劳动合同\cite{ds21060}。
+% 据: bo_unified, bo_subsidies, bo_taxbase, ds_art41, ds_art42, ds_art55
+
+9 月 26 日，基金组织的代表团到拉巴斯考察新政策。Boughton 说，代表团认为计划要成功还需要更多的财政措施，但已有足够的基础开始谈判使用基金组织的资金\cite{boughton2001}。按《世界经济展望》的数据库，玻利维亚广义政府的赤字 1984 年是 GDP 的 22.7\%，1985 年 8.8\%，1986 年 2.4\%\cite{weo2026}。
+% 据: bo_mission, bo_morefiscal
+
+用什么作锚，当时有争论。Boughton 记下，萨克斯（Jeffrey D. Sachs，1954 年生）建议把比索钉住美元，作为物价预期的锚\cite{boughton2001,loc51}。基金组织的工作人员认为玻利维亚没有足够的储备，固定汇率行不通\cite{boughton2001}。最后，玻利维亚正式让比索浮动，却加大了干预以稳住汇率。按备用安排的条件，信贷紧到足以稳住汇率，这个办法成功了\cite{boughton2001}。
+% 据: bo_peg, bo_reserves, bo_floated, bo_succeeded
+
+稳定一开始就受到考验。11 月底，代表团回到拉巴斯谈判\cite{boughton2001}。Boughton 说，谈判期间当局遇到一连串冲击，其中有世界锡价大跌，锡是玻利维亚的主要出口品之一，当局让汇率贬值约三分之一\cite{boughton2001}。反对党号召总罢工，政府没有退让，宣布暂时“戒严”\cite{boughton2001}。他说，当局这样应对，反而增强了信心\cite{boughton2001}。Kiguel 与 Liviatan 说的年底恶性通胀短暂重现，应当就在这前后（本书的解读）。
+% 据: bo_november, bo_tin, bo_strike, bo_confidence
+
+钱从哪里来？萨克斯这时是政府的经济顾问，他建议当局不接受基金组织恢复向银行付息的意见\cite{boughton2001}。基金组织决定不等与银行达成协议就支持玻利维亚，Boughton 说这在基金组织内部从未被认真质疑过\cite{boughton2001}。他又强调，没有人反对，完全是因为玻利维亚当局面对的局面极端，先例的问题已无从谈起\cite{boughton2001}。1986 年 6 月 19 日，执行董事会批准了备用安排，没有一位董事质疑一个大半靠拖欠银行来融资的计划\cite{boughton2001}。Boughton 把这一节题为“靠拖欠为稳定融资”\cite{boughton2001}。\chref{ch:latamdebt}讲了 1988 年的回购。
+% 据: bo_sachs, bo_nowait, bo_moot, bo_june19, bo_arrearstitle
+
+以色列走的是另一条路。以色列银行的年报说，1984 年 9、10 月通胀达到每月 23\%，新组成的民族团结政府怕局面失控、滑进恶性通胀，马上推出“一揽子协议”\cite{boi1985}。这是政府、总工会与雇主组织之间的三方价格—工资协议\cite{boi1985}。第一个协议从 1984 年 11 月到 1985 年 1 月，冻结一切价格，把月通胀压到 12 月与 1 月的 4\%—5\%\cite{boi1985}。第二、第三个协议失败了，1985 年第二季度通胀又回到每月 14\%\cite{boi1985}。年报说，这些协议表明行政手段能很快拴住通胀，但只能拴一阵\cite{boi1985}。
+% 据: boi_23, boi_tripartite, boi_first, boi_first2, boi_failed, boi_short
+
+1985 年 7 月初开始的稳定计划不一样。核心是大砍预算，目标是让赤字比 1984/85 财年少 15 亿美元，并决定解雇 1 万名公共部门雇员\cite{boi1985}。7 月 1 日，谢克尔对美元贬值 18.8\%，此后稳定在约 1.5 新谢克尔兑 1 美元，只许在 2\% 的区间里波动，谢克尔是以色列的货币\cite{boi1985}。汇率冻结以工资冻结为条件，大部分国内产品的价格也被冻结；谢克尔对美元的汇率是物价最主要的锚\cite{boi1985}。1986 年 1 月起，政府逐步放开价格管制，到年报写成时，消费物价指数里只剩 49\% 的项目还受管制\cite{boi1985}。美国承诺在两年里另给 15 亿美元的特别赠款\cite{boi1985}。月通胀 1985 年 8—12 月降到 2.7\%，1986 年 1—4 月只有 1.3\%\cite{boi1985}。
+% 据: boi_july, boi_cut15, boi_cut15b, boi_dismiss, boi_devalue, boi_band, boi_condwage, boi_conditional, boi_freeze, boi_anchor, boi_49, boi_grant, boi_result
+
+赤字确实降了下来。年报说，前面那每年约 12\% 的国内赤字，1985 年大为改善，下半年只有 GNP 的 6\%\cite{boi1985}。公共服务的雇员人数减少了，但没有减到原定的那么多\cite{boi1985}。Kiguel 与 Liviatan 说，比较成功的计划里，财政状况是在价格管制期间改善的\cite{kiguel1992}。以色列的财政赤字变成了盈余，关键的一步是放弃了一个被视为神圣的大型航空项目 Lavy，当时很少有人认为这在政治上做得到\cite{kiguel1992}。
+% 据: boi_deficit12, boi_deficit6, boi_fewer, kl_during, kl_lavi
+
+为什么还要冻结？年报的解释是，通胀很高时，单靠财政与货币紧缩，不大大伤害经济活动与就业，就无法很快稳住物价\cite{boi1985}。原因有两个：长期通胀里形成的根深蒂固的预期，以及以色列工资几乎完全的指数化\cite{boi1985}。计划开始后不久签的工资协议暂停了生活费津贴，马上补了 14\% 的工资，抵消贬值与削减补贴带来的涨价\cite{boi1985}。年报说，若照旧按过去的涨价补偿工人，通胀一慢下来，实际工资就会猛升，稳定计划就会落空\cite{boi1985}。实际工资的下降本来就打算是暂时的，双方商定从 1985 年 12 月起分三个月补发 12\%\cite{boi1985}。
+% 据: boi_alone, boi_reasons, boi_suspended, boi_indexation, boi_twelve
+
+\begin{compare}{1985 年的两种稳定}{玻利维亚（正统）}{以色列（异端）}
+\cmprow{定义}{主要靠紧的财政与货币，不用收入政策\cite{kiguel1992}}{紧的财政与固定汇率，加上暂时的价格与工资管制，通常是冻结\cite{kiguel1992}}
+\cmprow{财政}{法令把赤字列为通胀最主要的原因；取消公共部门价格里的补贴\cite{ds21060,boughton2001}}{赤字比上一财年少 15 亿美元，解雇 1 万名公共部门雇员\cite{boi1985}}
+\cmprow{汇率}{浮动，与黑市合一，后来加大干预\cite{boughton2001}}{先贬值 18.8\%，再稳定在约 1.5 新谢克尔兑 1 美元\cite{boi1985}}
+\cmprow{工资与物价}{企业可以自由订立与解除劳动合同\cite{ds21060}}{汇率冻结以工资冻结为条件，物价暂时冻结\cite{boi1985}}
+\cmprow{外面的钱}{拖欠商业银行，基金组织不等银行协议就支持\cite{boughton2001}}{美国两年 15 亿美元的特别赠款\cite{boi1985}}
+\cmprow{之后}{年底一度回到恶性通胀\cite{kiguel1992}；1987 年通胀 14.6\%\cite{weo2026}}{月通胀 1985 年 8—12 月 2.7\%，1986 年 1—4 月 1.3\%\cite{boi1985}}
+\cmpsum{两国都大砍了赤字。按 Kiguel 与 Liviatan 的说法，恶性通胀是爆炸性的，没有惯性，正统的办法就够了；长期的高通胀有指数化与根深蒂固的预期，冻结用来协调预期，前提是财政调整一直保持\cite{kiguel1992}。}
+\end{compare}
+% 据: kl_orthdef, kl_hetdef, ds_considerando, bo_subsidies, boi_cut15b, boi_dismiss, bo_unified, bo_floated, boi_devalue, boi_band, ds_art55, boi_conditional, boi_freeze, bo_nowait, boi_grant, kl_bolivia2, boi_result, kl_hyperorth, kl_coordinate, kl_onlytwo
+
+赤字与通胀还会互相推动。Kiguel 与 Liviatan 说，通胀上升时，政府的收入通常会下降，这叫\textbf{奥利维拉—坦齐效应}（Olivera--Tanzi effect）\cite{kiguel1992}。以色列银行的年报也说，通胀下降缩短了缴税时滞造成的侵蚀，提高了税收的实际值\cite{boi1985}。
+% 据: kl_ot, boi_timelag
+
+\begin{example}{征税的时滞}\label{ex:hyperinflation-taxlag}
+设税在纳税义务发生一个月以后按名义金额缴纳。月通胀为 $\pi$ 时，政府收到的税只值原来的 $1/(1+\pi)$。（1）以色列稳定以前的月通胀 14\% 与稳定以后的 2.7\%，各是多少？（2）玻利维亚 12 个月涨 23,500\%，折成每月多少？税收的实际值呢？
+\solution （1）$1/1.14=87.7\%$，$1/1.027=97.4\%$，单这一项就让税收的实际值多出约十分之一（本书的计算）。（2）一年涨到 236 倍，每月是 $236^{1/12}-1=57.7\%$；税收只值 $1/1.577=63.4\%$（本书的计算）。Kiguel 与 Liviatan 说，以色列从这个效应反转得到的好处估计约为 GDP 的 1.5\%，约占财政改善的四分之一\cite{kiguel1992}。他们提醒，只靠这一项改善财政的计划多半会失败，因为通胀一旦再起，赤字又会跟着回来\cite{kiguel1992}。
+\end{example}
+% 据: kl_ot_israel, kl_quarter, kl_ot_caution
+
+\section{反复失败：阿根廷与巴西}\label{sec:hyperinflation-repeated}
+
+Boughton 说，巴西 1985 年的消费物价是 1984 年的三倍多，1986 年 2 月一个月就涨了 12.5\%\cite{boughton2001}。阿根廷 1985 年的物价平均是上一年的近 8 倍，年中的涨速折成年率在 2,300\% 以上\cite{boughton2001}。两国开的药方相似。阿根廷的奥斯特拉尔计划与几个月后巴西的克鲁扎多计划，都是异端的一揽子方案，要点是用去指数化与新货币一下子止住通胀\cite{boughton2001}。
+% 据: bo10_brazil3, bo10_arg8, bo10_heterodox
+
+阿根廷 1985 年 6 月推出新货币奥斯特拉尔，钉住美元\cite{boughton2001}。Boughton 说，这要阿根廷的通胀很快降到美国的水平才维持得住；通胀降了，却远远不够，到年底物价每月仍涨 2\%—3\%，美国每年约 3\%\cite{boughton2001}。他的评语是，奥斯特拉尔计划纸面上设计得不错，目标却太高，阿方辛（Raúl Alfonsín，1927—2009）政府撑不过几个月\cite{boughton2001,loc52}。11 月选举以前，政府没有足够的政治力量稳住工资或采取必要的财政行动；赢了选举以后，又没有这个意愿\cite{boughton2001}。
+% 据: bo10_austral, bo10_austral2, bo10_austral3, bo10_paper, bo10_elections, loc_alfonsin
+
+Kiguel 与 Liviatan 的数字也是这样。总预算赤字从 1985 年上半年约 GDP 的 10\% 降到下半年的 2.5\%，1986 年第一季度又超过 4\%，到 1987 年超过 6\%\cite{kiguel1992}。他们说，计划头几个月阿方辛政府得到广泛支持，足以推进财政改革，政府却没有抓住机会\cite{kiguel1992}。按他们的分类，这是一个没有坚持下去的异端计划\cite{kiguel1992}。
+% 据: kl_austral_def, kl_alfonsin, kl_nonpersistent
+
+巴西 1986 年 2 月底推出克鲁扎多计划。Boughton 说，它有几项“异端”成分，却把更常规、也更要紧的稳定政策减到了最少\cite{boughton2001}。新货币克鲁扎多合 1,000 个旧克鲁塞罗，物价暂时冻结，名义工资却平均提高 15\%\cite{boughton2001}。此后工资冻结一年，除非物价期间上涨 20\%，那时工资就自动指数化\cite{boughton2001}。爬行钉住的汇率停了，财政政策基本没变\cite{boughton2001}。
+% 据: bo10_cruzado, bo10_heteroel, bo10_wages, bo10_trigger, bo10_unchanged
+
+Kiguel 与 Liviatan 把它归为民粹式的计划，管制物价、固定汇率，却完全不管财政\cite{kiguel1992}。结果是普遍的短缺与黑市，物价最后还是爆发了\cite{kiguel1992}。1987 年 2 月，巴西宣布暂停向银行付息\cite{boughton2001}。4 月底财政部长换人，6 月 12 日推出的布雷塞尔计划，又要工资与物价冻结 90 天，这次配上了紧缩的货币、小幅的财政调整与贬值\cite{boughton2001}。
+% 据: kl_populist, kl_shortages, bo10_moratorium, bo10_april, bo10_bresser
+
+\fig{hyper_brazil}{巴西的月通胀率，1980—1996 年（广义消费者价格指数 IPCA 的月涨幅，纵轴按 1 加通胀率取对数）。竖线：1986 年 2 月底的克鲁扎多计划，1990 年 3 月的科洛尔计划，1994 年 2 月 28 日宣布、7 月 1 日发行新货币的雷亚尔计划。数据：巴西地理统计局，SIDRA 表 1737\cite{ibge1737}。}{fig:hyper_brazil}
+
+一次次冻结，反而教会了人们。Kiguel 与 Liviatan 说，异端的办法只在长期高通胀的经济里可能有用，可是推出一个异端计划又半途放弃，可能很危险，代价甚至比干脆推迟稳定还大\cite{kiguel1992}。奥斯特拉尔计划与克鲁扎多计划失败以后，两国都经过一段不稳的通胀，最后陷进恶性通胀\cite{kiguel1992}。他们认为这不是偶然：计划证明管制在短期里能止住通胀，此后就一再动用；私人部门一旦料到下一次冻结，就先涨价，免得冻结伤了利润\cite{kiguel1992}。在他们看来，阿根廷与巴西 1989、1990 年的恶性通胀，更直接地要归于异端试验的失败\cite{kiguel1992}。
+% 据: kl_single, kl_dangerous, kl_cycles, kl_cycles2, kl_anticipate, kl_attributable
+
+1989 年 7 月梅内姆（Carlos Menem，1930—2021）就任阿根廷总统时，消费物价每月涨一倍多\cite{boughton2012,loc52}。按世界银行的数据，阿根廷的 GDP 平减指数 1989 年上涨 3,046.1\%，1990 年 2,078.3\%\cite{wdi52}。1990 年 1 月的“博内克斯计划”冻结了银行的定期存款，换成流动性差的美元债券，结果适得其反，资本外逃加剧，汇率大幅贬值\cite{boughton2012}。
+% 据: tdw_menem, loc_menem, tdw_bonex, tdw_bonex2
+
+巴西也一样。1990 年 3 月，科洛尔（Fernando Collor de Mello，1949 年生）就任总统，马上宣布新计划，有放开汇率与结构改革，也有暂时冻结物价这样的异端成分\cite{boughton2012,loc52}。Boughton 说它不算成功\cite{boughton2012}。按巴西地理统计局的广义消费者价格指数，1990 年 1—3 月每月上涨 67.55\%、75.73\% 与 82.39\%，4 月降到 15.52\%，此后又回升\cite{ibge1737}。Kiguel 与 Liviatan 说，两国这时用的也是在传统恶性通胀里奏效的正统办法，很紧的货币与相当大的财政调整，却都没能一下子止住恶性通胀\cite{kiguel1992}。
+% 据: tdw_collor, tdw_collor2, loc_collor, kl_notstopped
+
+阿根廷的转折在 1991 年。1 月底，卡瓦略（Domingo Felipe Cavallo，1946 年生）出任经济部长\cite{boughton2012,loc52}。3 月 27 日，国会通过《兑换法》\cite{boughton2012}。法律规定，1991 年 4 月 1 日起，1 万奥斯特拉尔兑 1 美元；中央银行的储备不得少于基础货币的 100\%；合同里不得再有按物价指数调整的条款\cite{ley23928}。
+% 据: tdw_cavallo, loc_cavallo, tdw_convertibility, ley_art1, ley_art4, ley_art7
+
+基金组织并不看好。Boughton 说，工作人员与管理层担心这个计划会锁住一个高估的货币，逼政府把财政收紧到政治上做不到的程度，严重削弱实体经济\cite{boughton2012}。此前政府一直靠铸币税补充很小的基本盈余，通胀一停，这块垫子就没了，政府必须有大的基本盈余，并且坚持几年\cite{boughton2012}。可是他说，这个办法按设想起了作用\cite{boughton2012}。平减指数 1991 年上涨 140.5\%，1992 年 16.1\%\cite{wdi52}。十年以后，宽松的财政与强势的货币之间的紧张酿成了 2001—2002 年的全面崩溃，货币失去了四分之三的价值\cite{boughton2012}。
+% 据: tdw_feared, tdw_seigniorage, tdw_primary, tdw_worked, tdw_collapse0, tdw_collapse
+
+\begin{compare}{阿根廷的两次新货币}{奥斯特拉尔计划（1985）}{兑换法（1991）}
+\cmprow{新货币}{1985 年 6 月推出奥斯特拉尔，钉住美元\cite{boughton2001}}{1991 年 4 月 1 日起 1 万奥斯特拉尔兑 1 美元\cite{ley23928}}
+\cmprow{锚靠什么}{冻结物价与去指数化\cite{boughton2001}}{法律要求储备不少于基础货币\cite{ley23928}}
+\cmprow{指数化}{用去指数化一次打断\cite{boughton2001}}{法律禁止合同按物价指数调整\cite{ley23928}}
+\cmprow{财政}{赤字从 GDP 的约 10\% 降到 2.5\%，1987 年又超过 6\%\cite{kiguel1992}}{不再有铸币税可靠，要靠大的基本盈余\cite{boughton2012}}
+\cmprow{之后}{年底物价每月仍涨 2\%—3\%\cite{boughton2001}；1989—1990 年恶性通胀}{平减指数 1992 年上涨 16.1\%\cite{wdi52}；2001—2002 年崩溃\cite{boughton2012}}
+\cmpsum{两次都换了货币、钉住了美元。一次靠计划与冻结，一次靠法律管住中央银行；法律管得住印钞，管不住财政（本书的解读）。}
+\end{compare}
+% 据: bo10_austral, ley_art1, bo10_heterodox, ley_art4, ley_art7, kl_austral_def, tdw_seigniorage, tdw_primary, bo10_austral3, tdw_collapse
+
+巴西用了另一个办法。1993 年 5 月，卡多佐（Fernando Henrique Cardoso，1931 年生）成为半年里的第四位财政部长\cite{boughton2012,loc52}。Boughton 说，卡多佐计划的出发点是承认，极高的惯性通胀已经造成很大的财政赤字，单靠削减支出或增税的常规办法填不上这个洞\cite{boughton2012}。第一步要改变市场的预期与订合同的习惯\cite{boughton2012}。
+% 据: tdw_cardoso, loc_cardoso, tdw_inertial, tdw_firststep
+
+\begin{case}{巴西 · 1993—1995 · 先有单位，后有货币}
+Boughton 说，政府打算先推出一种与美元挂钩的新指数化办法，希望私人部门觉得它比当时几乎通行的、按过去通胀调整的指数化更好\cite{boughton2012}。1994 年 2 月 28 日，当局宣布了后来所称的雷亚尔计划，名字取自新的指数“实际价值单位”（URV）\cite{boughton2012}。指数化的办法立即推出，等它年中全面运转，再发行新货币雷亚尔\cite{boughton2012}。
+
+1995 年 6 月 29 日的第 9.069 号法律记下了这一步：1994 年 7 月 1 日起，国家货币制度的单位是雷亚尔；雷亚尔与旧货币克鲁塞罗雷亚尔的比价，等于中央银行定下的 1994 年 6 月 30 日 URV 与克鲁塞罗雷亚尔的比价\cite{lei9069}。中央银行发行雷亚尔，要事先绑定等值的国际储备，每发行一雷亚尔对应一美元\cite{lei9069}。同一条又让国家货币委员会可以修改这个比价\cite{lei9069}。Boughton 说，巴西没有设货币局，因为指数化的办法本身就被指望充当预期与货币政策的锚\cite{boughton2012}。7 月 1 日雷亚尔发行时，对美元浮动，政府只承诺不让它跌破与美元的平价\cite{boughton2012}。
+
+从 2 月底到 7 月 1 日，价格用 URV 来记，钱仍用克鲁塞罗雷亚尔来付。计价单位先换，交换媒介后换，\chref{ch:money}说的货币的几种职能被有意拆开了（本书的解读）。Boughton 说，月通胀从 1994 年 6 月的 47\% 降到八个月以后的略高于 1\%，实际 GDP 当年增长 5.7\%\cite{boughton2012}。按广义消费者价格指数，1994 年 6 月上涨 47.43\%，7 月 6.84\%，1995 年 2 月 1.02\%\cite{ibge1737}。基金组织的工作人员一直怀疑雷亚尔计划能否持久；经济的回升却带来了基本盈余，超过了基金组织坚持要的水平\cite{boughton2012}。
+\end{case}
+% 据: tdw_dollarindex, tdw_feb28, tdw_midyear, lei_art1, lei_parity, lei_art3, lei_onedollar, lei_modify, tdw_noboard, tdw_float, tdw_47, tdw_57, tdw_staffdoubt, tdw_exceeded
+
+\section{数据检验与反例}\label{sec:hyperinflation-test}
+
+卡甘的 $\alpha$ 估得准吗？Goodfriend 把三种估计放在一起。德国的 $\alpha$，卡甘是 5.46，萨金特是 5.97，他自己是 5.27\cite{goodfriend1979}。奥地利差得远，卡甘是 8.55，萨金特 0.311，Goodfriend 3.09\cite{goodfriend1979}。卡甘自己算的 90\% 置信区间，奥地利是 4.43 到 31.0，德国只是 5.05 到 6.13\cite{goodfriend1979}。萨金特的 0.311，标准误是 1.570\cite{goodfriend1979}。照这个点估计，奥地利收入最多的一点要到每月上涨约 2,390\%（本书的计算），可是它离零不到一个标准误，几乎什么也说明不了（本书的解读）。
+% 据: gf_german3, gf_t3_at, gf_t1_at, gf_t2_de, gf_t2_band, gf_precision
+
+Goodfriend 又说，Khan 1975 年算出的德宾—沃森统计量表明，卡甘的回归除了奥地利可能例外，残差都有自相关\cite{goodfriend1979}。他说，这说明卡甘的货币需求函数或预期形成机制的设定有些问题\cite{goodfriend1979}。
+% 据: gf_khan, gf_misspec
+
+Easterly 等人用 1960—1990 年 11 个高通胀国家的数据重估，结论对设定很敏感\cite{easterly1992}。逐国估计，有六个国家根本没有拉弗曲线，铸币税随通胀一直上升\cite{easterly1992}。以色列的估计与卡甘的形式并无显著差别，收入最多的年通胀却从卡甘形式的 313\% 降到他们非线性形式的 202\%\cite{easterly1992}。合在一起估计，卡甘的形式根本没有拉弗曲线；让半弹性随通胀变化，顶点在每年 266\%\cite{easterly1992}。式~\eqref{eq:hyperinflation-cagan} 给的是一个好用的骨架，具体的顶点在哪里，数据说不准（本书的解读）。
+% 据: ems_11, ems_six, ems_israel313, ems_panel, ems_266
+
+匈牙利 1946 年是一个干净的检验。据匈牙利国家银行 2016 年文集里 Eperjesi、Horváth 与 Vajda 写的一章，1945—1946 年的财政赤字越来越快地扩大，钞票越发越多\cite{mnb2016}。1946 年 1 月起推出的“税收潘戈”，只用于缴税与公用事业收费，期限很严，它的价值随零售物价指数走\cite{mnb2016}。他们说，它反而加快了通胀\cite{mnb2016}。潘戈是当时的货币。1946 年 7 月 10 日，一天贬值 348.46\%，物价不到 11 小时就几乎翻一番\cite{mnb2016}。到这年夏天，潘戈失去了货币的全部职能，人们改用黄金、外币或普通商品计价\cite{mnb2016}。
+% 据: mnb_deficit, mnb_taxpengo, mnb_taxindex, mnb_taxpengo2, mnb_record, mnb_functions
+
+8 月 1 日的稳定，按他们的说法，是在财政全面重整、货币稳定与发行新货币三件事都已无法避免的时候做的\cite{mnb2016}。2 亿税收潘戈折合 1 个新的福林\cite{mnb2016}。苏联提供了贷款，美国在 8 月 6 日归还了被运往西方的匈牙利国家银行的黄金储备\cite{mnb2016}。稳定以后的几个月里，政府有意造成现金短缺，以换取居民手里的一部分外币与贵金属\cite{mnb2016}。福林的币值稳住了\cite{mnb2016}。同是在本币旁边另设一个记账单位，税收潘戈按零售物价指数走，与越来越大的赤字同行，加快了通胀；URV 与美元挂钩，换成雷亚尔以后，财政有了基本盈余（本书的解读）。
+% 据: mnb_restructure, mnb_forint, mnb_gold, mnb_shortage, mnb_stable
+
+津巴布韦是另一种结束。Koech 按卡甘的定义，把它的恶性通胀从 2007 年 3 月算起，到 2009 年放弃本币为止\cite{koech2011}。基金组织说，它在 2008 年底转向完全美元化，以打破恶性通胀\cite{imfpr19189}。按《世界经济展望》的数据库，津巴布韦的消费物价 2008 年上涨 231,150,889.4\%，2009 年 6.2\%\cite{weo2026}。没有本币，也就没有铸币税可收，这是最彻底的体制转变（本书的解读）。可是基金组织又说，2016—2018 年的大额财政赤字靠发行名义上与美元等值的准货币工具融资\cite{imfpr19189}。2018 年 9 月起，政府停止用这种工具为赤字融资，2019 年 2 月推出新的本币\cite{imfpr19189}。到 9 月 23 日，它从 1 比 1 贬到 16.5 兑 1 美元，8 月的年通胀接近 300\%\cite{imfpr19355}。2020 年的消费物价上涨 557.2\%\cite{weo2026}。
+% 据: ko_march07, ko_ended, ko_ended2, imf_dollarization, imf_quasi, imf_halt, imf_newcurrency, imf_165
+
+委内瑞拉没有一夜之间的结束。按《世界经济展望》的数据库，它的消费物价 2016 年上涨 254.9\%，2018 年 65,374.1\%，2019 年 19,906\%，2021 年 1,588.5\%，2022 年 186.5\%\cite{weo2026}。广义政府的赤字 2018 年是 GDP 的 31.9\%，2019 年 10.8\%，2021 年 4.8\%\cite{weo2026}。赤字与通胀一起下降，通胀降了几年，降得慢（本书的解读）。本书没有找到可以核对的史料来叙述它的政策，所以只写这些数。
+
+\section{两场争论}\label{sec:hyperinflation-debate}
+
+\subsubsection{财政够不够}
+
+一方说，财政是根本。Kiguel 与 Liviatan 说，1920 年代欧洲与后来玻利维亚的传统恶性通胀，主要是财政现象\cite{kiguel1992}。玻利维亚的法令把赤字列为通胀最主要的原因\cite{ds21060}。萨金特说，三件事是同时而且突然地发生的\cite{sargent1982}。Kiguel 与 Liviatan 转述了这一方的看法：许多经济学家会说，持续消除预算赤字就足以压低通胀，用不用管制无关紧要\cite{kiguel1992}。另一方说，财政必要，却不够。Kiguel 与 Liviatan 自己说，经验证据表明，削减赤字对短期乃至中期压低通胀是必要的，却不充分\cite{kiguel1992}。他们举墨西哥为例：1983 年运营赤字几乎消除，大幅贬值却把通胀从 1981 年的 28\% 推到 1983 年的 100\%，1987 年运营预算有盈余，通胀照样加速\cite{kiguel1992}。以色列银行说，单靠财政与货币紧缩，不付出很大代价就不能很快稳住物价\cite{boi1985}。卡多佐的计划更进一步，认为是惯性通胀造成了赤字\cite{boughton2012}。奥利维拉—坦齐效应说明因果可以双向，正统一方也承认（本书的解读）。至今没有定论。
+% 据: kl_fiscal, ds_considerando, s_three, kl_manyecon, kl_notsufficient, kl_mexico, kl_mexico2, kl_mexico87, boi_alone, tdw_inertial
+
+\subsubsection{拉弗曲线的哪一边}
+
+卡甘的估计说，恶性通胀的月份落在拉弗曲线的另一边。政府为什么会走到这里？Easterly 等人列了几种假说\cite{easterly1992}。一是还在左边，通胀只是政府需要铸币税的结果\cite{easterly1992}。二是在右边而通胀相当稳定，这是一个高通胀的均衡，原因可能是没有名义锚，如 Bruno 与 Fischer；可能是货币当局无法可信地承诺，如 Kiguel 与 Liviatan；也可能是当局的贴现率太高\cite{easterly1992}。三是在右边而通胀不断加速，那是政府要的铸币税超过了最高点\cite{easterly1992}。三种假说开出的药方不同。第一种要减赤字，第二种只要换一个预期，冻结就可能有用，第三种只能减赤字（本书的解读）。可是他们发现，顶点在哪里取决于设定与样本；用传统而错误的通胀量法，估出的顶点高得不可信\cite{easterly1992}。连在哪一边都说不准，哪一种假说对也就难判。至今没有定论。
+% 据: ems_hyp1, ems_hyp2, ems_hyp2b, ems_hyp3, ems_sensitive, ems_measure
+
+\begin{deeper}[史料说明]
+卡甘 1956 年的原文本书没有取得。他的定义据 Fischer、Sahay 与 Végh 的转述（\chref{ch:weimar}）与 Koech 的复述；他的 $\alpha$ 与萨金特 1977 年的估计，据 Goodfriend 1979 年工作论文的表 2 与表 3，分别注明取自卡甘的表 3（第 43 页）与萨金特的表 2（第 76 页）\cite{goodfriend1979}。Goodfriend 的扫描本文字层读不出，数与引文按页面图像读；他的三张表把系数印作负数，本书按他正文里 $\alpha>0$ 的写法去掉了负号。萨金特 1982 年论文的引文，沿用\chref{ch:weimar}的快照，美国国民经济研究局的网站本书这次没有访问。Koech 的表 1 转录自 Bernholz 2003 年的书，原书没有取得；巴西的最高月通胀，表里是 84.32\%，广义消费者价格指数的最高月份是 1990 年 3 月的 82.39\%，两者不是同一个指数。
+
+玻利维亚的通胀有几种量法。Boughton 说下一届政府上台前的 12 个月是 23,500\%，萨克斯说 1985 年 8 月达到 24,000\%（\chref{ch:latamdebt}），《世界经济展望》的 1985 年平均是 11,749.6\%\cite{boughton2001,sachs1988,weo2026}。Boughton 的 1982 年将近 300\%、1984 年 2,000\% 以上，与数据库的年平均 123.6\% 与 1,281.3\% 也不同，前者多半是年内的涨幅，后者是年平均（本书的解读）\cite{boughton2001,weo2026}。\chref{ch:latamdebt}引布洛与罗戈夫说玻利维亚 1986 年初结束了恶性通胀，法令却是 1985 年 8 月的\cite{bulowrogoff1988}。按卡甘的定义，结束要等月涨幅在 50\% 以下保持一年；1985 年底那次反复，把结束推到了 1986 年初，Koech 的表也写作 1984—1986 年（本书的解读）\cite{koech2011}。
+
+以色列银行 1985 年年报的扫描本，文字层把一些字母的次序弄乱了（“pirce”）；世界银行的两篇文章（Kiguel 与 Liviatan，Easterly 等人），文字层把一些词连在了一起。这三份的引文都按页面图像核对。梅内姆的生年，美国国会图书馆的规范记录说大概是 1930 年，也可能是 1935 年，本书写 1930 年\cite{loc52}。匈牙利国家银行的文集里，物价翻番的时间有两种说法：7 月 10 日那天“不到 11 小时”，文集的前言说大约每 15 小时；按一天 348.46\% 算，是约 11.1 小时（本书的计算）\cite{mnb2016}。文集还转载了一张别人的世界恶性通胀表，本书没有用。巴西 1986 年 3 月的广义消费者价格指数上涨 4.77\%，与 Boughton 说的 3、4 月物价大体未动不一致，本书没有查清两者的口径\cite{ibge1737,boughton2001}。《世界经济展望》2026 年 10 月版没有阿根廷 1998 年以前的消费物价，世界发展指标也没有，所以用 GDP 平减指数；数据库里 2023 年以后的数本书不用。委内瑞拉与津巴布韦的数都只据基金组织的数据库与新闻稿。
+\end{deeper}
+% 据: gf_t2_src, gf_t3_src, gf_t1_title, ko_t1_src, ko_t1_bra, bo_23500, sa88_april, bo10_cruzado_base, mnb_record, mnb_15h, loc_menemnote
+
+\section{今天还剩什么}\label{sec:hyperinflation-legacy}
+
+\textbf{通胀税有上限。}\chref{ch:medieval}的对照框说，通胀太高时人们少持货币，税基萎缩；式~\eqref{eq:hyperinflation-cagan} 把这句话写成了 $\pi\exp(\gamma-\alpha\pi)$。\chref{ch:songming}的纸币大多是慢性贬值，赤字没有超过上限，通胀就可以停在低的那个稳态；超过了，就是本章的加速（本书的解读）。\chref{ch:greekroman}说纸币没有铸币那样的底：匈牙利最后要 2 亿税收潘戈才换一个福林\cite{mnb2016}。
+
+\textbf{货币的职能可以分开。}\chref{ch:qinhan}说，王莽的宝货表明，法令定得了面值，定不了信任。\chref{ch:money}说，1990 年前后的恶性通胀以后，秘鲁的税仍按本币缴，广义货币却有一半以上是外币。按《世界经济展望》的数据库，秘鲁的消费物价 1990 年上涨 7,481.7\%\cite{weo2026}。匈牙利人改用黄金与外币计价，津巴布韦改用美元，巴西用 URV 先换了计价单位。
+
+\textbf{名义合同。}\chref{ch:prices}说过，通胀到了两位数以上，费雪关系里的乘积项就不能忽略。按 $1+i=(1+r)(1+\pi)$，实际利率 5\%、一年涨 23,500\% 时，名义利率是 24,680\%，近似式 $r+\pi$ 少算了 1,175 个百分点（本书的计算）。以色列的工资几乎完全指数化，巴西按过去的通胀调整几乎是通行的做法，雷亚尔计划先推出的也是一种与美元挂钩的指数化\cite{boi1985,boughton2012}。指数化让通胀延续，也让冻结显得必要（本书的解读）。
+
+\textbf{财政与中央银行。}\chref{ch:budget}说，萨金特与华莱士把货币与财政写成了一个博弈。萨金特讲的几次稳定，中央银行不再给政府垫款与预算转向平衡是同时发生的\cite{sargent1982}。阿根廷的《兑换法》用法律管住了中央银行，十年后的崩溃出在财政上；\chref{ch:reconstruction}的金圆券两样都没做到（本书的解读）。债务很高时谁决定物价，是\chref{ch:fiscaldominance}的题目。波兰 1989—1990 年与前苏联地区的高通胀，在\chref{ch:transition}。
+
+\textbf{战争与通胀。}\chref{ch:development}引刘易斯的话说，为战争筹集资源的通胀可能累积。Koech 列的赤字来源，是战争、革命、帝国瓦解与新国家的建立\cite{koech2011}。\chref{ch:bullion}的英国停兑与瑞典的纸币也不兑现，贬值却以年计，不以月计，那里的政府还在收税、还在借钱（本书的解读）。
+% 据: mnb_forint, boi_indexation, tdw_dollarindex, s_three, ko_war, ko_war2
+
+\begin{takeaways}
+\begin{itemize}
+\item 卡甘的货币需求 $\ln m=\gamma-\alpha\pi^{e}$ 让铸币税成为一条拉弗曲线，顶点在 $\pi=1/\alpha$。按卡甘对德国的估计，顶点在月通胀 20.1\%，远低于恶性通胀的门槛。
+\item 同一个赤字可以配一低一高两个稳态；赤字超过顶点，通胀只能越来越快。预期调整快、对通胀敏感时，高的稳态反而稳定。
+\item 1920 年代中欧的几次稳定，中央银行不再给政府垫款、预算转为平衡与通胀停止，几乎同时发生。人们相信体制变了，物价几乎一夜之间就停下来。
+\item 1985 年玻利维亚用正统的办法止住了恶性通胀；以色列的高通胀有指数化的惯性，财政调整之外还冻结了汇率、工资与物价。
+\item 阿根廷与巴西一再冻结而不调整财政，人们学会了抢先涨价，1989—1990 年陷进恶性通胀；阿根廷靠《兑换法》、巴西靠先换计价单位的 URV 与雷亚尔才稳住。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 按式~\eqref{eq:hyperinflation-cagan}，$\alpha=2.30$（波兰）时，收入最多的月通胀是多少（按普通涨幅）？
+\item \exref{ex:hyperinflation-two}里，赤字是零通胀实际货币量的 8\% 时，有几个稳态？为什么？
+\item 稳定以后，货币增加了，物价为什么可以不涨？这个空间为什么是一次性的？
+\item 征税时滞一个月，月通胀 25\% 时税收的实际值是多少？
+\item 按 Kiguel 与 Liviatan 的说法，为什么恶性通胀用正统的办法就够了，长期的高通胀却可能需要冻结？
+\item 阿根廷的奥斯特拉尔计划与《兑换法》有什么不同？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item $1/2.30=0.4348$，即 $\exp(0.4348)-1=54.5\%$。
+\item 没有稳态。铸币税最多只有 $1/(5.46\,\mathrm{e})\approx6.74\%$，8\% 的赤字只能靠越来越快的通胀来收。
+\item 预期的通胀下降，人们愿意持有的实际货币量上升，多出来的货币被持有，不去追逐商品；从每月 55.1\% 降到零，实际货币量约增加到 11 倍。增加到新的水平以后，再印就要涨价。
+\item $1/1.25=80\%$。
+\item 恶性通胀是爆炸性的，没有惯性；长期的高通胀有指数化与根深蒂固的预期，冻结可以协调预期，但要以一直保持的财政调整为前提。
+\item 奥斯特拉尔计划靠冻结与去指数化，财政改善没有坚持；《兑换法》用法律规定 1 万奥斯特拉尔兑 1 美元、储备不少于基础货币、禁止指数化条款，政府不能再靠铸币税，必须有大的基本盈余。
+\end{answers}
+
+回到拉巴斯。第 21060 号法令把汽油的价格写成了美元，每升 30 美分，每半个月按官方汇率折成比索\cite{ds21060}。一个连自己货币的价格都要按美元来定的政府，承认的正是人们已经不再拿比索当计价单位（本书的解读）。两年以后，玻利维亚的通胀降到 14.6\%\cite{weo2026}。\chref{ch:latamdebt}引布洛与罗戈夫说，它的经济在六年的衰退以后于 1987 年恢复增长\cite{bulowrogoff1988}。恶性通胀说明，货币走到极端可以拖垮一个经济。下一部分从 1980 年代的另一条思路讲起，那里的经济学家问，经济的起伏是否根本不需要货币来解释（本书的概括）。衰退会不会只是经济对技术冲击的最优反应？
+% 据: ds_art75, br_else

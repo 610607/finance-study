@@ -6,7 +6,8 @@
   "retrieved": "2026-12-13",
   "license": "Short quotations for teaching and criticism; no photographs are used and no chart or table of any source is reproduced as an image (the figures of the chapter are drawn from H.15, from the World Bank's data and from the book's own calculations). Boughton's Silent Revolution: '©2001 International Monetary Fund' (row bo_copyright); short phrases are quoted in Chinese translation and the pages are cited. The FDIC's History of the Eighties and the Treasury's press release are works of the United States government, in the public domain (17 U.S.C. § 105). Federal Reserve History: short phrases, the page cited. The Brookings Papers and the Journal of Development Economics: short phrases in translation, the pages cited; the copy of Diaz-Alejandro (1985) posted for a course is used only to check the quotations and is not distributed. The World Bank's data: 'CC BY-4.0' with the licence page https://datacatalog.worldbank.org/public-licenses#cc-by (rows wdi_license, wdi_license_url, arc_license, arcbx_license); the book credits the World Bank and says which numbers are its own calculation. The Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public). The authority records of the Library of Congress (rows loc_*) and of the Deutsche Nationalbibliothek (rows gnd_*) are public data.",
   "used_in": [
-    51
+    51,
+    52
   ],
   "fetch": "data/fetch/latamdebt51.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 51 (references_zh.tex): boughton2001, fdic1997, simsromero2013, krugman1988, brady1989, dalejandro1984, krugman1984, sachs1985, sachs1986, bulowrogoff1988, sachs1988, dalejandro1985, wdi51, h15data, loc51, gnd51.",

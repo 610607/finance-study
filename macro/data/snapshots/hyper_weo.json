@@ -1,0 +1,52 @@
+{
+  "title": "IMF, World Economic Outlook database (October 2026): inflation of average consumer prices for Argentina, Bolivia, Brazil, Israel, Nicaragua, Peru, Venezuela and Zimbabwe, and general government net lending/borrowing for Bolivia, Venezuela and Zimbabwe, 1980-2022",
+  "source": "International Monetary Fund, DataMapper API v1 (www.imf.org/external/datamapper/api/v1), which serves the World Economic Outlook database; the answer of the indicators list names the edition",
+  "url": "https://www.imf.org/external/datamapper/api/v1/",
+  "series": "indicator (PCPIPCH or GGXCNL_NGDP), countrycode (ISO 3), year, value (as the API gives it, written as the repr of the float): the observations of 1980-2022 of the countries named; the indicators, in the API's words (label, unit, source): see 'definitions'.",
+  "retrieved": "2026-12-13",
+  "license": "The IMF's terms for data: users 'may download, extract, copy, create derivative works, publish, distribute, and use Data obtained from IMF Sites' with attribution, and the World Economic Outlook database is among the Data (rows imf_dataterms, imf_attrib, imf_weo of hyper_facts). The book credits the IMF's World Economic Outlook database (bibitem weo2026) and says which numbers are its own calculation.",
+  "used_in": [
+    52
+  ],
+  "fetch": "data/fetch/hyper52.py",
+  "citation": "International Monetary Fund, World Economic Outlook database, October 2026, via the DataMapper API (bibitem weo2026 of Chapter 52)",
+  "notes": "The DataMapper answers with every country whatever the countries in the URL (the URLs name the chapter's); the script keeps the countries named and the years 1980-2022, and checks that the answer holds only the indicator asked for and that the indicators list gives the label, unit and source recorded here ('World Economic Outlook (October 2026)'). The years after 2022 (the IMF's later data and projections, to 2031) are not used. A negative GGXCNL_NGDP is a deficit; the chapter writes the deficit as a positive share of GDP. The database has no consumer prices for Argentina before 1998 (the first year of ARG in this snapshot): the chapter uses the World Bank's GDP deflator for Argentina (hyper_wdi). The WEO's annual averages differ from the twelve-month changes the sources quote (Boughton's 23,500 per cent for Bolivia; Koech's monthly peaks); the chapter says which is which.",
+  "definitions": {
+    "PCPIPCH": [
+      "Inflation rate, average consumer prices",
+      "Annual percent change",
+      "World Economic Outlook (October 2026)"
+    ],
+    "GGXCNL_NGDP": [
+      "General government net lending/borrowing",
+      "Percent of GDP",
+      "World Economic Outlook (October 2026)"
+    ]
+  },
+  "documents": {
+    "weo_pcpi_52": {
+      "url": "https://www.imf.org/external/datamapper/api/v1/PCPIPCH/BOL/ISR/BRA/PER/NIC/VEN/ZWE",
+      "format": "json",
+      "sha256": "e36fb78dc58c5b50df615add2656469d316fe0c11416559b473de78d56b9aa1d",
+      "version": "IMF DataMapper API v1, PCPIPCH (the answer holds every country), retrieved 2026-12-13",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "weo_ggx_52": {
+      "url": "https://www.imf.org/external/datamapper/api/v1/GGXCNL_NGDP/VEN/ZWE",
+      "format": "json",
+      "sha256": "3998423e86939c0537536abb1705e2a5407624b8d8e1f963b5d75f31f45543e2",
+      "version": "IMF DataMapper API v1, GGXCNL_NGDP (the answer holds every country), retrieved 2026-12-13",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "weo_ind_52": {
+      "url": "https://www.imf.org/external/datamapper/api/v1/indicators",
+      "format": "json",
+      "sha256": "0237c9006063522f2828e7ea8675ba74aea83b18fe6e7e0347c500a0414ec0a5",
+      "version": "IMF DataMapper API v1, the list of indicators with their label, unit and source, retrieved 2026-12-13",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    }
+  }
+}

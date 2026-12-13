@@ -1,0 +1,26 @@
+{
+  "title": "IBGE, SIDRA table 1737: IPCA, monthly change (%), Brazil, January 1980 to December 2000",
+  "source": "Instituto Brasileiro de Geografia e Estatística, Sistema IBGE de Recuperação Automática (SIDRA), the API apisidra.ibge.gov.br, table 1737, variable 63 ('IPCA - Variação mensal')",
+  "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/198001-200012?formato=json",
+  "series": "month (YYYYMM, SIDRA's code of the month), pct (the monthly change of the IPCA in per cent, as SIDRA prints it, two decimals)",
+  "retrieved": "2026-12-13",
+  "license": "IBGE's open data plan defines open data as 'disponibilizados sob licença aberta que permita sua livre utilização' and lists SIDRA among the instruments of its open data initiative (rows ibge_open, ibge_sidra of hyper_facts). The book credits IBGE's SIDRA, table 1737 (bibitem ibge1737).",
+  "used_in": [
+    52
+  ],
+  "fetch": "data/fetch/hyper52.py",
+  "citation": "IBGE, SIDRA, table 1737 (bibitem ibge1737 of Chapter 52)",
+  "notes": "The answer is a JSON list whose first element is the header; the script checks the header, that the months run from 198001 to 200012 without a gap, and that every row is Brazil, unit '%', variable 63. The IPCA is the broad consumer price index; its monthly change of March 1986 (4.77 per cent) does not match Boughton's prices 'broadly unchanged' in March and April 1986, and the chapter says so.",
+  "definitions": {
+    "63": "IPCA - Variação mensal"
+  },
+  "documents": {
+    "sidra1737_52": {
+      "url": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63/p/198001-200012?formato=json",
+      "format": "json",
+      "sha256": "0ac7842d51e9e9924e6a320c07a0c4d860a0d6f888b28df05a837946ad042734",
+      "version": "IBGE SIDRA API, table 1737, variable 63, Brasil, 198001-200012, retrieved 2026-12-13",
+      "retrieved": "2026-12-13"
+    }
+  }
+}
