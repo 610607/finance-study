@@ -13,11 +13,13 @@ Inputs:
                                 persons named. data/fetch/verify_web_quotes.py checks the quotations against the
                                 documents; data/fetch/hyper52.py fetches them
   weimar_facts, intro_facts,    the rows of other chapters' snapshots that this chapter cites again (REUSED): Sargent
-  latamdebt_facts               (1982) and Fischer, Sahay and Végh (2002); Koech's Table 1; Boughton and Sachs on
+  latamdebt_facts               (1982) and Fischer, Sahay and Végh (2002); Koech's Table 1 and his sentence on what
+                                Zimbabwe lost; Boughton and Sachs on
                                 Bolivia. Their own scripts check their readings
   hyper_weo                     the IMF's World Economic Outlook database (October 2026): consumer price inflation and
                                 general government net lending, 1980-2022
-  hyper_wdi                     the World Bank: Argentina's GDP deflator, 1975-2000
+  hyper_wdi                     the World Bank: Argentina's GDP deflator, 1975-2000; Israel's consumer prices,
+                                1979-1986 (to check the WEO's 1980)
   hyper_ipca                    IBGE's SIDRA, table 1737: Brazil's IPCA, monthly change, 1980-2000
   zh/ch01 ... ch83              the statements of other chapters that this chapter repeats (EVENTS); the chapters that
                                 point here (POINTERS)
@@ -65,7 +67,7 @@ REUSED = {
                      ("fsv_cagan", "fsv_veryhigh", "s_three", "s_auscommit", "s_hungarybank", "s_limits",
                       "s_budgetscope", "s_ausloan", "s_hungary", "s_ausabrupt", "s_ausaug")),
     "intro_facts": ("data/fetch/verify_web_quotes.py",
-                    ("ko_t1", "ko_t1_col", "ko_t1_de", "ko_t1_zw", "ko_cso", "ko_march07")),
+                    ("ko_t1", "ko_t1_col", "ko_t1_de", "ko_t1_zw", "ko_cso", "ko_march07", "ko_wiped")),
     "latamdebt_facts": ("data/fetch/latamdebt51.py", ("bo_23500", "br_else", "sa88_april")),
 }
 
@@ -304,7 +306,7 @@ MISPRINTS = [("bo10_psbr", "27!/2", "'27!/2' for 27½"),
              ("bo10_argdeficit", "5!/2", "'5!/2'"),
              ("bo10_brazil3", "12!/2", "'12!/2'"),
              ("ko_t1_hu2", "1.295x1016", "'1.295x1016' for 1.295 × 10^16")]
-N_QUOTED = 139
+N_QUOTED = 142
 IMAGES = ("kl1992_52", "ems1992_52", "gf1979_52", "boi1985_52")
 CHECKED_IMAGES = ("kl1992_52", "ems1992_52", "boi1985_52")      # found by the builder in the corrected text layer
 
@@ -561,9 +563,18 @@ def deficit(cc: str, y: int) -> float:
 def deflator() -> pd.Series:
     """year -> the inflation of Argentina's GDP deflator, per cent (WDI)."""
     df = data(WDI)
-    assert set(df["countrycode"]) == {"ARG"}
-    s = df.set_index("year")["value"]
+    assert set(zip(df["indicator"], df["countrycode"])) == {("NY.GDP.DEFL.KD.ZG", "ARG"), ("FP.CPI.TOTL.ZG", "ISR")}
+    s = df[df["indicator"] == "NY.GDP.DEFL.KD.ZG"].set_index("year")["value"]
     assert list(s.index) == list(range(1975, 2001))
+    return s
+
+
+@lru_cache(maxsize=None)
+def israel_wdi() -> pd.Series:
+    """year -> the inflation of Israel's consumer prices, per cent (WDI), 1979-1986: a check on the WEO's 1980."""
+    df = data(WDI)
+    s = df[df["indicator"] == "FP.CPI.TOTL.ZG"].set_index("year")["value"]
+    assert list(s.index) == list(range(1979, 1987))
     return s
 
 
@@ -748,7 +759,10 @@ def world(F, Y, Q):
     said("每月 50\\%，一年就是约 130 倍（本书的计算）", C[0], (1 + C[0] / 100) ** 12)
     assert 125 < (1 + C[0] / 100) ** 12 < 135
     has("ko_30", "Besides Zimbabwe")
-    said("列出 30 次恶性通胀，有 5 次在 1980 年代至 1990 年代初的拉丁美洲", F["ko_30"][0] + 1, 5, 1980, 1990)
+    # Bernholz's book (2003) cannot hold Zimbabwe's 2007-09: Koech added it to the 29 of the table
+    assert F["ko_t1_src"][0] < F["ko_march07"][0] and Q["ko_t1_zw"].startswith("Zimbabwe 2007")
+    said("Koech 转录了 Bernholz 的表，再加上津巴布韦，共列出 30 次恶性通胀", F["ko_30"][0] + 1)
+    said("其中 5 次在 1980 年代至 1990 年代初的拉丁美洲", 5, 1980, 1990)
     rows = ("ko_t1_bol", "ko_t1_nic", "ko_t1_per", "ko_t1_arg", "ko_t1_bra")
     assert all(1980 <= F[r][0] < 1990 for r in rows) and all(1984 <= Y[r] <= 1993 for r in rows)
     vals = []
@@ -792,7 +806,8 @@ def world(F, Y, Q):
     assert table.count("\\\\") - 1 == 13                                            # 13 rows under the head
     said("\\fig{hyper_peaks}{1980—2022 年几个国家的年通胀率", 1980, 2022)
     said("纵轴按 1 加通胀率取对数", 1)
-    said("(a) 1980—1996 年的拉丁美洲与以色列；(b) 2000—2022 年的津巴布韦与委内瑞拉", 1980, 1996, 2000, 2022)
+    said("(a) 1980—1996 年的拉丁美洲，与 1981—1996 年的以色列（见本章的史料说明）；(b) 2000—2022 年的津巴布韦与委内瑞拉",
+         1980, 1996, 1981, 1996, 2000, 2022)
     said("数据：国际货币基金组织，《世界经济展望》2026 年 10 月版数据库", 2026, 10)
     has("ko_cso", "July 2008", "estimates are much higher")
     said("津巴布韦是统计局最后一次公布的月度数字（2008 年 7 月）", Y["ko_cso"], month("ko_cso", "July"))
@@ -919,7 +934,7 @@ def four(F, Y, Q):
     has("s_budgetscope", "deliberate, permanent actions")
     has("s_ausloan", "gold crowns")
     has("s_hungary", "gold krones", "placed abroad in July 1924")
-    said("奥地利一笔 6.5 亿金克朗的国际贷款，匈牙利 1924 年 7 月在国外发行 2.5 亿金克朗的重建贷款", F["s_ausloan"][0] * 1e6,
+    said("奥地利一笔 6.5 亿金克朗（按黄金计值的克朗）的国际贷款，匈牙利 1924 年 7 月在国外发行 2.5 亿金克朗的重建贷款", F["s_ausloan"][0] * 1e6,
          F["s_hungary"][1], month("s_hungary", "July"), F["s_hungary"][0] * 1e6)
     has("ko_stabilized", "independent central bank", "fiscal regime", "credible exchange rate stabilization")
     has("ko_overnight", "virtually overnight")
@@ -963,9 +978,11 @@ def y1985(F, Y, Q):
     has("bo_succeeded", "the strategy succeeded")
     has("bo_november", "In late November", "returned to La Paz")
     said("11 月底，代表团回到拉巴斯谈判", month("bo_november", "November"))
-    has("bo_tin", "world tin prices", "principal exports")
-    has("bo_strike", "general strike")
-    has("bo_confidence", "Confidence was bolstered")
+    has("bo_tin", "world tin prices", "principal exports", "by allowing the exchange rate to depreciate")
+    assert F["bo_tin"][0] == 1 / 3
+    say("当局的应对是让汇率贬值约三分之一，他说，这增强了信心")             # the confidence came from the response
+    has("bo_strike", "general strike", "in protest", "to maintain control of the economy")
+    has("bo_confidence", "Confidence was bolstered", "reacted to a series of shocks")
     has("bo_sachs", "economic advisor", "against accepting the Fund's recommendation")
     has("bo_nowait", "never seriously questioned within the Fund")
     has("bo_moot", "essentially moot")
@@ -1028,9 +1045,14 @@ def y1985(F, Y, Q):
     has("boi_twelve", "intended to be temporary", "three monthly instalments beginning in December 1985")
     said("双方商定从 1985 年 12 月起分三个月补发 12\\%", W[2], month("boi_twelve", "December"), W[0])
     assert W[1] == 3
-    # the box of the two stabilisations
+    # the box of the two stabilisations, and the definitions in the text before it
     has("kl_orthdef", "do not include incomes policies")
-    has("kl_hetdef", "temporary use of price and wage controls", "freeze")
+    has("kl_hetdef", "temporary use of price and wage controls", "freeze", "tight fiscal and financial policies",
+        "fixed exchange rate")
+    has("kl_bolivia", "orthodox stabilization of August 1985")
+    has("kl_onlytwo", "the Israeli program of 1985")
+    said("按这个定义，玻利维亚 1985 年 8 月的稳定是正统的，以色列 1985 年的计划是异端的", F["kl_bolivia"][0],
+         month("kl_bolivia", "August"), F["kl_onlytwo"][1])
     said("\\begin{compare}{1985 年的两种稳定}", F["bo_aug29"][1])
     said("赤字比上一财年少 15 亿美元，解雇 1 万名公共部门雇员", C[0] * 1e9, F["boi_dismiss"][0])
     said("先贬值 18.8\\%，再稳定在约 1.5 新谢克尔兑 1 美元", D[2], F["boi_band"][0], 1)
@@ -1236,7 +1258,9 @@ def test(F, Y, Q):
     has("mnb_taxpengo2", "public taxes, public utility fees", "strict maturity deadlines")
     has("mnb_taxindex", "retail price index")
     R = F["mnb_record"]
-    said("1946 年 7 月 10 日，一天贬值约 348\\%，物价 11 小时之内就几乎翻了一番", R[1], month("mnb_record", "July"), R[0], R[2], R[3])
+    # the volume's 'devaluation of 348.46 per cent' is the rise of prices that day: 11 hours to double (the 史料说明)
+    assert abs(24 * np.log(2) / np.log(1 + R[2] / 100) - R[3]) < 0.5
+    said("1946 年 7 月 10 日，物价一天上涨约 348\\%，11 小时之内就几乎翻了一番", R[1], month("mnb_record", "July"), R[0], R[2], R[3])
     has("mnb_functions", "lost all of its former functions", "gold, foreign currency or ordinary commodities")
     Fo = F["mnb_forint"]
     has("mnb_forint", "1 August 1946", "200 million tax pengős")
@@ -1255,6 +1279,17 @@ def test(F, Y, Q):
     has("imf_dollarization", "full dollarization in late 2008")
     said("它在 2008 年底转向完全美元化", F["imf_dollarization"][0])
     said("津巴布韦的消费物价 2008 年上涨 231,150,889.4\\%，2009 年 6.2\\%", 2008, cpi("ZWE", 2008), 2009, cpi("ZWE", 2009))
+    # what it cost
+    has("ko_adverse", "wealth and savings are wiped out within months", "especially those on fixed incomes")
+    say("Koech 说，恶性通胀几个月之内就抹掉财富与储蓄，基本商品的价格许多人买不起，靠固定收入过活的人尤其如此")
+    has("ko_lost", "the local legal tender lost more")
+    has("ko_lost2", "99.9 percent of its value", "Hanke")
+    assert F["ko_lost"][:2] == [2007, 2008]
+    said("他转述的估计是，2007 年到 2008 年，津巴布韦的法定货币失去了 99.9\\% 以上的价值", *F["ko_lost"][:2],
+         F["ko_lost2"][0])
+    has("ko_wiped", "by 2008, they wiped out the wealth of citizens")
+    has("ko_halfcentury", "set the country back more than a half century")
+    said("到 2008 年，恶性通胀与经济困境抹掉了公民的财富，让国家倒退了半个多世纪", F["ko_wiped"][0])
     Qs = F["imf_quasi"]
     has("imf_quasi", "nominally at par to the US dollar")
     said("2016—2018 年的大额财政赤字靠发行名义上与美元等值的准货币工具融资", Qs[0], 2000 + Qs[1])
@@ -1274,6 +1309,7 @@ def test(F, Y, Q):
     said("广义政府的赤字 2018 年是 GDP 的 31.9\\%，2019 年 10.8\\%，2021 年 4.8\\%", *[x for y, v in Dv.items() for x in (y, v)])
     assert list(Dv.values()) == sorted(Dv.values(), reverse=True)                   # 赤字与通胀一起下降
     assert all(cpi("VEN", y) > cpi("VEN", y + 1) for y in range(2018, 2022))
+    say("萨金特的四次靠的是一次让人相信的体制转变；委内瑞拉没有这样的一天，预期也就没有一夜之间改过来，这与他的说法相合（本书的解读）")
 
 
 def debate(F, Y, Q):
@@ -1317,7 +1353,9 @@ def deeper(F, Y, Q):
          mx.max())
     B, Sa = F["bo_23500"], F["sa88_april"]
     has("sa88_april", "by August 1985")
-    said("Boughton 说下一届政府上台前的 12 个月是 23,500\\%，萨克斯说 1985 年 8 月达到 24,000\\%", B[5], B[4], Sa[1],
+    has("bo_23500", "before a successor government")
+    has("bo_aug29", "new policy regime on August 29, 1985")                          # “before … could introduce a new policy regime”
+    said("Boughton 说新政府推出新政策以前的 12 个月是 23,500\\%，萨克斯说 1985 年 8 月达到 24,000\\%", B[5], B[4], Sa[1],
          month("sa88_april", "August"), Sa[2])
     said("《世界经济展望》的 1985 年平均是 11,749.6\\%", 1985, cpi("BOL", 1985))
     said("Boughton 的 1982 年将近 300\\%、1984 年 2,000\\% 以上，与数据库的年平均 123.6\\% 与 1,281.3\\% 也不同", B[1], B[0], B[3],
@@ -1326,8 +1364,12 @@ def deeper(F, Y, Q):
     E = F["br_else"]
     has("br_else", "ended a severe hyperinflation in early 1986", "resumed growth in 1987")
     said("引布洛与罗戈夫说玻利维亚 1986 年初结束了恶性通胀，法令却是 1985 年 8 月的", E[0], F["ds_sign"][1], 8)
-    said("结束要等月涨幅在 50\\% 以下保持一年；1985 年底那次反复，把结束推到了 1986 年初，Koech 的表也写作 1984—1986 年",
-         F["fsv_cagan"][1], 1985, E[0], F["ko_t1_bol"][0], 1986)
+    # Cagan's end can move to early 1986 only if the relapse went above 50 % a month; the snapshots hold no monthly
+    # Bolivian prices, so the text says the two dates may agree, not that they do
+    has("kl_bolivia2", "briefly reemerged")
+    said("结束要等月涨幅在 50\\% 以下保持一年；1985 年底那次反复若又越过 50\\%，结束就推到 1986 年初，Koech 的表也写作 1984—1986 年",
+         F["fsv_cagan"][1], 1985, F["fsv_cagan"][1], E[0], F["ko_t1_bol"][0], 1986)
+    said("反复的月涨幅有没有越过 50\\%，本书没有月度数据可以核对，所以两个日期只是可能一致（本书的解读）", F["fsv_cagan"][1])
     say("文字层把一些字母的次序弄乱了（“pirce”）")
     said("以色列银行 1985 年年报的扫描本", F["boi_title"][0])
     N = F["loc_menemnote"]
@@ -1335,7 +1377,9 @@ def deeper(F, Y, Q):
     said("美国国会图书馆的规范记录说大概是 1930 年，也可能是 1935 年，本书写 1930 年", N[0], N[1], N[0])
     R = F["mnb_record"]
     hours = 24 * np.log(2) / np.log(1 + R[2] / 100)
-    said("7 月 10 日那天“11 小时之内”，文集的前言说大约每 15 小时；按一天 348.46\\% 算，是约 11.1 小时（本书的计算）", 7, R[0], R[3],
+    has("mnb_record", "a devaluation of 348.46 per cent")
+    said("7 月 10 日那天“11 小时之内”，文集的前言说大约每 15 小时；文集把那天记作贬值 348.46\\%，按物价一天上涨这么多算，是约 11.1 小时（本书的计算）",
+         7, R[0], R[3],
          F["mnb_15h"][0], R[2], hours)
     has("mnb_15h", "roughly every 15 hours")
     has("mnb_otherstable", "The largest hyperinflations in world history")
@@ -1347,6 +1391,11 @@ def deeper(F, Y, Q):
     said("《世界经济展望》2026 年 10 月版没有阿根廷 1998 年以前的消费物价", 2026, 10, first_arg)
     assert "(October 2026)" in data_meta(WEO)["definitions"]["PCPIPCH"][2]
     said("数据库里 2023 年以后的数本书不用", 2023)
+    I = israel_wdi()
+    said("以色列 1980 年的消费物价涨幅，数据库给的是 316.6\\%，世界发展指标给的是 131.0\\%；1981—1985 年两者相差不到 3 个百分点，所以图",
+         1980, cpi("ISR", 1980), I[1980], 1981, 1985, 3)
+    assert max(abs(cpi("ISR", y) - I[y]) for y in range(1981, 1986)) < 3
+    said("的以色列从 1981 年画起", 1981)
     assert W.index.get_level_values("year").max() == 2022
 
 
@@ -1360,6 +1409,7 @@ def legacy(F, Y, Q):
          F["bo_23500"][4], 100 * i, 100 * (i - (r + up - 1)))
     said("按 $1+i=(1+r)(1+\\pi)$", 1, 1, 1)
     has("s_three", "additional government borrowing from the central bank stopped", "budget swung into balance")
+    say("萨金特讲的德国，政府不再向中央银行追加借款、预算转为平衡与通胀停止，是同时发生的；奥地利与匈牙利也都用规则管住了中央银行给政府的垫款")
     said("波兰 1989—1990 年与前苏联地区的高通胀", 1989, 1990)
 
 
@@ -1405,6 +1455,9 @@ def figures_data() -> None:
     """What the figures and their captions assert of their data."""
     for cc in ("BOL", "ISR", "BRA", "PER", "NIC"):
         assert all(not np.isnan(cpi(cc, y)) for y in range(1980, 1997)), cc
+    # the WEO's Israel of 1980 is out of line with the World Bank's; the other years of 1981-1985 agree within 3 points
+    assert abs(cpi("ISR", 1980) - israel_wdi()[1980]) > 100
+    assert all(abs(cpi("ISR", y) - israel_wdi()[y]) < 3 for y in range(1981, 1986))
     assert all(not np.isnan(deflator()[y]) for y in range(1980, 1997))
     for cc in ("ZWE", "VEN"):
         assert all(not np.isnan(cpi(cc, y)) for y in range(2000, 2023)), cc
@@ -1446,7 +1499,7 @@ EVENTS = [("\\chref{ch:weimar}讲过卡甘（Phillip Cagan, 1927—2012）的定
           ("\\chref{ch:ratex}讲过适应性预期", "ch48_ratex", "这就是\\textbf{适应性预期}的公式"),
           ("\\chref{ch:weimar}说，1923 年德国稳定以后钞票增加，也没有带来新的通胀", "ch26_weimar",
            "1923 年的物价与钞票没有固定的比例，稳定以后钞票增加，也没有带来新的通胀"),
-          ("\\chref{ch:weimar}讲了其中的德国，又用一个案例框讲了奥地利与匈牙利", "ch26_weimar", "\\begin{case}"),
+          ("\\chref{ch:weimar}讲过的德国，以及那一章用一个案例框讲过的奥地利与匈牙利", "ch26_weimar", "\\begin{case}"),
           ("\\chref{ch:soviet}讲过苏联的办法：稳定的切尔文银行券与急剧贬值的旧卢布纸币并行流通", "ch31_soviet",
            "一种稳定的货币，与一种严重膨胀、灾难性地贬值的货币并行流通"),
           ("1924 年 3 月旧卢布按 5 万个 1923 年版换一个新卢布收回", "ch31_soviet",
@@ -1524,7 +1577,7 @@ ITEM_OF = {"ds21060_52": "ds21060", "bo10_51": "boughton2001", "bo11_51": "bough
            "gf1979_52": "goodfriend1979", "boi1985_52": "boi1985", "mnb2016_52": "mnb2016", "koech2011": "koech2011",
            "imf19189_52": "imfpr19189", "imf19355_52": "imfpr19355", "imfcopy_52": "weo2026", "wdimeta_52": "wdi52",
            "ibgepda_52": "ibge1737", "weo_pcpi_52": "weo2026", "weo_ggx_52": "weo2026", "weo_ind_52": "weo2026",
-           "wdidefl_52": "wdi52", "sidra1737_52": "ibge1737"}
+           "wdidefl_52": "wdi52", "sidra1737_52": "ibge1737", "wdicpi_52": "wdi52", "wdicpimeta_52": "wdi52"}
 OWN = {"ds21060", "boughton2012", "ley23928", "lei9069", "kiguel1992", "easterly1992", "goodfriend1979", "boi1985",
        "mnb2016", "imfpr19189", "imfpr19355", "weo2026", "wdi52", "ibge1737", "loc52"}
 # the works of other chapters' blocks this chapter cites: the ones whose rows it reuses, and the people's records
@@ -1596,7 +1649,8 @@ def unescape(s: str) -> str:
 def witnesses(F, Q):
     """The licences and the bibliography block of the chapter."""
     lic = meta()["license"]
-    for rid in ("imf_dataterms", "imf_attrib", "imf_weo", "wdi52_license", "wdi52_license_url", "ibge_open",
+    for rid in ("imf_dataterms", "imf_attrib", "imf_weo", "wdi52_license", "wdi52_license_url", "wdicpi52_license",
+                "wdicpi52_license_url", "ibge_open",
                 "ibge_sidra", "mnb_otherstable"):
         assert re.search(r"\(rows? [^)]*\b" + rid + r"\b", lic), rid
     for words in ("CC BY-4.0", "no photograph is used", "is not used", "public data"):
@@ -1606,6 +1660,8 @@ def witnesses(F, Q):
     has("imf_dataterms", "publish, distribute, and use Data")
     has("imf_attrib", "attribution to the IMF as the source")
     has("wdi52_license", "CC BY-4.0")
+    has("wdicpi52_license", "CC BY-4.0")
+    assert "FP.CPI.TOTL.ZG" in data_meta(WDI)["license"]
     has("ibge_open", "licença aberta")
     # the sources of the reused rows are the same documents
     for name in ("weimar_facts", "intro_facts"):

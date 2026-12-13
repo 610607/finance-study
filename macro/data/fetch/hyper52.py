@@ -15,11 +15,12 @@ Four snapshots:
   hyper_weo     the IMF's World Economic Outlook database (October 2026, DataMapper API): inflation of average consumer
                 prices for Bolivia, Israel, Brazil, Peru, Nicaragua, Venezuela, Zimbabwe and Argentina, and general
                 government net lending for Bolivia, Venezuela and Zimbabwe, 1980-2022
-  hyper_wdi     the World Bank's API: inflation of Argentina's GDP deflator, 1975-2000
+  hyper_wdi     the World Bank's API: inflation of Argentina's GDP deflator, 1975-2000, and of Israel's consumer
+                prices, 1979-1986 (to check the WEO's 1980)
   hyper_ipca    IBGE's SIDRA, table 1737: the monthly change of Brazil's IPCA, January 1980 to December 2000
 
 Chapter 52 also reads rows of weimar_facts (Sargent 1982; Fischer, Sahay and Végh 2002), intro_facts (Koech's Table
-1) and latamdebt_facts (Boughton, Sachs), which data/fetch/weimar26.py, data/fetch/verify_web_quotes.py and
+1 and his sentence on what Zimbabwe lost) and latamdebt_facts (Boughton, Sachs), which data/fetch/weimar26.py, data/fetch/verify_web_quotes.py and
 data/fetch/latamdebt51.py fetch and check.
 
 The .json of hyper_facts lists every document with a URL and the SHA-256 of the copy read; the data snapshots list
@@ -52,7 +53,8 @@ WEO_KEYS = {"weo_pcpi_52": ("PCPIPCH", ("ARG", "BOL", "BRA", "ISR", "NIC", "PER"
             "weo_ggx_52": ("GGXCNL_NGDP", ("BOL", "VEN", "ZWE"))}
 WEO_INDICATORS = "weo_ind_52"
 WEO_YEARS = range(1980, 2023)            # the chapter uses no year after 2022
-WDI_KEY, WDI_IND, WDI_YEARS = "wdidefl_52", "NY.GDP.DEFL.KD.ZG", range(1975, 2001)
+WDI_KEYS = {"wdidefl_52": ("NY.GDP.DEFL.KD.ZG", "ARG", range(1975, 2001)),     # stands in for consumer prices
+            "wdicpi_52": ("FP.CPI.TOTL.ZG", "ISR", range(1979, 1987))}          # checks the WEO's Israel, 1980
 IPCA_KEY, IPCA_VAR = "sidra1737_52", "63"
 IPCA_MONTHS = [f"{y}{m:02d}" for y in range(1980, 2001) for m in range(1, 13)]
 
@@ -103,17 +105,19 @@ def weo(paths: dict[str, Path]) -> str:
     return table(["indicator", "countrycode", "year", "value"], sorted(out))
 
 
-def wdi(path: Path) -> str:
-    """countrycode, year, value: Argentina's GDP deflator, every year of the answer."""
-    head, rows = json.loads(path.read_text(encoding="utf-8"))
-    assert head["pages"] == 1 and int(head["total"]) == len(WDI_YEARS) == len(rows), head
+def wdi(paths: dict[str, Path]) -> str:
+    """indicator, countrycode, year, value: Argentina's GDP deflator and Israel's consumer prices, every year of the
+    answers."""
     out = []
-    for r in rows:
-        assert r["indicator"]["id"] == WDI_IND and r["indicator"]["value"] == meta(WDI)["definitions"][WDI_IND], r
-        assert r["countryiso3code"] == "ARG" and int(r["date"]) in WDI_YEARS, r
-        if r["value"] is not None:
-            out.append(("ARG", int(r["date"]), num(r["value"])))
-    return table(["countrycode", "year", "value"], sorted(out))
+    for key, (ind, cc, years) in WDI_KEYS.items():
+        head, rows = json.loads(paths[key].read_text(encoding="utf-8"))
+        assert head["pages"] == 1 and int(head["total"]) == len(years) == len(rows), head
+        for r in rows:
+            assert r["indicator"]["id"] == ind and r["indicator"]["value"] == meta(WDI)["definitions"][ind], r
+            assert r["countryiso3code"] == cc and int(r["date"]) in years, r
+            if r["value"] is not None:
+                out.append((ind, cc, int(r["date"]), num(r["value"])))
+    return table(["indicator", "countrycode", "year", "value"], sorted(out))
 
 
 def ipca(path: Path) -> str:
@@ -140,7 +144,7 @@ def main(offline: bool, write: bool) -> None:
             raise SystemExit(f"{key}: {note}")
         print(f"{'NOTE' if note else 'ok'} {key} {src['sha256'][:16]}{' ' + note if note else ''}")
         paths[key] = path
-    built = {WEO: weo(paths), WDI: wdi(paths[WDI_KEY]), IPCA: ipca(paths[IPCA_KEY])}
+    built = {WEO: weo(paths), WDI: wdi(paths), IPCA: ipca(paths[IPCA_KEY])}
     for name, text in built.items():
         out = SNAP / f"{name}.csv"
         if write:

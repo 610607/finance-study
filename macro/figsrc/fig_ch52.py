@@ -110,10 +110,11 @@ def hyper_peaks():
 
     _grid(a1, "y")
     for cc in ("NIC", "PER", "BRA", "ARG", "ISR", "BOL"):
-        _line(a1, ya, _series(cc, ya), cc)
+        x = ya[1:] if cc == "ISR" else ya          # the WEO's Israel of 1980 is out of line with the World Bank's
+        _line(a1, x, _series(cc, x), cc)
     for cc, x, y, ha in (("BOL", 1985.3, 11749.6 * 1.25, "left"), ("NIC", 1986.6, 13109.5 * 1.6, "right"),
                          ("PER", 1990.4, 7481.7 * 1.25, "left"), ("BRA", 1993.4, 2075.8 * 2.3, "left"),
-                         ("ARG", 1980.2, 2600, "left"), ("ISR", 1980.3, 316.6 * 1.9, "left")):
+                         ("ARG", 1980.2, 2600, "left"), ("ISR", 1980.2, 116.8 * 2.3, "left")):
         color, name = COUNTRY[cc]
         name = T("阿根廷\n（平减指数）", "Argentina\n(deflator)") if cc == "ARG" else name
         _text(a1, x, 1 + y / 100, name, color, ha=ha, weight="normal" if color == MUTED else "bold", size=7.6)

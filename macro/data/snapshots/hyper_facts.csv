@@ -85,6 +85,7 @@ tdw_exceeded,巴西,1994,,,,,tdw09_52,p. 427 (PDF p. 19),The rebound in economic
 ley_art1,阿根廷,1991,,1;1991;10000,,,ley23928_52,article 1,"Declárase la convertibilidad del Austral con el Dólar de los Estados Unidos de América a partir del 1º de abril de 1991, a una relación de DIEZ MIL AUSTRALES (A 10.000) por cada DOLAR,",article 1 (NFKC writes 'º' as 'o')
 ley_art4,阿根廷,1991,,100,,,ley23928_52,article 4,"En todo momento, las reservas de libre disponibilidad del BANCO CENTRAL DE LA REPUBLICA ARGENTINA en oro y divisas extranjeras, serán equivalentes a por lo menos el CIENTO POR CIENTO (100 %) de la base monetaria.",article 4
 ley_art7,阿根廷,1991,,1;1991,,,ley23928_52,article 7,"En ningún caso se admitirá la actualización monetaria, indexación por precios, variación de costos o repotenciación de deudas, cualquiera fuere su causa, haya o no mora del deudor, con posterioridad al 1º del mes de abril de 1991, en que entra en vigencia la convertibilidad del Austral.",article 7
+ley_art12,阿根廷,1991,,,,,ley23928_52,article 12,"Dado el diferente régimen jurídico aplicable al Austral, antes y después de su convertibilidad, considéraselo a todos sus efectos como una nueva moneda.",article 12: the convertible austral counts as a new currency
 ley_sancion,阿根廷,1991,,27;1991,,,ley23928_52,heading,Sanción: 27-03-1991,the date the law was passed
 lei_title,巴西,1995,,29;1995,,,lei9069_52,title,"LEI Nº 9.069, DE 29 DE JUNHO DE 1995",the title (NFKC writes 'º' as 'o')
 lei_art1,巴西,1994,,1;1994,,,lei9069_52,article 1,"A partir de 1º de julho de 1994, a unidade do Sistema Monetário Nacional passa a ser o REAL",article 1
@@ -228,6 +229,10 @@ ko_stabilized,世界,2011,,,,,koech2011,p. 8 (PDF p. 10),"Past chronic inflation
 ko_overnight,世界,2011,,,,,koech2011,p. 8 (PDF p. 10),"In most cases, price stability was achieved virtually overnight following exchange rate stabilization.",overnight
 ko_vegh,世界,2011,,12;19800;455.1,,,koech2011,p. 8 (PDF p. 10),"For example, Hungary and Germany experienced average monthly inflation rates in the 12 months prior to stabilization of 19,800 and 455.1 percent, respectively.",before stabilization (Végh 1991)
 ko_vegh2,世界,2011,,1.3;0.3;1991,,,koech2011,p. 8 (PDF p. 10),"After stabilization, the monthly rates over a year's time dropped to 1.3 and 0.3 percent, respectively (Vegh 1991).",after stabilization
+ko_adverse,世界,2011,,,,,koech2011,p. 11 (PDF p. 13),"Hyperinflation produces adverse impacts- wealth and savings are wiped out within months, and prices of basic commodities become out of reach to many, especially those on fixed incomes.",the costs of hyperinflation
+ko_lost,津巴布韦,2008,,2007;2008,,,koech2011,p. 2 (PDF p. 4),"2007 to 2008, the local legal tender lost more","Zimbabwe's currency, 2007-2008 (the two columns of the page interleave: the sentence goes on in ko_lost2)"
+ko_lost2,津巴布韦,2008,,99.9;2008,,,koech2011,p. 2 (PDF p. 4),than 99.9 percent of its value (Hanke 2008).,"the same sentence, the next line of its column"
+ko_halfcentury,津巴布韦,2008,,,,,koech2011,p. 5 (PDF p. 7),set the country back more than a half century.,the cost to Zimbabwe: the sentence of ko_wiped (intro_facts) goes on
 ko_t1_at,奥地利,1922,,1921;22;124.27,,,koech2011,p. 9 (PDF p. 11),Austria 1921-22 124.27,Table 1: Austria
 ko_t1_pl,世界,1924,,1921;24;187.54,,,koech2011,p. 9 (PDF p. 11),Poland 1921-24 187.54,Table 1: Poland
 ko_t1_su,世界,1924,,1922;24;278.72,,,koech2011,p. 9 (PDF p. 11),Soviet Union 1922-24 278.72,Table 1: the Soviet Union
@@ -250,6 +255,8 @@ imf_attrib,世界,2026,,,,,imfcopy_52,web page,"Distributed or reproduced Data m
 imf_weo,世界,2026,,,,,imfcopy_52,web page,World Economic Outlook database;,the WEO database is among the Data
 wdi52_license,世界,2026,,4,,,wdimeta_52,JSON,CC BY-4.0,the licence of NY.GDP.DEFL.KD.ZG
 wdi52_license_url,世界,2026,,,,,wdimeta_52,JSON,https://datacatalog.worldbank.org/public-licenses#cc-by,the licence's URL
+wdicpi52_license,世界,2026,,4,,,wdicpimeta_52,JSON,CC BY-4.0,the licence of FP.CPI.TOTL.ZG
+wdicpi52_license_url,世界,2026,,,,,wdicpimeta_52,JSON,https://datacatalog.worldbank.org/public-licenses#cc-by,the licence's URL
 ibge_open,巴西,2018,,,,,ibgepda_52,PDF p. 47,"disponibilizados sob licença aberta que permita sua livre utilização, consumo ou cruzamento.",the plan's definition of open data
 ibge_sidra,巴西,2018,,,,,ibgepda_52,PDF p. 8,o Banco de Tabelas Estatísticas SIDRA,SIDRA among the instruments of the open data initiative
 loc_paz,玻利维亚,2026,,1907;2001,,,loc_pazestenssoro52,authority record,"Paz Estenssoro, Víctor, 1907-2001",the heading
