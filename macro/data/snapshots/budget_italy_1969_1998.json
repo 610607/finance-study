@@ -1,0 +1,30 @@
+{
+ "title": "Italy: general government consolidated gross debt (% of GDP), GDP at current prices, the nominal long-term interest rate, and the net lending and interest of general government, 1969-1998 (Chapter 50: the debt after the 'divorce' of 1981)",
+ "source": "European Commission, Directorate General for Economic and Financial Affairs, AMECO (the annual macro-economic database), the archive of all series ameco0.zip",
+ "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+ "series": "debt_pct_gdp: ITA.1.0.319.0.UDGG, general government consolidated gross debt, excessive deficit procedure (based on ESA 2010), percentage of GDP at current prices (AMECO18.TXT); gdp_mrd: ITA.1.0.0.0.UVGD, gross domestic product at current prices, billions of euro (lire converted at the irrevocable rate; AMECO6.TXT); long_rate_pct: ITA.1.1.0.0.ILN, nominal long-term interest rates, percent (AMECO13.TXT); net_lending_pct_gdp: ITA.1.0.319.0.UBLGE, net lending (+) or net borrowing (-) of general government, excessive deficit procedure, percentage of GDP (AMECO16.TXT); interest_pct_gdp: ITA.1.0.319.0.UYIGE, interest of general government, excessive deficit procedure, percentage of GDP (AMECO16.TXT). AMECO gives these two from 1995 only (earlier years 'NA', empty here)",
+ "units": {
+  "UDGG": "(Percentage of GDP at current prices (excessive deficit procedure))",
+  "UVGD": "Mrd EURO-ITL",
+  "ILN": "(%)",
+  "UBLGE": "(Percentage of GDP at current prices (excessive deficit procedure))",
+  "UYIGE": "(Percentage of GDP at current prices (excessive deficit procedure))"
+ },
+ "retrieved": "2026-12-13",
+ "license": "The European Commission's legal notice: 'content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence' (row am_license of budget_facts); the book credits AMECO and says which numbers are its own calculation (the growth of GDP, the gap between the long-term rate and growth, the surplus of Example ex:budget-italy).",
+ "used_in": [
+  50
+ ],
+ "fetch": "data/fetch/budget50.py",
+ "citation": "European Commission, AMECO (bibitem ameco50 of Chapter 50)",
+ "notes": "The archive holds one semicolon-separated text file per chapter of the database, in Latin-1, one row per series with a column per year from 1960; missing values are written 'NA' (left empty here). The rows are those of Italy (country code ITA). The debt ratio follows the definition of the excessive deficit procedure and the national accounts of ESA 2010, so it differs from the series that the Banca d'Italia reconstructed for the years before 1995 (Signorini and Balassone, Francese and Pace give more than 120 and almost 122 per cent for 1994; AMECO gives 116.6). The long-term rate is the yield of government bonds of about ten years; it is not the average rate paid on the whole debt. AMECO is revised with each forecast of the Commission: the copy read is the archive whose files are dated 24 November 2026, and a later archive may change the numbers (data/fetch/budget50.py reports a different hash and compares the rebuilt CSV).",
+ "documents": {
+  "ameco_50": {
+   "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+   "format": "zip",
+   "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+   "version": "AMECO, the archive of all series (ameco0.zip, 7,358,991 bytes; its files dated 24 November 2026)",
+   "retrieved": "2026-12-13"
+  }
+ }
+}

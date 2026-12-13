@@ -1,0 +1,37 @@
+{
+ "title": "United States: federal receipts, outlays, surplus or deficit, debt held by the public, GDP and net interest, fiscal years 1946-1985 (Chapter 50: how the debt of the Second World War was worked off)",
+ "source": "Economic Report of the President, February 2000, tables B-76 (Federal receipts, outlays, surplus or deficit, and debt, selected fiscal years, 1939-2001), B-77 (the same as percent of gross domestic product, fiscal years 1934-2001) and B-78 (Federal receipts and outlays, by major category, and surplus or deficit, fiscal years 1940-2001), GovInfo; the tables' sources: Department of Commerce (Bureau of Economic Analysis), Department of the Treasury and Office of Management and Budget",
+ "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table76.pdf",
+ "series": "receipts_bn, outlays_bn, surplus_bn (total, on-budget and off-budget; deficit negative), debt_public_bn (federal debt held by the public, end of fiscal year) and gdp_bn (gross domestic product of the fiscal year): billions of dollars, B-76 (the first three figures of the row and the last two); surplus_pct_gdp and debt_public_pct_gdp: percent of GDP, B-77 (the fourth and sixth figures of the row); net_interest_bn: outlays for net interest, billions of dollars, B-78 (the third figure from the end of the row)",
+ "retrieved": "2026-12-13",
+ "license": "A work of the United States government, in the public domain (17 U.S.C. § 105).",
+ "used_in": [
+  50
+ ],
+ "fetch": "data/fetch/budget50.py",
+ "citation": "Economic Report of the President, February 2000, tables B-76 (p. 397), B-77 (p. 398) and B-78 (p. 399) (bibitem erp2000d of Chapter 50)",
+ "notes": "Read from the -layout text of the three one-page PDFs. The tables print decimals below one with a leading point ('.6') and the minus sign as U+2212; B-76 prints thousands with a comma ('1,013.7'). The tables' note: through fiscal year 1976 the fiscal year ran from 1 July to 30 June, from fiscal year 1977 from 1 October to 30 September; the transition quarter (July-September 1976) is a row of its own in each table and is not read. B-78 leaves blanks ('....') for categories not yet distinguished, so its rows are read from the end: the last figure is the surplus, which must equal B-76's, and the third from the end is net interest. Net interest is the outlay of the budget's function 'net interest', which is not the same as the interest paid on the debt held by the public, so the decomposition of Chapter 50 leaves the difference in its residual. The debt held by the public is at the end of the fiscal year and GDP is that of the fiscal year, so the ratio of B-77 is year-end debt over the year's GDP.",
+ "documents": {
+  "erpb76_50": {
+   "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table76.pdf",
+   "format": "pdf",
+   "sha256": "0b94fa0277657f6714b9761d5bb0d822e1f9f1dbd52c9594db7999c9357217b9",
+   "version": "Table B-76, printed p. 397 (one-page PDF)",
+   "retrieved": "2026-12-13"
+  },
+  "erpb77_50": {
+   "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table77.pdf",
+   "format": "pdf",
+   "sha256": "b5af39125c2d81472b34d191013ae5ecf02ff6c732e25d014f744bfd1b952d70",
+   "version": "Table B-77, printed p. 398 (one-page PDF)",
+   "retrieved": "2026-12-13"
+  },
+  "erpb78_50": {
+   "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table78.pdf",
+   "format": "pdf",
+   "sha256": "11e152b6b177b2c4359657e0ea35a1b0b9869a483cc0be19274ff40b1f750a07",
+   "version": "Table B-78, printed p. 399 (one-page PDF)",
+   "retrieved": "2026-12-13"
+  }
+ }
+}

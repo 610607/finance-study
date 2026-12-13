@@ -1,0 +1,157 @@
+{
+  "title": "The government budget constraint, Ricardian equivalence and unpleasant arithmetic: quotations of the Banca d'Italia's Considerazioni finali on 1980 (30 May 1981), Signorini's speech of 24 November 2025 on the Bank's autonomy, Balassone, Francese and Pace (Quaderni di Storia Economica 11, 2011), Sargent and Wallace (1981), Ricardo's 'Funding System' (Works, 1888), Barro (1974), Modigliani's Nobel lecture (1985), Howe's Budget statement of 26 March 1980 (The Fiscal Stance), the Economic Report of the President of 1984, the pages of AMECO and of the Commission's legal notice, and the records of the persons named",
+  "source": "bancaditalia.it (Considerazioni finali, Signorini, Quaderni di Storia Economica, the Bank's terms); minneapolisfed.org (Quarterly Review 531); archive.org (Ricardo's Works, text layer); eml.berkeley.edu (Barro, JSTOR copy); nobelprize.org; api.parliament.uk (historic Hansard); fraser.stlouisfed.org (Economic Report of the President 1984); economy-finance.ec.europa.eu and commission.europa.eu; id.loc.gov",
+  "url": "https://www.minneapolisfed.org/research/qr/qr531.pdf",
+  "series": "id, dynasty (the country), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch50.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'cover' or 'JSTOR cover' with the PDF page; 'title page', 'advertisement' or 'p. N' for the text layer of Ricardo's Works; 'col. N' for Hansard; 'web page' or 'authority record'), quote (verbatim from the text layer or the web page, including its misreadings, or typed from the page image for the sources of format 'image'), note (what the row says)",
+  "retrieved": "2026-12-13",
+  "license": "Short quotations for teaching and criticism; no photographs are used and no chart or table of any source is reproduced as an image (the figures of the chapter are drawn from the book's own calculations, from the data of the Economic Report of the President and from AMECO). Banca d'Italia (the Considerazioni finali, Signorini's speech and the Quaderni di Storia Economica): the Bank's terms say 'È consentita la citazione parziale di brani purché riportati tra virgolette e con indicazione della fonte, secondo il normale uso accademico.' (row bdi_copy); the book quotes short passages in Chinese translation and names each source. Sargent and Wallace: the Quarterly Review says 'Articles may be reprinted if the source is credited and the Research Department is provided with copies of reprints.' (row sw_reprint); the book reprints nothing, quotes short phrases and credits the source. The Economic Report of the President is a work of the United States government, in the public domain (17 U.S.C. § 105). Hansard: 'Contains Parliamentary information licensed under the Open Parliament Licence v3.0.'; the historic Hansard page reads '© UK Parliament' (row hw_copyright). Ricardo (1772-1823) and the printing of 1888 are in the public domain. Barro (1974): a JSTOR download posted on a university site, used only to check the quotations; the book gives the published pages and does not distribute it. Modigliani's Nobel lecture: 'Copyright © The Nobel Foundation 1985' (row md_copyright of consumption_facts, the same file); short phrases only, the page cited. AMECO (budget_italy_1969_1998) and the Commission's pages: 'content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence' (row am_license); the book credits AMECO and says which numbers are its own calculation. The authority records of the Library of Congress (rows loc_*) are public data.",
+  "used_in": [
+    50
+  ],
+  "fetch": "data/fetch/budget50.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 50 (references_zh.tex): bdi1981, signorini2025, bfp2011, sw1981, ricardo1888, barro1974, erp1984, ameco50, loc50; and to items of other chapters: modigliani1985 (Chapter 39), hansard1980 (Chapter 45).",
+  "notes": "Every quotation of a source that is not 'image' is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, tags removed from web pages, all strings of a JSON record, the plain text of the djvu.txt; whitespace and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), so the misreadings of the scans stay in the quotations, and each was also found on the PDF page its juan column gives. Named misreadings and misprints: 'X' for 'Y' (row): 'nel 199319' for 'nel 1993' with the mark of note 19 (sg_1993); 'nel 199426' for 'nel 1994' with the mark of note 26 (sg_60_120); 'twothirds' for 'two-thirds' (ec_twothirds), the hyphen at the end of a line being removed by the normalization; 'D.C,' for 'D.C.,' (ec_date); '/.' for 'l.', the sign of the pound (ri_third, ri_economy, ri_20000, ri_son); '0.1202' for '0.1448' (sw_mtable), a misprint of the original table: by the demand schedule (10) and the inflation of period 1 the real balance is 0.1448, which Table B2 of Appendix B prints for the same policy (sw_b2m); '0.1641' for '0.1645' (sw_lmtable), likewise: the demand schedule and the inflation of the same row (1.0684) give 0.1645. The title page of the Considerazioni finali is set in spaced capitals and is quoted as the text layer spaces it (cf_title). The text layer of Sargent and Wallace garbles the Greek letters and the operators of the equations, so equations (4) and (10), the parameters, the policies and the deficits of the example (rows of sw1981img_50) are read as if it had none; the table of the example and the rest of the paper are quoted from the text layer, each row of the table (sw_ttable, sw_ltable, sw_tbtable, sw_lbtable, sw_mtable, sw_lmtable) as the contiguous run of ten numbers the layer gives. The text layer of the copy of Barro runs words together, so the rows of barro1974img_50 are typed from the page images, and each was also found in the text layer of the same PDF page once spaces and hyphens are removed. The rows of the sources sw1981img_50 and barro1974img_50 are taken from page images rendered with pdftoppm (110-170 dpi): every quotation and number was read on the image; equations are written in plain text ('γ1', 'H(t−1)'). Ricardo's Works are quoted from the Internet Archive's text layer (djvu.txt), whose pages are not marked: the juan column gives the printed page read on the images of pp. 538-540 (PDF pp. 587-589 of the scan); the advertisement of the volume is dated April 1846 and the title page 1888, so the copy is a later printing of McCulloch's edition. Readings of the numbers (checks/check_ch50.py, READINGS): cf_title: the day and the year of the meeting from the spaced figures ('3 0', '1 9 8 1') and the year of the report; cf_q1: the year and '12.000' and '4.000' as 12000 and 4000 (the point separates thousands; the 17.000 of total domestic credit is not read); sg_primary: '3,2' as 3.2 (the comma is the decimal sign); sg_8000: '8.000' as 8000 and the 1 per cent; sg_1993 and sg_60_120: the years without the note marks; sg_20days: 'venti' as 20; sg_jan24: the date and 'ventesimo' as 20; bf_down: the figures and '2½' as 2.5; hw_4pc: the 4 per cent, the year 1980-81 and '£8½' as 8.5; sw_eq4 and sw_eq10: the number of the equation only (and the year of Cagan's study); ri_third and ri_economy: with 'forty-five' as 45. Quotations within quotations: the letters of Andreatta (12 February 1981) and of Ciampi (6 March 1981, 10 November and 23 December 1982), Ciampi's lecture of 18 February 1981, the joint note of 19 July 1981, Spadolini's speech of 1993 and Ciampi's Considerazioni finali on 1982 (rows sg_letter, sg_feb12, sg_mar6, sg_letter_src, sg_feb18, sg_feb18src, sg_underwrite, sg_note19, sg_spadolini, sg_1993, sg_14, sg_nov10, sg_goria, sg_cf82src, sg_vchi, sg_cf82) and Salvemini (2009) (sg_interregno, sg_salvemini) are read in Signorini's speech only; Balassone, Franco, Momigliano and Monacelli (2002) (bf_relied, bf_decline, bf_confidence, bf_emu, bf_hampered, with bf_2002src and bf_2002ref) is read in Balassone, Francese and Pace only. Sargent and Wallace write that the price level at t = 1 is 1.04 per cent higher under the tighter policy (sw_104); with the real balance of period 1 that the demand schedule gives, the book finds 1.42 per cent. The debt of 1994 is given three ways: AMECO 116.6 per cent (budget_italy_1969_1998), Signorini 'il 120 per cento' exceeded (sg_60_120) and Balassone, Francese and Pace 'almost 122 per cent' (bf_peak); the text says which is which. The discussions of the paper by Darby and by Miller and Sargent (Quarterly Review, 1984) were not obtained: the Federal Reserve Bank of Minneapolis refused the requests for them.",
+  "sources": {
+    "cf1980_50": {
+      "url": "https://www.bancaditalia.it/pubblicazioni/relazione-annuale/1980/cf80_considerazioni_finali.pdf",
+      "format": "pdf",
+      "sha256": "dca9dff30d5d7129269c1336c51cc1039ea20ed2c49a05596033877042116914",
+      "version": "Banca d'Italia, Assemblea generale ordinaria dei partecipanti, Roma, 30 maggio 1981, Anno 1980 (LXXXVII), Considerazioni finali (the Governor's concluding remarks on 1980; the Bank's typeset edition, 41 pages; printed page = PDF page)",
+      "retrieved": "2026-12-13"
+    },
+    "relpage_50": {
+      "url": "https://www.bancaditalia.it/pubblicazioni/relazione-annuale/1980/index.html",
+      "format": "html",
+      "sha256": "065b0977b4e1012402c042ec571e5266085ffd60cb0c75a8b105a314d7159901",
+      "version": "Banca d'Italia, the page of the Relazione annuale sul 1980 (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "bdicopy_50": {
+      "url": "https://www.bancaditalia.it/footer/copyright/index.html",
+      "format": "html",
+      "sha256": "b11e9defbb5e2e7818b7ab56003d0ef284c211787d723e2d4e3d0b531e97bbb6",
+      "version": "Banca d'Italia, 'Copyright' (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "sg2025_50": {
+      "url": "https://www.bancaditalia.it/pubblicazioni/interventi-direttorio/int-dir-2025/20251124-signorini/Signorini-20251124.pdf",
+      "format": "pdf",
+      "sha256": "73af850ea1521a5e19f77f339cfcb0ad11f01d75315945a6a4ab941806fe3763",
+      "version": "Luigi Federico Signorini, 'L'autonomia della Banca d'Italia fra politica ed economia', Firenze, 24 novembre 2025 (Banca d'Italia, speeches of the Governing Board; 12 pages; printed page = PDF page)",
+      "retrieved": "2026-12-13"
+    },
+    "qse11_50": {
+      "url": "https://www.bancaditalia.it/pubblicazioni/quaderni-storia/2011-0011/QSEn_11.pdf",
+      "format": "pdf",
+      "sha256": "bafdbc665cd62582f9750de14e3fe4515a309f08ad70d51acff1409ea3567f30",
+      "version": "Fabrizio Balassone, Maura Francese and Angelo Pace, 'Public Debt and Economic Growth in Italy', Banca d'Italia, Quaderni di Storia Economica (Economic History Working Papers) No. 11, October 2011 (printed page = PDF page - 1)",
+      "retrieved": "2026-12-13"
+    },
+    "sw1981_50": {
+      "url": "https://www.minneapolisfed.org/research/qr/qr531.pdf",
+      "format": "pdf",
+      "sha256": "5da0c90102e4b4fd157766c1134e75ebeb600751123dfc743d580479bedef025",
+      "version": "Thomas J. Sargent and Neil Wallace, 'Some Unpleasant Monetarist Arithmetic', Federal Reserve Bank of Minneapolis Quarterly Review 5(3), Fall 1981, pp. 1-17 (scan with a text layer; PDF p. 2 the cover of the issue; printed page = PDF page - 2)",
+      "retrieved": "2026-12-13"
+    },
+    "sw1981img_50": {
+      "url": "https://www.minneapolisfed.org/research/qr/qr531.pdf",
+      "format": "image",
+      "sha256": "5da0c90102e4b4fd157766c1134e75ebeb600751123dfc743d580479bedef025",
+      "version": "The same paper of Sargent and Wallace: its text layer garbles the Greek letters and the operators of the equations, so equations (4) and (10), the parameters and the policies of the example are read as from a scan without a text layer, on images of PDF pp. 6-8 (printed pp. 4-6) rendered with pdftoppm at 150-170 dpi",
+      "retrieved": "2026-12-13"
+    },
+    "swpage_50": {
+      "url": "https://www.minneapolisfed.org/research/quarterly-review/some-unpleasant-monetarist-arithmetic",
+      "format": "html",
+      "sha256": "b9d0307c2cdd7b3ba123c94cdee2d7a8188e2a396aa81a611d5710d58d428290",
+      "version": "Federal Reserve Bank of Minneapolis, the page of Quarterly Review 531 (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "ricardo_50": {
+      "url": "https://archive.org/download/worksdavidricar00mccugoog/worksdavidricar00mccugoog_djvu.txt",
+      "format": "txt",
+      "sha256": "9b4fa6d08408042191599ba009099c0e32d84541301b9124f3e751540c71baa8",
+      "version": "David Ricardo, 'Funding System', from the Supplement to the Encyclopaedia Britannica, in The Works of David Ricardo, with a notice of the life and writings of the author by J. R. McCulloch (London: John Murray, 1888; the advertisement is dated April 1846), pp. 513-548: the text layer (djvu.txt) of the Internet Archive's scan worksdavidricar00mccugoog, checked against the images of pp. 538-540 (PDF pp. 587-589 of the scan) rendered with pdftoppm at 110 dpi; the text layer prints the pound sign l. as '/.'",
+      "retrieved": "2026-12-13"
+    },
+    "barro1974_50": {
+      "url": "https://eml.berkeley.edu/~saez/course131/Barro74JPE.pdf",
+      "format": "pdf",
+      "sha256": "be6d97d3194f5b6266f3bb45d475694377147357965bc65add35b3a488233100",
+      "version": "Robert J. Barro, 'Are Government Bonds Net Wealth?', Journal of Political Economy 82(6), Nov.-Dec. 1974, pp. 1095-1117: a JSTOR download posted for a course at the University of California, Berkeley (PDF p. 1 JSTOR's cover; printed page = PDF page + 1093), used only to check the quotations",
+      "retrieved": "2026-12-13"
+    },
+    "barro1974img_50": {
+      "url": "https://eml.berkeley.edu/~saez/course131/Barro74JPE.pdf",
+      "format": "image",
+      "sha256": "be6d97d3194f5b6266f3bb45d475694377147357965bc65add35b3a488233100",
+      "version": "The same copy of Barro's paper: its text layer runs words together ('GovernmentBonds', 'perceivedas'), so the quotations of pp. 1095 and 1116 (PDF pp. 2 and 23) are read as from a scan without a text layer, on page images rendered with pdftoppm at 110 dpi, and each was also found in the text layer once spaces and hyphens are removed",
+      "retrieved": "2026-12-13"
+    },
+    "modigliani1985_50": {
+      "url": "https://www.nobelprize.org/uploads/2018/06/modigliani-lecture.pdf",
+      "format": "pdf",
+      "sha256": "20dfc67237b8d413ff51e623a6610dfcf123868a32941ff6387cf2d6a3e68f05",
+      "version": "Franco Modigliani, 'Life Cycle, Individual Thrift and the Wealth of Nations', Nobel Memorial Lecture, 9 December 1985, the PDF of NobelPrize.org (Nobel Lectures, Economics 1981-1990, World Scientific, 1992; printed page = PDF page + 149)",
+      "retrieved": "2026-12-13"
+    },
+    "hansard1980_50": {
+      "url": "https://api.parliament.uk/historic-hansard/commons/1980/mar/26/the-fiscal-stance",
+      "format": "html",
+      "sha256": "8d5dfce518c516c3293775a7b26577eae76524df4ab80a22de80e239974cafdb",
+      "version": "Hansard, House of Commons, 26 March 1980, vol. 981, cc. 1446-1449, 'The Fiscal Stance' (the Budget statement of the Chancellor of the Exchequer; UK Parliament's historic Hansard, web page)",
+      "retrieved": "2026-12-13"
+    },
+    "erp1984_50": {
+      "url": "https://fraser.stlouisfed.org/files/docs/publications/ERP/1984/ERP_1984.pdf",
+      "format": "pdf",
+      "sha256": "d5831adb4a3f143cd873fe3409bf5e71d8d1dc9f2a775dcec5338017c97453bc",
+      "version": "Economic Report of the President, transmitted to the Congress February 1984, together with the Annual Report of the Council of Economic Advisers (scan with a text layer on FRASER, Federal Reserve Bank of St. Louis; printed page = PDF page - 4)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "amecopage_50": {
+      "url": "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en",
+      "format": "html",
+      "sha256": "7d272016b6b53b222df04007ef4cf4004ef82f63a8b559c29dbb34b56d3610b6",
+      "version": "European Commission, the page of the AMECO database (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "eclegal_50": {
+      "url": "https://commission.europa.eu/legal-notice_en",
+      "format": "html",
+      "sha256": "c49afee335854dc5fd7272d62ba1b35614ec1c1d13a1cb7f2ec9f0d245243e19",
+      "version": "European Commission, 'Legal notice' (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_ciampi50": {
+      "url": "https://id.loc.gov/authorities/names/n84078849.madsrdf.json",
+      "format": "json",
+      "sha256": "752ff14e7ccb85c9d84596ea5287acdf0c671d143dc2b13081cdf139dfe013f7",
+      "version": "Library of Congress Name Authority File, record n84078849 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_andreatta50": {
+      "url": "https://id.loc.gov/authorities/names/n89615735.madsrdf.json",
+      "format": "json",
+      "sha256": "7a4ac111b4e0ef35fc7cf1785d205f8d57bcd794dfbc20b6fc74fce3eb913152",
+      "version": "Library of Congress Name Authority File, record n89615735 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_spadolini50": {
+      "url": "https://id.loc.gov/authorities/names/n79032884.madsrdf.json",
+      "format": "json",
+      "sha256": "d4b673d2c19d043fb52207b8c19a0cd408b8447cb481535b0a75419feb1a00ae",
+      "version": "Library of Congress Name Authority File, record n79032884 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_feldstein50": {
+      "url": "https://id.loc.gov/authorities/names/n50001103.madsrdf.json",
+      "format": "json",
+      "sha256": "1d8956d21e65e23e0b15b5b5e9841b82b5f471a84b4ead0bf907a56780f98941",
+      "version": "Library of Congress Name Authority File, record n50001103 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    }
+  }
+}
