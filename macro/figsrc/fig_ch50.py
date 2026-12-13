@@ -111,7 +111,7 @@ def budget_us():
     cum = 100 * X[["change", "primary", "ig"]].cumsum()
     assert U["debt_public_pct_gdp"].idxmin() == y1 and cum.loc[y1, "ig"] < cum.loc[y1, "primary"] < 0
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(FIG_W, 2.7))
-    fig.subplots_adjust(left=0.075, right=0.99, top=0.89, bottom=0.12, wspace=0.26)
+    fig.subplots_adjust(left=0.085, right=0.99, top=0.89, bottom=0.12, wspace=0.27)
 
     _grid(a1, "y")
     yrs = U.index.values
@@ -128,7 +128,7 @@ def budget_us():
     a1.set_xticks(range(1950, 1990, 10))
     a1.set_ylim(0, 120)
     a1.set_ylabel(T("占 GDP 的百分比", "percent of GDP"))
-    _title(a1, T("(a) 1974 年以前债务率一路下降", "(a) The ratio fell until 1974"))
+    _title(a1, T("(a) 到 1974 年，债务率总体下降", "(a) Overall, the ratio fell until 1974"))
 
     _grid(a2, "y")
     a2.axhline(0, color=MUTED, lw=0.7, zorder=2)
@@ -160,7 +160,7 @@ def budget_italy():
     above = I["long_rate_pct"] > I["g_pct"]
     assert not above.loc[:1981].any() and list(I.index[~above & (I.index > 1981)]) == [1988]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(FIG_W, 2.7), sharex=True)
-    fig.subplots_adjust(left=0.075, right=0.99, top=0.89, bottom=0.12, wspace=0.26)
+    fig.subplots_adjust(left=0.085, right=0.99, top=0.89, bottom=0.12, wspace=0.27)
     for ax in (a1, a2):
         _grid(ax, "y")
         ax.axvline(1981, color=MUTED, lw=0.8, ls=(0, (3, 2)), zorder=2)

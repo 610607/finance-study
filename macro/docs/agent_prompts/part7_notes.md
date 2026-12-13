@@ -564,3 +564,32 @@ Burns's programme, whose first part was a budget procedure.
   before they were defined); define each where it first does work, bold, with the English term.
 - The second series of a panel is AMBER, dashed, with squares, also when the first is unemployment's OUTPUT
   colour (STYLE §7.1); the figure scripts of Ch 49 had used OUTPUT for the second series.
+
+## 第 50 章 `ch:budget` 政府预算约束：李嘉图等价与不愉快的算术 (`zh/ch50_budget.tex`)
+
+Written by the editor in the same project thread as Chapter 49, begun while Chapter 49 was in review (the author,
+2026-12-13: “审稿同时开始下一章”“在同一个thread”“之后都这样错开做”); the research record is
+`docs/agent_prompts/ch50_research.md`. A theory chapter with one case: Ciampi's *Considerazioni finali* of 30 May
+1981 as the opening (the first condition, the central bank's autonomy, done that summer with the “divorce”; the
+second, budget procedure, not followed); the budget constraint in GDP terms with Chapter 13's equation restated, the
+US war debt decomposed (`ex:budget-us`); Ricardo's essay and Barro (1974), with Modigliani (1985) in the compare box;
+Sargent and Wallace (1981) solved with SciPy, with a second equilibrium the paper does not give; the Italian divorce
+of 1981–1983 as the case; two debates (crowding out; whether tight money can win without the budget). Hands Chapter
+51 its question: for a government that borrows dollars, $r$ is the dollar rate plus the depreciation.
+
+### Carried over from the editor's round on Chapter 50
+
+- Mark indirect testimony every time: Andreatta's letter, Ciampi's speech of 18 February 1981, Salvemini and
+  Spadolini are all read through Signorini's speech, and each sentence says so (据 Signorini 的转述/引述).
+- Translate a document's title as its genre is known in Chinese (《结束语》 for *Considerazioni finali*, not a
+  literal 《最后的考虑》), with the original in parentheses at first mention.
+- Check every “只要……就……” claim of a model at its boundary (r = g; a primary deficit that goes on); the draft's
+  “r ≤ g 时任何债务都能靠增长消化” was false at both (now in STYLE §12.3).
+- When the book's replication qualifies the source (the second equilibrium of Sargent and Wallace's tight policy),
+  say so in the main text, not only in the 史料说明 and the caption (STYLE §12.3).
+- Define the section's own terms where they first work: 基本盈余, 货币主导, 财政主导, and the “arithmetic” of the
+  paper's title.
+- A trend word in a panel title must hold for the whole series: “1974 年以前债务率一路下降” had five rising years
+  (STYLE §12.6).
+- Seigniorage is what new base money buys, a real resource, not the new money itself.
+- Explain a currency at its first use in the chapter (里拉), even if earlier chapters have used it.

@@ -596,6 +596,8 @@ def models() -> None:
         # s* keeps the ratio constant, and is negative when r < g
         assert np.isclose(step(b, sstar(r, g, b)), b)
         assert sstar(g, r, b) < 0 or b == 0
+        # with r < g and no primary deficit the ratio falls (the text: 债务即使不还，占 GDP 的比例也会下降)
+        assert (1 + g) / (1 + r) * b <= b and ((1 + g) / (1 + r) * b < b or b == 0)
         # the present value: forward from b_0, b_0 = sum q^{j+1} s_j + q^N b_N exactly; with s constant the series
         # sums to (1+g)s/(r-g), the fixed point, and Chapter 13's D* = PS/(r-g) differs by the factor 1+g
         q = (1 + g) / (1 + r)
@@ -689,7 +691,7 @@ def opening(F, Y, Q):
     assert F["rel_gov"] == C and day(C[1], m, C[0]) == "Saturday"
     said("1981 年 5 月 30 日是星期六", C[1], m, C[0])
     has("rel_ciampi", "Carlo Azeglio Ciampi Governatore")
-    said("在会上作了关于 1980 年的《最后的考虑》", C[2])
+    said("在会上宣读了关于 1980 年的《结束语》（Considerazioni finali）", C[2])
     has("cf_constitution", "costituzione monetaria", "spesa pubblica", "distribuzione del reddito")
     has("cf_first", "Prima condizione", "completa autonomia")
     has("cf_urgent", "BOT non aggiudicati alle aste")
@@ -701,8 +703,9 @@ def opening(F, Y, Q):
     has("sg_letter", "Caro Governatore", "insufficiente autonomia")
     said("钱皮 3 月 6 日回信表示同意", month("sg_mar6", "marzo"), F["sg_mar6"][0])
     has("sg_mar6", "dichiarandosi d'accordo")
+    has("sg_feb12", "in sintonia con Ciampi")                                   # 安德烈亚塔与钱皮意见相合
     has("sg_title", "Direttore generale della Banca d'Italia", "Luigi Federico Signorini")
-    said("意大利银行总经理 Signorini 2025 年说", F["sg_title"][1])
+    said("意大利银行总经理 Signorini 2025 年在一篇讲话里引了这封信的开头", F["sg_title"][1])
     has("sg_interregno", "Maria Teresa Salvemini", "caduto nel maggio", "insediatosi a fine giugno")
     said("决定作于 5 月旧政府倒台与 6 月底新政府就职之间", month("sg_interregno", "maggio"), month("sg_interregno", "giugno"))
     said("就职之间，7 月付诸实施", month("sg_interregno", "luglio"))
@@ -711,7 +714,7 @@ def opening(F, Y, Q):
     said("离婚十年以后，国家部门每年的借款需求仍占 GDP 的 10\\%—11\\%", *F["sg_10_11"])
     S = F["sg_60_120"]
     has("sg_primary", "per tutti gli anni Ottanta", "in media")
-    said("整个 1980 年代，基本赤字平均占 GDP 的 3.2\\%，债务与 GDP 之比 1982 年超过 60\\%，1994 年超过 120\\%", 1980,
+    said("整个 1980 年代，不算利息的基本赤字平均占 GDP 的 3.2\\%，债务与 GDP 之比 1982 年超过 60\\%，1994 年超过 120\\%", 1980,
          F["sg_primary"][0], S[1], S[0], S[3], S[2])
     I = F["sg_inflation"]
     has("sg_inflation", "toccato il 21 per cento nel 1980", "sotto il 10 per cento nel 1986")
@@ -771,7 +774,9 @@ def world(F, Y, Q):
 def constraint(F, Y, Q):
     said("那里用收入作分母，是因为 16 世纪卡斯蒂利亚的 GDP 估计，上下限相差 200\\% 以上", 16, 200)   # EVENTS
     said("$s$ 不变时，它就是 $b=(1+g)s/(r-g)$", 1)
-    said("$r\\le g$ 时级数不收敛，任何债务都能靠增长消化", )
+    said("$r\\le g$ 时级数不收敛", )
+    said("$r<g$ 时，只要不再有基本赤字，债务率就会靠增长降下来", )
+    said("第一个式子可以改写成 $b_t=\\frac{1+g}{1+r}(s_t+b_{t+1})$", 1, 1)
     said("德国的国内公共债务 1920 年相当于 GDP 的 52.6\\%，到 1923 年只剩 0.0\\%", 1920, 52.6, 1923, 0.0)   # EVENTS
 
 
@@ -802,6 +807,8 @@ def us_example(F, Y, Q):
     share_ig, share_p = tot["ig"] / tot["change"], tot["primary"] / tot["change"]
     assert 0.6 < share_ig < 0.7 and 0.25 < share_p < 0.35, (share_ig, share_p)
     say("六成多的下降来自利率低于增长，盈余约占三成（本书的计算）")
+    assert abs(tot["ig"]) > max(abs(tot["primary"]), abs(tot["other"]))                # 这一项的贡献最大
+    say("利率低于增长率时，债务即使不还，占 GDP 的比例也会下降；下面美国的例子里，这一项的贡献最大（本书的计算）")
     # Figure budget_us
     said("美国联邦债务，1946—1985 财政年度", U.index.min(), U.index.max())
     said("(b) 1947—1974 年债务率变化的累计分解", y0 + 1, y1)
@@ -863,6 +870,7 @@ def ricardo(F, Y, Q):
     has("ba_considers", "finite lives", "imperfect private capital markets", "uncertainty about future tax obligations")
     said("它的预算约束是 $c_1+\\frac{c_2}{1+r}=y_1-\\tau_1+\\frac{y_2-\\tau_2}{1+r}$", 1, 1)
     said("明天就要多征 $(1+r)\\Delta$", 1)
+    said("政府没有旧债时，税的现值 $\\tau_1+\\frac{\\tau_2}{1+r}$ 等于支出的现值", 1)
     has("ba_chain", "overlapping-generations model", "chain of operative intergenerational transfers",
         "from old to young", "from young to old")
     has("ba_infinite", "infinitely lived", "no marginal net-wealth effect")
@@ -900,7 +908,7 @@ def arithmetic_section(F, Y, Q):
     P = F["sw_params"]
     has("sw_params", "γ1 = 3.0, γ2 = 2.5, R = .05, and n = .02")
     assert [P[1], P[3], P[4], P[5]] == [SW["g1"], SW["g2"], SW["R"], SW["n"]]
-    said("$x_t=p_{t+1}/p_t$ 是总通胀率，$\\gamma_1=3.0$，$\\gamma_2=2.5$，实际利率 5\\%，人口增长 2\\%", P[1], P[3],
+    said("$x_t=p_{t+1}/p_t$ 是 1 加上通胀率，$\\gamma_1=3.0$，$\\gamma_2=2.5$，实际利率 5\\%，人口增长 2\\%", 1, P[1], P[3],
          100 * P[4], 100 * P[5])
     Dd = F["sw_d"]
     has("sw_d", "d(t) = .05 for t = 1, 2, ..., 10", "d(t) = 0 for t > 10; T = 10")
@@ -931,17 +939,23 @@ def arithmetic_section(F, Y, Q):
          100 * (TT[0] - 1), SW["T"], 100 * (TT[-1] - 1), 100 * (TL[0] - 1), 100 * (TL[-1] - 1))
     chk("the table: tight inflation, first and last", [TT[0], TT[-1]], [xt[0], xt[-1]], tol=1e-4)
     chk("the table: loose inflation, first and last", [TL[0], TL[-1]], [xl[0], xl[-1]], tol=1e-4)
+    assert (S["tight2"]["x"][:4] < xl[:4]).all()                                  # the other equilibrium (deeper())
+    say("同一个紧的政策还有一个原文没有给出的均衡，即图中的灰色点线，那里头几期的通胀低于松的政策（本书的计算）")
     # ex:budget-sw
     R, n = SW["R"], SW["n"]
     said("第 10 期以后人均债务 $b$ 不变", SW["T"])
     said("每期的铸币税要付 $\\frac{r-n}{1+n}\\,b$，$n=2\\%$ 是人口增长率", 1, 100 * n)
-    said("稳态的人均铸币税是 $m\\bigl(1-\\frac{1}{(1+n)x}\\bigr)$，$m=1.5-1.25x$", 1, 1, 1, SW["g1"] / 2, SW["g2"] / 2)
+    said("稳态的人均铸币税是 $m\\bigl(1-\\frac{1}{(1+n)x}\\bigr)$", 1, 1, 1)
+    said("只是按人均算，$m=1.5-1.25x$", SW["g1"] / 2, SW["g2"] / 2)
     said("（1）紧的政策第 10 期的 $b=0.4712$，松的政策 $b=0.4372$", SW["T"], bt[-1], bl[-1])
     chk("the table: the debt of period 10", [table("sw_tbtable")[-1], table("sw_lbtable")[-1]], [0.4712, 0.4372])
     said("（1）紧的政策 $0.03/1.02\\times0.4712\\approx0.013859$，松的政策 $0.03/1.02\\times0.4372\\approx0.012859$", R - n,
          1 + n, 0.4712, needed(0.4712), R - n, 1 + n, 0.4372, needed(0.4372))
     x_, smax = peak()
-    said("（2）在 $x\\approx1.085$ 处最大，约 0.013859", x_, smax)
+    assert np.isclose(x_ ** 2, (SW["g1"] / 2) / ((SW["g2"] / 2) * (1 + n)), atol=1e-9)        # the derivative's root
+    said("（2）令它对 $x$ 的导数为零，$x^{2}=1.5/(1.25\\times1.02)$，$x\\approx1.085$，最大值约 0.013859",
+         SW["g1"] / 2, SW["g2"] / 2, 1 + n, x_, smax)
+    say("在顶点左边，要的铸币税越多，通胀就得越高（本书的推导）")
     assert needed(bt[-1]) < smax and smax - needed(0.4712) < 1e-6                  # 几乎正好是顶点
     assert abs(xt[-1] - x_) < 1e-3 and xt[-1] < x_                                  # 顶点附近（低的一边）
     assert np.isclose(seigniorage(xt[-1]), needed(bt[-1])) and np.isclose(seigniorage(xl[-1]), needed(bl[-1]))
@@ -965,7 +979,7 @@ def case(F, Y, Q):
     has("sg_spadolini", "misure predisposte nel luglio 1981 dal governo da me guidato")
     said("离婚是他领导的政府 1981 年 7 月准备的措施", F["sg_spadolini"][0], month("sg_spadolini", "luglio"))
     has("sg_1993", "centenario della Banca d'Italia")
-    said("斯帕多利尼 1993 年回顾的步骤里还有一条", F["sg_1993"][0])
+    said("他 1993 年回顾的步骤里还有一条", F["sg_1993"][0])
     has("sg_14", "scoperto", "automaticamente", "14 per cento delle spese iscritte in bilancio")
     said("限制在预算支出的 14\\%", F["sg_14"][0])
     has("sg_autumn", "autunno del 1982")
@@ -989,7 +1003,7 @@ def case(F, Y, Q):
          J[2])
     assert J[2] == F["sg_20days"][0]
     has("sg_cf82src", "Considerazioni Finali", "sul 1982")
-    said("钱皮在关于 1982 年的《最后的考虑》里说", F["sg_cf82src"][0])
+    said("钱皮在关于 1982 年的《结束语》里说", F["sg_cf82src"][0])
     has("sg_vchi", "inflessibilmente restrittivo")
     has("sg_cf82", "Non c'è una mano invisibile")
 
@@ -1038,7 +1052,7 @@ def debate(F, Y, Q):
     N = F["ec_net"]
     has("ec_net", "three-decade period through 1979", "past 3 years")
     said("净私人投资从截至 1979 年的三十年里平均占国民生产总值的 6.7\\%，降到最近三年的 3.2\\%", N[1], N[0], N[2])
-    has("ec_cycle", "stage of the business cycle")
+    has("ec_cycle", "Much of this decline", "stage of the business cycle")       # 很大一部分, not 大部分
     has("ec_notdollar", "first year or two", "substantial excess capacity")
     has("ec_inflow", "inflow of foreign funds")
     has("ec_netexports", "sharp decline in net exports")
@@ -1053,12 +1067,13 @@ def debate(F, Y, Q):
          DECOMP[0] + 1, DECOMP[1], 1981, 1982)
     said("基本赤字整个 1980 年代都没有收", 1980)
     I = F["sg_inflation"]
-    said("可通胀并没有回来，1986 年降到 10\\% 以下，1999 年降到 2\\% 以下", I[3], I[2], *F["sg_1999"])
+    said("可通胀并没有升上去，1986 年降到 10\\% 以下，1999 年降到 2\\% 以下", I[3], I[2], *F["sg_1999"])
     said("最后逼出了 1990 年代的财政整顿", 1990)
     has("bf_decline", "decline in the cost of servicing the debt")
     has("bf_confidence", "increasing confidence in the success of the consolidation effort", "reduction of the "
         "inflation rate")
     has("bf_emu", "EMU", "risk premium")
+    has("bf_confidence", "significantly contributed to the outcome")            # 对结果贡献很大
     said("那篇 2002 年的文章说", F["bf_2002ref"][0])
     for d_ in tex_text().split("\\subsubsection{")[1:]:
         assert "至今没有定论" in d_.split("\\begin{deeper}")[0][-60:], d_[:30]
@@ -1124,7 +1139,7 @@ def deeper(F, Y, Q):
     has("ba_jstor", "jstor.org/stable/1830663")
     has("sg_letter_src", "ASBI")
     has("sg_note19", "nota ufficiale", "congiuntamente dal Tesoro e dalla Banca d'Italia")
-    said("7 月 19 日的联合公告与钱皮关于 1982 年的《最后的考虑》", month("sg_note19", "luglio"), F["sg_note19"][0],
+    said("7 月 19 日的联合公告与钱皮关于 1982 年的《结束语》", month("sg_note19", "luglio"), F["sg_note19"][0],
          F["sg_cf82src"][0])
     has("sg_salvemini", "L'indipendenza della Banca centrale e il 'divorzio'")
     said("Salvemini 2009 年的文章", F["sg_salvemini"][0])
@@ -1245,7 +1260,7 @@ EVENTS = [("\\chref{ch:credibility}说，中央银行管得住货币，管不住
           ("他们从弗里德曼 1968 年发表的会长演说讲起（\\chref{ch:naturalrate}）", "ch44_naturalrate",
            "1967 年 12 月 29 日是星期五"),
           ("他们从弗里德曼 1968 年发表的会长演说讲起", "ch44_naturalrate", "演说登在次年 3 月的《美国经济评论"),
-          ("从\\chref{ch:intro}的合并预算约束，式~\\eqref{eq:intro-budget}，出发", "ch01_intro",
+          ("从\\chref{ch:intro}的合并预算约束式~\\eqref{eq:intro-budget} 出发", "ch01_intro",
            "\\label{eq:intro-budget}"),
           ("\\chref{ch:accounts}的部门余额里，政府的净借出", "ch02_accounts", "叫作\\textbf{净借出}"),
           ("就是\\chref{ch:silver}的式~\\eqref{eq:silver-debt}，只是分母从王室的收入换成了 GDP", "ch13_silver",
