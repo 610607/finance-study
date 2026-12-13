@@ -1,0 +1,30 @@
+{
+ "title": "United States: real GDP growth, the yield of ten-year Treasury securities and the federal funds rate, annual, 1977-1985 (Chapter 49: the Volcker disinflation)",
+ "source": "Economic Report of the President, February 2000, tables B-3 (Quantity and price indexes for gross domestic product, and percent changes, 1959-99) and B-71 (Bond yields and interest rates, 1929-99), GovInfo; the tables' sources: Department of Commerce, Bureau of Economic Analysis (B-3); Department of the Treasury, Board of Governors of the Federal Reserve System and others (B-71)",
+ "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table71.pdf",
+ "series": "real_gdp_pct: real GDP (chain-type quantity index), percent change from the preceding year (B-3, sixth figure of the row); tsy10_pct: U.S. Treasury securities, constant maturities, 10-year, percent per annum (B-71, fourth figure of the row); fedfunds_pct: federal funds rate, percent per annum (B-71, last figure of the row)",
+ "retrieved": "2026-12-13",
+ "license": "A work of the United States government, in the public domain (17 U.S.C. § 105).",
+ "used_in": [
+  49
+ ],
+ "fetch": "data/fetch/credibility49.py",
+ "citation": "Economic Report of the President, February 2000, tables B-3 (p. 310) and B-71 (p. 390) (bibitem erp2000c of Chapter 49)",
+ "notes": "Read from the -layout text of the two PDFs (B-3 one page, B-71 two pages: the annual rows are on the first, printed p. 390). B-3 prints decimals below one with a leading point ('.0' for 1980) and its minus sign as U+2212 ('−1.9' for 1982); its percent changes are based on unrounded data (its note 1). The unemployment rate and the change of the CPI that Chapter 49 shows beside these series are those of naturalrate_us_1959_1985 (tables B-40 and B-62 of the same report).",
+ "documents": {
+  "erpb3_49": {
+   "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table3.pdf",
+   "format": "pdf",
+   "sha256": "95a0df3af682c1526b43d53b1763ed66fa0d1b7fecfc807eb7dce970d4eabbbf",
+   "version": "Table B-3, printed p. 310 (one-page PDF)",
+   "retrieved": "2026-12-13"
+  },
+  "erpb71_49": {
+   "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table71.pdf",
+   "format": "pdf",
+   "sha256": "826e405645637edff1575b111fe8ce4b6d1a084f0a6693fc7832768c66fed97c",
+   "version": "Table B-71, printed pp. 390-391 (two-page PDF; the annual rows on p. 390)",
+   "retrieved": "2026-12-13"
+  }
+ }
+}
