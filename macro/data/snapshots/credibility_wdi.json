@@ -6,7 +6,8 @@
  "retrieved": "2026-12-13",
  "license": "CC BY 4.0: the metadata of FP.CPI.TOTL.ZG give 'License_Type CC BY-4.0' (row wdi_license of credibility_facts). The book credits the World Bank's World Development Indicators in the text and the bibliography (wdi49) and says that the averages are its own calculation.",
  "used_in": [
-  49
+  49,
+  51
  ],
  "fetch": "data/fetch/credibility49.py",
  "citation": "World Bank, World Development Indicators, API v2, lastupdated 2026-11-11 (bibitem wdi49 of Chapter 49)",

@@ -1,0 +1,80 @@
+{
+  "title": "World Bank: GDP per capita (constant 2015 US$), gross capital formation (% of GDP) and GDP growth for Argentina, Brazil, Chile, Mexico, Peru, Venezuela and Korea, 1970-1995 (World Development Indicators); total external debt, exports of goods, services and primary income, and total debt service as % of those exports for Argentina, Brazil, Chile, Mexico and Korea, 1970-1995 (WDI Database Archives, version April 1999)",
+  "source": "World Bank, World Development Indicators (source 2 of the API v2, lastupdated 2026-11-11) and WDI Database Archives (source 57, lastupdated 2025-10-29, version 199904)",
+  "url": "https://api.worldbank.org/v2/",
+  "series": "dataset ('wdi' for the current World Development Indicators, 'archive199904' for the archive of April 1999), indicator, countrycode, year, value: the observations of the six API answers that are not empty, for 1970-1995. The indicators, in the API's words: see 'definitions'.",
+  "retrieved": "2026-12-13",
+  "license": "CC BY 4.0: the metadata of NY.GDP.PCAP.KD, DT.DOD.DECT.CD and BX.GSR.TOTL.CD give 'CC BY-4.0' with the licence page https://datacatalog.worldbank.org/public-licenses#cc-by (rows wdi_license, wdi_license_url, arc_license, arcbx_license of latamdebt_facts). The book credits the World Bank's World Development Indicators and the WDI Database Archives in the text and the bibliography (wdi51) and says which numbers are its own calculation.",
+  "used_in": [
+    51
+  ],
+  "fetch": "data/fetch/latamdebt51.py",
+  "citation": "World Bank, World Development Indicators, API v2, lastupdated 2026-11-11; WDI Database Archives, version April 1999, API v2 source 57 (bibitem wdi51 of Chapter 51)",
+  "notes": "Each API answer is one page (data/fetch/latamdebt51.py checks 'pages' = 1 and the total: 182 = 7 countries x 26 years for the current indicators; 335 = 5 countries x 67 years, 1960-2026, for the archive, of which the years 1970-1995 are kept). A value is stored as the API gives it (repr of the float). The archive gives the series under today's names: BX.GSR.TOTL.CD is called 'Exports of goods, services and primary income' and the debt service ratio is a percentage of those exports, so the archive's debt-export ratios are larger in the denominator than Sachs's (1985), which divide by the exports of goods and services (sa85_t4_exports of latamdebt_facts); Brazil 1981: 302.6 per cent here, 298.7 per cent in Sachs's Table 4. The archive's metadata (today's) say the BPM6 series start in 2005; the values of the 1999 version were compiled before BPM6. The current indicators and the archive are not mixed in one series: the figures of output and investment use the current WDI, those of debt the archive. The sources' answers (arcsrc_51, wdisrc_51) give the lastupdated dates.",
+  "definitions": {
+    "NY.GDP.PCAP.KD": "GDP per capita (constant 2015 US$)",
+    "NE.GDI.TOTL.ZS": "Gross capital formation (% of GDP)",
+    "NY.GDP.MKTP.KD.ZG": "GDP growth (annual %)",
+    "DT.DOD.DECT.CD": "External debt stocks, total (DOD, current US$)",
+    "BX.GSR.TOTL.CD": "Exports of goods, services and primary income (BoP, current US$)",
+    "DT.TDS.DECT.EX.ZS": "Total debt service (% of exports of goods, services and primary income)"
+  },
+  "documents": {
+    "wdigdppc_51": {
+      "url": "https://api.worldbank.org/v2/country/ARG;BRA;CHL;MEX;PER;VEN;KOR/indicator/NY.GDP.PCAP.KD?format=json&date=1970:1995&per_page=1000",
+      "format": "json",
+      "sha256": "97d44be5a9642136b9c9fa77ac7085cb4256a357bc8927cfda7b8b05d43b8936",
+      "version": "World Bank, World Development Indicators API (v2, source 2, lastupdated 2026-11-11), NY.GDP.PCAP.KD, ARG, BRA, CHL, MEX, PER, VEN and KOR 1970-1995",
+      "retrieved": "2026-12-13"
+    },
+    "wdigcf_51": {
+      "url": "https://api.worldbank.org/v2/country/ARG;BRA;CHL;MEX;PER;VEN;KOR/indicator/NE.GDI.TOTL.ZS?format=json&date=1970:1995&per_page=1000",
+      "format": "json",
+      "sha256": "4fa6fd8ac83a233b41fb34a13ff74b8f6ab7d11dcbca58af5d52a1c9d7629ffe",
+      "version": "World Bank, World Development Indicators API (v2, source 2, lastupdated 2026-11-11), NE.GDI.TOTL.ZS, the same countries and years",
+      "retrieved": "2026-12-13"
+    },
+    "wdigrowth_51": {
+      "url": "https://api.worldbank.org/v2/country/ARG;BRA;CHL;MEX;PER;VEN;KOR/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=1970:1995&per_page=1000",
+      "format": "json",
+      "sha256": "9746000b2ca15c59b0c953e1af15f224967c09bc70696645499503dd401e0fa0",
+      "version": "World Bank, World Development Indicators API (v2, source 2, lastupdated 2026-11-11), NY.GDP.MKTP.KD.ZG, the same countries and years",
+      "retrieved": "2026-12-13"
+    },
+    "arcdod_51": {
+      "url": "https://api.worldbank.org/v2/sources/57/country/ARG;BRA;CHL;MEX;KOR/series/DT.DOD.DECT.CD/version/199904/time/all?format=json&per_page=2000",
+      "format": "json",
+      "sha256": "886262f9838747b75a5227c97558e0aad825462e9b35775b7e0c92bd287b341c",
+      "version": "World Bank, WDI Database Archives API (v2, source 57, lastupdated 2025-10-29), version 199904 ('1999 Apr'), DT.DOD.DECT.CD, ARG, BRA, CHL, MEX and KOR, all years",
+      "retrieved": "2026-12-13"
+    },
+    "arcbx_51": {
+      "url": "https://api.worldbank.org/v2/sources/57/country/ARG;BRA;CHL;MEX;KOR/series/BX.GSR.TOTL.CD/version/199904/time/all?format=json&per_page=2000",
+      "format": "json",
+      "sha256": "9a65a2e9e453b34a3ded7c21ca0305813e13d6ba655cf51a92705ff4c5618f2b",
+      "version": "World Bank, WDI Database Archives API (v2, source 57, lastupdated 2025-10-29), version 199904 ('1999 Apr'), BX.GSR.TOTL.CD, the same countries, all years",
+      "retrieved": "2026-12-13"
+    },
+    "arctds_51": {
+      "url": "https://api.worldbank.org/v2/sources/57/country/ARG;BRA;CHL;MEX;KOR/series/DT.TDS.DECT.EX.ZS/version/199904/time/all?format=json&per_page=2000",
+      "format": "json",
+      "sha256": "59e643d543ce7930acacc4b01d54a3df807ca3ff7e25c3e1e8152c28a1d81fc5",
+      "version": "World Bank, WDI Database Archives API (v2, source 57, lastupdated 2025-10-29), version 199904 ('1999 Apr'), DT.TDS.DECT.EX.ZS, the same countries, all years",
+      "retrieved": "2026-12-13"
+    },
+    "arcsrc_51": {
+      "url": "https://api.worldbank.org/v2/sources/57?format=json",
+      "format": "json",
+      "sha256": "c1d413c824fdea92bbf619f1fbcf5fb69672ffdd1fd94288e73f358071128b74",
+      "version": "World Bank API v2, the record of source 57 (WDI Database Archives, lastupdated 2025-10-29)",
+      "retrieved": "2026-12-13"
+    },
+    "wdisrc_51": {
+      "url": "https://api.worldbank.org/v2/sources/2?format=json",
+      "format": "json",
+      "sha256": "7196c4bf58e63a75c4576fef063b0fd96cba99c118f9c112dadc4afbbd2a0476",
+      "version": "World Bank API v2, the record of source 2 (World Development Indicators, lastupdated 2026-11-11)",
+      "retrieved": "2026-12-13"
+    }
+  }
+}

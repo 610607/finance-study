@@ -1,0 +1,27 @@
+{
+  "title": "Federal Reserve Board, H.15 Selected Interest Rates: annual averages of the 6-month eurodollar deposit rate and of the federal funds effective rate, 1971-1992",
+  "source": "Board of Governors of the Federal Reserve System, Data Download Program, release H.15 (the whole release as one zip of SDMX-style XML, H15_data.xml)",
+  "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+  "series": "year; eurodollar6m_pct: RILSPDEPM06_N.A, the annual average of the daily 6-month eurodollar deposit rate (per cent a year); fedfunds_pct: RIFSPFF_N.A, the annual average of the federal funds effective rate (per cent a year). Both as the XML prints them (two decimals).",
+  "retrieved": "2026-12-13",
+  "license": "'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites the Board's H.15 (bibitem h15data).",
+  "used_in": [
+    51
+  ],
+  "fetch": "data/fetch/latamdebt51.py",
+  "citation": "Board of Governors of the Federal Reserve System, H.15 Selected Interest Rates, Data Download Program (bibitem h15data of Chapter 51)",
+  "notes": "The zip holds the whole release and is regenerated with each release (DATED in data/fetch/latamdebt51.py: a new hash is reported, and the rows are rebuilt from the new file and compared). The series are read by their SERIES_NAME; the script checks the short description of each and that every observation of the series was read. The eurodollar series is no longer published after 2016; the years used here are not affected. The H.15 eurodollar rate is a deposit rate quoted in the United States market, not LIBOR: for 1981-1982 it averages 15.03 per cent, the FDIC's LIBOR 15.8 per cent (fd_libor_avg of latamdebt_facts); the chapter says so. The real rate in the chapter's figure subtracts the American consumer price inflation of credibility_wdi (FP.CPI.TOTL.ZG, USA).",
+  "definitions": {
+    "RILSPDEPM06_N.A": "6-month eurodollar deposit rate",
+    "RIFSPFF_N.A": "Federal funds"
+  },
+  "documents": {
+    "h15_51": {
+      "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+      "format": "zip",
+      "sha256": "9b87264ff28b8093b38d69012714e0b5d5179ed9833286f41f609cfb62fe182f",
+      "version": "H.15 data download, all series of the release in one zip, retrieved 2026-12-13 (the file of the release current that day)",
+      "retrieved": "2026-12-13"
+    }
+  }
+}

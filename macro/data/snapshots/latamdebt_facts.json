@@ -1,0 +1,277 @@
+{
+  "title": "The Latin American debt crisis and the lost decade: quotations of Boughton's history of the IMF, Silent Revolution (2001), the FDIC's History of the Eighties (chapter 5, 'The LDC Debt Crisis', 1997), Federal Reserve History (2013), the abstract of Krugman (1988), Brady's remarks of 10 March 1989, Diaz-Alejandro (1984) with Krugman's comment, Sachs (1985), Sachs (1986), Bulow and Rogoff (1988), Sachs (1988) and Diaz-Alejandro (1985), the World Bank's metadata and licence, the Federal Reserve Board's website policy, and the records of the persons named",
+  "source": "imf.org (Silent Revolution, web edition); fdic.gov; federalreservehistory.org; ideas.repec.org; fraser.stlouisfed.org (Treasury press releases); brookings.edu (Brookings Papers on Economic Activity); uvm.edu (a course copy of Diaz-Alejandro 1985); api.worldbank.org; federalreserve.gov; id.loc.gov; d-nb.info",
+  "url": "https://www.imf.org/external/pubs/ft/history/2001/",
+  "series": "id, dynasty (the country, or WD for the world), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch51.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'PDF p. N' for the press release and the course copy; 'web page', 'API metadata' or 'authority record'; for the title of Diaz-Alejandro (1984), the page and 'read on the page image'), quote (verbatim from the text layer or the web page, including its misreadings, or typed from the page image for the sources of format 'image'), note (what the row says)",
+  "retrieved": "2026-12-13",
+  "license": "Short quotations for teaching and criticism; no photographs are used and no chart or table of any source is reproduced as an image (the figures of the chapter are drawn from H.15, from the World Bank's data and from the book's own calculations). Boughton's Silent Revolution: '©2001 International Monetary Fund' (row bo_copyright); short phrases are quoted in Chinese translation and the pages are cited. The FDIC's History of the Eighties and the Treasury's press release are works of the United States government, in the public domain (17 U.S.C. § 105). Federal Reserve History: short phrases, the page cited. The Brookings Papers and the Journal of Development Economics: short phrases in translation, the pages cited; the copy of Diaz-Alejandro (1985) posted for a course is used only to check the quotations and is not distributed. The World Bank's data: 'CC BY-4.0' with the licence page https://datacatalog.worldbank.org/public-licenses#cc-by (rows wdi_license, wdi_license_url, arc_license, arcbx_license); the book credits the World Bank and says which numbers are its own calculation. The Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public). The authority records of the Library of Congress (rows loc_*) and of the Deutsche Nationalbibliothek (rows gnd_*) are public data.",
+  "used_in": [
+    51
+  ],
+  "fetch": "data/fetch/latamdebt51.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 51 (references_zh.tex): boughton2001, fdic1997, simsromero2013, krugman1988, brady1989, dalejandro1984, krugman1984, sachs1985, sachs1986, bulowrogoff1988, sachs1988, dalejandro1985, wdi51, h15data, loc51, gnd51.",
+  "notes": "Every quotation of a source that is not 'image' is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, tags removed from web pages, all strings of a JSON record; whitespace and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), so the misreadings of the text layers stay in the quotations, and each was also found on the one PDF page its juan column gives. Named misreadings: the text layer of the FDIC's chapter prints ’ as ™, — as Š, – as Œ and quotation marks as f, and of these the quotations hold only '1978Œ80' for '1978–80' (fd_interest); the IMF's edition of Boughton prints the fraction 8¼ as '8!/4': '$8!/4' for '$8¼' (bo_825), and runs the mark of note 20 into the name: 'Volcker,20' for 'Volcker,' (bo_phone). The five papers of the Brookings Papers on Economic Activity (keys da1984_51, sachs1985_51, sachs1986_51, br1988_51, sachs1988_51) are scans whose text layer runs words together; they are treated as read from page images (format 'image'): each quotation is typed with its spacing from the page and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the figures of Sachs's Table 4 (rows sa85_t4_*) were read on the image of PDF p. 11 and each row is the run of figures of one column for Latin America (Argentina, Brazil, Chile, Mexico, Peru, Venezuela) or East Asia (Indonesia, Korea, Malaysia, Thailand, the weighted average and the Philippines, the last missing in column 3). The title of Diaz-Alejandro (1984), whose words the text layer scatters, was read on the image of PDF p. 1 (da84_title). Readings of the numbers (checks/check_ch51.py, READINGS): bo_title: the years of the subtitle; bo_copyright: the year; bo_friday13 and bo_jan13: the days; bo_18pc: the $1 billion, the 18 per cent and the fee of $100 million; bo_informe: the day; bo_825: '8!/4' as 8.25; fd_sixteen, fd_repricing, kr88_two, sa86_two: the number words; fd_commodity: 'eight' (years) and the number of the figure; fd_interest: the years 1978 and 80 and the two amounts; fd_cline: the year; bd_24bn: the $24 billion and 'two' (years); sa86_formula: the four figures of the formula; sa86_korea3: the 4.5 points, the years and 'one' (year); sa85_t4_title: the number of the table and the years; da85_intervention: the year, 'five' and 'three' (banks); da85_113: the four ratios and their dates. No number is read in bo_isbn, bo_phone (the note mark), sa85_t4_heads (the years of the heads), wdi_license, wdi_license_url, arc_license, arcbx_name, arcbx_primary, arcbx_license and da84_title: they are an ISBN, a sentence with a note mark, the heads of a table, licences and names. Quotations within quotations: Wriston's 'country does not go bankrupt' (bo_wriston), Baker's address (bo_6bn), Eichengreen and Kenen (1994) (bo_ek, bo_ambiguity), Cline (1983) (bo_cline), Sachs (1989) (bo_sachs89), Dooley (1995) (bo_dooley), Lissakers (1991) (bo_lissakers) and Vaubel (bo_vaubel) are read in Boughton only; Robichek's speech of January 1980 is read in Diaz-Alejandro (1985) (da85_robichek, cited there as Robichek 1981, pp. 171-172) and in Boughton (bo_robichek, bo_seminar); the remark of Seidman (fd_seidman, fd_patriotic) and Burns's speech of 12 April 1977 (fd_burns, fd_burns_q) are read in the FDIC's chapter only. Two dates differ between the sources and the text says which is which: the start of the crisis (FDIC 12 August 1982, fd_aug12; Boughton 20 August, bo_aug20, with his own account a week earlier, bo_week); Citicorp's provision of May 1987 (FDIC $3.3 billion, fd_citicorp; Boughton $3 billion, bo_citibank3). Sachs's debt-export ratio of Brazil for 1981 (298.7 per cent, sa85_t4_la_dx) uses the exports of goods and services of the IMF's national accounts series (sa85_t4_exports); the World Bank's archive of April 1999 divides by the exports of goods, services and primary income (arcbx_name, arcbx_primary), which gives 302.6 per cent (latamdebt_wdi). Sachs's debt service adds the whole stock of short-term debt (sa85_t4_ds_def). The record of Nicholas F. Brady at the Library of Congress gives a death date of 1930-03-27 taken from a note on a namesake who died before he was born (loc_brady_ns); the book gives the birth date of the heading (loc_brady_d) and no death date. Krugman (1988) was read only in the abstract that RePEc says it borrowed from another version of the item (kr88_borrowed). The working-paper versions at the National Bureau of Economic Research were not obtained.",
+  "sources": {
+    "bofront_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/front.pdf",
+      "format": "pdf",
+      "sha256": "09ead70c8e92c39c9d05b7dccae4261b50519e2a588a969f80717e3fed5413c1",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), front matter (title page, copyright page; PDF of the IMF's web edition)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "bo06_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/ch06.pdf",
+      "format": "pdf",
+      "sha256": "7bbac884102946688d4ba6814c4271184f1f4c35af9f51fcd3c8571be684af74",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), chapter 6, 'Crisis and Strategy' (printed page = PDF page + 265)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "bo07_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/ch07.pdf",
+      "format": "pdf",
+      "sha256": "e0a93058d8dc57fb4d0b5f60d7b769b67c6d98b76d40a5e73c62f9077f33715c",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), chapter 7, 'The Mexican Crisis: No Mountain Too High?' (printed page = PDF page + 280)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "bo08_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/ch08.pdf",
+      "format": "pdf",
+      "sha256": "3aea14af0db716e9e50b11c9a8705c339d9622a89d02d77d31a074a64a23cd2c",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), chapter 8, 'The Crisis Erupts' (Argentina, Brazil, Chile; printed page = PDF page + 318)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "bo10_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/ch10.pdf",
+      "format": "pdf",
+      "sha256": "e6e9b64da488d8352c645a2185eb8eb24ecc3cd934f6f1f5b3b76c385680f6ed",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), chapter 10, 'Growth, the Elusive Goal: 1985-87' (printed page = PDF page + 414)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "bo11_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/ch11.pdf",
+      "format": "pdf",
+      "sha256": "810c5277b0e67c1d4fbfc2f38ae0392bb910d45d8a9dad35b332a5a40d5606cf",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), chapter 11, 'Debt Denouement, 1987-89' (printed page = PDF page + 476)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "bo12_51": {
+      "url": "https://www.imf.org/external/pubs/ft/history/2001/ch12.pdf",
+      "format": "pdf",
+      "sha256": "cd9f4912e3d727884bc2f10cf15db45d510c9914b324a121fbdefb41a38453cf",
+      "version": "James M. Boughton, Silent Revolution: The International Monetary Fund 1979-1989 (Washington, DC: International Monetary Fund, 2001), chapter 12, 'Case by Case: A Retrospective on the Debt Strategy' (printed page = PDF page + 537)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "fdic1997_51": {
+      "url": "https://www.fdic.gov/resources/publications/history-eighties/volume-1/history-80s-volume-1-part2-05.pdf",
+      "format": "pdf",
+      "sha256": "d5a5578b09bb413ad1c205fee46d41c26cfac3017401ef22efdacc645c7e3ad4",
+      "version": "Federal Deposit Insurance Corporation, Division of Research and Statistics, History of the Eighties: Lessons for the Future, Volume I: An Examination of the Banking Crises of the 1980s and Early 1990s (1997), chapter 5, 'The LDC Debt Crisis', pp. 191-210 (printed page = PDF page + 190; the text layer prints ’ as ™, — as Š, – as Œ and quotation marks as f)",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "frh_51": {
+      "url": "https://www.federalreservehistory.org/essays/latin-american-debt-crisis",
+      "format": "html",
+      "sha256": "8ebdeb7dc35444f3729518a3b39e98999ab61048cf26513aab07a2fbaf032cb8",
+      "version": "Jocelyn Sims and Jessie Romero, 'Latin American Debt Crisis of the 1980s', Federal Reserve History (written as of November 22, 2013; web page)",
+      "retrieved": "2026-12-13"
+    },
+    "kr88_51": {
+      "url": "https://ideas.repec.org/a/eee/deveco/v29y1988i3p253-268.html",
+      "format": "html",
+      "sha256": "ba922e294fe221de9d434c219f3a97194e8e577585f770567e683f8e9d2d0075",
+      "version": "RePEc/IDEAS, the page of Paul Krugman, 'Financing vs. forgiving a debt overhang', Journal of Development Economics 29(3), 1988, pp. 253-268 (the abstract, which RePEc says was borrowed from another version of the item; web page)",
+      "retrieved": "2026-12-13"
+    },
+    "brady_51": {
+      "url": "https://fraser.stlouisfed.org/files/docs/publications/treaspr/treasury_pressreleases_volume0289.pdf",
+      "format": "pdf",
+      "sha256": "27b3ac93dd103c1cecdc55a0182bd9174427423bfa8a2fa3a4498f72524c165d",
+      "version": "U.S. Treasury, press releases, volume 289 (1989; scan with a text layer on FRASER, Federal Reserve Bank of St. Louis): NB-169, Remarks by the Secretary of the Treasury Nicholas F. Brady to the Brookings Institution and the Bretton Woods Committee Conference on Third World Debt, Friday, March 10, 1989",
+      "retrieved": "2026-12-13",
+      "user_agent": "curl/8.5.0"
+    },
+    "da1984_51": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1984/06/1984b_bpea_diazalejandro_krugman_sachs.pdf",
+      "format": "image",
+      "sha256": "0cd8afbf1b7efcba65e17108fdefabd6f2ee370e97c140beed73f51fb7ba011e",
+      "version": "Carlos F. Diaz-Alejandro, 'Latin American Debt: I Don't Think We Are in Kansas Anymore', Brookings Papers on Economic Activity 1984(2), pp. 335-403, with the comments of Paul R. Krugman (pp. 390-394) and Jeffrey D. Sachs and the general discussion (printed page = PDF page + 334), text layer that runs words together, so its quotations are treated as read from a scan without a text layer (format image): each is typed with its spacing and was found by the builder in the text layer of its page once spaces and hyphens are removed; the figures of the tables were read on page images rendered with pdftoppm; the title, whose words the text layer scatters, was read on the image of PDF p. 1",
+      "retrieved": "2026-12-13"
+    },
+    "sachs1985_51": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1985/06/1985b_bpea_sachs_williamson.pdf",
+      "format": "image",
+      "sha256": "cf37014810522ed33dbcfce5f58fa5d3b6509b59bbfedaed6ccfe0a16f01b8e1",
+      "version": "Jeffrey D. Sachs, 'External Debt and Macroeconomic Performance in Latin America and East Asia', Brookings Papers on Economic Activity 1985(2), pp. 523-573 (printed page = PDF page + 522), text layer that runs words together, so its quotations are treated as read from a scan without a text layer (format image): each is typed with its spacing and was found by the builder in the text layer of its page once spaces and hyphens are removed; the figures of the tables were read on page images rendered with pdftoppm (Table 4 on the image of PDF p. 11)",
+      "retrieved": "2026-12-13"
+    },
+    "sachs1986_51": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1986/06/1986b_bpea_sachs_williamson.pdf",
+      "format": "image",
+      "sha256": "b8c390a0963fa628107125980e4d2f5fb3f3f63662fc4efd6c071feac822f8c5",
+      "version": "Jeffrey Sachs, 'Managing the LDC Debt Crisis', Brookings Papers on Economic Activity 1986(2), pp. 397-440 (printed page = PDF page + 396), text layer that runs words together, so its quotations are treated as read from a scan without a text layer (format image): each is typed with its spacing and was found by the builder in the text layer of its page once spaces and hyphens are removed; the figures of the tables were read on page images rendered with pdftoppm",
+      "retrieved": "2026-12-13"
+    },
+    "br1988_51": {
+      "url": "https://www.brookings.edu/~/media/projects/bpea/1988-2/1988b_bpea_bulow_rogoff_dornbusch.pdf",
+      "format": "image",
+      "sha256": "c84427a97237417b37e944a128cace9b617fdb9e3c5ff4b23b42671badb4b666",
+      "version": "Jeremy Bulow and Kenneth Rogoff, 'The Buyback Boondoggle', Brookings Papers on Economic Activity 1988(2), pp. 675-704 (printed page = PDF page + 674), text layer that runs words together, so its quotations are treated as read from a scan without a text layer (format image): each is typed with its spacing and was found by the builder in the text layer of its page once spaces and hyphens are removed; the figures of the tables were read on page images rendered with pdftoppm",
+      "retrieved": "2026-12-13"
+    },
+    "sachs1988_51": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1988/06/1988b_bpea_sachs_bulow_rogoff.pdf",
+      "format": "image",
+      "sha256": "654447196d71f68c0417a214692b7b428477220ad8e47b8d7405581c099da5b1",
+      "version": "Jeffrey D. Sachs, 'Comprehensive Debt Retirement: The Bolivian Example', Brookings Papers on Economic Activity 1988(2), pp. 705-715 (printed page = PDF page + 704), text layer that runs words together, so its quotations are treated as read from a scan without a text layer (format image): each is typed with its spacing and was found by the builder in the text layer of its page once spaces and hyphens are removed; the figures of the tables were read on page images rendered with pdftoppm",
+      "retrieved": "2026-12-13"
+    },
+    "da1985_51": {
+      "url": "https://www.uvm.edu/~fmagdoff/employment%20Jan.12.11/goodbye%20financial%20repression.pdf",
+      "format": "pdf",
+      "sha256": "5d0cdbee0087482bf13caed666395947aaf364d096cce02e71047e404966910f",
+      "version": "Carlos Diaz-Alejandro, 'Good-bye financial repression, hello financial crash', Journal of Development Economics 19 (1985), pp. 1-24: a copy of the journal's pages posted for a course at the University of Vermont (scan with a text layer; printed page = PDF page), used only to check the quotations",
+      "retrieved": "2026-12-13"
+    },
+    "wdimeta_51": {
+      "url": "https://api.worldbank.org/v2/sources/2/series/NY.GDP.PCAP.KD/metadata?format=json",
+      "format": "json",
+      "sha256": "34551c557069d73b73d5a9c2b2ff5febede380f6b46c2dae2890471d80c01d02",
+      "version": "World Bank, World Development Indicators API (v2), the metadata of NY.GDP.PCAP.KD",
+      "retrieved": "2026-12-13"
+    },
+    "arcmeta_51": {
+      "url": "https://api.worldbank.org/v2/sources/57/series/DT.DOD.DECT.CD/metadata?format=json",
+      "format": "json",
+      "sha256": "fd2b40b9d299bbe03c5349a0700517e57f68038462cf434e1d3bf96e5cb38001",
+      "version": "World Bank, WDI Database Archives API (v2, source 57), the metadata of DT.DOD.DECT.CD",
+      "retrieved": "2026-12-13"
+    },
+    "arcbxmeta_51": {
+      "url": "https://api.worldbank.org/v2/sources/57/series/BX.GSR.TOTL.CD/metadata?format=json",
+      "format": "json",
+      "sha256": "743a3ffbadb8c3f9a649344763320136b0598f59e2870a6045987f8f8ab6c0d5",
+      "version": "World Bank, WDI Database Archives API (v2, source 57), the metadata of BX.GSR.TOTL.CD",
+      "retrieved": "2026-12-13"
+    },
+    "frbdisc_51": {
+      "url": "https://www.federalreserve.gov/disclaimer.htm",
+      "format": "html",
+      "sha256": "ef4d91d24217685783b0eeb40916a62f04dcb32107e7497745d642a6a49b18e8",
+      "version": "Board of Governors of the Federal Reserve System, 'Website Policies' (disclaimer; web page)",
+      "retrieved": "2026-12-13"
+    },
+    "gnd_silva51": {
+      "url": "https://d-nb.info/gnd/1197918663/about/marcxml",
+      "format": "html",
+      "sha256": "d5d6da377f2a92887a54e43d7e699ef74e1eadfa2d0dfa34ba939f5a5aabcb22",
+      "version": "Deutsche Nationalbibliothek, Gemeinsame Normdatei, record 1197918663 (MARC 21 XML)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_larosiere51": {
+      "url": "https://id.loc.gov/authorities/names/n83125148.madsrdf.json",
+      "format": "json",
+      "sha256": "bc1633619ec00b893877aabd6064a08a93a9edc886ba785192d2683079a1e78f",
+      "version": "Library of Congress Name Authority File, record n83125148 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_diazalejandro51": {
+      "url": "https://id.loc.gov/authorities/names/n50002085.madsrdf.json",
+      "format": "json",
+      "sha256": "32249db859cf459903316e3e7b34daf1d0280eaa43209670cd98b14e26ad9cb2",
+      "version": "Library of Congress Name Authority File, record n50002085 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_sachs51": {
+      "url": "https://id.loc.gov/authorities/names/n81146500.madsrdf.json",
+      "format": "json",
+      "sha256": "d0b4f86df5ea7c295de7e134fe9e003569a55ff3cac9b7aa8351e3f66f4ca796",
+      "version": "Library of Congress Name Authority File, record n81146500 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_krugman51": {
+      "url": "https://id.loc.gov/authorities/names/n84238684.madsrdf.json",
+      "format": "json",
+      "sha256": "9cb76c74657c875e5f268061073bd1701e24bf54a3ac6893cdb7fe9a45dfdcf1",
+      "version": "Library of Congress Name Authority File, record n84238684 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_bulow51": {
+      "url": "https://id.loc.gov/authorities/names/n88636472.madsrdf.json",
+      "format": "json",
+      "sha256": "aeab9e3f1b4ce5b53b02aa741b0bc8a0fb07efa6fe58fd1c09b1b08e434b371b",
+      "version": "Library of Congress Name Authority File, record n88636472 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_brady51": {
+      "url": "https://id.loc.gov/authorities/names/no89002294.madsrdf.json",
+      "format": "json",
+      "sha256": "10d4816721752a9b8e6c3db2386c658fb6c1075e493b8898df7693c6b5e47336",
+      "version": "Library of Congress Name Authority File, record no89002294 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_baker51": {
+      "url": "https://id.loc.gov/authorities/names/n84212364.madsrdf.json",
+      "format": "json",
+      "sha256": "0e37d5753b5b20364825bd6b7051475ead695b1cd6d254eb33d756cc8ee11c36",
+      "version": "Library of Congress Name Authority File, record n84212364 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_pinochet51": {
+      "url": "https://id.loc.gov/authorities/names/n79100676.madsrdf.json",
+      "format": "json",
+      "sha256": "c02fca705083a8e536230a01022e68ea9d451dcde9b6a1560ea73c756beb8a8c",
+      "version": "Library of Congress Name Authority File, record n79100676 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_wriston51": {
+      "url": "https://id.loc.gov/authorities/names/n85030851.madsrdf.json",
+      "format": "json",
+      "sha256": "feb9e749f788ee90ccac1c1d2cab443095a51f5d1b47783d655ef6c8e73d9406",
+      "version": "Library of Congress Name Authority File, record n85030851 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_robichek51": {
+      "url": "https://id.loc.gov/authorities/names/n87108077.madsrdf.json",
+      "format": "json",
+      "sha256": "d680cfce8afcdd0dc6df2ffcf8d510521a20e59e074c768b28c1e60e4fce87af",
+      "version": "Library of Congress Name Authority File, record n87108077 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_seidman51": {
+      "url": "https://id.loc.gov/authorities/names/n85158622.madsrdf.json",
+      "format": "json",
+      "sha256": "198f71751df0a601b7b80445fd4116b0938dfe2c58a64c5d3e9afed01b64b638",
+      "version": "Library of Congress Name Authority File, record n85158622 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_regan51": {
+      "url": "https://id.loc.gov/authorities/names/n81024946.madsrdf.json",
+      "format": "json",
+      "sha256": "87cedad4596ce6a22e923780949c6dfb1296d8f1cc451cedc2085bf71c7ecbf1",
+      "version": "Library of Congress Name Authority File, record n81024946 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_juarez51": {
+      "url": "https://id.loc.gov/authorities/names/n50038833.madsrdf.json",
+      "format": "json",
+      "sha256": "e95fa232d7936a8ff110cce069b4553f1868faac1908cce1de0bd2e392ffeb4d",
+      "version": "Library of Congress Name Authority File, record n50038833 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_lopezportillo51": {
+      "url": "https://id.loc.gov/authorities/names/n50054807.madsrdf.json",
+      "format": "json",
+      "sha256": "5edbe3cf658f81c4ac4fbc320dc6e75d5513ef38764046f84fa7328f4e00b550",
+      "version": "Library of Congress Name Authority File, record n50054807 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    }
+  }
+}
