@@ -1512,5 +1512,7 @@ sec:marx-world sec:marx-accumulation sec:marx-schemes sec:marx-profit sec:marx-c
 sec:gold-world sec:gold-1844 sec:gold-bagehot sec:gold-rules sec:gold-state sec:gold-test sec:gold-legacy eq:gold-issue eq:gold-goschen tab:gold-week1866 tab:gold-three tab:gold-limits ex:gold-week1866 ex:gold-goschen ex:gold-rules ex:gold-debt
 sec:periph-world sec:periph-silver sec:periph-india sec:periph-china sec:periph-baring sec:periph-test sec:periph-legacy eq:periph-silver eq:periph-band eq:periph-drain tab:periph-seal ex:periph-rupee ex:periph-band ex:periph-naoroji ex:periph-boxer ex:periph-peso ex:periph-yen
 sec:wicksell-world sec:wicksell-cumulative sec:wicksell-rule sec:wicksell-fisher sec:wicksell-test sec:wicksell-legacy eq:wicksell-process eq:wicksell-exchange tab:wicksell-fisher14 tab:wicksell-gibson ex:wicksell-model ex:wicksell-fisher ex:wicksell-keynes
+sec:budget-world sec:budget-constraint eq:budget-dynamics ex:budget-us sec:budget-ricardo ex:budget-ricardo eq:budget-ricardo sec:budget-arithmetic ex:budget-sw ex:budget-italy sec:budget-debate sec:budget-legacy
+sec:latamdebt-world sec:latamdebt-arithmetic eq:latamdebt-dynamics ex:latamdebt-brazil sec:latamdebt-1982 sec:latamdebt-lost sec:latamdebt-brady ex:latamdebt-buyback sec:latamdebt-debate sec:latamdebt-legacy
 nav:contents nav:compare
 ```
