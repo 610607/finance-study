@@ -1,0 +1,261 @@
+{
+  "title": "Rules, credibility and the Volcker disinflation: quotations of Burns's Per Jacobsson Lecture of 1979, Lindsey, Orphanides and Rasche (FEDS 2005-02), the transcripts of the FOMC of 6 October and 20 November 1979, the Federal Reserve Reform Act of 1977 and the Full Employment and Balanced Growth Act of 1978, Kydland and Prescott (1977), Barro and Gordon (1983, the reprint of 2019), Rogoff (IFDP 230, 1983), Debelle and Fischer (1994), Goodfriend and King (2005), Walsh (FRBSF Weekly Letter 94-05), Mishkin and Posen (1997, New Zealand), the Bundesbank Act of 1957 (annex to the Bundesbank's report for 1957), the BIS Annual Report of 1985, the Nobel press release of 2004, the licences of the Nobel site and of the World Development Indicators, and the records of the persons named",
+  "source": "perjacobsson.org (scan); federalreserve.gov (FEDS, FOMC transcripts, IFDP scan); govinfo.gov (Statutes at Large); econ.puc-rio.br (Kydland and Prescott, JSTOR copy); elibrary.duncker-humblot.com (Barro and Gordon, open-access reprint); bostonfed.org (Conference Series 38); richmondfed.org (Goodfriend and King, authors' version); frbsf.org; newyorkfed.org; bundesbank.de; bis.org; nobelprize.org; api.worldbank.org; id.loc.gov; lobid.org (GND); api.crossref.org",
+  "url": "https://www.federalreserve.gov/pubs/feds/2005/200502/200502pap.pdf",
+  "series": "id, dynasty (the country), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch49.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'title page', 'foreword', 'cover' or 'JSTOR cover' with the PDF page; the page of the Statutes at Large; 'PDF p. N' where the copy prints no page number of the publication; 'web page', 'API record' or 'authority record'), quote (verbatim from the text layer or the web page, including its misreadings, or typed from the page image for the sources of format 'image'), note (what the row says)",
+  "retrieved": "2026-12-13",
+  "license": "Short quotations for teaching and criticism; no photographs are used and no chart or table of any source is reproduced as an image (the figures of the chapter are drawn from the book's own calculations and from the data of the Economic Report of the President and the World Bank). Works of the United States government, in the public domain (17 U.S.C. § 105): the Statutes at Large (Public Laws 95-188 and 95-523), the transcripts of the Federal Open Market Committee, the Finance and Economics Discussion Series paper and the International Finance Discussion Paper of the Board of Governors; the covers of the last two ask that references to them be cleared with the authors (rows fd_clear and ro_clear), and the book quotes them briefly from the copies the Board now publishes. Barro and Gordon: the reprint says 'OPEN ACCESS | Licensed under CC BY 4.0' (row bg_license); the book names the authors, the reprint and the first printing. Kydland and Prescott: a JSTOR download posted on a university site, used only to check the quotations; the book gives the published pages and does not distribute it. Goodfriend and King: the authors' version reprinted with Elsevier's permission on the Federal Reserve Bank of Richmond's site (row gk_reprint). Debelle and Fischer (Federal Reserve Bank of Boston), Walsh (Federal Reserve Bank of San Francisco), Mishkin and Posen (Federal Reserve Bank of New York), the report of the Deutsche Bundesbank for 1957 and the Annual Report of the Bank for International Settlements, and Burns's lecture (Per Jacobsson Foundation): no terms of reuse were found for these copies; short phrases only, the rest paraphrased, each source named in the text and the bibliography. The Nobel press release (rows nb_*): the Nobel site says 'You are allowed to quote and re-publish excerpts of press releases, popular science background and scientific background from the Nobel Foundation and the Nobel Prize-awarding institutions.' (row nbc_quote); the book quotes short excerpts and names the source in the bibliography. World Bank data (credibility_wdi): the metadata of FP.CPI.TOTL.ZG give 'License_Type CC BY-4.0' (row wdi_license); the book credits the World Development Indicators and says that the averages are its own calculation. The authority records of the Library of Congress (rows loc_*) and of the Gemeinsame Normdatei (rows gnd_*, CC0 by the Deutsche Nationalbibliothek) are public data. The Crossref record of DOI 10.2307/1885679 (row cr_rogoff) is bibliographic metadata, used only to give the title of Rogoff's published paper.",
+  "used_in": [
+    49
+  ],
+  "fetch": "data/fetch/credibility49.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 49 (references_zh.tex): pj1979, feds2005, fomctr49, fra1977, hh1978, kp1977, bg1983, rogoff1983, df1994, gk2005, walsh1994, mp1997, bbk1957, bis1985, nobel2004, wdi49, loc49, gnd49.",
+  "notes": "Every quotation of a source that is not 'image' is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, tags removed from web pages, all strings of a JSON record; whitespace and Unicode compatibility forms normalized), so the misreadings of the scans stay in the quotations, and each was also found on the PDF page its juan column gives. Named misreadings: 'X' for 'Y' (row): 'long r u n' for 'long run' (fra_goals); 'F u l l' for 'Full' (hh_name); 't h a n' for 'than' (hh_unemp, hh_infl); 'R e p o r t' for 'Report' (hh_unemp); 'p u r s u a n t' for 'pursuant' (hh_infl); 'T h a t' for 'That' (hh_proviso); the word 'Supra.' inside hh_unemp and hh_infl is a note of the margin; '[about howl' for '[about how]' (ft_song), the brackets being the transcript's; 'there. and' for 'there, and' (kp_flood3); 'T h e' for 'The' (kp_excessive); 'I n a' for 'In a' (kp_simple); 'b = ¥' for 'b = ∞' (bg_fn19c); 'lunch:is' for 'lunch:' with the mark of note 18 (df_free); '2~' for the mark of note 23 (df_positive); 'Disinflationi' for 'Disinflation' with the mark of a note (gk_title, which also prints 'Goodfriendii' and 'Kingiii'); 'GOP' for 'GDP' (wa_unrelated); 'U.s.' for 'U.S.' (wa_rank); 'BOj' for 'BOJ' (wa_boj, wa_boj2); 'Neypati' for 'Neyapti' (wa_cwn, wa_boj); 'N ew' for 'New' (mp_first); 'AdamS.Posen' for 'Adam S. Posen' (mp_authors); 'Ziel.' for 'Ziel,' (bb_s3); 'verpflidttet' for 'verpflichtet' (bb_s12a); 'nadt' for 'nach' (bb_s12b); 'Redtt' for 'Recht' (bb_s13); 'Wodten' for 'Wochen' (bb_s13); '1m' for 'im' (bb_unbequem); 'currentaccount' for 'current-account' (bis_100). The text layer of the reprint of Barro and Gordon writes subscripts apart ('EZ t', 'π t*', 'I t -1') and puts a private-use character (U+F0B6) after 'π' where the page prints π-hat, so footnote 19 is quoted as two rows, bg_fn19a (ending before the character) and bg_fn19c. The rows of the sources pj1979img_49 and rogoff230img_49 (scans without a text layer; Burns typed from tesseract's text and checked line by line, Rogoff typed from the images) and of bg1983img_49 and dfimg_49 (text layers that scatter the symbols of equations (1), (3) and (8)-(10) and the columns of Table 1, read as if they had none) are taken from page images rendered with pdftoppm (110-150 dpi): every quotation and number was read on the image; equations are written in plain text ('π^e_t', 'U^n_t-1', 'Ū^n'). The reprint's equation (1) prints the condition 'α > 0' but not the coefficient α before the bracket (bg_eq1); equations (8)-(10) carry it, and the book follows them. Burns's pamphlet numbers the lecture from p. 3 (PDF p. 11; printed page = PDF page - 8); its title page and foreword have no number. The download of the reprint of Barro and Gordon (bg1983_49) ends with a line 'Generated on' and the time of the download, so its SHA-256 changes with every download: data/fetch/credibility49.py reports the difference (STAMPED) and goes on to check the quotations; the hash given is that of the copy read. The transcripts of the FOMC name each speaker in capitals: ft_who1006 and ft_stick quote the tag 'CHAIRMAN VOLCKER.', and ft_rumors, ft_song and ft_press continue the same speeches. Readings of the numbers (checks/check_ch49.py, READINGS): fd_president and fd_early: none (the figures are the year and pages of Volcker and Gyohten's memoir, which the book did not read); hh_proviso: none (the '(1)' names a clause); bg_abstract and bg_props: none (the figures number the findings and the assumptions); bb_unbequem: none (the '1m' is a misreading); pj_16: the ordinal 'sixteenth' and the year; pj_former, pj_power, fd_previous, bis_traded and loc_brash_gov: with the numbers written in words ('eight', 'eighteen', 'fifteen', 'three', 'ten', 'fourteen'); pj_55: '5½' as 5.5, and 6; hh_infl: the 3 per centum only (the '3(e)' is a section); hh_zero: the 3 per centum and the year 1988 (the '(b) (2)' names a subsection); bg_eq11, bg_eq1, bg_eq3, bg_eq8, bg_eq9, bg_eq10 and ro_eq21: the number of the equation only; ro_optimal: the number of the theorem only; df_head: the page number of the running head; df_positive: the figure and the year (the '2~' is a note mark); gk_okun: 'four' in words, and the ranges '9-27%' and '36-108%' as 9, 27, 36 and 108; gk_20: the 20 per cent only (the '2' names a figure); gk_rates: the rates and the years (the '10' of '10-year' is a maturity, the '3' names a figure); mp_defer: the year only; mp_defer_src and mp_lloyd2: the year and the page of the reference (the '7' and the '9' are note marks); bis_title: the years only (the days and the ordinal of the report are not read); mp_480_src: the year and the page of the reference; bg_2019: the year only (the footer, without its line 'Generated on'). The rows mp_480 and mp_defer (Nicholl and Archer 1992, pp. 118 and 120: rows mp_480_src and mp_defer_src), mp_lloyd1 and mp_lloyd2 (Lloyd 1992, p. 210) are quotations within Mishkin and Posen's text; the book did not read Nicholl and Archer or Lloyd. Ball's sacrifice ratios (df_t1us, df_t1de) are read from Debelle and Fischer's Table 1, which takes them from Ball (1993) (df_t1src); Alesina and Summers (1993), Cukierman, Webb and Neyapti (1992) and Hall (1994) are described from Walsh and from Debelle and Fischer only. The published version of Rogoff's paper (Quarterly Journal of Economics 100(4), 1985, pp. 1169-90, row df_ref_rogoff) was not obtained; the book reads the working paper of September 1983. The page of Conference Series 38 (conf38_49, rows df_volume and df_paper) gives the title of the volume and the paper with its discussant, not the date of the conference. The Library of Congress gives no dates for Finn E. Kydland (loc_kydland) or David B. Gordon (loc_gordon); the Gemeinsame Normdatei gives Kydland's date of birth (gnd_kydland) and no dates for Gordon (gnd_gordon, his department only); the book writes 1943 年生 for Kydland and 生卒年未详 for Gordon. The inflation of New Zealand is given two ways: Mishkin and Posen's cumulative 480 per cent for 1974-1988 (mp_480) and the book's average of the World Development Indicators for 1975-1989 (credibility_wdi); the text says which is which.",
+  "sources": {
+    "pj1979img_49": {
+      "url": "http://www.perjacobsson.org/lectures/1979.pdf",
+      "format": "image",
+      "sha256": "5528ad77a626b59f4c99f3c8d121983940c983f89c3ea453bed137f0249dae27",
+      "version": "Arthur F. Burns, 'The Anguish of Central Banking', The 1979 Per Jacobsson Lecture, Belgrade, Yugoslavia, September 30, 1979, with commentaries by Milutin Ćirović and Jacques J. Polak (Per Jacobsson Foundation): a scan without a text layer on the Foundation's site (57 PDF pages; printed page = PDF page - 8), read on images rendered with pdftoppm at 150 dpi; tesseract only found the passages",
+      "retrieved": "2026-12-13"
+    },
+    "feds2005_49": {
+      "url": "https://www.federalreserve.gov/pubs/feds/2005/200502/200502pap.pdf",
+      "format": "pdf",
+      "sha256": "4ec40fe3d23347788145e796c0a7de00a2b407c0384215df3a765c849a5b06ae",
+      "version": "David E. Lindsey, Athanasios Orphanides and Robert H. Rasche, 'The Reform of October 1979: How It Happened and Why', Finance and Economics Discussion Series 2005-02, Federal Reserve Board (printed page = PDF page - 2)",
+      "retrieved": "2026-12-13"
+    },
+    "fomc19791006_49": {
+      "url": "https://www.federalreserve.gov/monetarypolicy/files/FOMC19791006meeting.pdf",
+      "format": "pdf",
+      "sha256": "ba1efc97fea292dd290a0b40053d6388b150935fce299231df708efc8ce3a6e4",
+      "version": "Federal Open Market Committee, transcript of the meeting of October 6, 1979 (scan with a text layer; printed page = PDF page - 3)",
+      "retrieved": "2026-12-13"
+    },
+    "fomc19791120_49": {
+      "url": "https://www.federalreserve.gov/monetarypolicy/files/FOMC19791120meeting.pdf",
+      "format": "pdf",
+      "sha256": "77bc638d4bff7efe3e53ec33fe482ad43c21ba84a7b622533b77876f6f7c9a58",
+      "version": "Federal Open Market Committee, transcript of the meeting of November 20, 1979 (scan with a text layer; printed page = PDF page - 3)",
+      "retrieved": "2026-12-13"
+    },
+    "fra1977_49": {
+      "url": "https://www.govinfo.gov/content/pkg/STATUTE-91/pdf/STATUTE-91-Pg1387.pdf",
+      "format": "pdf",
+      "sha256": "6ead641d3b32a70c7aefbf81d3ed37fda417cbadf95b4bc7f70b793c043a5c10",
+      "version": "Public Law 95-188 of November 16, 1977, 91 Stat. 1387 (United States Statutes at Large on GovInfo, scan with a text layer; PDF p. 1 = 91 Stat. 1387)",
+      "retrieved": "2026-12-13"
+    },
+    "hh1978_49": {
+      "url": "https://www.govinfo.gov/content/pkg/STATUTE-92/pdf/STATUTE-92-Pg1887.pdf",
+      "format": "pdf",
+      "sha256": "7cb7e13503d3bcbef38c4d4a98f583a74d8a41745b095d151ed2ad974a26728a",
+      "version": "Public Law 95-523 of October 27, 1978, the Full Employment and Balanced Growth Act of 1978, 92 Stat. 1887 (United States Statutes at Large on GovInfo, scan with a text layer; PDF page N = 92 Stat. 1886 + N)",
+      "retrieved": "2026-12-13"
+    },
+    "kp1977_49": {
+      "url": "https://www.econ.puc-rio.br/mgarcia/Macro%20II%20-%20Mestrado/KydlandPrescott1977.pdf",
+      "format": "pdf",
+      "sha256": "4c2afe053903a412ba926e3097ac4715cb045270e654e3dafff94a62e3ae4d1a",
+      "version": "Finn E. Kydland and Edward C. Prescott, 'Rules Rather than Discretion: The Inconsistency of Optimal Plans', Journal of Political Economy 85(3), June 1977, pp. 473-492: a JSTOR copy posted for a course at PUC-Rio (PDF p. 1 JSTOR's cover; printed page = PDF page + 471), used to check the quotations only",
+      "retrieved": "2026-12-13"
+    },
+    "bg1983_49": {
+      "url": "https://elibrary.duncker-humblot.com/article/30972/download",
+      "format": "pdf",
+      "sha256": "94d1be63aa30d8db843fd4b60d31f471ba18ec39908b8d31d8a17be7829da597",
+      "version": "Robert J. Barro and David B. Gordon, 'A Positive Theory of Monetary Policy in a Natural Rate Model', reprinted in Credit and Capital Markets 52(4), 2019, pp. 505-525 (first printed in the Journal of Political Economy 91(4), August 1983, pp. 589-610), open access under CC BY 4.0, DOI 10.3790/ccm.52.4.505 (printed page = PDF page + 504). The publisher prints 'Generated on' with the time of the download at the foot of every page, so the hash differs from one download to the next (STAMPED in data/fetch/credibility49.py); the hash given is that of the copy read",
+      "retrieved": "2026-12-13"
+    },
+    "bg1983img_49": {
+      "url": "https://elibrary.duncker-humblot.com/article/30972/download",
+      "format": "image",
+      "sha256": "94d1be63aa30d8db843fd4b60d31f471ba18ec39908b8d31d8a17be7829da597",
+      "version": "The same reprint of Barro and Gordon: its text layer scatters the symbols of equations (1), (3) and (8)-(10), so these are read as from a scan without a text layer, on images of PDF pp. 4 and 8 (printed pp. 508 and 512) rendered with pdftoppm at 110 dpi",
+      "retrieved": "2026-12-13"
+    },
+    "rogoff230img_49": {
+      "url": "https://www.federalreserve.gov/pubs/ifdp/1983/230/ifdp230.pdf",
+      "format": "image",
+      "sha256": "61916e48ffe259a3afee4502f9ac1c2d0f0dea2925164920340f663be30a9489",
+      "version": "Kenneth Rogoff, 'The Optimal Degree of Commitment to an Intermediate Monetary Target: Inflation Gains versus Stabilization Costs', International Finance Discussion Papers 230, Board of Governors of the Federal Reserve System, September 1983: a typescript scan without a text layer (56 PDF pages; printed page = PDF page - 1), read on images rendered with pdftoppm at 150 dpi; tesseract only found the passages",
+      "retrieved": "2026-12-13"
+    },
+    "df1994_49": {
+      "url": "https://www.bostonfed.org/-/media/Documents/conference/38/conf38f.pdf",
+      "format": "pdf",
+      "sha256": "16502d61e3b3b5efd575f52fc7fb08000d28e22ce321f9ef6e22cafd61880648",
+      "version": "Guy Debelle and Stanley Fischer, 'How Independent Should a Central Bank Be?', in Goals, Guidelines, and Constraints Facing Monetary Policymakers, Federal Reserve Bank of Boston Conference Series No. 38 (1994), pp. 195-225 with Hall's discussion (scan with a text layer; printed page = PDF page + 194)",
+      "retrieved": "2026-12-13"
+    },
+    "dfimg_49": {
+      "url": "https://www.bostonfed.org/-/media/Documents/conference/38/conf38f.pdf",
+      "format": "image",
+      "sha256": "16502d61e3b3b5efd575f52fc7fb08000d28e22ce321f9ef6e22cafd61880648",
+      "version": "The same paper of Debelle and Fischer: its text layer scrambles the columns of Table 1, so the table is read as from a scan without a text layer, on the image of PDF p. 9 (printed p. 203) rendered with pdftoppm at 120 dpi",
+      "retrieved": "2026-12-13"
+    },
+    "conf38_49": {
+      "url": "https://www.bostonfed.org/news-and-events/events/economic-research-conference-series/goals-guidelines-and-constraints-facing-monetary-policymakers.aspx",
+      "format": "html",
+      "sha256": "6e294802ed52c86ad5b6b75a85bd9410e8314e9e54aaf8d653993272b3898910",
+      "version": "Federal Reserve Bank of Boston, the page of Conference Series 38 with its contents (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "gk2005_49": {
+      "url": "https://www.richmondfed.org/-/media/RichmondFedOrg/publications/research/goodfriend/JME-2005.pdf",
+      "format": "pdf",
+      "sha256": "d5c47613df686c0b266f619697aab6acd92b94641f0c5b408a8a79f9cb9cb3db",
+      "version": "Marvin Goodfriend and Robert G. King, 'The Incredible Volcker Disinflation', Journal of Monetary Economics 52 (2005), pp. 981-1015: the authors' version reprinted with Elsevier's permission on the Federal Reserve Bank of Richmond's site (pages cited by the PDF)",
+      "retrieved": "2026-12-13"
+    },
+    "walsh1994_49": {
+      "url": "https://www.frbsf.org/economic-research/files/el94-05.pdf",
+      "format": "pdf",
+      "sha256": "1f5eda179aec21a6631748e7d4c8c0cd8df6b09179898d93fbc19c137082881b",
+      "version": "Carl E. Walsh, 'Is There a Cost to Having an Independent Central Bank?', FRBSF Weekly Letter 94-05, February 4, 1994 (scan with a text layer, three pages cited by the PDF)",
+      "retrieved": "2026-12-13"
+    },
+    "mp1997_49": {
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/97v03n3/9708part4.pdf",
+      "format": "pdf",
+      "sha256": "6653b67653dad94dc9f5bbab1761a3bf41af548847ab4f573a66ab471880721d",
+      "version": "Frederic S. Mishkin and Adam S. Posen, 'Inflation Targeting: Lessons from Four Countries', Federal Reserve Bank of New York Economic Policy Review 3(3), August 1997, Part IV, New Zealand (printed page = PDF page + 34)",
+      "retrieved": "2026-12-13"
+    },
+    "mp1997html_49": {
+      "url": "https://www.newyorkfed.org/research/epr/97v03n3/9708mish.html",
+      "format": "html",
+      "sha256": "a5ef62096a31169666dd17ca5d52ffc7abe3274729f4268467e8bcf4410bc8dd",
+      "version": "Federal Reserve Bank of New York, the page of the study in the Economic Policy Review (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "bbk1957_49": {
+      "url": "https://bundesbank.de/resource/blob/690108/bedd13ffc385d11d38d03e89f71d0a0e/472B63F073F071307366337C94F8C870/1957-geschaeftsbericht-data.pdf",
+      "format": "pdf",
+      "sha256": "cb3d5fbfc8b8f63ca2338e9cd3c7d4fc8218a5d93506d7cd91cb534ab34c380b",
+      "version": "Deutsche Bundesbank, Geschäftsbericht der Deutschen Bundesbank für das Jahr 1957, with Annex 7, the Gesetz über die Deutsche Bundesbank of 26 July 1957 (scan with a text layer; printed page = PDF page - 12)",
+      "retrieved": "2026-12-13"
+    },
+    "bis1985_49": {
+      "url": "https://www.bis.org/publications/annual-report-1985.pdf",
+      "format": "pdf",
+      "sha256": "631c5e1103aa2c2d7fc49bb31d63641aa98930b8aa156272d3be73f8085224f8",
+      "version": "Bank for International Settlements, Fifty-fifth Annual Report, 1st April 1984 - 31st March 1985, Basle, 10 June 1985 (scan with a text layer; printed page = PDF page - 5)",
+      "retrieved": "2026-12-13"
+    },
+    "nobel2004_49": {
+      "url": "https://www.nobelprize.org/prizes/economic-sciences/2004/press-release/",
+      "format": "html",
+      "sha256": "80dcbcadb9510ae67b8c1f62b3d435aa399a6d39d2c5bef546112a4814a980a0",
+      "version": "The Royal Swedish Academy of Sciences, press release of 11 October 2004 (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "nobelcopy_49": {
+      "url": "https://www.nobelprize.org/about/copyright-information/",
+      "format": "html",
+      "sha256": "037bb93c0b8c98be8579c4e1b3634c2b7835b696cc5f5a792fe5cf6e701c986b",
+      "version": "Nobel Prize Outreach, 'Copyright information' (web page)",
+      "retrieved": "2026-12-13"
+    },
+    "wdimeta_49": {
+      "url": "https://api.worldbank.org/v2/sources/2/series/FP.CPI.TOTL.ZG/metadata?format=json",
+      "format": "json",
+      "sha256": "32934d850d21ee8d2bf8cc1225851faddfbbd0afd11b4c007cc8a22fcde114b6",
+      "version": "World Development Indicators API (v2), the metadata of FP.CPI.TOTL.ZG",
+      "retrieved": "2026-12-13"
+    },
+    "crossref_rogoff49": {
+      "url": "https://api.crossref.org/works/10.2307/1885679",
+      "format": "json",
+      "sha256": "40d7f7d222d2df701c97ce088ded979c74316f2f02e03005ca9e30b7b0824e42",
+      "version": "Crossref REST API, the record of DOI 10.2307/1885679 (JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_martin49": {
+      "url": "https://id.loc.gov/authorities/names/n89610483.madsrdf.json",
+      "format": "json",
+      "sha256": "58a3f0d4a4709a342b1af3e8fc8720e2db5c17ae4625751106ccf48fcca850d9",
+      "version": "Library of Congress Name Authority File, record n89610483 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_miller49": {
+      "url": "https://id.loc.gov/authorities/names/n78050498.madsrdf.json",
+      "format": "json",
+      "sha256": "d6a38b9c922c4136cf99f31667634418bf3ac456bd95c282efca7cd479eceba4",
+      "version": "Library of Congress Name Authority File, record n78050498 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_schultze49": {
+      "url": "https://id.loc.gov/authorities/names/n50003360.madsrdf.json",
+      "format": "json",
+      "sha256": "02ab6dad8d75b31811bd0c9ce877e9f2b3069f96d7d55f48a0f64bb47deed9e1",
+      "version": "Library of Congress Name Authority File, record n50003360 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_carter49": {
+      "url": "https://id.loc.gov/authorities/names/n79021791.madsrdf.json",
+      "format": "json",
+      "sha256": "0ebe9a4ec8183f6ddf8ecbca6cc9f92ce1000ee1edfff0ce4d597737ac9a2e35",
+      "version": "Library of Congress Name Authority File, record n79021791 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_kydland49": {
+      "url": "https://id.loc.gov/authorities/names/no92012316.madsrdf.json",
+      "format": "json",
+      "sha256": "b8022d861aff652c023892c3a74b6ca4052e19c47d08798ab70fb45c9feb3a36",
+      "version": "Library of Congress Name Authority File, record no92012316 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_prescott49": {
+      "url": "https://id.loc.gov/authorities/names/n86804541.madsrdf.json",
+      "format": "json",
+      "sha256": "011eae39d6e90a4112e607cbfed05fe3ec637591fce40f733cadd214e2ce308d",
+      "version": "Library of Congress Name Authority File, record n86804541 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_barro49": {
+      "url": "https://id.loc.gov/authorities/names/n78088977.madsrdf.json",
+      "format": "json",
+      "sha256": "3b97bdd582742f9d9803a1c12101871d6358eff362aa1d3790068ab22865815f",
+      "version": "Library of Congress Name Authority File, record n78088977 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_gordon49": {
+      "url": "https://id.loc.gov/authorities/names/n84052182.madsrdf.json",
+      "format": "json",
+      "sha256": "a47299c350e043b74df99c29208cba880e7ae68d5e4e671a3f4455a05148df44",
+      "version": "Library of Congress Name Authority File, record n84052182 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_rogoff49": {
+      "url": "https://id.loc.gov/authorities/names/n82128349.madsrdf.json",
+      "format": "json",
+      "sha256": "b909ba67ef9d41e6b8e35d16cd75af9623f2a96972ea1bcfcb428dced212962a",
+      "version": "Library of Congress Name Authority File, record n82128349 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "loc_brash49": {
+      "url": "https://id.loc.gov/authorities/names/n85118652.madsrdf.json",
+      "format": "json",
+      "sha256": "2c00248cdb9baed5d338d3117a18cce7e973660c8dc382cc90ad053e8f94c3b9",
+      "version": "Library of Congress Name Authority File, record n85118652 (MADS/RDF JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "gnd_kydland49": {
+      "url": "https://lobid.org/gnd/129461601.json",
+      "format": "json",
+      "sha256": "dc227bae98677e3281a74db3b34fbf17bf7fb4e5ed59d27dbfba96a45e53dc80",
+      "version": "Gemeinsame Normdatei of the Deutsche Nationalbibliothek, record 129461601 (lobid JSON)",
+      "retrieved": "2026-12-13"
+    },
+    "gnd_gordon49": {
+      "url": "https://lobid.org/gnd/131570994.json",
+      "format": "json",
+      "sha256": "1da65a15eac5940f8ac171f3589fcedc4dabfbe5d4560e845c1af554e0941209",
+      "version": "Gemeinsame Normdatei of the Deutsche Nationalbibliothek, record 131570994 (lobid JSON)",
+      "retrieved": "2026-12-13"
+    }
+  }
+}

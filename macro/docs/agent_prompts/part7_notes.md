@@ -534,3 +534,33 @@ Lucas and Sargent). Hands Chapter 49 its question.
 - Keep a source's hedges and conditions in the paraphrase (“似乎”, “按某种标准衡量”, “若能成功”, a lag-structure
   caveat before a “several times greater”), and give a debate's reply with the concession (Lucas and Sargent on
   Fischer's contracts: modified conclusions, but information sets taken as independent of the regime).
+
+## 第 49 章 `ch:credibility` 规则、可信度与沃尔克反通胀 (`zh/ch49_credibility.tex`)
+
+Written by the editor in one project thread (2026-12-13) without a separate writer brief; the research record is
+`docs/agent_prompts/ch49_research.md`. A theory chapter with one case: Burns's Per Jacobsson Lecture of 30
+September 1979 in Belgrade as the opening, with Volcker's return to Washington and the reform six days later;
+Kydland and Prescott's time inconsistency and Barro and Gordon's inflation bias in the book's notation of Ch 44;
+Rogoff's conservative central banker with a supply shock from Ch 47 (the optimum computed with SciPy); the
+Volcker disinflation (sacrifice ratio, long rates, who paid, the dollar); the design of independence (the
+Bundesbank Act of 1957, the case box on New Zealand's Act of 1989, goal and instrument independence); two debates
+(whether credibility lowered the cost; whether independence is a free lunch). Hands Chapter 50 its question with
+Burns's programme, whose first part was a budget procedure.
+
+### Carried over from the editor's round on Chapter 49
+
+- A sacrifice ratio, a multiplier or any estimate compared with another must be on the same footing (discounted or
+  not, cumulative or per year, the same window): the book's undiscounted 4.0 goes beside Gordon and King's
+  undiscounted 3.0, not their discounted 4.3.
+- When a chapter restates an earlier chapter's paraphrase (Oresme in Ch 11), copy that chapter's sentence or check
+  the original again; a looser restatement turned “可以作更大的变更” into “挡不住下一次更大的变更”.
+- Take a published title, volume and pages from the DOI record (Crossref) or the publication itself, not from
+  another paper's references: Debelle and Fischer drop “Intermediate” from Rogoff's title.
+- A table read from a secondary source can be inconsistent with itself (Debelle and Fischer's Table 1: periods
+  against quarter counts); check the arithmetic of the row and say so in the 史料说明 when it does not add up.
+- When a source states its own result after quoting others' (Walsh's larger-sample test), give that result too,
+  with its own snapshot row; a warning without the finding that answers it misreports the source.
+- A section named after a term must define it (时间不一致, 通胀偏差, 规则, 可信度, 目标独立 and 工具独立 were used
+  before they were defined); define each where it first does work, bold, with the English term.
+- The second series of a panel is AMBER, dashed, with squares, also when the first is unemployment's OUTPUT
+  colour (STYLE §7.1); the figure scripts of Ch 49 had used OUTPUT for the second series.
