@@ -386,8 +386,8 @@ class Converter:
                 numbered = not env.endswith("*")
                 cls = "epubkeyeq" if key else "epubequation"
                 out = f"\\begin{{{cls}}}"
-                if labels:
-                    out += f"\\hypertarget{{{sanitize(labels[0])}}}{{}}\n"
+                for lab in labels:                    # every line of an align can be referred to
+                    out += f"\\hypertarget{{{sanitize(lab)}}}{{}}\n"
                 if numbered and labels:
                     out += "\\textsc{(" + "，".join(self.n.num(x) for x in labels) + ")}\n"
                 elif numbered:

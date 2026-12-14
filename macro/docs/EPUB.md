@@ -20,7 +20,7 @@ python3 tools/epub/build_epub.py --book 2 --check   # 一个分册，并用 epub
    - `\ZE{中}{英}` 取中文；`\chref`、`\secref`、`\figref`、`\tabref`、`\exref`、`\eqref`、`\appref`、`\nameref` 展开为“第 12 章”“图 12.1”等文字并加链接；指向本册以外的引用只留文字（与分册 PDF 相同）。
    - 各种框（导引、直觉、例题、对照、案例、常见误区、深入一步、本章要点、自测、答案）改写为同名环境，pandoc 读成带类名的 Div；框的标题用 `\textsc{…}` 标出。对照框改成三列表格。
    - `\fig` 改为插入 `figures_zh/*.png`（`figsrc/build.py` 生成；缺失时自动重画）；`\datasource` 改为图下的来源行。
-   - 带编号的公式（`keyeq`、`equation`、`align`）改为显示公式加编号；公式用 MathML。
+   - 带编号的公式（`keyeq`、`equation`、`align`）改为显示公式加编号；公式用 MathML。一个 `align` 有几个 `\label`，就留几个锚点（第一个给整个公式块，其余是空的 span），每一行都能被引用。
    - 标签中的冒号换成连字符（XHTML 的 id 不允许冒号）：`ch:songming` → `ch-songming`。
    - 部分页取自 `zh/parts.tex`；附录 C 的对照与案例索引由本次转换收集，链接到各框。
 3. **pandoc 生成 EPUB 3**：一部分、一章各成一个文件，目录到节；Lua 过滤器 `tools/epub/boxes.lua` 把 Div 变成带标题的框、把公式编号放在右侧；样式表 `tools/epub/epub.css` 的颜色在生成时从 `preamble.tex` 的 `\definecolor` 读出，深浅按 xcolor 的 `颜色!百分比` 规则换算，所以框的颜色与 PDF 相同。封面由 `tools/epub/cover.py` 按扉页（`zh/front_titlepage.tex`）的文字与版式画出。

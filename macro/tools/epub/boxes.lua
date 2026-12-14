@@ -55,8 +55,21 @@ local function take_anchor(el)
   end
 end
 
-local function equation(el, key)
+-- an align with several labels has one anchor per label: the first names the Div, the others become empty spans
+local function take_anchors(el)
   take_anchor(el)
+  local extra = {}
+  local first = el.content[1]
+  while first and first.t == "Div" and #first.content == 0 and first.identifier ~= "" do
+    table.insert(extra, first.identifier)
+    el.content:remove(1)
+    first = el.content[1]
+  end
+  return extra
+end
+
+local function equation(el, key)
+  local extra = take_anchors(el)
   local number, math = nil, {}
   for _, b in ipairs(el.content) do
     local lab = only_label(b)
@@ -69,6 +82,7 @@ local function equation(el, key)
     end
   end
   local inl = {}
+  for _, id in ipairs(extra) do table.insert(inl, pandoc.Span({}, { id = id })) end
   if number then table.insert(inl, pandoc.Span({ pandoc.Str(number) }, { class = "eqno" })) end
   for _, m in ipairs(math) do table.insert(inl, m) end
   local classes = { "equation" }
