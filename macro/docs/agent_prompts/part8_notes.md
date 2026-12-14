@@ -60,3 +60,24 @@ Carried over from the editor's round on Chapter 53 (for the later chapters of Pa
   the mutation test cannot pass by changing the text and the script together.
 - Open after Chapter 53: Summers (1986) (minneapolisfed.org refused); a source criticizing the HP filter; the
   investment measure (GPDI with inventories); the scientific background as grammatical subject (科学院说) many times.
+
+## 第 54 章 `ch:newkeynesian` 新凯恩斯：名义刚性 (`zh/ch54_newkeynesian.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch54_research.md`. One model (King 2000: Calvo pricing, the
+New Keynesian Phillips curve and its solution with exogenous nominal income, solved with linearsolve) and a micro test
+(the frequencies of price changes of Dhyne et al. and Nakamura and Steinsson; the euro-area firm surveys of Fabiani et
+al.). Hands Chapter 55 its question (“一条利率规则怎样同时稳住通胀与产出？”).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 55 (`eq:nk-nkpc` as the supply side of the
+three-equation model; the backward-looking term; persistence and the policy regime).
+
+Notes for the later chapters of Part 8:
+- Symbols taken from a source are renamed to Appendix B and the renaming said where the equation is copied: King's
+  $P^{*}_t$ is $x_t$, Ball, Mankiw and Romer's $\pi$ and $P^{*}$ are $\Pi$ and $P^{o}$ (the star is the neutral rate,
+  $\pi$ inflation). Chapter 55 should keep $x_t$ free for this use or say otherwise.
+- A source's figure that its own equations contradict (King's θ = 0.20) goes into the 史料说明 with the computation,
+  not silently corrected.
+- ECB Working Paper 524 permits reproduction for education; WP 535 and Occasional Paper 46 reserve all rights. The
+  ECB's papers print the authors' e-mail addresses on their first pages: no row may quote them.
+- Display equations in the main text count toward sentence length in `tools/readability.py`: keep the words around a
+  display short, or move a gloss into its own sentence.
