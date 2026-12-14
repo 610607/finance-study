@@ -1,7 +1,8 @@
 """Figures for Chapter 54 (新凯恩斯：名义刚性).
 
 Style as in fig_ch53.py (docs/STYLE.md §7): bold "(a) …" titles that state the point, direct labels in the colour of
-their series, no legends. The euro area is MONEY and the United States PRICE throughout; the observed series is INK.
+their series, no legends. The euro area is MONEY and the United States PRICE in the other figures; in nk_taylor the observed series is INK,
+the 3-quarter contracts AMBER (dashed, squares) and the 2-quarter contracts MUTED.
 All numbers come from checks/check_ch54.py: Table 2 of Taylor (1980) and statsmodels' arma2ma (taylor_table(),
 taylor_ma()), King's model solved with linearsolve (irf()), Table 3 of Dhyne et al. and Table 9 of Fabiani et al.
 (table3(), table9()).
@@ -58,18 +59,22 @@ def nk_taylor():
     fig, ax = plt.subplots(figsize=(FIG_W, 2.7))
     fig.subplots_adjust(left=0.085, right=0.985, top=0.90, bottom=0.15)
     _grid(ax)
-    for col, color, lw in (("n2", MONEY, 1.4), ("n3", PRICE, 1.4), ("obs", INK, 1.9)):
-        ax.plot(q, tb[col], color=color, lw=lw, marker="o", ms=3.4, mec="white", mew=0.5, zorder=4)
+    # STYLE.md §7.1: the observed series INK, solid with dots; the second series AMBER, dashed with squares; the third
+    # a lighter tone (MUTED)
+    ax.plot(q, tb["n2"], color=MUTED, lw=1.2, marker="o", ms=3.0, mec="white", mew=0.5, zorder=3)
+    ax.plot(q, tb["n3"], color=AMBER, lw=1.4, dashes=(4, 2), marker="s", ms=3.4, mec="white", mew=0.5, zorder=4)
+    ax.plot(q, tb["obs"], color=INK, lw=1.9, marker="o", ms=3.4, mec="white", mew=0.5, zorder=5)
     _text(ax, 4.55, tb["obs"][4] + 0.06, T("观察值", "observed"), INK, va="bottom")
-    _text(ax, 3.25, tb["n3"][3] + 0.02, T("3 个季度的合同", "3-quarter contracts"), PRICE, va="bottom")
-    _text(ax, 2.75, 0.62, T("2 个季度的合同", "2-quarter contracts"), MONEY, ha="right")
+    _text(ax, 3.25, tb["n3"][3] + 0.02, T("3 个季度的合同", "3-quarter contracts"), AMBER, va="bottom")
+    _text(ax, 2.75, 0.62, T("2 个季度的合同", "2-quarter contracts"), MUTED, ha="right")
     ax.set_xlim(-0.3, 10.3)
     ax.set_xticks(range(0, 11))
     ax.set_ylim(0, 2.15)
     ax.set_xlabel(T("冲击以后的季度", "quarters after the shock"))
     ax.set_ylabel(T("权重", "weight"))
-    _title(ax, T("3 个季度的合同接近观察到的持续性，2 个季度的衰减太快",
-                 "Three-quarter contracts come close to the observed persistence; two-quarter ones die out too fast"))
+    assert tb["n3"][3] < tb["obs"][3] and tb["n3"][10] < tb["obs"][10] and tb["n2"][10] < tb["n3"][10]
+    _title(ax, T("3 个季度的合同也先升后降，两种合同都比观察值衰减得快",
+                 "Three-quarter contracts also rise and then fall; both kinds die out faster than observed"))
     return fig
 
 

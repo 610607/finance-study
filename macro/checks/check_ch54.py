@@ -186,6 +186,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     "t80_sample": [('period |1954', 'num'), ('through |1976', 'num')],
     "t80_similar": [('the |3', 'num'), ('and |4', 'num')],
     "t80_two": [('case of |2', 'num')],
+    "t80_param": [('β = |.5', 'num'), ('γ = |.2', 'num'), ('γβ = |.1', 'num')],
     "kg_friedman": [('Friedman (|1970', 'num'), ('p. |49', 'num')],
     "kg_eq11": [('(|11', 'num')],
     "kg_eq13": [('(|13', 'num')],
@@ -199,6 +200,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     "kg_calvo": [('Calvo (|1983', 'num')],
     "kg_fn20b": [('Wolman (|1999', 'num')],
     "kg_impact": [('θ = |.20', 'num')],
+    "kg_impact2": [('1 − θ = |.8', 'num')],
     "kg_fn25": [('β = |.99', 'num'), ('φ = |.05', 'num')],
     "kg_fn26": [('the |.2', 'num'), ('Figure |2', 'num')],
     "kg_ckm": [('McGrattan (|2000', 'num')],
@@ -281,7 +283,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return []
 
 
-N_QUOTED = 84
+N_QUOTED = 86
 # printed page = PDF page + offset; Ball, Mankiw and Romer and Taylor (1980) print the PDF page; the scientific
 # backgrounds are cited by PDF page
 OFFSETS = {"akerlof2001_54": 364, "taylor1979_54": 107, "king2000_54": 44, "wolman1999_54": 28, "ns2008_54": 1414,
@@ -347,7 +349,6 @@ def check_readings(df: pd.DataFrame) -> None:
 # 2. The quotations of the text: each “…” is a rendering of words of rows
 TRANSLATIONS = {
     "菜单成本": ("b88_trivial", "ak_menu"),
-    "新瓶装的旧酒": ("kg_wine",),
     "合同乘数": ("t80_mult",),
     "近似理性": ("ak_dubbed",),
 }
@@ -355,7 +356,6 @@ TRANSLATIONS = {
 KEYWORDS = {
     "b88_trivial": ['"menu costs"'],
     "ak_menu": ['"menu costs"'],
-    "kg_wine": ["an old wine in a new and more secure bottle"],
     "t80_mult": ['"contract multiplier."'],
     "ak_dubbed": ['"near-rational"'],
 }
@@ -617,6 +617,30 @@ def irf(h: float, T: int = HORIZON) -> pd.DataFrame:
     return out
 
 
+def equations_temporary(fwd, cur, p):
+    """The case of 争论 (King's purely temporary variation): the level of nominal income is white noise (above its path for one quarter only), last
+    quarter's price level is a state, the gap y = m - P, and the curve in levels π = P - P(-1)."""
+    return np.array([p.rho * cur.m - fwd.m,
+                     fwd.Plag - cur.P,
+                     cur.y - cur.m + cur.P,
+                     p.beta * (fwd.P - cur.P) + p.phi * cur.y - (cur.P - cur.Plag)])
+
+
+@lru_cache(maxsize=None)
+def irf_temporary(h: float, T: int = HORIZON) -> pd.DataFrame:
+    """Nominal income 1 % above its path in quarter 1 only, the euro area's η (linearsolve)."""
+    par = pd.Series(dict(beta=beta(), phi=slope(eta_euro(), h), rho=0.0))
+    m = ls.model(equations=equations_temporary, variables=["m", "Plag", "y", "P"], shock_names=["e_m"],
+                 parameters=par, n_states=2, n_exo_states=1)
+    m.set_ss(pd.Series(0.0, index=["m", "Plag", "y", "P"]))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        m.approximate_and_solve(log_linear=False)
+        m.impulse(T=T, t0=1, shocks=[SHOCK], normalize=False)
+    ir = m.irs["e_m"]
+    return pd.DataFrame({"m": ir["m"].to_numpy(), "y": ir["y"].to_numpy(), "P": ir["P"].to_numpy()})
+
+
 def taylor_ma() -> np.ndarray:
     """The pure moving-average weights of Taylor's ARMA(2,1) process, lags 0-10 (statsmodels' arma2ma)."""
     a1, a2, m1 = facts()["t80_arma"]
@@ -668,7 +692,7 @@ def models() -> None:
     t = TEX.read_text(encoding="utf-8")
     F = facts()
     a1, a2, m1 = F["t80_arma"]
-    for eq in (f"u_t={a1:.2f}\\,u_{{t-1}}-{a2:.2f}\\,u_{{t-2}}+\\varepsilon_t+{m1:.2f}\\,\\varepsilon_{{t-1}},",
+    for eq in (f"u_t={a1:.2f}\\,u_{{t-1}}-{a2:.2f}\\,u_{{t-2}}+\\xi_t+{m1:.2f}\\,\\xi_{{t-1}},",
                EQ11, EQ12, KEYEQ, DEEP1, DEEP2, DEEP3, BMR1, SOLUTION):
         assert eq in t, eq
     has("t80_arma", "ut = 1.39ut-1 - .49ut-2 + rt + .27rt-1")
@@ -716,6 +740,22 @@ def models() -> None:
             loss = prof(c) - prof(c - gap)
             approx = 0.0 * gap - 0.5 * (-2 * d) * gap ** 2                                   # Π'(P°) = 0, Π'' = -2d
             assert abs(loss - approx) <= abs(k) * gap ** 3 + 1e-15
+    # King's (12) and (13): iterating (13) forward gives the sum of (12) with nominal marginal cost ψ(t+j) + P(t+j);
+    # the P_t King prints inside the sum does not (the text says so and writes P_{t+j})
+    for _ in range(20):
+        e, b = rng.uniform(0.05, 0.95), rng.uniform(0.9, 0.999)
+        T = 400
+        psi, P = rng.normal(size=T), np.cumsum(rng.normal(size=T))
+        psi[200:], P[200:] = psi[199], P[199]                           # constant from quarter 199 on
+        x = np.empty(T)
+        x[-1] = psi[-1] + P[-1]
+        for t in range(T - 2, -1, -1):
+            x[t] = e * b * x[t + 1] + (1 - b * e) * (psi[t] + P[t])                                       # (13)
+        w = (1 - b * e) * (b * e) ** np.arange(T)
+        for t in (0, 50, 120):
+            right = (w[:T - t] * (psi[t:] + P[t:])).sum() + (b * e) ** (T - t) * (psi[-1] + P[-1])
+            printed = (w[:T - t] * (psi[t:] + P[t])).sum() + (b * e) ** (T - t) * (psi[-1] + P[t])
+            assert np.isclose(x[t], right) and not np.isclose(x[t], printed)
     # φ larger, θ lower; η larger, θ larger (h fixed)
     es = np.linspace(0.05, 0.95, 50)
     for h in HS:
@@ -825,7 +865,11 @@ def world(F, Y, Q):
     king = year_of("king2000_54", r"Summer (\d{4})")
     said("King 2000 年在里士满联邦储备银行的《经济季刊》上综述他所说的新 IS—LM 模型", king)
     assert "The New IS-LM Model" in version("king2000_54")
+    # 本意是把旧酒装进一个更牢靠的新瓶 (paraphrased: King puts the phrase in quotation marks and credits it in his
+    # footnote 16 to Phelps and Taylor (1977), so the text does not quote it as King's)
+    has("kg_wine", "old wine in a new and more secure bottle")
     has("kg_wine2", "microfoundations that earlier Keynesian theories lacked")
+    say("新凯恩斯关于总供给的研究，本意是把旧酒装进一个更牢靠的新瓶")
     has("kg_four", "costly price adjustment, asynchronous price adjustment, forward-looking price setting, and "
                    "monopolistic competition")
     said("曼昆与 Romer（1991）编的两卷文集强调四个关键想法", F["kg_four"][0])
@@ -880,6 +924,12 @@ def staggered(F, Y, Q):
     has("t80_two", "substantially less serial correlation")
     said("泰勒说，3 个季度与 4 个季度的合同同观察到的失业序列相关很相似，2 个季度的合同给的序列相关则少得多",
          *F["t80_similar"], F["t80_two"][0])
+    has("t80_param", "parametric assumption")
+    P80 = F["t80_param"]
+    assert np.isclose(P80[0] * P80[1], P80[2])
+    said("模型的两个参数取 0.5 与 0.2，乘积是 0.1", *P80)
+    has("t80_caveat", "dependent on our parameter choice", "reduce persistence", "general humped shape")
+    say("他也承认，结果在一定程度上取决于参数的选择：乘积更大，持续性会减弱，可滞后分布先升后降的形状不变")
     has("t80_capability", "no other source of persistence", "reasonably short")
     # the figure's caption
     said("（第 0 季为 1）", 0, 1)
@@ -914,6 +964,9 @@ def staggered(F, Y, Q):
     has("kg_rule12", "forward-looking pricing rule (12)")
     said("他的式 (12) 去掉价格冲击项是", F["kg_rule12"][0])
     has("kg_eq12", "distributed lead of nominal marginal cost", "real marginal cost is ψ t", "ψ t + Pt")
+    # King prints E_t[ψ_{t+j} + P_t] in (12) (page image of p. 61); the text corrects it to P_{t+j}, which his (13)
+    # implies (models() iterates (13) and finds the sum with P_{t+j}, not with P_t)
+    said("与他说的名义边际成本和他的式 (13) 都不合", F["kg_eq13"][0])
     has("kg_discount", "very close to, but less than one", "lower probability of being stuck with today's price")
     said("$\\beta$ 是通常的市场贴现因子，很接近 1 而小于 1", 1, 1)
     formula("权重 $(1-\\beta\\eta)(\\beta\\eta)^{j}$ 之和是 1")
@@ -972,7 +1025,9 @@ def menu(F, Y, Q):
 
 def solve(F, Y, Q):
     has("kg_friedman", "Milton Friedman (1970, p. 49)", "divided between responses of real output and the price level")
-    said("King 引了弗里德曼（Milton Friedman，1912—2006）1970 年的一句话", None, None, F["kg_friedman"][0])
+    # King cites Friedman (1970, p. 49) for the question; he does not quote him
+    said("King 从弗里德曼（Milton Friedman，1912—2006）1970 年提出的问题说起", None, None, F["kg_friedman"][0])
+    say("照 King 的概括，弗里德曼强调", "King 用新凯恩斯菲利普斯曲线回答这个问题")
     has("kg_division", "division of nominal income changes into prices and output")
     has("kg_rule", "nominal income is exogenous", '"white noise" shocks')
     has("kg_noshocks", "capacity is expected to be constant", "no price shocks")
@@ -980,7 +1035,10 @@ def solve(F, Y, Q):
     has("kg_rw2", "monetary policy rule which makes nominal income equal to an exogenous random walk")
     said("产能取 0，于是缺口 $y_t=m_t-P_t$", 0)
     has("kg_eq16", "(βθ )j Et (Yt+j − y)")
-    said("他的式 (16) 与 (17) 是", F["kg_eq16"][0], F["kg_eq17"][0])
+    # (16) and (17) as printed carry the autocorrelation ρ of nominal income growth; the text gives them at ρ = 0
+    has("kg_eq17", "(θ )[Yt − Yt−1 ]")
+    has("kg_rule", "ρ(Yt−1 − Yt−2 )")
+    said("名义收入的增长不自相关时，他的式 (16) 与 (17) 化为", F["kg_eq16"][0], F["kg_eq17"][0])
     has("kg_root", "smaller root", "between zero and one")
     formula("$\\theta$ 是 $\\beta z^{2}-(1+\\beta+\\phi)z+1=0$ 较小的根")
     formula("这个根在 0 与 1 之间")
@@ -989,7 +1047,7 @@ def solve(F, Y, Q):
     has("kg_lower", "increases in φ will lower the smaller root θ")
     has("kg_split", "random walk", "controls the split of a change in nominal income between output and the price level")
     has("kg_sticky", "more sticky", "greater effect on real output")
-    said("照上面的解，名义收入多 1\\%，产出当期多 $\\theta$\\%，价格多 $1-\\theta$ 个百分点", SHOCK, 1)
+    said("照上面的解，名义收入多 1\\%，产出当期多 $\\theta$\\%，价格水平高 $(1-\\theta)$\\%", SHOCK, 1)
     ir = irf(1.0)
     assert np.isclose(ir["y"][1], theta(eta_euro(), 1.0)) and np.isclose(ir["P"][1], 1 - ir["y"][1])
     formula("$h=1$ 时有一个简单的结果")
@@ -1048,11 +1106,13 @@ def solve(F, Y, Q):
     said("$\\eta=0.612$，对应欧元区每月 15.1\\% 的调价频率，$\\beta=0.99$，边际成本对缺口的弹性 $h$ 取 1、0.3 与 0.1",
          e_eu, T2[1], b, *HS)
     said("按 King（2000）的模型", year_of("king2000_54", r"Summer (\d{4})"))
-    # the pitfall
-    dur = 1 / (1 - e_eu)
-    assert hl[1.0] < dur < hl[0.1]
-    said("欧元区的价格平均保持 2.58 个季度；$h=1$ 时，缺口 1.4 个季度就减半，比这短，$h=0.1$ 时要 4.5 个季度，比这长", dur, 1,
-         hl[1.0], 0.1, hl[0.1])
+    # the pitfall: like with like, the half-life of the prices (the share not yet changed, η^k, falls to one half)
+    # and the half-life of the gap; they are equal when h = 1 (θ = η) and only then
+    price_half = half_life(e_eu)
+    assert np.isclose(price_half, hl[1.0]) and hl[0.3] > price_half and hl[0.1] > price_half
+    said("在 King 的模型里，这只在 $h=1$ 时成立", 1)
+    said("欧元区的价格过 1.4 个季度就有一半调过，$h=1$ 时缺口也是 1.4 个季度减半，两者一样快", price_half, 1, hl[1.0])
+    said("$h=0.1$ 时，缺口却要 4.5 个季度才减半", 0.1, hl[0.1])
 
 
 def test(F, Y, Q):
@@ -1072,7 +1132,16 @@ def test(F, Y, Q):
     said("同样的商品每月 9\\%—12\\%，对 19\\%—20\\%", *F["ns_fact1"])
     has("ns_fact2", "One-third of nonsale price changes are price decreases")
     has("ns_fact5", "no evidence of upwardsloping hazard functions")
-    said("他们由此估计常规价格的中位久期是 8—11 个月", *F["ns_811"])
+    has("ns_fact3", "frequency of price increases covaries strongly with inflation")
+    has("ns_fact4", "highly seasonal", "highest in the first quarter")
+    say("第三，涨价的频率随通胀强烈变动，降价的频率与涨降的幅度则不随通胀变")
+    say("第四，调价的频率有很强的季节性，第一季度最高，此后下降")
+    # the 8-11 months come from the 9-12 % of fact 1 (their conclusion, p. 1461): the median duration -1/ln(1 - f)
+    has("ns_811", "uncensored median duration of regular prices")
+    said("按不算促销的频率，他们估计常规价格的中位久期是 8—11 个月", *F["ns_811"])
+    N1 = F["ns_fact1"]
+    assert [round(-1 / np.log(1 - N1[1] / 100)), round(-1 / np.log(1 - N1[0] / 100))] == F["ns_811"]
+    say("第五，单个商品的调价\\textbf{风险函数}（hazard function）没有向上倾斜的证据")
     has("ns_menu", "first, second, and third facts are consistent", "fourth and fifth facts are not")
     has("w524_ipn", "Inflation Persistence Network")
     has("op_ipn", "Inflation Persistence Network")
@@ -1084,6 +1153,12 @@ def test(F, Y, Q):
     inv = 100 / T2[1]
     assert round(inv, 1) == F["w524_t2_inv"][0]
     said("把欧元区的总频率取倒数，价格平均保持 6.6 个月", inv)
+    # the example's 2.58 quarters: a monthly spell of L months counts ceil(L/3) quarters, and ceil(L/3) is geometric
+    # with the quarterly probability 1 - η, mean 1/(1 - η) > (1/f)/3
+    f, e = frequencies()["euro"], eta_euro()
+    L = np.arange(1, 4000)
+    assert np.isclose((f * (1 - f) ** (L - 1) * np.ceil(L / 3)).sum(), 1 / (1 - e)) and 1 / (1 - e) > inv / 3
+    said("\\exref{ex:nk-calvo}按季算出的 2.58 个季度约合 7.7 个月", 1 / (1 - e), 3 / (1 - e))
     has("w524_t2_freq", "Based on frequencies at the euro area product category level")
     said("可先按各类商品算久期再平均，欧元区是 13.0 个月，美国是 6.7 个月；中位久期是 10.6 个月与 4.6 个月", T2[5], T2[6],
          *F["w524_t2_med"])
@@ -1134,9 +1209,14 @@ def test(F, Y, Q):
     has("w535_minor", "physical menu costs and costly information", "of minor importance")
     assert t9["menu"] == t9["info"] == t9.min()
     said("在实践中却看来不大重要，各只有 1.6 分", t9["menu"])
+    assert t9["cost"] == t9["explicit"] and list(t9.index[:3]) == ["implicit", "explicit", "cost"]
+    said("按成本定价的平均分也是 2.6", t9["cost"])
     has("w535_narrow", "menu cost in a narrow sense", "physical cost of changing prices")
-    has("w535_bm", "time and attention required of managers")
-    said("Ball 与曼昆 1994 年说过", F["w535_minor"][0])
+    has("w535_bm", "time and attention required of managers", "gather the relevant information")
+    has("w535_minor", "physical menu costs and costly information", "Ball and Mankiw, 1994")
+    # Fabiani et al. quote Ball and Mankiw (1994), whose text the book has not read
+    said("他们引 Ball 与曼昆 1994 年的话说", F["w535_minor"][0])
+    assert t9["info"] == t9.min()                                    # 这更接近调查里的信息成本，得分同样很低
     op = year_of("ecbocp46_54", r"June (\d{4})")
     said("Altissimo、Ehrmann 与 Smets 2006 年总结这个网络的发现", op)
     has("op_main", "moderate", "more sticky than in the US")
@@ -1148,6 +1228,15 @@ def test(F, Y, Q):
 
 def debate(F, Y, Q):
     has("kg_notpersist", "do not themselves make business cycles persistent")
+    # 名义收入若只高一季: output rises on impact, then the price level stays above its old path and output below
+    # capacity, for each h of the chapter (King's purely temporary variation, his p. 67)
+    for h in HS:
+        tr, th = irf_temporary(h), theta(eta_euro(), h)
+        assert np.isclose(tr["m"][1], SHOCK) and np.allclose(tr["m"][2:], 0)
+        assert np.isclose(tr["y"][1], 1 - (1 - th) * (1 - beta() * th))
+        assert (tr["P"][1:] > 0).all() and (tr["y"][2:] < 0).all() and (tr["y"][2:] > -0.1).all()
+        assert np.allclose(tr["y"][3:].to_numpy() / tr["y"][2:-1].to_numpy(), th)
+    say("名义收入若只高一季，产出当季上升，此后价格水平高过原来的路径，产出反而略低于产能")
     has("kg_ckm", "permanent movements in the money stock", "restrictions on η and h")
     said("Chari、Kehoe 与 McGrattan（2000）怀疑", F["kg_ckm"][0])
     has("epl_ckm", "persistent but too small", "staggered nominal contracting")
@@ -1170,13 +1259,17 @@ def debate(F, Y, Q):
     assert share < W[1]
     said("一期一季，0.8 的 40 次方约是 0.013\\%", 1 - W[0], WOLMAN_QUARTERS, share)
     has("wol_small", "difficult to believe", "same average duration")
+    say("他先替卡尔沃的设定说话。为了简便，付出无穷分布的代价也许值得，何况这一部分小得很")
     has("wol_price", "paying the price of an infinite distribution")
-    has("wol_kiley", "qualitatively different dynamics")
-    said("Kiley（1998）的研究表明", F["wol_kiley"][0])
+    has("wol_kiley", "however, suggests", "qualitatively different dynamics")
+    said("Kiley（1998）的研究提示", F["wol_kiley"][0])
     has("ns_calvocs", "very different macroeconomic implications for the same frequency of price change")
     said("卡尔沃（1983）模型与 Caplin 和 Spulber（1987）的模型", *F["ns_calvocs"])
     has("ns_selection", "much greater aggregate price flexibility")
     said("欧元区每 12 个月有一个调价高峰", F["w524_mass"][0])
+    has("ns_menu", "first, second, and third facts are consistent with a benchmark menu-cost model")
+    say("可美国涨价的频率随通胀而变，又是看状态调价的迹象")
+    say("Nakamura 与 Steinsson 也说，他们的前三个事实与一个基准的菜单成本模型一致")
     has("ak_reis", "Gregory Mankiw and Ricardo Reis (2001)", "respond slowly to new information")
     said("曼昆与 Reis（2001）认为", F["ak_reis"][0])
     has("ak_reis2", "managerial costs", "gathering, processing, and sharing information")
@@ -1188,15 +1281,18 @@ def debate(F, Y, Q):
 def deeper(F, Y, Q):
     has("kg_impact", "θ = .20")
     has("kg_fn26", "panel a of Figure 2", "at the initial date")
-    said("King 的图 2 说是按 $\\theta=0.20$ 画的", F["kg_fn26"][1], F["kg_impact"][0])
+    said("King 说他的图 2 按 $\\theta=0.20$ 画", F["kg_fn26"][1], F["kg_impact"][0])
     has("kg_fn25", "This value of θ obtains")
     said("他的脚注说这个值来自 $\\beta=0.99$ 与 $\\phi=0.05$，又说价格水平当期上升 0.2 个百分点", *F["kg_fn25"],
          F["kg_fn26"][0])
+    has("kg_impact2", "1 − θ = .8")
+    said("他在正文里紧接着说，价格水平按 $1-\\theta=0.8$ 画", 1, F["kg_impact2"][0])
     thK = smaller_root(*F["kg_fn25"])
     assert np.isclose(build(*F["kg_fn25"]).p[1, 1], thK)
     assert abs(thK - F["kg_impact"][0]) > 0.5 and np.isclose(1 - thK, F["kg_fn26"][0], atol=0.005)
-    said("按他的式 (16)，$\\beta=0.99$、$\\phi=0.05$ 时较小的根是 0.80，当期价格上升 $1-\\theta=0.20$，正文里的 0.20 看来是 "
-         "$1-\\theta$", F["kg_eq16"][0], *F["kg_fn25"], thK, 1, 1 - thK, F["kg_impact"][0], 1)
+    assert np.isclose(thK, F["kg_impact2"][0], atol=0.005)              # the text's two numbers are swapped
+    said("按他的式 (16)，$\\beta=0.99$、$\\phi=0.05$ 时较小的根是 0.80，当期价格上升 $1-\\theta=0.20$，与脚注里的 0.2 一致",
+         F["kg_eq16"][0], *F["kg_fn25"], thK, 1, 1 - thK, F["kg_fn26"][0])
     assert "smaller root 0.80" in meta()["notes"]
     assert "Stanford" in version("taylor1980_54")
     said("泰勒 1980 年的论文读的是他在斯坦福大学网页上的扫描本", F["kg_taylorj"][0])
@@ -1502,7 +1598,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 54")
 
 
-MARKERS = {"本书的解读": 17, "本书的计算": 10, "本书的推导": 6, "本书的概括": 9, "本书的设定": 3, "本书的对照": 3,
+MARKERS = {"本书的解读": 21, "本书的计算": 12, "本书的推导": 6, "本书的概括": 9, "本书的设定": 3, "本书的对照": 3,
            "本书的核对": 1}
 
 
