@@ -68,3 +68,15 @@ minneapolisfed.org and researchdatabase.minneapolisfed.org (403), journals.uchic
 (403), scholar.harvard.edu (403), bls.gov (403), web.archive.org (connection reset), rieti.go.jp event pages (403);
 NBER, aeaweb (JEP), CEPAL and the IMF's bulk download are not tried under earlier rules. None was retried or
 bypassed, and no mirror of a refusing site was used.
+
+## Added in the editor's round after the review
+
+- Prescott's Prize Lecture, pp. 385–387 (already cached): footnote 9 (the lottery commodity point; lottery equilibria
+  equivalent to Arrow–Debreu equilibria), Heckman and MaCurdy (1980) on married women, the low micro regression
+  coefficient against the aggregate elasticity, and the G-7 test (marginal tax rates near 0.40 and 0.60; Western
+  Europeans working a third less). Rows `epl_lottery`, `epl_heckman`, `epl_lowcoef`, `epl_g7`, `epl_g7rates`,
+  `epl_g7pred`.
+- Kawamoto (2005), pp. 114, 124, 127: the naive TFP of the JIP database (0.5% a year in 1990–98 against 1.6% in the
+  1980s), the 54 industries of the non-farm, non-mining private economy out of 84, labour input not adjusted for
+  quality. Rows `kaw_jip`, `kaw_54`, `kaw_nonqa`. Table 1's layout text reads '0.52' and '1.21' where the page image
+  shows 0.5 and 1.2 with note marks 2 and 1, so the prose sentence is quoted instead.

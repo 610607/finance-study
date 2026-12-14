@@ -47,3 +47,16 @@ Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 54 (menu co
 RBC core plus price-adjustment costs), Ch 55 (the Phillips curve of forward-looking price setting), Ch 56 (where
 technology comes from), Ch 57 (search, matching and unemployment), Ch 58 (Japan's bubble and banks), Ch 65 (credit
 frictions), Ch 82 (the equity premium puzzle).
+
+Carried over from the editor's round on Chapter 53 (for the later chapters of Part 8):
+- A debate section gives each side its own best reply from its own source: Chapter 53's labour-supply debate first
+  had Rebelo's micro evidence alone; Prescott's lecture answers it (pp. 385–387). Look for the reply before closing.
+- A case box compares like with like. Chapter 53 first set Kawamoto's purified technology against Hayashi and
+  Prescott's TFP (another series); the comparison that holds is the naive and the purified residual on the same 54 JIP
+  industries and years (Kawamoto pp. 114, 124). When a table's layout text runs note marks into figures ('0.52' for
+  0.5 with note 2), quote the prose that states the figure instead.
+- Two to four compare boxes (STYLE §12): the first draft had one.
+- Cells of a compare box that state a direction (上升/下降) are built from the computed signs in the check script, so
+  the mutation test cannot pass by changing the text and the script together.
+- Open after Chapter 53: Summers (1986) (minneapolisfed.org refused); a source criticizing the HP filter; the
+  investment measure (GPDI with inventories); the scientific background as grammatical subject (科学院说) many times.

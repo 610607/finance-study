@@ -207,6 +207,11 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     "epl_major": [("Prescott (|1986", "num"), ("close to |3", "num"), ("period |1954", "num"), ("-|1981", "num")],
     "epl_3": [("must be |3", "num")],
     "epl_hansen10": [("Hansen (|1985", "num"), ("fluctuations |10", "num")],
+    "epl_lottery": [("Townsend (|1984", "num"), ("a, |1984", "num")],
+    "epl_heckman": [("MaCurdy (|1980", "num"), ("as high as |10", "num")],
+    "epl_g7": [("Prescott (|2004", "num"), ("G-|7", "num")],
+    "epl_g7rates": [("rates near |0.40", "num"), ("Italy near |0.60", "num")],
+    "epl_g7pred": [("elasticity of |3", "num")],
     "epl_title": [("December |8", "num"), (", |2004", "num")],
     "fkl_title": [("December |8", "num"), (", |2004", "num")],
     "fkl_lucas": [("Lucas, |1980", "num")],
@@ -254,6 +259,8 @@ READINGS: dict[str, list[tuple[str, str]]] = {
                ("-|80", "yy"), ("and |2.3", "num"), ("for |1980", "num"), ("-|90", "yy")],
     "kaw_t1_cols": [("year |1960", "num"), ("-|70", "yy"), (" |1970", "num"), ("-|80", "yy"), (" |1980", "num"),
                     ("-|90", "yy"), (" |1990", "num"), ("-|2000", "num")],
+    "kaw_jip": [("over |1990", "num"), ("-|98", "yy"), ("just |0.5", "num"), ("with |1.6", "num"), ("the |1980", "num")],
+    "kaw_54": [("Among the |84", "num"), ("focuses on |54", "num")],
     "sff_ref": [("Fernald. |2014", "num")],
     "smd_1600": [("value of |1600", "num")],
     "crf_kp1982": [("|1345", "num"), ("10.2307 |50", "num")],
@@ -285,7 +292,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return []
 
 
-N_QUOTED = 67
+N_QUOTED = 74
 # printed page = PDF page + offset (the lectures and Kawamoto); Rebelo's version prints the PDF page
 OFFSETS = {"epl2004_53": 369, "fkl2004_53": 340, "kawamoto2005_53": 112}
 BY_PDF_PAGE = ("adv2004_53", "hayashi2003_53")
@@ -765,7 +772,9 @@ def guide(F, Y, Q):
 
 def opening(F, Y, Q):
     has("epl_summer80", "neoclassical growth model", "summer of 1980")
-    said("1980 年夏天，两人决定用新古典增长模型研究经济周期", F["epl_summer80"][0])
+    # the life dates are read by book() (OTHER_LIVES)
+    said("1980 年夏天，基德兰德（Finn E. Kydland，1943 年生）与普雷斯科特（Edward C. Prescott，1940—2022）决定用新古典增长模型"
+         "研究经济周期", F["epl_summer80"][0], None, None, None)
     has("epl_draft", "first draft", '"Time to Build"')
     assert F["epl_draft"][0] == F["epl_summer80"][0]
     has("epl_prior", "nominal and not real shocks", "I think Finn's prior as well")
@@ -893,8 +902,13 @@ def calibration(F, Y, Q):
     # ex:rbc-calibration
     p = calibrate()
     said("稳态里技术取 1，一切不变", 1)
-    said("\\item 稳态的欧拉方程是 $1=\\beta(1+r)$，$r=0.015$，所以 $\\beta=1/1.015=0.985$。", 1, 1, I["r"], 1, 1 + I["r"],
-         p["beta"])
+    # r is the rental rate of the key equation (adv_prices); the real interest rate of adv_r is r - δ
+    say("季度实际利率约为 0.015，即 $r-\\delta$", "资本的租金率 $r_t$ 与工资 $w_t$ 等于资本与劳动的边际产品",
+        "扣除折旧以后的 $r-\\delta$ 才是实际利率", "\\item 资本的租金率 $r=\\partial f/\\partial k$。")
+    has("adv_prices", "real factor prices", "rt = f2")
+    said("\\item 稳态的欧拉方程是 $1=\\beta(1+r-\\delta)$，实际利率 $r-\\delta=0.015$，所以 $\\beta=1/1.015=0.985$。", 1, 1,
+         I["r"], 1, 1 + I["r"], p["beta"])
+    assert np.isclose(p["rk"] - p["delta"], I["r"])                             # r - δ is the real rate
     said("$\\partial f/\\partial k=\\alpha\\,y/k=0.35/8=0.04375$，所以 $\\delta=0.04375-0.015=0.02875$，每季约 2.9\\%，乘以 4 约为 "
          "11.5\\%", I["alpha"], I["ky"], p["rk"], p["rk"], I["r"], p["delta"], 100 * p["delta"], 4, 400 * p["delta"])
     assert np.isclose(p["rk"], I["alpha"] * p["y"] / p["k"]) and np.isclose(p["k"] / p["y"], I["ky"])
@@ -992,6 +1006,11 @@ def solve(F, Y, Q):
     said("只看 1954—1991 年，数据是 1.74\\%，模型只有它的 81\\%", 1954, 1991, sd(*CP, "y"), 100 * share)
     said("这与 Cooley 与 Prescott 的 1.35 比 1.72 相近", SD[0], SD[1])
     assert abs(SD[0] / SD[1] - share) < 0.05
+    # back to Kydland's question (fkl_question): the share left by standard deviation and by variance
+    has("fkl_question", "what portion of business-cycle fluctuations would still have remained")
+    said("81\\% 是按标准差算的；按方差算是它的平方，约 65\\%，两者夹着他说的 70\\% 左右", 100 * share,
+         100 * share ** 2, F["fkl_70"][0])
+    assert 100 * share ** 2 < F["fkl_70"][0] < 100 * share
     has("adv_hourshalf", "less than half")
     said("本书的模型是 0.79，数据是 1.81。Cooley 与 Prescott 是 0.77 对 1.59", M["sd_l"], D["l"], SD[6], SD[7])
     assert M["sd_l"] < D["l"] / 2 and SD[6] < SD[7] / 2
@@ -1000,6 +1019,9 @@ def solve(F, Y, Q):
     said("模型里它同产出的相关系数是 0.96，本书的数据是 0.38", M["cr_yl"], C["yl"])
     has("adv_compensation", "around zero in the data", "close to one")
     said("是 0.98 对 0.03", CR[8], CR[9])
+    # the hours row: the scientific background's model below its data, the book's model above its data
+    say("工时的相关系数却反了过来：科学院转录的表里模型低于数据，本书的模型高于数据")
+    assert CR[6] < CR[7] and M["cr_l"] > C["l"]
     AC = F["adv_autocorr"]
     said("本书的模型是 0.70，数据是 0.85，与科学院转述的结果相同", M["ac_y"], cycles(a, b)["y"].autocorr())
     assert round(M["ac_y"], 2) == AC[0] and round(cycles(a, b)["y"].autocorr(), 2) == AC[1]
@@ -1038,9 +1060,19 @@ def residual(F, Y, Q):
          d["dtfp_util"].corr(d["dhours"]))
     assert d["dtfp_util"].corr(d["dhours"]) < 0
     dy, dt, du, dta = (tfp_change(c) for c in ("dY", "dtfp", "dutil", "dtfp_util"))
-    said("2008 年第一季度到 2009 年第二季度，企业部门的产出下降 6.1\\%，未经调整的全要素生产率下降 2.5\\%", 2008, 2009, dy, dt)
+    # the rates of 2008:Q1-2009:Q2 sum to the change from the end of 2007:Q4 to 2009:Q2
+    idx = list(d.index)
+    assert idx[idx.index("2008:Q1") - 1] == "2007:Q4"
+    said("2007 年第四季度到 2009 年第二季度，企业部门的产出下降 6.1\\%，未经调整的全要素生产率下降 2.5\\%", 2007, 2009, dy, dt)
     assert dy < 0 and dt < 0 < dta and du < 0
     said("调整后的全要素生产率却上升 3.2\\%，差别来自利用率下降了 5.6\\%", dta, du)
+    # the second compare box: the directions only, the numbers stay in the paragraph
+    assert d["dtfp"].corr(d["dY"]) > 0.8 and abs(d["dtfp_util"].corr(d["dY"])) < 0.2
+    say("\\cmprow{同产出的关系}{季度增长与产出紧密相关（本书的计算）}{几乎不相关，同工时负相关（本书的计算）}")
+    word = {True: "上升", False: "下降"}
+    said(f"\\cmprow{{2008—2009 年的衰退里}}{{{word[dt > 0]}}}{{{word[dta > 0]}}}", 2008, 2009)
+    has("sff_bfk", "Basu, Fernald, and Kimball")
+    has("adv_solowres", "residual component")
     assert np.isclose(dta, dt - du)
     said("全要素生产率与产出的季度增长，1954 年第一季度到 2019 年第四季度（年率，\\%）", 1954, 2019)
     assert "400 times the change in the natural log" in data_meta(TFP)["series"]
@@ -1079,8 +1111,19 @@ def japan(F, Y, Q):
     cols, hp = F["kaw_t1_cols"], F["kaw_t1_hp"]
     has("kaw_t1_cols", "Aggregate Solow Residuals")
     assert hp[0] == F["hpa_cite"][0]
-    said("同一篇文章转录的 Hayashi 与 Prescott 的全要素生产率增长，却从 1980—1990 年的 1.9\\% 降到 1990—2000 年的 0.3\\%", cols[4],
+    said("同一篇文章转录的数字是从 1980—1990 年的 1.9\\% 降到 1990—2000 年的 0.3\\%", cols[4],
          cols[5], hp[3], cols[6], cols[7], hp[4])
+    J, K = F["kaw_jip"], F["kaw_54"]
+    has("kaw_54", "non-farm, non-mining private economy", "primary interest")
+    has("kaw_t5", "that is our primary interest")
+    has("kaw_nonqa", "Non-quality-adjusted data on labor input")
+    said("他用的是 JIP 数据库 84 个产业里属于非农、非矿私人经济的 54 个", *K)
+    has("kaw_jip", "average annual growth rate of TFP", "Japan Industry Productivity (JIP) database")
+    # the 1980s of the text are the column 1980-90 of Table 1, the same figure
+    assert J[4] == cols[4] and J[3] == 1.6 and (J[0], J[1]) == (T5[0], T5[1])
+    said("1990—1998 年平均每年只增长 0.5\\%，1980 年代是 1.6\\%", J[0], J[1], J[2], J[4], J[3])
+    said("同样的数据、同样的年份，朴素的量法放慢了 1.1 个百分点，提纯以后只放慢 0.2 个百分点", J[3] - J[2], T5[6] - T5[2])
+    assert (T5[7], T5[8]) == (J[4], cols[5]) and J[3] - J[2] > 5 * (T5[6] - T5[2])
     has("kaw_both", "lowering measured productivity growth")
     has("kaw_doubt", "cast doubt", "prolonged slump")
     has("kaw_room", "substantial room for factors other than negative technology shocks")
@@ -1151,6 +1194,22 @@ def debate(F, Y, Q):
     has("reb_micro", "elasticity of labor supply is low")
     has("reb_lottery", "lottery", "convex")
     has("reb_rudimentary", "no unemployment")
+    y82 = F["adv_ref_kp"][0]
+    said("照这样的模型，1982 年美国 9.7\\% 的失业率只能读作人们自愿少工作", y82, unrate()[int(y82)])
+    # Prescott's reply
+    has("epl_lottery", "does not change the results", "lottery equilibria are equivalent to Arrow- Debreu equilibria")
+    E = F["epl_heckman"]
+    has("epl_heckman", "married females", "highly elastic")
+    said("Heckman 与 MaCurdy 1980 年发现，已婚女性的劳动供给弹性很高，有的估计高达 10", *E)
+    has("epl_lowcoef", "does not imply low elasticity of aggregate labor supply", "evaluation of tax policies")
+    G7, G7r, G7p = F["epl_g7"], F["epl_g7rates"], F["epl_g7pred"]
+    has("epl_g7", "G-7 countries")
+    assert G7[1] == 7
+    has("epl_g7rates", "Canada, Japan, and the United States have rates near", "France, Germany, and Italy near")
+    said("加拿大、日本与美国接近 0.40，法国、德国与意大利接近 0.60", *G7r)
+    has("epl_g7pred", "one-third less than North Americans and Japanese is confirmed")
+    assert G7p[0] == F["epl_3"][0]
+    said("按总量弹性 3 预测，西欧人的工作应当比北美人与日本人少三分之一", *G7p)
     t = tex_text()
     part = t[t.index("\\section{争论}"):t.index("\\begin{deeper}[史料说明]")]
     assert part.count("\\subsubsection{") == 2
@@ -1239,8 +1298,11 @@ OTHER_LIVES = [("Finn E. Kydland，1943 年生", "ch49_credibility"),
                ("Robert M. Solow，1924—2023", "ch40_solow"),
                ("Robert E. Hall，1943 年生", "ch39_consumption")]
 # what other chapters tell: (words of this chapter, chapter where it is told, words there)
-EVENTS = [("\\chref{ch:credibility}讲过基德兰德（Finn E. Kydland，1943 年生）与普雷斯科特（Edward C. Prescott，1940—2022）",
-           "ch49_credibility", "基德兰德（Finn E. Kydland，1943 年生）与普雷斯科特（Edward C. Prescott，1940—2022）"),
+EVENTS = [("基德兰德（Finn E. Kydland，1943 年生）与普雷斯科特（Edward C. Prescott，1940—2022）",
+           "ch49_credibility", "基德兰德（Finn E. Kydland，1943 年生）与普雷斯科特（Edward C. Prescott，1940—2022）发表了一篇论文"
+           "\\cite{kp1977"),
+          ("两人在\\chref{ch:credibility}出现过，那里讲的是他们关于政策时间不一致的论文", "ch49_credibility",
+           "推导基德兰德与普雷斯科特（1977）、巴罗与戈登（1983）的时间不一致模型"),
           ("\\chref{ch:credibility}讲过，这正是沃尔克（Paul A. Volcker，1927—2019）的联邦储备收紧货币、压下通胀的时候",
            "ch49_credibility", "用沃尔克反通胀（1979—1982）估算牺牲率"),
           ("\\chref{ch:hyperinflation}讲货币走到极端怎样拖垮一个经济", "ch52_hyperinflation", "\\label{ch:hyperinflation}"),
@@ -1445,7 +1507,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 53")
 
 
-MARKERS = {"本书的解读": 5, "本书的计算": 8, "本书的推导": 2, "本书的概括": 5, "本书的选择": 1, "本书的设定": 1,
+MARKERS = {"本书的解读": 8, "本书的计算": 13, "本书的推导": 2, "本书的概括": 6, "本书的选择": 1, "本书的设定": 1,
            "本书的对照": 1}
 
 
@@ -1487,7 +1549,7 @@ def counts() -> None:
             continue
         assert s.count("；") <= 1 or s.startswith("\\guideprereq{"), s
     # the boxes the editor asks for
-    assert t.count("\\begin{compare}") == 1 and t.count("\\begin{case}") == 1 and t.count("\\begin{pitfall}") == 1
+    assert t.count("\\begin{compare}") == 2 and t.count("\\begin{case}") == 1 and t.count("\\begin{pitfall}") == 1
     assert t.count("\\begin{deeper}[史料说明]") == 1 and t.count("\\begin{deeper}") == 2
     assert t.count("\\begin{keyeq}") == 1 and t.count("\\begin{equation}") == 0
     assert t.count("\\begin{example}") == 1 and t.count("\\fig{") == 3 and t.count("\\begin{table}") == 1
