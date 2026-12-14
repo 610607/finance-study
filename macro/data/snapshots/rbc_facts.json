@@ -1,0 +1,129 @@
+{
+  "title": "Real business cycles: quotations of Prescott's and Kydland's Prize Lectures (2004), the Royal Swedish Academy of Sciences' scientific background for the 2004 prize, Rebelo's survey (2005), Hayashi's slides on Japan's lost decade (RIETI, 2003), the abstract of Hayashi and Prescott (2002), Kawamoto (2005), the Federal Reserve Bank of San Francisco's page on Fernald's quarterly TFP, BEA's terms of reuse, the statsmodels documentation of the HP filter, and Crossref records",
+  "source": "nobelprize.org (the lectures and the scientific background); kellogg.northwestern.edu (Rebelo); rieti.go.jp (Hayashi); econpapers.repec.org (Hayashi and Prescott); imes.boj.or.jp (Kawamoto); frbsf.org; bea.gov; statsmodels.org; api.crossref.org",
+  "url": "https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2004.pdf",
+  "series": "id, dynasty (the country: 美国, 日本, 阿根廷, or 国际 for the general statements), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch53.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the lectures, Rebelo and Kawamoto; 'PDF p. N' for the scientific background and Hayashi's slides; 'web page' or 'API record'), quote (verbatim from the text layer or the web page), note (what the row says)",
+  "retrieved": "2026-12-14",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced as an image (the figures of the chapter are drawn from BEA's series, Fernald's quarterly series and the book's own calculations). The Prize Lectures of Prescott and Kydland and the Royal Swedish Academy of Sciences' scientific background (rows epl_*, fkl_*, adv_*): the Nobel site says 'You are allowed to quote and re-publish excerpts of press releases, popular science background and scientific background from the Nobel Foundation and the Nobel Prize-awarding institutions.' (row nbc_quote of credibility_facts); the lectures are quoted in short phrases only and paraphrased otherwise. The numbers of Table 1 of the scientific background (Cooley and Prescott's statistics, rows adv_t1_*) are set in the chapter's own table with the source named. Rebelo's author version, Hayashi's slides, the abstract of Hayashi and Prescott on EconPapers (marked '(Copyright: Elsevier)') and Kawamoto's article, whose journal prints 'DO NOT REPRINT OR REPRODUCE WITHOUT PERMISSION.' (row kaw_noreprint): short phrases in Chinese translation with the pages cited, and the numbers of their tables cited as facts; nothing is reprinted. The Federal Reserve Bank of San Francisco's site policies: 'reproduction of any Federal Reserve Bank of San Francisco Information contained herein may be made without limitation as to number, provided however, that it is not distributed for the purpose of private gain and it is appropriately credited to the Federal Reserve Bank of San Francisco' (row sff_policy). BEA: the information on its site is in the public domain unless stated otherwise, with the source cited (row bea_pd). The statsmodels documentation: one sentence and the formula, with the version named. The Crossref records (rows crf_*) are bibliographic metadata, used for the published titles.",
+  "used_in": [
+    53
+  ],
+  "fetch": "data/fetch/rbc53.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 53 (references_zh.tex): prescott2004, kydland2004, nobel2004adv, rebelo2005, hayashi2003, hayashi2002, kawamoto2005, fernald2014, bea53, statsmodels, kp1982, hp1997, klein2000.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, tags removed from web pages, all strings of a JSON record; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), so 'firstorder' (adv_planner) and 'investmentspecific' (reb_ist) keep the joined line-end hyphens, and each PDF quotation was found on the one PDF page its juan column gives. Where a sentence runs over a page, the row quotes the part on one page and the note says so (epl_taylor, epl_10times, epl_money1980, adv_hypothesis, adv_recession, adv_state, adv_quarter, reb_facts1, reb_equity, reb_distrust). epl_3 stops at the 3 that the footnote mark 8 follows. Table 1 of Hayashi's slides (hay_title, hay_8391, hay_9100) is quoted from the layout text, which keeps the heading of the columns (Y/N, then the factors A, K/Y, h, E/N); Table 1 of Kawamoto (kaw_t1_cols, kaw_t1_hp) likewise; the page image shows no note mark on the row of Hayashi and Prescott. Readings of the numbers (checks/check_ch53.py, READINGS): adv_2pct: 'seven' as 7; kaw_method, kaw_t5, kaw_t1_cols: the second year of '1973-98', '1980-90' and the like as 1998, 1990; adv_t1_sd, adv_t1_corr, hay_8391, hay_9100, kaw_t1_hp: every figure of the quotation; the other rows: the figures their rules name (the years of the citations only where the chapter gives them). The page range of Kydland and Prescott (1982) differs between the two reference lists: 1345-1371 in the scientific background (adv_ref_kp), 1345-1370 in Kydland's lecture (fkl_ref_kp); Crossref gives the first page only (crf_kp1982). The Crossref rows (crf_kp1982, crf_hp1997, crf_klein2000, crf_rebelo2005, crf_hp2002) quote the strings of the record in its order, from the pages to the volume: the pages and the volume are read, the published title is the words between. Not obtained: the text of Kydland and Prescott (1982) (a JSTOR article), Long and Plosser (1983), Prescott (1986) and the text of Hayashi and Prescott (2002); the sites that host them refused the requests (the Federal Reserve Bank of Minneapolis, the University of Chicago Press), and the chapter relies on the lectures, the scientific background, Rebelo's survey and the EconPapers abstract. The pages of RIETI's event that list Hayashi's slides refused the requests; only the slides are used. The scientific background is the Royal Swedish Academy of Sciences' document; it does not name its authors.",
+  "sources": {
+    "epl2004_53": {
+      "url": "https://www.nobelprize.org/uploads/2018/06/prescott-lecture.pdf",
+      "format": "pdf",
+      "sha256": "687d646abd6b07ccfdfdc1e3bc7ad1fb6ededde0e1a337902080252f09fdc628",
+      "version": "Edward C. Prescott, 'The Transformation of Macroeconomic Policy and Research', Prize Lecture, December 8, 2004, as printed for the Nobel Foundation (26 pages, printed pages 370-395: printed page = PDF page + 369)",
+      "retrieved": "2026-12-14"
+    },
+    "fkl2004_53": {
+      "url": "https://www.nobelprize.org/uploads/2018/06/kydland-lecture.pdf",
+      "format": "pdf",
+      "sha256": "ab07762cd4f01a132c2b7868d8fc5ca8a142a5d568cae5c890930e57a1ed3bb9",
+      "version": "Finn E. Kydland, 'Quantitative Aggregate Theory', Prize Lecture, December 8, 2004, as printed for the Nobel Foundation (16 pages, printed pages 341-356: printed page = PDF page + 340)",
+      "retrieved": "2026-12-14"
+    },
+    "adv2004_53": {
+      "url": "https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2004.pdf",
+      "format": "pdf",
+      "sha256": "d844fa0548311b5b18651c9ab1f9f887f75aab640568204fdc8539229a202a7c",
+      "version": "The Royal Swedish Academy of Sciences, 'Finn Kydland and Edward Prescott's Contribution to Dynamic Macroeconomics: The Time Consistency of Economic Policy and the Driving Forces Behind Business Cycles', Advanced information on the Bank of Sweden Prize in Economic Sciences in Memory of Alfred Nobel, 11 October 2004 (33 PDF pages; cited by PDF page)",
+      "retrieved": "2026-12-14"
+    },
+    "rebelo2005_53": {
+      "url": "https://www.kellogg.northwestern.edu/faculty/rebelo/htm/rbc.pdf",
+      "format": "pdf",
+      "sha256": "13f2780073de80646bf14e0c9e415a0c4f66bbc79de2ff1207d49396dac90f95",
+      "version": "Sergio Rebelo, 'Real Business Cycle Models: Past, Present, and Future', the author's version of March 2005 on his page at Northwestern University (39 pages; printed page = PDF page); published in the Scandinavian Journal of Economics 107(2), 2005, pp. 217-238",
+      "retrieved": "2026-12-14"
+    },
+    "hayashi2003_53": {
+      "url": "https://www.rieti.go.jp/cn/events/03053001/pdf/3-hayashi.pdf",
+      "format": "pdf",
+      "sha256": "e9e43aea842d8546307f2ed9f71a1221083ed7bcc45caaf3092b2fd09b91f7af",
+      "version": "Fumio Hayashi, 'Japan's Lost Decade', slides on the site of the Research Institute of Economy, Trade and Industry (RIETI), PDF of 2 June 2003 (17 pages; cited by PDF page)",
+      "retrieved": "2026-12-14"
+    },
+    "kawamoto2005_53": {
+      "url": "https://www.imes.boj.or.jp/research/papers/english/me23-1-3.pdf",
+      "format": "pdf",
+      "sha256": "586e953423fd50a0d4122446ed14b934b496b674dcdf1fd70494d2217bed31fe",
+      "version": "Takuji Kawamoto, 'What Do the Purified Solow Residuals Tell Us about Japan's Lost Decade?', Monetary and Economic Studies (Institute for Monetary and Economic Studies, Bank of Japan), February 2005, pp. 113-148 (printed page = PDF page + 112)",
+      "retrieved": "2026-12-14"
+    },
+    "hpabs_53": {
+      "url": "https://econpapers.repec.org/article/redissued/v_3a5_3ay_3a2002_3ai_3a1_3ap_3a206-235.htm",
+      "format": "html",
+      "sha256": "e47fa10c9485f4f724f5bd1a2f1522bdb2917388f89fc9c6cd1c72921c021288",
+      "version": "EconPapers (RePEc), the record of Fumio Hayashi and Edward Prescott, 'The 1990s in Japan: A Lost Decade', Review of Economic Dynamics 5(1), 2002, pp. 206-235, with its abstract (web page)",
+      "retrieved": "2026-12-14"
+    },
+    "frbsftfp_53": {
+      "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/",
+      "format": "html",
+      "sha256": "dd601b243521b0db78bc030a9f11f91c2cc36788f92a97107aa758a7e9f5607c",
+      "version": "Federal Reserve Bank of San Francisco, 'Total Factor Productivity' (web page, 'Updated 11/9/2026')",
+      "retrieved": "2026-12-14"
+    },
+    "frbsfpol_53": {
+      "url": "https://www.frbsf.org/site-policies/",
+      "format": "html",
+      "sha256": "fa7f73883abeeaa58695f7b072357b91f6fba640e159201ff9aee6e1b04b2b8c",
+      "version": "Federal Reserve Bank of San Francisco, 'Site Policies' (web page)",
+      "retrieved": "2026-12-14"
+    },
+    "beafaq_53": {
+      "url": "https://www.bea.gov/help/faq/145",
+      "format": "html",
+      "sha256": "1ea65150d1c23ed8b58a710e49e8e47c7af852d1f7ef0da40600b119fe62a048",
+      "version": "U.S. Bureau of Economic Analysis, FAQ 'Is permission needed to reproduce information from the BEA web site?' (web page, 'Page last modified on 4/24/18')",
+      "retrieved": "2026-12-14",
+      "user_agent": "curl/8"
+    },
+    "smhp_53": {
+      "url": "https://www.statsmodels.org/v0.14.4/generated/statsmodels.tsa.filters.hp_filter.hpfilter.html",
+      "format": "html",
+      "sha256": "9c82df79aca160e4c0d15863c3bcd3d45c9638b86bde17854fbf12d1685063dc",
+      "version": "statsmodels 0.14.4 documentation, statsmodels.tsa.filters.hp_filter.hpfilter (web page)",
+      "retrieved": "2026-12-14"
+    },
+    "cr_kp1982_53": {
+      "url": "https://api.crossref.org/works/10.2307/1913386",
+      "format": "json",
+      "sha256": "f449d46565c893669c05020160ff8a8800adb3fdb5b414e393b25b0c9623dbee",
+      "version": "Crossref, the record of DOI 10.2307/1913386: Kydland and Prescott (1982), Econometrica",
+      "retrieved": "2026-12-14"
+    },
+    "cr_hp1997_53": {
+      "url": "https://api.crossref.org/works/10.2307/2953682",
+      "format": "json",
+      "sha256": "c28456bd9f1a307464791412a8070f13a77bed72edc7b37e6b073ab2067d141b",
+      "version": "Crossref, the record of DOI 10.2307/2953682: Hodrick and Prescott (1997), Journal of Money, Credit and Banking",
+      "retrieved": "2026-12-14"
+    },
+    "cr_klein2000_53": {
+      "url": "https://api.crossref.org/works/10.1016/S0165-1889(99)00045-7",
+      "format": "json",
+      "sha256": "dd82f1f07b52d25be0da94dd5bd89456b8a574381b0ddb7230e3da2ff10194a9",
+      "version": "Crossref, the record of DOI 10.1016/S0165-1889(99)00045-7: Klein (2000), Journal of Economic Dynamics and Control",
+      "retrieved": "2026-12-14"
+    },
+    "cr_rebelo2005_53": {
+      "url": "https://api.crossref.org/works/10.1111/j.1467-9442.2005.00405.x",
+      "format": "json",
+      "sha256": "9dace75f6866297897c2f693f3be3dcb4cb6170a472729ebe6d0c1059c38882f",
+      "version": "Crossref, the record of DOI 10.1111/j.1467-9442.2005.00405.x: Rebelo (2005), Scandinavian Journal of Economics",
+      "retrieved": "2026-12-14"
+    },
+    "cr_hp2002_53": {
+      "url": "https://api.crossref.org/works/10.1006/redy.2001.0149",
+      "format": "json",
+      "sha256": "3de3105cfa65953bc35179b808cdc55c28d90dc6e801a0683b012655bac44691",
+      "version": "Crossref, the record of DOI 10.1006/redy.2001.0149: Hayashi and Prescott (2002), Review of Economic Dynamics",
+      "retrieved": "2026-12-14"
+    }
+  }
+}
