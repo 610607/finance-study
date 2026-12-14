@@ -1,4 +1,5 @@
-% 第 53 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 53 章”，写法见 docs/STYLE.md。
+% 第 53 章。数字与模型：checks/check_ch53.py；图：figsrc/fig_ch53.py。
+% 史料：rbc_facts（取数脚本 data/fetch/rbc53.py）；数据：rbc_us_quarterly、rbc_us_unrate 与 rbc_tfp（同一脚本）；基德兰德与普雷斯科特的生卒年用第 49 章的记录（gnd49、loc49）。
 \chapter{实际经济周期}\label{ch:rbc}
 
 \begin{chapterguide}
@@ -12,4 +13,266 @@
 \guideprereq{\chref{ch:solow}\enspace\nameref{ch:solow}；\chref{ch:ratex}\enspace\nameref{ch:ratex}}
 \end{chapterguide}
 
-\chapterstub
+1980 年夏天，基德兰德（Finn E. Kydland，1943 年生）与普雷斯科特（Edward C. Prescott，1940—2022）决定用新古典增长模型研究经济周期\cite{gnd49,loc49,prescott2004}。两人在\chref{ch:credibility}出现过，那里讲的是他们关于政策时间不一致的论文。普雷斯科特后来在诺贝尔奖演讲里回忆，新的研究方法就是那个夏天定下来的，两人做了研究，写出了论文《建设需要时间与总量波动》的初稿\cite{prescott2004}。他说，那时他自己认为经济周期由名义冲击而不是实际冲击引起，他想基德兰德也是这样看的\cite{prescott2004}。在那个年代，主张实际冲击是主因的，几乎只有 Long 与 Plosser\cite{prescott2004}。
+% 据: epl_summer80, epl_draft, epl_prior, epl_lp
+
+论文 1982 年登在《计量经济学》（\emph{Econometrica}）第 50 卷上\cite{kp1982}。这一年美国的失业率平均是 9.7\%，1979 年还只有 5.8\%\cite{erp2000}。\chref{ch:credibility}讲过，这正是沃尔克（Paul A. Volcker，1927—2019）的联邦储备收紧货币、压下通胀的时候。看起来，再没有比这更像货币造成的衰退了（本书的解读）。
+% 据: crf_kp1982, adv_ref_kp
+
+基德兰德在他的演讲里说，他们最早用这个框架回答的问题是：假如技术冲击是唯一的冲击来源，经济周期的波动还会剩下多少\cite{kydland2004}。模型给的初步回答是远超过一半。他说，这个答案后来大体证实在 70\% 左右\cite{kydland2004}。\chref{ch:hyperinflation}讲货币走到极端怎样拖垮一个经济，这一章讲另一个极端：一个根本不需要货币的周期理论（本书的概括）。衰退会不会只是经济对技术冲击的最优反应？
+% 据: fkl_question, fkl_70
+
+\section{当时的世界}\label{sec:rbc-world}
+
+\chref{ch:ratex}讲到，理性预期与卢卡斯批判以后，宏观经济学分出两个方向。一个保留名义刚性，后来成了新凯恩斯主义；另一个保留市场出清，把衰退看作对技术冲击的最优反应，就是这一章（本书的概括）。基德兰德在演讲开头引了卢卡斯（Robert E. Lucas Jr.，1937—2023）1980 年的一段话。卢卡斯说，理论经济学的功能之一，是提供完整表述的人造经济系统，像实验室一样，让那些在真实经济里试起来代价高得无法承受的政策，以低得多的代价试一试\cite{kydland2004}。
+% 据: fkl_lucas
+
+当时的经济学家为什么认为，周期的事实排除了技术之类的实际冲击？普雷斯科特这样复述他们的推理。闲暇与消费都是正常品。当时的证据是实际工资不随周期变动，于是没有替代效应，只剩财富效应。照此推理，繁荣、收入高的时候，人们应当多闲暇，可实际上繁荣时闲暇少\cite{prescott2004}。他说这是局部均衡的推理，结论后来证明是错的\cite{prescott2004}。1970 年代的许多猜想，都在为卢卡斯的货币意外冲击找一个让实际影响持续下去的传播机制\cite{prescott2004}。Taylor 与 Fischer 提出交错的名义工资合同，另一个候选是改变名义价格的成本\cite{prescott2004}。Fischer 的合同在\chref{ch:ratex}，后者在\chref{ch:newkeynesian}。
+% 据: epl_normal, epl_partial, epl_propagation, epl_taylor, epl_menucost
+
+增长与周期那时也是两门学问。普雷斯科特说，1970 年代的宏观经济学大体忽略资本积累，增长理论管长期，宏观经济学管短期，两者几乎没有联系\cite{prescott2004}。他猜原因是，短期的产出变动大半来自劳动投入，长期生活水平的提高却来自资本与全要素生产率\cite{prescott2004}。\chref{ch:solow}的索洛模型里，储蓄是按行为规则定的，劳动的供给没有弹性。普雷斯科特说，那个模型里有人，可人不作决定，所以他称之为古典增长模型\cite{prescott2004}。
+% 据: epl_ignored, epl_reason, epl_classical, epl_classical2
+
+先要说清什么是周期。普雷斯科特说，周期是产出与就业围绕趋势的波动，可理论没有给出趋势的定义\cite{prescott2004}。1978 年，他与 Hodrick 迈出了在当时很激进的一步：用操作性的定义，由计算趋势的程序来定义趋势\cite{prescott2004}。他说，季度序列的平滑参数选定以后，就没有自由度可言，周期的统计量不取决于判断，大家看同一组统计量，研究也就可以互相比较\cite{prescott2004}。这就是 HP 滤波，1997 年在《货币、信用与银行杂志》上正式发表\cite{hp1997}。按 statsmodels 的文档，它求的趋势 $T_t$ 使 $\sum_t (x_t-T_t)^2+\lambda\sum_t\bigl[(T_{t+1}-T_t)-(T_t-T_{t-1})\bigr]^2$ 最小；文档建议季度数据取 $\lambda=1600$，本书照此\cite{statsmodels}。
+% 据: epl_trend, epl_hp78, epl_operational, epl_nodf, crf_hp1997, smd_min, smd_1600
+
+普雷斯科特列了几条周期的事实。周期波动的三分之二来自劳动投入的变动，三分之一来自全要素生产率，资本服务的投入几乎不起作用\cite{prescott2004}。消费顺周期，随产出的周期成分一起起落。按百分比算，投资的波动是消费的 10 倍\cite{prescott2004}。Rebelo 的概括是：投资的波动约为产出的三倍，非耐用品消费的波动比产出小，总工时与产出的波动相近\cite{rebelo2005}。几乎所有宏观变量都与产出强烈同向，而且都有相当的持续性，本季产出高于趋势，下季多半也高于趋势\cite{rebelo2005}。
+% 据: epl_twothirds, epl_procyclical, epl_10times, reb_facts1, reb_facts2, reb_persist
+
+图~\ref{fig:rbc_cycles}用 1954—2019 年美国的季度数据重算这些事实（本书的计算）。各序列取对数，用 HP 滤波去掉趋势。实际 GDP 周期成分的标准差是 1.47\%。私人国内总投资是 6.58\%，约为产出的 4.5 倍\cite{bea53}。工时用 Fernald 编、旧金山联邦储备银行发布的企业部门序列，是 1.81\%，比产出还大一些\cite{fernald2014}。消费要分开看。非耐用品是 1.13\%，服务是 0.69\%，都比产出小，耐用品却有 4.30\%\cite{bea53}。连耐用品在内，全部个人消费是 1.18\%\cite{bea53}。消费、投资与工时同产出的相关系数分别是 0.88、0.91 与 0.86\cite{bea53,fernald2014}。产出相邻两季的相关系数是 0.85\cite{bea53}。样本到 2019 年为止，是为了不让 2020 年的疫情左右这些统计量（本书的选择）。
+
+\fig{rbc_cycles}{美国的周期成分，1954 年第一季度到 2019 年第四季度（对数序列去掉 HP 趋势以后的百分比偏离，$\lambda=1600$）。(a) 实际 GDP 与企业部门的工时；(b) 私人国内总投资与全部个人消费（实际值）。本书用 statsmodels 计算\cite{statsmodels}。数据：美国经济分析局的国民收入与产品账户\cite{bea53}；工时据 Fernald 编、旧金山联邦储备银行发布的季度序列\cite{fernald2014}。}{fig:rbc_cycles}
+
+\section{一个家庭、一种商品}\label{sec:rbc-model}
+
+基德兰德与普雷斯科特把周期放进增长模型。瑞典皇家科学院在为 2004 年的奖发布的科学背景里写道，他们的出发点是，美国与许多西方经济大约一百年来平均每年增长 2\% 左右，产出增加到 7 倍\cite{nobel2004adv}。他们的假说是，技术增长若随时间有起伏，它不但决定长期的生活水平，也可能是短期波动的重要原因\cite{nobel2004adv}。
+% 据: adv_2pct, adv_hypothesis
+
+科学院把他们 1982 年的设定简化成一个特例\cite{nobel2004adv}。时间是离散的。每期只有一种商品，产出 $y_t$ 可以用于消费 $c_t$，也可以用于投资 $i_t$，$c_t+i_t=y_t$\cite{nobel2004adv}。资本按 $k_{t+1}=(1-\delta)k_t+i_t$ 积累，$\delta$ 是折旧率\cite{nobel2004adv}。产出 $y_t=f(z_t,k_t,l_t)$ 对资本与劳动是一次齐次的，技术参数 $z_t$ 服从一阶自回归 $z_{t+1}=\rho z_t+\varepsilon_{t+1}$，$0<\rho<1$\cite{nobel2004adv}。消费者很多，彼此相同，寿命无限，追求 $E\sum_{t=0}^{\infty}\beta^{t}u(c_t,1-l_t)$ 最大，时间总量为 1，$l_t$ 是工作的时间\cite{nobel2004adv}。他们原来的模型还假定“建设需要时间”，投资要过一期以上才成为能用的资本\cite{nobel2004adv}。据普雷斯科特的转述，Gary D. Hansen 1985 年说明，这一点对理解周期并不关键，最好舍去\cite{prescott2004}。
+% 据: adv_time, adv_good, adv_capital, adv_f, adv_ar1, adv_consumers, adv_pref, adv_ttb, epl_hansen_ttb
+
+科学院说，他们假定市场没有摩擦，于是均衡是帕累托最优的，也就是说，不让别人变差就没法让任何人变好。这样就可以撇开价格，直接解一个社会计划者的问题求出数量，再从效用与利润最大化的一阶条件找回价格\cite{nobel2004adv}。均衡由下面几个条件刻画\cite{nobel2004adv}，$u_1$ 与 $u_2$ 是效用对它的两个自变量，即消费与闲暇的偏导数：
+\begin{keyeq}
+\begin{gathered}
+u_1(c_t,1-l_t)=\beta\,E_t\bigl[u_1(c_{t+1},1-l_{t+1})\,(1+r_{t+1}-\delta)\bigr],\\
+u_1(c_t,1-l_t)\,w_t=u_2(c_t,1-l_t),\qquad r_t=\frac{\partial f}{\partial k},\qquad w_t=\frac{\partial f}{\partial l}.
+\end{gathered}\label{eq:rbc-foc}
+\end{keyeq}
+第一条是跨期的条件：今天少消费一单位的效用损失，要等于把它投资、下期连同回报一起消费的贴现效用\cite{nobel2004adv}。第二条是期内的条件：多工作一单位时间失去的闲暇，要等于工资带来的效用\cite{nobel2004adv}。资本的租金率 $r_t$ 与工资 $w_t$ 等于资本与劳动的边际产品\cite{nobel2004adv}。这里照科学院的记号，$i$ 是投资，$r$ 是资本的租金率，与全书的名义利率 $i$、实际利率 $r$ 不同（\appref{app:symbols}）；扣除折旧以后的 $r-\delta$ 才是实际利率。
+% 据: adv_frictions, adv_planner, adv_euler, adv_euler2, adv_labor, adv_labor2, adv_prices
+
+第一条就是\chref{ch:consumption}里霍尔（Robert E. Hall，1943 年生）的欧拉方程，式~\eqref{eq:consumption-euler}。那里的利率是给定的常数，$\delta$ 是时间偏好率。这里的回报 $1+r-\delta$ 由资本的边际产品决定，$\delta$ 是折旧率，时间偏好由 $\beta$ 表示（本书的对照）。\chref{ch:solow}的索洛模型把储蓄率当作给定。这里的家庭按欧拉方程选择储蓄，按第二条选择工作多少。再加上技术冲击，索洛（Robert M. Solow，1924—2023）的骨架就成了周期模型（本书的概括）。
+
+冲击怎样变成周期？科学院这样讲。正的技术冲击让同样的资本与劳动生产更多。生产率提高，工资上升，工作比闲暇更划算，劳动供给增加，产出因此有直接与间接两重增加\cite{nobel2004adv}。多出的产出一部分消费，其余储蓄、投资；人们想平滑消费，冲击预期消退得越慢，投资越有利\cite{nobel2004adv}。下一期资本多了，技术又因为自相关仍高于趋势，劳动供给与投资仍然偏高；这些动态构成模型的\textbf{传播机制}（propagation mechanism）\cite{nobel2004adv}。技术过程向均值回复，资本的回报递减，冲击的影响终会消失\cite{nobel2004adv}。反过来，技术增长低于平均时，工人少工作，消费者少投资，这就是模型里的衰退\cite{nobel2004adv}。市场没有摩擦，均衡是帕累托最优的，所以照这个模型，衰退并不是需要政策去补救的失灵（本书的解读）。
+% 据: adv_shock, adv_wage, adv_split, adv_longevity, adv_propagation, adv_propagation2, adv_stable, adv_recession, adv_frictions
+
+\begin{deeper}[全折旧的特例]
+科学院给了一个能写出解析解的特例：$u=(1-\phi)\log c+\phi\log(1-l)$，$f=z\,k^{\alpha}l^{1-\alpha}$，$\delta=1$。这时劳动各期不变，消费是产出的一个固定比例\cite{nobel2004adv}。把这两个猜测代入式~\eqref{eq:rbc-foc} 就能验证（本书的推导）。设 $c_t=B\,y_t$，于是 $k_{t+1}=(1-B)\,y_t$。$\delta=1$ 时 $1+r-\delta=\alpha\,y/k$，欧拉方程成为 $1/(B\,y_t)=\beta\alpha/(B\,k_{t+1})$，即 $k_{t+1}=\alpha\beta\,y_t$，所以 $B=1-\alpha\beta$。期内条件成为 $(1-\phi)(1-\alpha)/\bigl((1-\alpha\beta)\,l\bigr)=\phi/(1-l)$，$l$ 是常数。代回生产函数取对数：
+\[
+\ln y_{t+1}=\ln z_{t+1}+\alpha\ln y_t+\text{常数}.
+\]
+今天的高产出变成明天多出来的资本，所以产出比冲击本身更持久（本书的推导）。科学院提醒，这个特例不能直接拿来比数据：全折旧意味着模型的一期很长，劳动也不对冲击作反应\cite{nobel2004adv}。折旧取实际的值，就要用数值方法求解，上面说的劳动供给机制也就出现了\cite{nobel2004adv}。
+\end{deeper}
+% 据: adv_closed, adv_closed2, adv_notcomp, adv_notcomp2, adv_realistic
+
+\section{校准}\label{sec:rbc-calibration}
+
+参数怎么定？科学院说，标准的计量方法那时用不上：模型太复杂，给定一组参数解一次就很费时，在许多组参数里找拟合最好的一组，被认为做不到\cite{nobel2004adv}。基德兰德与普雷斯科特改用\textbf{校准}（calibration）\cite{nobel2004adv}。他们选参数去拟合数据里的一部分矩，不必解出整个随机模型；这部分矩是长期的宏观统计量，例如战后的平均利率与资本产出比，以及用来定偏好的微观数据\cite{nobel2004adv}。科学院说，校准显然是一种简单的估计，只是它用的是微观数据与长期的宏观数据\cite{nobel2004adv}。
+% 据: adv_infeasible, adv_infeasible2, adv_calibration, adv_calibration2, adv_simple
+
+基德兰德打了一个比方。模型是测量工具，要校准，否则我们对它给的答案没有多少信心。在这个意义上，它们像温度计\cite{kydland2004}。我们知道温度计放进有冰块的水里、放进沸水里应当显示什么；同样，模型对答案已知的问题，也应当给出大致正确的答案\cite{kydland2004}。对周期分析来说，已知的是经济的长期性质\cite{kydland2004}。
+% 据: fkl_measuring, fkl_thermometer, fkl_known, fkl_longrun
+
+科学院列出的长期统计量是这样的。一期代表一个季度。资本与季度产出之比约为 8，用来定折旧率 $\delta$。季度实际利率约为 0.015，即 $r-\delta$，用来定贴现因子 $\beta$。资本在收入中的份额约为 0.35，用来定生产函数的 $\alpha$。工作时间约占总时间的 0.2，在对数效用下用来定闲暇的权重 $\phi$\cite{nobel2004adv}。技术过程按增长核算的结果，自相关系数 $\rho$ 取 0.95，冲击的标准差 $\sigma$ 取 0.7\%\cite{nobel2004adv}。
+% 据: adv_quarter, adv_ky, adv_r, adv_share, adv_hours, adv_rhosigma
+
+\begin{example}{从四个长期统计量到四个参数}\label{ex:rbc-calibration}
+稳态里技术取 1，一切不变（本书的计算）。
+\begin{enumerate}
+\item 稳态的欧拉方程是 $1=\beta(1+r-\delta)$，实际利率 $r-\delta=0.015$，所以 $\beta=1/1.015=0.985$。
+\item 资本的租金率 $r=\partial f/\partial k$。柯布—道格拉斯生产函数的 $\partial f/\partial k=\alpha\,y/k=0.35/8=0.04375$，所以 $\delta=0.04375-0.015=0.02875$，每季约 2.9\%，乘以 4 约为 11.5\%。科学院说，实际的物质资本每年折旧 10\% 左右\cite{nobel2004adv}。
+\item 稳态的投资只补上折旧，$i/y=\delta\,k/y=0.02875\times8=0.23$，消费占产出的 0.77。
+\item 期内条件 $\dfrac{1-\phi}{c}\,(1-\alpha)\dfrac{y}{l}=\dfrac{\phi}{1-l}$ 给出 $\dfrac{\phi}{1-\phi}=\dfrac{0.65}{0.77}\times\dfrac{0.8}{0.2}=3.38$，$\phi=0.77$。
+\end{enumerate}
+四个参数都没有用到周期的数据，周期的性质留给模型去回答（本书的解读）。
+\end{example}
+% 据: adv_10pct
+
+\begin{compare}{校准与估计}{校准（基德兰德与普雷斯科特）}{计量估计}
+\cmprow{参数从哪里来}{长期的宏观统计量与微观数据，不用模型要解释的周期性质\cite{nobel2004adv}}{选参数让模型对周期数据拟合得最好\cite{nobel2004adv}}
+\cmprow{当时可行吗}{不必解出整个随机模型，很实用\cite{nobel2004adv}}{每试一组参数都要数值求解一次，在许多组里搜索被认为做不到\cite{nobel2004adv}}
+\cmprow{后来}{仍是常用的方法，新的理论常用它与数据比较\cite{nobel2004adv}}{先用广义矩方法估计储蓄与劳动供给的一阶条件，后来做到完整的结构估计；Smets 与 Wouters 2003 年用贝叶斯方法估计了欧元区的模型\cite{nobel2004adv}}
+\cmpsum{科学院说校准是一种简单的估计\cite{nobel2004adv}；两者的分别在于用哪部分数据定参数，又留哪部分数据检验模型（本书的概括）。}
+\end{compare}
+% 据: adv_calibration2, adv_infeasible, adv_infeasible2, adv_practical, adv_since, adv_gmm, adv_sw, adv_simple
+
+\section{求解与模拟}\label{sec:rbc-solve}
+
+折旧取实际的值，模型就没有解析解。科学院说，即使作了这许多简化，基德兰德与普雷斯科特仍然要用数值分析来刻画均衡，靠计算机求解\cite{nobel2004adv}。均衡可以写成状态 $(z_t,k_t)$ 的函数：劳动 $l_t=h_l(z_t,k_t)$，消费 $c_t=h_c(z_t,k_t)$，有了这两个函数，下期的资本、本期的工资等等都随之确定\cite{nobel2004adv}。
+% 据: adv_numeric, adv_state, adv_state2
+
+本书用开源的 Python 库 linearsolve（3.6.3 版）求这两个函数的近似\cite{linearsolve}。它在稳态附近把式~\eqref{eq:rbc-foc}、资源约束与资本积累线性化，再按 Klein（2000）的方法用广义舒尔分解求解\cite{klein2000}。模型按变量的对数写出，解出的是对数偏离稳态的线性规则；参数取\exref{ex:rbc-calibration}的值，技术的对数按 $\rho=0.95$ 自回归（本书的设定）。
+% 据: crf_klein2000
+
+图~\ref{fig:rbc_irf}是技术水平意外高出 1\% 以后各变量的路径（本书的计算）。当季工时增加 0.88\%，产出增加 1.57\%，比技术本身多。投资增加 5.26\%，消费只增加 0.47\%。人们把多出来的产出大半存起来，资本慢慢积累，17 个季度以后才到最高，比稳态多 1.01\%。技术回落以后，产出与工时随之回落，消费却还在上升，12 个季度以后才到最高，因为资本多了（本书的解读）。
+
+\fig{rbc_irf}{技术水平意外高出 1\% 以后的路径（对稳态的百分比偏离，按季度）。(a) 产出、工时、消费与资本；(b) 投资与技术水平。模型与参数取自\exref{ex:rbc-calibration}，技术的对数按 $\rho=0.95$ 自回归。本书用 linearsolve 计算\cite{nobel2004adv,linearsolve}。}{fig:rbc_irf}
+
+模型怎样同数据比？科学院说，Cooley 与 Prescott（1995）把模型模拟 100 次，每次 150 个季度，表里的数是各次的平均\cite{nobel2004adv}。他们的数据是美国 1954 年第一季度到 1991 年第二季度，按 Hodrick 与 Prescott 的滤波去掉趋势\cite{nobel2004adv}。本书照样做：每次抽 150 个季度的冲击，先空转 300 个季度，用同样的滤波算标准差与相关系数，重复 100 次取平均（本书的计算）。表~\ref{tab:rbc-moments}把本书的模拟与 1954—2019 年的美国数据放在一起，后两列是科学院转录的 Cooley 与 Prescott 的结果。
+% 据: adv_sim100, adv_sample, adv_hpfilter, adv_table1
+
+\begin{table}[htbp]
+\caption{模型与数据：周期成分的标准差（\%）与同产出的相关系数}\label{tab:rbc-moments}
+\begin{tabularx}{\linewidth}{@{}l Y Y Y Y@{}}
+\toprule
+ & 本书的模型 & 美国 1954—2019 & Cooley–Prescott 的模型 & 他们的数据 \\\midrule
+\multicolumn{5}{@{}l}{\emph{标准差}}\\
+产出 & 1.41 & 1.47 & 1.35 & 1.72 \\
+消费 & 0.51 & 1.18 & 0.33 & 0.86 \\
+投资 & 4.69 & 6.58 & 5.95 & 8.24 \\
+工时 & 0.79 & 1.81 & 0.77 & 1.59 \\
+生产率 & 0.67 & 0.97 & 0.61 & 0.55 \\
+\multicolumn{5}{@{}l}{\emph{同产出的相关系数}}\\
+消费 & 0.89 & 0.88 & 0.84 & 0.83 \\
+投资 & 0.99 & 0.91 & 0.99 & 0.91 \\
+工时 & 0.97 & 0.86 & 0.86 & 0.99 \\
+生产率 & 0.96 & 0.38 & 0.98 & 0.03 \\
+\bottomrule
+\end{tabularx}
+\datasource{本书的模型：100 次模拟的平均，每次 150 个季度。美国数据：实际 GDP、全部个人消费与私人国内总投资据经济分析局\cite{bea53}；企业部门的工时与每小时产出据 Fernald 的季度序列\cite{fernald2014}。Cooley 与 Prescott：据科学院转录的表 1，产出是国民生产总值，消费是非耐用品与服务，工时取自家庭调查，生产率是每小时的平均报酬\cite{nobel2004adv}。所有序列都取对数并去掉 HP 趋势。}
+\end{table}
+% 据: adv_t1_ref, adv_t1_head, adv_t1_sd, adv_t1_corr, adv_t1_note
+
+模型抓住了次序：投资的波动最大，产出次之，消费最小\cite{nobel2004adv}。科学院说，这是消费平滑的结果\cite{nobel2004adv}。本书的模型产出标准差是 1.41\%，数据是 1.47\%，看上去几乎全都解释了（本书的计算）。可 1954—2019 年包括了 1984 年以后比较平静的年份。只看 1954—1991 年，数据是 1.74\%，模型只有它的 81\%（本书的计算）。这与 Cooley 与 Prescott 的 1.35 比 1.72 相近。开头基德兰德问的正是这个比例：只有技术冲击时，周期的波动还剩多少。81\% 是按标准差算的；按方差算是它的平方，约 65\%，两者夹着他说的 70\% 左右（本书的计算）。
+% 据: adv_ordering, adv_smoothing, fkl_question, fkl_70
+
+模型也有三处明显的不足。第一是工时：模型的工时波动不到数据的一半\cite{nobel2004adv}。本书的模型是 0.79，数据是 1.81。Cooley 与 Prescott 是 0.77 对 1.59\cite{nobel2004adv}。科学院说，差距主要来自数据里就业人数的变动；简单的模型只有每个工人工作几小时这一个边际，没有进出劳动力与失业这另一个边际\cite{nobel2004adv}。第二是相关性：模型里只有一种冲击，所以什么都同产出高度相关\cite{nobel2004adv}。最显眼的是生产率，模型里它同产出的相关系数是 0.96，本书的数据是 0.38。Cooley 与 Prescott 用每小时的平均报酬量生产率，是 0.98 对 0.03\cite{nobel2004adv}。工时的相关系数却反了过来：科学院转录的表里模型低于数据，本书的模型高于数据（本书的计算）。
+% 据: adv_hourshalf, adv_extensive, adv_oneshock, adv_compensation, adv_t1_corr
+
+第三是持续性：产出相邻两季的相关系数，本书的模型是 0.70，数据是 0.85，与科学院转述的结果相同\cite{nobel2004adv}。Rebelo 说，多数实际经济周期模型的内部持续性很弱，各变量的动态都像技术冲击本身\cite{rebelo2005}。
+% 据: adv_autocorr, reb_weakpersist, reb_dynamics
+
+\section{索洛余量量的是什么}\label{sec:rbc-residual}
+
+技术冲击从哪里来？\chref{ch:solow}的增长核算，式~\eqref{eq:solow-accounting}，把产出增长里投入增长解释不了的部分叫作索洛余量。科学院说，在规模报酬不变、完全竞争与市场出清的假定下，余量被解释为技术增长\cite{nobel2004adv}。基德兰德与普雷斯科特（1982）假定技术冲击的标准差与索洛余量的大小相当\cite{nobel2004adv}。据 Rebelo 的转述，普雷斯科特 1986 年算出全要素生产率，把它当作外生的技术冲击，并说技术冲击解释了战后波动的一半以上，最好的点估计接近 75\%\cite{rebelo2005}。
+% 据: adv_solowres, adv_samesd, reb_tfp86, reb_75
+
+Rebelo 接着列出不信任它的理由\cite{rebelo2005}。全要素生产率可以用军费开支（Hall 1988）或货币政策的指标（Evans 1992）来预测，而这两样都不大可能影响技术进步\cite{rebelo2005}。这说明普雷斯科特算的全要素生产率不是纯粹外生的冲击，有内生的成分\cite{rebelo2005}。资本利用率、劳动强度与加成率（价格高出边际成本的比例）的变动，都在全要素生产率与真正的技术冲击之间打进楔子，真正的技术冲击可能比普雷斯科特用的小得多\cite{rebelo2005}。他又说，1947—2005 年，美国的产出在 12\% 的季度里绝对下降\cite{rebelo2005}。用全要素生产率的下降解释这些衰退，照字面理解就是说，衰退是技术倒退的时期，这让许多人怀疑\cite{rebelo2005}。
+% 据: reb_distrust, reb_forecast, reb_endog, reb_wedges, reb_smaller, reb_regress, reb_12pct
+
+旧金山联邦储备银行发布 Fernald 编的季度全要素生产率，按 Basu、Fernald 与 Kimball 的方法扣除了利用率的变动，即劳动强度与资本工作时间的变动\cite{fernald2014}。该行说，季度数据做不到不完全竞争与再配置等别的修正，但调整过的序列作为技术变化的高频指标，比更“朴素”的量法有所改进\cite{fernald2014}。图~\ref{fig:rbc_tfp}用这个序列 2026 年 11 月 6 日的版本比较两种量法（本书的计算）。1954—2019 年，企业部门全要素生产率的季度增长同产出增长的相关系数是 0.84；扣除利用率以后只有 0.11，同工时增长的相关系数是 $-0.37$\cite{fernald2014}。2007 年第四季度到 2009 年第二季度，企业部门的产出下降 6.1\%，未经调整的全要素生产率下降 2.5\%（都按对数计）\cite{fernald2014}。调整后的全要素生产率却上升 3.2\%，差别来自利用率下降了 5.6\%\cite{fernald2014}。照这个量法，这次衰退里没有技术倒退（本书的解读）。
+% 据: sff_util, sff_bfk, sff_notimpl, sff_improve, sff_ref
+
+\fig{rbc_tfp}{全要素生产率与产出的季度增长，1954 年第一季度到 2019 年第四季度（年率，\%）。(a) 未经调整的全要素生产率；(b) 扣除利用率变动以后的全要素生产率。每个点是一个季度。本书计算相关系数。数据：Fernald 编、旧金山联邦储备银行发布的美国企业部门季度序列，2026 年 11 月 6 日的版本\cite{fernald2014}。}{fig:rbc_tfp}
+
+\begin{compare}{两种全要素生产率}{未经调整的索洛余量}{扣除利用率以后（Fernald）}
+\cmprow{怎样算}{产出增长减去投入增长的贡献，剩下的部分\cite{nobel2004adv}}{按 Basu、Fernald 与 Kimball 的方法，再扣除劳动强度与资本工作时间的变动\cite{fernald2014}}
+\cmprow{前提}{规模报酬不变、完全竞争与市场出清\cite{nobel2004adv}}{仍未修正不完全竞争与再配置，季度数据做不到\cite{fernald2014}}
+\cmprow{同产出的关系}{季度增长与产出紧密相关（本书的计算）}{几乎不相关，同工时负相关（本书的计算）}
+\cmprow{2008—2009 年的衰退里}{下降}{上升}
+\cmpsum{利用率不变时两者一样；利用率随周期起落时，未经调整的余量把这部分也记成技术（本书的解读）。}
+\end{compare}
+% 据: adv_solowres, sff_bfk, sff_util, sff_notimpl
+
+辩护的一方并不认输。Rebelo 说，Burnside 与 Eichenbaum 等人认为，真正的技术冲击比全要素生产率的冲击小，并不说明技术冲击不重要\cite{rebelo2005}。把利用率、加成率的变动放进模型，一方面让真正的技术冲击变小，一方面又大大放大它的影响，模型用小得多的冲击也能生成与数据相近的产出波动\cite{rebelo2005}。科学院的总结是，改进以后的估计里，短期的技术波动仍然显著；它们是否产生基德兰德与普雷斯科特原来的模型预言的那种影响，是一个更开放的问题\cite{nobel2004adv}。
+% 据: reb_notunimportant, reb_amplify, reb_amplify2, adv_basufernald
+
+\begin{case}{日本 · 1991—2000 · 失去的十年是技术问题吗}
+Fumio Hayashi 在日本经济产业研究所的一份讲稿里，给出日本 20—69 岁人口人均产出的增长核算\cite{hayashi2003}。1983—1991 年人均产出每年增长 3.6\%，归于全要素生产率的一项是 3.7\%。1991—2000 年人均产出只增长 0.5\%，全要素生产率一项只有 0.3\%，资本产出比一项是 1.4\%，每个就业者的工时一项是 $-0.9\%$\cite{hayashi2003}。他列的事实还有资本产出比上升、投资强劲、工时急剧下降\cite{hayashi2003}。他与普雷斯科特 2002 年的论文在摘要里说，问题不在金融体系崩溃，大大小小的公司都找得到投资的资金；当时与现在的问题是生产率增长低\cite{hayashi2002}。他们说，把全要素生产率当作外生的增长理论，能很好地解释日本失去的十年\cite{hayashi2002}。
+% 据: hay_title, hay_8391, hay_9100, hay_ky, hay_inv, hay_hours, hpa_abs1, hpa_abs2, hpa_abs3
+
+日本银行金融研究所的 Kawamoto 2005 年换了一种量法\cite{kawamoto2005}。他控制规模报酬递增、不完全竞争、资本与劳动的周期性利用以及投入的再配置，估计 1973—1998 年真正的总技术变化\cite{kawamoto2005}。按他的估计，私人部门的技术每年增长 1980—1990 年 2.3\%，1990—1998 年 2.1\%，几乎没有放慢。他用的是 JIP 数据库 84 个产业里属于非农、非矿私人经济的 54 个，劳动投入不按质量调整\cite{kawamoto2005}。用同一个数据库算的朴素全要素生产率，1990—1998 年平均每年只增长 0.5\%，1980 年代是 1.6\%\cite{kawamoto2005}。同样的数据、同样的年份，朴素的量法放慢了 1.1 个百分点，提纯以后只放慢 0.2 个百分点（本书的计算）。Hayashi 与 Prescott 自己的序列口径不同，同一篇文章转录的数字是从 1980—1990 年的 1.9\% 降到 1990—2000 年的 0.3\%\cite{kawamoto2005}。他说，周期性的利用与投入的再配置都压低了测得的生产率增长，他的结果让人怀疑把长期萧条归于生产率放慢的解释\cite{kawamoto2005}。他也留了余地：即使不接受这个强的结论，除了负的技术冲击，别的因素也有很大的空间\cite{kawamoto2005}。泡沫的破裂与银行问题在\chref{ch:japanbubble}。
+% 据: kaw_imes, kaw_method, kaw_t5, kaw_54, kaw_nonqa, kaw_jip, kaw_t1_cols, kaw_t1_hp, kaw_both, kaw_doubt, kaw_room
+\end{case}
+
+\section{数据检验与反例}\label{sec:rbc-test}
+
+技术变好时，工时会增加吗？模型说会：工资上升，人们多工作（图~\ref{fig:rbc_irf}）。据 Rebelo 的综述，Galí 1999 年用结构向量自回归检验这一点\cite{rebelo2005}。这种方法把产出、劳动生产率等几个序列放进一组联立的自回归，再用一条假定把冲击分开。Galí 的假定是，只有技术冲击能长期改变劳动生产率\cite{rebelo2005}。他发现，正的技术冲击以后，工时在短期内反而下降，这显然与基本的实际经济周期模型相反\cite{rebelo2005}。
+% 据: reb_gali, reb_galihours
+
+争论随之而起。Christiano、Eichenbaum 与 Vigfusson 说，用工时的水平而不用差分，Galí 的结果就不稳健\cite{rebelo2005}。Chari、Kehoe 与 McGrattan 说，他的结果可能来自设定错误\cite{rebelo2005}。Basu、Fernald 与 Kimball，以及 Francis 与 Ramey，换了数据与设定，结果仍然成立\cite{rebelo2005}。科学院说，这类方法的结果对设定的细节敏感，却也让人怀疑基德兰德与普雷斯科特原来的发现能否推广\cite{nobel2004adv}。上一节扣除利用率以后的全要素生产率同工时负相关，方向与 Galí 一致；可相关不是识别，代替不了他的检验（本书的解读）。
+% 据: reb_cev, reb_ckm, reb_bfk, adv_var
+
+生产率与产出的关系后来也变了。本书的数据里，企业部门每小时产出的周期成分同产出的相关系数，1954—1991 年是 0.57，1984—2019 年是 $-0.03$，几乎不相关（本书的计算）\cite{bea53,fernald2014}。只有技术冲击的模型里，这个相关系数接近 1（表~\ref{tab:rbc-moments}）。
+
+基德兰德自己也讲了一个反例。他与 Zarazaga 研究阿根廷，那里 1980 年代每个劳动年龄人口的实际 GDP 下降了 20\% 以上，称得上一次大萧条\cite{kydland2004}。他们把用索洛的方法测得的全要素生产率放进一个标准的模型，用 1980 年以前的数据估计技术过程\cite{kydland2004}。模型很好地解释了 1980 年代的萧条与 1999 年以后的下滑，可它说 1990 年代的增长本该高得多\cite{kydland2004}。资本的差距更大，1999 年将近 20\%\cite{kydland2004}。他提的可能解释，一是这类国家的数据质量有时不好；二是 1990 年以前的坏政策留下的“时间不一致病”，人们还记得过去，阿根廷仍然缺少必要的可信度\cite{kydland2004}。他说这个猜想还需要更严格的研究，但与一批文献相符，那些文献预言，对违约与没收的担心恰恰在经济上行时压住投资\cite{kydland2004}。时间不一致在\chref{ch:credibility}，阿根廷 1980 年代的债务与通胀在\chref{ch:latamdebt}与\chref{ch:hyperinflation}。
+% 据: fkl_zarazaga, fkl_argfig4, fkl_arg20, fkl_argsolow, fkl_argmodel, fkl_argcap, fkl_argmeasure, fkl_argti, fkl_argcred, fkl_argconj, fkl_headwinds
+
+\begin{pitfall}[“实际”经济周期只能讲实际冲击]
+名字容易让人这样想。普雷斯科特说，“实际”二字并不意味着这个框架只能回答实际冲击的后果，它同样可以用来研究货币冲击\cite{prescott2004}。他说，重要的是方法，这套方法可以而且已经被用来定量地确定名义冲击与实际冲击的后果\cite{prescott2004}。科学院说，这个名字是 Long 与 Plosser（1983）起的，他们研究的是总量技术冲击怎样让各个部门一起波动\cite{nobel2004adv}。Rebelo 说，他们 1982 年的模型抽象掉了货币政策\cite{rebelo2005}。普雷斯科特说，他们在“建设需要时间”的论文里考察的 1954—1980 年，引入货币因素也没有改变技术冲击是主要来源的结论\cite{prescott2004}。
+\end{pitfall}
+% 据: epl_realterm, epl_methodology, adv_coined, reb_nomoney, epl_money1980
+
+\section{争论}\label{sec:rbc-debate}
+
+\subsubsection{技术冲击是不是主角}
+
+一方是普雷斯科特。他说，他 1986 年的研究发现，只要劳动供给弹性接近 3，1954—1981 年美国的波动主要来自全要素生产率的冲击\cite{prescott2004}。他说这个发现非常稳健：不完全竞争只有在垄断租金大得不可能时才推翻它，引入货币与交易技术也不改变它\cite{prescott2004}。Chari、Kehoe 与 McGrattan 把交错的名义合同放进基本模型，发现货币冲击的影响持久，却小得不足以成为周期的重要来源\cite{prescott2004}。
+% 据: epl_major, epl_robust, epl_rw, epl_money, epl_ckm
+
+另一方认为技术冲击被高估了。Rebelo 说，技术冲击是周期的中心动力这个看法有争议\cite{rebelo2005}。他也检查了别的候选。油价冲击能改善模型，却不是产出波动的主要原因：能源价格波动很大，可能源成本在增加值里所占的份额太小\cite{rebelo2005}。这与\chref{ch:oil}的争论相接。税率与政府支出的周期性变动不够大，财政冲击也成不了主要来源\cite{rebelo2005}。投资专有的技术变化却很有分量：Fisher 2003 年发现，它解释了工时波动的 50\% 与产出波动的 40\%，技术冲击对两者的解释都不到 10\%\cite{rebelo2005}。Rebelo 还说，新一代带名义刚性的模型里，技术冲击仍然重要，货币力量却在很大程度上塑造经济对它的反应\cite{rebelo2005}。至今没有定论。
+% 据: reb_controversial, reb_oil, reb_oil2, reb_fiscal, reb_ist, reb_monetary
+
+\subsubsection{劳动供给有多大弹性}
+
+一方说弹性必须很大。Rebelo 说，多数周期模型要靠很大的劳动供给弹性，才能生成数据里那么大的工时波动，同时让实际工资或劳动生产率变动不大\cite{rebelo2005}。普雷斯科特说，在所有这些研究里，要生成观察到的周期，总量的劳动供给弹性都必须是 3\cite{prescott2004}。他的论证是加总。周期里总工时的变动主要来自工作的人数，而不是每人的工时。Rogerson 研究了要么工作标准工时、要么不工作的世界，总量弹性在就业比例达到 1 以前是无穷大\cite{prescott2004}。Hansen 1985 年把这个假定放进周期模型，只有技术冲击时生成的波动反比观察到的大 10\%\cite{prescott2004}。
+% 据: reb_elastic, epl_3, epl_margin, epl_rogerson, epl_hansen10
+
+另一方指着微观证据。Rebelo 说，微观研究估计的劳动供给弹性很低，许多作者才去找让个人的低弹性与总量的高弹性相容的机制\cite{rebelo2005}。他认为 Hansen 与 Rogerson 的模型有一个不吸引人的地方：参不参加工作由彩票决定，以此把工作与不工作之间的选择变成凸的\cite{rebelo2005}。他说，多数周期模型对劳动市场的描述很粗糙，企业在竞争的现货市场上雇人，没有失业\cite{rebelo2005}。照这样的模型，1982 年美国 9.7\% 的失业率只能读作人们自愿少工作，失业者找不到工作、收入中断的处境，模型里没有（本书的解读）。搜寻、匹配与失业在\chref{ch:labor}。
+% 据: reb_micro, reb_lottery, reb_rudimentary
+
+普雷斯科特在演讲里回应了这些批评。他说，彩票只是简化分析的办法，不改变结果，因为彩票均衡与完全市场的竞争均衡等价\cite{prescott2004}。微观证据也不全在对方一边：Heckman 与 MaCurdy 1980 年发现，已婚女性的劳动供给弹性很高，有的估计高达 10，正合 Rogerson 理论的预言\cite{prescott2004}。他又说，微观回归的系数低，并不意味着总量的劳动供给弹性低，而研究周期、评价税收政策要用的正是总量的弹性\cite{prescott2004}。他拿七国集团作检验。七国的边际税率差别很大，加拿大、日本与美国接近 0.40，法国、德国与意大利接近 0.60\cite{prescott2004}。按总量弹性 3 预测，西欧人的工作应当比北美人与日本人少三分之一，他说这个预测得到了证实\cite{prescott2004}。税率的长期差别与周期里的工时波动是两件事，前者能否替后者作证，两方的看法不同（本书的概括）。至今没有定论。
+% 据: epl_lottery, epl_heckman, epl_lowcoef, epl_g7, epl_g7rates, epl_g7pred
+
+\begin{deeper}[史料说明]
+基德兰德与普雷斯科特 1982 年的原文本书没有取得。题名、卷与起始页据 Crossref 的记录\cite{kp1982}；末页两处记载不同，科学院的参考文献作第 1371 页，基德兰德演讲的参考文献作第 1370 页\cite{nobel2004adv,kydland2004}。本章对这篇论文的叙述据两人 2004 年的诺贝尔奖演讲与科学院的科学背景。Long 与 Plosser（1983）与普雷斯科特（1986）的原文也没有取得，存有它们的网站拒绝自动访问，本书不绕过。Hayashi 与 Prescott（2002）的正文同样没有取得，只读到 EconPapers 上的摘要\cite{hayashi2002}。普雷斯科特 1986 年的 75\% 只按 Rebelo 的转引，Galí 等人的结果也只按 Rebelo 的综述。Rebelo 的引文据他放在西北大学网页上的 2005 年 3 月稿，页码按这份稿\cite{rebelo2005}。Hayashi 的讲稿在日本经济产业研究所网站上，所属活动的网页无法访问，本书只用讲稿本身\cite{hayashi2003}。
+
+表~\ref{tab:rbc-moments}的两组数据量法不同：Cooley 与 Prescott 的消费只算非耐用品与服务，工时取自家庭调查，生产率是每小时的平均报酬\cite{nobel2004adv}；本书用全部个人消费（耐用品的波动最大），工时与每小时产出用 Fernald 序列里的企业部门\cite{bea53,fernald2014}。劳工统计局的网站拒绝自动访问，本书没有用它的非农企业部门序列；Fernald 的序列给的是季度增长率，本书把它累加回对数，再去掉趋势（本书的处理）。工时同产出的相关系数，科学院转录的表里模型低于数据，本书算出的却是模型高于数据；Cooley 与 Prescott 的原文本书没有取得，没法判断这一处差别来自量法、模型还是转录。经济分析局的序列与 Fernald 的序列都会修订；本书记下了下载的日期与文件的散列值，Fernald 的工作簿注明数据与估计都可能修订\cite{bea53,fernald2014}。linearsolve 的对数线性化在本书用的 pandas 3 下出错；本书没有改动库，只把模型按变量的对数写出，用它的线性近似，两者在数学上是同一个近似（本书的处理）。
+\end{deeper}
+% 据: adv_ref_kp, crf_kp1982, reb_75, adv_t1_note, adv_t1_corr, fkl_ref_kp, reb_march, hpa_cite
+
+\section{今天还剩什么}\label{sec:rbc-legacy}
+
+\textbf{方法。}Rebelo 说，基德兰德与普雷斯科特 1982 年的论文带来了三个革命性的想法\cite{rebelo2005}。一是用动态一般均衡模型研究周期，模型里的个体在竞争的市场上活动，对未来形成理性预期\cite{rebelo2005}。二是周期理论与增长理论可以统一，周期模型必须符合长期增长的经验规律\cite{rebelo2005}。三是不止于定性地比较模型与典型事实，还要校准模型、生成人造数据，与实际数据比较\cite{rebelo2005}。科学院说，经济模型的数值分析今天已是经济学研究生工具箱里不可缺少的部分\cite{nobel2004adv}。
+% 据: reb_three, reb_idea1, reb_idea2, reb_idea3, adv_toolkit
+
+\textbf{新凯恩斯模型。}科学院说，新凯恩斯的周期研究建在一个与基德兰德和普雷斯科特的模型很相似的核心上，再加上企业改变价格的成本，企业通常在垄断竞争下互动\cite{nobel2004adv}。定价与工资的决定是前瞻的，按理性预期作出；这类模型可以产生菲利普斯曲线，货币冲击可以对产出有大的影响\cite{nobel2004adv}。这是\chref{ch:newkeynesian}与\chref{ch:consensus}的内容。
+% 据: adv_nk, adv_nk2, adv_nk3
+
+\textbf{HP 滤波与周期的事实。}普雷斯科特说，Hodrick 与他当年的论文起初无人理会，后来年轻一代用新古典增长模型研究周期，才对其中的统计量发生兴趣\cite{prescott2004}。今天，HP 滤波是 statsmodels 等常用软件的标准工具（本书的概括）。
+% 据: epl_ignored_hp
+
+\textbf{模型没有解释的。}Rebelo 说，实际经济周期模型常用的效用设定解释不了股票与债券平均回报的差距，即 Mehra 与 Prescott 1985 年提出的“股权溢价之谜”\cite{rebelo2005}。他还说，Bernanke、Gertler 与 Gilchrist 等人强调信贷摩擦怎样影响经济对冲击的反应\cite{rebelo2005}。这两件事分别在\chref{ch:assetprices}与\chref{ch:frictions}。模型把技术进步当作外生，技术从哪里来，是\chref{ch:endogenous}的问题。
+% 据: reb_equity, reb_puzzle, reb_bgg
+
+\begin{takeaways}
+\begin{itemize}
+\item 基德兰德与普雷斯科特把周期放进新古典增长模型：一个代表性家庭按欧拉方程储蓄、按工资与闲暇的权衡工作，技术冲击按自回归过程变动。
+\item 校准用长期统计量与微观数据定参数，不用要解释的周期数据；科学院说它是一种简单的估计。
+\item 按科学院给的校准，本书的模型生成的产出波动约为 1954—1991 年数据的 81\%，抓住了投资、产出、消费的波动次序与它们的同向变动，工时的波动却不到数据的一半，生产率同产出的相关又太高。
+\item 技术冲击用索洛余量来量；余量里有利用率、劳动强度与加成率的变动。扣除利用率以后，美国的全要素生产率与产出几乎不相关，2008—2009 年的衰退里还在上升。
+\item 日本 1990 年代的生产率放慢，Hayashi 与 Prescott 看作原因，Kawamoto 认为大多是测量的结果。
+\item 技术冲击的分量与劳动供给弹性的大小，至今都有争论；模型的方法却成了后来新凯恩斯模型的核心。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 资本与季度产出之比是 10，资本份额与季度实际利率不变，按\exref{ex:rbc-calibration}，季度折旧率与投资占产出的比例是多少？
+\item 全折旧的特例里，$\alpha=0.35$、$\beta=0.985$，消费占产出的比例是多少？技术冲击以后工时怎样变？
+\item 为什么模型里生产率同产出的相关系数接近 1，而数据里低得多？
+\item 未经调整的全要素生产率在衰退里下降，为什么不一定说明技术倒退了？
+\item 普雷斯科特怎样论证总量的劳动供给弹性可以比个人的大得多？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item $\partial f/\partial k=0.35/10=0.035$，$\delta=0.035-0.015=0.02$；$i/y=0.02\times10=0.20$。
+\item $1-\alpha\beta=1-0.35\times0.985=0.655$。工时不变：劳动是常数。
+\item 模型里只有技术一种冲击，工时与产出都随它同向变动，每小时产出也是；数据里还有别的冲击，工时的变动又大多来自就业人数。
+\item 衰退时企业少用设备、工人干得不那么紧，产出降得比测得的投入多，余量随之下降；Fernald 的序列扣除利用率以后，2008—2009 年的全要素生产率是上升的。
+\item 周期里总工时的变动主要来自工作的人数，不是每人的工时；Rogerson 的世界里，人要么工作标准工时，要么不工作，总量的弹性与个人的弹性无关。
+\end{answers}
+
+回到 1980 年的夏天。普雷斯科特那时以为周期来自名义冲击，他与基德兰德写出的模型却抽象掉了货币政策\cite{prescott2004,rebelo2005}。科学院说，后来的新凯恩斯学者借用了他们的分析工具，模型的核心与他们的很相似，只是加进了企业改变价格的成本\cite{nobel2004adv}。货币要在这样的模型里起作用，价格就不能随时调整。理性的企业为什么不随时调价？
+% 据: epl_prior, reb_nomoney, adv_nk, adv_nktools

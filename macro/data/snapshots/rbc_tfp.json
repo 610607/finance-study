@@ -1,0 +1,29 @@
+{
+ "title": "Fernald's quarterly series on total factor productivity for the US business sector, 1954:Q1-2019:Q4 (the workbook produced on 6 November 2026)",
+ "source": "John G. Fernald, 'A Quarterly, Utilization-Adjusted Series on Total Factor Productivity', FRBSF Working Paper 2012-19; the workbook published by the Federal Reserve Bank of San Francisco",
+ "url": "https://www.frbsf.org/wp-content/uploads/quarterly_tfp.xlsx",
+ "series": "date (YYYY:QN); dY: business output (the average of the product and income sides); dhours: hours, business sector; dtfp: business sector TFP; dutil: utilization of capital and labor; dtfp_util: utilization-adjusted TFP (= dtfp - dutil). All percent change at an annual rate (400 times the change in the natural log), as the sheet 'quarterly' prints them (repr of the float)",
+ "retrieved": "2026-12-14",
+ "license": "The Federal Reserve Bank of San Francisco's site policies: 'reproduction of any Federal Reserve Bank of San Francisco Information contained herein may be made without limitation as to number, provided however, that it is not distributed for the purpose of private gain and it is appropriately credited to the Federal Reserve Bank of San Francisco' (row sff_policy of rbc_facts). The snapshot keeps five columns of 1954-2019 for the book's calculations and figure; the book credits the bank and Fernald.",
+ "used_in": [
+  53
+ ],
+ "fetch": "data/fetch/rbc53.py",
+ "citation": "fernald2014",
+ "vintage": "Produced on November 06, 2026 8:45 AM",
+ "revision": "DATA AND ESTIMATES ARE SUBJECT TO REVISION",
+ "definitions": {
+  "dtfp": "= dY - alpha *dk - (1-alpha)*(dhours+dLQ), i.e., output growth less the contribution of capital and labor",
+  "dtfp_util": "dtfp_util Utilization-adjusted TFP = dtfp - dutil"
+ },
+ "notes": "The workbook's sheet 'readme' gives the vintage, warns that the data and estimates are subject to revision, and defines the columns (checked by data/fetch/rbc53.py). The chapter's correlations use the 264 quarters of 1954:Q1-2019:Q4; the changes over 2008:Q1-2009:Q2 are the sums of the six quarterly rates divided by 4 (log points). The chapter also takes the business sector's hours and output per hour from here (the BLS site refused the requests): the cumulated sums of dhours and of dY - dhours, divided by 400, are their logs up to a constant.",
+ "documents": {
+  "fernaldtfp_53": {
+   "url": "https://www.frbsf.org/wp-content/uploads/quarterly_tfp.xlsx",
+   "format": "xlsx",
+   "sha256": "cbb98c4416190b177f55c36cd06d0241d64ad4377044a1a87c79da49b9c1204c",
+   "version": "the workbook quarterly_tfp.xlsx, produced on November 06, 2026",
+   "retrieved": "2026-12-14"
+  }
+ }
+}

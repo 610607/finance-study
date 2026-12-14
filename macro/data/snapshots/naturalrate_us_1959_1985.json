@@ -7,7 +7,8 @@
   "license": "A work of the United States government, in the public domain (17 U.S.C. § 105).",
   "used_in": [
     44,
-    49
+    49,
+    53
   ],
   "fetch": "data/fetch/naturalrate44.py",
   "notes": "Read from the -layout text of the two one-page PDFs (the default text run scatters the columns); B-62 prints decimals below one with a leading point ('.7') and its minus sign as U+2212. Chapter 44 uses the year-to-year change (the change of the annual averages) in its text and Figure naturalrate_us (Table tab:naturalrate-seven is Friedman's own table, not this series); Chapter 38 used the CPI for urban wage earners and clerical workers to 1969 (ERP 1971), whose change in 1969 is about 5.4 per cent against 5.5 here. The rows b40_* and b62_* of naturalrate_facts quote the lines of the years the text names.",

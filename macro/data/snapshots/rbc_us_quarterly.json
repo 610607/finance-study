@@ -1,0 +1,32 @@
+{
+ "title": "US quarterly national accounts for the business cycle facts of Chapter 53, 1954Q1-2019Q4: real GDP, real personal consumption expenditures and the quantity indexes of its three parts, real gross private domestic investment",
+ "source": "U.S. Bureau of Economic Analysis, National Income and Product Accounts (tables 1.1.6 and 2.3.3), the bulk files of the NIPA release",
+ "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+ "series": "date (the first day of the quarter); A191RX: real gross domestic product, millions of chained 2017 dollars, seasonally adjusted annual rate (table 1.1.6, line 1); DPCERX: real personal consumption expenditures, millions of chained 2017 dollars, seasonally adjusted annual rate (table 1.1.6, line 2); DNDGRA: real personal consumption expenditures, nondurable goods, Fisher quantity index, 2017 = 100, seasonally adjusted (table 2.3.3, line 8); DSERRA: real personal consumption expenditures, services, Fisher quantity index, 2017 = 100, seasonally adjusted (table 2.3.3, line 13); DDURRA: real personal consumption expenditures, durable goods, Fisher quantity index, 2017 = 100, seasonally adjusted (table 2.3.3, line 3); A006RX: real gross private domestic investment, millions of chained 2017 dollars, seasonally adjusted annual rate (table 1.1.6, line 7)",
+ "retrieved": "2026-12-14",
+ "license": "Public domain: 'Unless stated otherwise, the information posted on the BEA web site is in the public domain and may be used or reproduced without specific permission.' BEA asks for the credit line 'Source: U.S. Bureau of Economic Analysis' (row bea_pd of rbc_facts).",
+ "used_in": [
+  53
+ ],
+ "fetch": "data/fetch/rbc53.py",
+ "citation": "bea53",
+ "notes": "The values are copied from NipaDataQ.txt without its thousands separators; data/fetch/rbc53.py checks that SeriesRegister.txt still gives each code the label, the metric and the table line above. The chapter takes natural logs and removes the trend with statsmodels' hpfilter (lamb = 1600), over 1954Q1-2019Q4 and, for the comparisons, over 1954Q1-1991Q2 and 1984Q1-2019Q4 separately; standard deviations with ddof = 0. The quantity indexes of the parts of consumption stand in for chained dollars. Hours and output per hour are not here: the BLS site refused the requests, and the chapter takes the business sector's hours and output from Fernald's series (rbc_tfp), cumulating the quarterly rates into logs. The series are revised; the file hashes record the copies used.",
+ "documents": {
+  "beaq_53": {
+   "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+   "format": "csv",
+   "sha256": "56e46669144568702da248a9eb8894d889c1b00c81ce351fb05739351baf63dd",
+   "version": "the BEA's bulk file of quarterly NIPA values (NipaDataQ.txt)",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  },
+  "bearg_53": {
+   "url": "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",
+   "format": "csv",
+   "sha256": "ca115f99e36952117ab91fdecc1b1a602296d6d70ee05ab5efec0a76d093c0d0",
+   "version": "the BEA's register of the NIPA series (SeriesRegister.txt)",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  }
+ }
+}
