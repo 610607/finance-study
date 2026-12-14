@@ -81,3 +81,29 @@ Notes for the later chapters of Part 8:
   ECB's papers print the authors' e-mail addresses on their first pages: no row may quote them.
 - Display equations in the main text count toward sentence length in `tools/readability.py`: keep the words around a
   display short, or move a gloss into its own sentence.
+
+## 第 55 章 `ch:consensus` 新共识：三方程模型、泰勒规则与通胀目标制 (`zh/ch55_consensus.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch55_research.md`. One model (Clarida, Galí and Gertler's
+(2.1)–(2.4) with a Taylor-type rule, solved with linearsolve; Woodford's determinacy condition checked on the
+eigenvalues) and one recomputation on today's data (Taylor's rule with the BEA's GDP and deflator and the H.15 federal
+funds rate). The institutions: Hammond's handbook (2012), the Bank of England in 1997 and the Act of 1998, the FOMC's
+statement of 2012, Chile through Pérez Caldentey. Hands Chapter 56 its question (“技术进步从哪里来？”). This was the
+last chapter before the author's stop point (2026-12-14: “到55章结束就停”).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 66 (the zero bound; making up past shortfalls),
+Ch 74 (why the 2021–2023 inflation was misjudged as temporary), Ch 78 (looking through frequent supply shocks), Ch 70
+(a falling $r^{*}$), Ch 64 and 65 (credit frictions), Ch 56 (where technology comes from).
+
+Notes for the later chapters:
+- A recomputation of a published rule on today's data can disagree with the author's verdict (Taylor's “fits
+  remarkably well” against a 2.2% trend that today's GDP outgrew). Say both, mark the book's numbers 本书的计算, and give
+  the data vintage the author used (Orphanides: January 1993) when the book cannot get it.
+- Where linearsolve exits (no unique stable solution) it returns nothing; counting the generalized eigenvalues of its
+  own matrices `a` and `b` with SciPy is the documented way to show which side of a determinacy boundary a parameter
+  lies (see `checks/check_ch55.py`, `outside()`).
+- Documents whose fonts are shifted (Clarida, Galí and Gertler; Goodfriend and King) or whose text layer drops the
+  ligatures (also Orphanides) are checked as format `image` with the comparison of `data/fetch/consensus55.py`
+  (`unlig`); an unnumbered title page is `title page (PDF p. 1)` in the juan column.
+- Hammond's handbook is the source for the inflation-targeting countries and dates until 2012; later chapters that
+  need later dates must find another source (the BIS and RBNZ pages refused).

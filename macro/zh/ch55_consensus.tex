@@ -1,4 +1,5 @@
-% 第 55 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 55 章”，写法见 docs/STYLE.md。
+% 第 55 章。数字与模型：checks/check_ch55.py；图：figsrc/fig_ch55.py。
+% 史料：consensus_facts（取数脚本 data/fetch/consensus55.py）；美国的季度数据 consensus_us 与各国的通胀 consensus_wdi 由同一个脚本生成；泰勒、萨金特、华莱士、维克塞尔、沃尔克与弗里德曼的生卒年用前面各章的记录。
 \chapter{新共识：三方程模型、泰勒规则与通胀目标制}\label{ch:consensus}
 
 \begin{chapterguide}
@@ -6,10 +7,332 @@
 \begin{guidegoals}
 \item 推导三方程新凯恩斯模型（动态 IS、菲利普斯曲线、利率规则）并求解；
 \item 说明泰勒规则（1993）与“泰勒原则”的含义；
-\item 描述新西兰 1990 年以来通胀目标制的扩散与制度设计；
+\item 描述通胀目标制从 1989 年的新西兰开始的扩散与制度设计；
 \item 用模型分析需求冲击与供给冲击下的政策取舍。
 \end{guidegoals}
 \guideprereq{\chref{ch:newkeynesian}\enspace\nameref{ch:newkeynesian}；\chref{ch:credibility}\enspace\nameref{ch:credibility}}
 \end{chapterguide}
 
-\chapterstub
+1997 年 5 月 6 日，英国新任财政大臣布朗（Gordon Brown，1951 年生）宣布了货币政策的新框架，这是他上任后第四天\cite{loc55,boeqb1997}。从此由英格兰银行设定短期利率，去实现一个通胀目标；目标由政府定，在每年的预算报告里确认\cite{boeqb1997}。照旧金山联邦储备银行的 Spiegel 的记述，布朗称之为英格兰银行 1694 年成立以来最激进的内部改革\cite{spiegel1997}。
+% 据: loc_brown, loc_brown_head, qb_6may, qb_resp, qb_budget, qb_budget2, sp_date, sp_radical
+
+6 月 12 日，布朗给英格兰银行定下目标：零售物价指数不含按揭利息部分（RPIX）的通胀为 2.5\%\cite{boeqb1997}。通胀偏离目标超过 1 个百分点，行长就要给财政大臣写公开信，说明通胀为什么偏离、要偏离多久、采取了什么行动\cite{boeqb1997}。利率由新设的货币政策委员会投票决定，会议纪要在六周以内公布\cite{boeqb1997}。
+% 据: qb_12june, qb_letter, qb_mpc, qb_minutes
+
+债券市场当即有了反应。Spiegel 用普通国债与指数挂钩国债的利差估计通胀预期\cite{spiegel1997}。2016 年到期的那一对国债，隐含的平均通胀从 5 月 2 日的 3.85\% 降到 5 月 6 日的 3.51\%\cite{spiegel1997}。他说，相对于事前的估计期，这是 10 个标准差的变动\cite{spiegel1997}。
+% 据: sp_method, sp_2016, sp_tensd
+
+一个数字目标，一个独立设定利率的委员会，公开的预测与纪要，这套做法在 1990 年代传遍许多国家（本书的概括）。它背后是宏观经济学里的一个新共识：用一个三方程的模型讨论货币政策，用一条利率规则描述中央银行该怎样行事（本书的概括）。\chref{ch:newkeynesian}的结尾问，货币政策既然能稳定经济，它该按什么规则行事。这里从那一章的菲利普斯曲线出发，加上需求与利率规则，看一条规则怎样同时稳住通胀与产出。
+
+\section{当时的世界}\label{sec:consensus-world}
+
+英格兰银行的 Hammond 编过一本通胀目标制的手册，在 2012 年 2 月版里列出各国的制度\cite{hammond2012}。按手册的记录，第一个采用通胀目标制的是新西兰，时间是 1989 年 12 月\cite{hammond2012}。\chref{ch:credibility}讲过新西兰的《政策目标协议》。加拿大在 1991 年 2 月采用，英国在 1992 年 10 月\cite{hammond2012}。瑞典 1993 年 1 月宣布通胀目标，1995 年起实行\cite{hammond2012}。\chref{ch:alternatives}里瑞典 1931 年的物价水平目标，到这时换成了通胀目标（本书的对照）。
+% 据: ha_handbook, ha_first, ha_nz, ha_canada, ha_uk, ha_sweden
+
+到 2012 年初，约有 27 家中央银行算是完全的通胀目标制，其中 9 个是工业化国家，18 个是发展中与新兴市场国家\cite{hammond2012}。最近采用的是 2009 年的塞尔维亚\cite{hammond2012}。退出的只有芬兰、西班牙与斯洛伐克，都是在加入欧元的时候\cite{hammond2012}。这份名单里没有美国、欧元区与瑞士（本书的核对）。Hammond 在脚注里说，欧洲中央银行把物价稳定定义为“低于但接近”2\% 的通胀\cite{hammond2012}。
+% 据: ha_27, ha_nine, ha_serbia, ha_exit, ha_table, ha_ecb
+
+Hammond 说，许多中央银行采用通胀目标制，是对别的货币政策体制失败的务实反应，而不是出于新的经济思想\cite{hammond2012}。布雷顿森林的固定汇率体系崩溃，又遇上高通胀，各国开始找新的锚，主要是货币供给\cite{hammond2012}。\chref{ch:monetarism}讲过货币目标的兴衰。Hammond 说，货币目标在许多国家失败，是因为货币需求函数不稳定，这多半来自放松管制与金融创新\cite{hammond2012}。Hammond 还引了加拿大银行一位前行长的名言：不是我们抛弃了货币总量，是货币总量抛弃了我们\cite{hammond2012}。1980 年代中期货币目标失败，1990 年代初固定汇率的钉住又接连崩溃，接着兴起的是浮动汇率下的通胀目标制\cite{hammond2012}。
+% 据: ha_pragmatic, ha_bretton, ha_moneyfail, ha_crow, ha_emergence
+
+英国的通胀目标生于一场汇率危机。照 Mishkin 与 Posen 的叙述，1992 年 10 月 8 日，财政大臣在保守党年会上宣布了通胀目标\cite{mp1997}。三周以前，英镑刚刚退出欧洲汇率机制\cite{mp1997}。目标是每年 1\% 到 4\%，宣布时没有说明怎样监测、怎样实现\cite{mp1997}。又过了三周，财政大臣“邀请”英格兰银行行长每季发表一份《通胀报告》，行长接受了\cite{mp1997}。英格兰银行这时还没有独立，它要为目标负责，却不完全掌握利率的决定\cite{mp1997}。1997 年的改革补上的正是这一块（本书的解读）。
+% 据: mp_oct8, mp_erm, mp_range, mp_invite, mp_accepted, mp_lacked
+
+理论在同一时期汇合。Goodfriend 与 King 在 1997 年的《NBER 宏观经济学年刊》上说，宏观经济学正走向一个“新新古典综合”\cite{gk1997}。他们说，它像 1960 年代的综合一样，把古典的思想与凯恩斯的思想熔在一起\cite{gk1997}。他们说，新综合给一种积极的货币政策找到了理由，这种政策就是一套简单的通胀目标\cite{gk1997}。两年以后，Clarida、Galí 与 Gertler 在《经济文献杂志》上发表《货币政策的科学：一个新凯恩斯的视角》\cite{cgg1999}。他们说，这个框架有传统 IS—LM 模型的许多经验吸引力，又建立在动态一般均衡理论上\cite{cgg1999}。价格完全灵活的极限情形下，它的周期动态像一个实际经济周期模型，货币政策只影响名义变量\cite{cgg1999}。\chref{ch:rbc}的模型就是这个极限。
+% 据: gk_nber, cr_gk1997, gk_synth, gk_activist, cgg_title, cgg_jel, cr_cgg1999, cgg_dsge, cgg_islm, cgg_rbc
+
+\section{泰勒规则}\label{sec:consensus-taylor}
+
+泰勒（John B. Taylor，1946 年生）1993 年在《卡内基—罗切斯特公共政策会议文集》第 39 卷发表《实践中的相机抉择与政策规则》\cite{loc54,taylor1993}。他先介绍 Bryant、Hooper 与 Mann 主编的比较：九个多国计量模型，七个是估计出来的理性预期模型\cite{taylor1993}。比较的规则都是利率规则\cite{taylor1993}。模型之间差别很大，没有哪一条规则、哪一组参数得到公认，可有一点共识：盯住汇率或货币供给的规则，表现不如直接盯住价格水平与实际产出的规则\cite{taylor1993}。他说，利率该变多少仍不确定，可函数的形式正在形成共识，这很有希望\cite{taylor1993}。
+% 据: loc_taylor, t93_title, cr_taylor1993, t93_nine, t93_interest, t93_differ, t93_consensus, t93_form
+
+他写下一条有代表性的规则，即他的式 (1)\cite{taylor1993}。本书把他的 $r$ 记作 $i$、$p$ 记作 $\pi$（星号留给中性利率），照录如下：
+\[
+i=\pi+0.5\,y+0.5\,(\pi-2)+2 .
+\]
+$i$ 是联邦基金利率，$\pi$ 是过去四个季度的通胀，$y$ 是实际 GDP 对目标的百分比偏离\cite{taylor1993}。目标是趋势的实际 GDP，1984 年第 1 季到 1992 年第 3 季每年增长 2.2\%\cite{taylor1993}。式里的两个 2 分别是通胀目标与均衡实际利率。记作 $\bar\pi$ 与 $r^{*}$，规则就是
+\begin{keyeq}
+i_t=r^{*}+\pi_t+0.5\,(\pi_t-\bar\pi)+0.5\,y_t ,\qquad r^{*}=\bar\pi=2 .\label{eq:consensus-taylor}
+\end{keyeq}
+% 据: t93_eq1, t93_defs, t93_trend
+
+通胀与产出都在目标上时，联邦基金利率是 4\%，按实际利率算是 2\%\cite{taylor1993}。泰勒说，右边用过去四个季度的通胀，是把规则写成“实际”的形式，用滞后的通胀代替预期通胀\cite{taylor1993}。他还说，2\% 的“均衡”实际利率接近假定的 2.2\% 的稳态增长率\cite{taylor1993}。通胀每高 1 个百分点，名义利率提高 1.5 个百分点，实际利率提高 0.5 个百分点（本书的推导）。\chref{ch:wicksell}里维克塞尔的规则只看物价，这条规则还看产出缺口（本书的对照）。
+% 据: t93_target, t93_feature, t93_real, t93_equil
+
+泰勒说，也许令人惊讶的是，这条规则与过去几年的实际政策吻合得出奇地好\cite{taylor1993}。他的图 1 画出 1987—1992 年的联邦基金利率与规则给出的路径\cite{taylor1993}。他说，1987 年有一次明显的偏离，那时美联储为应对股市崩盘而放松\cite{taylor1993}。在这个意义上，他说，美联储的政策就好像在遵循一条与研究所主张的相仿的规则\cite{taylor1993}。Clarida、Galí 与 Gertler 后来指出，这组参数是泰勒凭非正式的判断挑出来的\cite{cgg1999}。
+% 据: t93_fit, t93_fig1, t93_easing, cgg_taylor, cgg_params, cgg_judgement
+
+本书用今天的数据重算（本书的计算）。实际 GDP 与 GDP 平减指数取经济分析局的季度数据，联邦基金利率取联邦储备委员会 H.15 的月平均，再按季平均\cite{bea53,h15data}。泰勒只给了趋势的增长率，本书让 1984 年第 1 季到 1992 年第 3 季的缺口平均为零（本书的设定）。按今天的数据，这段时间实际 GDP 每年平均增长 3.1\%，比 2.2\% 快（本书的计算）。沿 2.2\% 的趋势，1992 年第 3 季的缺口成了正的 2.0\%（本书的计算）。规则因此给出 5.1\%，实际的联邦基金利率只有 3.3\%（本书的计算）。
+% 据: t93_trend
+
+改用同一段时间拟合的趋势，每年 3.0\%，规则的起落就与实际一致：1987—1992 年各季的相关系数是 0.94，沿 2.2\% 的趋势只有 0.77（本书的计算）。可这条规则平均比实际低 0.9 个百分点（本书的计算）。图~\ref{fig:cons_taylor}画出这两条规则。1987 年的四个季度里，联邦基金利率都高于按拟合趋势算的规则，看不出泰勒说的股灾后的放松（本书的核对）。联邦储备委员会的 Orphanides 后来重建这条规则，用的是泰勒最初报告时、1993 年 1 月可得的国民账户数据\cite{orphanides1998}。此后 GDP 又修订过多次（本书的解读）。数据一变，规则的建议也变，这是\secref{sec:consensus-debate}的一个题目。
+% 据: or_vintage
+
+\fig{cons_taylor}{联邦基金利率与泰勒规则（1987 年第 1 季—1992 年第 3 季，\%）。规则按泰勒的式 (1)：通胀取 GDP 平减指数的四季涨幅；缺口对两种趋势计算，一种每年增长 2.2\%（泰勒的值，本书让 1984 年第 1 季—1992 年第 3 季的缺口平均为零），一种是同期拟合的对数线性趋势。本书用今天的数据计算\cite{taylor1993,bea53,h15data}。}{fig:cons_taylor}
+
+\begin{example}{1992 年第 3 季的泰勒规则}\label{ex:consensus-taylor}
+按今天的数据，1992 年第 3 季的 GDP 平减指数比一年前高 2.07\%；对拟合的趋势，缺口是 $-1.44$\%（本书的计算）\cite{bea53}。代入式~\eqref{eq:consensus-taylor}：
+\[
+i=2+2.07+0.5\times(2.07-2)+0.5\times(-1.44)=3.39 .
+\]
+这一季联邦基金利率的平均是 3.26\%，两者只差 0.13 个百分点（本书的计算）\cite{h15data}。对 2.2\% 的趋势，缺口是 $+2.00$\%，规则就成了 5.10\%，比实际高 1.84 个百分点（本书的计算）。同一条规则，只因为趋势不同，建议就差了 1.7 个百分点。
+\end{example}
+
+\begin{pitfall}[泰勒规则就是让中央银行照公式定利率]
+泰勒本人不这样看。他说，在他看来政策规则不必是一个机械的公式；决策者懂得规则背后的工具如何回应，也明白操作规则需要判断，没法交给计算机\cite{taylor1993}。照这个宽的定义，盯住名义收入的规则也算规则，纯粹的相机抉择则不算\cite{taylor1993}。纯粹的相机抉择是每一期从头决定工具的设定，不打算遵循一个大体明确的应变计划\cite{taylor1993}。1990 年的《总统经济报告》不说“政策规则”，改说“系统的政策”\cite{taylor1993}。式~\eqref{eq:consensus-taylor}是这种系统政策的一个代表，不是操作手册（本书的解读）。
+\end{pitfall}
+% 据: t93_notmech, t93_include, t93_scratch, t93_systematic, t93_replaced
+
+\section{三方程模型}\label{sec:consensus-model}
+
+Clarida、Galí 与 Gertler 的基准模型由两个方程组成：一条 IS 曲线，产出缺口与实际利率反向变动；一条菲利普斯曲线，通胀与产出缺口同向变动\cite{cgg1999}。各变量都是对长期水平的偏离，通胀是价格水平从上一期到本期的百分比变化，利率是名义利率\cite{cgg1999}。他们的式 (2.1)—(2.4) 照录如下，本书把产出缺口记作 $y$（他们记作 $x$），利率的系数记作 $\sigma$，缺口的系数记作 $\phi$，两个扰动记作 $d$ 与 $\varepsilon$：
+\begin{align}
+y_t&=-\sigma\,[\,i_t-\E_t\pi_{t+1}\,]+\E_t y_{t+1}+d_t , \label{eq:consensus-is}\\
+\pi_t&=\phi\,y_t+\beta\,\E_t\pi_{t+1}+\varepsilon_t , \label{eq:consensus-pc}\\
+d_t&=\rho_d\,d_{t-1}+\hat d_t ,\qquad \varepsilon_t=\rho_\varepsilon\,\varepsilon_{t-1}+\hat\varepsilon_t .\notag
+\end{align}
+$\rho_d$ 与 $\rho_\varepsilon$ 在 0 与 1 之间，$\hat d_t$ 与 $\hat\varepsilon_t$ 是均值为零的独立同分布随机变量\cite{cgg1999}。
+% 据: cgg_two, cgg_dev, cgg_dev2, cgg_eqs, cgg_iid
+
+式~\eqref{eq:consensus-is}由家庭储蓄决策的消费欧拉方程对数线性化而来\cite{cgg1999}。它与传统的 IS 曲线不同，主要在于本期产出既取决于利率，也取决于预期的未来产出\cite{cgg1999}。人们想平滑消费，预期下期消费多，今天就想多消费，本期的需求随之上升\cite{cgg1999}。实际利率的负效应来自消费的跨期替代，$\sigma$ 就是跨期替代弹性\cite{cgg1999}。$d_t$ 使 IS 曲线移动，可以看作需求冲击\cite{cgg1999}。把方程向前迭代，产出缺口取决于实际利率与需求冲击的整条预期路径，央行将来的行动与今天的行动一样影响需求\cite{cgg1999}。
+% 据: cgg_euler, cgg_euler2, cgg_future, cgg_smooth, cgg_ies, cgg_ies2, cgg_demand, cgg_iterate, cgg_iterate2
+
+式~\eqref{eq:consensus-pc}就是\chref{ch:newkeynesian}的式~\eqref{eq:nk-nkpc}加上一个扰动（本书的对照）。他们说，与传统的菲利普斯曲线不同，这里没有任意的惯性或对过去的依赖，通胀完全取决于当前与预期的未来经济状况\cite{cgg1999}。$\varepsilon_t$ 他们称为成本推动冲击，代表别的一切可能影响预期边际成本的因素\cite{cgg1999}。有了它，模型里的通胀就可以不随超额需求而变动，他们说数据里看来有这样的变动\cite{cgg1999}。\chref{ch:oil}的式~\eqref{eq:oil-curve}里也有一个 $\varepsilon_t$，那里的预期是适应性的（本书的对照）。
+% 据: cgg_noinertia, cgg_costpush, cgg_costpush2, cgg_independent
+
+第三个方程是政策。他们把名义利率作为货币政策的工具，而不用货币总量，这样就不必写出货币市场\cite{cgg1999}。\chref{ch:ratex}用的是货币供给的规则，这里换成利率规则（本书的对照）。本书取泰勒式的规则 $i_t=\gamma_\pi\pi_t+\gamma_y y_t$，各项都是对长期水平的偏离（本书的设定）。一期是一个季度，$\pi_t$ 与 $i_t$ 都是季度的变化率，泰勒的系数换算过来是 $\gamma_\pi=1.5$，$\gamma_y=0.5/4=0.125$（本书的换算）。
+% 据: cgg_instrument, cgg_nomoney
+
+参数沿用\chref{ch:newkeynesian}：$\beta=0.99$，$\phi$ 取\exref{ex:nk-calvo}里欧元区 $h=0.3$ 的值 0.075\cite{king2000}。$\sigma$ 取 1，两个冲击的持续性都取 0.5，即每季减半（本书的设定）。模型用 linearsolve（3.6.3 版）求解，与上一章相同\cite{linearsolve}。表~\ref{tab:consensus-irf}与图~\ref{fig:cons_irf}给出结果，通胀与利率都换算成年率（本书的计算）。
+
+需求冲击使第 1 季的 $d$ 高出 1，即产出的 1\%（本书的设定）。产出当季高 1.3\%，通胀高 0.8 个百分点（本书的计算）。规则把名义利率提高 1.8 个百分点，实际利率提高 1.4 个百分点（本书的计算）。此后各项每季减半。产出与通胀同向变动，规则压一头就是压两头，两个目标没有冲突（本书的解读）。
+
+成本冲击使第 1 季的 $\varepsilon$ 高出 0.25，按年率是 1 个百分点（本书的设定）。通胀高 1.6 个百分点，产出却低 0.6\%，名义利率提高 2.1 个百分点（本书的计算）。通胀与产出反向变动，规则提高实际利率去压通胀，产出就降得更多，这是一个取舍（本书的解读）。冲击过去以后，价格水平停在比原来高 0.8\% 的地方，规则不把它拉回来（本书的计算）。
+
+\begin{table}[htbp]
+\caption{三方程模型里冲击当季的反应（产出缺口为 \%，通胀为年率的百分点）}\label{tab:consensus-irf}
+\begin{tabularx}{\linewidth}{@{}l Y Y Y Y@{}}
+\toprule
+规则 & \multicolumn{2}{c}{需求冲击（$d$ 高 1）} & \multicolumn{2}{c}{成本冲击（年率 1 个百分点）} \\
+ & 产出 & 通胀 & 产出 & 通胀 \\\midrule
+泰勒：$\gamma_\pi=1.5$，$\gamma_y=0.125$ & 1.29 & 0.77 & $-0.64$ & 1.60 \\
+$\gamma_\pi=3$ & 1.00 & 0.60 & $-1.24$ & 1.24 \\
+$\gamma_\pi=10$ & 0.49 & 0.29 & $-2.31$ & 0.61 \\
+$\gamma_y=0.25$ & 1.11 & 0.66 & $-0.55$ & 1.65 \\
+\bottomrule
+\end{tabularx}
+\datasource{按 Clarida、Galí 与 Gertler 的式 (2.1)—(2.4)，加上利率规则 $i_t=\gamma_\pi\pi_t+\gamma_y y_t$。一期一个季度，$\beta=0.99$，$\phi=0.075$，$\sigma=1$，$\rho_d=\rho_\varepsilon=0.5$；未注明的系数同泰勒。本书用 linearsolve 计算\cite{cgg1999,linearsolve}。}
+\end{table}
+
+表里还有两个方向。对通胀回应得更强，需求冲击下产出与通胀都更稳，成本冲击下通胀更稳，产出却更不稳（本书的计算）。对缺口回应得更强，需求冲击下两者也都更稳，成本冲击下却是产出更稳，通胀更不稳（本书的计算）。
+
+\begin{compare}{需求冲击与成本冲击}{需求冲击 $d$}{成本冲击 $\varepsilon$}
+\cmprow{产出缺口}{上升（本书的计算）}{下降（本书的计算）}
+\cmprow{通胀}{上升（本书的计算）}{上升（本书的计算）}
+\cmprow{实际利率}{上升（本书的计算）}{上升（本书的计算）}
+\cmprow{对通胀回应更强}{产出与通胀都更稳（本书的计算）}{通胀更稳，产出更不稳（本书的计算）}
+\cmprow{冲击过后的价格水平}{高 0.38\%（本书的计算）}{高 0.80\%（本书的计算）}
+\cmpsum{需求冲击下稳通胀就是稳产出；成本冲击下两者要取舍，规则的系数决定各担多少（本书的概括）。}
+\end{compare}
+
+\begin{deeper}[冲击的解]
+猜产出与通胀都与冲击成比例，$y_t=a\,d_t$，$\pi_t=b\,d_t$，于是 $\E_t y_{t+1}=\rho a\,d_t$，$\E_t\pi_{t+1}=\rho b\,d_t$。代入式~\eqref{eq:consensus-pc}，$b=\phi a/(1-\beta\rho)$；再与规则一起代入式~\eqref{eq:consensus-is}，得到
+\[
+a=\frac{1}{1-\rho+\sigma\gamma_y+\sigma(\gamma_\pi-\rho)\,\phi/(1-\beta\rho)} .
+\]
+成本冲击照样做，通胀与产出是
+\[
+\pi_t=\frac{\varepsilon_t}{1-\beta\rho+\phi\sigma(\gamma_\pi-\rho)/(1-\rho+\sigma\gamma_y)} ,\qquad
+y_t=-\frac{\sigma(\gamma_\pi-\rho)}{1-\rho+\sigma\gamma_y}\,\pi_t .
+\]
+（本书的推导）按上面的参数，$a=1.293$，成本冲击下 $\pi_t=1.6\,\varepsilon_t$，$y_t=-2.56\,\varepsilon_t$，与 linearsolve 的结果相同（本书的核对）。$\gamma_\pi$ 越大，$a$ 越小；成本冲击下的通胀越小，产出的降幅越大（本书的推导）。
+\end{deeper}
+
+\fig{cons_irf}{三方程模型里两种冲击的路径（按季度）。(a) 需求冲击，第 1 季 $d$ 高 1；(b) 成本冲击，第 1 季 $\varepsilon$ 按年率高 1 个百分点。产出缺口为 \%，通胀与名义利率为年率的百分点。规则取泰勒的系数，其余参数见表~\ref{tab:consensus-irf}。本书用 linearsolve 计算\cite{cgg1999,linearsolve}。}{fig:cons_irf}
+
+\begin{case}{美国 · 1990 · 油价冲击}
+泰勒在同一篇论文里分析过一次成本冲击\cite{taylor1993}。1990 年 8 月 2 日伊拉克入侵科威特，两国原来每天产油 430 万桶，沙特的供应也受到威胁\cite{taylor1993}。油价从 7 月底每桶 21 美元涨到 8 月 6 日的 28 美元，10 月中旬达到 46 美元的高点；月平均价从 7 月的 17 美元涨到 10 月的 36 美元\cite{taylor1993}。经济顾问委员会发表的共识估计是：油价暂时上涨 50\%、为期一年，会使价格水平（GDP 平减指数）暂时上升约 1\%，较晚一些，实际产出下降大致同样多\cite{taylor1993}。
+% 据: t93_kuwait, t93_43, t93_oil, t93_cea, t93_cea2
+
+照字面理解式 (1)，利率目标该比原来高，因为短期内价格水平升得比产出降得多\cite{taylor1993}。可价格的上升若是暂时的，很快就会消失，加息就不合适\cite{taylor1993}。当时的分析认为它是暂时的，石油期货帮了忙：现货价到 10 月中旬翻了一番，1991 年 12 月交割的期货只涨了约 4 美元，现货涨了 25 美元\cite{taylor1993}。泰勒的结论是，尽管照式 (1) 的字面应当加息，为抵消油价造成的物价上升而加息并不合适；可物价上升时不调利率，就要偏离规则\cite{taylor1993}。
+% 据: t93_literal, t93_temp, t93_futures, t93_despite
+
+他说，多数国家都不认为油价上涨需要短期改变货币政策；这个立场最好理解为，利率应当沿着没有油价冲击时会走的路径走\cite{taylor1993}。大家也普遍认为，1980 年代积累起来的可信度应当保住\cite{taylor1993}。换成本章的模型，式~\eqref{eq:consensus-taylor}看的是本期通胀，冲击一来就加息；泰勒说的是只回应冲击以外的那部分通胀（本书的解读）。\chref{ch:oil}的式~\eqref{eq:oil-choice}算的是 1970 年代的账，那时预期是适应性的，迁就的通胀会留下来（本书的对照）。
+% 据: t93_most, t93_without, t93_cred
+\end{case}
+
+\section{泰勒原则}\label{sec:consensus-principle}
+
+利率规则曾被认为站不住。萨金特（Thomas J. Sargent，1943 年生）与华莱士（Neil Wallace，1939 年生）1975 年有一个著名的批评\cite{loc48,woodford2001}。Woodford 2001 年回顾说，按这个批评，利率规则会使理性预期均衡的价格水平不确定\cite{woodford2001}。他说，McCallum 1981 年指出，他们假定的是名义利率沿一条外生的路径走，利率若回应价格水平之类的内生变量，均衡就可以是确定的\cite{woodford2001}。Woodford 说，在许多简单的最优化模型里，泰勒规则让利率随近期的通胀与缺口而变，这种回馈足以使均衡确定\cite{woodford2001}。
+% 据: loc_sargent, wd_date, cr_woodford2001, wd_sw, wd_mccallum, wd_feedback
+
+他用的模型就是上一节的两个方程，规则照他的记号写成 $i_t=i^{*}_t+\phi_\pi(\pi_t-\pi^{*})+\phi_y(y_t-y^{n}_t-x^{*})$\cite{woodford2001}。他说，两个系数都不为负时，均衡唯一的充要条件是他的式 (2.5)\cite{woodford2001}。本书把他的 $\phi_\pi$、$\phi_y$ 记作 $\gamma_\pi$、$\gamma_y$，菲利普斯曲线的斜率 $\kappa$ 记作 $\phi$：
+\begin{keyeq}
+\gamma_\pi+\frac{1-\beta}{\phi}\,\gamma_y>1 .\label{eq:consensus-principle}
+\end{keyeq}
+% 据: wd_rule, wd_unique, wd_25
+
+Woodford 给这个条件一个简单的解释。规则若满足\textbf{泰勒原则}（Taylor principle），通胀持续上升 $k$ 个百分点时，名义利率最终提高得多于 $k$ 个百分点\cite{woodford2001}。在这个模型里，通胀每永久地高 1 个百分点，长期的平均缺口高 $(1-\beta)/\kappa$ 个百分点；规则满足泰勒原则，当且仅当系数满足式 (2.5)\cite{woodford2001}。泰勒的系数 $\phi_\pi=1.5$、$\phi_y=0.5$ 不论 $\beta$ 与 $\kappa$ 是多少都满足它\cite{woodford2001}。\chref{ch:prices}说过，名义利率的调整要大于通胀的变化，实际利率才朝正确的方向走。式~\eqref{eq:consensus-principle}把这句话写成了条件（本书的对照）。
+% 据: wd_def, wd_gap, wd_classic
+
+本书用 linearsolve 核对了这个界限。按上一节的参数，式~\eqref{eq:consensus-principle}要求 $\gamma_\pi$ 大于 0.9833（本书的计算）。$\gamma_\pi=0.983$ 时，模的大小不小于 1 的广义特征值只有 2 个，少于 3 个非前定的变量，稳定的解不止一个，linearsolve 拒绝求解（本书的核对）。$\gamma_\pi=0.984$ 时有 3 个，解是唯一的（本书的核对）。解不唯一，就是说只凭预期本身，通胀与产出就可能波动起来（本书的解读）。
+
+这与\chref{ch:wicksell}的累积过程是同一个道理。Woodford 说，反对利率规则的另一个老论点源于维克塞尔（Knut Wicksell，1851—1926）对“累积过程”的描述\cite{loc44,woodford2001}。按这个描述，预期通胀上升，人们感到的实际利率下降，需求受到刺激，通胀更高，预期通胀又更高，形成自我实现的螺旋\cite{woodford2001}。他说，经典的分析暗中假定名义利率沿一条外生的路径走，泰勒规则要求的回馈恰好能抑制这样的螺旋\cite{woodford2001}。Bullard 与 Mitra 研究适应性学习下的稳定，发现式 (2.5) 也是学习收敛到理性预期的充要条件\cite{woodford2001}。
+% 据: wd_wicksell, wd_spiral, wd_exogenous, wd_bullard
+
+Clarida、Galí 与 Gertler 把同一个道理列为他们的结果 3\cite{cgg1999}。他们说，在最优政策下，预期通胀上升时，名义利率要升得足以提高实际利率，最优规则里预期通胀的系数应大于 1\cite{cgg1999}。他们估计了美国的规则：联邦基金利率逐步调向一个目标，目标回应一年后的预期通胀与当期缺口\cite{cgg1999}。表~\ref{tab:consensus-cgg}是他们的表 1。
+% 据: cgg_result3, cgg_estimate, cgg_fn79, cgg_gmm, cgg_periods, cgg_t1
+
+\begin{table}[htbp]
+\caption{美国联邦基金利率规则的估计（括号里是标准误）}\label{tab:consensus-cgg}
+\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+时期 & 通胀的系数 & 缺口的系数 & 平滑的系数 \\\midrule
+沃尔克以前（1960 年第 1 季—1979 年第 2 季） & 0.80（0.09） & 0.52（0.12） & 0.76（0.04） \\
+沃尔克与格林斯潘（1979 年第 3 季—1996 年第 4 季） & 1.96（0.20） & 0.07（0.10） & 0.66（0.03） \\
+\bottomrule
+\end{tabularx}
+\datasource{Clarida、Galí 与 Gertler（1999）的表 1，用广义矩方法估计\cite{cgg1999}。}
+\end{table}
+
+他们说，沃尔克以前的通胀系数明显小于 1，说明那时的政策在迁就预期通胀的上升；1979 年以后的系数明显大于 1\cite{cgg1999}。后一时期是沃尔克（Paul A. Volcker，1927—2019）与格林斯潘（Alan Greenspan，1926—2026）任主席的时期\cite{loc46,loc55,cgg1999}。他们说，这一时期美联储只在缺口有助于预测通胀的范围内回应缺口\cite{cgg1999}。他们还说，1970 年代的多数时候，事后的实际利率是零或负的，1979 年以后转为正\cite{cgg1999}。\chref{ch:credibility}讲的沃尔克反通胀，在这张表里是通胀的系数从 1 以下跳到 1 以上（本书的解读）。
+% 据: cgg_less, cgg_accommodate, cgg_above, loc_volcker, loc_greenspan, loc_greenspan_dates, cgg_gap, cgg_real70s
+
+\section{制度怎样设计}\label{sec:consensus-design}
+
+Hammond 说，通胀目标制是一个框架，不是一套死板的规则\cite{hammond2012}。按他的概括，它有五个要素：物价稳定明确是货币政策的主要目标，公开宣布一个数量的通胀目标，政策依据广泛的信息包括通胀预测，透明，有问责的机制\cite{hammond2012}。Hammond 说，它结合了规则与相机抉择的成分，所以常被称为“受约束的相机抉择”\cite{hammond2012}。
+% 据: ha_framework, ha_elements, ha_constrained
+
+英国 1997 年的设计逐条落实了这几点。1998 年的《英格兰银行法》第 11 条规定，在货币政策方面，英格兰银行的目标是：维持物价稳定；在此前提下，支持政府的经济政策，包括增长与就业的目标\cite{boeact1998}。货币政策委员会有 9 名委员：行长、两名副行长与另外 6 人，每人一票，票数相当时行长再投一票\cite{boeqb1997}。6 人里，2 名由行长与财政大臣商量后任命，负责银行内部的货币政策职能\cite{boeqb1997}。另 4 名由财政大臣任命，是各自领域公认的专家，任期都是三年\cite{boeqb1997}。财政部派一名代表列席，可以参加讨论，没有投票权\cite{boeqb1997}。
+% 据: act_s11, qb_nine, qb_vote, qb_internal, qb_external, qb_treasury
+
+财政大臣仍保留一个后手：极端的经济情况下，若国家利益需要，政府有权在有限的时期内就利率给英格兰银行下指示，这要经议会批准的附属立法\cite{boeqb1997}。纪要写明每位委员怎样投票，少数派要说明为什么反对\cite{boeqb1997}。
+% 据: qb_override, qb_votes
+
+旧目标是“2.5\% 或更低”\cite{boeqb1997}。英国财政部在 6 月 13 日的说明里说，这个说法会被理解成只给政府的愿望定了上限，没有下限，造成了混乱\cite{boeqb1997}。新目标是对称的：英格兰银行要一贯地以 2.5\% 为中点，风险平衡时，两年预测期末通胀高于与低于 2.5\% 的机会应当各半\cite{boeqb1997}。偏离 1 个百分点只是写公开信的触发点，财政大臣说明它不应被看作一个目标区间\cite{boeqb1997}。衡量成败，看的是长期平均离 2.5\% 有多近\cite{boeqb1997}。
+% 据: qb_old, qb_ceiling, qb_mid, qb_even, qb_trigger, qb_success
+
+\begin{compare}{英格兰银行独立以前与以后}{1992 年 10 月—1997 年 5 月}{1997 年 5 月以后}
+\cmprow{谁定目标}{财政大臣\cite{mp1997}}{政府，在每年的预算报告里确认\cite{boeqb1997}}
+\cmprow{目标}{RPIX 每年 1\%—4\%，后来改成 2.5\% 的点目标\cite{mp1997}}{RPIX 2.5\%，偏离 1 个百分点写公开信\cite{boeqb1997}}
+\cmprow{谁定利率}{财政大臣与行长的月度会议，英格兰银行只是顾问\cite{mp1997}}{货币政策委员会投票\cite{boeqb1997}}
+\cmprow{纪要}{1994 年 4 月起公布，滞后从三十年缩短到六周\cite{mp1997}}{六周以内公布，写明每人的投票\cite{boeqb1997}}
+\cmprow{通胀预测}{英格兰银行应邀发表的《通胀报告》\cite{mp1997}}{《通胀报告》成为法定要求\cite{boeqb1997}}
+\cmpsum{目标与预测的公开先有了，利率的决定权后到（本书的概括）。}
+\end{compare}
+% 据: mp_meeting, mp_minutes, mp_rpix, mp_point, mp_advice, qb_statutory
+
+Hammond 比较了 27 个国家的设计\cite{hammond2012}。所有 27 家中央银行都有操作上的独立\cite{hammond2012}。目标多数由政府与中央银行共同决定，有 15 家，9 家由中央银行自己定，挪威、南非与英国 3 家由政府定\cite{hammond2012}。27 家都用消费物价指数，现在也都用总指数，不用核心指数\cite{hammond2012}。目标在 3\% 及以下的 19 个国家，期限大多是中期，即两年或更长，或者写作“任何时候”\cite{hammond2012}。Hammond 说，中期目标能给通胀预期下锚，又明白允许冲击来时短期偏离目标\cite{hammond2012}。
+% 据: ha_compare, ha_operational, ha_15, ha_cpi, ha_19, ha_medium
+
+目标为什么不是零？Hammond 说，理论上，新凯恩斯范式里最优通胀率是零，按弗里德曼（Milton Friedman，1912—2006）的规则还应为负\cite{loc44,hammond2012}。可实践中，所有通胀目标制的中央银行定的都是正数\cite{hammond2012}。Hammond 给的理由大都是实际的。一是测得的通胀往往把实际通胀高估约 0.5 个百分点，二是正的目标降低名义利率碰到零下限的概率，三是通缩的代价很可能大于通胀的代价\cite{hammond2012}。工业化国家的目标都在 1\% 与 3\% 之间\cite{hammond2012}。
+% 据: ha_zero, ha_positive, ha_bias, ha_zlb, ha_deflation, ha_13, loc_friedman
+
+美国走的是另一条路。2012 年 1 月 25 日，联邦公开市场委员会发表关于长期目标与政策策略的声明\cite{fomc2012}。它说，长期的通胀主要由货币政策决定\cite{fomc2012}。它还说，按个人消费支出价格指数的年变化计，2\% 的通胀与联邦储备的法定使命在长期里最为一致\cite{fomc2012}。它说，就业的最高水平主要由非货币因素决定，所以不宜给就业定一个固定的目标\cite{fomc2012}。两个目标不一致时，委员会采取平衡的做法\cite{fomc2012}。这是\chref{ch:prices}留下的一个题目。
+% 据: fomc_date, fomc_mp, fomc_2pct, fomc_employment, fomc_nofixed, fomc_balanced
+
+\begin{compare}{严格与灵活的通胀目标}{严格的通胀目标}{灵活的通胀目标}
+\cmprow{只关心什么}{通胀离目标多远（本书的概括）}{通胀离目标多远，也关心产出缺口；Hammond 说目标可以近似为两者平方的加权和\cite{hammond2012}}
+\cmprow{主张者}{Goodfriend 与 King 主张极端的通胀目标\cite{cgg1999}}{Svensson 与 Ball 主张通胀逐步回到目标\cite{cgg1999}}
+\cmprow{分歧在哪里}{他们的框架里没有成本推动冲击\cite{cgg1999}}{他们的框架里成本推动冲击很重要\cite{cgg1999}}
+\cmprow{在本章的模型里，$\gamma_\pi=100$}{成本冲击下通胀几乎不动，产出降 3.2\%（本书的计算）}{泰勒的系数下通胀高 1.6 个百分点，产出降 0.64\%（本书的计算）}
+\cmprow{需求冲击下}{通胀与产出都几乎不动（本书的计算）}{两者都上升（本书的计算）}
+\cmpsum{分歧只在成本冲击；Hammond 说，确立可信度的时候，稳通胀的权重会大一些\cite{hammond2012}。}
+\end{compare}
+% 据: ha_loss, ha_weights, cgg_result2, cgg_costdiff
+
+\begin{case}{智利 · 1990—1999 · 两个名义锚}
+联合国拉美经委会的 Pérez Caldentey 说，智利 1991 年成为继新西兰（1989）之后世界上第二个、发展中国家里第一个采用通胀目标制的国家\cite{perez2009}。第一个目标区间 1990 年 9 月宣布，1991 年的目标是 15\% 到 20\%\cite{perez2009}。此后中央银行把目标区间平均每年降低 1.5 个百分点，到 1996 年都是区间，以后是点目标\cite{perez2009}。照他转述的 Mishkin 等人的说法，这些目标起初被理解为官方的通胀预测，宣布第一个区间三年以后才成为硬目标\cite{perez2009}。
+% 据: pc_title, pc_ecla, pc_second, pc_sept1990, pc_1520, pc_points, pc_hard
+
+这一阶段中央银行同时盯住通胀目标与汇率的区间，等于有两个名义锚\cite{perez2009}。他说，两个锚互不相容，最后对外部门的考虑压倒了国内的通胀目标\cite{perez2009}。结果是通胀低于目标，出现了 1990 年代的第一次衰退，产出与通胀的波动更大，通胀倒是从 1990 年的 27\% 降到 1999 年的 3\%\cite{perez2009}。1999 年智利让汇率浮动，改善沟通与问责，采用“完全的通胀目标制”\cite{perez2009}。Hammond 把智利采用通胀目标制的时间记作 1999 年 9 月，又在图 1 的注里说明，图上是正式采用的日期\cite{hammond2012}。
+% 据: pc_two, pc_incompat, pc_outcome, pc_1999, ha_chile, ha_formal
+
+世界银行的数据里，智利的消费物价 1990 年涨了 26.0\%，1999 年涨 3.3\%（本书的核对）\cite{wdi55}。Pérez Caldentey 说，文献里并没有共识认为这次通胀下降是通胀目标制带来的，它大部分发生在有利的国际与国内环境里\cite{perez2009}。他还说，拉美另有 11 个经济体在 1990 年代把通胀从两位数降到一位数\cite{perez2009}。
+% 据: pc_noconsensus, pc_eleven
+\end{case}
+
+\section{检验}\label{sec:consensus-test}
+
+Spiegel 的研究是一个少见的自然实验。他说，独立的中央银行与低通胀相关，可能是因为想要低通胀的国家也更愿意建立独立的中央银行\cite{spiegel1997}。英国公众对通胀的态度不大可能在 5 月 6 日那天突然改变，所以那天预期通胀的变化可以归于制度本身\cite{spiegel1997}。两周的窗口里，2016 年那一对国债的预期通胀降了 60 个基点，2006 年的降了 55 个基点，2001 年的降了 39 个基点\cite{spiegel1997}。
+% 据: sp_spurious, sp_natural, sp_window
+
+他也列了保留。消息未必完全出乎意料：人们本来就认为英国最终会加入欧洲货币联盟，那就得让中央银行更独立\cite{spiegel1997}。1993 年的 Roll 小组也主张中央银行有工具的独立\cite{spiegel1997}。同一天利率还提高了 25 个基点，不过市场本来就预期至少加这么多\cite{spiegel1997}。他的结论是，市场认为更大的独立性会带来更低的平均通胀，单是宣布一项制度的改变就有作用\cite{spiegel1997}。
+% 据: sp_emu, sp_roll, sp_25bp, sp_expected, sp_market, sp_conclusion
+
+宏观的数据要难读一些。图~\ref{fig:cons_it}画出最早采用通胀目标制的五个国家的消费物价通胀。新西兰的通胀 1987 年是 15.7\%，1989 年已降到 5.7\%，这年 12 月采用了目标（本书的核对）\cite{wdi55}。1994—2007 年，新西兰、加拿大、英国与瑞典的年通胀都在 $-0.3\%$ 与 3.8\% 之间（本书的计算）\cite{wdi55}。Hammond 说，多数国家是在通胀已经很低时才采用通胀目标制，秘鲁当时甚至是负的\cite{hammond2012}。他认为这说明通胀目标制未必是降通胀的最优体制，可它在给预期下锚、让通胀保持低而稳上很有效\cite{hammond2012}。
+% 据: ha_nz, ha_alreadylow, ha_anchor
+
+\fig{cons_it}{最早采用通胀目标制的五个国家的消费物价通胀（1985—2007 年，\%）。(a) 新西兰、加拿大、英国与瑞典；(b) 智利。竖线标出 Hammond 记下的采用时间（瑞典取宣布的 1993 年 1 月）；智利另标出 1990 年 9 月宣布的第一个目标区间\cite{wdi55,hammond2012,perez2009}。}{fig:cons_it}
+
+\section{争论}\label{sec:consensus-debate}
+
+\textbf{通胀目标制本身有没有用？}Hammond 综述了几项比较通胀目标制与其他体制的研究\cite{hammond2012}。按 Hammond 的综述，Ball 与 Sheridan（2003）发现，1990 年代以前通胀高的 OECD 国家后来降得更多\cite{hammond2012}。他们说，控制了向均值的回归以后，没有证据表明通胀目标制改善了表现\cite{hammond2012}。Hyvonen（2004）扩展了他们的分析，发现采用通胀目标制至少部分地促成了 1990 年代的通胀收敛\cite{hammond2012}。Vega 与 Winkelried（2005）发现，它降低了采用国通胀的水平与波动\cite{hammond2012}。国际货币基金组织的研究说，在新兴市场，它与更低的通胀、更低的通胀预期与更小的通胀波动相联系\cite{hammond2012}。Hammond 的判断是：通胀目标制能否带来更好的物价稳定，证据还不确定；数量目标能引导并锚住通胀预期，证据更扎实\cite{hammond2012}。
+% 据: ha_studies, ha_ball, ha_hyvonen, ha_vega, ha_imf, ha_notconclusive
+
+Hammond 还指出一个内生性的问题。许多国家采用通胀目标制，是更大的政治与经济改革的一部分，常常同时给了中央银行法定的独立，有的国家还改善了财政政策\cite{hammond2012}。他说，采用以后结果变好，很可能反映了更广义的政策改进\cite{hammond2012}。智利的经验也可以这样读（本书的解读）。Spiegel 的事件研究避开了这个问题，可它只量了一天到两周里的预期（本书的解读）。至今没有定论。
+% 据: ha_endog, ha_reform, ha_broader
+
+\textbf{规则还是判断？}泰勒自己说，政策规则在实践中还没有成为常用的思考方式，决策者不会机械地遵循规则\cite{taylor1993}。他举的理由之一是，判断价格上升是暂时还是持久，要看好几种价格指数，还要看期货、利率期限结构与调查里的预期\cite{taylor1993}。Orphanides 1997 年 12 月指出了另一个问题：规则要用的潜在产出与实际产出，要过很久才知道准确的数\cite{orphanides1998}。他说，照原样，泰勒规则描述的不是美联储当时真能遵循的政策\cite{orphanides1998}。他按当时联储工作人员的实时估计与预测重算泰勒规则，发现实时的建议与用事后修订的数据算出的差别很大\cite{orphanides1998}。
+% 据: t93_notyet, t93_several, t93_futuresmkt, or_title, or_known, or_realtime
+
+他算出，1987—1992 年两者之差的标准差是 58 个基点，最大接近 200 个基点\cite{orphanides1998}。用实时数据算的规则与实际的联邦基金利率之差，标准差是 68 个基点；这段时间联邦基金利率每季变化的标准差只有 54 个基点\cite{orphanides1998}。照他的说法，预测下一季利率不变，比拿着当时的预测套用规则还准\cite{orphanides1998}。本书用今天的数据沿 2.2\% 的趋势算，1992 年第 3 季的规则比实际高 1.8 个百分点，泰勒当时却说规则与实际吻合，这是同一个问题的又一例（本书的解读）。
+% 据: or_table2, or_shown, or_58, or_68, or_naive
+
+另一边的人并不因此放弃规则。Orphanides 自己也说，简单规则在宏观经济的模拟模型里效果好的证据还在积累\cite{orphanides1998}。Clarida、Galí 与 Gertler 估计，1979 年以后的通胀系数明显大于 1，按这个估计，那以后的政策大体合乎泰勒原则（本书的解读）\cite{cgg1999}。Woodford 说，泰勒规则那种回馈本身就保证了均衡的确定\cite{woodford2001}。规则的支持者要的是一个公开的参照，决策者偏离时要说明理由；反对者认为数据的不确定使任何公式都靠不住（本书的概括）。至今没有定论。
+% 据: or_accumulate, cgg_above, wd_feedback
+
+\begin{deeper}[史料说明]
+智利开始通胀目标制的时间有三种说法。Pérez Caldentey 在正文里说智利 1991 年 1 月采用，又在脚注里说第一个目标区间 1990 年 9 月宣布\cite{perez2009}。Hammond 记作 1999 年 9 月，指正式采用\cite{hammond2012}。几个日子说的是不同的东西，本书的图标出 1990 年 9 月与 1999 年 9 月。
+% 据: pc_jan1991, pc_sept1990, ha_chile, ha_formal
+
+泰勒说 1987 年股灾以后有一次明显的偏离，本书用今天的数据看不出这次放松（\secref{sec:consensus-taylor}）。他用的是 1993 年 1 月可得的数据\cite{orphanides1998}，本书没有取得，没法核对差在哪里。Woodford 把泰勒规则按小数写成 $i_t=0.04+1.5\,(\pi_t-0.02)+0.5\,(y_t-\bar y_t)$，与泰勒的式 (1) 相同（本书的核对）\cite{woodford2001}。Woodford 的论文本书用的是作者网站上 2001 年 1 月的稿本，页码与正式发表的不同，引用时只写节与式的编号。Goodfriend 与 King 用的是里士满联邦储备银行的工作论文版，只引摘要。
+% 据: t93_fig1, or_vintage, wd_11, wd_date, gk_synth
+\end{deeper}
+
+\section{今天还剩什么}\label{sec:consensus-legacy}
+
+三方程模型与泰勒规则成了中央银行与教科书的共同语言（本书的概括）。它的几处松动，后面的章节会一一碰到。
+
+\textbf{零下限。}Hammond 说，正的通胀目标降低了名义利率碰到零下限的概率，这一点在 2008—2009 年的全球衰退里有了操作上的意义\cite{hammond2012}。规则说该降到零以下时怎么办，是\chref{ch:zlb}的问题。
+
+\textbf{物价水平还是通胀。}按本章的模型，一次成本冲击过去以后，价格水平停在高 0.8\% 的地方（本书的计算）。通胀目标不追补过去的偏离，\chref{ch:wicksell}里维克塞尔的规则看的却是物价的水平（本书的对照）。\chref{ch:alternatives}讲过瑞典 1931 年的物价水平目标。零下限附近要不要补回过去的不足，又是\chref{ch:zlb}的题目。
+
+\textbf{看穿供给冲击。}泰勒 1990 年的论证是，暂时的油价冲击不该引起加息（本书的概括）。2021—2023 年的通胀起初被不少人判断为暂时的，这个判断为什么出错，是\chref{ch:inflation21}的问题；供给冲击频繁时看穿冲击要什么条件，在\chref{ch:fragmentation}。
+
+\textbf{中性利率。}泰勒规则里的 $r^{*}$ 取 2\%，他的理由是它接近趋势增长率\cite{taylor1993}。\chref{ch:wicksell}说过，中性利率是维克塞尔的自然利率的后代，看不见，只能估计。它若下降，同一条规则就会建议过高的利率，这在\chref{ch:stagnation}。
+
+\textbf{金融。}模型里没有银行，也没有资产价格（本书的解读）。Clarida、Galí 与 Gertler 为了方便，还略去了投资与资本积累\cite{cgg1999}。2008 年的危机让人重新看信用的摩擦，在\chref{ch:gfc}与\chref{ch:frictions}。
+% 据: ha_zlb, t93_equil, cgg_abstract
+
+\begin{takeaways}
+\begin{itemize}
+\item 通胀目标制起于 1989 年 12 月的新西兰，多是对货币目标与固定汇率失败的务实反应；到 2012 年初，约 27 家中央银行实行完全的通胀目标制。
+\item 泰勒（1993）的规则是 $i=r^{*}+\pi+0.5(\pi-\bar\pi)+0.5y$，$r^{*}=\bar\pi=2$。泰勒说它与 1987—1992 年实际的联邦基金利率吻合得出奇地好；用今天的数据，吻合与否取决于产出的趋势怎样定。
+\item 三方程模型由动态 IS 曲线、新凯恩斯菲利普斯曲线与利率规则组成。需求冲击下稳通胀就是稳产出；成本冲击下两者要取舍。
+\item 泰勒原则：通胀持续上升时，名义利率要升得更多，实际利率才上升。在这个模型里它就是均衡唯一的条件 $\gamma_\pi+(1-\beta)\gamma_y/\phi>1$。
+\item 美国的估计里，沃尔克以前的通胀系数小于 1，以后大于 1。
+\item 通胀目标制的设计包括数字目标、操作的独立、公开的预测与纪要、对偏离的问责；它是否本身降低了通胀，因为内生性，至今有争论。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 按泰勒的式 (1)，通胀是 4\%、缺口是 $-1\%$ 时，联邦基金利率是多少？实际利率呢？
+\item 为什么需求冲击下中央银行没有取舍，成本冲击下有？
+\item 季度模型里 $\beta=0.99$、$\phi=0.075$、$\gamma_y=0.125$，式~\eqref{eq:consensus-principle}要求 $\gamma_\pi$ 大于多少？只看通胀、$\gamma_y=0$ 时呢？
+\item 英国 1997 年以前的目标是“2.5\% 或更低”，以后是对称的 2.5\%。前一种说法有什么问题？
+\item Spiegel 为什么说 1997 年 5 月 6 日的宣布是一个自然实验？它不能回答什么？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item $i=4+2+0.5\times2+0.5\times(-1)=6.5$，即 6.5\%；按泰勒的写法，实际利率是 $6.5-4=2.5$\%。
+\item 需求冲击使产出与通胀同向变动，提高实际利率同时压低两者；成本冲击使两者反向变动，压通胀就要让产出降得更多。
+\item $1-(1-0.99)\times0.125/0.075=0.9833$；$\gamma_y=0$ 时要求 $\gamma_\pi>1$。
+\item 它只给了上限，没有下限，会被理解为只怕通胀高、不怕通胀低；对称的目标要求高于与低于 2.5\% 的机会各半。
+\item 公众对通胀的态度不大可能在一天里改变，那天预期的变化可以归于制度；它只量了很短窗口里的预期，不能回答独立以后的通胀是否因此长期更低。
+\end{answers}
+
+泰勒把 2\% 的均衡实际利率与 2.2\% 的趋势增长相比\cite{taylor1993}。货币政策能稳住通胀与缺口，趋势本身却不由它决定（本书的解读）。\chref{ch:rbc}与这一章都把技术当作外来的。技术进步从哪里来？
+% 据: t93_equil

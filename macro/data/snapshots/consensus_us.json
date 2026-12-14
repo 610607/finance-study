@@ -1,0 +1,42 @@
+{
+ "title": "US quarterly real GDP and GDP deflator, 1983Q1-1992Q4, and the monthly federal funds rate, for the recomputation of Taylor's rule in Chapter 55",
+ "source": "U.S. Bureau of Economic Analysis, National Income and Product Accounts (tables 1.1.6 and 1.1.9), the bulk files of the NIPA release; Board of Governors of the Federal Reserve System, Data Download Program, release H.15 (the whole release as one zip of SDMX-style XML, H15_data.xml)",
+ "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+ "series": "date (the first day of the quarter); A191RX: real gross domestic product, millions of chained 2017 dollars, seasonally adjusted annual rate (table 1.1.6, line 1); A191RD: gross domestic product, implicit price deflator, 2017 = 100, seasonally adjusted (table 1.1.9, line 1); ff_m1, ff_m2, ff_m3: RIFSPFF_N.M, the monthly average of the federal funds effective rate in the first, second and third month of the quarter (per cent a year, as the XML prints it, two decimals)",
+ "retrieved": "2026-12-14",
+ "license": "BEA: public domain, 'Unless stated otherwise, the information posted on the BEA web site is in the public domain and may be used or reproduced without specific permission.' with the credit line 'Source: U.S. Bureau of Economic Analysis' (row bea_pd of rbc_facts). Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites both (bibitems bea53 and h15data) and says that the rules are its own calculation.",
+ "used_in": [
+  55
+ ],
+ "fetch": "data/fetch/consensus55.py",
+ "citation": "bea53, h15data",
+ "notes": "The BEA values are copied from NipaDataQ.txt without its thousands separators; data/fetch/consensus55.py checks that SeriesRegister.txt still gives each code the label, the metric and the table line above, and that the H.15 series keeps its short description ('Federal funds'; see 'definitions') and every one of its observations was read. checks/check_ch55.py computes Taylor's rule (Taylor 1993, equation (1)): i = p + 0.5 y + 0.5 (p - 2) + 2, where p is the rate of increase of the GDP deflator over the previous four quarters (100 (A191RD_t / A191RD_{t-4} - 1)) and y the percent deviation of real GDP from a trend (100 ln A191RX minus the trend). Two trends: (a) Taylor's, growing 2.2 per cent a year (100 ln 1.022 a year in logs), its level set by the book so that the gap averages zero over 1984Q1-1992Q3; (b) the least-squares line of 100 ln A191RX on time over 1984Q1-1992Q3 (numpy.polyfit, degree 1). The quarterly federal funds rate is the plain mean of the three monthly averages. The rules are compared with it over Taylor's period, 1987Q1-1992Q3. The series are revised; Taylor used the data of about 1992, which the book did not obtain. The file hashes record the copies used.",
+ "definitions": {
+  "RIFSPFF_N.M": "Federal funds"
+ },
+ "documents": {
+  "beaq_55": {
+   "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+   "format": "csv",
+   "sha256": "56e46669144568702da248a9eb8894d889c1b00c81ce351fb05739351baf63dd",
+   "version": "the BEA's bulk file of quarterly NIPA values (NipaDataQ.txt); the same copy as beaq_53 of rbc_us_quarterly",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  },
+  "bearg_55": {
+   "url": "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",
+   "format": "csv",
+   "sha256": "ca115f99e36952117ab91fdecc1b1a602296d6d70ee05ab5efec0a76d093c0d0",
+   "version": "the BEA's register of the NIPA series (SeriesRegister.txt); the same copy as bearg_53 of rbc_us_quarterly",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  },
+  "h15_55": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+   "format": "zip",
+   "sha256": "9b87264ff28b8093b38d69012714e0b5d5179ed9833286f41f609cfb62fe182f",
+   "version": "H.15 data download, all series of the release in one zip, retrieved 2026-12-13 (the file of the release current that day); the same copy as h15_51 of latamdebt_rates",
+   "retrieved": "2026-12-13"
+  }
+ }
+}
