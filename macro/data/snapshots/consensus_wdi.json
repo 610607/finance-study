@@ -1,0 +1,26 @@
+{
+ "title": "World Development Indicators: inflation, consumer prices (annual %), Canada, Chile, the United Kingdom, New Zealand and Sweden, 1985-2007",
+ "source": "World Bank, World Development Indicators (source 2 of the API v2, lastupdated 2026-11-11)",
+ "url": "https://api.worldbank.org/v2/",
+ "series": "indicator, countrycode, country, year, value: the observations of the API that are not empty (all 115). The indicator, in the API's words: FP.CPI.TOTL.ZG ('Inflation, consumer prices (annual %)').",
+ "retrieved": "2026-12-14",
+ "license": "CC BY 4.0: the metadata of FP.CPI.TOTL.ZG give 'License_Type CC BY-4.0' (row wdi_license of credibility_facts). The book credits the World Bank's World Development Indicators in the text and the bibliography (wdi55) and says which statements are its own calculation.",
+ "used_in": [
+  55
+ ],
+ "fetch": "data/fetch/consensus55.py",
+ "citation": "World Bank, World Development Indicators, API v2, lastupdated 2026-11-11 (bibitem wdi55 of Chapter 55)",
+ "notes": "The API returns the five countries in one page (per_page=500, total 115 = 5 countries x 23 years; data/fetch/consensus55.py checks 'pages' = 1 and the total). A value is stored as the API gives it (repr of the float); the text rounds to one decimal. The years of adoption marked in the chapter's figure are Hammond's (2012), not the API's.",
+ "definitions": {
+  "FP.CPI.TOTL.ZG": "Inflation, consumer prices (annual %)"
+ },
+ "documents": {
+  "wdicpi_55": {
+   "url": "https://api.worldbank.org/v2/country/NZL;CHL;GBR;CAN;SWE/indicator/FP.CPI.TOTL.ZG?format=json&date=1985:2007&per_page=500",
+   "format": "json",
+   "sha256": "38fd5b10d95f42038445ef1fd2939046110bd6686ac62d2a21dcf9267c3e6626",
+   "version": "World Bank, World Development Indicators API (v2), FP.CPI.TOTL.ZG, NZL, CHL, GBR, CAN and SWE 1985-2007, lastupdated 2026-11-11",
+   "retrieved": "2026-12-14"
+  }
+ }
+}

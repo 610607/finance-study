@@ -1,0 +1,149 @@
+{
+  "title": "The new consensus: quotations of Taylor (1993), Woodford (2001), Clarida, Galí and Gertler (1999), Goodfriend and King (1997), Hammond's Bank of England handbook on inflation targeting (2012), Mishkin and Posen on the United Kingdom (1997), the Bank of England Quarterly Bulletin of August 1997, the Bank of England Act 1998, Spiegel's FRBSF Economic Letter (1997), Orphanides (1997), Pérez Caldentey on Chile (2009), the FOMC's statement of 25 January 2012, Crossref records and Library of Congress name authority records",
+  "source": "web.stanford.edu (Taylor's paper on his page); columbia.edu (Woodford's manuscript); econ-papers.upf.edu (Clarida, Galí and Gertler); richmondfed.org (Goodfriend and King); bankofengland.co.uk (Hammond, the Quarterly Bulletin); newyorkfed.org (Mishkin and Posen); legislation.gov.uk; frbsf.org (Spiegel); federalreserve.gov (Orphanides, the FOMC statement); scielo.org.mx (Pérez Caldentey); api.crossref.org; id.loc.gov",
+  "url": "https://web.stanford.edu/~johntayl/Onlinepaperscombinedbyyear/1993/Discretion_versus_Policy_Rules_in_Practice.pdf",
+  "series": "id, dynasty (the country: 美国, 英国, 智利, or 国际 for the general statements), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch55.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'title page (PDF p. 1)' for the unnumbered first pages of Clarida, Galí and Gertler and of Orphanides; 'PDF p. N' for Woodford's manuscript and Goodfriend and King's working paper; for the equations and tables typed from a page image, the page and the words 'read from the page image'; 'web page', 'API record' or 'authority record'), quote (verbatim from the text layer, the page image or the record), note (what the row says)",
+  "retrieved": "2026-12-14",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced as an image (the chapter's figures are drawn from the BEA's, the Federal Reserve's and the World Bank's data and from the book's own calculations; the table of Clarida, Galí and Gertler's estimates cites six numbers with their source). Taylor (Elsevier), Woodford's manuscript, Clarida, Galí and Gertler's and Goodfriend and King's working papers, Mishkin and Posen (Federal Reserve Bank of New York), Hammond's handbook and the Quarterly Bulletin (Bank of England) and Pérez Caldentey (Investigación Económica): short phrases in Chinese translation with the pages cited, and their numbers cited as facts; nothing is reprinted. Spiegel's letter asks for written permission to reprint portions of articles: it is quoted in short phrases only. The Bank of England Act 1998 on legislation.gov.uk is Crown copyright under the Open Government Licence. The FOMC statement and Orphanides's paper are works of the Federal Reserve Board. The first pages of Clarida, Galí and Gertler, Hammond, Orphanides and Pérez Caldentey and the foot of Spiegel's page print e-mail addresses; no row quotes them. The Crossref and Library of Congress records (rows cr_*, loc_*) are bibliographic metadata.",
+  "used_in": [
+    55
+  ],
+  "fetch": "data/fetch/consensus55.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 55 (references_zh.tex): taylor1993, woodford2001, cgg1999, gk1997, hammond2012, mp1997, boeqb1997, boeact1998, spiegel1997, orphanides1998, perez2009, fomc2012, loc55.",
+  "notes": "Every quotation of a document with a text layer is copied from the text as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, the text of an HTML page; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Taylor (1993) is a scan whose text layer is good enough to be searched: its rows keep it as it is ('shortterm' in t93_most; 'P' and 'Y' for p and y in t93_defs). Clarida, Galí and Gertler and Goodfriend and King are typeset in fonts that map every character three code points up: their text layer is decoded (chr(ord(c) - 3) for code points 36-126) before it is read, and the decoded text, like Orphanides's text layer, drops the ligatures ff, fi, fl and ffi; these three documents are therefore format image, and each of their rows that has a page number was found by the builder, and is found by data/fetch/consensus55.py, in the decoded text of its PDF page once spaces, hyphens, control characters and the letters of the ligatures are removed from both. Rows typed from page images (cgg_eqs, cgg_iid, cgg_params, cgg_estimate, cgg_t1, wd_25) are not checked against a text; Clarida, Galí and Gertler's symbols are written in a plain notation (x_t for the output gap, E_t, ĝ_t, π̄). Readings of the numbers (checks/check_ch55.py): the figures the rules name, English cardinals ('six', 'three', 'ten', 'nine', 'eleven', 'thirty') as numbers, and for cgg_t1 every figure. Row ha_table gives the 27 countries of Hammond's Table A in its note; data/fetch/consensus55.py finds them, and no other, in the first column of the table on its PDF page. Hammond and Mishkin and Posen name John Crow and Norman Lamont; the chapter names neither, for want of dates of birth in the authority records. Not obtained: the published pages of Woodford (American Economic Review), Clarida, Galí and Gertler (Journal of Economic Literature) and Goodfriend and King (NBER Macroeconomics Annual), whose publishers' sites refuse automated reading (the Crossref records give their published data); the data of Taylor's 1992 vintage; Ball and Sheridan (2003), Hyvonen (2004), Vega and Winkelried (2005) and the IMF's World Economic Outlook, which the chapter cites through Hammond; Sargent and Wallace (1975), McCallum (1981) and Bullard and Mitra (2000), cited through Woodford.",
+  "sources": {
+    "taylor1993_55": {
+      "url": "https://web.stanford.edu/~johntayl/Onlinepaperscombinedbyyear/1993/Discretion_versus_Policy_Rules_in_Practice.pdf",
+      "format": "pdf",
+      "sha256": "b68607f663402df2b6b61bc05419f11a9947eb366e2f8277a17e82088f60aa1c",
+      "version": "John B. Taylor, 'Discretion versus Policy Rules in Practice', Carnegie-Rochester Conference Series on Public Policy 39 (1993), pp. 195-214, a scan with a text layer on the author's page at Stanford University (20 pages: printed page = PDF page + 194)",
+      "retrieved": "2026-12-14"
+    },
+    "woodford2001_55": {
+      "url": "https://www.columbia.edu/~mw2230/taylor.pdf",
+      "format": "pdf",
+      "sha256": "22e1461bee264466ea85e4e06868030ec85571ce954ee79d96365dcd0e873b79",
+      "version": "Michael Woodford, 'The Taylor Rule and Optimal Monetary Policy', manuscript of January 2001 on the author's page at Columbia University (published in the American Economic Review 91(2), Papers and Proceedings, May 2001, pp. 232-237; cited by PDF page)",
+      "retrieved": "2026-12-14"
+    },
+    "woodford2001img_55": {
+      "url": "https://www.columbia.edu/~mw2230/taylor.pdf",
+      "format": "image",
+      "sha256": "22e1461bee264466ea85e4e06868030ec85571ce954ee79d96365dcd0e873b79",
+      "version": "the same file as woodford2001_55: inequality (2.5) on PDF p. 4 is typed from the page image, whose symbols the text layer does not give",
+      "retrieved": "2026-12-14"
+    },
+    "cgg1999_55": {
+      "url": "https://econ-papers.upf.edu/papers/356.pdf",
+      "format": "image",
+      "sha256": "f1569d667eb2a94c801ac718efb6925f09df9a6d1902c68336fd52ce88c0ab05",
+      "version": "Richard Clarida, Jordi Galí and Mark Gertler, 'The Science of Monetary Policy: A New Keynesian Perspective', April 1999 version (Universitat Pompeu Fabra Economics Working Paper 356), forthcoming in the Journal of Economic Literature (printed page = PDF page - 1); its fonts map every character three code points up, so the text layer is decoded first (chr(ord(c) - 3) for code points 36-126); the text layer drops the ligatures (ff, fi, fl, ffi), so its quotations are checked as format image: each was found by the builder in the text of its PDF page once spaces, hyphens and the letters of the ligatures are removed from both; the equations and Table 1 are typed from the page images",
+      "retrieved": "2026-12-14"
+    },
+    "gk1998_55": {
+      "url": "https://www.richmondfed.org/-/media/richmondfedorg/publications/research/working_papers/1998/pdf/wp98-5.pdf",
+      "format": "image",
+      "sha256": "d18386d935f9ecfc7f1457c6fc55c1c0bb2828f440920d722944c249c4e6a233",
+      "version": "Marvin Goodfriend and Robert G. King, 'The New Neoclassical Synthesis and the Role of Monetary Policy', Federal Reserve Bank of Richmond Working Paper 98-5, prepared for the 1997 NBER Macroeconomics Annual (cited by PDF page; only the abstract on PDF p. 2 is used); its fonts map every character three code points up, so the text layer is decoded first (chr(ord(c) - 3) for code points 36-126); the text layer drops the ligatures (ff, fi, fl, ffi), so its quotations are checked as format image: each was found by the builder in the text of its PDF page once spaces, hyphens and the letters of the ligatures are removed from both",
+      "retrieved": "2026-12-14"
+    },
+    "hammond2012_55": {
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/ccbs/resources/state-of-the-art-inflation-targeting.pdf",
+      "format": "pdf",
+      "sha256": "3abc384c21b517e988b0c55c45633d445fef56bd7cc69e6843d32e98d3797162",
+      "version": "Gill Hammond, 'State of the art of inflation targeting', Centre for Central Banking Studies Handbook No. 29, Bank of England, February 2012 version (printed page = PDF page - 2)",
+      "retrieved": "2026-12-14"
+    },
+    "mp1997uk_55": {
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/97v03n3/9708part6.pdf",
+      "format": "pdf",
+      "sha256": "69af21607d5a93a11ee998c199d1a58224b86b88e8a6e6698c0b6f6fa65d6014",
+      "version": "Frederic S. Mishkin and Adam S. Posen, 'Inflation Targeting: Lessons from Four Countries', Part VI, United Kingdom, Federal Reserve Bank of New York Economic Policy Review 3(3), August 1997 (the part's file: printed page = PDF page + 70)",
+      "retrieved": "2026-12-14"
+    },
+    "boeqb1997_55": {
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1997/changes-at-the-boe.pdf",
+      "format": "pdf",
+      "sha256": "49f972dc5935bfb58fc8454e1202ffa2ae7aa550a2a600ededae8a3e45675614",
+      "version": "Peter Rodgers, 'Changes at the Bank of England', Bank of England Quarterly Bulletin, August 1997, pp. 241-247, with annexes (printed page = PDF page + 240)",
+      "retrieved": "2026-12-14"
+    },
+    "boe1998_55": {
+      "url": "https://www.legislation.gov.uk/ukpga/1998/11/section/11",
+      "format": "html",
+      "sha256": "14d08a15858f413a7e8155d05d592a65379f57e9ae2ffd0ad599cc1158d0e750",
+      "version": "Bank of England Act 1998, section 11 (Objectives), on legislation.gov.uk (the section as it stands today)",
+      "retrieved": "2026-12-14"
+    },
+    "fomc2012_55": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20120125c.htm",
+      "format": "html",
+      "sha256": "45ea0d7ef0f9a0314cbfa7d2ebc032fb40e4a43fcb98f0c385ebcbdcc20131a0",
+      "version": "Board of Governors of the Federal Reserve System, press release of 25 January 2012: 'Federal Reserve issues FOMC statement of longer-run goals and policy strategy'",
+      "retrieved": "2026-12-14"
+    },
+    "frbsf1997_55": {
+      "url": "https://www.frbsf.org/research-and-insights/publications/economic-letter/1997/11/british-central-bank-independence-and-inflation-expectations/",
+      "format": "html",
+      "sha256": "53b476e71a292890ac2338f8fb22f2d99ccd9c7b43900e1c99cb6e5b44e10941",
+      "version": "Mark M. Spiegel, 'British Central Bank Independence and Inflation Expectations', FRBSF Economic Letter 97-36, 28 November 1997 (web page; the page's contact address is not quoted)",
+      "retrieved": "2026-12-14"
+    },
+    "orph1998_55": {
+      "url": "https://www.federalreserve.gov/pubs/feds/1998/199803/199803pap.pdf",
+      "format": "image",
+      "sha256": "6e9fd5232b558179a0d0e7469ab4bf2dbe59fc4693c1ac3e69c7b1ac51f1b3c7",
+      "version": "Athanasios Orphanides, 'Monetary Policy Rules Based on Real-Time Data', Finance and Economics Discussion Series 1998-03, Board of Governors of the Federal Reserve System, December 1997 (printed page = PDF page - 1; the first page prints the author's e-mail address, not quoted); the text layer drops the ligatures (ff, fi, fl, ffi), so its quotations are checked as format image: each was found by the builder in the text of its PDF page once spaces, hyphens and the letters of the ligatures are removed from both",
+      "retrieved": "2026-12-14"
+    },
+    "pc2009_55": {
+      "url": "https://www.scielo.org.mx/pdf/ineco/v68nspe/v68nspea5.pdf",
+      "format": "pdf",
+      "sha256": "27ef085cc5026f2c722d8d718b54aee2ac1b508ade0db5d2a44d835989d1479f",
+      "version": "Esteban Pérez Caldentey, 'Can balance-of-payments constrained economies pursue inflation targeting? A look at the case of Chile', Investigación Económica 68, número especial, 2009, pp. 103-146, on SciELO México (printed page = PDF page + 102; the first page prints the author's e-mail address, not quoted)",
+      "retrieved": "2026-12-14"
+    },
+    "cr_taylor1993_55": {
+      "url": "https://api.crossref.org/works/10.1016/0167-2231(93)90009-L",
+      "format": "json",
+      "sha256": "77b0bb6bd7c2910553147ca589bf8d92a0ff900329b0ab12c4f545d8b99dc33d",
+      "version": "Crossref, the record of DOI 10.1016/0167-2231(93)90009-L: Taylor (1993), Carnegie-Rochester Conference Series",
+      "retrieved": "2026-12-14"
+    },
+    "cr_woodford2001_55": {
+      "url": "https://api.crossref.org/works/10.1257/aer.91.2.232",
+      "format": "json",
+      "sha256": "f37ea61f9a49762d2fe82ecc6371e0665368e061d54836f6496285159ac0b7b9",
+      "version": "Crossref, the record of DOI 10.1257/aer.91.2.232: Woodford (2001), American Economic Review",
+      "retrieved": "2026-12-14"
+    },
+    "cr_cgg1999_55": {
+      "url": "https://api.crossref.org/works/10.1257/jel.37.4.1661",
+      "format": "json",
+      "sha256": "eb2f4327db77960cf5ea09f709dc34013da3697c27d3c753454399224b874eac",
+      "version": "Crossref, the record of DOI 10.1257/jel.37.4.1661: Clarida, Galí and Gertler (1999), Journal of Economic Literature",
+      "retrieved": "2026-12-14"
+    },
+    "cr_gk1997_55": {
+      "url": "https://api.crossref.org/works/10.1086/654336",
+      "format": "json",
+      "sha256": "87f109daa2a57fbd861983eeca57feeb30fe447a743d751326aff080b00df65f",
+      "version": "Crossref, the record of DOI 10.1086/654336: Goodfriend and King (1997), NBER Macroeconomics Annual",
+      "retrieved": "2026-12-14"
+    },
+    "loc_brown55": {
+      "url": "https://id.loc.gov/authorities/names/n83301868.madsrdf.json",
+      "format": "json",
+      "sha256": "bafa9fd559473acf0ff19add8ec93ca1c56d4ccaeea2b0c4615780261ef598e8",
+      "version": "Library of Congress Name Authority File, record n83301868 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    },
+    "loc_greenspan55": {
+      "url": "https://id.loc.gov/authorities/names/n79056024.madsrdf.json",
+      "format": "json",
+      "sha256": "021d33c15380e6eb7132ce0b55c232a6d430001febaa6b103c95208a27e4e028",
+      "version": "Library of Congress Name Authority File, record n79056024 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    }
+  }
+}

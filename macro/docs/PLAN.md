@@ -963,12 +963,13 @@
 - **学完本章应能**：
   - 推导三方程新凯恩斯模型（动态 IS、菲利普斯曲线、利率规则）并求解
   - 说明泰勒规则（1993）与“泰勒原则”的含义
-  - 描述新西兰 1990 年以来通胀目标制的扩散与制度设计
+  - 描述通胀目标制从 1989 年的新西兰开始的扩散与制度设计
   - 用模型分析需求冲击与供给冲击下的政策取舍
 - **候选文献**：Taylor (1993)；Goodfriend & King (1997)；Clarida, Galí & Gertler (1999)；Woodford (2003)；Galí (2015)
 - **案例**：新西兰；智利；英国 1997 年英格兰银行获得操作独立
 - **对照框候选**：严格通胀目标 vs 灵活通胀目标；规则 vs 承诺
 - **前置**：第 54 章（新凯恩斯：名义刚性），第 49 章（规则、可信度与沃尔克反通胀）
+- **已写成（2026-12）**：以 1997 年 5 月 6 日布朗宣布英格兰银行的新框架开场（上任后第四天；6 月 12 日的 RPIX 2.5\% 目标、偏离超过 1 个百分点写公开信、货币政策委员会与六周内的纪要；Spiegel 测得 2016 年到期国债隐含的通胀从 3.85\% 降到 3.51\%，10 个标准差），以第 54 章交来的问题结束开场。七节：当时的世界（Hammond 2012 年 2 月版手册：新西兰 1989 年 12 月、加拿大、英国、瑞典，到 2012 年初约 27 家，9 个工业化国家、18 个发展中与新兴市场国家，表 A 里没有美国、欧元区与瑞士；货币目标的失败与 Crow 的名言；Mishkin 与 Posen 讲 1992 年 10 月英国的目标与《通胀报告》；Goodfriend 与 King 的新新古典综合，Clarida、Galí 与 Gertler 1999 年的综述）；泰勒规则（泰勒 1993 年的式 (1) 照录，关键方程 `eq:consensus-taylor`；他的图 1 与 1987 年的偏离；本书按经济分析局与 H.15 的今天的数据重算：沿 2.2\% 的趋势 1992 年第 3 季规则 5.10\%、实际 3.26\%，拟合趋势 3.0\% 下 3.39\%，相关系数 0.94 对 0.77，拟合趋势下的规则平均低 0.9 个百分点；拟合趋势即 Orphanides 所说泰勒的对数线性去趋势，2.2\% 搬到今天的数据上给出的正缺口与泰勒自己说的 1992 年负缺口相反；1987 年联邦基金利率高于两条规则、差距逐季缩小，第 4 季缩小得最多，`fig:cons_taylor`、`ex:consensus-taylor`；Orphanides 用 1993 年 1 月可得的数据；误区框“泰勒规则就是让中央银行照公式定利率”）；三方程模型（他们的式 (2.1)—(2.4) 照录，`eq:consensus-is`、`eq:consensus-pc` 接第 54 章 `eq:nk-nkpc`；本书的规则 $i=\gamma_\pi\pi+\gamma_y y$，$\gamma_\pi=1.5$、$\gamma_y=0.125$，$\beta=0.99$、$\phi=0.075$、$\sigma=1$、$\rho=0.5$，linearsolve 3.6.3；需求冲击产出 1.29、通胀 0.77，成本冲击通胀 1.60、产出 $-0.64$，价格水平停在高 0.80\%；`tab:consensus-irf` 与 `fig:cons_irf`；对照框“需求冲击与成本冲击”；深入框给出闭式解；案例框“美国 · 1990 · 油价冲击”：泰勒主张看穿暂时的油价上涨）；泰勒原则（萨金特与华莱士的不确定性批评，McCallum 1981；Woodford 2001 的式 (2.5)，关键方程 `eq:consensus-principle`，本书的阈值 0.9833，0.983 与 0.984 两侧用特征值核对；维克塞尔的累积过程；Clarida、Galí 与 Gertler 的结果 3 与表 1，`tab:consensus-cgg`：0.80 对 1.96）；制度怎样设计（Hammond 的五个要素与受约束的相机抉择；1998 年《英格兰银行法》第 11 条，货币政策委员会的 9 人；从“2.5\% 或更低”到对称的 2.5\%；对照框“英格兰银行独立以前与以后”；Hammond 对 27 国的比较；目标为什么不是零；2012 年 1 月 25 日联邦公开市场委员会的 2\% 声明；对照框“严格与灵活的通胀目标”，$\gamma_\pi=100$；案例框“智利 · 1990—1999 · 两个名义锚”，Pérez Caldentey）；检验（Spiegel 的自然实验，60、55、39 个基点；`fig:cons_it`：新西兰 1987 年 15.7\%、1989 年 5.7\%，四国 1994—2007 年都在 $-0.3\%$ 与 3.8\% 之间，智利 26.0\% 到 3.3\%）；争论（通胀目标制本身有没有用：Ball 与 Sheridan、Hyvonen、Vega 与 Winkelried，内生性；规则还是判断：Orphanides 的 58、68、54 个基点；史料说明：智利的三个日期、1987 年的偏离、Woodford 的稿本）；今天还剩什么（零下限、物价水平还是通胀、看穿供给冲击、中性利率、金融，分别指向第 66、74、78、70、64、65 章）；结尾交出第 56 章的问题。研究记录在 `docs/agent_prompts/ch55_research.md`。
 
 #### 第 56 章 `ch:endogenous` 内生增长 — `zh/ch56_endogenous.tex`
 *Endogenous growth*
@@ -1521,5 +1522,6 @@ sec:latamdebt-world sec:latamdebt-arithmetic eq:latamdebt-dynamics ex:latamdebt-
 sec:hyperinflation-world tab:hyperinflation-peaks sec:hyperinflation-cagan eq:hyperinflation-cagan ex:hyperinflation-two sec:hyperinflation-four sec:hyperinflation-1985 ex:hyperinflation-taxlag sec:hyperinflation-repeated sec:hyperinflation-test sec:hyperinflation-debate sec:hyperinflation-legacy
 sec:rbc-world sec:rbc-model eq:rbc-foc sec:rbc-calibration ex:rbc-calibration sec:rbc-solve tab:rbc-moments sec:rbc-residual sec:rbc-test sec:rbc-debate sec:rbc-legacy
 sec:nk-world sec:nk-staggered eq:nk-nkpc sec:nk-menu sec:nk-solve ex:nk-calvo tab:nk-theta sec:nk-test sec:nk-debate sec:nk-legacy
+sec:consensus-world sec:consensus-taylor eq:consensus-taylor ex:consensus-taylor sec:consensus-model eq:consensus-is eq:consensus-pc tab:consensus-irf sec:consensus-principle eq:consensus-principle tab:consensus-cgg sec:consensus-design sec:consensus-test sec:consensus-debate sec:consensus-legacy
 nav:contents nav:compare
 ```
