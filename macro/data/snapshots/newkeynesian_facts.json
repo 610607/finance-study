@@ -1,0 +1,170 @@
+{
+  "title": "New Keynesian nominal rigidities: quotations of Akerlof's Prize Lecture (2001), Ball, Mankiw and Romer (1988), Taylor (1979, 1980), King (2000), Wolman (1999), the Royal Swedish Academy of Sciences' scientific backgrounds for the prizes of 2006 and 2011, three papers of the Eurosystem's Inflation Persistence Network (ECB Working Papers 524 and 535, Occasional Paper 46), Nakamura and Steinsson (2008), Crossref records and Library of Congress name authority records",
+  "source": "nobelprize.org (Akerlof's lecture, the scientific backgrounds); brookings.edu (Ball, Mankiw and Romer); web.stanford.edu (Taylor's papers on his page); richmondfed.org (King, Wolman); ecb.europa.eu (the three IPN papers); eml.berkeley.edu (Nakamura and Steinsson on Steinsson's page); api.crossref.org; id.loc.gov",
+  "url": "https://www.richmondfed.org/-/media/richmondfedorg/publications/research/economic_quarterly/2000/summer/pdf/king.pdf",
+  "series": "id, dynasty (the country: 美国, 欧元区, or 国际 for the general statements), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch54.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'p. N' where they are the same; 'PDF p. N' for the scientific backgrounds; for Taylor (1980) the page and the words 'read from the page image'; 'API record' or 'authority record'), quote (verbatim from the text layer, the page image or the record), note (what the row says)",
+  "retrieved": "2026-12-14",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced as an image (the chapter's figures are drawn from the numbers of the tables, with the sources named, and from the book's own calculations). Akerlof's Prize Lecture and the scientific backgrounds of 2006 and 2011 (rows ak_*, a06_*, a11_*): the Nobel site allows quoting and re-publishing excerpts of the scientific background (row nbc_quote of credibility_facts); the lecture is quoted in short phrases only and paraphrased otherwise. Ball, Mankiw and Romer (Brookings), Taylor's two papers (the American Economic Review and the Journal of Political Economy, on his page), King and Wolman (the Federal Reserve Bank of Richmond's Economic Quarterly) and Nakamura and Steinsson (the Quarterly Journal of Economics): short phrases in Chinese translation with the pages cited, and the numbers of their tables cited as facts; nothing is reprinted. ECB Working Paper 524 permits reproduction for educational and noncommercial purposes with the source acknowledged (row w524_licence). ECB Working Paper 535 and Occasional Paper 46 reserve all rights and permit reproduction only with written authorisation (rows w535_rights, op_rights): they are quoted in short phrases and their numbers cited as facts, nothing more. The imprint of Occasional Paper 46 and the first pages of Working Paper 524 print the authors' e-mail addresses; no row quotes them. The Crossref and Library of Congress records (rows crf_*, loc_*) are bibliographic metadata.",
+  "used_in": [
+    54
+  ],
+  "fetch": "data/fetch/newkeynesian54.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 54 (references_zh.tex): akerlof2001, bmr1988 (Chapter 48's item), taylor1979, taylor1980, king2000, wolman1999, nobel2006adv, nobel2011adv, dhyne2005, fabiani2005, altissimo2006, ns2008, calvo1983, mankiw1985, ay1985, bk2004, loc54.",
+  "notes": "Every quotation of a document with a text layer is copied from the text as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, all strings of a JSON record; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. The text layer of Ball, Mankiw and Romer runs words together ('Whilewords', 'menucosts'): the rows keep it as it is; it reads the M/P of the page image as 'MIP' (b88_first) and the π'(P*) of the page image as '-a'(P*)' (b88_second), and equation (1), which the rows do not quote, is read from the page image. King's text layer writes z squared as 'z2' (kg_root). Akerlof's lecture is a scan whose text layer spaces out the letters: its rows were typed from the page images and each was found in the text layer of its PDF page with spaces and hyphens removed. Taylor (1980) has no usable text layer on the pages quoted: its rows (t80_*) were typed from the page images and are not checked against a text (format image); in Table 2 (t80_t2_obs, t80_t2_n2, t80_t2_n3) the column for contracts of 4 quarters is not used, because its figure at lag 2 is damaged in the scan. Table 2 of ECB Working Paper 524 is quoted twice: w524_t2_freq from the text without -layout, which gives the labels first and then the figures, and w524_t2_inv and w524_t2_med from the layout text, which pairs them by row; Table 3 (w524_t3_euro, w524_t3_us) from the layout text, the columns named by w524_t3_text and the note w524_t3_note. In the layout text of Table 9 of ECB Working Paper 535 (w535_t9_*) a row prints the means of the countries' surveys that rate the theory, then the euro area's mean, then the integer ranks of four other surveys: the euro area's mean is the last figure with a decimal point, and each row reads only that figure. Readings of the numbers (checks/check_ch54.py, READINGS): w535_abs, w535_years, w535_implicit, w535_explicit, op_45q, op_us: the English cardinals ('nine', 'five', 'four', 'two') as numbers; t80_t2_obs, t80_t2_n2, t80_t2_n3, w524_t3_euro, w524_t3_us: every figure of the quotation; the other rows: the figures their rules name (the years of the citations only where the chapter gives them). The Crossref rows (crf_taylor1980, crf_calvo1983, crf_mankiw1985, crf_ay1985, crf_bk2004) quote the strings of the record in its order, from the pages to the volume: the pages and the volume are read, the published title is the words between. King's Figure 2 is drawn, he says, with θ = .20 (kg_impact), while his footnotes 25 and 26 give β = .99, φ = .05 and a rise of the price level of .2 on impact (kg_fn25, kg_fn26), which make θ the smaller root 0.80: the chapter's 史料说明 says so. Not obtained: the texts of Calvo (1983), Mankiw (1985), Akerlof and Yellen (1985) and Bils and Klenow (2004) (journal articles; the Crossref records give their published data, and the chapter relies on King, Akerlof's lecture, the scientific background of 2006 and Nakamura and Steinsson for what they say), Summers (1988), quoted by Ball, Mankiw and Romer, Chari, Kehoe and McGrattan (2000), quoted by King and by Prescott's lecture (rbc_facts), and Phelps and Taylor (1977), quoted by King and the scientific background of 2006. The Library of Congress records give the years of birth (Mankiw, Taylor and Calvo in a source note or a variant form of the name, as the notes of the rows say).",
+  "sources": {
+    "akerlof2001_54": {
+      "url": "https://www.nobelprize.org/uploads/2018/06/akerlof-lecture.pdf",
+      "format": "image",
+      "sha256": "98af0542e27145600fcf0bae47c79c5ef6bd38ef3fe3a2659b9f5249b3ba29af",
+      "version": "George A. Akerlof, 'Behavioral Macroeconomics and Macroeconomic Behavior', Prize Lecture, December 8, 2001, as printed for the Nobel Foundation (30 pages, printed pages 365-394: printed page = PDF page + 364); a scan whose text layer spaces out every letter, so its quotations are typed from the page images (format image): each was found by the builder in the text layer of its PDF page once spaces and hyphens are removed",
+      "retrieved": "2026-12-14"
+    },
+    "bmr1988_54": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1988/01/1988a_bpea_ball_mankiw_romer_akerlof_rose_yellen.pdf",
+      "format": "pdf",
+      "sha256": "fe935b16c1233627bc97c6988552676b64cfe39c9fa0f7471456c2e508325068",
+      "version": "Laurence Ball, N. Gregory Mankiw and David Romer, 'The New Keynesian Economics and the Output-Inflation Trade-off', Brookings Papers on Economic Activity 1988:1, pp. 1-82, with the comments of Akerlof, Rose and Yellen (scan with a text layer that runs words together; printed page = PDF page); the same file as ratex_facts (bmr1988_48)",
+      "retrieved": "2026-12-10"
+    },
+    "taylor1979_54": {
+      "url": "https://web.stanford.edu/~johntayl/Onlinepaperscombinedbyyear/1979/Staggered_Wage_Setting_in_a_Macro_Model.pdf",
+      "format": "pdf",
+      "sha256": "3c84e21129e0279dac995b5e947c7c9acebd117ab5f682a17843a6ba6c1b5064",
+      "version": "John B. Taylor, 'Staggered Wage Setting in a Macro Model', American Economic Review 69(2), Papers and Proceedings, May 1979, pp. 108-113, a scan with a text layer on the author's page at Stanford University (6 pages: printed page = PDF page + 107)",
+      "retrieved": "2026-12-14"
+    },
+    "taylor1980_54": {
+      "url": "https://web.stanford.edu/~johntayl/Onlinepaperscombinedbyyear/1980/Aggregate_Dynamics_and_Staggered_Contracts.pdf",
+      "format": "image",
+      "sha256": "8990a6a44f2ebb45dc24685abd281521009382e353f7ad31ee11430436d52bcf",
+      "version": "John B. Taylor, 'Aggregate Dynamics and Staggered Contracts', Journal of Political Economy 88(1), 1980, pp. 1-23, on the author's page at Stanford University (23 pages; printed page = PDF page); a scan whose text layer is missing or unreadable on the pages used, so its quotations are typed from the page images (format image): the builder does not check them",
+      "retrieved": "2026-12-14"
+    },
+    "king2000_54": {
+      "url": "https://www.richmondfed.org/-/media/richmondfedorg/publications/research/economic_quarterly/2000/summer/pdf/king.pdf",
+      "format": "pdf",
+      "sha256": "ec408b82b7ce5b45e788ab7b68f94214070691a779b98f243c4a2c2455cc0f56",
+      "version": "Robert G. King, 'The New IS-LM Model: Language, Logic, and Limits', Federal Reserve Bank of Richmond Economic Quarterly 86(3), Summer 2000, pp. 45-103 (printed page = PDF page + 44)",
+      "retrieved": "2026-12-14"
+    },
+    "wolman1999_54": {
+      "url": "https://www.richmondfed.org/-/media/richmondfedorg/publications/research/economic_quarterly/1999/fall/pdf/wolman.pdf",
+      "format": "pdf",
+      "sha256": "953ca9e566483658c50ee30d6554ef16b1fcace907a30704c8d381b031ff2adf",
+      "version": "Alexander L. Wolman, 'Sticky Prices, Marginal Cost, and the Behavior of Inflation', Federal Reserve Bank of Richmond Economic Quarterly 85(4), Fall 1999, pp. 29-48 (printed page = PDF page + 28)",
+      "retrieved": "2026-12-14"
+    },
+    "adv2006_54": {
+      "url": "https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2006.pdf",
+      "format": "pdf",
+      "sha256": "e77e019b0e036134f9ea650ee46fcfd3c7f1322af1b15876ab878f36ac3bd08d",
+      "version": "The Royal Swedish Academy of Sciences, 'Edmund Phelps's Contributions to Macroeconomics', scientific background on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2006 (cited by PDF page)",
+      "retrieved": "2026-12-14"
+    },
+    "adv2011_54": {
+      "url": "https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2011.pdf",
+      "format": "pdf",
+      "sha256": "0a4022b6171ddc32b1203fc61ebd1f9b30848bbf728323adfe2719f15fa4d144",
+      "version": "The Royal Swedish Academy of Sciences, 'Empirical Macroeconomics', scientific background on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2011 (cited by PDF page)",
+      "retrieved": "2026-12-14"
+    },
+    "ecbwp524_54": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp524.pdf",
+      "format": "pdf",
+      "sha256": "7b06161bddf987f2a5bceddc0e62084441457a5fbe2a81f057c9c61b0ad325c9",
+      "version": "Emmanuel Dhyne, Luis J. Álvarez, Hervé Le Bihan, Giovanni Veronese, Daniel Dias, Johannes Hoffmann, Nicole Jonker, Patrick Lünnemann, Fabio Rumler and Jouko Vilmunen, 'Price Setting in the Euro Area: Some Stylized Facts from Individual Consumer Price Data', ECB Working Paper Series No. 524, September 2005 (printed page = PDF page - 1)",
+      "retrieved": "2026-12-14"
+    },
+    "ecbwp535_54": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp535.pdf",
+      "format": "pdf",
+      "sha256": "6f8e9ba8e6ec7082e6831f1d62192ad575c14aefbbdfb1f12b8c363ba0be0b6e",
+      "version": "Silvia Fabiani, Martine Druant, Ignacio Hernando, Claudia Kwapil, Bettina Landau, Claire Loupias, Fernando Martins, Thomas Mathä, Roberto Sabbatini, Harald Stahl and Ad Stokman, 'The Pricing Behaviour of Firms in the Euro Area: New Survey Evidence', ECB Working Paper Series No. 535, October 2005 (printed page = PDF page - 1)",
+      "retrieved": "2026-12-14"
+    },
+    "ecbocp46_54": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/scpops/ecbocp46.pdf",
+      "format": "pdf",
+      "sha256": "8f9c86abac2139b242f0f7bc87002c44727ee7ac8717df8be460f5936a5891b1",
+      "version": "Filippo Altissimo, Michael Ehrmann and Frank Smets, 'Inflation Persistence and Price-Setting Behaviour in the Euro Area: A Summary of the IPN Evidence', ECB Occasional Paper Series No. 46, June 2006 (printed page = PDF page - 1)",
+      "retrieved": "2026-12-14"
+    },
+    "ns2008_54": {
+      "url": "https://eml.berkeley.edu/~jsteinsson/papers/fivefacts.pdf",
+      "format": "pdf",
+      "sha256": "b871faf344189d8cc2d35772fd284f91bc1b8bdb8cf9613e726e151ef25d9ecd",
+      "version": "Emi Nakamura and Jón Steinsson, 'Five Facts about Prices: A Reevaluation of Menu Cost Models', Quarterly Journal of Economics 123(4), November 2008, pp. 1415-1464, the published pages on Steinsson's page at the University of California, Berkeley (printed page = PDF page + 1414)",
+      "retrieved": "2026-12-14"
+    },
+    "cr_taylor1980_54": {
+      "url": "https://api.crossref.org/works/10.1086/260845",
+      "format": "json",
+      "sha256": "76083662fe3a964fb04c4948342d4d9bb2acbc9ca7880fbfeccd8eee75dc3217",
+      "version": "Crossref, the record of DOI 10.1086/260845: Taylor (1980), Journal of Political Economy",
+      "retrieved": "2026-12-14"
+    },
+    "cr_calvo1983_54": {
+      "url": "https://api.crossref.org/works/10.1016/0304-3932(83)90060-0",
+      "format": "json",
+      "sha256": "1860f691ad03e4e3773541b41b314dd46cd1724cd5be372305d54e34771a60d7",
+      "version": "Crossref, the record of DOI 10.1016/0304-3932(83)90060-0: Calvo (1983), Journal of Monetary Economics",
+      "retrieved": "2026-12-14"
+    },
+    "cr_mankiw1985_54": {
+      "url": "https://api.crossref.org/works/10.2307/1885395",
+      "format": "json",
+      "sha256": "44e417c8c7a1505baf9af237279e9ca66df2e617d39d303166e4de54a8aec653",
+      "version": "Crossref, the record of DOI 10.2307/1885395: Mankiw (1985), Quarterly Journal of Economics",
+      "retrieved": "2026-12-14"
+    },
+    "cr_ay1985_54": {
+      "url": "https://api.crossref.org/works/10.1093/qje/100.Supplement.823",
+      "format": "json",
+      "sha256": "bf70893adfb39581abd7d5a3ce4656f60b9781f8aec81ef16fcf9e116023d857",
+      "version": "Crossref, the record of DOI 10.1093/qje/100.Supplement.823: Akerlof and Yellen (1985), Quarterly Journal of Economics",
+      "retrieved": "2026-12-14"
+    },
+    "cr_bk2004_54": {
+      "url": "https://api.crossref.org/works/10.1086/422559",
+      "format": "json",
+      "sha256": "2996b846fe6dd6477bc2565526e1c7fc757d8348c48d2aa92ffe9149df057fdf",
+      "version": "Crossref, the record of DOI 10.1086/422559: Bils and Klenow (2004), Journal of Political Economy",
+      "retrieved": "2026-12-14"
+    },
+    "loc_akerlof54": {
+      "url": "https://id.loc.gov/authorities/names/n82241976.madsrdf.json",
+      "format": "json",
+      "sha256": "9b8d07fc24b43344f9623a24273f3633d862f4b1d48e090ae27e3ad9df11e9a9",
+      "version": "Library of Congress Name Authority File, record n82241976 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    },
+    "loc_yellen54": {
+      "url": "https://id.loc.gov/authorities/names/n90615692.madsrdf.json",
+      "format": "json",
+      "sha256": "3a23e3c5ced8f907c1f365a63d4dea8d20885c1b1c79fc97fcd94511410ed997",
+      "version": "Library of Congress Name Authority File, record n90615692 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    },
+    "loc_taylor54": {
+      "url": "https://id.loc.gov/authorities/names/n82035500.madsrdf.json",
+      "format": "json",
+      "sha256": "c5890f94cf179f2d73beeaee315b3bed0637fd0b48f9c6fccc6057787eb462ed",
+      "version": "Library of Congress Name Authority File, record n82035500 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    },
+    "loc_calvo54": {
+      "url": "https://id.loc.gov/authorities/names/n88276804.madsrdf.json",
+      "format": "json",
+      "sha256": "20a62d983ea07c7e1115b6ae3964a6e0c5ebc37affbad65d303651086c003caa",
+      "version": "Library of Congress Name Authority File, record n88276804 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    },
+    "loc_mankiw54": {
+      "url": "https://id.loc.gov/authorities/names/n86000313.madsrdf.json",
+      "format": "json",
+      "sha256": "f3f48b72f13b18a7f051198568f71b7985afd7e0e815a176892f552d6ca4ac26",
+      "version": "Library of Congress Name Authority File, record n86000313 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    }
+  }
+}

@@ -954,6 +954,7 @@
 - **案例**：欧元区通胀持续性研究网络的微观价格证据
 - **对照框候选**：名义刚性 vs 实际刚性；实际经济周期 vs 新凯恩斯
 - **前置**：第 53 章（实际经济周期）
+- **已写成（2026-12）**：以 2001 年 12 月 8 日阿克洛夫的诺贝尔奖演讲开场（新古典宏观经济学坚持每个决定都与最大化一致，放弃货币工资粘滞的假定，先靠不完全信息、后靠技术冲击，点起庆祝的篝火，配上卢卡斯与萨金特的《凯恩斯主义宏观经济学之后》；偏离完全理性一点点就足以推翻货币中性，巴罗 1977 年对交错合同的批评），以第 53 章交来的问题结束开场。七节：当时的世界（Ball、曼昆与 Romer 1988 年的回顾：菜单成本听起来微不足道，实际刚性本身不妨碍名义价格灵活；科学院 2006 年的科学背景：菲尔普斯与泰勒 1977 年、Fischer 1977 年、泰勒 1979 年、卡尔沃的写法；1985 年《经济学季刊》第 100 卷的两篇；King 2000 年的“新瓶装的旧酒”与四个关键想法）；交错的合同（泰勒 1979 年的 1 月与 7 月，1980 年的合同乘数；他脚注里的 ARMA(2, 1) 用 statsmodels 的 arma2ma 写成移动平均，1.66、1.82、1.71；`fig:nk_taylor` 画他表 2 的观察值与 2、3 个季度合同的权重；卡尔沃的随机调价，King 的 $\eta$；对照框“泰勒的合同与卡尔沃的定价”；King 的式 (11)(12)(14)(15)，关键方程 `eq:nk-nkpc`，接第 44 章 `eq:naturalrate-curve`；深入框补出他附录 A 的中间一步）；小摩擦，大波动（Ball、曼昆与 Romer 的式 (1)：私人的损失二阶、产出的效应一阶；阿克洛夫的 $\varepsilon=0.05$；近似理性；总需求的外部性与扔纸的比方；实际刚性放大名义摩擦，劳动供给弹性；对照框“名义刚性与实际刚性”）；价格调整怎样分摊冲击（King 的式 (16)(17)，$h=1$ 时 $\theta=\eta$；linearsolve 3.6.3 求解；`ex:nk-calvo` 与 `tab:nk-theta`：欧元区 15.1\%、美国 24.8\%、不算促销 9\%—12\%，$\eta=(1-f)^3$；`fig:nk_irf`：$h=1$ 产出当季 0.61\%，$h=0.1$ 一年后还有 0.46\%；误区框“价格多久一调，冲击的影响就持续多久”）；微观价格的证据（Bils 与 Klenow 的 21\%，Nakamura 与 Steinsson 的五个事实，Dhyne 等人的 6.6 个月与 13.0 个月，能源 78.0\% 与服务 5.6\%；`fig:nk_micro`；案例框“欧元区 · 2003—2004 · 企业为什么不调价”：Fabiani 等人的 11,000 多家企业，隐含合同 2.7 分，菜单成本与信息成本 1.6 分，Altissimo 等人的总结）；争论（粘住的价格能不能造出持久的波动：King 与普雷斯科特转述 Chari、Kehoe 与 McGrattan，$h$ 要小于 0.13；调价的时机由什么决定：Wolman 的 0.02\%，Caplin 与 Spulber，曼昆与 Reis；史料说明：King 的 $\theta=0.20$ 看来是 $1-\theta$，泰勒 1980 年与阿克洛夫的扫描本，没有取得的正文）；今天还剩什么（同一个核心，对照框“实际经济周期与新凯恩斯”；2011 年科学背景的后顾一项；持续性随政策体制而变，指向第 55 章；越后屋的换算表；耶伦）。研究记录在 `docs/agent_prompts/ch54_research.md`。
 
 #### 第 55 章 `ch:consensus` 新共识：三方程模型、泰勒规则与通胀目标制 — `zh/ch55_consensus.tex`
 *The new consensus: the three-equation model, the Taylor rule and inflation targeting*
@@ -1519,5 +1520,6 @@ sec:budget-world sec:budget-constraint eq:budget-dynamics ex:budget-us sec:budge
 sec:latamdebt-world sec:latamdebt-arithmetic eq:latamdebt-dynamics ex:latamdebt-brazil sec:latamdebt-1982 sec:latamdebt-lost sec:latamdebt-brady ex:latamdebt-buyback sec:latamdebt-debate sec:latamdebt-legacy
 sec:hyperinflation-world tab:hyperinflation-peaks sec:hyperinflation-cagan eq:hyperinflation-cagan ex:hyperinflation-two sec:hyperinflation-four sec:hyperinflation-1985 ex:hyperinflation-taxlag sec:hyperinflation-repeated sec:hyperinflation-test sec:hyperinflation-debate sec:hyperinflation-legacy
 sec:rbc-world sec:rbc-model eq:rbc-foc sec:rbc-calibration ex:rbc-calibration sec:rbc-solve tab:rbc-moments sec:rbc-residual sec:rbc-test sec:rbc-debate sec:rbc-legacy
+sec:nk-world sec:nk-staggered eq:nk-nkpc sec:nk-menu sec:nk-solve ex:nk-calvo tab:nk-theta sec:nk-test sec:nk-debate sec:nk-legacy
 nav:contents nav:compare
 ```
