@@ -159,7 +159,7 @@ def cons_it():
     a1.set_xticks(range(1985, 2008, 5))
     a1.set_ylim(-1.5, 18)
     a1.set_ylabel("%")
-    _title(a1, T("(a) 采用以后，通胀都低而稳", "(a) After adoption, inflation is low and steady"))
+    _title(a1, T(f"(a) {lo} 年以后，四国通胀都低而稳", f"(a) From {lo}, inflation low and steady in all four"))
 
     _grid(a2)
     a2.axhline(0, color=MUTED, lw=0.7, zorder=2)

@@ -52,13 +52,16 @@ row (the fetch script and the check assert that no quotation or note holds an '@
   `b` to `scipy.linalg.eigvals`: at γπ = 0.983 two lie outside the unit circle and linearsolve exits, at 0.984 three,
   and it solves. The closed forms of the deeper box are checked against linearsolve on 200 random draws, the
   determinacy condition (Woodford's (2.5) in the book's symbols) on 240.
-- **Taylor's rule on today's data.** Taylor gives only the trend's growth (2.2% a year, 1984.1–1992.3); the book makes
-  the gap average zero over those quarters (本书的设定) and adds a least-squares trend over the same quarters
-  (`numpy.polyfit`, 3.0% a year). With today's NIPA data the 2.2% trend puts 1992Q3's gap at +2.0% and the rule at
-  5.10% against 3.26%; the fitted trend gives 3.39%, a correlation of 0.94 (0.77 for the 2.2% trend), but on average
-  0.9 points below the actual rate. Taylor's deviation of 1987 (easing after the crash) does not appear: the actual rate
-  is above both rules in all four quarters of 1987. Orphanides used the data of January 1993, which the book does not
-  have; said in the 史料说明.
+- **Taylor's rule on today's data.** Taylor gives the trend's growth (2.2% a year, 1984.1–1992.3); Orphanides (p. 10)
+  says his potential output came from log-linear detrending of output over 1984–1992. The book applies that method to
+  today's data: a least-squares trend over the same quarters (`numpy.polyfit`, 3.0% a year) gives 3.39% in 1992Q3
+  against 3.26%, a correlation of 0.94 over 1987–1992, but on average 0.9 points below the actual rate. Taylor's 2.2%
+  carried over to today's data (levelled so the gap averages zero, 本书的设定) gives a correlation of 0.77 and puts
+  1992Q3's gap at +2.0% and the rule at 5.10%; Taylor himself (p. 203) says the economy fell below trend in the 1990–91
+  recession and the gap had narrowed only slightly since, so the positive gap is an artefact of the old growth rate on
+  revised data (本书的解读). Taylor's deviation of 1987 (easing after the crash) shows only as a narrowing gap: the
+  actual rate is above both rules in all four quarters of 1987, and the gap shrinks most in 1987Q4. Orphanides used the
+  data of January 1993, which the book does not have; said in the 史料说明.
 - **Chile's three dates.** Pérez Caldentey's text says January 1991 and his footnote 21 September 1990 (the first target
   range); Hammond's Table A gives September 1999 (formal adoption, his note to Figure 1). The figure marks September
   1990 and September 1999 (史料说明).

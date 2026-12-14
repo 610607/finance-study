@@ -249,6 +249,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     't93_eq1': [('+ |.5', 'num'), ('+ |.5', 'num'), ('- |2', 'num'), ('+ |2', 'num'), ('(|1', 'num')],
     't93_defs': [('previous |four', 'card')],
     't93_trend': [('equals |2.2', 'num'), ('from |1984.1', 'num'), ('through |1992.3', 'num')],
+    't93_below': [('during the |1990', 'num')],
     't93_target': [('equal |4', 'num'), ('or |2', 'num')],
     't93_feature': [('of |2', 'num')],
     't93_equil': [('The |2', 'num'), ('of |2.2', 'num')],
@@ -269,6 +270,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'wd_wicksell': [('(|1898', 'num')],
     'or_title': [('December |1997', 'num')],
     'or_vintage': [('January |1993', 'num'), ('quarter of |1992', 'num')],
+    'or_detrend': [('starting in |1984', 'num'), ('ending in |1992', 'num')],
     'or_table2': [('Table |2', 'num'), ('Rule: |1987', 'num'), (':|1', 'num'), ('-|1992', 'num'), (':|4', 'num')],
     'or_shown': [('table |2', 'num')],
     'or_58': [('is |58', 'num'), ('staggering |200', 'num')],
@@ -318,7 +320,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return []
 
 
-N_QUOTED = 106
+N_QUOTED = 108
 # printed page = PDF page + offset; Woodford's manuscript and Goodfriend and King's working paper are cited by PDF page
 OFFSETS = {"taylor1993_55": 194, "cgg1999_55": -1, "hammond2012_55": -2, "mp1997uk_55": 70, "boeqb1997_55": 240,
            "orph1998_55": -1, "pc2009_55": 102}
@@ -934,7 +936,7 @@ def world(F, Y, Q):
     said("1997 年的改革补上的正是这一块", F["mp_lacked"][0])
     has("gk_nber", "1997 NBER Macroeconomics Annual")
     assert Y["cr_gk1997"] == F["gk_nber"][0]
-    said("Goodfriend 与 King 在 1997 年的《NBER 宏观经济学年刊》上说", F["gk_nber"][0])
+    said("Goodfriend 与 King 为 1997 年的《NBER 宏观经济学年刊》写了一篇论文，他们在摘要里说", F["gk_nber"][0])
     has("gk_synth", "like the synthesis of the 1960s melds Classical with Keynesian ideas")
     said("它像 1960 年代的综合一样，把古典的思想与凯恩斯的思想熔在一起", 1960)
     has("gk_activist", "activist monetary policy which is a simple system of inflation targets")
@@ -996,35 +998,57 @@ def taylor(F, Y, Q):
     A, B = window()
     say("实际 GDP 与 GDP 平减指数取经济分析局的季度数据")
     said("联邦储备委员会 H.15 的月平均", 15)
-    said("本书让 1984 年第 1 季到 1992 年第 3 季的缺口平均为零（本书的设定）", A.year, A.quarter, B.year, B.quarter)
-    g, gl = f.attrs["growth"], f.attrs["growth_log"]
-    assert round(g, 1) == round(gl, 1)
-    said("这段时间实际 GDP 每年平均增长 3.1\\%，比 2.2\\% 快", gl, tr[0])
-    last = f.loc[Q1]
-    said("沿 2.2\\% 的趋势，1992 年第 3 季的缺口成了正的 2.0\\%", tr[0], Q1.year, Q1.quarter, last["yA"])
-    said("规则因此给出 5.1\\%，实际的联邦基金利率只有 3.3\\%", last["ruleA"], last["ff"])
-    assert last["yA"] > 0
+    has("or_detrend", "Taylor's estimate of potential", "log-linear detrending of output")
+    od = F["or_detrend"]
+    assert od == [A.year, B.year]                                               # Taylor's method, over the same span
+    said("Orphanides 说明，泰勒对潜在产出的估计，来自对 1984—1992 年的产出作对数线性的去趋势", *od)
     b = f.attrs["slope"]
     assert round(b, 1) == round(100 * (np.exp(b / 100) - 1), 1)
+    assert b > tr[0]
+    assert (A.year, A.quarter, B.year, B.quarter) == (int(tr[1]), 1, int(tr[2]), 3)  # Taylor's own quarters
+    said("本书照这个办法，对今天的数据拟合泰勒那段时间的对数线性趋势，得到每年 3.0\\%，比泰勒的 2.2\\% 快", b, tr[0])
+    g, gl = f.attrs["growth"], f.attrs["growth_log"]
+    assert round(g, 1) == round(gl, 1)
+    said("这段时间实际 GDP 每年平均增长 3.1\\%", gl)
+    say("办法相同而增长率不同，本书认为主要是此后 GDP 修订的结果（本书的解读）")
+    last = f.loc[Q1]
     corr_a, corr_b = fit("ruleA")[1], fit("ruleB")[1]
-    said("改用同一段时间拟合的趋势，每年 3.0\\%，规则的起落就与实际一致：1987—1992 年各季的相关系数是 0.94，沿 2.2\\% 的趋势只有 0.77",
-         b, Q0.year, Q1.year, corr_b, tr[0], corr_a)
+    assert corr_b - corr_a > 0.1
+    said("沿这条拟合的趋势，规则的起落与实际大体一致：1987—1992 年各季的相关系数是 0.94", Q0.year, Q1.year, corr_b)
     below = float((f["ruleB"] - f["ff"]).mean())
     assert (f["ruleB"] < f["ff"]).sum() >= len(f) - 3                           # below the actual rate nearly always
     said("可这条规则平均比实际低 0.9 个百分点", -below)
+    said("若把 2.2\\% 原样搬到今天的数据上，并让同一段时间的缺口平均为零（本书的设定），相关系数只有 0.77", tr[0], corr_a)
+    said("这时 1992 年第 3 季的缺口成了正的 2.0\\%", Q1.year, Q1.quarter, last["yA"])
+    said("规则因此给出 5.1\\%，实际的联邦基金利率只有 3.3\\%", last["ruleA"], last["ff"])
+    assert last["yA"] > 0 and last["yB"] < 0                                    # Taylor's sign is the fitted trend's
+    has("t93_below", "above trend in the late 1980s", "fell below trend during the 1990-91 recession",
+        "narrowed only slightly since the end of the 1990-91 recession")
+    said("泰勒自己说，经济在 1980 年代后期高于趋势，在 1990—1991 年的衰退中落到趋势之下", 1980, F["t93_below"][0],
+         F["t93_below"][0] + 1)
+    say("衰退结束以后缺口只缩小了一点", "所以这个正缺口不是泰勒的判断，而是旧的增长率套在新数据上的结果（本书的解读）")
     y87 = f.loc["1987Q1":"1987Q4"]
-    assert len(y87) == 4 and (y87["ff"] > y87["ruleB"]).all()
-    say("1987 年的四个季度里，联邦基金利率都高于按拟合趋势算的规则，看不出泰勒说的股灾后的放松（本书的核对）")
+    assert len(y87) == 4
+    for rule in ("ruleA", "ruleB"):
+        gap = y87["ff"] - y87[rule]
+        assert (gap > 0).all()                                                  # above both rules in every quarter
+        step = -gap.diff().dropna()
+        assert (step > 0).all() and str(step.idxmax()) == "1987Q4"              # narrowing, most in the crash quarter
+        assert (f.loc["1987Q1":"1988Q4", "ff"] > f.loc["1987Q1":"1988Q4", rule]).all()   # never below in the next year
+    say("1987 年的四个季度里，联邦基金利率都高于两条规则，差距逐季缩小")
     COVERED.append("1987 年的四个季度里")
+    said("股市崩盘所在的第 4 季缩小得最多（本书的核对）", 4)
+    say("泰勒说的放松，在今天的数据里只表现为差距缩小，联邦基金利率没有落到规则之下（本书的解读）")
     has("or_vintage", "data available at the time Taylor first presented his work, as of January 1993")
     said("联邦储备委员会的 Orphanides 后来重建这条规则，用的是泰勒最初报告时、1993 年 1 月可得的国民账户数据", F["or_vintage"][0],
          month("or_vintage", "January"))
-    said("规则按泰勒的式 (1)：通胀取 GDP 平减指数的四季涨幅；缺口对两种趋势计算，一种每年增长 2.2\\%（泰勒的值，本书让 1984 年第 1 季—1992 年第 3 季的缺口平均为零）",
-         e[4], tr[0], A.year, A.quarter, B.year, B.quarter)
+    said("规则按泰勒的式 (1)，通胀取 GDP 平减指数的四季涨幅", e[4])
+    said("缺口对两种趋势计算：一种照泰勒的办法，对 1984 年第 1 季—1992 年第 3 季的实际 GDP 拟合对数线性趋势；一种把泰勒的 2.2\\% 原样搬来",
+         A.year, A.quarter, B.year, B.quarter, tr[0])
     said("联邦基金利率与泰勒规则（1987 年第 1 季—1992 年第 3 季，\\%）", Q0.year, Q0.quarter, Q1.year, Q1.quarter)
     # the example
     said("\\begin{example}{1992 年第 3 季的泰勒规则}", Q1.year, Q1.quarter)
-    said("按今天的数据，1992 年第 3 季的 GDP 平减指数比一年前高 2.07\\%；对拟合的趋势，缺口是 $-1.44$\\%", Q1.year, Q1.quarter,
+    said("按今天的数据，1992 年第 3 季的 GDP 平减指数比一年前高 2.07\\%；对照泰勒的办法拟合的趋势，缺口是 $-1.44$\\%", Q1.year, Q1.quarter,
          last["p"], last["yB"])
     assert last["yB"] < 0
     # the display: the rounded inputs give the printed result (2 + 2.07 + 0.035 - 0.72 = 3.385), and so does the rule
@@ -1034,9 +1058,9 @@ def taylor(F, Y, Q):
     say(f"i={e[3]:g}+{pr:.2f}+{e[1]:g}\\times({pr:.2f}-{e[2]:g})+{e[0]:g}\\times({yr:.2f})={last['ruleB']:.2f} .")
     r2 = {k: round(last[k], 2) for k in ("ff", "ruleA", "ruleB")}               # the differences of the printed rates
     said("这一季联邦基金利率的平均是 3.26\\%，两者只差 0.13 个百分点", last["ff"], r2["ruleB"] - r2["ff"])
-    said("对 2.2\\% 的趋势，缺口是 $+2.00$\\%，规则就成了 5.10\\%，比实际高 1.84 个百分点", tr[0], last["yA"], last["ruleA"],
+    said("若把 2.2\\% 原样搬来，缺口是 $+2.00$\\%，规则就成了 5.10\\%，比实际高 1.84 个百分点", tr[0], last["yA"], last["ruleA"],
          r2["ruleA"] - r2["ff"])
-    said("同一条规则，只因为趋势不同，建议就差了 1.7 个百分点", last["ruleA"] - last["ruleB"])
+    said("同一条规则，只因为趋势的增长率不同，建议就差了 1.7 个百分点", last["ruleA"] - last["ruleB"])
     # the pitfall
     has("t93_notmech", "need not be a mechanical formula", "requires judgment and cannot be done by computer")
     has("t93_include", "nominal income rule", "would not include pure discretionary policy")
@@ -1155,9 +1179,9 @@ def oil(F, Y, Q):
          jul, o[0], aug, o[2], o[1], octo, o[3], jul, o[4], octo, o[5])
     has("t93_cea", "one-year temporary increase in oil prices of 50 percent")
     has("t93_cea2", "(GDP deflator)", "real output to fall by about the same amount")
-    said("油价暂时上涨 50\\%、为期一年，会使价格水平（GDP 平减指数）暂时上升约 1\\%", F["t93_cea"][0], F["t93_cea2"][0])
+    said("油价暂时上涨 50\\%、为期一年，可能使价格水平（GDP 平减指数）暂时上升约 1\\%", F["t93_cea"][0], F["t93_cea2"][0])
     has("t93_literal", "Taken literally, equation 1", "price level would rise more than real output would fall")
-    said("照字面理解式 (1)，利率目标该比原来高", F["t93_eq1"][4])
+    said("照字面理解式 (1)，利率目标该比没有冲击时高", F["t93_eq1"][4])
     has("t93_temp", "temporary and would soon disappear")
     fu = F["t93_futures"]
     has("t93_futures", "doubled by mid-October", "December 1991 futures price rose only about $4")
@@ -1189,10 +1213,10 @@ def principle(F, Y, Q):
     say(WOODFORD_RULE)
     has("wd_def", "sustained increase in the inflation rate by k percent", "raised by more than k percent")
     has("wd_gap", "(1−β)/κ percent", "if and only if the coeffic")
-    said("通胀每永久地高 1 个百分点，长期的平均缺口高 $(1-\\beta)/\\kappa$ 个百分点；规则满足泰勒原则，当且仅当系数满足式 (2.5)", 1, 1,
+    said("通胀每永久地高 1 个百分点，长期的平均缺口高 $(1-\\beta)/\\phi$ 个百分点；规则满足泰勒原则，当且仅当系数满足式 (2.5)", 1, 1,
          2.5)
     has("wd_classic", "regardless of the size of β and κ")
-    said("泰勒的系数 $\\phi_\\pi=1.5$、$\\phi_y=0.5$", *F["wd_classic"])
+    said("泰勒的系数 $\\gamma_\\pi=1.5$、$\\gamma_y=0.5$ 不论 $\\beta$ 与 $\\phi$", *F["wd_classic"])
     for b in (0.9, 0.99, 0.999):
         for k in (0.01, 0.1, 1.0):
             assert F["wd_classic"][0] + (1 - b) / k * F["wd_classic"][1] > 1
@@ -1203,8 +1227,8 @@ def principle(F, Y, Q):
     assert lo < th < hi
     n_lo, n_hi = outside(lo, gy), outside(hi, gy)
     assert not solves(lo, gy) and solves(hi, gy)
-    said("$\\gamma_\\pi=0.983$ 时，模的大小不小于 1 的广义特征值只有 2 个，少于 3 个非前定的变量", lo, 1, n_lo,
-         len(VARS) - 2)
+    said("模不小于 1 的广义特征值就要与非前定的变量一样多（本书的解读）", 1)
+    said("$\\gamma_\\pi=0.983$ 时这样的特征值只有 2 个，少于 3 个", lo, n_lo, len(VARS) - 2)
     said("$\\gamma_\\pi=0.984$ 时有 3 个，解是唯一的", hi, n_hi)
     has("wd_wicksell", "Wicksell's (1898)", '"cumulative process"')
     has("wd_spiral", "lower perceived real interest rate", "self-fulfillin")
@@ -1263,7 +1287,7 @@ def design(F, Y, Q):
     has("qb_external", "appointed by the Chancellor", "recognised experts in their field")
     two, four = F["qb_internal"][0], F["qb_external"][0]
     assert two + four == six and F["qb_internal"][1] == F["qb_external"][1] == 3
-    said("6 人里，2 名由行长与财政大臣商量后任命", six, two)
+    said("6 人里，2 名由行长征询财政大臣以后任命", six, two)
     said("4 名由财政大臣任命，是各自领域公认的专家，任期都是三年", four)
     has("qb_treasury", "may contribute to the discussion, but has no vote")
     has("qb_override", "extreme economic circumstances", "national interest", "limited period",
@@ -1286,8 +1310,12 @@ def design(F, Y, Q):
          month("mp_oct8", "October"), F["mp_lacked"][0], month("mp_lacked", "May"), F["mp_lacked"][0], 5)
     has("mp_rpix", "RPIX was to remain in a range of 1 to 4 percent")
     has("mp_point", "point target of 2.5 percent")
-    said("\\cmprow{目标}{RPIX 每年 1\\%—4\\%，后来改成 2.5\\% 的点目标", *F["mp_rpix"], F["mp_point"][0])
-    said("{RPIX 2.5\\%，偏离 1 个百分点写公开信", F["qb_12june"][1], F["qb_letter"][0])
+    has("qb_old", "2.5% or less")
+    said("\\cmprow{目标}{RPIX 每年 1\\%—4\\%，后来是 2.5\\% 的点目标，写作“2.5\\% 或更低”", *F["mp_rpix"], F["mp_point"][0],
+         F["qb_old"][0])
+    has("qb_mid", "mid-point")
+    said("{RPIX 2.5\\%，对称，偏离 1 个百分点写公开信", F["qb_12june"][1], F["qb_letter"][0])
+    say("财政大臣，在与行长的月度会议上定；英格兰银行只提供建议与信息")
     has("mp_meeting", "monthly meeting between the Chancellor and the Governor to set monetary policy was formalized")
     has("mp_advice", "remains that of advice and information")
     has("mp_minutes", "since April 1994", "prior lag of thirty years with one of six weeks")
@@ -1312,7 +1340,7 @@ def design(F, Y, Q):
     has("ha_positive", "positive targets")
     has("loc_friedman", "Friedman, Milton, 1912-2006")
     has("ha_bias", "overstate actual inflation")
-    said("测得的通胀往往把实际通胀高估约 0.5 个百分点", F["ha_bias"][0])
+    said("测得的通胀往往把真实的通胀高估约 0.5 个百分点", F["ha_bias"][0])
     has("ha_zlb", "zero lower bound")
     has("ha_deflation", "costs of deflation are greater than the costs of inflation")
     has("ha_13", "Industrialised countries")
@@ -1380,8 +1408,8 @@ def test(F, Y, Q):
     said("英国公众对通胀的态度不大可能在 5 月 6 日那天突然改变", month("sp_natural", "May"), 6)
     s = F["sp_window"]
     has("sp_window", "2016 bond pair", "2006 bond pair", "The 2001 bond pair", "two-week window")
-    said("两周的窗口里，2016 年那一对国债的预期通胀降了 60 个基点，2006 年的降了 55 个基点，2001 年的降了 39 个基点", 2016, s[0],
-         2006, s[1], 2001, s[2])
+    said("两周的窗口里，2016 年那一对国债的预期通胀降了 60 个基点（一个基点是百分点的百分之一）", 2016, s[0])
+    said("（一个基点是百分点的百分之一），2006 年的降了 55 个基点，2001 年的降了 39 个基点", 2006, s[1], 2001, s[2])
     has("sp_emu", "European Monetary Union (EMU)", "greater independence to its central bank")
     has("sp_roll", "Roll panel", "instrument independence")
     said("1993 年的 Roll 小组也主张中央银行有工具的独立", F["sp_roll"][0])
@@ -1438,8 +1466,9 @@ def debate(F, Y, Q):
     assert o[2] < o[1]
     has("or_naive", "naively specified that the rate would stay unchanged")
     last = taylor_frame().loc[Q1]
-    said("本书用今天的数据沿 2.2\\% 的趋势算，1992 年第 3 季的规则比实际高 1.8 个百分点", F["t93_trend"][0], Q1.year,
-         Q1.quarter, last["ruleA"] - last["ff"])
+    said("本书用今天的数据重算，照泰勒的去趋势办法，1992 年第 3 季的规则与实际几乎吻合", Q1.year, Q1.quarter)
+    assert abs(last["ruleB"] - last["ff"]) < 0.2                               # Taylor's method: nearly equal
+    said("把 2.2\\% 原样搬来，规则就比实际高 1.8 个百分点（本书的计算）", F["t93_trend"][0], last["ruleA"] - last["ff"])
     has("or_accumulate", "simple rules achieves good results in simulated models")
     has("cgg_above", "post-1979 rule", "significantly above unity")
     said("Clarida、Galí 与 Gertler 估计，1979 年以后的通胀系数明显大于 1，按这个估计，那以后的政策大体合乎泰勒原则（本书的解读）",
@@ -1457,7 +1486,7 @@ def deeper(F, Y, Q):
     said("他用的是 1993 年 1 月可得的数据", F["or_vintage"][0], 1)
     w = F["wd_11"]
     has("wd_11", "it = .04 + 1.5(πt − .02) + .5(yt − ȳt ),")
-    said("Woodford 把泰勒规则按小数写成 $i_t=0.04+1.5\\,(\\pi_t-0.02)+0.5\\,(y_t-\\bar y_t)$，与泰勒的式 (1) 相同", *w,
+    said("Woodford 把泰勒规则按小数写成 $i_t=0.04+1.5\\,(\\pi_t-0.02)+0.5\\,(y_t-\\bar y_t)$，他的 $y_t-\\bar y_t$ 就是泰勒的缺口，这与泰勒的式 (1) 相同", *w,
          F["t93_eq1"][4])
     said("Woodford 的论文本书用的是作者网站上 2001 年 1 月的稿本", year_of("woodford2001_55", r"January (\d{4})"), 1)
     assert "manuscript of January 2001" in version("woodford2001_55")
@@ -1466,11 +1495,11 @@ def deeper(F, Y, Q):
 
 def legacy(F, Y, Q):
     has("ha_zlb", "operational importance in the global economic slowdown experienced in 2008-09")
-    said("这一点在 2008—2009 年的全球衰退里有了操作上的意义", F["ha_zlb"][0], 2009)
+    said("这一点在 2008—2009 年的全球经济放缓里有了操作上的意义", F["ha_zlb"][0], 2009)
     e = irf(*VARIANTS["taylor"])["e_e"]
     said("按本章的模型，一次成本冲击过去以后，价格水平停在高 0.8\\% 的地方", e["P"].iloc[-1])
     said("\\chref{ch:alternatives}讲过瑞典 1931 年的物价水平目标", 1931)
-    said("泰勒 1990 年的论证是，暂时的油价冲击不该引起加息", F["t93_kuwait"][1])
+    said("泰勒对 1990 年油价冲击的论证是，暂时的油价冲击不该引起加息", F["t93_kuwait"][1])
     said("2021—2023 年的通胀起初被不少人判断为暂时的", 2021, 2023)
     said("泰勒规则里的 $r^{*}$ 取 2\\%，他的理由是它接近趋势增长率", F["t93_equil"][0])
     has("cgg_abstract", "abstract from investment and capital accumulation")
@@ -1485,7 +1514,9 @@ def takeaways(F, Y, Q):
          e[3])
     said("泰勒说它与 1987—1992 年实际的联邦基金利率吻合得出奇地好", 1987, 1992)
     assert fit("ruleB")[1] - fit("ruleA")[1] > 0.1 and last_gap(taylor_frame()) > 1.5
-    say("用今天的数据，吻合与否取决于产出的趋势怎样定。")
+    f = taylor_frame()
+    said("照他的去趋势办法用今天的数据重算，规则的起落仍与实际大体一致，只是平均低 0.9 个百分点。",
+         -float((f["ruleB"] - f["ff"]).mean()))
     formula("在这个模型里它就是均衡唯一的条件 $\\gamma_\\pi+(1-\\beta)\\gamma_y/\\phi>1$")
     said("美国的估计里，沃尔克以前的通胀系数小于 1，以后大于 1", 1, 1)
 
@@ -1541,7 +1572,7 @@ OTHER_LIVES = [("Thomas J. Sargent，1943 年生", "ch48_ratex"),
 EVENTS = [("\\chref{ch:credibility}讲过新西兰的《政策目标协议》", "ch49_credibility", "政策目标协议"),
           ("\\chref{ch:alternatives}里瑞典 1931 年的物价水平目标", "ch30_alternatives", "解释瑞典 1931 年后的价格水平目标"),
           ("\\chref{ch:monetarism}讲过货币目标的兴衰", "ch45_monetarism", "解释货币需求不稳定为什么让各国最终放弃货币目标制"),
-          ("\\chref{ch:rbc}的模型就是这个极限", "ch53_rbc", "\\label{ch:rbc}"),
+          ("\\chref{ch:rbc}讲的就是这样的模型", "ch53_rbc", "\\label{ch:rbc}"),
           ("\\chref{ch:wicksell}里维克塞尔的规则只看物价", "ch25_wicksell", "物价涨就提高利率，物价跌就降低利率"),
           ("就是\\chref{ch:newkeynesian}的式~\\eqref{eq:nk-nkpc}加上一个扰动", "ch54_newkeynesian",
            "\\pi_t=\\beta\\,\\E_t\\pi_{t+1}+\\phi\\,y_t ,"),
@@ -1559,15 +1590,15 @@ EVENTS = [("\\chref{ch:credibility}讲过新西兰的《政策目标协议》", 
           ("\\chref{ch:wicksell}的累积过程", "ch25_wicksell", "推导维克塞尔（1898）的累积过程"),
           ("\\chref{ch:credibility}讲的沃尔克反通胀", "ch49_credibility", "Paul A. Volcker，1927—2019"),
           ("维克塞尔的规则看的却是物价的水平", "ch25_wicksell", "利率的变化正比于物价\\emph{水平}的变化"),
-          ("零下限附近要不要补回过去的不足，又是\\chref{ch:zlb}的题目", "ch25_wicksell", "见\\chref{ch:consensus}与\\chref{ch:zlb}"),
+          ("零利率下限附近要不要补回过去的不足，又是\\chref{ch:zlb}的题目", "ch25_wicksell", "见\\chref{ch:consensus}与\\chref{ch:zlb}"),
           ("2021—2023 年的通胀", "ch74_inflation21", "\\chapter{2021—2023 年通胀}"),
           ("这个判断为什么出错，是\\chref{ch:inflation21}的问题", "ch74_inflation21", "这一判断为什么出错"),
-          ("供给冲击频繁时看穿冲击要什么条件，在\\chref{ch:fragmentation}", "ch78_fragmentation",
+          ("供给冲击频繁时看穿冲击要什么条件，留给\\chref{ch:fragmentation}", "ch78_fragmentation",
            "供给冲击频繁时，货币政策“看穿冲击”的条件"),
           ("中性利率是维克塞尔的自然利率的后代，看不见，只能估计", "ch25_wicksell", "是同一个想法的后代"),
-          ("它若下降，同一条规则就会建议过高的利率，这在\\chref{ch:stagnation}", "ch70_stagnation",
+          ("它若下降，同一条规则就会建议过高的利率，\\chref{ch:stagnation}会讨论这一点", "ch70_stagnation",
            "讨论 $r^{*}$ 及其不确定性"),
-          ("2008 年的危机让人重新看信用的摩擦，在\\chref{ch:gfc}与\\chref{ch:frictions}", "ch64_gfc", "\\chapter{2008 年金融危机}"),
+          ("2008 年的危机让人重新看信用的摩擦，\\chref{ch:gfc}与\\chref{ch:frictions}会讲到", "ch64_gfc", "\\chapter{2008 年金融危机}"),
           (NEXT, "ch56_endogenous", f"\\guidequestion{{{NEXT}}}")]
 # the chapters this one names, and where their labels are
 LATER = {"ch:newkeynesian": "ch54_newkeynesian", "ch:credibility": "ch49_credibility", "ch:alternatives": "ch30_alternatives",
