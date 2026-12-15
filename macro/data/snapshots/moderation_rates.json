@@ -1,0 +1,27 @@
+{
+ "title": "Monthly federal funds rate and 10-year Treasury yield, 1999-2007, for the conundrum of 2004-2005 in Chapter 62",
+ "source": "Board of Governors of the Federal Reserve System, Data Download Program, release H.15 (the whole release as one zip of SDMX-style XML, H15_data.xml)",
+ "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+ "series": "date (the first day of the month); ff: RIFSPFF_N.M, the monthly average of the federal funds effective rate; gs10: RIFLGFCY10_N.M, the monthly average of the 10-year Treasury constant maturity yield (both per cent a year, as the XML prints them, two decimals; the XML dates each month by its last day)",
+ "retrieved": "2026-12-13",
+ "license": "Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites it (bibitem h15data) and says which statements are its own calculation.",
+ "used_in": [
+  62
+ ],
+ "fetch": "data/fetch/moderation62.py",
+ "citation": "h15data",
+ "notes": "data/fetch/moderation62.py checks that each series keeps its short description (see 'definitions') and that every one of its observations was read.",
+ "definitions": {
+  "RIFSPFF_N.M": "Federal funds",
+  "RIFLGFCY10_N.M": "10-year Treasury constant maturity"
+ },
+ "documents": {
+  "h15_62": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+   "format": "zip",
+   "sha256": "9b87264ff28b8093b38d69012714e0b5d5179ed9833286f41f609cfb62fe182f",
+   "version": "H.15 data download, all series of the release in one zip, retrieved 2026-12-13 (the file of the release current that day); the same copy as h15_55 of consensus_us",
+   "retrieved": "2026-12-13"
+  }
+ }
+}

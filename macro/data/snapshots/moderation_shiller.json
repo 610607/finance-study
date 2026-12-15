@@ -1,0 +1,24 @@
+{
+ "title": "Shiller's monthly stock market data, 1881-2007: the S&P composite price and dividend, the 10-year rate, the real price and the CAPE ratio",
+ "source": "Robert J. Shiller, 'U.S. Stock Markets 1871-Present and CAPE Ratio' (ie_data.xls), his data page at Yale",
+ "url": "http://www.econ.yale.edu/~shiller/data/ie_data.xls",
+ "series": "date (the first day of the month); price: the S&P composite index, monthly average of daily closes; dividend: dividends per share, annual rate; gs10: the long interest rate (GS10), per cent; real_price: the price in dollars of the workbook's latest CPI; cape: the cyclically adjusted price-earnings ratio (the real price over the average of real earnings of the previous ten years). Values are the workbook's cells to ten significant figures.",
+ "retrieved": "2026-12-15",
+ "license": "Shiller's workbooks carry no terms of use; ie_data.xls has a sheet 'Disclaimer' (the data and the CAPE ratio were 'developed by Robert J. Shiller using various public sources', with no guarantee of accuracy), and his page (row sh_data of moderation_facts) offers the data for download. The book keeps only the columns and years it uses (to 2007), cites him (bibitem shiller62) and does not reproduce his figures; the charts of the chapter are its own.",
+ "used_in": [
+  62
+ ],
+ "fetch": "data/fetch/moderation62.py",
+ "citation": "shiller62",
+ "notes": "Shiller dates the months 1999.01 to 1999.12, so that 1999.1 is October; data/fetch/moderation62.py reads the month as the two digits after the point and checks that each month appears once. The real price depends on the CPI of the workbook's last month (2023-09 in the copy read), so only its ratios are used. The CAPE ratio starts in 1881-01.",
+ "documents": {
+  "shiller_62": {
+   "url": "http://www.econ.yale.edu/~shiller/data/ie_data.xls",
+   "format": "xls",
+   "sha256": "0df9392b7dacf91f756e92c8db508ad903c4588b43f3253680eec3dd8b40db68",
+   "version": "Shiller's workbook ie_data.xls (sheets Disclaimer and Data), the copy of 2026-12-15 (data to 2023-09)",
+   "retrieved": "2026-12-15",
+   "user_agent": "curl/8"
+  }
+ }
+}

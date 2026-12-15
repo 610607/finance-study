@@ -1,0 +1,24 @@
+{
+ "title": "Shiller's real home price index of the United States, 1890-2007",
+ "source": "Robert J. Shiller, 'US Home Prices 1890-Present' (Fig3-1.xls, the data of Figure 3.1 of Irrational Exuberance, 3rd edition, 2015, as updated by him), his data page at Yale",
+ "url": "http://www.econ.yale.edu/~shiller/data/Fig3-1.xls",
+ "series": "year; month (empty for the annual values of 1890-1952); index: his real home price index, 1890 = 100 (column B of the sheet Data). Values are the workbook's cells to ten significant figures.",
+ "retrieved": "2026-12-15",
+ "license": "Shiller's workbooks carry no terms of use; ie_data.xls has a sheet 'Disclaimer' (the data and the CAPE ratio were 'developed by Robert J. Shiller using various public sources', with no guarantee of accuracy), and his page (row sh_data of moderation_facts) offers the data for download. The book keeps only the columns and years it uses (to 2007), cites him (bibitem shiller62) and does not reproduce his figures; the charts of the chapter are its own.",
+ "used_in": [
+  62
+ ],
+ "fetch": "data/fetch/moderation62.py",
+ "citation": "shiller62",
+ "notes": "The workbook gives annual values to 1952 and monthly values from January 1953, dating month m of year y as y + (m - 0.5)/12; data/fetch/moderation62.py checks this and that the index is 100 in 1890. The workbook's other columns (building costs, population, the long rate) are not used.",
+ "documents": {
+  "shillerhp_62": {
+   "url": "http://www.econ.yale.edu/~shiller/data/Fig3-1.xls",
+   "format": "xls",
+   "sha256": "d664da26a5abefb3071b6f9e46a7e2bffde05b3c4deb748481d00b0f8a1b3c17",
+   "version": "Shiller's workbook Fig3-1.xls (sheet Data), the copy of 2026-12-15 (data to 2023-01)",
+   "retrieved": "2026-12-15",
+   "user_agent": "curl/8"
+  }
+ }
+}

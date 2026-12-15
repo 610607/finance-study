@@ -1,0 +1,128 @@
+{
+  "title": "The Great Moderation and global imbalances: quotations of Bernanke (2004, 2005), Greenspan (1996, 2002, 2005), Stock and Watson (2003), Kahn, McConnell and Perez-Quiros (2002), Blanchard and Simon (2001), Ahmed, Levin and Wilson (2002), Bernanke and Gertler (1999), Rajan (2005), Kohn (2005), Obstfeld and Rogoff (2009), Borio and Disyatat (2011), Borio and Lowe (2002) and Shiller's data page",
+  "source": "federalreserve.gov (speeches and testimony of the Board, the International Finance Discussion Papers); princeton.edu (Watson's copy of Stock and Watson 2003); newyorkfed.org (Economic Policy Review); brookings.edu (Brookings Papers on Economic Activity); kansascityfed.org (the Jackson Hole volumes of 1999 and 2005); fraser.stlouisfed.org (Kohn's comments); frbsf.org (the Asia Economic Policy Conference of 2009); bis.org (BIS Working Papers 114 and 346); econ.yale.edu (Shiller's data page)",
+  "url": "https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/default.htm",
+  "series": "id, dynasty (the country: 美国, 中国, 德国, 日本, 欧元区, or 国际 for general findings), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch62.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'web page' for the pages of the Federal Reserve Board and Shiller's page), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-15",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced (the chapter's figures are drawn from the Bureau of Economic Analysis's national accounts, the Federal Reserve's H.15, the World Bank's World Development Indicators and Shiller's data, and from the book's own calculation of its models). The Federal Reserve Board's speeches, testimony and discussion papers: the Board's material is in the public domain and may be copied with the Board cited as the source (row frb_public of latamdebt_facts). Borio and Lowe (2002): the copyright page allows brief excerpts with the source cited (row bl_copyright); Borio and Disyatat (2011): the original content can be found at https://www.bis.org, and the translations in the book are not official BIS translations. The other papers: short phrases in Chinese translation, the pages cited. Shiller's page has a disclaimer and no terms of use; only its description of the data is quoted. No row quotes an e-mail address or an author, contact or acknowledgement line: the author footnotes of Kahn, McConnell and Perez-Quiros and of Ahmed, Levin and Wilson, the acknowledgement notes of Stock and Watson, of Blanchard and Simon and of Kohn, and the address and e-mail on the copyright pages of the BIS papers are left out.",
+  "used_in": [
+    62
+  ],
+  "fetch": "data/fetch/moderation62.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 62 (references_zh.tex): bernanke2004, bernanke2005, greenspan1996, greenspan2002, greenspan2005, stock2003, kahn2002, blanchard2001, ahmed2002, bernanke1999, rajan2005, kohn2005, obstfeld2009, borio2011, borio2002, shiller62.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Readings of the numbers (checks/check_ch62.py): the figures the rules name, or every figure of the quotation; English cardinals ('thirty-one', 'twenty') as numbers; '5-1/2' (rule 'mixed') as 5.5. Bernanke (2005) prints the current accounts of Table 1 in billions of US dollars for 1996 and 2003 (rows b5_t1_de and b5_t1_cn); the World Bank's present figures differ, and the chapter says so in its notes on sources. The page of Greenspan's testimony of 16 February 2005 prints 2004 in its title (row g05_title). Stock and Watson's footnote 1 cites Taylor (1979): their reference list gives his Econometrica paper ('Estimation and Control of a Macroeconomic Model with Rational Expectations'), not the AER paper of the same year that the bibliography lists as taylor1979; the chapter cites Stock and Watson for it. Obstfeld and Rogoff give China's surplus as 11 per cent of GDP in 2007 (row or_china11); the World Bank's present figure is 9.8 per cent, and the chapter says so.",
+  "sources": {
+    "bern04_62": {
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2004/20040220/default.htm",
+      "format": "html",
+      "sha256": "f79dcfb89a3505299ebe2d7f5b82e5221aab4489562fe43981ca23ed0ac784dc",
+      "version": "Ben S. Bernanke, 'The Great Moderation', remarks at the meetings of the Eastern Economic Association, Washington, DC, 20 February 2004: the page of the Federal Reserve Board's website, read as text (tags removed); the Board's material is in the public domain (row frb_public of latamdebt_facts)",
+      "retrieved": "2026-12-15"
+    },
+    "bern05_62": {
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2005/200503102/default.htm",
+      "format": "html",
+      "sha256": "62a9053e98ef7c9222bc660431a45fb6e044ded0ad7865a3bee03147ddd5fa32",
+      "version": "Ben S. Bernanke, 'The Global Saving Glut and the U.S. Current Account Deficit', the Sandridge Lecture, Virginia Association of Economists, Richmond, Virginia, 10 March 2005: the page of the Federal Reserve Board's website, read as text (tags removed); the Board's material is in the public domain (row frb_public of latamdebt_facts)",
+      "retrieved": "2026-12-15"
+    },
+    "gs96_62": {
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/1996/19961205.htm",
+      "format": "html",
+      "sha256": "558c399ad59bfb3b5df4dae0b11e40693ead9bd757c143a53a28fb4f2f25a27f",
+      "version": "Alan Greenspan, 'The Challenge of Central Banking in a Democratic Society', the Francis Boyer Lecture of the American Enterprise Institute, Washington, D.C., 5 December 1996: the page of the Federal Reserve Board's website, read as text (tags removed); the Board's material is in the public domain (row frb_public of latamdebt_facts)",
+      "retrieved": "2026-12-15"
+    },
+    "gs02_62": {
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2002/20020830/default.htm",
+      "format": "html",
+      "sha256": "a83744621237db9a28c325607555c2c0a05a58f1fadfdc09489c0cfa7cec4e94",
+      "version": "Alan Greenspan, 'Economic volatility', remarks at the symposium of the Federal Reserve Bank of Kansas City, Jackson Hole, Wyoming, 30 August 2002: the page of the Federal Reserve Board's website, read as text (tags removed); the Board's material is in the public domain (row frb_public of latamdebt_facts)",
+      "retrieved": "2026-12-15"
+    },
+    "gs05_62": {
+      "url": "https://www.federalreserve.gov/boarddocs/hh/2005/february/testimony.htm",
+      "format": "html",
+      "sha256": "bfe055c4cfc34d08cbfc49ba31b8d1e894dcc7492c65486b93bb49fd202807e5",
+      "version": "Alan Greenspan, testimony on the Federal Reserve Board's semiannual Monetary Policy Report to the Congress, before the Committee on Banking, Housing, and Urban Affairs, U.S. Senate, 16 February 2005 (the title of the page prints 2004): the page of the Federal Reserve Board's website, read as text (tags removed); the Board's material is in the public domain (row frb_public of latamdebt_facts)",
+      "retrieved": "2026-12-15"
+    },
+    "sw03_62": {
+      "url": "https://www.princeton.edu/~mwatson/papers/jh_2.pdf",
+      "format": "pdf",
+      "sha256": "3443010a1ed3f4f975769cdb681fcbcec7d19f44e6ed3321fbaec490a0a0321c",
+      "version": "James H. Stock and Mark W. Watson, 'Has the Business Cycle Changed? Evidence and Explanations', paper for the symposium of the Federal Reserve Bank of Kansas City, Jackson Hole, August 2003, the authors' copy at Princeton (48 pages, numbered from 1); the acknowledgement footnote is not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "kmp02_62": {
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/02v08n1/0205kahnpdf.pdf",
+      "format": "pdf",
+      "sha256": "50436fd523f9f6e2dffd4fe5fdf534b3450e9e66efcf690c5e99b6f12bf5cd76",
+      "version": "James A. Kahn, Margaret M. McConnell and Gabriel Perez-Quiros, 'On the Causes of the Increased Stability of the U.S. Economy', Federal Reserve Bank of New York Economic Policy Review 8(1), May 2002, pp. 183-202; the author footnote with its correspondence address is not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "bs01_62": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2001/01/2001a_bpea_blanchard.pdf",
+      "format": "pdf",
+      "sha256": "28e07c3c2823e615e88489b9ba8e9b67f4320e3bb73d67feadde9f30d6165825",
+      "version": "Olivier Blanchard and John Simon, 'The Long and Large Decline in U.S. Output Volatility', Brookings Papers on Economic Activity 2001(1), pp. 135-174 (with the comments and discussion in the same file); the acknowledgement note is not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "alw02_62": {
+      "url": "https://www.federalreserve.gov/pubs/ifdp/2002/730/ifdp730.pdf",
+      "format": "pdf",
+      "sha256": "c38cd37f728a4d84b518285d687598eb81680728605d8b1e939a42f57a705d24",
+      "version": "Shaghil Ahmed, Andrew Levin and Beth Anne Wilson, 'Recent U.S. Macroeconomic Stability: Good Policies, Good Practices, or Good Luck?', Board of Governors of the Federal Reserve System, International Finance Discussion Paper 730, July 2002; the author footnote with its contact lines is not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "bg99_62": {
+      "url": "https://www.kansascityfed.org/documents/3539/1999-S99gert.pdf",
+      "format": "pdf",
+      "sha256": "373c3f7a630bdd3523bcf7c520037ad2462ab3d3bf7aeeabaf2c9df39105a42e",
+      "version": "Ben Bernanke and Mark Gertler, 'Monetary Policy and Asset Price Volatility', in New Challenges for Monetary Policy (Federal Reserve Bank of Kansas City, Economic Policy Symposium, Jackson Hole, 1999), pp. 77-128, the paper's PDF on the bank's website",
+      "retrieved": "2026-12-15"
+    },
+    "rajan05_62": {
+      "url": "https://www.kansascityfed.org/documents/3326/PDF-Rajan2005.pdf",
+      "format": "pdf",
+      "sha256": "61e9902e2d4b1ce6a1157ad200c6a2a094cf484868c8f91e0d63742c4fff0c45",
+      "version": "Raghuram G. Rajan, 'Has Financial Development Made the World Riskier?', in The Greenspan Era: Lessons for the Future (Federal Reserve Bank of Kansas City, Economic Policy Symposium, Jackson Hole, 2005), pp. 313-369, the paper's PDF on the bank's website",
+      "retrieved": "2026-12-15"
+    },
+    "kohn05_62": {
+      "url": "https://fraser.stlouisfed.org/files/docs/historical/kohn/kohn_20050827.pdf",
+      "format": "pdf",
+      "sha256": "e92d5ba67ea8bbaa1b9f48fefef5c3177e7873188794051994c03ce343ab5574",
+      "version": "Donald L. Kohn, comments on Raghuram Rajan's 'Has Financial Development Made the World Riskier?', Jackson Hole, 27 August 2005, the typescript in FRASER (pages numbered '-2-' to '-9-'); the acknowledgement footnote is not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "or09_62": {
+      "url": "https://www.frbsf.org/economic-research/files/Obstfeld_Rogoff.pdf",
+      "format": "pdf",
+      "sha256": "ff88e0f921a40359cbaa8e9f094f0a340da4fde26112622aa78f6021e2d6cc22",
+      "version": "Maurice Obstfeld and Kenneth Rogoff, 'Global Imbalances and the Financial Crisis: Products of Common Causes', in Asia and the Global Financial Crisis (Asia Economic Policy Conference, Federal Reserve Bank of San Francisco, 2009), pp. 131-172, the PDF on the bank's website (the address redirects to frbsf.org/wp-content/uploads/Obstfeld_Rogoff.pdf)",
+      "retrieved": "2026-12-15"
+    },
+    "bd11_62": {
+      "url": "https://www.bis.org/publications/working-paper-346-global-imbalances-and-financial-crisis-link-or-no-link.pdf",
+      "format": "pdf",
+      "sha256": "3b7788c76ba1e51075f1239654b7c391e07ae5364b95b8b1d6016edb319b676c",
+      "version": "Claudio Borio and Piti Disyatat, 'Global imbalances and the financial crisis: Link or no link?', BIS Working Papers No 346, May 2011; the original content can be found at https://www.bis.org",
+      "retrieved": "2026-12-15"
+    },
+    "bl02_62": {
+      "url": "https://www.bis.org/publications/working-paper-114-asset-prices-financial-and-monetary-stability-exploring-nexus.pdf",
+      "format": "pdf",
+      "sha256": "15f82027062df04ea2c3d9f7c1072d8e7b0cc822bd492e2a7396d09d619ec415",
+      "version": "Claudio Borio and Philip Lowe, 'Asset prices, financial and monetary stability: exploring the nexus', BIS Working Papers No 114, July 2002; the copyright page allows brief excerpts with the source cited (row bl_copyright); the organization's address and e-mail on that page are not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "shillerpg_62": {
+      "url": "http://www.econ.yale.edu/~shiller/data.htm",
+      "format": "html",
+      "sha256": "9ff945ce2485b666d615a1c099f96f93834080707977ab297993bc08ce871c44",
+      "version": "Robert J. Shiller, 'Online Data', his page at Yale, read as text: the description of the data sets of moderation_shiller",
+      "retrieved": "2026-12-15"
+    }
+  }
+}

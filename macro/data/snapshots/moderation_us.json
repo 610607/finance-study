@@ -1,0 +1,32 @@
+{
+ "title": "US quarterly real GDP and GDP deflator, 1947Q1-2007Q4, for the volatility of growth and inflation in Chapter 62",
+ "source": "U.S. Bureau of Economic Analysis, National Income and Product Accounts (tables 1.1.6 and 1.1.9), the bulk files of the NIPA release",
+ "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+ "series": "date (the first day of the quarter); A191RX: real gross domestic product, millions of chained 2017 dollars, seasonally adjusted annual rate (table 1.1.6, line 1); A191RD: gross domestic product, implicit price deflator, 2017 = 100, seasonally adjusted (table 1.1.9, line 1)",
+ "retrieved": "2026-12-14",
+ "license": "BEA: public domain, 'Unless stated otherwise, the information posted on the BEA web site is in the public domain and may be used or reproduced without specific permission.' with the credit line 'Source: U.S. Bureau of Economic Analysis' (row bea_pd of rbc_facts). The book cites it (bibitem bea53) and says which statements are its own calculation.",
+ "used_in": [
+  62
+ ],
+ "fetch": "data/fetch/moderation62.py",
+ "citation": "bea53",
+ "notes": "The values are copied from NipaDataQ.txt without its thousands separators; data/fetch/moderation62.py checks that SeriesRegister.txt still gives each code the label, the metric and the table line above. checks/check_ch62.py computes the growth of real GDP at an annual rate, 400 ln(A191RX_t / A191RX_{t-1}), and the four-quarter changes 100 ln(X_t / X_{t-4}) of A191RX and A191RD; the standard deviations are sample ones (ddof = 1); the autoregressions are fitted with statsmodels (AutoReg, four lags and a constant, ordinary least squares) and the variance they imply is solved with scipy.linalg.solve_discrete_lyapunov. The series are revised; the papers of 2001-2003 used the data of their time, which the book did not obtain.",
+ "documents": {
+  "beaq_62": {
+   "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+   "format": "csv",
+   "sha256": "56e46669144568702da248a9eb8894d889c1b00c81ce351fb05739351baf63dd",
+   "version": "the BEA's bulk file of quarterly NIPA values (NipaDataQ.txt); the same copy as beaq_56 of endogenous_bea",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  },
+  "bearg_62": {
+   "url": "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",
+   "format": "csv",
+   "sha256": "ca115f99e36952117ab91fdecc1b1a602296d6d70ee05ab5efec0a76d093c0d0",
+   "version": "the BEA's register of the NIPA series (SeriesRegister.txt); the same copy as bearg_56 of endogenous_bea",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  }
+ }
+}

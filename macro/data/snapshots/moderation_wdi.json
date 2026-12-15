@@ -1,0 +1,42 @@
+{
+ "title": "World Development Indicators: current account balances and total reserves of the United States, China, Germany, Japan, Saudi Arabia, Russia, Korea and the world, 1990-2007",
+ "source": "World Bank, World Development Indicators (source 2 of the API v2, lastupdated 2026-11-11)",
+ "url": "https://api.worldbank.org/v2/",
+ "series": "indicator, countrycode, country, year, value: the observations of the three API answers that are not empty. The indicators, in the API's words: BN.CAB.XOKA.CD ('Current account balance (BoP, current US$)'), BN.CAB.XOKA.GD.ZS ('Current account balance (% of GDP)'), FI.RES.TOTL.CD ('Total reserves (includes gold, current US$)').",
+ "retrieved": "2026-12-15",
+ "license": "CC BY 4.0 (row wdi_license of credibility_facts). The book credits the World Bank's World Development Indicators in the text and the bibliography (wdi62) and says which statements are its own calculation.",
+ "used_in": [
+  62
+ ],
+ "fetch": "data/fetch/moderation62.py",
+ "citation": "World Bank, World Development Indicators, API v2, lastupdated 2026-11-11 (bibitem wdi62 of Chapter 62)",
+ "notes": "Each API answer has one page (per_page=1000, total 144 = 8 economies x 18 years; data/fetch/moderation62.py checks 'pages' = 1 and the total). A value is stored as the API gives it (repr of the float); the text gives billions of dollars (亿美元 is 0.1 billion) and per cent of GDP rounded to one decimal. Balance-of-payments statistics are revised: Bernanke (2005, Table 1) prints other figures for 2003, and the chapter says so.",
+ "definitions": {
+  "BN.CAB.XOKA.CD": "Current account balance (BoP, current US$)",
+  "BN.CAB.XOKA.GD.ZS": "Current account balance (% of GDP)",
+  "FI.RES.TOTL.CD": "Total reserves (includes gold, current US$)"
+ },
+ "documents": {
+  "wdica_62": {
+   "url": "https://api.worldbank.org/v2/country/USA;CHN;DEU;JPN;SAU;RUS;KOR;WLD/indicator/BN.CAB.XOKA.CD?format=json&date=1990:2007&per_page=1000",
+   "format": "json",
+   "sha256": "64770fb4ee5ff7101bb394c6210b7b50e0eb1ca839efea5fbd916413ea653d59",
+   "version": "World Bank, World Development Indicators API (v2), BN.CAB.XOKA.CD, USA, CHN, DEU, JPN, SAU, RUS, KOR and WLD 1990-2007, lastupdated 2026-11-11",
+   "retrieved": "2026-12-15"
+  },
+  "wdicag_62": {
+   "url": "https://api.worldbank.org/v2/country/USA;CHN;DEU;JPN;SAU;RUS;KOR;WLD/indicator/BN.CAB.XOKA.GD.ZS?format=json&date=1990:2007&per_page=1000",
+   "format": "json",
+   "sha256": "6ea144e36b4a7d07c776919b683c20b93f4b41d369885b9680b1e85b5d548428",
+   "version": "World Bank, World Development Indicators API (v2), BN.CAB.XOKA.GD.ZS, USA, CHN, DEU, JPN, SAU, RUS, KOR and WLD 1990-2007, lastupdated 2026-11-11",
+   "retrieved": "2026-12-15"
+  },
+  "wdires_62": {
+   "url": "https://api.worldbank.org/v2/country/USA;CHN;DEU;JPN;SAU;RUS;KOR;WLD/indicator/FI.RES.TOTL.CD?format=json&date=1990:2007&per_page=1000",
+   "format": "json",
+   "sha256": "d0c0777da6d1596f582035d03b06054a8d8810c7ea045e4ec8327d647ce3c5d2",
+   "version": "World Bank, World Development Indicators API (v2), FI.RES.TOTL.CD, USA, CHN, DEU, JPN, SAU, RUS, KOR and WLD 1990-2007, lastupdated 2026-11-11",
+   "retrieved": "2026-12-15"
+  }
+ }
+}

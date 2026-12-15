@@ -1362,8 +1362,8 @@ def deeper(F, Y, Q):
 
 def legacy(F, Y, Q):
     assert "\\chapter{2021—2023 年通胀}" in TEX_OF("ch74_inflation21")
-    m62 = there("ch62_moderation", "用数据描述 1984—2007 年产出与通胀波动的下降")
-    assert m62[0] < 2000 < m62[1]
+    m62 = there("ch62_moderation", "2006 年沙特阿拉伯与俄罗斯的顺差合计")
+    assert 2000 <= m62[0] < 2010                                            # 2000 年代
     said("2000 年代产油国的巨额盈余在\\chref{ch:moderation}，2021—2023 年的能源冲击在\\chref{ch:inflation21}", 2000, 2021,
          2023)
     said("按世界银行的实际价格，1998 年每桶只有 15.9 美元，2012 年是 95.3 美元，2020 年又跌到 42.1 美元", 1998, real(1998),
@@ -1475,7 +1475,7 @@ EVENTS = [("先回到\\chref{ch:naturalrate}的式~\\eqref{eq:naturalrate-curve}
            "并讨论可信度的作用"),
           ("实际经济周期理论把衰退看作对技术冲击的反应，在\\chref{ch:rbc}", "ch53_rbc", "衰退会不会只是经济对技术冲击的最优反应？"),
           ("三方程模型里的供给冲击在\\chref{ch:consensus}", "ch55_consensus", "用模型分析需求冲击与供给冲击下的政策取舍"),
-          ("2000 年代产油国的巨额盈余在\\chref{ch:moderation}", "ch62_moderation", "全球储蓄过剩论与全球失衡之争"),
+          ("2000 年代产油国的巨额盈余在\\chref{ch:moderation}", "ch62_moderation", "三是石油出口国，它们的顺差随石油收入大增"),
           ("2021—2023 年的能源冲击在\\chref{ch:inflation21}", "ch74_inflation21", "分解需求、能源与供应链、劳动市场对通胀的贡献"),
           ("央行该不该看穿供给冲击，在\\chref{ch:fragmentation}", "ch78_fragmentation", "供给冲击频繁时，货币政策“看穿冲击”的条件"),
           ("\\chref{ch:greekroman}讲过雅典的劳里昂银矿，横财是分掉还是投资", "ch07_greekroman", "劳里昂的白银是分掉还是造船"),

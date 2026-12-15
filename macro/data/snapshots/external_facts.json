@@ -8,7 +8,8 @@
   "used_in": [
     1,
     5,
-    37
+    37,
+    62
   ],
   "fetch": "data/fetch/verify_web_quotes.py checks every row",
   "notes": "Values are the numbers the text uses, in the order they appear. Rows of tables quote the row as pdftotext prints it (label and values separated by spaces). The CBSL Annual Report is set in two columns; long sentences that the text layer interleaves with the other column are quoted in contiguous fragments (rows lk_dep_april and lk_dep_april2, lk_swap_val and lk_swap_val2, lk_swap_inacc and lk_swap_cond). SAFE's 2016 figures are as first published; WDI (snapshot wb_external_annual) has the revised figures used for calculations.",

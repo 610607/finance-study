@@ -1,15 +1,279 @@
-% 第 62 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 62 章”，写法见 docs/STYLE.md。
+% 第 62 章。数字与模型：checks/check_ch62.py；图：figsrc/fig_ch62.py。
+% 史料：moderation_facts（取数脚本 data/fetch/moderation62.py）；美国的季度实际 GDP 与 GDP 平减指数 moderation_us，联邦基金利率与十年期国债收益率的月平均 moderation_rates，各国的经常账户与储备 moderation_wdi，Shiller 的股价与房价 moderation_shiller、moderation_home，由同一个脚本生成；Dooley 等人用第 5 章的 external_facts；Blanchard 与 Galí 用第 47 章的 oil_facts；美联储网站的版权说明用第 51 章的 latamdebt_facts。
 \chapter{全球失衡与大缓和}\label{ch:moderation}
 
 \begin{chapterguide}
 \guidequestion{经济波动为什么变小了？平静之下积累了什么？}
 \begin{guidegoals}
-\item 用数据描述 1984—2007 年产出与通胀波动的下降，比较好政策、好运气与结构变化三种解释；
-\item 概括伯南克（2005）的全球储蓄过剩论与全球失衡之争；
-\item 分析 2000 年互联网泡沫，以及央行对资产价格的立场；
+\item 用数据描述 1984—2007 年美国产出与通胀波动的下降，用泰勒曲线与自回归的反事实比较好政策、好运气与结构变化三种解释；
+\item 概括伯南克 2005 年的全球储蓄过剩论，用两地的资本市场模型说明怎样分辨经常账户逆差的来源；
+\item 分析互联网泡沫，比较央行对资产价格的两种立场；
 \item 指出这一时期被忽视的风险。
 \end{guidegoals}
-\guideprereq{\chref{ch:consensus}\enspace\nameref{ch:consensus}}
+\guideprereq{\chref{ch:consensus}\enspace\nameref{ch:consensus}；\chref{ch:external}\enspace\nameref{ch:external}}
 \end{chapterguide}
 
-\chapterstub
+2004 年 2 月 20 日，美联储理事伯南克（Ben Bernanke，1953— ）在华盛顿的东部经济学会会议上讲话\cite{loc28,bernanke2004}。他引 Blanchard 与 Simon 2001 年的研究说，1980 年代中期以来，美国季度产出增长的标准差降了一半\cite{bernanke2004}。季度通胀的波动降了约三分之二\cite{bernanke2004}。有人把产出与通胀波动的这次下降叫作“大缓和”\cite{bernanke2004}。衰退也变得更少、更轻\cite{bernanke2004}。
+% 据: b4_head, b4_bs, b4_dubbed, b4_recessions
+
+按美国经济分析局现在的数据，实际 GDP 季度增长率折成年率以后，1960—1983 年的标准差是 4.3 个百分点（本书的计算）\cite{bea53}。1984—2007 年是 2.0 个百分点，少了一半多（本书的计算）。GDP 平减指数的四季度涨幅，标准差从 2.7 个百分点降到 0.8 个百分点（本书的计算）。
+
+同一时期，美国从世界借的钱越来越多。伯南克 2005 年说，2004 年前三个季度，美国的经常账户逆差按年率是 6,350 亿美元，约占 GDP 的 5.5\%\cite{bernanke2005}。1996 年它只有 1,200 亿美元，占 GDP 的 1.5\%\cite{bernanke2005}。按世界银行的数据，2006 年美国的逆差是 8,032 亿美元\cite{wdi62}。中国、德国、日本、沙特阿拉伯与俄罗斯这一年的顺差合计 7,706 亿美元，与它相当（本书的计算）。
+% 据: b5_635, b5_96_00
+
+\chref{ch:emcrises}讲过，危机以后新兴市场的钱开始流向发达国家。波动在变小，借贷在变大，两件事同时发生（本书的概括）。问题由此而来：经济波动为什么变小了？平静之下积累了什么？
+
+\section{当时的世界}\label{sec:mod-world}
+
+\chref{ch:consensus}讲过，按 Clarida、Galí 与 Gertler 的估计，1979 年以后的通胀系数明显大于 1。美国的扩张也越来越长。Blanchard 与 Simon 说，1980 年代初以来美国有过两次长扩张\cite{blanchard2001}。第一次从 1982 年到 1990 年，持续 31 个季度\cite{blanchard2001}。第二次从 1991 年开始，虽已露出疲态，到他们写文章时已是第 40 个季度\cite{blanchard2001}。
+% 据: bs_expansions, bs_fortieth
+
+平稳的不只是美国。伯南克说，其他主要工业国大约同时出现了类似的下降，近年的日本是例外\cite{bernanke2004}。Stock 与 Watson 说，七国集团的其他经济体也有这种下降，只是时间与细节各国不同\cite{stock2003}。各国产出的波动并没有变得更同步\cite{stock2003}。
+% 据: b4_abroad, sw_g7, sw_sync
+
+资本的流向倒了过来。伯南克说，发展中国家的经常账户 1996 年合计逆差 880 亿美元，2003 年合计顺差 2,050 亿美元\cite{bernanke2005}。他认为关键原因是这些国家十来年里经历的一连串金融危机\cite{bernanke2005}。外汇储备成了防备资本外流的缓冲，他称之为“战争储备金”\cite{bernanke2005}。按世界银行的数据，中国的储备（含黄金）2000 年是 1,718 亿美元，2007 年是 15,464 亿美元\cite{wdi62}。
+% 据: b5_293, b5_crises, b5_warchest
+
+\section{波动小了多少}\label{sec:mod-data}
+
+衡量波动，常用增长率的标准差（本书的概括）。Blanchard 与 Simon 用 20 个季度的窗口，第$t$季度的标准差用第$t-19$到第$t$季度的数据估计\cite{blanchard2001}。按同样的窗口，1984 年以后产出增长的波动降到 1952 年以来的最低水平，通胀的波动也一起下降（\figref{fig:mod_vol}(a)；本书的计算）。Blanchard 与 Simon 说，产出波动与通胀波动的变动关系很密切\cite{blanchard2001}。
+% 据: bs_window, bs_infl
+
+降了多少，各家的说法不一样，因为量法不一样（本书的解读）。Blanchard 与 Simon 说，从 1950 年代算起，季度产出增长的标准差降到原来的三分之一\cite{blanchard2001}。Kahn、McConnell 与 Perez-Quiros 说，1980 年代初以来，美国实际 GDP 增长的波动比此前的战后时期降了一半\cite{kahn2002}。Stock 与 Watson 用四个季度的增长率，说 1984—2002 年的标准差比 1960—1983 年少三分之一\cite{stock2003}。
+% 据: bs_factor, km_half, sw_third
+
+按现在的数据，四季度增长率的标准差，1960—1983 年是 2.7 个百分点，1984—2002 年是 1.6 个百分点（本书的核对）。少了约四成，比 Stock 与 Watson 的三分之一多（本书的核对）。
+
+下降是一次跳跃，还是逐步发生的？Stock 与 Watson 说，Kim 与 Nelson、McConnell 与 Perez-Quiros 各自估出的断点都在 1984 年\cite{stock2003}。Blanchard 与 Simon 则说，这是从 1950 年代开始的几十年的逐步下降，1970 年代与 1980 年代初中断过，1980 年代末回到趋势上\cite{blanchard2001}。
+% 据: sw_break, bs_steady
+
+通胀的下降更大。GDP 平减指数的四季度涨幅，1960—1983 年平均 4.7\%，1984—2007 年平均 2.5\%（本书的计算）。它的标准差降到原来的三成以下（本书的计算）。
+
+\fig{mod_vol}{大缓和（本书的计算）。(a) 美国实际 GDP 的季度增长率与 GDP 平减指数的季度涨幅（虚线，方块），都折成年率，各取前 20 个季度的标准差（百分点），1952—2007 年\cite{bea53}；竖线是 1984 年第 1 季度。(b) \exref{ex:mod-taylor}的泰勒曲线：横轴是产出缺口的标准差，纵轴是通胀的标准差；两条斜线是两种冲击的标准差为 2 与 1 时的曲线，A 是起点，1、2、3 是三种变化以后的位置。}{fig:mod_vol}
+
+\section{三种解释}\label{sec:mod-why}
+
+伯南克把解释分成三类：结构变化、宏观经济政策的改进与好运气\cite{bernanke2004}。Ahmed、Levin 与 Wilson 也列了三种：好政策、好做法、好运气\cite{ahmed2002}。分清它们是要紧的。伯南克说，如果主要靠好运气，美国产出与通胀的波动可能在某个时候回到 1970 年代的水平\cite{bernanke2004}。如果靠的是结构变化或政策的改进，稳定更可能持续\cite{bernanke2004}。
+% 据: b4_three, aw_three, b4_return, b4_persist
+
+结构变化的一种说法来自存货。Kahn 等人认为，信息技术的改进改变了存货的管理，直接减小了实际产出的波动\cite{kahn2002}。即使最终需求的波动很大，现在引起的生产波动也会比二三十年前小\cite{kahn2002}。他们说，总量波动的下降，大部分可以由耐用品部门产出波动的下降来解释\cite{kahn2002}。伯南克还举了金融市场的加深、许多行业的放松管制、从制造业转向服务业与对外开放\cite{bernanke2004}。
+% 据: km_it, km_swing, km_durable, b4_list
+
+好政策与好运气怎样分辨？伯南克借用泰勒曲线\cite{bernanke2004}。经济不断受到总供给的冲击，典型的是供给中断引起的油价急涨\cite{bernanke2004}。央行收紧，可能稳住物价，代价是产出降得更多\cite{bernanke2004}。需求冲击没有这种取舍，抵消它能同时稳住产出与通胀\cite{bernanke2004}。泰勒曲线就是长期里央行能选的产出波动与通胀波动的组合\cite{bernanke2004}。Stock 与 Watson 说，泰勒（John B. Taylor，1946 年生）1979 年画过这样的图，曲线是估计出来的\cite{loc54,stock2003}。
+% 据: b4_supply, b4_canon, b4_tighten, b4_demand, b4_tc, sw_taylor
+
+下面用一个简单的模型说明（本书的推导）。$\pi_t$是通胀对目标的偏离，$y_t$是产出缺口，$\varepsilon_t$是供给冲击，$u_t$是需求冲击，两者不相关。央行对供给冲击按比例$\theta$压低产出，需求冲击只抵消比例$\phi$：
+\begin{keyeq}
+\pi_t=\kappa\, y_t+\varepsilon_t,\qquad y_t=-\theta\,\varepsilon_t+(1-\phi)\,u_t,\qquad \sigma_\pi+\kappa\,\sigma_y=\sigma_\varepsilon\quad(\phi=1,\ 0\le\theta\le 1/\kappa) .\label{eq:mod-taylor}
+\end{keyeq}
+于是$\sigma_y^2=\theta^2\sigma_\varepsilon^2+(1-\phi)^2\sigma_u^2$，$\sigma_\pi^2=(1-\kappa\theta)^2\sigma_\varepsilon^2+\kappa^2(1-\phi)^2\sigma_u^2$（本书的推导）。需求冲击全部抵消时，两者落在式中的直线上，这就是这个模型里的泰勒曲线（本书的推导）。央行若让$y_t^2+\lambda\pi_t^2$的期望最小，就选$\theta=\lambda\kappa/(1+\lambda\kappa^2)$；$\lambda$越大，越看重通胀（本书的推导）。
+
+\begin{example}{泰勒曲线上的三种变化}\label{ex:mod-taylor}
+设$\kappa=0.5$，两种冲击的标准差都是 2，央行只抵消一半的需求冲击（$\phi=0.5$），$\lambda=4$（本书的设定）。（1）起点在哪里？（2）有三种变化：央行更看重通胀，$\lambda$提到 12，或者需求冲击全部抵消，或者两种冲击都减半。三种变化各把两种波动推向哪里？
+\solution （1）用 SciPy 的 minimize\_scalar 求得$\theta=1$（本书的计算）。这时$\sigma_y=2.2$，$\sigma_\pi=1.1$，是\figref{fig:mod_vol}(b)的 A 点，在曲线的右上方（本书的计算）。（2）$\lambda=12$时，$\theta=1.5$（本书的计算）。通胀的标准差降到 0.7，产出缺口的升到 3.2，这是沿着取舍走（本书的计算）。需求冲击全部抵消时，通胀与产出缺口的标准差降到 1 与 2，落到曲线上（本书的计算）。两种冲击都减半时，两者也都减半，是 0.6 与 1.1，整条曲线向原点移（本书的计算）。后两种变化都让两种波动一起下降，只看结果分不出是哪一种（本书的解读）。
+\end{example}
+
+第一种变化可以排除。伯南克说，单是央行的偏好变了，比如对通胀更严厉，解释不了大缓和\cite{bernanke2004}。那只会让产出的波动变大，而不是变小\cite{bernanke2004}。剩下的问题是，经济从曲线外的 A 点移到了曲线上，还是曲线本身移向了原点\cite{bernanke2004}。
+% 据: b4_tougher, b4_higher, b4_ab, b4_shift
+
+冲击看不见，只能从数据里推出来。一个简单的办法，是对 GDP 增长率估计自回归，比较两个时期的冲击与传导（本书的设定）：
+\begin{keyeq}
+g_t=c+\sum_{j=1}^{4}a_j\, g_{t-j}+e_t,\qquad \sigma_g=m(a_1,\dots,a_4)\,\sigma_e .\label{eq:mod-ar}
+\end{keyeq}
+$\sigma_e$是冲击的标准差，$m$是只由系数决定的传导倍数（本书的推导）。用 SciPy 解离散李雅普诺夫方程，就得到$m$（本书的计算）。前一时期的系数配后一时期的冲击，就是一个反事实（本书的设定）。
+
+\begin{example}{冲击小了，还是传导弱了}\label{ex:mod-ar}
+用 statsmodels 对 1960—1983 年与 1984—2007 年的季度增长率（折成年率）分别估计式~\eqref{eq:mod-ar}（本书的设定）。（1）两个时期的$\sigma_e$与$m$各是多少？（2）前一时期的传导配后一时期的冲击，增长率的标准差是多少？
+\solution （1）冲击的标准差从 4.2 个百分点降到 1.9 个百分点，传导倍数反而大了约 5\%（本书的计算）。（2）反事实的标准差是 1.9 个百分点，比后一时期实际的 2.0 个百分点还低（本书的计算）。反过来，后一时期的传导配前一时期的冲击，是 4.6 个百分点（本书的计算）。下降几乎全来自冲击变小（本书的计算）。
+\end{example}
+
+这个结果与 Blanchard 与 Simon 的一致。他们说，下降主要来自产出冲击的标准差变小，而不是产出动态的变化\cite{blanchard2001}。Stock 与 Watson 用几种模型模拟：1984 年以后若照 1979 年以前的方式制定货币政策，通胀会差得多，产出的波动却差别不大\cite{bernanke2004}。他们说，改进的货币政策对控制通胀起了关键作用，对大缓和至多是一个不大的作用\cite{stock2003}。Ahmed 等人说，产出波动下降的首要解释是好运气，通胀波动的下降则主要归于货币政策的改进\cite{ahmed2002}。
+% 据: bs_dynamics, b4_simulate, b4_worse, b4_sw, sw_modest, aw_result, aw_infl
+
+伯南克的看法不同。他说，货币政策的改进虽然不是唯一的因素，可能是大缓和的一个重要来源\cite{bernanke2004}。政策改进的一些效果，可能被误认成了经济结构或冲击分布的外生变化\cite{bernanke2004}。在低通胀、通胀预期稳定的环境里，同样大的商品价格变动，对产出与消费价格的冲击比从前小\cite{bernanke2004}。中东的紧张并没有减少，1990 年代的一连串金融危机也没有让国际环境更平静\cite{bernanke2004}。泰勒规则里通胀的系数，估计值从 1979 年以前小于 1 升到后来明显大于 1\cite{bernanke2004}。
+% 据: b4_view, b4_misid, b4_oil, b4_mideast, b4_placid, b4_coef
+
+\begin{compare}{好政策与好运气}{好政策（伯南克 2004）}{好运气（Stock 与 Watson 2003）}
+\cmprow{货币政策的作用}{大缓和的一个重要来源\cite{bernanke2004}}{控制通胀起了关键作用，对大缓和至多不大\cite{stock2003}}
+\cmprow{主要的证据}{产出与通胀的波动有一起变动的强烈倾向\cite{bernanke2004}}{换用 1979 年以前的政策，1984 年以后产出的波动差别不大\cite{bernanke2004}}
+\cmprow{在泰勒曲线上}{从曲线外的 A 点移到曲线上\cite{bernanke2004}}{曲线本身向原点移\cite{bernanke2004}}
+\cmprow{\exref{ex:mod-taylor}里的对应}{需求冲击全部抵消：两种波动都下降（本书的计算）}{冲击减半：两种波动都下降（本书的计算）}
+\cmprow{推出来的冲击变小}{一部分是政策的效果被误认\cite{bernanke2004}}{较小的宏观冲击，特别是共同的国际冲击\cite{stock2003}}
+\cmprow{往后}{稳定更可能持续\cite{bernanke2004}}{国际冲击回到 1970 年代的规模，波动就会回升\cite{stock2003}}
+\cmpsum{两方都承认通胀的稳定靠政策；分歧在产出，一方说推出来的冲击变小有政策的功劳，另一方说换了政策产出的波动也差不多（本书的概括）。}
+\end{compare}
+% 据: b4_view, sw_modest, b4_together, b4_simulate, b4_sw, b4_ab, b4_shift, b4_misid, sw_temp, b4_persist, sw_again
+
+\section{储蓄过剩}\label{sec:mod-glut}
+
+2005 年 3 月 10 日，伯南克在里士满的 Sandridge 讲座上讲美国的经常账户逆差\cite{bernanke2005}。他问，世界上最大的经济体为什么在国际资本市场上大量借钱，而不是放贷\cite{bernanke2005}。常见的回答是美国自己储蓄太少，逆差是“美国制造”的\cite{bernanke2005}。1985 年美国的国民总储蓄占 GDP 的 18\%，2004 年不到 14\%\cite{bernanke2005}。
+% 据: b5_head, b5_date, b5_why, b5_usa, b5_saving
+
+伯南克说，把逆差归于储蓄下降，还要回答美国的储蓄为什么下降\cite{bernanke2005}。储蓄的下降，可能部分是对美国以外的事件的反应\cite{bernanke2005}。1996—2000 年联邦预算有盈余，逆差却扩大了约 3,000 亿美元\cite{bernanke2005}。德国与日本的预算赤字占 GDP 的比例与美国相近，经常账户却有大额顺差\cite{bernanke2005}。他的解释是全球储蓄过剩：十年来多种力量使全球的储蓄供给大增\cite{bernanke2005}。这既有助于解释美国逆差的扩大，也有助于解释世界长期实际利率的偏低\cite{bernanke2005}。
+% 据: b5_question, b5_external, b5_twin, b5_budget, b5_glut
+
+过剩的储蓄有几个来源。一是人口老龄化的富国，储蓄的动机很强\cite{bernanke2005}。二是危机以后的发展中国家，从借款人变成了贷款人\cite{bernanke2005}。东亚各国积累储备，也是为了干预汇率、防止升值，推动出口带动的增长\cite{bernanke2005}。三是石油出口国，它们的顺差随石油收入大增\cite{bernanke2005}。美元是首要的国际储备货币，从发展中国家流出的储蓄更多地流进了美国国债这样的美元资产\cite{bernanke2005}。
+% 据: b5_aging, b5_293, b5_crises, b5_exportled, b5_oil, b5_reserve
+
+\chref{ch:external}讲过，经常账户差额等于国内的储蓄减投资，这个恒等式没有说谁是因、谁是果。分辨两种读法，要看利率往哪里走（本书的解读）。设美国与世界其余部分一样大，各自的净储蓄（储蓄减投资）随实际利率$r$上升（本书的设定）：
+\begin{keyeq}
+CA=a+b\,r,\qquad CA^{f}=a^{f}+b\,r,\qquad CA+CA^{f}=0\ \Rightarrow\ r=-\frac{a+a^{f}}{2b} .\label{eq:mod-glut}
+\end{keyeq}
+$a$与$a^{f}$概括两地储蓄与投资的意愿，单位是一地 GDP 的百分比，$b>0$（本书的设定）。世界的经常账户合计为零，这决定了利率（本书的推导）。
+
+\begin{example}{两种逆差}\label{ex:mod-glut}
+设$b=1$，$a=-4$，$a^{f}=-2$（本书的设定）。（1）利率与美国的经常账户各是多少？（2）外国更想储蓄，$a^{f}$升到 0；或者美国少储蓄，$a$降到 −6：两种情形下利率与美国的经常账户各变成多少？
+\solution （1）用 SciPy 的 brentq 解世界市场的出清，$r=3\%$，美国的经常账户是 −1\%（本书的计算）。（2）外国多储蓄时，利率降到 2\%，美国的逆差扩大到 2\%（本书的计算）。美国少储蓄时，利率升到 4\%，美国的逆差也是 2\%（本书的计算）。逆差一样大，利率的方向相反（本书的解读）。
+\end{example}
+
+那几年美国的长期利率没有升。格林斯潘（Alan Greenspan，1926—2026）2005 年 2 月 16 日在参议院作证\cite{loc55,greenspan2005}。他说，联储把联邦基金利率的目标提高了 150 个基点，长期利率近几个月却在走低\cite{greenspan2005}。通常短期利率上升，长期收益率也会上升\cite{greenspan2005}。他说，世界债券市场这种出乎意料的表现，眼下还是一个谜\cite{greenspan2005}。
+% 据: g05_head, g05_150, g05_normal, g05_conundrum
+
+按 H.15 的月平均，2004 年 6 月到 2005 年 6 月，联邦基金利率从 1.0\% 升到 3.0\%\cite{h15data}。同期十年期国债收益率从 4.7\% 降到 4.0\%（\figref{fig:mod_imb}(b)）\cite{h15data}。照\exref{ex:mod-glut}的读法，这更像外国的储蓄压低了利率（本书的解读）。
+
+顺差国一边，没有多少调整的压力。Obstfeld 与 Rogoff 2009 年说，经常账户顺差的国家面对的调整压力很小\cite{obstfeld2009}。\chref{ch:warfinance}讲过，凯恩斯（John Maynard Keynes，1883—1946）当年要债权国分担调整\cite{loc32}。Obstfeld 与 Rogoff 说，中国能对巨额的储备购买作冲销，于是维持了低估的货币，推迟了本国经济的再平衡\cite{obstfeld2009}。
+% 据: or_minimal, or_sterilize
+
+\chref{ch:brettonwoods}讲过，有人把亚洲钉住美元的固定汇率外围看作布雷顿森林体系的再现。Dooley、Folkerts-Landau 与 Garber 2003 年说，外围的发展战略是出口带动的增长，靠的是低估的汇率、资本管制与官方积累储备\cite{dooley2003}。按他们的说法，亚洲的这个外围让美国重新成了中心国\cite{dooley2003}。Obstfeld 与 Rogoff 把这类框架概括为“双赢”的看法\cite{obstfeld2009}。
+% 据: dfg_periphery, dfg_asia, or_winwin
+
+石油出口国也是一个来源。\chref{ch:oil}讲过 Blanchard 与 Galí 给 2000 年代的四个原因：没有同时来的其他不利冲击，石油在生产中的比重小了，劳动市场更灵活，货币政策改进了\cite{blanchardgali2007}。2000 年代油价大涨，却没有 1970 年代的滞胀（本书的概括）。按世界银行的数据，沙特阿拉伯的经常账户顺差 2006 年占 GDP 的 27.4\%\cite{wdi62}。2006 年沙特阿拉伯与俄罗斯的顺差合计 1,958 亿美元（本书的计算）。
+% 据: bg_four, bg_all
+
+\begin{case}{中国与德国 · 2000—2007 · 两个顺差}
+两国的顺差都从 2004 年起猛增（\figref{fig:mod_imb}(a)）。按世界银行的数据，中国的经常账户顺差 2000 年占 GDP 的 1.7\%，2007 年是 9.8\%\cite{wdi62}。德国 2000 年还有逆差，占 GDP 的 1.8\%，2007 年是顺差 6.5\%\cite{wdi62}。2007 年两国的顺差合计 5,802 亿美元，是美国逆差的八成（本书的计算）。
+
+中国的顺差来自储蓄跑赢了投资。Obstfeld 与 Rogoff 说，中国的投资率在 2000 年代节节上升，危机时超过 45\%，储蓄率升得更快\cite{obstfeld2009}。2005 年 7 月，中国让人民币小幅升值，暂时缓和了压力\cite{obstfeld2009}。按世界银行的数据，中国的储备从 2004 年的 6,229 亿美元增加到 2007 年的 15,464 亿美元\cite{wdi62}。
+
+德国的顺差来自国内需求不旺（本书的解读）。伯南克说，德国与日本尽管利率很低，增长仍然缓慢，家庭财富与收入之比一直没有上升\cite{bernanke2005}。Obstfeld 与 Rogoff 说，德国的房价没有涨\cite{obstfeld2009}。他们说，2004 年起德国的顺差大增，抵消它的是意大利、希腊，尤其是西班牙等成员国扩大的逆差\cite{obstfeld2009}。同样大的顺差，中国的背后是官方储备的积累，德国的背后是共同货币里伙伴国的逆差（本书的解读）。
+\end{case}
+% 据: or_inv45, or_july2005, b5_germany, b5_flat, or_houses, or_germany
+
+\fig{mod_imb}{全球失衡与长期利率之谜。(a) 经常账户差额，十亿美元，1990—2007 年\cite{wdi62}：美国，中国、德国、日本、沙特阿拉伯与俄罗斯之和（1996 年起；虚线，方块），以及其中的中国与德国（细线）。(b) 联邦基金利率与十年期国债收益率（虚线，方块），月平均，\%，2000—2007 年\cite{h15data}；阴影是 2004 年 6 月到 2005 年 6 月。}{fig:mod_imb}
+
+\section{泡沫与央行}\label{sec:mod-bubble}
+
+1996 年 12 月 5 日，格林斯潘在美国企业研究所的年度晚宴上演讲\cite{greenspan1996}。他说，持续的低通胀减少了对未来的不确定，较低的风险溢价意味着股票等资产的价格较高\cite{greenspan1996}。他接着问，怎样知道“非理性繁荣”已经过度推高了资产的价格\cite{greenspan1996}。他说，泡沫破裂若不危及实体经济，央行就不必担心\cite{greenspan1996}。
+% 据: g96_head, g96_low, g96_ie, g96_need
+
+股价此后又涨了三年多（\figref{fig:mod_bubble}(a)）。按 Shiller 的数据，经周期调整的市盈率 1996 年 12 月是 27.7，1999 年 12 月是 44.2\cite{shiller62}。44.2 是 1881—2007 年的最高值，这一比率 1881—1995 年的平均只有 14.8（本书的计算）。按 CPI 折算的实际股价，2000 年 8 月最高，到 2003 年 2 月跌去 47\%（本书的计算）。
+
+\chref{ch:japanbubble}讲过一个估值式：$P=Z/(i+\rho-g)$，于是$i-Z/P=g-\rho$。把$Z$换成股息，用十年期国债收益率作$i$，长期利率减股息收益率就是市场隐含的$g-\rho$（本书的设定）。它在 1996 年 12 月是 4.3 个百分点，1999 年 12 月是 5.1 个百分点（本书的计算）。风险溢价$\rho$若不变，市场预期的股息增长快了 0.8 个百分点（本书的计算）。1996—1999 年股息的名义增长每年只有 3.9\%，风险溢价只要是正的，预期就高过这个数（本书的计算）。
+
+央行该不该管资产价格？伯南克与 Gertler 1999 年在杰克逊霍尔的会议上说，要同时实现物价稳定与金融稳定，最好的框架是灵活的通胀目标制\cite{bernanke1999}。政策不应对资产价格作出反应，除非它们透露了预期通胀的变化\cite{bernanke1999}。一个理由是，几乎不可能确知资产价格的变动来自基本面、基本面以外的因素，还是两者都有\cite{bernanke1999}。他们说，这种框架会让决策者在资产价格不稳时自动把利率往稳定的方向调\cite{bernanke1999}。
+% 据: bg_flex, bg_notrespond, bg_impossible, bg_auto
+
+国际清算银行的 Borio 与 Lowe 2002 年看法不同。他们说，金融失衡可以在低通胀的环境里积累，有时政策应当出手遏制\cite{borio2002}。低而稳定的通胀促进金融稳定，却也让过度需求的压力更可能先出现在信贷与资产价格上，而不是商品与服务的价格上\cite{borio2002}。他们说，事先认出失衡可能很难，却不是不可能\cite{borio2002}。
+% 据: bl_build, bl_first, bl_notimpossible
+
+他们把信贷与 GDP 之比偏离趋势的部分叫信贷缺口，趋势只用当年为止的数据估计\cite{borio2002}。信贷缺口的门槛取 4 个百分点左右，结果最好\cite{borio2002}。这时近 80\% 的危机能提前一年发出信号，误报约 18\%\cite{borio2002}。与资产价格缺口合用，最好的一组门槛是信贷缺口约 4 个百分点、资产价格缺口约 40\%\cite{borio2002}。
+% 据: bl_gap, bl_rolling, bl_4pp, bl_80, bl_thresholds
+
+\begin{compare}{事后收拾与逆风而行}{事后收拾（伯南克与 Gertler 1999；格林斯潘 2002）}{逆风而行（Borio 与 Lowe 2002）}
+\cmprow{央行看什么}{预期通胀；资产价格只在透露预期通胀时才管\cite{bernanke1999}}{也看信贷与资产价格的失衡\cite{borio2002}}
+\cmprow{泡沫能否事先认出}{破了才能确认\cite{greenspan2002}}{很难，但不是不可能\cite{borio2002}}
+\cmprow{通胀目标制够不够}{够，它会自动把利率往稳定的方向调\cite{bernanke1999}}{不够，失衡可以在低通胀里积累\cite{borio2002}}
+\cmprow{信贷与资产价格同涨}{不另作反应\cite{bernanke1999}}{金融不稳的概率变大\cite{borio2002}}
+\cmprow{用利率去挡}{小幅加息挡不住，大幅加息先伤经济\cite{greenspan2002}}{有时应当出手遏制失衡\cite{borio2002}}
+\cmpsum{两方都要物价稳定；分歧在信贷与资产价格要不要另外盯，一方说认不出、挡不住，另一方说认得出、应当挡（本书的概括）。}
+\end{compare}
+% 据: bg_notrespond, bl_build, g02_identify, bl_notimpossible, bg_auto, bl_combined, g02_preempt, g02_nolowrisk
+
+联储走的是第一条路。格林斯潘 2002 年 8 月 30 日在杰克逊霍尔回顾说，泡沫很难在事前确认，要等它破了，破裂才证明它存在过\cite{greenspan2002}。即使早早认出，不让经济大幅收缩，也很难把泡沫消于未然\cite{greenspan2002}。1999 年年中到 2000 年 5 月，联邦基金利率提高了 150 个基点，股价基本照涨\cite{greenspan2002}。他说，没有一种低风险、低代价的逐步紧缩能可靠地让泡沫泄气\cite{greenspan2002}。联储能做的是在泡沫破了以后减轻后果，为下一次扩张铺路\cite{greenspan2002}。
+% 据: g02_head, g02_identify, g02_preempt, g02_150, g02_undeterred, g02_nolowrisk, g02_fallout
+
+泡沫破了以后，衰退不深（本书的概括）。2001 年美国的实际 GDP 仍比上年增长 1.0\%（本书的计算）\cite{bea53}。联邦基金利率的月平均，2000 年 12 月是 6.4\%，2003 年 12 月是 1.0\%\cite{h15data}。Kohn 说，2001—2003 年股价的大跌与违约的增加都是尾部事件，减少了财富，却没有因为资金断流而加深衰退\cite{kohn2005}。
+% 据: kn_2001, kn_tail
+
+\fig{mod_bubble}{股价与房价（Shiller 的数据\cite{shiller62}）。(a) 标准普尔综合指数经周期调整的市盈率，月度，1950—2007 年；虚线是 1881—1995 年的平均。(b) 美国的实际房价指数，1890 年为 100，1953 年以前是年度数据，以后是月度数据，1950—2007 年；虚线是 1997 年以前的最高值。}{fig:mod_bubble}
+
+\section{被忽视的风险}\label{sec:mod-risks}
+
+低利率转到了房子上。伯南克 2005 年说，储蓄过剩对资产价格的主要影响，近几年出现在住房上：低抵押贷款利率支撑了创纪录的住房建设与房价的强劲上涨\cite{bernanke2005}。美国家庭财富与收入之比回到 5.4，离 1999 年 6.2 的高点不远，高于 1960—2003 年 4.8 的平均\cite{bernanke2005}。按 Shiller 的实际房价指数，1997 年 1 月到 2005 年 12 月的高点涨了 74\%（\figref{fig:mod_bubble}(b)；本书的计算）。这个高点比 1997 年以前的任何一个数都高出近五成（本书的计算）。
+% 据: b5_housing, b5_wealth
+
+波动小了，风险未必小了。Borio 与 Lowe 说，近年在低通胀下积累金融失衡最好的例子，是 1980 年代末的日本\cite{borio2002}。Stock 与 Watson 说，大缓和有一半甚至更多可能是暂时的，来自较小的宏观冲击，特别是较小的共同国际冲击\cite{stock2003}。Ahmed 等人也说，断定波动的下降是美国经济的永久特征，可能为时过早\cite{ahmed2002}。伯南克那次讲话的结尾说，他相信决策者不会忘记 1970 年代的教训，又说争论仍然完全没有结束\cite{bernanke2004}。
+% 据: bl_japan, sw_temp, aw_premature, b4_lessons, b4_open
+
+\begin{pitfall}[波动小了，风险就小了]
+产出与通胀都平稳了，于是容易以为经济的风险也小了（本书的概括）。\exref{ex:mod-ar}里，波动的下降几乎全来自冲击变小，传导并没有变弱。冲击若回到从前的大小，按后一时期的传导，增长率的标准差会是 4.6 个百分点（本书的计算）。Borio 与 Lowe 说，低通胀让过度需求更可能先出现在信贷与资产价格上\cite{borio2002}。平稳的产出与通胀，可能正是失衡积累的环境（本书的解读）。
+\end{pitfall}
+% 据: bl_first
+
+\section{争论}\label{sec:mod-debate}
+
+\subsubsection{失衡的根子：外国的储蓄还是美国的金融}
+
+一方说是外国的储蓄。伯南克说，增加的储蓄供给先在股市繁荣时推高了美国的股价，后来推高了房价，从而压低了美国的国民储蓄，扩大了逆差\cite{bernanke2005}。按\exref{ex:mod-glut}，外国多储蓄会压低利率，那几年的长期利率确实低（本书的解读）。伯南克说，美国储蓄的下降，可能部分是对美国以外的事件的反应\cite{bernanke2005}。
+% 据: b5_stock, b5_external
+
+另一方说根子在各国的政策与美国的金融。Obstfeld 与 Rogoff 说，失衡与危机紧密相连，两者主要源于 2000 年代许多国家的经济政策，美国也在其中\cite{obstfeld2009}。在美国，联储的货币立场、全球的实际利率、信贷市场的扭曲与金融创新交织在一起\cite{obstfeld2009}。失衡没有造成杠杆与住房的泡沫，却是一个重要的共同决定因素\cite{obstfeld2009}。Borio 与 Disyatat 2011 年走得更远：危机的主因不是储蓄过剩，而是国际货币与金融体系的过度弹性\cite{borio2011}。
+% 据: or_connected, or_policies, or_mix, or_codet, bd_excess
+
+两方各有回应。储蓄过剩的一方可以说，1996—2000 年美国预算有盈余，逆差照样扩大\cite{bernanke2005}。另一方可以说，从净流动推断一国的跨境融资会出错，净流动只是全球金融流动的很小一片\cite{borio2011}。2000 年到 2007 年底，银行的外国债权从 10 万亿美元增加到约 34 万亿美元，欧洲的银行占了很大一部分\cite{borio2011}。他们说，储蓄与投资的框架只解释自然利率，市场利率主要由货币与金融的因素决定\cite{borio2011}。
+% 据: b5_twin, bd_net, bd_slice, bd_10_34, bd_europe, bd_natural
+
+储蓄过剩的一方可以回答，压低长期利率的正是中国与石油出口国的净流出（本书的解读）。Obstfeld 与 Rogoff 也说，全球储蓄从 2004 年起的增加，大多发生在伯南克那次讲话以后\cite{obstfeld2009}。至今没有定论。
+% 据: or_after
+
+\subsubsection{金融发展让世界更危险了吗}
+
+一方说是。Rajan 2005 年为杰克逊霍尔回顾格林斯潘时代的会议写文章，问金融发展无疑的好处是不是有代价\cite{rajan2005}。投资经理有动机去承担向投资者隐藏的风险，最容易隐藏的是尾部风险：小概率出大事，平时回报丰厚\cite{rajan2005}。跟同行一起走也是一种保险，保证自己不落后于同行\cite{rajan2005}。高利率以后的低利率尤其麻烦，有人要“追逐收益”\cite{rajan2005}。他说，这些变化也可能让灾难性崩溃的概率变大，尽管仍然很小\cite{rajan2005}。
+% 据: rj_cost, rj_conceal, rj_tail, rj_herd, rj_lowrates, rj_yield, rj_meltdown
+
+另一方说不是。Kohn 在同一个会上评论 Rajan 的文章\cite{kohn2005}。按他概括的格林斯潘信条，这些发展总的来说改善了金融市场与实体经济的运转\cite{kohn2005}。他说，世界是否更有风险，与系统性风险是否上升，是两个问题\cite{kohn2005}。过去二十年工业国的产出与通胀波动小得多，金融市场的发展可能让经济更有弹性\cite{kohn2005}。他不赞成 Rajan 对以银行为主的金融的怀念：过去十五年金融问题带来系统性压力最大的工业国是日本\cite{kohn2005}。
+% 据: kn_doctrine, kn_separate, kn_moderation, kn_resilient, kn_nostalgia, kn_japan
+
+两方各有回应。Kohn 可以举 2001—2003 年：尾部事件发生了，衰退却没有因为资金断流而加深\cite{kohn2005}。Rajan 可以说，常规交易进了市场以后，银行转向更缺乏流动性的交易，竞争逼着它们一直贴着流动性的极限走\cite{rajan2005}。他说，这些担忧是否当真，要等金融体系经受考验才知道\cite{rajan2005}。Kohn 自己也提到，有人说这几年的低短期利率鼓励了追逐收益\cite{kohn2005}。至今没有定论。
+% 据: kn_2001, kn_tail, rj_banks, rj_illiquid, rj_tested, kn_reach
+
+\begin{deeper}[史料说明]
+伯南克、格林斯潘的讲话与证词，用的是美联储网站上的网页，去掉标签后按文字核对。格林斯潘 2005 年 2 月 16 日那篇证词，网页的标题把年份印成 2004 年\cite{greenspan2005}。Stock 与 Watson 的文章用的是作者放在普林斯顿网站上的会议稿\cite{stock2003}。他们说泰勒 1979 年画过的图，在他们的书目里是泰勒发表在 Econometrica 第 47 卷上的论文\cite{stock2003}。Kohn 的评论用的是 FRASER 收的打字稿\cite{kohn2005}。
+% 据: g05_title, sw_taylorref
+
+不一致之处：伯南克 2005 年的表 1 里，德国 2003 年的经常账户是顺差 551 亿美元，中国是 459 亿美元\cite{bernanke2005}。世界银行现在的数据是 319 亿与 431 亿美元（本书的核对）\cite{wdi62}。出入来自统计的修订或口径（本书的解读）。Obstfeld 与 Rogoff 说中国 2007 年的顺差约占 GDP 的 11\%\cite{obstfeld2009}，世界银行现在的数字是 9.8\%（本书的核对）。本章的 GDP 数据是美国经济分析局现在的版本，与 2001—2003 年那几篇文章用的不同，标准差因此与它们的略有出入（本书的核对）。
+% 据: b5_t1_de, b5_t1_cn, or_china11
+
+Shiller 的股价数据从 1871 年 1 月起，股价是每日收盘价的月平均\cite{shiller62}。他在工作簿里只附了免责声明，没有写使用的条件，本书只用数据，不复制他的图。经周期调整的市盈率是实际股价除以前十年实际每股收益的平均（本书的概括）。
+% 据: sh_data, sh_daily
+\end{deeper}
+
+\section{今天还剩什么}\label{sec:mod-legacy}
+
+\textbf{大缓和的结局。}Stock 与 Watson 担心，共同的国际冲击若回到 1970 年代的规模，七国集团的波动会上升，周期也会更同步\cite{stock2003}。2008 年的危机是\chref{ch:gfc}的题目。
+% 据: sw_again
+
+\textbf{顺差国与逆差国。}\chref{ch:external}讲过，2025 年美国的逆差与中国的顺差都占本国 GDP 的 3.8\%。谁来调整，这个凯恩斯在 1940 年代提出的问题，在 2000 年代又出现了一次（本书的概括）。欧元区内部的顺差与逆差是\chref{ch:eurocrisis}的题目。
+
+\textbf{央行与金融稳定。}危机以后，央行怎样对待信贷与资产价格，是\chref{ch:frictions}的题目。
+
+\begin{takeaways}
+\begin{itemize}
+\item 1984 年前后，美国产出增长的标准差降了一半多，通胀的标准差降到三成以下；其他工业国也有类似的下降。
+\item 泰勒曲线把解释分成两种：从曲线外移到曲线上（好政策），曲线向原点移（好运气或结构变化）；单是央行更看重通胀，只会让产出波动变大。
+\item 简单的自回归反事实显示，下降几乎全来自冲击变小；伯南克说推出来的冲击变小本身可能有政策的功劳。
+\item 伯南克的储蓄过剩论把美国的逆差归于外国的储蓄；分辨两种读法要看利率，那几年长期利率不升反降。
+\item 互联网泡沫以后，联储选择事后收拾；Borio 与 Lowe 主张在低通胀里也盯信贷与资产价格。
+\item 平稳的产出与通胀之下，房价、杠杆与全球失衡在积累；Rajan 警告尾部风险，Kohn 认为金融发展让经济更有弹性。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 在\exref{ex:mod-taylor}里，央行把$\lambda$从 4 提到 12，两种波动怎样变？为什么这解释不了大缓和？
+\item 在式~\eqref{eq:mod-taylor}里，需求冲击若全部抵消，$\theta$取多少时通胀完全稳定？这时产出缺口的标准差是多少？
+\item 在\exref{ex:mod-glut}里，外国多储蓄与美国少储蓄同时发生，各变 2，利率与美国的逆差会怎样？
+\item 格林斯潘为什么说长期利率的走势是一个谜？
+\item Borio 与 Lowe 为什么认为低通胀可能让金融失衡更难察觉？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item 通胀的标准差从 1.1 降到 0.7（本书的计算）。产出缺口的标准差从 2.2 升到 3.2（本书的计算）。这是沿着取舍移动，一种波动小了，另一种就大了，而大缓和是两种波动一起下降。
+\item $\theta=1/\kappa=2$。这时通胀的标准差是零，产出缺口的标准差是$\theta\sigma_\varepsilon=4$（本书的推导）。
+\item 利率不变，仍是 3\%（本书的计算）。美国的逆差扩大到 3\%（本书的计算）。两种变化对利率的作用互相抵消，对逆差的作用相加。
+\item 联储提高了短期利率，按通常的经验长期收益率也会上升，可那一年十年期国债的收益率反而下降。
+\item 低而稳定的通胀让过度需求的压力更可能先出现在信贷与资产价格上，而不是商品与服务的价格上，只看通胀的央行就看不到。
+\end{answers}
+
+平稳的十几年里，信贷与房价都在涨，许多人相信波动已经被驯服了（本书的概括）。另一种看法正相反：平稳本身会让人们敢于借更多的钱（本书的概括）。稳定本身为什么会孕育不稳定？
