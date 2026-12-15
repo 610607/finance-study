@@ -1,0 +1,23 @@
+{
+  "title": "AMECO: real GDP of Japan and Sweden, and Japan's GDP deflator, 1980-2025 (Chapter 58: Japan and Sweden after the bubbles)",
+  "source": "European Commission, Directorate General for Economic and Financial Affairs, AMECO (the annual macro-economic database), the archive of all series ameco0.zip",
+  "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+  "series": "year; jpn_gdp: JPN.1.1.0.0.OVGD and swe_gdp: SWE.1.1.0.0.OVGD, 'Gross domestic product at 2020 reference levels' (Mrd JPY, Mrd SEK) (AMECO6.TXT); jpn_deflator: JPN.3.1.0.0.PVGD, 'Price deflator gross domestic product' (2020 = 100) (AMECO6.TXT); repr of the float",
+  "retrieved": "2026-12-15",
+  "license": "The European Commission's legal notice: 'content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence' (row am_license of budget_facts); the book credits AMECO and says which numbers are its own calculation (growth rates, averages and indices).",
+  "used_in": [
+    58
+  ],
+  "fetch": "data/fetch/japanbubble58.py",
+  "citation": "European Commission, AMECO (bibitem ameco50 of Chapter 50, which Chapter 58 also uses)",
+  "notes": "The archive is the copy that Chapter 50 read (key ameco_50, its files dated 24 November 2026); data/fetch/japanbubble58.py reads AMECO6.TXT from it and checks the title and the unit of each row. AMECO is revised with each forecast of the Commission: a later archive changes the hash, and the script reports it and compares the rebuilt CSV.",
+  "documents": {
+    "ameco_50": {
+      "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+      "format": "zip",
+      "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+      "version": "AMECO, the archive of all series (ameco0.zip, 7,358,991 bytes; its files dated 24 November 2026)",
+      "retrieved": "2026-12-13"
+    }
+  }
+}

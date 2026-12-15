@@ -1,0 +1,30 @@
+{
+  "title": "Japanese banks' losses on the disposal of non-performing loans and their risk management loans, fiscal 1992-2005, and the major banks' NPL ratio, March 1999-March 2006 (Chapter 58: the banks)",
+  "source": "Financial Services Agency, 'The status of non-performing loans at the end of March 2006' (release of 8 August 2006), tables 1 and 5",
+  "url": "https://www.fsa.go.jp/status/npl/20060808.html",
+  "series": "march: the end of March that closes the fiscal year (平成 N年3月期 = 1988 + N); fiscal_year = march - 1; losses: 不良債権処分損 of all banks in the fiscal year; cumulative: ４年度以降の累計 (the sum since fiscal 1992); risk_loans: リスク管理債権残高 at the end of March; risk_loans_major: the bracketed figures of city banks, long-term credit banks and trust banks (before March 1996 the table covers only these, so the two columns are equal); all in 100 million yen (億円); npl_ratio_major: 不良債権比率 of 主要行 under the Financial Reconstruction Law in table 1 (%), from March 1999",
+  "retrieved": "2026-12-15",
+  "license": "The FSA's website is under the Public Data License 1.0 (row fsa_pdl of japanbubble_facts); edited content must say it is edited (row fsa_cite): the book cites the FSA's page and says that the series are compiled, summed and drawn by the book.",
+  "used_in": [
+    58
+  ],
+  "fetch": "data/fetch/japanbubble58.py",
+  "citation": "Financial Services Agency (bibitem fsa2006 of Chapter 58)",
+  "notes": "Table 5's notes: the figures to March 1995 (7年3月期) cover city, long-term credit and trust banks; from March 1996 (8年3月期) they add the regional banks, and the bracketed figures are those of the major banks alone; failed banks drop out of the table from the year of their failure (table 5, note 3); the losses of fiscal 1998 leave out the two nationalised long-term credit banks and those of fiscal 1999 the Nippon Credit Bank (note 4); the risk management loans are the loans to bankrupt borrowers and the delinquent loans to March 1995 and add the loans with reduced interest in March 1996 and March 1997 (note 10), and the note does not say what they hold from March 1998, which the chapter reads as another change of definition. data/fetch/japanbubble58.py checks the words of notes 1-4, 10 and 11. The half-year columns (9月期) are not used: the March columns are whole fiscal years, and data/fetch/japanbubble58.py checks that the cumulative row is the sum of the March columns. Read with pdftotext -layout.",
+  "documents": {
+    "fsa06t5_58": {
+      "url": "https://www.fsa.go.jp/status/npl/20060808/data05.pdf",
+      "format": "pdf",
+      "sha256": "85fb29dcd273b45d50821feecde0b89ee01ef2ee242a6ec3cb3544398851c08e",
+      "version": "table 5, 不良債権処分損等の推移(全国銀行), the release of 8 August 2006",
+      "retrieved": "2026-12-15"
+    },
+    "fsa06t1_58": {
+      "url": "https://www.fsa.go.jp/status/npl/20060808/data01.pdf",
+      "format": "pdf",
+      "sha256": "55d68b4357dc8d03ed7f43932d31832c75c7c3e1738d34784557ccbdcf4fce18",
+      "version": "table 1, 金融再生法開示債権等の推移, the release of 8 August 2006",
+      "retrieved": "2026-12-15"
+    }
+  }
+}

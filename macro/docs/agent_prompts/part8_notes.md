@@ -157,3 +157,28 @@ Notes for the later chapters:
   means for the comparison.
 - The Stiglitz lecture's text layer spaces the letters out: find quotations with spaces removed. The 2001 background
   has no text layer: Tesseract.
+
+## 第 58 章 `ch:japanbubble` 日本：泡沫与失去的年代 (`zh/ch58_japanbubble.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch58_research.md`. The story follows Okina, Shirakawa and
+Shiratsuka (2001) for the bubble, Nakaso (2001) and the FSA's table 5 for the banks, and three explanations of the
+stagnation (Koo's balance-sheet recession, Caballero, Hoshi and Kashyap's zombie lending, Krugman's and Bernanke's
+liquidity trap), with Sweden as the case of a quick clean-up. Five data sets through official APIs or files: the Bank
+of Japan's FXERM07, MADR1M and flow of funds, the land price index through the BIS, the FSA's table, AMECO. Hands
+Chapter 59 its question (“从计划到市场，该一步到位，还是双轨渐进？”) through zombie lending beside the transition
+economies.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 59 (the question), Ch 64 (bank crises after
+2008), Ch 66 (the zero rate and quantitative easing), Ch 67 (yield-curve control).
+
+Notes for the later chapters:
+- The Bank of Japan's Time-Series Data Search API answers plain curl (user agent `curl/8.5.0`); its CSV begins with
+  the request's status and time, so a later download changes the hash: compare the data, not the file.
+- The flow of funds changes from the 1993 SNA to the 2008 SNA between FY2004 and FY2005: keep a `basis` column, draw
+  the break, and do not compare levels across it without saying so.
+- The FSA's table 5 changes coverage (March 1996 adds the regional banks) and definition (risk management loans, note
+  10); the all-bank figures before March 1996 are the major banks' alone. Check the notes word for word after NFKC
+  normalization with spaces removed.
+- A person named in an earlier chapter keeps that chapter's form and source (Bernanke “1953— ” as in Chapter 28).
+- Nikkei's index site, the Deposit Insurance Corporation and the NDL search refuse automated access: say so in the
+  史料说明 and use the secondary accounts.

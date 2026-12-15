@@ -1,0 +1,24 @@
+{
+  "title": "Financial surplus or deficit of Japan's private nonfinancial corporations, general government, households and the overseas sector, fiscal years 1981-2025 (Chapter 58: the balance sheet recession)",
+  "source": "Bank of Japan, Flow of Funds Accounts, annual (fiscal year), through the API of the Time-Series Data Search",
+  "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=FF&startDate=1981&endDate=2026&code=FOF_FFYF411L700,FOF_FFYF430L700,FOF_FFYF420L700,FOF_FFYF500L700",
+  "series": "fiscal_year (April to March: 1990 is April 1990 to March 1991); corporations: FOF_FFYF411L700; government: FOF_FFYF420L700; households: FOF_FFYF430L700; overseas: FOF_FFYF500L700 ('Liabilities/Financial surplus or deficit/<sector>/Flow', 100 million yen, ANNUAL(MAR)); a surplus is positive; basis: 1993SNA to fiscal 2004, 2008SNA from fiscal 2005",
+  "retrieved": "2026-12-15",
+  "license": "The Bank of Japan's terms: 'The information included in the site may be copied or reproduced with the exceptions below. When copying or reproducing, the source, the Bank of Japan, should be explicitly credited' (row boj_copy of japanbubble_facts; the exceptions are commercial use, materials marked to ask the Public Relations Department, and graphics or images); the notice on the API asks a service that uses it to credit it (row boj_api). The book credits the Bank of Japan and its Time-Series Data Search under each figure that draws on these series and says which numbers are its own calculation.",
+  "used_in": [
+    58
+  ],
+  "fetch": "data/fetch/japanbubble58.py",
+  "citation": "Bank of Japan, Flow of Funds Accounts (bibitem bojdata58 of Chapter 58)",
+  "notes": "The series' metadata say: 'Data up until fiscal year 2004 are based on the 1993SNA. Data from fiscal year 2005 onward are based on the 2008SNA. There is a discontinuity in the data series between fiscal year 2004 and fiscal year 2005' (for corporations, because of the compilation of pension claims, investment trust certificates and reinvested earnings); the figure marks the break. Fiscal 2026 is not yet published (null) and is left out. The answers are CSV files that begin with the status of the request and the time it was answered (a later download changes the hash; data/fetch/japanbubble58.py reports it and compares the rebuilt CSV); the API was read with the agent string 'curl/8.5.0'.",
+  "documents": {
+    "bojff_58": {
+      "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=FF&startDate=1981&endDate=2026&code=FOF_FFYF411L700,FOF_FFYF430L700,FOF_FFYF420L700,FOF_FFYF500L700",
+      "format": "txt",
+      "sha256": "526f0b76a3700a4ac9c2c07ec9fade1b1cd6b9ea0f1b6a8fad2ba954deb59dc8",
+      "version": "the API's answer for the four series, fiscal 1981-2026 (last update 17 September 2026)",
+      "retrieved": "2026-12-15",
+      "user_agent": "curl/8.5.0"
+    }
+  }
+}
