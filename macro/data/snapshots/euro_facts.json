@@ -1,0 +1,177 @@
+{
+  "title": "The birth of the euro: quotations of the BIS Annual Reports for 1979, 1993 and 1994, Eichengreen and Wyplosz (1993) with Branson's comment, Obstfeld (1994, 1998), the Delors Committee's report (1989), the EMI's Convergence Report (1998), the ECB's The Monetary Policy of the ECB (2001), Eichengreen (1992), Mongelli (2002), the House of Commons debate of 24 September 1992, the ECB's page on the euro and name authority records",
+  "source": "bis.org (Annual Reports); brookings.edu (Brookings Papers on Economic Activity); eml.berkeley.edu (Obstfeld's copy of his 1994 paper and its page); ecb.europa.eu (the Delors report, the Convergence Report, the 2001 book, Mongelli's working paper, the page on the euro); ies.princeton.edu (the Princeton series); api.parliament.uk (historic Hansard); id.loc.gov; d-nb.info",
+  "url": "https://www.bis.org/publications/annual-report-1993.pdf",
+  "series": "id, dynasty (the country: 欧洲 for the Community, the Union, the euro area and the exchange rate mechanism as a whole, 英国, 瑞典, 法国, 德国, 意大利, 美国, 西班牙, or 国际 for general findings and for Obstfeld's model), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch60.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'web page', the column of Hansard ('col. 33') or 'authority record'), quote (verbatim from the text layer, the page image or the record), note (where the row stands in its document)",
+  "retrieved": "2026-12-15",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced as an image (the chapter's figures are drawn from the BIS Data Portal's daily exchange rates, from the figures of Table A of the Convergence Report and from the book's own calculation of Obstfeld's model). BIS Annual Reports: the BIS's terms of use (https://www.bis.org/about/terms-conditions, rows bis_reuse, bis_translation and bis_original of floating_facts) allow a limited extract with the BIS cited as the source; the original content can be found at https://www.bis.org, and the translations in the book are not official BIS translations. The Brookings Papers on Economic Activity (Brookings Institution): short phrases in Chinese translation, the pages cited. Obstfeld (1994): the author's copy at Berkeley, offered with the permission of the Banque de France (row ob_perm of his page), quoted in short phrases. The Delors report, the Convergence Report, the ECB's book and Mongelli's working paper: ECB and EMI publications; the Convergence Report says 'All rights reserved. Photocopying for educational and non-commercial purposes permitted provided that the source is acknowledged.' (row emi_rights), and the ECB's book 'All rights reserved. Reproduction for educational and non-commercial purposes is permitted provided that the source is acknowledged.' (row ecb_rights); short phrases, the pages cited. Eichengreen (1992) and Obstfeld (1998): 'All rights reserved. Except for brief quotations embodied in critical articles and reviews ...' (rows ei_rights and ob98_rights, International Finance Section, Princeton University); short phrases in translation. Historic Hansard: Parliamentary material, Open Parliament Licence v3.0. The authority records of the Library of Congress (row loc_delors) and of the Deutsche Nationalbibliothek (rows gnd_schlesinger*) are bibliographic metadata. No row quotes an e-mail address or an author or contact line: the acknowledgement footnote of Eichengreen and Wyplosz and the author footnote of Obstfeld (1994) are left out.",
+  "used_in": [
+    60
+  ],
+  "fetch": "data/fetch/euro60.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 60 (references_zh.tex): bis1979, bis1993, bis1994, ew1993, branson1993, obstfeld1994 (with the page of the copy), delors1989, emi1998, ecb2001, eichengreen1992, obstfeld1998, mongelli2002 (Chapter 37's entry), hansard1992, hansardpeople60, ecbconv, loc60, gnd60.",
+  "notes": "Every quotation of a source of format pdf, html or json is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, tags removed, all strings of a JSON record; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Sources of format image: (1) the three BIS Annual Reports are scans whose text layer was made by character recognition, with letters often spaced apart; (2) the Brookings Papers file is a scan whose text layer runs words together; each quotation of these is typed with its spacing from the page image and was found in the text layer of its PDF page once spaces and hyphens are removed (and, where the text layer reads a full stop as a comma, once . , ; : and quotation marks are removed too). (3) The sentences with a printed fraction (½, ¼, ¾), which the text layers misread, are kept under the keys bis79img_60, bis93img_60, bis94img_60 and emi98img_60; their parts between the fractions are found in order in the text layer of the page, and the fraction is read as a number (rule 'frac' of checks/check_ch60.py: '2¼' is 2.25). (4) Obstfeld (1994) and the Delors report are scans without a text layer; each quotation is typed from the page image and was checked against a Tesseract reading of its page (pdftoppm -r 300 -gray, tesseract -l eng), with spaces and hyphens removed and, where the reading misreads a Greek letter or a symbol, the words of three or more letters in order. Obstfeld's equations and the figures of his numerical example (key obst94img_60) were typed from the page images and are not checked by machine. The table of the ECU basket (rows b79_t_*) gives one line of the table each. Readings of the numbers (checks/check_ch60.py, READINGS): the figures the rules name, or every figure of the quotation; English cardinals ('two', 'eleven') as numbers. Obstfeld (1994) gives the expected devaluation of his second equilibrium as 5.71 per cent (row ob_thr2); his equation (34), with the parameters of his example (row ob_params), gives about 4.56 per cent at the threshold he reports, while the 1.23 per cent of the first equilibrium (row ob_thr1) agrees with it; the chapter says so in its notes on sources. Not used: the European Commission's One Market, One Money (1990), whose estimate of the cost of exchanging currencies the chapter takes from Eichengreen (1992); the Treaty on European Union itself (eur-lex.europa.eu answered with a challenge page), whose articles the chapter takes from the extracts in the Convergence Report and the ECB's book.",
+  "sources": {
+    "bis79_60": {
+      "url": "https://www.bis.org/publications/annual-report-1979.pdf",
+      "format": "image",
+      "sha256": "60a223a44c2c8a0a3273b8b44b06adf072894ae1d2649b36ecbf1cfbc7cc4ca5",
+      "version": "Bank for International Settlements, 49th Annual Report, 1st April 1978 - 31st March 1979 (Basle, June 1979), Chapter VI: a scan whose text layer was made by character recognition (some letters spaced apart, fractions misread); its quotations are treated as read from the page images (format image): each is typed from the page and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the original content can be found at https://www.bis.org; the translations in the book are not official BIS translations",
+      "retrieved": "2026-12-15"
+    },
+    "bis79img_60": {
+      "url": "https://www.bis.org/publications/annual-report-1979.pdf",
+      "format": "image",
+      "sha256": "60a223a44c2c8a0a3273b8b44b06adf072894ae1d2649b36ecbf1cfbc7cc4ca5",
+      "version": "the same report: the table 'The ECU basket of currencies' (p. 145) and the margins of fluctuation (p. 146), read on the page images",
+      "retrieved": "2026-12-15"
+    },
+    "bis93_60": {
+      "url": "https://www.bis.org/publications/annual-report-1993.pdf",
+      "format": "image",
+      "sha256": "93fbd0954e4b72224fd01c7cd7ce329e03a86a80de804e4911b0e887268eba34",
+      "version": "Bank for International Settlements, 63rd Annual Report, 1st April 1992 - 31st March 1993 (Basle, June 1993), Chapter VIII, 'Foreign exchange markets: developments and their possible causes': a scan whose text layer was made by character recognition (some letters spaced apart, fractions misread); its quotations are treated as read from the page images (format image): each is typed from the page and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the original content can be found at https://www.bis.org; the translations in the book are not official BIS translations",
+      "retrieved": "2026-12-15"
+    },
+    "bis93img_60": {
+      "url": "https://www.bis.org/publications/annual-report-1993.pdf",
+      "format": "image",
+      "sha256": "93fbd0954e4b72224fd01c7cd7ce329e03a86a80de804e4911b0e887268eba34",
+      "version": "the same report: sentences with fractions (½, ¼, ¾), which the text layer misreads, read on the page images",
+      "retrieved": "2026-12-15"
+    },
+    "bis94_60": {
+      "url": "https://www.bis.org/publications/annual-report-1994.pdf",
+      "format": "image",
+      "sha256": "2f825af9a1fb93b731c1d16fab08487f03b24a745261486358600b5fd4c44ec5",
+      "version": "Bank for International Settlements, 64th Annual Report, 1st April 1993 - 31st March 1994 (Basle, June 1994), Chapter VII, 'The 1993 crisis in the European exchange rate mechanism (ERM)': a scan whose text layer was made by character recognition (some letters spaced apart, fractions misread); its quotations are treated as read from the page images (format image): each is typed from the page and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the original content can be found at https://www.bis.org; the translations in the book are not official BIS translations",
+      "retrieved": "2026-12-15"
+    },
+    "bis94img_60": {
+      "url": "https://www.bis.org/publications/annual-report-1994.pdf",
+      "format": "image",
+      "sha256": "2f825af9a1fb93b731c1d16fab08487f03b24a745261486358600b5fd4c44ec5",
+      "version": "the same report: a sentence with a fraction, read on the page image",
+      "retrieved": "2026-12-15"
+    },
+    "ew93_60": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1993/01/1993a_bpea_eichengreen_wyplosz_branson_dornbusch.pdf",
+      "format": "image",
+      "sha256": "d4b6d8282fcd2988ca50d0dbce2de829696d0d99d02f1d83dcd1d81a3d14ef39",
+      "version": "Barry Eichengreen and Charles Wyplosz, 'The Unstable EMS', Brookings Papers on Economic Activity 1993(1), pp. 51-143: a scan whose text layer runs words together, so its quotations are treated as read from a scan without a text layer (format image): each is typed with its spacing and was found by the builder in the text layer of its page once spaces and hyphens are removed",
+      "retrieved": "2026-12-15"
+    },
+    "br93_60": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1993/01/1993a_bpea_eichengreen_wyplosz_branson_dornbusch.pdf",
+      "format": "image",
+      "sha256": "d4b6d8282fcd2988ca50d0dbce2de829696d0d99d02f1d83dcd1d81a3d14ef39",
+      "version": "William H. Branson, comment on Eichengreen and Wyplosz, the same file, pp. 125-129: as ew93_60",
+      "retrieved": "2026-12-15"
+    },
+    "obst94_60": {
+      "url": "https://eml.berkeley.edu/~obstfeld/ftp/currency_crises/cc.pdf",
+      "format": "image",
+      "sha256": "c266a753352ec331bf2ae63961c0346d76fef068c7e85b79c4eadafbfd72a986",
+      "version": "Maurice Obstfeld, 'The Logic of Currency Crises', Cahiers économiques et monétaires (Banque de France) 43, 1994, pp. 189-213, the author's copy at Berkeley: a scan without a text layer; its quotations are read from the page images (format image) and were checked by the builder against a Tesseract reading of the page made for that purpose only (spaces and hyphens removed; where symbols or Greek letters were misread, the words of three or more letters in order)",
+      "retrieved": "2026-12-15"
+    },
+    "obstcc_60": {
+      "url": "https://eml.berkeley.edu/~obstfeld/ftp/currency_crises/cc.html",
+      "format": "html",
+      "sha256": "373846b01c6efce33e5763d36ab1a08433a462e4a206a58bb173f9a15e34b60d",
+      "version": "Maurice Obstfeld's page for his copy of 'The Logic of Currency Crises' at Berkeley",
+      "retrieved": "2026-12-15"
+    },
+    "obst94img_60": {
+      "url": "https://eml.berkeley.edu/~obstfeld/ftp/currency_crises/cc.pdf",
+      "format": "image",
+      "sha256": "c266a753352ec331bf2ae63961c0346d76fef068c7e85b79c4eadafbfd72a986",
+      "version": "the same paper: equations, symbols and the figures of the example, typed from the page images (not checked against the Tesseract reading)",
+      "retrieved": "2026-12-15"
+    },
+    "delors89_60": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/other/delors_reporten.pdf",
+      "format": "image",
+      "sha256": "fa646bd1be090c60f0386abb15aaddda2bcbe51f011167c6c1d3f9d8f7291bbf",
+      "version": "Committee for the Study of Economic and Monetary Union, Report on economic and monetary union in the European Community (1989), the copy on the ECB's website: a scan without a text layer; its quotations are read from the page images (format image) and were checked by the builder against a Tesseract reading of the page made for that purpose only (spaces and hyphens removed; where symbols or Greek letters were misread, the words of three or more letters in order)",
+      "retrieved": "2026-12-15"
+    },
+    "emi98_60": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/conrep/cr1998en.pdf",
+      "format": "pdf",
+      "sha256": "b5f2cf6cf0f7cd8b6242d1e2e72528ff2b46b65622a989b321204bf6397e54dc",
+      "version": "European Monetary Institute, Convergence Report (March 1998)",
+      "retrieved": "2026-12-15"
+    },
+    "emi98img_60": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/conrep/cr1998en.pdf",
+      "format": "image",
+      "sha256": "b5f2cf6cf0f7cd8b6242d1e2e72528ff2b46b65622a989b321204bf6397e54dc",
+      "version": "the same report: two sentences with '1½', which the text layer prints as '1‰', read on the page images",
+      "retrieved": "2026-12-15"
+    },
+    "ecb01_60": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/other/monetarypolicy2001en.pdf",
+      "format": "pdf",
+      "sha256": "7987b6ee4034d335dd45d3340773b3176566057779e6fdb954c1bf79b2da994c",
+      "version": "European Central Bank, The Monetary Policy of the ECB (2001)",
+      "retrieved": "2026-12-15"
+    },
+    "s74_60": {
+      "url": "https://ies.princeton.edu/pdf/S74.pdf",
+      "format": "pdf",
+      "sha256": "54ced7a9a8e45b9141cb323555c6b0c3f615be9070f41bdcad3f59ed593ed338",
+      "version": "Barry Eichengreen, Should the Maastricht Treaty Be Saved?, Princeton Studies in International Finance 74 (December 1992)",
+      "retrieved": "2026-12-15"
+    },
+    "e209_60": {
+      "url": "https://ies.princeton.edu/pdf/E209.pdf",
+      "format": "pdf",
+      "sha256": "f0cf37c2c4c034170d863b845d211999902ee9fb4ffbf63f0a8091809a168d99",
+      "version": "Maurice Obstfeld, EMU: Ready or Not?, Essays in International Finance 209 (July 1998)",
+      "retrieved": "2026-12-15"
+    },
+    "mong_60": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp138.pdf",
+      "format": "pdf",
+      "sha256": "3ca01b800ae14c874802f519c1adbba2e262f2cde51bbb3967292c68ca7795dc",
+      "version": "Francesco Paolo Mongelli, ECB Working Paper 138 (April 2002); the same file as mongelli2002 of mundell_facts (Chapter 37)",
+      "retrieved": "2026-12-15"
+    },
+    "hans92_60": {
+      "url": "https://api.parliament.uk/historic-hansard/commons/1992/sep/24/economic-policy",
+      "format": "html",
+      "sha256": "f542277ad346fe72c7ceef3525e5cb6c55b82afd7c0072874ce9e3fca7feeede",
+      "version": "House of Commons, Economic Policy, HC Deb 24 September 1992 vol 212 (historic Hansard)",
+      "retrieved": "2026-12-15"
+    },
+    "hpl_60": {
+      "url": "https://api.parliament.uk/historic-hansard/people/mr-norman-lamont-1",
+      "format": "html",
+      "sha256": "919268385d6ba509df40d5000460f911144f0b71abf193ade1fd1099e93149ac",
+      "version": "historic Hansard, People: Mr Norman Lamont",
+      "retrieved": "2026-12-15"
+    },
+    "loc_delors60": {
+      "url": "https://id.loc.gov/authorities/names/n85315383.madsrdf.json",
+      "format": "json",
+      "sha256": "de38aec44e80250511b1b8ba525fbae2ef688a583ad50b9c630b504556f3161f",
+      "version": "Library of Congress Name Authority File, record n85315383 (MADS/RDF JSON)",
+      "retrieved": "2026-12-15"
+    },
+    "gnd_schlesinger60": {
+      "url": "https://d-nb.info/gnd/118759345/about/marcxml",
+      "format": "html",
+      "sha256": "7b90b54daf96573f598e3c52c106ae29a7b65411c411a422b4ceea57e8983b28",
+      "version": "Gemeinsame Normdatei, record 118759345 (MARC XML from d-nb.info, read as text)",
+      "retrieved": "2026-12-15"
+    },
+    "ecbconv_60": {
+      "url": "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
+      "format": "html",
+      "sha256": "90ff0c81902f34d1a0433941783edd088aa538efdec06d52a7a57351c79c4714",
+      "version": "European Central Bank, 'Introduction to the euro' (the map of the euro area and the fixed conversion rates)",
+      "retrieved": "2026-12-15"
+    }
+  }
+}
