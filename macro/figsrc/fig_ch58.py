@@ -184,16 +184,18 @@ def jb_balance():
     a1.plot(corp.index, corp.values, color=OUTPUT, lw=1.8, zorder=4)
     a1.plot(gov.index, gov.values, lw=1.5, ms=2.8, mec="white", mew=0.4, markevery=4, zorder=4, **SECOND)
     _text(a1, 1983, -24, T("企业", "corporations"), OUTPUT, size=7.6)
-    _text(a1, 2008.5, -42, T("政府", "government"), AMBER, size=7.6)
+    _text(a1, 2008.5, -53, T("政府", "government"), AMBER, size=7.6)      # below the line of FY2009-2011
+    assert gov.loc[2008:2012].min() > -45 and gov.loc[2008:2012].idxmin() != 2008
     _text(a1, 2005.0, 52, T("统计基准\n变更", "SNA\nbreak"), MUTED, va="top", weight="normal", size=7.6)
     a1.set_xlim(1980, 2026)
     a1.set_ylim(-60, 55)
     a1.set_xticks([1980, 1990, 2000, 2010, 2020])
     a1.set_xlabel(T("财年", "fiscal year"))
     a1.set_ylabel(T("万亿日元", "trillion yen"))
-    _title(a1, T("(a) 1998—2004 财年，企业连年盈余", "(a) FY1998–2004: corporations in surplus"))
+    _title(a1, T("(a) 企业 1994 财年起多为盈余", "(a) Corporations mostly in surplus from FY1994"))
     assert (corp.loc[1998:2004] > 0).all() and corp.loc[1997] < 0 and corp.loc[2005] < 0
     assert (corp.loc[1981:1993] < 0).all() and (gov.loc[1992:] < 0).all()
+    assert corp.loc[1994] > 0 and (corp.loc[1994:] > 0).mean() > 0.75                 # 1994 财年起多为盈余
 
     _grid(a2)
     a2.axhline(100, color=MUTED, lw=0.6, dashes=(1, 2), zorder=2)

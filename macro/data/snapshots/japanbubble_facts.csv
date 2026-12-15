@@ -285,3 +285,12 @@ loc_koo,日本,1954,,1954,,,loc_koo58,authority record,"b. 1954 in Kobe, Japan",
 nomura_koo,日本,2026,,,,,nomura_58,PDF p. 1,Mr. Richard C. Koo is the Chief Economist of Nomura Research Institute,the speaker's biography (English)
 nomura_koo_zh,日本,2026,,,,,nomura_58,PDF p. 1,辜朝明先生现任野村综合研究所首席经济学家,the speaker's biography (Chinese)
 loc_backstrom,瑞典,1954,,1954,,,loc_backstrom58,authority record,"Bäckström, Urban, 1954-",the heading
+ok_expost,日本,1988,,,,,okina_58,p. 429 (PDF p. 35),calculated the ex post target interest rate that would have offset the stimulative effects of the asset price bubble,section IV.B.2
+ok_exante,日本,1988,,,,,okina_58,p. 430 (PDF p. 36),even if we had known ex ante the target interest rate that would have prevented the bubble from emerging,section IV.B.2
+ok_t7_may89,日本,1989,,31;1989;2.5;3.25,,,okina_58,p. 425 (PDF p. 31),"May 31, 1989 2.5 percent→3.25 percent",Table 7
+ok_t7_oct89,日本,1989,,11;1989;3.25;3.75,,,okina_58,p. 425 (PDF p. 31),"October 11, 1989 3.25 percent→3.75 percent",Table 7
+ok_t7_dec89,日本,1989,,25;1989;3.75;4.25,,,okina_58,p. 425 (PDF p. 31),"December 25, 1989 3.75 percent→4.25 percent",Table 7
+nk_rumours,日本,1997,,,,,nakaso_58,p. 11 (PDF p. 17),Rumours and speculations spread that certain other banks were on the brink of collapse. The targets of the speculations were mainly regional banks,section 1
+nk_simple,日本,2000,,,,,nakaso_58,p. 32 (PDF p. 38),"a simple comparison would be misleading because various forms of public funds such as loss coverage, investment and government-guaranteed credit lines are included in Japan's figures",section 4
+ko_optimistic,日本,2005,,1985,,,koo_58,p. 23 (PDF p. 5),"if we assume, rather optimistically, that without government action Japanese GDP would have returned to the prebubble level of 1985",p. 23
+ck_dispute,日本,2008,,,,,chk_58,p. 1971 (PDF p. 29),we do not dispute the observation that credit availability was likely to have fluctuated in the wake of the asset price collapse,section IV (zombies and the credit crunch)

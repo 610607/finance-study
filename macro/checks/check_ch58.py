@@ -306,6 +306,10 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'ok_hikes': [('December |1989', 'num'), ('by |0.5', 'num'), ('then |two', 'card'), ('August |1990', 'num')],
     'ok_hikes90': [('The |two', 'card'), ('in |1990', 'num'), ('large, |one', 'card'), ('and |0.75', 'num')],
     'ok_t7_mar90': [('March |20', 'num'), (', |1990', 'num'), (' |4.25', 'num'), ('→|5.25', 'num')],
+    'ok_t7_may89': [('May |31', 'num'), (', |1989', 'num'), (' |2.5', 'num'), ('→|3.25', 'num')],
+    'ok_t7_oct89': [('October |11', 'num'), (', |1989', 'num'), (' |3.25', 'num'), ('→|3.75', 'num')],
+    'ok_t7_dec89': [('December |25', 'num'), (', |1989', 'num'), (' |3.75', 'num'), ('→|4.25', 'num')],
+    'ko_optimistic': [('of |1985', 'num')],
     'ok_t7_aug90': [('August |30', 'num'), (', |1990', 'num'), (' |5.25', 'num'), ('→|6.0', 'num')],
     'ok_half': [('August |1990', 'num')],
     'ok_land91': [('around |1991', 'num')],
@@ -452,7 +456,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 190
+N_QUOTED = 194
 # printed page = PDF page + offset
 OFFSETS = {"okina_58": 394, "nakaso_58": -6, "chk_58": 1942, "koo_58": 18, "krug_58": 136, "pfr_58": 0}
 COVER = "nakaso_58"                         # its cover (PDF p. 1) and the back of the cover (PDF p. 2) are cited
@@ -793,7 +797,10 @@ def table_odr(F):
         assert (old, new) == by_month[mo], (rid, by_month[mo])
         has(rid, f"{name} {day:.0f}, {year:.0f}")
         said(f"{words} & {rates} &", year, month(rid, name), day, old, new)
-    # 1989: the month only (ok_may89, ok_hikes)
+    # 1989: the table gives the month only, though Okina's table 7 has the day (rows ok_t7_may89/oct89/dec89)
+    for rid, mo in (("ok_t7_may89", "1989-05"), ("ok_t7_oct89", "1989-10"), ("ok_t7_dec89", "1989-12")):
+        assert tuple(F[rid][2:]) == by_month[mo] and F[rid][1] == 1989, (rid, by_month[mo])
+    say("1989 年的三次只写月份")
     has("ok_may89", "May 1989", "from 2.5 percent to 3.25 percent")
     has("ok_hikes", "October and December 1989, by 0.5 percentage point each time")
     assert by_month["1989-05"] == (F["ok_may89"][1], F["ok_may89"][2])
@@ -813,7 +820,11 @@ def table_odr(F):
     said("生效日与右栏据 Okina、Shirakawa 与 Shiratsuka 的表 2 与表 7 以及正文", 2, 7)
     has("ok_t2_jan86", "January 30, 1986")
     assert column("note")["ok_t2_jan86"].startswith("Table 2") and column("note")["ok_t7_mar90"].startswith("Table 7")
-    said("1989 年的三次只有月份，贴现率按日本银行时间序列数据检索网站的序列 MADR1M（月末值）核对", 1989)
+    # Okina et al.'s Table 7 prints the days (May 31, October 11, December 25); the rows keep the months only, so the table
+    # writes the months only
+    assert all("1989" in quotes()[rid] and not re.search(r"[A-Z][a-z]+ \d{1,2}, 1989", quotes()[rid])
+               for rid in ("ok_may89", "ok_hikes"))
+    said("1989 年的三次只写月份，贴现率按日本银行时间序列数据检索网站的序列 MADR1M（月末值）核对", 1989)
     assert sum(mo.startswith("1989") for mo, _, _ in changes) == 3
     print("ok the table of the discount rate: ten changes in 1986-1990, as the Bank of Japan's series has them")
 
@@ -1007,7 +1018,8 @@ def burst(F, Y, Q):
     said("1990 年 3 月，大藏省发出指示与指引", F["ok_mof90"][0], month("ok_mof90", "March"))
     has("ok_coincide", "almost coincided with the bursting of the bubble")
     has("ok_half", "raised in August 1990", "half the level of their peak")
-    said("1990 年 8 月贴现率提高时，股价已经跌到顶峰的一半", F["ok_half"][0], month("ok_half", "August"))
+    noted("ok_half", "'Approximately one month after' begins the sentence")         # 以后约一个月, not at the hike
+    said("1990 年 8 月贴现率提高以后约一个月，股价已经跌到顶峰的一半", F["ok_half"][0], month("ok_half", "August"))
     has("ok_land91", "began to fall from around 1991")
     said("地价的下跌晚于股价，大约从 1991 年开始", F["ok_land91"][0])
     L = land()
@@ -1055,7 +1067,7 @@ def banks(F, Y, Q):
     has("nk_jusen", "seven jusen companies", "¥6,410 billion by the MoF inspection in the summer of 1995")
     said("1995 年夏天大藏省检查，查出它们的损失共 6.41 万亿日元", F["nk_jusen"][2], F["nk_jusen"][1] / 1000)
     has("nk_jusen680", "The residual ¥680 billion ($6.7 billion)")
-    said("剩下的 6,800 亿日元（67 亿美元）要由纳税人的钱填补", 10 * F["nk_jusen680"][0], 10 * F["nk_jusen680"][1])
+    said("其中的 6,800 亿日元（67 亿美元）要由纳税人的钱填补", 10 * F["nk_jusen680"][0], 10 * F["nk_jusen680"][1])
     has("nk_jusenfirst", "the first case in which taxpayers' money was used directly")
     has("nk_taboo", "almost a political taboo")
     has("ck_mof97", "in 1997, at least five years after the problem of nonperforming loans was recognized")
@@ -1077,6 +1089,8 @@ def banks(F, Y, Q):
     has("nk_tokuyo", "On 26 November 1997, the failure of Tokuyo City Bank was announced.")
     said("11 月 26 日，德阳城市银行宣布倒闭", month("nk_tokuyo", "November"), F["nk_tokuyo"][0])
     has("nk_queues", "long queues")
+    has("nk_rumours", "Rumours and speculations spread", "mainly regional banks")
+    say("当天又传言还有别的银行快要倒闭，传言针对的主要是地方银行")
     has("nk_closest", "closest to a systemic collapse")
     # public funds
     has("nk_feb98", "legislation in February 1998 that explicitly introduced public funds")
@@ -1119,6 +1133,11 @@ def banks(F, Y, Q):
     # the FSA's tables
     S = fsa()
     assert list(S.index) == list(range(1993, 2007))
+    say("损失有多大？金融厅的数只是一个下限。")
+    # the fiscal year: April to March (the flow of funds' and the FSA's metadata)
+    assert "fiscal_year (April to March" in load_snapshot(FOF)[1]["series"]
+    assert "fiscal_year = march - 1" in load_snapshot(FSA)[1]["series"]
+    said("日本的财年从当年 4 月到次年 3 月", MONTHS.index("April") + 1, MONTHS.index("March") + 1)
     said("按 2006 年 8 月公布的表，1992—2005 财年全国银行的不良债权处置损失累计 96.8 万亿日元（本书的核对）", 2006, 8,
          S["fiscal_year"].min(), S["fiscal_year"].max(), S.loc[2006, "cumulative"])
     top = S.sort_values("losses").tail(3)
@@ -1127,7 +1146,10 @@ def banks(F, Y, Q):
          top["losses"].max())
     pk = S["risk_loans"].idxmax()
     assert pk == 2002
-    said("风险管理债权的余额在 2002 年 3 月末到达顶峰，为 42.0 万亿日元（本书的核对）", pk, 3, S.loc[pk, "risk_loans"])
+    assert "the risk management loans are the loans to bankrupt borrowers and the delinquent loans to March 1995" in \
+        load_snapshot(FSA)[1]["notes"]
+    say("风险管理债权是银行披露的问题贷款，起初只算对破产企业的贷款与延滞贷款。")
+    said("它的余额在 2002 年 3 月末到达顶峰，为 42.0 万亿日元（本书的核对）", pk, 3, S.loc[pk, "risk_loans"])
     assert (S.loc[:1995, "risk_loans"] == S.loc[:1995, "risk_loans_major"]).all()
     assert "the figures to March 1995 (7年3月期) cover city, long-term credit and trust banks" in load_snapshot(FSA)[1]["notes"]
     said("1995 年 3 月以前的数只含城市银行、长期信用银行与信托银行", 1995, 3)
@@ -1137,6 +1159,13 @@ def banks(F, Y, Q):
         "13.2 times as large as the average annual operating profit")
     said("1992—1999 财年日本的银行报告的贷款损失是 65.7 万亿日元，是同期年均营业利润的 13.2 倍", F["nk_657"][1],
          F["nk_657"][2], F["nk_657"][0], F["nk_657"][3])
+    # Nakaso's 65.7 is the FSA's cumulative to fiscal 1999 (March 2000); his 86 of the opening is the whole cost
+    assert S.loc[2000, "fiscal_year"] == F["nk_657"][2] and abs(S.loc[2000, "cumulative"] - F["nk_657"][0]) < 0.05
+    say("这与金融厅表里同期的累计一致（本书的核对）。")
+    has("nk_86", "The total amount spent in dealing with the non-performing loans problem")
+    has("nk_657", "banks in Japan reported ¥65.7 trillion of loan losses")
+    assert F["nk_86"][2] > F["nk_657"][0] and (F["nk_86"][0], F["nk_86"][1] - 1) == (F["nk_657"][1], F["nk_657"][2])
+    said("开头那 86 万亿日元算的是处理不良债权花掉的全部的钱，口径比银行报告的损失宽（本书的对照）", F["nk_86"][2])
     # the programme of 2002
     said("清理是在 2002 年以后才见效的（本书的概括）", F["pf_title"][0])
     has("pf_title", "Program for Financial Revival", "2002.10.30 Financial Services Agency")
@@ -1205,8 +1234,15 @@ def sweden(F, Y, Q):
     has("nk_spread", "spread almost evenly across all types of financial institutions")
     has("nk_70", "(¥70 trillion = $648 billion)")
     has("nk_sek65", "SEK 65 billion of public funds, equivalent to 4% of GDP")
-    said("日本可用的公共资金是 70 万亿日元（6,480 亿美元），相当于名义 GDP 的 14\\%，瑞典是 650 亿克朗，约占 GDP 的 4\\%",
-         F["nk_70"][0], 10 * F["nk_70"][1], F["nk_14"][0], 10 * F["nk_sek65"][0], F["nk_sek65"][1])
+    # Japan's figure is what was made available, Sweden's what was used: the text says which
+    has("nk_70", "made available")
+    has("nk_sek65", "were used in the form of capital injection and guarantees")
+    has("nk_simple", "a simple comparison would be misleading", "loss coverage, investment and "
+        "government-guaranteed credit lines are included in Japan's figures")
+    say("Nakaso 提醒，这两个数不能简单比较，日本的数字里还包括损失补偿、出资与政府担保的信贷额度")
+    said("日本可用的公共资金是 70 万亿日元（6,480 亿美元），相当于名义 GDP 的 14\\%", F["nk_70"][0], 10 * F["nk_70"][1],
+         F["nk_14"][0])
+    said("瑞典以注资与担保的形式实际用掉了 650 亿克朗，约占 GDP 的 4\\%", 10 * F["nk_sek65"][0], F["nk_sek65"][1])
     has("nk_profit", "turned out to be very profitable, more than offsetting the initial losses")
     # AMECO
     s, j = ameco()["swe_gdp"], ameco()["jpn_gdp"]
@@ -1273,8 +1309,10 @@ def stagnation(F, Y, Q):
     f = fof()
     c, gv, hh = f["corporations"], f["government"], f["households"]
     assert (c.loc[1981:1993] < 0).all() and (c.loc[1998:2004] > 0).all() and (c.loc[1994:1997] > 0).any()
-    said("民间非金融法人企业的资金收支 1981—1993 财年每年都是赤字，1990 财年赤字 36.9 万亿日元（本书的核对）", 1981, 1993,
-         1990, -c.loc[1990])
+    assert c.loc[1981:1993].idxmin() == 1991 and c.loc[1991] < c.loc[1992] < c.loc[1993] < 0      # 此后两年迅速缩小
+    said("民间非金融法人企业的资金收支 1981—1993 财年每年都是赤字。1991 财年的赤字最大，为 41.3 万亿日元，此后两年迅速缩小，"
+         "1993 财年只剩 14.6 万亿日元（本书的核对）", 1981, 1993, c.loc[1981:1993].idxmin(), -c.loc[1991], 1991 + 2,
+         -c.loc[1993])
     assert c.loc[1998:2004].idxmax() == 2003
     said("1998—2004 财年它每年都是盈余，2003 财年的盈余达到 39.2 万亿日元", 1998, 2004, 2003, c.loc[2003])
     assert (gv.loc[1987:1991] > 0).all() and gv.loc[1986] < 0 and (gv.loc[1992:] < 0).all()
@@ -1295,7 +1333,12 @@ def stagnation(F, Y, Q):
     said("这些财政措施在 1990—2005 年让政府债务增加了 460 万亿日元，相当于 GDP 的 92\\%", F["ko_460"][2], 2005,
          F["ko_460"][0], F["ko_460"][1])
     has("ko_2000", "over 2,000 trillion yen for the 15-year period")
-    said("若不这样做，假想的 GDP 与实际 GDP 在 15 年里的差额会超过 2,000 万亿日元", F["ko_2000"][1], F["ko_2000"][0])
+    # Koo's counterfactual (p. 23): 'if we assume, rather optimistically, that without government action Japanese GDP
+    # would have returned to the pre-bubble level of 1985' begins the sentence of row ko_2000
+    has("ko_2000", "this hypothetical GDP")
+    has("ko_optimistic", "rather optimistically", "returned to the prebubble level of 1985")
+    say("他假定政府若不出手，GDP 会回到泡沫以前的水平，并说这个假定还算乐观")
+    said("这样假想的 GDP 与实际 GDP 在 15 年里的差额会超过 2,000 万亿日元", F["ko_2000"][1], F["ko_2000"][0])
     has("ko_bargain", "Japan spent 460 trillion yen to buy 2,000 trillion yen of GDP, making it a tremendous bargain")
     said("他的说法是，日本花 460 万亿日元买到 2,000 万亿日元的 GDP，非常划算", *F["ko_bargain"])
     has("ko_nocrowd", "did not lead to crowding out, inflation, or skyrocketing interest rates")
@@ -1335,7 +1378,8 @@ def stagnation(F, Y, Q):
     said("他们说，1990 年代后期给银行的注资不足以让银行充分恢复资本", F["ck_inject"][0])
     # the liquidity trap
     has("loc_krugman", "Krugman, Paul R.")
-    has("kr_below1", "consistently below 1 percent", "stagnant since 1991")
+    has("kr_below1", "consistently below 1 percent", "stagnant since 1991", "plausibly claims that it can do no more")
+    say("日本银行说它已无能为力，这个说法看来有道理")
     said("克鲁格曼（Paul Krugman，1953 年生）1998 年说，日本的货币市场利率好几年来一直低于 1\\%", F["loc_krugman_d"][0],
          F["kr_head"][1], F["kr_below1"][0])
     said("可是 1991 年以来停滞的日本经济正滑向更深的衰退", F["kr_below1"][1])
@@ -1387,7 +1431,7 @@ def stagnation(F, Y, Q):
     has("loc_prescott_d", "died Nov. 6")
     allitems = block()[2]
     assert "2002, 5(1): 206--235" in allitems["hayashi2002"] and "February 2005: 113--148" in allitems["kawamoto2005"]
-    said("Hayashi 与普雷斯科特（Edward C. Prescott，1940—2022）2002 年说", F["loc_prescott"][1], F["loc_prescott_d"][1],
+    said("Hayashi 与普雷斯科特（Edward C. Prescott，1940—2022）2002 年在论文的摘要里说", F["loc_prescott"][1], F["loc_prescott_d"][1],
          2002)
     has("hpa_abs1", "not a breakdown of the financial system", "able to find financing for investments")
     has("hpa_abs2", "a low productivity growth rate")
@@ -1426,11 +1470,15 @@ def example_zombie(F):
 def debate(F, Y, Q):
     has("ok_bgwho", "Bernanke and Gertler (1999) conducted a simulation using data for Japan")
     said("Okina 等人转述，伯南克与 Gertler 1999 年用日本的数据做了模拟", F["ok_bgwho"][0])
+    has("ok_expost", "ex post target interest rate", "offset the stimulative effects of the asset price bubble")
+    say("事后算出能抵消资产泡沫刺激作用的目标利率")
+    has("ok_exante", "even if we had known ex ante the target interest rate")
+    say("即使事先知道这个利率，")
     has("ok_bg", "raised from around 4 percent to 8 percent in 1988", "could have been prevented")
     said("若 1988 年把目标利率从 4\\% 左右提高到 8\\%，泡沫本可以避免", F["ok_bg"][2], F["ok_bg"][0], F["ok_bg"][1])
     has("rb_fixed", "the international currency unrest in November 1992", "flexible exchange rate and an explicit "
         "inflation target")
-    said("瑞典 1992 年 11 月放弃固定汇率，改行浮动汇率与明确的通胀目标", F["rb_fixed"][0], month("rb_fixed", "November"))
+    said("瑞典 1992 年 11 月放弃固定汇率，此后改行浮动汇率与明确的通胀目标", F["rb_fixed"][0], month("rb_fixed", "November"))
     has("rb_prereq", "prerequisites for a monetary policy reaction to excessive increases in asset prices and credit stocks")
     has("ok_expedite", "somewhat expedited")
     has("ok_smaller", "smaller than otherwise")
@@ -1442,7 +1490,12 @@ def debate(F, Y, Q):
     said("看不出中央银行怎么能把利率提高到 8\\% 或 10\\%", *F["ok_yamaguchi"])
     has("ok_alone", "difficult for monetary policy alone to prevent the emergence of a bubble")
     has("ok_kentlowe", "Kent and Lowe (1997) expressed similar views")
-    said("Kent 与 Lowe 1997 年的看法与此相近", F["ok_kentlowe"][0])
+    noted("ok_kentlowe", "footnote 43")
+    # footnote 43 hangs on Okina et al.'s own view of an early tightening (ok_expedite, ok_smaller), so Kent and Lowe stand
+    # beside that concession, not beside "monetary policy alone"
+    T = tex_text()
+    assert T.index("Okina 等人自己也承认") < T.index("Kent 与 Lowe 1997 年的看法与此相近") < T.index("另一方认为做不到")
+    said("他们说，Kent 与 Lowe 1997 年的看法与此相近", F["ok_kentlowe"][0])
     has("ok_previous", "why wasn't it generated during all previous periods of monetary easing?")
     has("ok_zirp", "the zero interest rate policy since February 1999")
     said("1999 年 2 月以来的零利率政策下也没有", F["ok_zirp"][0], month("ok_zirp", "February"))
@@ -1455,6 +1508,18 @@ def debate(F, Y, Q):
     has("kr_cleanup", "vital on microeconomic grounds", "best done quickly", "unlikely to bootstrap Japan out of its "
         "liquidity trap")
     has("ck_complement", "fundamentally complementary")
+    noted("ck_complement", "zombies and the credit crunch")
+    has("ck_dispute", "we do not dispute", "credit availability was likely to have fluctuated")
+    say("Caballero、Hoshi 与 Kashyap 也不否认当时可能有信贷紧缩")
+    say("他们说僵尸与信贷紧缩这两种机制本质上是互补的")
+    has("kr_irresp", "credibly promise to be irresponsible, to seek a higher future price level")
+    say("克鲁格曼的说法是，短期利率已经接近零，常规的货币政策用尽了，只有让人相信未来的价格更高才有用")
+    say("伯南克也说，银行重组这类微观措施必要而且紧迫")
+    say("Hayashi 与普雷斯科特则认为问题是生产率增长低，不在金融体系")
+    say("Caballero 等人看作问题的中心\\cite{chk2008}，Hayashi 与普雷斯科特说问题不在金融体系\\cite{hayashi2002}")
+    has("bn_micro", "bank restructuring and recapitalization")
+    has("ck_inject", "did not recapitalize the banks sufficiently")
+    say("克鲁格曼、伯南克与 Caballero 等人都主张清理银行，克鲁格曼只是不认为清理能把日本拉出流动性陷阱")
     has("kaw_room", "substantial room for factors other than negative technology shocks")
 
 
@@ -1503,6 +1568,8 @@ def sources_box(F, Y, Q):
 
 def legacy(F, Y, Q):
     has("nk_hm", "3.9 years", "3.3 years")
+    assert F["nk_hmjp"][0] > F["nk_hm"][0] and F["nk_hmjp"][1] > F["nk_hm"][1]
+    say("日本的银行危机拖得久，衰退也拖得久。")
     said("各国银行危机平均持续 3.9 年，衰退平均持续 3.3 年", *F["nk_hm"])
     has("nk_hmjp", "7.0 years and 6.0 years respectively by the end of 1998")
     said("到 1998 年底，日本对应的数字已经是 7.0 年与 6.0 年", F["nk_hmjp"][2], F["nk_hmjp"][0], F["nk_hmjp"][1])
@@ -1513,6 +1580,7 @@ def legacy(F, Y, Q):
     said("Okina 等人写作时，日本银行从 1999 年 2 月起已经实行零利率政策", F["ok_zirp"][0], month("ok_zirp", "February"))
     said("克鲁格曼 1998 年担心的", F["kr_head"][1])
     has("ck_transition", "the early phases of the transition of many former socialist economies")
+    say("僵尸企业也不只是日本的事。")
     has("ck_soe", "state-owned enterprises (typically funded by state-owned banks)")
 
 
@@ -1528,13 +1596,24 @@ def takeaways(F, Y, Q):
 def selfcheck(F, Y, Q):
     said("\\item 归入有风险一类要按 70\\% 计提准备，资本可能跌破标准；重组以后只需最多 15\\%", F["ck_reserve70"][0],
          F["ck_special15"][0])
-    said("日本 1999—2004 财年是政府的赤字扩大", 1999, 2004)
-    assert fof().loc[1999:2004, "government"].mean() < fof().loc[1992:1998, "government"].mean()
+    # the four series of the snapshot do not add up to zero (financial institutions are not in it): "其余各部门"
+    f = fof()
+    assert abs(f.loc[1999:2004, ["corporations", "government", "households", "overseas"]].sum(axis=1)).max() > 1
+    say("其余各部门的盈余之和必须相应减少（本书的推导）。")
+    assert f.loc[1990, "government"] > 0 and (f.loc[1999:2004, "government"] < -30).all()     # 由盈余转为大额赤字
+    assert f.loc[1999:2004, "households"].max() < f.loc[1990, "households"] / 1.5               # 大大缩小
+    said("比起 1990 财年，日本 1999—2004 财年的政府由盈余转为大额赤字，家庭的盈余也大大缩小", 1990, 1999, 2004)
     said("日本直到 1998 年才认真动用公共资金", F["nk_eight"][0])
+    has("ok_persuade", "could not succeed in persuading the government or the general public")
+    said("日本银行 1989 年就说服不了他们", F["ok_persuade"][0])
+    has("ok_yamaguchi", "when we don't have inflation at all")
+    say("一是时机：", "二是损失的公开：", "三是政治：")
+    has("rb_share", "shareholders")
+    has("nk_taboo", "taboo")
 
 
 def ending(F, Y, Q):
-    say("日本的银行给僵尸企业续贷的那些年，东欧与苏联正在拆掉计划经济（本书的概括）")
+    say("日本的银行给僵尸企业续贷的那些年，东欧与苏联解体后的各国正在拆掉计划经济（本书的概括）")
     assert "\\guidequestion{" + NEXT in (ROOT / "zh" / "ch59_transition.tex").read_text(encoding="utf-8")
 
 
@@ -1553,9 +1632,11 @@ def compare_cells(F) -> None:
     said("\\cmprow{收益与损失之比}{损失约为收益的 13\\%（本书的计算）}{损失约为收益的 29\\%（本书的计算）}", r1, r2)
     assert r2 / r1 > 2                                                         # 后一次高出一倍多
     say("损失与收益之比，后一次高出一倍多（本书的计算）")
-    said("\\cmprow{物价}{1920 年见顶，到 1921 年跌了 20\\% 以上", F["ok_wwi_prices"][0], F["ok_wwi_prices"][2],
+    # like with like: how prices moved with the stock market in each bubble
+    has("ok_wwi_prices", "Prices as well as stock prices hit a peak")
+    said("\\cmprow{物价}{与股价一同在 1920 年见顶，到 1921 年跌了 20\\% 以上", F["ok_wwi_prices"][0], F["ok_wwi_prices"][2],
          F["ok_wwi_prices"][1])
-    said("{泡沫时期很平稳，1988 年只涨 0.7\\%", F["ok_cpi88"][1], F["ok_cpi88"][0])
+    said("{股价暴涨时很平稳，1988 年只涨 0.7\\%", F["ok_cpi88"][1], F["ok_cpi88"][0])
     has("nk_npl68", "2.5% in the previous banking crisis in the late 1920s (although the definition of NPLs is not the same)")
     said("\\cmprow{不良债权}{1920 年代后期的危机里约为 GDP 的 2.5\\%", F["nk_npl68"][3], F["nk_npl68"][2])
     said("{后来查明达到 GDP 的 6\\%—8\\%", F["nk_npl68"][0], F["nk_npl68"][1])
@@ -1563,12 +1644,14 @@ def compare_cells(F) -> None:
     # the balance sheet recession: the corporate sector's sign in the slowdown and in 1998-2004
     c = fof()["corporations"]
     word = {True: "盈余", False: "赤字"}
-    assert (c.loc[1991:1993] < 0).all() and (c.loc[1998:2004] > 0).all()
-    said(f"\\cmprow{{日本企业部门的资金}}{{1991—1993 财年经济放缓，仍是{word[False]}（本书的核对）}}"
-         f"{{1998—2004 财年每年{word[True]}（本书的核对）}}", 1991, 1993, 1998, 2004)
-    assert F["ok_slow"][1] == 1991 and F["ok_slow"][2] == 1993                 # the slowdown of Okina et al.
-    said("资金循环统计里，1990 年代初的放缓中企业仍在借钱，到 1998—2004 财年才年年还债", 1990, 1998, 2004)
-    assert not (c.loc[1994:1997] > 0).all()                                    # 才: not every year before 1998
+    # Koo dates the balance sheet recession from 1990, so Japan's early 1990s do not fill the ordinary column: that column
+    # is the book's reading of an ordinary recession, Japan's years are in the other
+    assert (c.loc[1981:1989] < 0).all() and (c.loc[1998:2004] > 0).all()
+    said(f"\\cmprow{{企业部门的资金收支}}{{仍是{word[False]}，企业照常借钱（本书的解读）}}"
+         f"{{转为{word[True]}，日本 1998—2004 财年每年{word[True]}（本书的核对）}}", 1998, 2004)
+    assert c.loc[1981:2004].idxmin() == 1991 and c.loc[1991] < c.loc[1992] < c.loc[1993] < c.loc[1994]
+    said("资金循环统计里，日本企业的赤字 1991 财年最大，此后迅速缩小，1998—2004 财年年年盈余", c.loc[1981:2004].idxmin(),
+         1998, 2004)
     say("\\cmprow{谁来花掉存下的钱}{借钱投资的企业（本书的解读）}{借钱支出的政府\\cite{koo2011}}")
     has("ko_min", "maximizing profits")
     print("ok the ratios and the direction words of the compare boxes")
@@ -1622,8 +1705,9 @@ OTHER_LIVES = [("Paul Krugman，1953 年生", "ch51_latamdebt"), ("Ben Bernanke�
 EVENTS = [("\\chref{ch:eastasia}讲过，高速增长时期日本的存款利率受管制，实际利率直到 1983 年都是负的", "ch42_eastasia",
            "日本存款的实际利率直到 1983 年都是负的"),
           ("高速增长时期日本的存款利率受管制", "ch42_eastasia", "管制存贷款利率"),
-          ("\\chref{ch:latamdebt}里，美国的监管者对发展中国家的贷款也宽容过，那一次宽容最后成功了，没有一家货币中心银行倒闭",
-           "ch51_latamdebt", "这是一次监管宽容，宽容最后成功了，因为准备与核销后来大大增加，没有一家货币中心银行倒闭"),
+          ("\\chref{ch:latamdebt}里，美国的监管者对发展中国家的贷款也宽容过，那一次宽容最后成功了，因为准备与核销后来大大增加，"
+           "没有一家货币中心银行倒闭", "ch51_latamdebt",
+           "这是一次监管宽容，宽容最后成功了，因为准备与核销后来大大增加，没有一家货币中心银行倒闭"),
           ("\\chref{ch:labor}在结尾留下的也是这件事", "ch57_labor", GUIDE),
           ("日本的失业率 1990 年是 2.1\\%，泡沫破裂以后 2002 年最高也只到 5.4\\%", "ch57_labor",
            "日本的失业率 1990 年是 2.1\\%，泡沫破裂以后 2002 年最高也只到 5.4\\%"),
