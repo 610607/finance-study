@@ -1,0 +1,287 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+pz_title,国际,1985,,,,,plaza_58,web page,"Announcement the Ministers of Finance and Central Bank Governors of France, Germany, Japan, the United Kingdom, and the United States (Plaza Accord)",the heading of the page
+pz_date,国际,1985,,22;1985,,,plaza_58,web page,"the United States met today, September 22,1985, in the context of their agreement to conduct mutual surveillance",paragraph 1 (the page prints no space after the comma)
+pz_imbalance,国际,1985,,,,,plaza_58,web page,"the United States has a large and growing current account deficit, and Japan, and to a lesser extent Germany, large and growing current account surpluses",paragraph 10
+pz_orderly,国际,1985,,,,,plaza_58,web page,some further orderly appreciation of the main non-dollar currencies against the dollar is desirable,paragraph 18
+pz_yen,日本,1985,,,,,plaza_58,web page,Flexible management of monetary policy with due attention to the yen rate.,"Japan's commitments, item 3"
+pz_source,国际,1988,,1988,,,plaza_58,web page,"Source: Funabashi, Yoichi. Managing the Dollar: From the Plaza to the Louvre . Washington, D. C.: Institute for International Economics, 1988. ©Institute for International Economics. Reproduced by permission of the Institute for International Economics.",the source line under the text
+lv_title,国际,1987,,6,,,louvre_58,web page,"Statement of the G6 Finance Ministers and Central Bank Governors (Louvre Accord) Canada, France, Germany, Japan, United Kingdom, United States",the heading of the page
+lv_date,国际,1987,,22;1987;6,,,louvre_58,web page,"Paris, France, February 22, 1987 1. Ministers of Finance and Central Bank Governors of six major industrialized countries met today in Paris",the heading and paragraph 1
+lv_boj,日本,1987,,23,,,louvre_58,web page,The Bank of Japan announced that it will reduce its discount rate by one half percent on February 23.,Japan's paragraph
+lv_ranges,国际,1987,,,,,louvre_58,web page,the substantial exchange rate changes since the Plaza Agreement will increasingly contribute to reducing external imbalances and have now brought their currencies within ranges broadly consistent with underlying economic fundamentals,paragraph 10
+lv_stability,国际,1987,,,,,louvre_58,web page,they agreed to cooperate closely to foster stability of exchange rates around current levels,paragraph 10
+lv_source,国际,1987,,,,,louvre_58,web page,"Source: Canada, Department of Finance.",the source line
+ok_title,日本,2001,,1980,,,okina_58,p. 395 (PDF p. 1),The Asset Price Bubble and Monetary Policy: Japan's Experience in the Late 1980s and the Lessons,the title
+ok_authors,日本,2001,,,,,okina_58,p. 395 (PDF p. 1),"Kunio Okina, Masaaki Shirakawa, and Shigenori Shiratsuka",the authors' names on the title page
+ok_threef,日本,2001,,3,,,okina_58,p. 397 (PDF p. 3),"let us characterize the bubble economy in this paper by three factors: a rapid rise in asset prices, the overheating of economic activity, and a sizable increase in money supply and credit",section II
+ok_period,日本,2001,,4;1987;1990,,,okina_58,p. 399 (PDF p. 5),in this paper we define the four years from 1987 through 1990,section II.A
+ok_n225,日本,1986,,225;1986,,,okina_58,p. 399 (PDF p. 5),The speed of the rise in the Nikkei 225 began accelerating in 1986,section II.B.1
+ok_nikkei,日本,1989,,38915;1989;3.1;1985;12598,,,okina_58,p. 399 (PDF p. 5),"the index hit a peak of ¥38,915 at end-1989, 3.1 times higher than the level at the time of the Plaza Agreement in September 1985 (¥12,598)",section II.B.1
+ok_fall92,日本,1992,,14309;1992;60,,,okina_58,p. 399 (PDF p. 5),"stock prices fell sharply to ¥14,309 in August 1992, more than 60 percent below the peak",section II.B.1
+ok_bottom98,日本,1998,,12879;1998,,,okina_58,p. 399 (PDF p. 5),"Stock prices recently recorded a bottom of ¥12,879 in October 1998",footnote 4
+ok_landidx,日本,1990,,,,,okina_58,p. 397 (PDF p. 3),"land prices in terms of the Urban Land Price Index (six major cities, commercial areas) of the Japan Real Estate Institute",section II.A
+ok_land,日本,1990,,1990;4;1985,,,okina_58,p. 399 (PDF p. 5),"The Urban Land Price Index reached a peak in September 1990, almost four times higher than the level in September 1985.",section II.B.1
+ok_land99,日本,1999,,1999;20;1985;80;1990,,,okina_58,p. 399 (PDF p. 5),"Land prices have been declining thereafter and in 1999 were some 20 percent lower than in September 1985, and some 80 percent lower than the peak in September 1990.",section II.B.1
+ok_gains,日本,1989,,452;1986;193;1972;159;1990,,,okina_58,p. 399 (PDF p. 5),"the combined capital gains on stocks and land were 452 percent of nominal GDP for the 1986-89 period, which was much higher than the 193 percent recorded for the 1972-73 period. The capital losses were 159 percent of nominal GDP for the 1990-93 period",section II.B.1
+ok_wwi_land,日本,1930,,1913;43;1924,,,okina_58,p. 408 (PDF p. 14),"during 1913-19, and capital losses 43 percent of GNP during 1924-30 (Table 1)","section II.C.2; the sentence begins on the same page, 'capital gains reached 335 percent of GNP', with a figure between (row ok_wwi_335)"
+ok_wwi_335,日本,1919,,335,,,okina_58,p. 407 (PDF p. 13),"Regarding capital gains and losses, for which an estimate only exists for those on land, capital gains reached 335 percent of GNP",section II.C.2
+ok_land8689,日本,1989,,367;107,,,okina_58,p. 408 (PDF p. 14),"capital gains on land were 367 percent of GDP during the bubble period, and capital losses 107 percent of GDP after the bursting of the bubble",section II.C.2
+ok_wwi_prices,日本,1921,,1920;20;1921,,,okina_58,p. 408 (PDF p. 14),Prices as well as stock prices hit a peak in the first quarter of 1920 and then declined more than 20 percent toward 1921,section II.C.2
+ok_wwi_concl,日本,1990,,1980,,,okina_58,p. 408 (PDF p. 14),"compared with the bubble period after WWI, the magnitude of the asset bubble was larger in the bubble period of the late 1980s, but the decline in economic activity after the bursting of the bubble was smaller",section II.C.2
+ok_t1_title,日本,1990,,1,,,okina_58,p. 408 (PDF p. 14),Table 1 Capital Gain/Loss in Land Assets (Comparison with Past Episodes),Table 1
+ok_expansion,日本,1991,,4;3;51;1991,,,okina_58,p. 402 (PDF p. 8),then expanded for four years and three months (51 months) until February 1991,section II.B.2
+ok_growth,日本,1990,,5.5;7.2,,,okina_58,p. 402 (PDF p. 8),"real GDP and industrial production grew at an average annual rate of 5.5 percent and 7.2 percent, respectively",section II.B.2
+ok_bfi,日本,1990,,20,,,okina_58,p. 402 (PDF p. 8),"business fixed investment, which continued to be almost 20 percent of GDP",section II.B.2
+ok_slow,日本,1993,,32;1991;1993,,,okina_58,p. 402 (PDF p. 8),the economic slowdown lasted 32 months (from February 1991 to October 1993),section II.B.2
+ok_slowgdp,日本,1993,,0.8;5.2,,,okina_58,p. 403 (PDF p. 9),Average annual real GDP growth during this period was only 0.8 percent and industrial production declined 5.2 percent annually.,section II.B.2
+ok_m2,日本,1987,,10;1987,,,okina_58,p. 403 (PDF p. 9),but gradually accelerated afterwards and exceeded 10 percent in April-June 1987,section II.B.3
+ok_credit14,日本,1989,,1988;14;1989,,,okina_58,p. 403 (PDF p. 9),"the funding of the corporate and household sectors (the sum of bank borrowing, straight corporate bonds, convertible bonds, bonds with warrants, and equity increase) rapidly increased from around 1988 and recorded a rate of growth close to 14 percent on a year-on-year basis in 1989",section II.B.3
+ok_nosingle,日本,2001,,,,,okina_58,p. 409 (PDF p. 15),Our conclusion is that no single factor was responsible for generating the bubble.,section III
+ok_chem,日本,2001,,,,,okina_58,p. 409 (PDF p. 15),The bubble was generated by the complex interaction of various factors in a similar way as in a chemical reaction.,section III
+ok_spread,日本,1990,,2;1987;1988;6;1990,,,okina_58,p. 410 (PDF p. 16),"The yield spread of stocks shrank below 2 percent at the beginning of 1987, but rebounded from around 1988, expanding to some 6 percent in 1990",section III.A
+ok_premium,日本,1990,,2,,,okina_58,p. 410 (PDF p. 16),If we assume a risk premium of 2 percent,section III.A
+ok_spreaddef,日本,1990,,,,,okina_58,p. 410 (PDF p. 16),The yield spread of stocks can be calculated by subtracting the yield on stocks (expected profits/share price) from long-term interest rates.,section III.A
+ok_spreadeq,日本,1990,,,,,okina_58,p. 410 (PDF p. 16),It is equal to the difference between expected growth rate and risk premium,section III.A
+ok_endaka,日本,1986,,,,,okina_58,p. 410 (PDF p. 16),Japan's economy was experiencing a recession due to the rapid appreciation of the yen after the Plaza Agreement,section III.A
+ok_bullish,日本,1990,,1990,,,okina_58,p. 410 (PDF p. 16),it would be more natural to infer that the high level of the yield spread in 1990 reflected the intensification of bullish expectations,section III.A
+ok_fn13a,日本,1993,,10;1984;1993;5.3;3.4;1.9,,,okina_58,p. 410 (PDF p. 16),"if one takes the difference between the average annual nominal growth rate for the 10 years 1984 through 1993 (5.3 percent) and the average yield spread (3.4 percent), it is 1.9 percent","footnote 13, the risk premium"
+ok_fn13b,日本,1994,,1994;6.9;4.5;2.4,,,okina_58,p. 410 (PDF p. 16),"If one takes the difference between the nominal growth rate of 1994 (6.9 percent) when the declining trend of nominal GDP came to a halt and the yield spread of the same year (4.5 percent), it is 2.4 percent.","footnote 13, the risk premium"
+ok_growth8,日本,1990,,1990;8,,,okina_58,p. 410 (PDF p. 16),the expected growth rate of nominal GDP in 1990 would have been as high as 8 percent,section III.A
+ok_notposs,日本,1990,,8,,,okina_58,p. 410 (PDF p. 16),it is almost impossible to believe that the potential growth rate of nominal GDP was close to 8 percent,section III.A
+ok_fivef,日本,2001,,,,,okina_58,p. 411 (PDF p. 17),"aggressive bank behavior, protracted monetary easing, taxation and regulations biased toward accelerating the rise in land prices, a weak mechanism to impose discipline, and the effect of overconfidence in Japan",section III.B
+ok_finger,日本,2001,,,,,okina_58,p. 411 (PDF p. 17),"if we dare to point the finger at one, it would likely be the aggressive behavior of financial institutions",section III.B
+ok_phased,日本,1985,,,,,okina_58,p. 412 (PDF p. 18),banks were only allowed phased entry into the securities business and were very concerned that major firms would become less dependent on them for funding,section III.B.1.a
+ok_aggr,日本,1985,,,,,okina_58,p. 412 (PDF p. 18),forcing banks to pursue such aggressive lending as loans to small firms backed by property and also property-related loans,section III.B.1.a
+ok_depdereg,日本,1985,,1985,,,okina_58,p. 411 (PDF p. 17),Gradual deregulation of interest rates on deposits commenced from 1985,footnote 15
+ok_previous,日本,2001,,,,,okina_58,p. 416 (PDF p. 22),"if monetary easing automatically induces a bubble economy, then why wasn't it generated during all previous periods of monetary easing?",section III.B.2
+ok_zirp,日本,1999,,1999,,,okina_58,p. 416 (PDF p. 22),why hasn't a bubble emerged under such extreme monetary easing conditions as created by the zero interest rate policy since February 1999?,section III.B.2
+ok_necessary,日本,2001,,,,,okina_58,p. 416 (PDF p. 22),monetary easing is a necessary but not a sufficient condition for the emergence of a bubble,section III.B.2
+ok_creditor,日本,1989,,41;1989,,,okina_58,p. 418 (PDF p. 24),their share of international bank lending was 41 percent at the peak (in the fourth quarter of 1989),section III.B.5
+ok_250,日本,1985,,1985;250,,,okina_58,p. 418 (PDF p. 24),The National Land Agency (1985) forecast that demand for office space in Tokyo would increase to a level equivalent to the office space contained in 250 skyscrapers.,footnote 26
+ok_cuts,日本,1987,,5;2.5;1986;1987,,,okina_58,p. 419 (PDF p. 25),the BOJ lowered the official discount rate five times for a total of 2.5 percentage points between January 1986 and February 1987,section IV.A.1
+ok_held,日本,1989,,2.5;2;3;1987;1989,,,okina_58,p. 419 (PDF p. 25),"the discount rate of 2.5 percent, the then lowest, continued for about two years and three months from February 1987 to May 1989",section IV.A.1
+ok_coord,日本,1985,,1985,,,okina_58,p. 419 (PDF p. 25),monetary policy was strongly influenced by the framework of international policy coordination as exhibited in the Plaza Agreement of September 1985,section IV.A.1.a
+ok_onlyfirst,日本,1987,,,,,okina_58,p. 419 (PDF p. 25),"only the first was at the pure instigation of the BOJ, the second through fifth being strongly influenced by the framework of international policy coordination",section IV.A.1.a
+ok_t2_jan86,日本,1986,,30;1986;5;4.5,,,okina_58,p. 419 (PDF p. 25),"January 30, 1986 5.0 percent→4.5 percent",Table 2
+ok_t2_mar86,日本,1986,,10;1986;4.5;4,,,okina_58,p. 419 (PDF p. 25),"March 10, 1986 4.5 percent→4.0 percent",Table 2
+ok_t2_apr86,日本,1986,,21;1986;4;3.5,,,okina_58,p. 419 (PDF p. 25),"April 21, 1986 4.0 percent→3.5 percent",Table 2
+ok_t2_nov86,日本,1986,,1;1986;3.5;3,,,okina_58,p. 419 (PDF p. 25),"November 1, 1986 3.5 percent→3.0 percent A joint announcement on the stability of foreign exchange rates by Finance Minister Miyazawa and Treasury Secretary Baker",Table 2
+ok_t2_feb87,日本,1987,,23;1987;3;2.5,,,okina_58,p. 419 (PDF p. 25),"February 23, 1987 3.0 percent→2.5 percent The Louvre Accord was agreed on the announcement date of the BOJ's reduction of official discount rate.",Table 2
+ok_yenpref,日本,1987,,,,,okina_58,p. 420 (PDF p. 26),"considerable emphasis was given to ensuring foreign exchange rate stability, especially preventing the yen's appreciation, in conducting monetary policy",section IV.A.1.b
+ok_catalyst,日本,1987,,,,,okina_58,p. 420 (PDF p. 26),monetary policy was used as a catalyst for several years after the Plaza Agreement to entice the United States into coordinated intervention,section IV.A.1.b
+ok_surplus,日本,1987,,,,,okina_58,p. 421 (PDF p. 27),Monetary policy was influenced by the economic policy agenda of the time that the current account surplus should be reduced by expanding domestic demand.,section IV.A.1.c
+ok_summer86,日本,1986,,1986,,,okina_58,p. 422 (PDF p. 28),The BOJ had already voiced concern over the massive increase in money supply and the rapid rise in asset prices in the summer of 1986,section IV.A.2
+ok_drywood,日本,1986,,,,,okina_58,p. 422 (PDF p. 28),"The concern of senior BOJ officials is expressed in the term ""dry wood"" (which can easily catch fire, i.e., easily ignite inflation)",section IV.A.2
+ok_nakasone,日本,1987,,1987,,,okina_58,p. 422 (PDF p. 28),the joint statement after the meeting between Prime Minister Nakasone and President Reagan in May 1987 referred to the BOJ's short-term interest rate operations,section IV.A.2.a
+ok_aug87,日本,1987,,1987,,,okina_58,p. 423 (PDF p. 29),at the end of August 1987 when it began guiding market interest rates to a higher level,section IV.A.2.b
+ok_cd,日本,1987,,19;4.92;0.84,,,okina_58,p. 423 (PDF p. 29),"on October 19, immediately before Black Monday in the United States, the market rate on newly issued three-month CDs was 4.920 percent, 0.84 percentage point higher than the level at the end of August",section IV.A.2.b
+ok_blackmon,日本,1987,,,,,okina_58,p. 423 (PDF p. 29),"However, Black Monday resulted in the BOJ suspending monetary operations to guide interest rates to a higher level, and short-term rates declined again.",section IV.A.2.b
+ok_persuade,日本,1989,,1989,,,okina_58,p. 424 (PDF p. 30),"In 1989, the BOJ began seriously addressing the question of raising the official discount rate, but could not succeed in persuading the government or the general public on the need to tighten monetary policy.",section IV.A.2.d
+ok_may89,日本,1989,,1989;2.5;3.25,,,okina_58,p. 425 (PDF p. 31),"It was in May 1989, a month after the introduction of the consumption tax, when the official discount rate was finally raised from 2.5 percent to 3.25 percent",section IV.A.3
+ok_hikes,日本,1990,,1989;0.5;2;1990,,,okina_58,p. 425 (PDF p. 31),"the official discount rate was raised again in October and December 1989, by 0.5 percentage point each time, and then two more times in March and August 1990",section IV.A.3
+ok_hikes90,日本,1990,,2;1990;1;0.75,,,okina_58,p. 425 (PDF p. 31),"The two hikes in 1990 were relatively large, one percentage point in March and 0.75 percentage point in August",section IV.A.3
+ok_t7_mar90,日本,1990,,20;1990;4.25;5.25,,,okina_58,p. 425 (PDF p. 31),"March 20, 1990 4.25 percent→5.25 percent The MOF published an instruction on limiting real estate related bank lending in March.",Table 7
+ok_t7_aug90,日本,1990,,30;1990;5.25;6,,,okina_58,p. 425 (PDF p. 31),"August 30, 1990 5.25 percent→6.0 percent",Table 7
+ok_half,日本,1990,,1990,,,okina_58,p. 426 (PDF p. 32),"the official discount rate was raised in August 1990, stock prices had dropped to half the level of their peak",section IV.A.3 ('Approximately one month after' begins the sentence on the page before)
+ok_land91,日本,1991,,1991,,,okina_58,p. 426 (PDF p. 32),Land prices lagged stock prices in their descent but began to fall from around 1991.,section IV.A.3
+ok_mof90,日本,1990,,1990;2,,,okina_58,p. 431 (PDF p. 37),"In March 1990, MOF issued a directive and guideline that included the following two points: (1) For the time being, except for lending to public housing land development institutions, the MOF requests financial institutions to contain the increase in lending to property-related firms to within the increase in total lending.",footnote 45
+ok_coincide,日本,1990,,,,,okina_58,p. 431 (PDF p. 37),the introduction of regulation on the total amount of property-related lending almost coincided with the bursting of the bubble,section IV.B.4
+ok_bg,日本,1988,,4;8;1988,,,okina_58,p. 429 (PDF p. 35),"if the target interest rate had been raised from around 4 percent to 8 percent in 1988, the emergence of the bubble could have been prevented",section IV.B.2
+ok_bgwho,日本,1999,,1999,,,okina_58,p. 429 (PDF p. 35),Bernanke and Gertler (1999) conducted a simulation using data for Japan,section IV.B.2
+ok_onego,日本,1988,,4;8,,,okina_58,p. 430 (PDF p. 36),one wonders whether a central bank could have raised the short-term interest rate from 4 percent to 8 percent in one go at a time when inflation was very low,section IV.B.2
+ok_cpi88,日本,1988,,0.7;1988,,,okina_58,p. 430 (PDF p. 36),annualized inflation rate of the consumer price index [CPI] was 0.7 percent in 1988,section IV.B.2
+ok_alone,日本,2001,,,,,okina_58,p. 430 (PDF p. 36),It thus appears difficult for monetary policy alone to prevent the emergence of a bubble.,section IV.B.2
+ok_yamaguchi,日本,1999,,8;10,,,okina_58,p. 430 (PDF p. 36),"BOJ Deputy Governor Yamaguchi questions the practical validity of the simulation result, saying ""I don't see how a central bank can increase the interest rate to 8 percent or 10 percent when we don't have inflation at all""",footnote 42 (the deputy governor on the simulation of Bernanke and Gertler)
+ok_expedite,日本,2001,,,,,okina_58,p. 430 (PDF p. 36),the timing of the autonomous collapse of the bubble would have been somewhat expedited,section IV.B.3
+ok_smaller,日本,2001,,,,,okina_58,p. 430 (PDF p. 36),the negative effects after the bursting of the bubble smaller than otherwise,section IV.B.3
+ok_kentlowe,日本,1997,,1997,,,okina_58,p. 430 (PDF p. 36),Kent and Lowe (1997) expressed similar views to those of the authors,footnote 43
+ok_wpi88,日本,1988,,-0.7;0.2,,,okina_58,p. 433 (PDF p. 39),"the year-on-year change in the domestic wholesale price index (WPI) and CPI for the third quarter being -0.7 percent and 0.2 percent, respectively",section V.A.2
+ok_cpi89,日本,1989,,1.1;1989,,,okina_58,p. 434 (PDF p. 40),"the year-on-year increase was 1.1 percent in March 1989, immediately before the introduction of the consumption tax",section V.A.3
+ok_cpi90,日本,1990,,2;1990;3;1990,,,okina_58,p. 435 (PDF p. 41),it reached 2 percent in April 1990 and 3 percent in November 1990,section V.A.3
+ok_defl,日本,2001,,1980,,,okina_58,p. 435 (PDF p. 41),Such deflation very likely resulted from the bubble economy generated in the latter half of the 1980s.,section V.A.3
+ok_pledge,日本,2000,,,,,okina_58,p. 437 (PDF p. 43),"a reduction in the current account surplus which was regarded as an international pledge at the time did not progress as expected. Therefore, to raise interest rates and suppress domestic economic growth was regarded as contradicting the international pledge","footnote 55 (Mieno 2000, p. 206, the authors' translation; row ok_mieno_ref)"
+ok_mieno_ref,日本,2000,,2000;206,,,okina_58,p. 437 (PDF p. 43),"(Mieno [2000], p. 206","footnote 55, the reference"
+ok_mieno_book,日本,2000,,,,,okina_58,p. 449 (PDF p. 55),"Mieno, Yasushi, Ri wo Mite Gi wo Omou",the references
+ok_60tn,日本,1998,,1998;60;12,,,okina_58,p. 405 (PDF p. 11),financial reconstruction legislation passed by the Diet in October 1998 provided ¥60 trillion (12 percent of nominal GDP) in public funds to dispose of nonperforming assets in the banking sector,footnote 9
+ok_70tn,日本,1999,,70;14,,,okina_58,p. 405 (PDF p. 11),The figure will be increased to ¥70 trillion (14 percent of nominal GDP),footnote 9
+nk_title,日本,2001,,6;1990;2001,,,nakaso_58,the cover (PDF p. 1),BIS Papers No 6 The financial crisis in Japan during the 1990s: how the Bank of Japan responded and the lessons learnt Hiroshi Nakaso Monetary and Economic Department October 2001,the cover
+nk_reprod,国际,2001,,,,,nakaso_58,title page (PDF p. 2),Individual papers (or excerpts thereof) may be reproduced or translated with the authorisation of the authors concerned.,the notice on the back of the cover (the e-mail address below it is not quoted)
+nk_110,日本,2000,,2000;110,,,nakaso_58,p. 2 (PDF p. 8),"Up to March 2000, 110 deposit-taking institutions were dissolved under the deposit insurance system.",section 1
+nk_86,日本,2000,,1992;2000;86;17,,,nakaso_58,p. 2 (PDF p. 8),The total amount spent in dealing with the non-performing loans problem from April 1992 to March 2000 was ¥86 trillion (17% of GDP),section 1
+nk_convoy,日本,1990,,,,,nakaso_58,p. 2 (PDF p. 8),"Under the system, banking supervision and regulation was conducted in such a way as not to undermine the viability of the weakest banks.",section 1
+nk_never,日本,1990,,,,,nakaso_58,p. 2 (PDF p. 8),both depositors and other stakeholders took it for granted that banks would never be allowed to fail under the convoy system,section 1
+nk_dic300,日本,1987,,300,,,nakaso_58,p. 3 (PDF p. 9),"the DIC had an insurance fund of ¥300 billion, far smaller than what would be required in the event of a failure of a major bank",section 1
+nk_optimism,日本,1992,,,,,nakaso_58,p. 3 (PDF p. 9),"there was a general optimism that once the aftermath of the bubble economy had been cleaned up, the economy would be back on track towards a more balanced and sustained growth",section 1
+nk_mieno_when,日本,1994,,1994,,,nakaso_58,p. 4 (PDF p. 10),"In October 1994, the then Governor of the Bank of Japan, Yasushi Mieno, delivered a speech on the financial system.",section 1
+nk_mieno1,日本,1994,,,,,nakaso_58,p. 4 (PDF p. 10),It is not the business of the central bank to save all financial institutions from failure.,section 1
+nk_mieno2,日本,1994,,,,,nakaso_58,p. 4 (PDF p. 10),failure of an institution that has reasons to fail is even necessary from the viewpoint of nurturing a sound financial system,section 1
+nk_kyowa,日本,1994,,9;1994;2,,,nakaso_58,p. 4 (PDF p. 10),"On 9 December 1994, two urban credit cooperatives, Tokyo Kyowa and Anzen, failed.",section 1
+nk_criticism,日本,1995,,,,,nakaso_58,p. 5 (PDF p. 11),the Bank of Japan encountered heavy criticism from the media that it was wrong to bail out the ill-managed credit cooperatives using the central bank's funds,section 1
+nk_daiwa,日本,1995,,1995;1.1,,,nakaso_58,p. 6 (PDF p. 12),"In September 1995, Daiwa Bank, an internationally active city bank, announced that it had incurred a loss of approximately $1.1 billion as a result of the fraudulent conduct of an employee at its New York branch",section 1
+nk_jusen,日本,1995,,7;6410;1995,,,nakaso_58,p. 6 (PDF p. 12),"The aggregate losses of the seven jusen companies were found to be ¥6,410 billion by the MoF inspection in the summer of 1995.",section 1
+nk_jusen680,日本,1996,,680;6.7,,,nakaso_58,p. 6 (PDF p. 12),The residual ¥680 billion ($6.7 billion) was to be covered by the taxpayers' money.,section 1
+nk_jusenfirst,日本,1996,,,,,nakaso_58,p. 6 (PDF p. 12),The jusen problem was the first case in which taxpayers' money was used directly to deal with financial instability in Japan.,section 1
+nk_685,日本,1996,,1996;685,,,nakaso_58,p. 20 (PDF p. 26),"the jusen problem in 1996, in which ¥ 685 billion of taxpayers' money was spent",section 2
+nk_taboo,日本,1996,,,,,nakaso_58,p. 20 (PDF p. 26),"After the jusen resolution, any reference to the use of public funds had become almost a political taboo",section 2
+nk_nov97,日本,1997,,,,,nakaso_58,p. 8 (PDF p. 14),"This was followed by successive failures in November of Sanyo Securities, Hokkaido Takushoku Bank, Yamaichi Securities and Tokuyo City Bank.",section 1
+nk_weekly,日本,1997,,1997,,,nakaso_58,p. 8 (PDF p. 14),Major financial institutions collapsed almost on a weekly basis in the month of November 1997.,section 1
+nk_sanyo,日本,1997,,8.3,,,nakaso_58,p. 9 (PDF p. 15),The amount of the default was relatively small (¥8.3 billion),section 1
+nk_firstdef,日本,1997,,,,,nakaso_58,p. 9 (PDF p. 15),this was the first default in the history of the interbank market,section 1
+nk_htb,日本,1997,,17,,,nakaso_58,p. 9 (PDF p. 15),"On 17 November, the failure of HTB was announced.",section 1
+nk_htb26,日本,1998,,2.6;1998,,,nakaso_58,p. 9 (PDF p. 15),The uncollateralised liquidity support to HTB reached its peak of ¥2.6 trillion in early February 1998.,section 1
+nk_yamaichi,日本,1997,,24;1997,,,nakaso_58,p. 10 (PDF p. 16),"On 24 November 1997, about a week after the revelation of the off-the-book liabilities, it was announced that Yamaichi had suspended its engagement in new contracts",section 1
+nk_yam200,日本,1997,,200;1.8,,,nakaso_58,p. 10 (PDF p. 16),Yamaichi's off-the-book liabilities amounting to more than ¥200 billion ($1.8 billion),section 1
+nk_tokuyo,日本,1997,,26;1997,,,nakaso_58,p. 11 (PDF p. 17),"On 26 November 1997, the failure of Tokuyo City Bank was announced.",section 1
+nk_queues,日本,1997,,,,,nakaso_58,p. 11 (PDF p. 17),depositors formed long queues at these banks to withdraw their money,section 1
+nk_closest,日本,1997,,,,,nakaso_58,p. 11 (PDF p. 17),This was probably the day that Japan's financial system was closest to a systemic collapse.,section 1
+nk_feb98,日本,1998,,1998,,,nakaso_58,p. 11 (PDF p. 17),Intensive discussions led to legislation in February 1998 that explicitly introduced public funds to address the financial crisis.,section 1
+nk_30tn,日本,1998,,30;230,,,nakaso_58,p. 11 (PDF p. 17),A total of ¥30 trillion ($230 billion) of public funds including those for capital injection were made available.,section 1
+nk_18,日本,1998,,30;1998;1.8,,,nakaso_58,p. 12 (PDF p. 18),all major banks received a capital injection on 30 March 1998 totalling ¥1.8 trillion,section 1
+nk_toosmall,日本,1998,,1.8,,,nakaso_58,p. 12 (PDF p. 18),The amount of ¥1.8 trillion was regarded as far too small.,section 1
+nk_ltcb,日本,1998,,3;26;240,,,nakaso_58,p. 12 (PDF p. 18),LTCB was one of three long-term credit banks and possessed assets of ¥26 trillion ($240 billion).,section 1
+nk_ltcbder,日本,1998,,50;463,,,nakaso_58,p. 12 (PDF p. 18),It had been actively engaged in derivatives and had an outstanding ¥50 trillion ($463 billion) of contracts measured on a notional principal basis,section 1
+nk_frl,日本,1998,,,,,nakaso_58,p. 12 (PDF p. 18),the Law Concerning Emergency Measures for the Reconstruction of the Functions of the Financial System (Financial Reconstruction Law) which enabled the temporary nationalisation of troubled banks,section 1
+nk_ltcbnat,日本,1998,,1998,,,nakaso_58,p. 12 (PDF p. 18),"Under this law, LTCB was nationalised in October 1998.",section 1
+nk_75,日本,1999,,7.5,,,nakaso_58,p. 20 (PDF p. 26),the major banks received a capital injection by the government totalling ¥7.5 trillion,"footnote, section 2"
+nk_eight,日本,1998,,1998;8,,,nakaso_58,p. 17 (PDF p. 23),"It was not until March 1998, almost eight years after the bubble burst, that serious measures including the use of public funds began to be taken",section 2
+nk_myth,日本,1998,,,,,nakaso_58,p. 17 (PDF p. 23),the myth that big banks would never fail was so firmly embedded in the economy and society that it took a long time to demolish it,section 2
+nk_npl68,日本,1999,,6;8;2.5;1920,,,nakaso_58,p. 17 (PDF p. 23),it was later revealed that the NPLs had soared to 6-8% of GDP. This was a staggering figure compared with a corresponding figure of 2.5% in the previous banking crisis in the late 1920s (although the definition of NPLs is not the same),section 2
+nk_gdppos,日本,1994,,1992;1995,,,nakaso_58,p. 17 (PDF p. 23),Real GDP maintained positive growth through 1992-94 and also showed a temporary pickup in 1995-96.,section 2
+nk_autumn,日本,1997,,1997,,,nakaso_58,p. 17 (PDF p. 23),It was only during the autumn crisis of 1997 that the problem was finally recognised by the nation as a whole to be a systemic threat.,section 2
+nk_dilemma,日本,1993,,,,,nakaso_58,p. 18 (PDF p. 24),the Bank faced a dilemma of actually triggering a financial crisis by openly calling for an improved safety net,section 2
+nk_piecemeal,日本,1995,,,,,nakaso_58,p. 18 (PDF p. 24),the authorities chose to avoid the possibility of triggering a crisis and continued with a piecemeal approach in addressing the NPLs problem,section 2
+nk_disclose,日本,1992,,1992,,,nakaso_58,p. 19 (PDF p. 25),Public disclosure on NPLs was virtually non-existent before 1992.,section 2
+nk_vicious,日本,1998,,,,,nakaso_58,p. 20 (PDF p. 26),"The resultant economic contraction further undermined the asset quality of banks, thus entrapping the financial system and the real economy in a vicious circle that dragged the economy into a recession",section 2
+nk_credit,日本,1998,,,,,nakaso_58,p. 20 (PDF p. 26),credit conditions discouraged business fixed investment by the corporate sector,section 2
+nk_underest,日本,1998,,,,,nakaso_58,p. 20 (PDF p. 26),This mechanism may have been significantly underestimated at the time.,section 2
+nk_quadruple,日本,1999,,1985;1990;80;1999,,,nakaso_58,p. 20 (PDF p. 26),"Urban real estate prices quadrupled between September 1985 and September 1990. Subsequently they plunged by 80% to pre-bubble levels by 1999, creating new waves of NPLs year after year.",section 2
+nk_carry,日本,1999,,,,,nakaso_58,p. 21 (PDF p. 27),"the carrying cost, or the opportunity cost, of holding NPLs was marginal as the Bank of Japan maintained a loose monetary policy and interest rates remained at extremely low levels",section 2
+nk_hm,国际,1999,,3.9;3.3,,,nakaso_58,p. 30 (PDF p. 36),the average duration of banking crises was 3.9 years and the average length of recession was 3.3 years,"section 4 (summarizing Hutchison and McDill, row nk_hmref)"
+nk_hmjp,日本,1998,,7;6;1998,,,nakaso_58,p. 30 (PDF p. 36),the corresponding figures were 7.0 years and 6.0 years respectively by the end of 1998,section 4
+nk_hmname,国际,1999,,,,,nakaso_58,p. 30 (PDF p. 36),"For example, Hutchinson and McDill argue that macroeconomic variables like real interest rates and stock prices could be leading indicators of a banking crisis",section 4 (the text spells the name Hutchinson)
+nk_hmref,国际,1998,,1998;1999,,,nakaso_58,p. 50 (PDF p. 56),"Hutchison, M and K McDill (1998): ""Are all banking crises alike? - the Japanese experience in international comparison"", Department of Economics Social Sciences 1, University of California, Santa Cruz, October, revised July 1999.",the references
+nk_ratio78,日本,1999,,1999;7.8,,,nakaso_58,p. 30 (PDF p. 36),The ratio for Japan in 1999 stands at 7.8%,section 4
+nk_swe132,瑞典,1993,,13.2,,,nakaso_58,p. 30 (PDF p. 36),"The ratio for Sweden was 13.2% at its peak, significantly higher than that of Japan.",section 4
+nk_stringent,瑞典,1993,,,,,nakaso_58,p. 30 (PDF p. 36),Sweden adopted a very stringent measurement of NPLs,section 4
+nk_657,日本,1999,,65.7;1992;1999;13.2,,,nakaso_58,p. 30 (PDF p. 36),banks in Japan reported ¥65.7 trillion of loan losses during the years from FY 1992 to FY 1999. This is 13.2 times as large as the average annual operating profit during the corresponding period.,section 4
+nk_swe64,瑞典,1997,,6.4;1991,,,nakaso_58,p. 30 (PDF p. 36),The corresponding figure for Sweden was 6.4 for the period 1991-97.,section 4
+nk_spread,国际,1999,,,,,nakaso_58,p. 30 (PDF p. 36),"while a large portion of NPLs was concentrated in major banks in Sweden, in Japan NPLs were spread almost evenly across all types of financial institutions",section 4
+nk_sweimm,瑞典,1992,,1991,,,nakaso_58,p. 32 (PDF p. 38),"In Sweden, public funds were injected immediately after problems with large commercial banks (Nordbanken and Gotabank) surfaced in 1991-92.",section 4
+nk_swenat,瑞典,1992,,,,,nakaso_58,p. 32 (PDF p. 38),"Unlike Sweden, where the banking mess was almost immediately perceived to be a national crisis, it took a longer time in Japan from the first signs of financial instability until a full-scale crisis materialised.",section 4
+nk_70,日本,2000,,70;648,,,nakaso_58,p. 32 (PDF p. 38),the gross absolute amount of public funds that was made available to address financial instability was the largest in Japan (¥70 trillion = $648 billion),section 4
+nk_14,日本,2000,,14,,,nakaso_58,p. 32 (PDF p. 38),"in terms of the ratio to nominal GDP, Japan's figure was the highest (14%)",section 4
+nk_sek65,瑞典,1993,,65;4,,,nakaso_58,p. 32 (PDF p. 38),"in Sweden, SEK 65 billion of public funds, equivalent to 4% of GDP, were used in the form of capital injection and guarantees",section 4
+nk_profit,瑞典,1997,,,,,nakaso_58,p. 32 (PDF p. 38),"the government's equity holding in Nordbanken and Gotabank turned out to be very profitable, more than offsetting the initial losses incurred",section 4
+nk_sweguar,瑞典,1992,,1992,,,nakaso_58,p. 32 (PDF p. 38),"In September 1992, the Swedish government undertook to guarantee banks' liabilities.","footnote, section 4"
+ck_journal,日本,2008,,2008;98;5;1943;1977,,,chk_58,p. 1943 (PDF p. 1),"American Economic Review 2008, 98:5, 1943-1977",the head of p. 1943
+ck_title,日本,2008,,,,,chk_58,p. 1943 (PDF p. 1),"Zombie Lending and Depressed Restructuring in Japan By Ricardo J. Caballero, Takeo Hoshi, and Anil K Kashyap",the title and authors (the footnote with their addresses is not quoted)
+ck_sham,日本,2008,,,,,chk_58,p. 1943 (PDF p. 1),Large Japanese banks often engaged in sham loan restructurings that kept credit flowing to otherwise insolvent borrowers (which we call zombies).,the abstract
+ck_congest,日本,2008,,,,,chk_58,p. 1943 (PDF p. 1),"The congestion created by the zombies reduces the profits for healthy firms, which discourages their entry and investment.",the abstract
+ck_misdirect,日本,2008,,1990,,,chk_58,p. 1943 (PDF p. 1),This paper explores the role that misdirected bank lending played in prolonging the Japanese macroeconomic stagnation that began in the early 1990s.,the introduction
+ck_60,日本,2002,,60;1989;3;50;1992;10,,,chk_58,p. 1943 (PDF p. 1),"stock prices lost roughly 60 percent of their value from the 1989 peak within three years, while commercial land prices fell by roughly 50 percent after their 1992 peak over the next ten years",the introduction
+ck_deny,日本,2008,,,,,chk_58,p. 1943 (PDF p. 1),in Japan the political and regulatory response was to deny the existence of problems and delay any serious reforms or restructuring of the banks,the introduction
+ck_mof97,日本,1997,,1997;5,,,chk_58,p. 1943 (PDF p. 1),"in 1997, at least five years after the problem of nonperforming loans was recognized, the Ministry of Finance was insisting that no public money would be needed to assist the banks",footnote 1
+ck_weeks,日本,1999,,1999,,,chk_58,p. 1943 (PDF p. 1),"In February 1999, then Vice Minister of International Finance, Eisuke Sakakibara, was quoted as saying that the Japanese banking problems ""would be over within a matter of weeks.""",footnote 1
+ck_fsa02,日本,2002,,2002,,,chk_58,p. 1943 (PDF p. 1),"As late as 2002, the Financial Services Agency claimed that Japanese banks were well capitalized and no more public money would be necessary.",footnote 1
+ck_basle,日本,2008,,,,,chk_58,p. 1944 (PDF p. 2),"The fear of falling below the capital standards led many banks to continue to extend credit to insolvent borrowers, gambling that somehow these firms would recover or that the government would bail them out.",the introduction
+ck_universe,日本,2002,,9,,,chk_58,p. 1944 (PDF p. 2),"the universe of firms considered here is all publicly traded manufacturing, construction, real estate, retail, wholesale (excluding nine general trading companies), and service sector firms",the introduction
+ck_30,日本,2002,,30;2000,,,chk_58,p. 1944 (PDF p. 2),roughly 30 percent of these firms were on life support from the banks in the early 2000s,the introduction
+ck_15,日本,2002,,15,,,chk_58,p. 1944 (PDF p. 2),about 15 percent of assets reside in these firms,the introduction
+ck_distort,日本,2008,,,,,chk_58,p. 1944 (PDF p. 2),"depressing market prices for their products, raising market wages by hanging on to the workers whose productivity at the current firms declined",the introduction
+ck_entry,日本,2008,,,,,chk_58,p. 1944 (PDF p. 2),"the low prices and high wages reduce the profits and collateral that new and more productive firms could generate, thereby discouraging their entry and investment",the introduction
+ck_reserve70,日本,2008,,70,,,chk_58,p. 1947 (PDF p. 5),"banks would be forced to classify the loans to those borrowers as ""at risk,"" which usually would require the banks to set aside 70 percent of the loan value as loan loss reserves",section I
+ck_special15,日本,2008,,15,,,chk_58,p. 1947 (PDF p. 5),"With restructuring, the banks need only move the loans to the ""special attention"" category, which requires reserves of at most 15 percent.",section I
+ck_inv,日本,2002,,4;36,,,chk_58,p. 1946 (PDF p. 4),we find the investment was depressed between 4 and 36 percent per year (depending on the industry considered),the introduction
+ck_43,日本,2002,,1981;1992;43.2,,,chk_58,p. 1970 (PDF p. 28),for the typical non-zombie firm in the wholesale industry the cumulative investment loss (compared with the hypothetical case where the zombie index remained at its 1981-1992 average) was about 43.2 percent of capital,section III
+ck_17,日本,2002,,17,,,chk_58,p. 1970 (PDF p. 28),Even the lower bound estimate that includes only the differential effects on non-zombies (calculated from the coefficient estimate on the interaction term) shows the cumulative loss of 17 percent of capital,section III
+ck_95,日本,2002,,9.5,,,chk_58,p. 1970 (PDF p. 28),the employment growth of a typical non-zombie real estate developer would have been higher by 9.5 percentage points at the end of the period if the zombie percentage had not risen,section III
+ck_complement,日本,2008,,,,,chk_58,p. 1971 (PDF p. 29),these mechanisms are fundamentally complementary,section IV (zombies and the credit crunch)
+ck_inject,日本,1999,,1990,,,chk_58,p. 1972 (PDF p. 30),the capital injections given to Japanese banks in the late 1990s did not recapitalize the banks sufficiently so that they no longer had an incentive to evergreen,section IV
+ck_hk2004,日本,2004,,2004,,,chk_58,p. 1976 (PDF p. 34),"Hoshi, Takeo, and Anil K Kashyap. 2004. ""Japan's Financial Crisis and Economic Stagnation."" Journal of Economic Perspectives, 18(1): 3",the references
+ck_transition,国际,2008,,,,,chk_58,p. 1972 (PDF p. 30),our description of the Japanese experience is similar to the diagnosis that has been used to describe the early phases of the transition of many former socialist economies to become market-oriented,section IV
+ck_soe,国际,2008,,,,,chk_58,p. 1972 (PDF p. 30),the depressing effects on the private sector of the continued operation of state-owned enterprises (typically funded by state-owned banks) is often noted,section IV
+ko_copy,日本,2011,,2011,,,koo_58,p. 19 (PDF p. 1),"Copyright: Richard C. Koo, 2011",the head of the article
+ko_title,日本,2011,,,,,koo_58,p. 19 (PDF p. 1),The world in balance sheet recession:,the title
+ko_min,日本,2011,,,,,koo_58,p. 19 (PDF p. 1),a large portion of the private sector is actually minimizing debt instead of maximizing profits following the bursting of a nation-wide asset price bubble,p. 19
+ko_under,日本,2011,,,,,koo_58,p. 19 (PDF p. 1),"When a debt-financed bubble bursts, asset prices collapse while liabilities remain, leaving millions of private sector balance sheets underwater.",p. 19
+ko_first,日本,2011,,,,,koo_58,p. 20 (PDF p. 2),"The first casualty of this shift to debt minimization is monetary policy, the traditional remedy for recessions, because people with negative equity are not interested in increasing borrowing at any interest rate.",p. 20
+ko_inflation,日本,2011,,,,,koo_58,p. 20 (PDF p. 2),"Nor is there any reason why bringing back inflation or inflation targeting should work, because people are paying down debt in response to the fall in asset prices, not consumer prices.",p. 20
+ko_1000,日本,2011,,1000;10;900;100,,,koo_58,p. 22 (PDF p. 4),"consider a world where a household has an income of $1,000 and a savings rate of 10 percent. This household would then spend $900 and save $100.",the example of the household
+ko_textbook,日本,2011,,100,,,koo_58,p. 22 (PDF p. 4),"In the usual or textbook world, the saved $100 will be taken up by the financial sector and lent to a borrower who can best use the money.",the example of the household
+ko_900,日本,2011,,100;900,,,koo_58,p. 22 (PDF p. 4),"there are no borrowers for the saved $100 even with interest rates at zero, leaving only $900 in expenditures",p. 22
+ko_810,日本,2011,,10;810,,,koo_58,p. 22 (PDF p. 4),"if that person also saves 10 percent, only $810 will be spent",p. 22
+ko_15y,日本,2011,,15,,,koo_58,p. 22 (PDF p. 4),Since repairing balance sheets after a major bubble bursts typically takes many years-15 years in the case of Japan,p. 22
+ko_us46,美国,1933,,1929;1933;46,,,koo_58,p. 22 (PDF p. 4),"From 1929 to 1933, the U.S. lost 46 percent of its GDP mostly because of this debt-repayment-induced deflationary spiral.",p. 22
+ko_name,日本,2011,,,,,koo_58,p. 22 (PDF p. 4),it is referred to here as a balance sheet recession,p. 22
+ko_87,日本,2005,,1990;87,,,koo_58,p. 22 (PDF p. 4),Japan faced a balance sheet recession following the bursting of its bubble in 1990 as commercial real estate prices fell 87 percent nationwide.,p. 22
+ko_wealth,日本,1989,,3;1989,,,koo_58,p. 22 (PDF p. 4),The resulting loss of national wealth in shares and real estate alone was equivalent to three years of 1989 GDP.,p. 22
+ko_us1929,美国,1929,,1;1929,,,koo_58,p. 22 (PDF p. 4),the U.S. lost national wealth equivalent to one year of 1929 GDP during the Great Depression,p. 22
+ko_shift,日本,2011,,,,,koo_58,p. 22 (PDF p. 4),Japan's corporate sector responded by shifting from its traditional role as a large borrower of funds to a massive re-payer of debt,p. 22
+ko_6,日本,2011,,6,,,koo_58,p. 22 (PDF p. 4),The net debt repayment of the corporate sector increased to more than 6 percent of GDP a year.,p. 22
+ko_4,日本,2011,,4,,,koo_58,p. 22 (PDF p. 4),"this was on top of household savings of over 4 percent of GDP a year, all with interest rates at zero",p. 22
+ko_exh5,日本,2010,,4;16,,,koo_58,p. 23 (PDF p. 5),Debt-financed bubble (4 years) Balance sheet recession (16 years),"Exhibit 5, the labels of its two periods"
+ko_above,日本,2011,,1990,,,koo_58,p. 23 (PDF p. 5),Japan managed to keep its GDP above the bubble peak throughout the post-1990 era,p. 23
+ko_55,日本,2011,,5.5,,,koo_58,p. 23 (PDF p. 5),the unemployment rate never climbed above 5.5 percent,p. 23
+ko_460,日本,2005,,460;92;1990;2005,,,koo_58,p. 23 (PDF p. 5),this fiscal action increased government debt by 460 trillion yen or 92 percent of GDP during the 1990-2005 period,p. 23
+ko_2000,日本,2005,,2000;15,,,koo_58,p. 23 (PDF p. 5),"the difference between this hypothetical GDP and actual GDP would be over 2,000 trillion yen for the 15-year period",p. 23
+ko_bargain,日本,2005,,460;2000,,,koo_58,p. 23 (PDF p. 5),"Japan spent 460 trillion yen to buy 2,000 trillion yen of GDP, making it a tremendous bargain",p. 23
+ko_nocrowd,日本,2011,,,,,koo_58,p. 23 (PDF p. 5),"the government's fiscal actions did not lead to crowding out, inflation, or skyrocketing interest rates",p. 23
+ko_1997,日本,2001,,1997;2001,,,koo_58,p. 27 (PDF p. 9),"repeating the Japanese mistake of premature fiscal consolidation in 1997 and 2001, which in both cases triggered a deflationary spiral and ultimately increased the deficit",on premature fiscal consolidation
+ko_mistake,日本,1999,,1997;5;68;22;1996;38;1999,,,koo_58,p. 27 (PDF p. 9),"The mistake in 1997, for example, resulted in five quarters of negative growth and increased the deficit by 68 percent, from 22 trillion yen in 1996 to 38 trillion yen in 1999.","on premature fiscal consolidation, the example of 1997"
+ko_holy,日本,2009,,2009,,,koo_58,p. 37 (PDF p. 19),"Source: Richard Koo, The Holy Grail of Macroeconomics: Lessons from Japan's Great Recession Updated , John Wiley & Sons, Singapore, 2009",the source line of Exhibit 17
+kr_head,日本,1998,,2;1998,,,krug_58,p. 138 (PDF p. 2),"Brookings Papers on Economic Activity, 2:1998",a running head
+kr_title,日本,1998,,,,,krug_58,p. 137 (PDF p. 1),It's Baaack: Japan's Slump and the Return of the Liquidity Trap,the title
+kr_below1,日本,1998,,1;1991,,,krug_58,p. 138 (PDF p. 2),"Over the past several years, Japanese money market rates have been consistently below 1 percent, and the Bank of Japan plausibly claims that it can do no more; yet the Japanese economy, which has been stagnant since 1991, is sliding deeper into recession.",the opening section
+kr_irresp,日本,1998,,,,,krug_58,p. 139 (PDF p. 3),"monetary policy will in fact be effective if the central bank can credibly promise to be irresponsible, to seek a higher future price level",p. 139
+kr_gap5,日本,1997,,3.4;1997;5,,,krug_58,p. 168 (PDF p. 32),the 3.4 percent unemployment rate in 1997 would therefore seem to imply an output gap of more than 5 percent in that year,the section on the output gap
+kr_gap10,日本,1998,,1998;10,,,krug_58,p. 168 (PDF p. 32),by the end of 1998 the gap could be as great as 10 percent,the section on the output gap
+kr_banks,日本,1998,,,,,krug_58,p. 140 (PDF p. 4),"Although the conventional wisdom is that Japanese banks are at the center of the problem, I argue that they have played less of a causal role than is widely assumed.",p. 140
+kr_cleanup,日本,1998,,,,,krug_58,p. 179 (PDF p. 43),"a financial cleanup is vital on microeconomic grounds; and given that it must be done, on macroeconomic grounds it is best done quickly. But it is unlikely to bootstrap Japan out of its liquidity trap.",the section on the banks
+kr_415,日本,1998,,4;15,,,krug_58,p. 181 (PDF p. 45),how about 4 percent inflation for fifteen years?,p. 181 (the same words come back in a discussant's comment on PDF p. 63)
+kr_serious,日本,1998,,,,,krug_58,p. 182 (PDF p. 46),This target should not really be taken seriously.,p. 182
+kr_jgb,日本,1998,,0.7,,,krug_58,p. 178 (PDF p. 42),"rates are now less than 0.7 percent, suggesting that","footnote 27, on Japan's ten-year government bond rates (the text layer runs some words together: the quotation stops where it does)"
+kr_jgbten,日本,1998,,10,,,krug_58,p. 178 (PDF p. 42),is that ten-year,"footnote 27, the bonds' maturity"
+kr_decade,日本,1998,,,,,krug_58,p. 178 (PDF p. 42),for at least a decade,the end of footnote 27
+bn_date,日本,2003,,31;2003,,,bern_58,web page,"Remarks by Governor Ben S. Bernanke Before the Japan Society of Monetary Economics, Tokyo, Japan May 31, 2003 Some Thoughts on Monetary Policy in Japan",the head of the speech
+bn_five,日本,2003,,5;4;9,,,bern_58,web page,"over the past five years, since the onset of the current deflationary episode--and, incidentally, since the passage of the new Bank of Japan Law--the price level has trended down, registering a cumulative decline (depending on the price index) of between 4 and 9 percent",the objective of policy
+bn_defl,日本,2003,,9;5;4,,,bern_58,web page,"over this period the GDP deflator has dropped nearly 9 percent, the private consumption deflator has fallen 5-1/2 percent, and wages and salaries are down 4-1/2 percent",the objective of policy (5-1/2 and 4-1/2 are five and a half and four and a half)
+bn_plt,日本,2003,,,,,bern_58,web page,"A better strategy for Japanese monetary policy might be a publicly announced, gradually rising price-level target",the objective of policy
+bn_1pct,日本,2003,,5;1,,,bern_58,web page,"to the value it would have reached if, instead of the deflation of the past five years, a moderate inflation of, say, 1 percent per year had occurred",the objective of policy
+bn_5above,日本,2003,,2003;5;1998;1,,,bern_58,web page,equal in the year 2003 to a value approximately 5 percent above the actual price level in 1998 and rising 1 percent per year thereafter,the objective of policy
+bn_takahashi,日本,1932,,1930,,,bern_58,web page,Finance Minister Korekiyo Takahashi brilliantly rescued Japan from the Great Depression through reflationary policies in the early 1930s,the objective of policy
+bn_us32,美国,1933,,10.3;1932;0.8;1933,,,bern_58,web page,prices fell at a 10.3 percent rate in 1932 but rose 0.8 percent in 1933,the objective of policy
+bn_77,美国,1934,,1933;77,,,bern_58,web page,"during the year that followed Roosevelt's inauguration in March 1933, the U.S. stock market rallied by 77 percent",the objective of policy
+bn_tax,日本,2003,,,,,bern_58,web page,"the Bank of Japan should consider increasing still further its purchases of government debt, preferably in explicit conjunction with a program of tax cuts or other fiscal stimulus",the policy proposal
+bn_micro,日本,2003,,,,,bern_58,web page,"I do not wish to imply that more microeconomic measures--such as bank restructuring and recapitalization, development of more liquid capital markets, revitalization of the distressed corporate sector, and broader structural reform--are not essential and urgent",the opening
+rb_head,瑞典,1997,,1997;8;29,,,riks_58,web page,The Swedish Experience Datum: 1997-08-29 Talare: Riksbankschef Urban Bäckström Plats: Federal Reserve Symposium,the head of the page
+rb_kc,瑞典,1997,,1990,,,riks_58,web page,First a word of thanks to the Federal Reserve Bank of Kansas City for the invitation to discuss the financial problems Sweden went through in the early 1990s.,the opening
+rb_dereg,瑞典,1985,,1985,,,riks_58,web page,"Credit market deregulation in 1985, necessary in itself, meant that the monetary conditions became more expansionary.",the background
+rb_debt,瑞典,1990,,5;85;135,,,riks_58,web page,In the course of only five years the GDP ratio for private sector debt moved up from 85 to 135 per cent.,the background
+rb_assets,瑞典,1990,,1980;125,,,riks_58,web page,During the second half of the 1980s real aggregate asset prices increased by a total of over 125 per cent.,the background
+rb_gdp,瑞典,1993,,1990;1993;6,,,riks_58,web page,Between the summers of 1990 and 1993 GDP dropped by a total of 6 per cent.,the crisis
+rb_unemp,瑞典,1993,,3;12;12,,,riks_58,web page,Aggregate unemployment shot up from 3 to 12 per cent of the labour force and the public sector deficit worsened to as much as 12 per cent of GDP.,the crisis
+rb_losses,瑞典,1993,,12,,,riks_58,web page,"the banking sector, which in this period had to make provisions for loan losses totalling the equivalent of 12 per cent of annual GDP",the crisis
+rb_private,瑞典,1990,,,,,riks_58,web page,The private sector's financial balance underwent a dramatic change,the crisis
+rb_five,瑞典,1992,,5;7,,,riks_58,web page,five of the seven largest banks were obliged to obtain capital contributions from either the State or their owners,the bank crisis
+rb_swing,瑞典,1993,,8;1990;11;1993;20;3,,,riks_58,web page,moving from a deficit of about 8 per cent of GDP in 1990 to a financial surplus of over 11 per cent in 1993. This was a swing of almost 20 percentage points of GDP in the course of only three years.,the crisis
+rb_fixed,瑞典,1992,,1992,,,riks_58,web page,the international currency unrest in November 1992 meant that the fixed exchange rate had to be abandoned. It was replaced by a flexible exchange rate and an explicit inflation target.,the crisis
+rb_guar,瑞典,1992,,1992,,,riks_58,web page,In September 1992 the Government and the Opposition jointly announced a general guarantee for the whole of the banking system.,the bank crisis
+rb_riksdag,瑞典,1992,,,,,riks_58,web page,"The Riksdag, Sweden's parliament, formally approved the guarantee that December.",the bank crisis
+rb_4,瑞典,1997,,4,,,riks_58,web page,"The direct outlays in connection with the capital injection into the banking sector added up to just over 4 per cent of GDP. However, it is now calculated that most of this can be recovered.",the bank crisis
+rb_share,瑞典,1993,,,,,riks_58,web page,enforce the principle that losses were to be covered in the first place with the capital provided by shareholders,the bank crisis
+rb_sl,瑞典,1997,,1980,,,riks_58,web page,The handling of problems among savings and loan institution in the United States in the 1980s is a case in point.,the two methods
+rb_open,瑞典,1997,,,,,riks_58,web page,"With the other method, an open account of all expected losses and writedowns is presented at an early stage.",the two methods
+rb_opted,瑞典,1997,,,,,riks_58,web page,The Swedish authorities opted for the second method,the two methods
+rb_prereq,瑞典,1997,,,,,riks_58,web page,This provides the prerequisites for a monetary policy reaction to excessive increases in asset prices and credit stocks that would be liable to boost inflation and create the type of speculative climate that paves the way to a financial crisis.,the lessons
+pf_title,日本,2002,,2002;10;30,,,pfr_58,p. 1 (PDF p. 1),Program for Financial Revival -Revival of the Japanese Economy through Resolving Non-Performing Loans Problems of Major Banks(Provisional Translation) 2002.10.30 Financial Services Agency,the head of the programme
+pf_half,日本,2002,,2004,,,pfr_58,p. 1 (PDF p. 1),strives to normalize the NPLs problems in FY 2004 by reducing major banks' NPL ratio to about half,the introduction
+fsa_pdl,日本,2026,,1,,,fsaterms_58,web page,Public Data License (Version 1.0; PDL 1.0) [Digital Agency website] applies unless any rights are indicated.,the terms of use
+fsa_cite,日本,2026,,,,,fsaterms_58,web page,"If you have edited the Content for use, you must include a statement expressing that the content has been edited, in addition to the abovementioned source citation","the note on PDL 1.0, 1) b"
+boj_copy,日本,2026,,,,,bojterms_58,web page,"The information included in the site may be copied or reproduced with the exceptions below. When copying or reproducing, the source, the Bank of Japan, should be explicitly credited.",the copyright page
+boj_api,日本,2026,,,,,bojapi_58,PDF p. 1,"This service uses the API provided by the ""Bank of Japan Time-Series Data Search."" The Bank of Japan does not guarantee the content of the service.","the notice on the API, the credit it asks for"
+loc_mieno,日本,1924,,1924;2012,,,loc_mieno58,authority record,"Mieno, Yasushi, 1924-2012",the heading
+loc_mieno_zh,日本,1924,,1924;2012,,,loc_mieno58,authority record,"三重野康, 1924-2012",the heading in Chinese characters
+loc_koo,日本,1954,,1954,,,loc_koo58,authority record,"b. 1954 in Kobe, Japan",a source note of record no95008954
+nomura_koo,日本,2026,,,,,nomura_58,PDF p. 1,Mr. Richard C. Koo is the Chief Economist of Nomura Research Institute,the speaker's biography (English)
+nomura_koo_zh,日本,2026,,,,,nomura_58,PDF p. 1,辜朝明先生现任野村综合研究所首席经济学家,the speaker's biography (Chinese)
+loc_backstrom,瑞典,1954,,1954,,,loc_backstrom58,authority record,"Bäckström, Urban, 1954-",the heading

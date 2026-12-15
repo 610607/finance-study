@@ -8,7 +8,8 @@
   "used_in": [
     51,
     52,
-    55
+    55,
+    58
   ],
   "fetch": "data/fetch/latamdebt51.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 51 (references_zh.tex): boughton2001, fdic1997, simsromero2013, krugman1988, brady1989, dalejandro1984, krugman1984, sachs1985, sachs1986, bulowrogoff1988, sachs1988, dalejandro1985, wdi51, h15data, loc51, gnd51.",

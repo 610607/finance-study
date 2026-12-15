@@ -1,0 +1,135 @@
+{
+  "title": "Japan's bubble and the lost decades: quotations of the Plaza and Louvre statements, Okina, Shirakawa and Shiratsuka (2001), Nakaso (2001, BIS Papers No 6), Caballero, Hoshi and Kashyap (2008), Koo (2011), Krugman (1998), Bernanke (2003), Baeckstroem (1997), the FSA's Program for Financial Revival (2002), the terms of the FSA and the Bank of Japan, Nomura's biography of Koo and Library of Congress name authority records",
+  "source": "g8.utoronto.ca (the Plaza and Louvre statements); imes.boj.or.jp (Okina et al.); bis.org (Nakaso); economics.mit.edu (Caballero et al., the copy on Caballero's departmental page); paecon.net (Koo); brookings.edu (Krugman); federalreserve.gov (Bernanke); archive.riksbank.se (Baeckstroem); fsa.go.jp (the programme, the terms); boj.or.jp and stat-search.boj.or.jp (the terms, the API notice); nomura.com (the biography); id.loc.gov",
+  "url": "https://www.imes.boj.or.jp/research/papers/english/me19-s1-14.pdf",
+  "series": "id, dynasty (the country: 日本, 美国, 瑞典, or 国际 for the joint statements and general findings), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch58.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'the cover (PDF p. 1)' for Nakaso's cover; 'web page' or 'authority record'), quote (verbatim from the text layer or the record), note (where the row stands in its document)",
+  "retrieved": "2026-12-15",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced (the chapter's figures are drawn from the Bank of Japan's series, the BIS's land price data, the FSA's tables, AMECO and the book's own calculations). Okina et al. (IMES, Bank of Japan), Nakaso (BIS; its papers 'may be reproduced or translated with the authorisation of the authors', row nk_reprod: the book reproduces nothing and quotes short phrases), Caballero et al. (American Economic Association; the copy read is the authors' version on MIT's economics site), Koo (copyright the author), Krugman (Brookings Institution), Baeckstroem (Sveriges Riksbank), the Plaza statement (reproduced on the G8 page by permission of the Institute for International Economics, row pz_source): short phrases in Chinese translation with the pages cited, and their numbers cited as facts; nothing is reprinted. Bernanke's speech is a work of the Federal Reserve Board. The FSA's content is under the Public Data License 1.0 (rows fsa_pdl, fsa_cite); the Bank of Japan's terms (rows boj_copy, boj_api). No row quotes an e-mail address: the author lines of Okina et al. (p. 395), the publications address on Nakaso's cover, the address footnote of Caballero et al., the G8 pages' comments address, the Riksbank page's contact form and registry, and the e-mail lines of the Bank of Japan's pages are left out. The Library of Congress records (rows loc_*) are bibliographic metadata.",
+  "used_in": [
+    58
+  ],
+  "fetch": "data/fetch/japanbubble58.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 58 (references_zh.tex): plaza1985, louvre1987, okina2001, nakaso2001, chk2008, koo2011, krugman1998, bernanke2003, backstrom1997, fsa2002, fsa2006 (the FSA's terms of use, rows fsa_pdl and fsa_cite), bojdata58 (the Bank of Japan's terms and the notice on its API, rows boj_copy and boj_api), nomura58, loc58.",
+  "notes": "Every quotation is copied from the text as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, the text of an HTML page or a JSON record; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Krugman's text layer drops the spaces between some words: its rows were found in the text of their page once spaces and hyphens are removed from both. Readings of the numbers (checks/check_ch58.py, READINGS): the figures the rules name, or every figure of the quotation for the rows the script lists in ALL, English cardinals ('two', 'three') as numbers; Bernanke's '5-1/2' and '4-1/2' are read as 5 and 4 and the check adds the halves. Not obtained or not used: the Nikkei 225 (indexes.nikkei.co.jp refuses automated reading; the chapter takes stock prices from Okina et al., Caballero et al. and Nakaso), the Deposit Insurance Corporation's site (refused), the Japanese government's 2002 programme on mofa.go.jp (refused) and kantei.go.jp (not found), read instead in the FSA's own provisional translation; Hoshi and Kashyap (2004), Koo (2003, 2008), Bernanke and Gertler (1999), Hutchison and McDill (1999), Kent and Lowe (1997) and Mieno (2000) are cited through the documents that quote them. Nakaso writes the taxpayers' share of the jusen settlement as ¥680 billion in one place (row nk_jusen680) and ¥685 billion in another (row nk_685); the chapter gives both and says so. Bäckström's unemployment rate (3 to 12 per cent) and AMECO's (labor_ameco) differ in definition; the chapter takes AMECO's for the comparison with Japan.",
+  "sources": {
+    "plaza_58": {
+      "url": "http://www.g8.utoronto.ca/finance/fm850922.htm",
+      "format": "html",
+      "sha256": "97db539928052776892d5d9bbaff3dc5e3017b9c069f36c2cd7b11a28224e316",
+      "version": "G8 Information Centre (University of Toronto), 'Announcement the Ministers of Finance and Central Bank Governors of France, Germany, Japan, the United Kingdom, and the United States (Plaza Accord)', 22 September 1985, reproduced from Funabashi (1988) by permission of the Institute for International Economics (web page; its comments address is not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "louvre_58": {
+      "url": "http://www.g8.utoronto.ca/finance/fm870222.htm",
+      "format": "html",
+      "sha256": "a6b037e779bc1165efd0cf5b665c7f8f5875a9db91ecc61c7682588242244c7f",
+      "version": "G8 Information Centre (University of Toronto), 'Statement of the G6 Finance Ministers and Central Bank Governors (Louvre Accord)', Paris, 22 February 1987, from Canada's Department of Finance (web page; its comments address is not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "okina_58": {
+      "url": "https://www.imes.boj.or.jp/research/papers/english/me19-s1-14.pdf",
+      "format": "pdf",
+      "sha256": "8e71e410e485f3df9a50861a68b02a2474df0a8cb881b13d9f596b322a619925",
+      "version": "Kunio Okina, Masaaki Shirakawa and Shigenori Shiratsuka, 'The Asset Price Bubble and Monetary Policy: Japan's Experience in the Late 1980s and the Lessons', Monetary and Economic Studies 19 (S-1), February 2001, pp. 395-450, Institute for Monetary and Economic Studies, Bank of Japan (printed page = PDF page + 394; the authors' e-mail lines on p. 395 are not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "nakaso_58": {
+      "url": "https://www.bis.org/publications/paper-6-financial-crisis-japan-during-1990s-how-bank-japan-responded-and-lessons-learnt.pdf",
+      "format": "pdf",
+      "sha256": "5332197c719508156e08740e2945a00958d3a0b0fc2579d8d4d761b64ceb8299",
+      "version": "Hiroshi Nakaso, 'The financial crisis in Japan during the 1990s: how the Bank of Japan responded and the lessons learnt', BIS Papers No 6, October 2001 (printed page = PDF page - 6; the publications address on the back of the cover is not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "chk_58": {
+      "url": "https://economics.mit.edu/sites/default/files/publications/Zombie%20Lending%20and%20Depressed%20Restructuring%20in%20Japa.pdf",
+      "format": "pdf",
+      "sha256": "4d8c9f6ce9b4bab15198917cea67fd943696389f1616d09499888dc20c8f7fc0",
+      "version": "Ricardo J. Caballero, Takeo Hoshi and Anil K Kashyap, 'Zombie Lending and Depressed Restructuring in Japan', American Economic Review 98(5), 2008, pp. 1943-1977: the copy on the MIT economics department's page of Caballero's publications (printed page = PDF page + 1942; the footnote with the authors' addresses is not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "koo_58": {
+      "url": "http://www.paecon.net/PAEReview/issue58/Koo58.pdf",
+      "format": "pdf",
+      "sha256": "013ae6b25ae3b59e72883ed535a9941329569352ba8677866590b10927570195",
+      "version": "Richard C. Koo, 'The world in balance sheet recession: causes, cure, and politics', real-world economics review 58, 2011, pp. 19-37 (printed page = PDF page + 18)",
+      "retrieved": "2026-12-15"
+    },
+    "krug_58": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1998/06/1998b_bpea_krugman_dominquez_rogoff.pdf",
+      "format": "pdf",
+      "sha256": "4e42500bbed214acf531cab520dbabfdb5730ca89906b7560e5589072d63ed8c",
+      "version": "Paul R. Krugman, 'It's Baaack: Japan's Slump and the Return of the Liquidity Trap', Brookings Papers on Economic Activity 2:1998, pp. 137-187, with the comments of Kathryn M. Dominguez and Kenneth Rogoff and the general discussion, pp. 188-205 (printed page = PDF page + 136). The text layer drops the spaces between some words, so each quotation was found by the builder in the text of its PDF page once spaces and hyphens are removed from both",
+      "retrieved": "2026-12-15"
+    },
+    "bern_58": {
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2003/20030531/default.htm",
+      "format": "html",
+      "sha256": "9a5e3dd4e2a719aee3f3ffebf2431b1b991ffa858945ed20887f592c3717039d",
+      "version": "Ben S. Bernanke, 'Some Thoughts on Monetary Policy in Japan', remarks before the Japan Society of Monetary Economics, Tokyo, 31 May 2003, the Federal Reserve Board's web page",
+      "retrieved": "2026-12-15"
+    },
+    "riks_58": {
+      "url": "https://archive.riksbank.se/sv/Webbarkiv/Publicerat/Tal/1997/The-Swedish-Experience/index.html",
+      "format": "html",
+      "sha256": "471da85b4caffce863a86150329c9c95d0e420453b64816d35063f8b63816eaf",
+      "version": "Urban Bäckström, 'The Swedish Experience', speech at the Federal Reserve Bank of Kansas City's symposium, 29 August 1997, Sveriges Riksbank's web archive (web page; its contact form and registry address are not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "pfr_58": {
+      "url": "https://www.fsa.go.jp/news/newse/e20021030.pdf",
+      "format": "pdf",
+      "sha256": "a2f71521420eb196c92e7cd38836eed68637625802b871785fbcb7bd8d60616a",
+      "version": "Financial Services Agency, 'Program for Financial Revival', provisional translation, 30 October 2002 (printed page = PDF page)",
+      "retrieved": "2026-12-15"
+    },
+    "fsaterms_58": {
+      "url": "https://www.fsa.go.jp/en/rules/index.html",
+      "format": "html",
+      "sha256": "83682ec81668f9eee69998eb7c6a49e4e6bb83eace4863cbc1b1978f2c929a0a",
+      "version": "Financial Services Agency, terms of use of the website (web page)",
+      "retrieved": "2026-12-15"
+    },
+    "bojterms_58": {
+      "url": "https://www.boj.or.jp/en/about/copyright.htm",
+      "format": "html",
+      "sha256": "2754dd752e6e388b0a9334a239341932e1c9a17e8a4d5aa489956609f2a03cbe",
+      "version": "Bank of Japan, copyright and terms of use (web page; its e-mail address is not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "bojapi_58": {
+      "url": "https://www.stat-search.boj.or.jp/info/api_notice_en.pdf",
+      "format": "pdf",
+      "sha256": "7773abb22c8a863038a0926001253e4b2cc4cb3a56db234772b64bad8c8b5fd6",
+      "version": "Bank of Japan, notice on the API of the Time-Series Data Search (its e-mail lines are not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "nomura_58": {
+      "url": "https://www.nomura.com/events/china-investor-forum/resources/upload/_Keynote_Richard_C_Koo.pdf",
+      "format": "pdf",
+      "sha256": "009bda024ce163f72b7eadd8f58230f403fad6165bd21257fa8ca03cad168856",
+      "version": "Nomura, China Investor Forum, the keynote speaker's biography, Richard C. Koo (in English and Chinese)",
+      "retrieved": "2026-12-15"
+    },
+    "loc_mieno58": {
+      "url": "https://id.loc.gov/authorities/names/nr94001247.madsrdf.json",
+      "format": "json",
+      "sha256": "878f70bd16a6f103e23a954236e837611dadd6d4ba5396b30e4ac5dff3e19885",
+      "version": "Library of Congress Name Authority File, record nr94001247 (MADS/RDF JSON)",
+      "retrieved": "2026-12-15"
+    },
+    "loc_koo58": {
+      "url": "https://id.loc.gov/authorities/names/no95008954.madsrdf.json",
+      "format": "json",
+      "sha256": "5511ccda265f773bdbafeb410696813f5c1152bd4d9fe4dbb342458b67bba32e",
+      "version": "Library of Congress Name Authority File, record no95008954 (MADS/RDF JSON)",
+      "retrieved": "2026-12-15"
+    },
+    "loc_backstrom58": {
+      "url": "https://id.loc.gov/authorities/names/n2007015405.madsrdf.json",
+      "format": "json",
+      "sha256": "bd0b3642e98a8ee685aee23896f19c41da136e5375172a354f4956736a042888",
+      "version": "Library of Congress Name Authority File, record n2007015405 (MADS/RDF JSON)",
+      "retrieved": "2026-12-15"
+    }
+  }
+}

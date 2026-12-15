@@ -1,0 +1,23 @@
+{
+  "title": "Japan's commercial land price index, six large city areas and all urban areas, end of March and September, 1980-2025 (Chapter 58: the bubble and its collapse)",
+  "source": "Japan Real Estate Institute, Urban Land Price Index, as reported to the BIS (BIS commercial property prices, WS_CPP)",
+  "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CPP/1.0/?format=csv&c%5BREF_AREA%5D=JP",
+  "series": "period (YYYY-Q1 = the end of March, YYYY-Q3 = the end of September); six_cities: COVERED_AREA 4, 'Japan - Commercial land price index, 6 large city areas, per square meter'; all_urban: COVERED_AREA 9, '... all urban areas' (223 cities); both RE_TYPE M, RE_VINTAGE 1, COMPILING_ORG 4 (JREI), UNIT_MEASURE 853 (an index), as the BIS prints them",
+  "retrieved": "2026-12-15",
+  "license": "BIS Data Portal terms: 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited ...; if the statistics will be translated into another language, a statement must be included ... that the translation is not an official BIS translation' (row bisdata_terms of floating_facts, Chapter 46). The book cites the BIS and the JREI; its Chinese labels are not an official BIS translation.",
+  "used_in": [
+    58
+  ],
+  "fetch": "data/fetch/japanbubble58.py",
+  "citation": "BIS, commercial property prices, Japan (JREI's Urban Land Price Index) (bibitem biscpp58 of Chapter 58)",
+  "notes": "The BIS: 'Biannual figures are reported at the end of March (Q1) and September (Q3)'; the index 'is calculated by multiplying the index of the preceding period by the average percentage change rate of each category during the last half a year'. Okina, Shirakawa and Shiratsuka (2001) use the same index of the six major cities' commercial areas. The BIS answer also holds the Tokyo wards' index and transaction-based indices from 2008, not used.",
+  "documents": {
+    "biscpp_58": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CPP/1.0/?format=csv&c%5BREF_AREA%5D=JP",
+      "format": "txt",
+      "sha256": "ef44cc247250ce2bb52402cd1cae675f99e9c68d1b3df564a9c26e2d87a14783",
+      "version": "the BIS's CSV answer for Japan's commercial property prices (all series of REF_AREA JP), 1,039 rows",
+      "retrieved": "2026-12-15"
+    }
+  }
+}

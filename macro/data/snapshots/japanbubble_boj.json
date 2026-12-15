@@ -1,0 +1,32 @@
+{
+  "title": "Japan's basic discount rate and the yen-dollar rate, monthly, 1980-2012 (Chapter 58: the Plaza Agreement and the bubble)",
+  "source": "Bank of Japan, Time-Series Data Search, its API (getDataCode)",
+  "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=IR01&startDate=197001&endDate=202611&code=MADR1M",
+  "series": "month (YYYY-MM); discount_rate: MADR1M, 'The Basic Discount Rate and Basic Loan Rate' (Percent per annum, monthly, the rate in force at the end of the month); yen_per_dollar: FXERM07, 'US.Dollar/Yen Spot Rate at 17:00 in JST, Average in the Month, Tokyo Market' (Yen per U.S. Dollar); both as the API prints them",
+  "retrieved": "2026-12-15",
+  "license": "The Bank of Japan's terms: 'The information included in the site may be copied or reproduced with the exceptions below. When copying or reproducing, the source, the Bank of Japan, should be explicitly credited' (row boj_copy of japanbubble_facts; the exceptions are commercial use, materials marked to ask the Public Relations Department, and graphics or images); the notice on the API asks a service that uses it to credit it (row boj_api). The book credits the Bank of Japan and its Time-Series Data Search under each figure that draws on these series and says which numbers are its own calculation.",
+  "used_in": [
+    58
+  ],
+  "fetch": "data/fetch/japanbubble58.py",
+  "citation": "Bank of Japan, Time-Series Data Search (bibitem bojdata58 of Chapter 58)",
+  "notes": "Until 2001 the basic discount rate was called the official discount rate; the series carries the old rate under its new name. The answers are CSV files that begin with the status of the request and the time it was answered (a later download changes the hash; data/fetch/japanbubble58.py reports it and compares the rebuilt CSV); the API was read with the agent string 'curl/8.5.0'.",
+  "documents": {
+    "bojodr_58": {
+      "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=IR01&startDate=197001&endDate=202611&code=MADR1M",
+      "format": "txt",
+      "sha256": "fe4e55d61aeaabc36204d28d669cf3ee060598f1dbba4169184775c966135ac0",
+      "version": "the API's answer for MADR1M, 1970-01 to 2026-11 (last update of the series 2 December 2026)",
+      "retrieved": "2026-12-15",
+      "user_agent": "curl/8.5.0"
+    },
+    "bojfx_58": {
+      "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=FM08&startDate=197301&endDate=202611&code=FXERM07",
+      "format": "txt",
+      "sha256": "e38eacdcfd211dc5d7f5671f4ba63870a83a19d22d7009cd14f102c37e22eec7",
+      "version": "the API's answer for FXERM07, 1973-01 to 2026-11 (last update 3 December 2026)",
+      "retrieved": "2026-12-15",
+      "user_agent": "curl/8.5.0"
+    }
+  }
+}
