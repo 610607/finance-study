@@ -816,7 +816,7 @@ def compare_cells() -> None:
     # Howitt z < z^SP (models() draws it)
     less = romer_sp(R_XIH) > romer_g(R_XIH) and ah_sp(e["gamma"], e["beta"], e["K"], e["alpha"]) > ah_z(
         e["gamma"], e["beta"], e["K"])
-    say(f"{{研究{'太少' if less else '太多'}\\cite{{romer1990}}}}", f"本章的版本里{'太少' if less else '太多'}（本书的推导）")
+    say(f"{{研究{'太少' if less else '太多'}\\cite{{promer1990}}}}", f"本章的版本里{'太少' if less else '太多'}（本书的推导）")
     # box 3: the researchers double; with φ = 1 the rate doubles for good, with φ < 1 it rises and returns
     full, _ = jones_path(phi=1.0, n=0.0, g0=FULL_G0)
     sol, _ = jones_path()
@@ -1335,7 +1335,7 @@ def book(F, Q):
 
 
 # the bibliography item of each document of the snapshot
-ITEM_OF = {"romer1990_56": "romer1990", "romer1990img_56": "romer1990", "cr_romer1990_56": "romer1990",
+ITEM_OF = {"romer1990_56": "promer1990", "romer1990img_56": "promer1990", "cr_romer1990_56": "promer1990",
            "cr_romer1986_56": "romer1986", "cr_lucas1988_56": "lucas1988", "ah1992_56": "ah1992",
            "cr_ah1992_56": "ah1992", "jones1995_56": "jones1995", "cr_jones1995_56": "jones1995",
            "jones1995q_56": "jones1995q", "cr_jones1995q_56": "jones1995q", "jones2019_56": "jones2019",
@@ -1344,12 +1344,12 @@ ITEM_OF = {"romer1990_56": "romer1990", "romer1990img_56": "romer1990", "cr_rome
            "nb25img_56": "nobel2025adv", "pr18_56": "nobel2018", "pr25_56": "nobel2025", "aghlec_56": "aghion2025",
            "aghlecimg_56": "aghion2025", "cr_scipy_56": "scipy", "loc_romer56": "loc56", "loc_aghion56": "loc56",
            "loc_howitt56": "loc56"}
-OWN = {"romer1990", "romer1986", "lucas1988", "ah1992", "jones1995", "jones1995q", "jones2019", "bloom2020",
+OWN = {"promer1990", "romer1986", "lucas1988", "ah1992", "jones1995", "jones1995q", "jones2019", "bloom2020",
        "nobel2018adv", "nobel2025adv", "nobel2018", "nobel2025", "aghion2025", "scipy", "loc56"}
 # the works of other chapters' blocks this chapter cites
 OTHERS = {"bea53", "fernald2014", "loc48", "bsm1990", "solow1987", "young1992", "hsieh2002"}
 # the documents whose pages a bibliography item lists, with their twins
-PAGED = {"romer1990": ("romer1990_56", "romer1990img_56"), "nobel2018adv": ("nb18_56",),
+PAGED = {"promer1990": ("romer1990_56", "romer1990img_56"), "nobel2018adv": ("nb18_56",),
          "nobel2025adv": ("nb25_56", "nb25img_56"), "ah1992": ("ah1992_56",), "jones1995": ("jones1995_56",),
          "jones1995q": ("jones1995q_56",), "jones2019": ("jones2019_56", "jones2019img_56"),
          "bloom2020": ("bloom2020_56",)}
@@ -1442,7 +1442,7 @@ def witnesses(F, Q):
     for item, srcs in PAGED.items():
         off = OFFSETS[srcs[0]]
         sign = "+" if off > 0 else "−"
-        pre = "S" if item == "romer1990" else ""
+        pre = "S" if item == "promer1990" else ""
         tail = "，前加 S" if pre else ""
         want = f"第 {printed(*srcs, prefix=pre)} 页（PDF 第 {pdf(*srcs)} 页；印刷页码 = PDF 页码 {sign} {abs(off)}{tail}）"
         assert want in items[item], (item, want)
@@ -1453,7 +1453,7 @@ def witnesses(F, Q):
     assert "第 56 章另用" in allitems["fernald2014"] and "dtfp" in allitems["fernald2014"]
     assert "1950—2025 年" in allitems["fernald2014"] and "endogenous\\_tfp.csv" in allitems["fernald2014"]
     # the published data of the articles, from their Crossref records
-    for rid, key, form in (("cr_romer1990", "romer1990", "{2:.0f}(5, Part 2): S{0:.0f}--S{1:.0f}"),
+    for rid, key, form in (("cr_romer1990", "promer1990", "{2:.0f}(5, Part 2): S{0:.0f}--S{1:.0f}"),
                            ("cr_romer1986", "romer1986", "{2:.0f}(5): {0:.0f}--{1:.0f}"),
                            ("cr_lucas1988", "lucas1988", "{2:.0f}(1): {0:.0f}--{1:.0f}"),
                            ("cr_jones1995", "jones1995", "{2:.0f}(4): {0:.0f}--{1:.0f}"),

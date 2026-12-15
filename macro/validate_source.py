@@ -8,7 +8,7 @@ Structure (always):
   * main_zh.tex inputs the part pages and chapters in the order of structure.py;
   * zh/parts.tex defines every part page with the right key;
   * labels are unique; every reference target is defined (or is fig:<existing figure>);
-    every \\cite key has a \\bibitem; every figure file exists;
+    every \\cite key has a \\bibitem, and no \\bibitem key is defined twice; every figure file exists;
   * every data snapshot in data/snapshots/ has a metadata file with the required fields;
   * every checks/check_chNN.py belongs to an existing chapter;
   * EPUB conversion (tools/epub/build_epub.py): \\textsc and \\underline are reserved for the
@@ -232,7 +232,11 @@ def check_labels_refs(errors: list[str], warnings: list[str]) -> None:
             errors.append(f"label {lab!r} is defined {k} times")
     figs = {p.stem for p in (ROOT / "figures_zh").glob("*.pdf")} if (ROOT / "figures_zh").exists() else set()
     bib = (ROOT / "references_zh.tex").read_text(encoding="utf-8")
-    keys = set(re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", bib))
+    allkeys = re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", bib)
+    keys = set(allkeys)
+    for k in sorted(keys):
+        if allkeys.count(k) > 1:
+            errors.append(f"references_zh.tex: \\bibitem{{{k}}} is defined {allkeys.count(k)} times")
     plan = (ROOT / "docs" / "PLAN.md").read_text(encoding="utf-8")
     registry = set(plan.split("## Label registry", 1)[1].split("```")[1].split()) if "## Label registry" in plan else set()
     for f, t in texts.items():
