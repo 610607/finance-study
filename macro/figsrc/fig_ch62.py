@@ -147,9 +147,10 @@ def mod_imb():
     a1.set_ylim(-900, 1050)
     a1.set_xticks([1990, 1995, 2000, 2005])
     a1.set_ylabel(T("经常账户，十亿美元", "current account, $ bn"))
-    ratio = im.loc[2006, "five"] / -im.loc[2006, "USA"]
-    _title(a1, T("(a) 美国的逆差与五国的顺差相当", "(a) The US deficit, the five surpluses"))
-    assert 0.95 < ratio < 1.05 and five.index[0] == 1996
+    # both widen from 1996 to their peaks (the US deficit in 2006, the five surpluses in 2007)
+    _title(a1, T("(a) 美国的逆差扩大，五国的顺差也扩大", "(a) The US deficit and the five surpluses widen"))
+    assert -im.loc[2006, "USA"] > 4 * -im.loc[1996, "USA"] and five.loc[2007] > 4 * five.loc[1996]
+    assert five.index[0] == 1996
     assert im["USA"].min() > -900 and im["five"].max() < 1050 and im.loc[2007, "CHN"] > im.loc[2007, "DEU"] + 100
 
     _grid(a2)

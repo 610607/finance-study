@@ -324,6 +324,8 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'or_inv45': [('the |2000', 'num'), ('over |45', 'num')],
     'or_july2005': [('July |2005', 'num')],
     'or_after': [('starting in |2004', 'num'), ('Bernanke (|2005', 'num')],
+    'or_invest': [('late |1990', 'num'), ('mid-|2000', 'num')],
+    'or_reserves': [('in |2004', 'num')],
     'sh_data': [('January |1871', 'num')],
     'or_policies': [('the |2000', 'num')],
 }
@@ -351,7 +353,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 52
+N_QUOTED = 54
 # printed page = PDF page + offset
 OFFSETS = {"sw03_62": -1, "kmp02_62": 182, "bs01_62": 134, "alw02_62": -2, "bg99_62": 76, "rajan05_62": 312,
            "kohn05_62": -1, "or09_62": 130, "bd11_62": -6, "bl02_62": -6}
@@ -417,6 +419,7 @@ TRANSLATIONS = {
     "双赢": ("or_winwin",),
     "非理性繁荣": ("g96_ie",),
     "追逐收益": ("rj_yield",),
+    "过度弹性": ("bd_excess",),
 }
 # the words of the source each rendering renders, in the quotation
 KEYWORDS = {
@@ -426,6 +429,7 @@ KEYWORDS = {
     "or_winwin": ["\"win-win\""],
     "g96_ie": ["irrational exuberance"],
     "rj_yield": ["\"search for yield\""],
+    "bd_excess": ["\"excess elasticity\""],
 }
 
 
@@ -714,8 +718,10 @@ def opening(F, Y, Q):
     said("实际 GDP 季度增长率折成年率以后，1960—1983 年的标准差是 4.3 个百分点", 1960, 1983, s_pre)
     assert s_post < s_pre / 2
     said("1984—2007 年是 2.0 个百分点，少了一半多", 1984, 2007, s_post)
-    said("GDP 平减指数的四季度涨幅，标准差从 2.7 个百分点降到 0.8 个百分点", sd(four("A191RD"), *PRE),
-         sd(four("A191RD"), *POST))
+    has("b4_bs", "quarterly inflation")
+    i_pre, i_post = sd(inflation_q(), *PRE), sd(inflation_q(), *POST)
+    assert 0.62 < 1 - i_post / i_pre < 0.72                               # 约三分之二
+    said("GDP 平减指数的季度涨幅也折成年率，标准差从 2.8 个百分点降到 0.9 个百分点，降了约三分之二", i_pre, i_post)
     b = F["b5_635"]
     said("伯南克 2005 年说，2004 年前三个季度，美国的经常账户逆差按年率是 6,350 亿美元，约占 GDP 的 5.5\\%",
          Y["b5_head"], b[1], 10 * b[2], b[3])
@@ -764,7 +770,7 @@ def data_text(F, Y, Q):
     a, b = sd(four("A191RX"), *PRE), sd(four("A191RX"), *SW_END)
     said("四季度增长率的标准差，1960—1983 年是 2.7 个百分点，1984—2002 年是 1.6 个百分点", 1960, 1983, a, 1984, 2002, b)
     assert 0.35 < 1 - b / a < 0.45 and 1 - b / a > 1 / 3                # 约四成，比三分之一多
-    say("少了约四成，比 Stock 与 Watson 的三分之一多")
+    say("少了约四成，比 Stock 与 Watson 说的三分之一略多")
     said("各自估出的断点都在 1984 年", F["sw_break"][0])
     s = F["bs_steady"]
     said("这是从 1950 年代开始的几十年的逐步下降，1970 年代与 1980 年代初中断过，1980 年代末回到趋势上", s[0], s[1], s[2],
@@ -784,8 +790,14 @@ def why(F, Y, Q):
     has("sw_taylor", "the frontier and point A estimated empirically")
     said("于是$\\sigma_y^2=\\theta^2\\sigma_\\varepsilon^2+(1-\\phi)^2\\sigma_u^2$，$\\sigma_\\pi^2=(1-\\kappa\\theta)^2"
          "\\sigma_\\varepsilon^2+\\kappa^2(1-\\phi)^2\\sigma_u^2$", 1, 1, 1)
-    said("就选$\\theta=\\lambda\\kappa/(1+\\lambda\\kappa^2)$", 1)
+    said("就得到$\\theta=\\lambda\\kappa/(1+\\lambda\\kappa^2)$", 1)
     say("两者落在式中的直线上，这就是这个模型里的泰勒曲线")
+    # the steps of the derivation: π = (1-κθ)ε + κ(1-φ)u; with φ = 1, κσ_y + σ_π = σ_ε (taylor_model checks both)
+    said("把第二式代入第一式，通胀等于$(1-\\kappa\\theta)\\varepsilon_t+\\kappa(1-\\phi)u_t$", 1, 1)
+    said("需求冲击全部抵消（$\\phi=1$）时，$\\sigma_y=\\theta\\sigma_\\varepsilon$，$\\sigma_\\pi=(1-\\kappa\\theta)"
+         "\\sigma_\\varepsilon$，前者乘以$\\kappa$加上后者，$\\theta$就消掉了", 1, 1)
+    # the gain m: σ_g = m σ_e, so one more point of σ_e is m more points of σ_g
+    said("冲击的标准差每大 1 个百分点，增长率的标准差就大$m$个百分点", 1)
 
 
 def example_taylor(F):
@@ -809,6 +821,12 @@ def example_ar(F):
     said("反事实的标准差是 1.9 个百分点，比后一时期实际的 2.0 个百分点还低", r["cf_pre_dyn"], r["actual_post"])
     said("后一时期的传导配前一时期的冲击，是 4.6 个百分点", r["cf_post_dyn"])
     said("冲击若回到从前的大小，按后一时期的传导，增长率的标准差会是 4.6 个百分点", r["cf_post_dyn"])
+    # 几乎全来自冲击变小: the earlier dynamics with the later shocks give no more than the later spread
+    assert r["cf_pre_dyn"] <= r["actual_post"]
+    say("下降几乎全来自冲击变小", "这里只比较点估计，没有计算抽样误差")
+    has("sw_essential", "essentially all of the reduction in the variance of fourquarter GDP growth",
+        "a reduction in the forecast error variance")
+    say("Stock 与 Watson 也说，四季度增长率方差的下降几乎全部来自预测误差方差的下降")
 
 
 def why2(F, Y, Q):
@@ -816,7 +834,8 @@ def why2(F, Y, Q):
     has("b4_worse", "would clearly have been worse")
     said("1984 年以后若照 1979 年以前的方式制定货币政策", s[0], s[1])
     assert F["b4_worse"] == s
-    said("1990 年代的一连串金融危机", F["b4_placid"][0])
+    said("国际环境也没有明显变得平静，1990 年代世界各地接连发生金融危机", F["b4_placid"][0])
+    has("b4_placid", "Nor has the international economic environment become obviously more placid")
     c = F["b4_coef"]
     said("估计值从 1979 年以前小于 1 升到后来明显大于 1", c[1], c[0], c[2])
     has("b4_view", "though certainly not the only factor")
@@ -863,6 +882,14 @@ def conundrum(F, Y, Q):
     said("按 H.15 的月平均，2004 年 6 月到 2005 年 6 月，联邦基金利率从 1.0\\% 升到 3.0\\%", None, 2004, 6, 2005, 6, f0, f1)
     said("同期十年期国债收益率从 4.7\\% 降到 4.0\\%", l0, l1)
     assert f1 > f0 and l1 < l0
+    has("g05_cb", "foreign central banks", "pulling down longer-term yields")
+    say("常有人举外国央行大量买进长期国债，说它推高了债券的价格，压低了长期收益率")
+    has("g05_glacial", "difficult to attribute", "glacially increasing globalization")
+    say("全球化推进得极慢，很难用它解释这几个月长期利率的下降")
+    has("or_disagree", "essentially benign phenomenon")
+    say("明确不同意失衡基本无害的说法")
+    has("or_flaw", "fundamental flaw", "fundamentally perfect", "without risk")
+    say("这类分析的根本缺陷，是假定发达国家特别是美国的资本市场基本完美，能毫无风险地承受越来越高的杠杆")
     said("Obstfeld 与 Rogoff 2009 年说", OR09)
     said("凯恩斯（John Maynard Keynes，1883—1946）当年要债权国分担调整", 1883, 1946)
     said("Dooley、Folkerts-Landau 与 Garber 2003 年说", Y["dfg_periphery"])
@@ -870,6 +897,8 @@ def conundrum(F, Y, Q):
     has("dfg_asia", "reestablished the United States as the center country")
     said("给 2000 年代的四个原因", 2000)
     has("bg_four", "(a) good luck", "(d) improvements in monetary policy")
+    has("bg_all", "all four have played an important role")
+    say("他们认为四个都起了重要作用")
     said("2000 年代油价大涨，却没有 1970 年代的滞胀", 2000, 1970)
     said("沙特阿拉伯的经常账户顺差 2006 年占 GDP 的 27.4\\%", 2006, w(CAG, "SAU", 2006))
     said("2006 年沙特阿拉伯与俄罗斯的顺差合计 1,958 亿美元", 2006, yi("SAU", 2006) + yi("RUS", 2006))
@@ -893,28 +922,30 @@ def case(F, Y, Q):
     has("or_inv45", "its saving rate grew even faster")
     said("2005 年 7 月，中国让人民币小幅升值", F["or_july2005"][0], 7)
     has("or_july2005", "slightly revaluing the renminbi in July 2005", "temporary reprieve")
-    said("中国的储备从 2004 年的 6,229 亿美元增加到 2007 年的 15,464 亿美元", 2004, yi("CHN", 2004, RES), 2007,
-         yi("CHN", 2007, RES))
+    said("中国的储备 2004 年是 6,229 亿美元", 2004, yi("CHN", 2004, RES))
+    said("到 2007 年，它增加到约 2.5 倍", 2007, yi("CHN", 2007, RES) / yi("CHN", 2004, RES))
     said("2004 年起德国的顺差大增", F["or_germany"][0])
     has("or_germany", "Italy, Greece, and, especially, Spain")
 
 
 def bubble(F, Y, Q):
     g = F["g96_head"]
+    has("g96_integral", "in asset prices particularly", "integral part of the development of monetary policy")
+    say("评估资产负债表的变化，特别是资产价格的变化，必须是制定货币政策的一部分")
     has("g96_head", "December 5, 1996", "American Enterprise Institute")
     said("1996 年 12 月 5 日，格林斯潘在美国企业研究所的年度晚宴上演讲", g[1], 12, g[0])
     cape = stocks()["cape"]
     real = stocks()["real_price"]
     peak = real[q("1996-12-01"):].idxmax()
     assert peak == q("2000-08-01") and (peak - q("1996-12-01")).days > 3 * 365       # 三年多
-    said("经周期调整的市盈率 1996 年 12 月是 27.7，1999 年 12 月是 44.2", 1996, 12, st("cape", "1996-12"), 1999, 12,
+    said("按 Shiller 的数据，它 1996 年 12 月是 27.7，1999 年 12 月是 44.2", 1996, 12, st("cape", "1996-12"), 1999, 12,
          st("cape", "1999-12"))
     assert cape.idxmax() == q("1999-12-01") and cape.index[0] == q("1881-01-01") and cape.index[-1] == q("2007-12-01")
     said("44.2 是 1881—2007 年的最高值，这一比率 1881—1995 年的平均只有 14.8", cape.max(), 1881, 2007, 1881, 1995,
          cape[:q("1995-12-01")].mean())
     trough = real[peak:q("2007-12-01")].idxmin()
     assert trough == q("2003-02-01")
-    said("按 CPI 折算的实际股价，2000 年 8 月最高，到 2003 年 2 月跌去 47\\%", peak.year, peak.month, trough.year,
+    said("按消费价格指数折算的实际股价，2000 年 8 月最高，到 2003 年 2 月跌去 47\\%", peak.year, peak.month, trough.year,
          trough.month, 100 * (1 - real[trough] / real[peak]))
     h96, h99 = spread("1996-12"), spread("1999-12")
     said("它在 1996 年 12 月是 4.3 个百分点，1999 年 12 月是 5.1 个百分点", 1996, 12, h96, 1999, 12, h99)
@@ -930,7 +961,8 @@ def bubble(F, Y, Q):
     has("bl_notimpossible", "it is not impossible")
     has("bl_rolling", "only using data up until")
     said("信贷缺口的门槛取 4 个百分点左右", F["bl_4pp"][0])
-    said("这时近 80\\% 的危机能提前一年发出信号，误报约 18\\%", *F["bl_80"])
+    said("这时以一年为期，近 80\\% 的危机被预测到，约 18\\% 的时候发出误报", *F["bl_80"])
+    has("bl_80", "issued around 18 percent of the time")
     has("bl_80", "at a one-year horizon", "Using this value")
     said("最好的一组门槛是信贷缺口约 4 个百分点、资产价格缺口约 40\\%", *F["bl_thresholds"])
     gh = F["g02_head"]
@@ -963,10 +995,12 @@ def risks(F, Y, Q):
     said("按 Shiller 的实际房价指数，1997 年 1 月到 2005 年 12 月的高点涨了 74\\%", 1997, 1, 2005, 12, 100 * (top / jan97 - 1))
     before = float(hp[hp.year < 1997]["index"].max())
     assert 0.45 < top / before - 1 < 0.5                                # 近五成
-    said("这个高点比 1997 年以前的任何一个数都高出近五成", 1997)
+    said("这个高点比 1997 年以前的最高值还高出近五成", 1997)
     said("是 1980 年代末的日本", F["bl_japan"][0])
     has("sw_temp", "half or more")
     has("aw_premature", "premature")
+    has("g05_excess", "long periods of relative stability are prone to excess")
+    said("格林斯潘 2005 年作证时也提醒，历史表明，长期处在相对稳定中的人容易走向过度", F["g05_head"][1])
     said("他相信决策者不会忘记 1970 年代的教训", F["b4_lessons"][0])
     has("b4_open", "very much open")
 
@@ -976,7 +1010,8 @@ def debate(F, Y, Q):
     said("两者主要源于 2000 年代许多国家的经济政策", F["or_policies"][0])
     has("or_policies", "(including the United States)")
     said("Borio 与 Disyatat 2011 年走得更远", BD11)
-    said("储蓄过剩的一方可以说，1996—2000 年美国预算有盈余", F["b5_twin"][1], F["b5_twin"][2])
+    said("储蓄过剩的一方可以说，美国的财政解释不了逆差，1996—2000 年美国预算有盈余", F["b5_twin"][1], F["b5_twin"][2])
+    has("b5_twin", "federal budget was in surplus")
     b = F["bd_10_34"]
     has("bd_10_34", "by end-2007")
     said("2000 年到 2007 年底，银行的外国债权从 10 万亿美元增加到约 34 万亿美元", b[0], b[3], b[1], b[2])
@@ -985,6 +1020,30 @@ def debate(F, Y, Q):
     a = F["or_after"]
     said("全球储蓄从 2004 年起的增加", a[0])
     assert a[1] == Y["b5_head"]
+    # Obstfeld and Rogoff's point is the timing, against the saving glut of Bernanke's speech
+    has("or_after", "plays out largely after the period Bernanke (2005) discussed")
+    said("他们的回答是，全球储蓄从 2004 年起的增加，大多发生在伯南克 2005 年所讲的那段时期以后", a[0], a[1])
+    has("or_after", "arguably was triggered by factors including low policy interest rates")
+    say("而且可以说是低政策利率等因素引发的")
+    v = F["or_invest"]
+    has("or_invest", "exogenous increase in investment demand", "long-term real interest rates")
+    said("2000 年代中期长期实际利率远没有回到 1990 年代末的水平，这与投资需求外生增加的读法对不上", v[1], v[0])
+    has("or_reserves", "dollar reserve accumulation by emerging and developing countries")
+    said("新兴与发展中国家的美元储备 2004 年起积累加快，也压低了美国的利率", F["or_reserves"][0])
+    has("rj_reversion", "bank-dominated systems with limited competition, risk sharing, and choice")
+    say("这不是要回到竞争、风险分担与选择都有限的、以银行为主的时代")
+    has("kn_interest", "short-run gains at the expense of longerterm risk", "for their customers")
+    say("牺牲长期风险去追逐短期收益、向客户掩盖所冒的风险，都不符合他们自己的利益")
+    has("kn_intended", "intended to stimulate risk-taking and investment when private agents pulled back")
+    say("那些低利率本来就是要在私人部门退缩时刺激承担风险与投资")
+    has("kn_genuine", "risks are genuinely lower")
+    say("风险就是真的变低了")
+    has("kn_overestimate", "overestimate the ability or willingness of central banks")
+    say("风险在于私人部门高估了央行平抑资产价格与经济波动的能力或意愿")
+    has("or_mix", "making the U.S. the epicenter of the global financial crisis")
+    say("使美国成了全球金融危机的中心")
+    has("aw_result", "\"good-practices\" and \"good-policy\" are also contributing factors")
+    say("好做法与好政策也有贡献")
     said("Rajan 2005 年为杰克逊霍尔回顾格林斯潘时代的会议写文章", RJ05)
     assert "The Greenspan Era: Lessons for the Future" in version("rajan05_62")
     has("rj_meltdown", "(albeit still small)")
@@ -1039,6 +1098,9 @@ def selfcheck(F, Y, Q):
 
 def ending(F, Y, Q):
     say("平稳的十几年里，信贷与房价都在涨", NEXT)
+    # the ending returns to the opening: Bernanke's speech of February 2004
+    said("伯南克 2004 年那次讲话的结尾说", F["b4_head"][1])
+    has("b4_lessons", "will not forget the lessons of the 1970s")
 
 
 def headings(F, Y, Q):
@@ -1078,7 +1140,7 @@ def compare_cells(F) -> None:
     has("b4_together", "strong tendency to move together")
     has("b4_misid", "misidentified")
     has("b4_persist", "more likely to persist")
-    said("\\begin{compare}{事后收拾与逆风而行}{事后收拾（伯南克与 Gertler 1999；格林斯潘 2002）}{逆风而行（Borio 与 Lowe 2002）}",
+    said("\\begin{compare}{不另盯资产价格与逆风而行}{不另盯资产价格（伯南克与 Gertler 1999；格林斯潘 2002）}{逆风而行（Borio 与 Lowe 2002）}",
          BG99, Y_G02(), BL02)
     has("bl_combined", "increase the probability of an episode of financial instability")
     has("g02_preempt", "substantial contraction in economic activity")
@@ -1165,12 +1227,15 @@ EVENTS = [("\\chref{ch:emcrises}讲过，危机以后新兴市场的钱开始流
           ("2008 年的危机是\\chref{ch:gfc}的题目", "ch64_gfc", "\\chapter{2008 年金融危机}"),
           ("欧元区内部的顺差与逆差是\\chref{ch:eurocrisis}的题目", "ch69_eurocrisis", "\\chapter{欧债危机}"),
           ("央行怎样对待信贷与资产价格，是\\chref{ch:frictions}的题目", "ch65_frictions", "\\chapter{金融摩擦与宏观审慎}"),
+          ("\\chref{ch:interwar}讲过冲销：央行减少国内资产，使买进外汇不增加基础货币", "ch27_interwar",
+           "\\text{冲销：}\\ \\Delta A=-\\Delta R,\\ \\Delta H=0"),
+          ("他们认为四个都起了重要作用", "ch47_oil", "并认为四个都起了重要作用"),
           (NEXT, "ch63_minsky", "\\guidequestion{" + NEXT)]
 # the chapters this one names, and where their labels are
 LATER = {"ch:emcrises": "ch61_emcrises", "ch:consensus": "ch55_consensus", "ch:external": "ch05_external",
          "ch:warfinance": "ch34_warfinance", "ch:brettonwoods": "ch36_brettonwoods", "ch:oil": "ch47_oil",
          "ch:japanbubble": "ch58_japanbubble", "ch:gfc": "ch64_gfc", "ch:eurocrisis": "ch69_eurocrisis",
-         "ch:frictions": "ch65_frictions"}
+         "ch:frictions": "ch65_frictions", "ch:interwar": "ch27_interwar"}
 # the chapters that point here
 POINTERS = ("ch05_external", "ch34_warfinance", "ch36_brettonwoods", "ch47_oil", "ch64_gfc")
 # the persons of this chapter with their dates: their first mention (as a person) gives them
@@ -1340,7 +1405,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 62")
 
 
-MARKERS = {"本书的解读": 11, "本书的计算": 39, "本书的推导": 7, "本书的概括": 11, "本书的设定": 8, "本书的核对": 5}
+MARKERS = {"本书的解读": 11, "本书的计算": 40, "本书的推导": 7, "本书的概括": 11, "本书的设定": 9, "本书的核对": 5}
 
 
 def counts() -> None:
