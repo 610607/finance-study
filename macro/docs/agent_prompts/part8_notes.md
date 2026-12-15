@@ -213,3 +213,27 @@ Notes for the later chapters:
   falls): a database that disagrees with all of them by a third is the first thing to doubt.
 - The two State Council decisions of December 1993 are on Chinese Wikisource (raw wikitext by revision id); the
   Shenzhen government's copy failed with a TLS error.
+
+## 第 60 章 `ch:euro` 欧元的诞生 (`zh/ch60_euro.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch60_research.md`. The story follows the BIS Annual Reports
+of 1979, 1993 and 1994, Eichengreen and Wyplosz (1993) with their survey of traders, Obstfeld (1994) for the
+second-generation model (the book's eq. (29) corrects his λu_t to λu_t/α and writes his y* as ỹ, the star being kept
+for the neutral rate), the Delors report, the EMI's Convergence Report (Table A), the ECB's 2001 book, Eichengreen (1992)
+and Obstfeld (1998); Sweden 1992 is the case. Data: the BIS Data Portal's daily rates (1992–1993) and Table A. Hands
+Chapter 61 its question (“储备看起来还够的时候，投机攻击为什么会突然发生？”) and the first-generation model, and
+Chapter 69 the two gaps of the design.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 61 (the first-generation model, the question),
+Ch 69 (the lender of last resort and the fiscal gap).
+
+Notes for the later chapters:
+- Scans with a character-recognition layer (BIS reports before the mid-1990s): format `image`, quotations typed from
+  the page and found in the layer with spaces and hyphens removed; printed fractions (½, ¼, ¾) are misread by the
+  layer, so check the parts between them in order and read the fraction from the image (rule `frac`).
+- Scans without a text layer: check each typed quotation against a Tesseract reading of the page (300 dpi, grey),
+  squeezed, or by its words of three or more letters in order where symbols are misread.
+- A document is never the subject of a sentence: “公报说”, “报告提出” and “报告用” were caught by the check; name the
+  people or the institution (“各国在正式公报里强调”, “委员会在报告里主张”).
+- When an author's numerical example disagrees with his own formula, recompute it with SciPy, use the computed value in
+  the text and say in the 史料说明 which printed figure disagrees and by how much.

@@ -1,4 +1,5 @@
-% 第 60 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 60 章”，写法见 docs/STYLE.md。
+% 第 60 章。数字与模型：checks/check_ch60.py；图：figsrc/fig_ch60.py。
+% 史料：euro_facts（取数脚本 data/fetch/euro60.py）；国际清算银行数据门户的日汇率 euro_bis_fx 由同一个脚本生成；欧洲货币局 1998 年趋同报告的表 A 是 euro_emi98；欧盟理事会 1998 年的决定、欧元区最初的 11 国与第三阶段的开始用第 45 章的 monetarism_facts（ecbemu）；联邦银行法用第 49 章的 credibility_facts，联邦银行的货币目标与价格标准用第 45 章的 monetarism_facts；蒙代尔的规范档与最优货币区的几条标准用第 37 章的 mundell_facts，Mongelli 2002 的另几处话在本章的 euro_facts；国际清算银行的条款用第 46 章的 floating_facts。
 \chapter{欧元的诞生}\label{ch:euro}
 
 \begin{chapterguide}
@@ -12,4 +13,316 @@
 \guideprereq{\chref{ch:mundell}\enspace\nameref{ch:mundell}；\chref{ch:credibility}\enspace\nameref{ch:credibility}}
 \end{chapterguide}
 
-\chapterstub
+1992 年 9 月 16 日是星期三。这一天，英镑承受了巨大的抛售压力，各国联手大规模干预，英国一天之内两次宣布加息，英镑仍停在汇率机制的下限\cite{bis1993}。按 Eichengreen 与 Wyplosz 引的报道，英格兰银行这一天动用了多达 200 亿美元，约为外汇储备的一半\cite{ew1993}。它的贴现率从 10\% 提到 12\%，又宣布第二次提高到 15\%\cite{ew1993}。当天晚些时候，英国当局决定在当前情况下暂停英镑参加汇率机制\cite{bis1993}。
+% 据: b93_sep16, b93_twice, b93_floor, ew_sep16_20bn, ew_sep16_rate, b93_suspend
+
+同一天，瑞典中央银行把边际贷款利率提到 500\%\cite{bis1993}。意大利当局宣布暂不干预，里拉实际上也离开了这个体系\cite{bis1993}。西班牙的比塞塔正式贬值 5\%\cite{bis1993}。财政大臣拉蒙特（Norman Lamont，1942 年生）后来在下院说，那天一开盘英镑就在下限，按规则英国必须无限量买回本币\cite{hansardpeople60,hansard1992}。他说他立即加息，下午再加一次，随后断定英国最好立即暂停参加\cite{hansard1992}。
+% 据: b93_sweden500, b93_italy, b93_peseta5, hp_lamont, han_bottom, han_unlimited, han_rates, han_suspend
+
+这一年开头的情形完全不同。Eichengreen 与 Wyplosz 说，1992 年 1 月，欧洲货币体系已经整整 60 个月没有调整过平价\cite{ew1993}。前一个月，共同体各国草签了在马斯特里赫特谈成的经济与货币联盟条约，向货币联盟的过渡似乎已经全面展开\cite{ew1993}。到年底，这个体系经历了它十四年来最严重的危机，十种货币里的里拉与英镑被逐出\cite{ew1993}。
+% 据: ew_sixty, ew_initialed, ew_underway, ew_severe, ew_two_of_ten, ew_driven, b93_ten
+
+危机却没有让单一货币停下来。1998 年 5 月 2 日，欧盟理事会一致认定 11 个成员国满足了参加经济与货币联盟第三阶段的条件\cite{ecbemu}。1999 年 1 月 1 日，欧洲中央银行接过了欧元区的货币政策，这个责任原来分属 11 家国家中央银行\cite{ecb2001}。2001 年 1 月 1 日希腊加入，变成 12 家\cite{ecb2001}。
+% 据: ecbemu_eleven, ecb_jan99, ecb_greece
+
+\chref{ch:transition}讲过，中欧的改革者想把自己锚在西欧。西欧自己的固定汇率刚被市场冲垮，十几个国家却决定连本国的货币也放弃（本书的概括）。问题由此而来：欧洲为什么在 1992 年的汇率危机之后，反而走向了单一货币？
+
+\section{当时的世界}\label{sec:euro-world}
+
+\chref{ch:floating}讲过，共同体国家 1972 年开始了蛇形浮动，法国 1976 年第二次退出。按国际清算银行 1979 年的年报，新的尝试来自法德两国的倡议，1978 年 4 月在哥本哈根的欧洲理事会上得到认可\cite{bis1979}。时机受美元日益疲软的影响，美元的疲软扰乱了共同体货币之间的汇率\cite{bis1979}。1978 年 12 月 5 日，欧洲理事会正式决定建立欧洲货币体系\cite{bis1979}。它 1979 年 3 月 13 日开始运行，取代了蛇形浮动\cite{bis1979}。
+% 据: b79_francogerman, b79_dollar, b79_dec5, b79_mar13
+
+体系的中心是欧洲货币单位（European Currency Unit，ECU），它是共同体九种货币按固定数量组成的一个篮子\cite{bis1979}。每个参加国对 ECU 宣布一个中心汇率，两两相除就是双边的中心汇率\cite{bis1979}。强制干预的界限定在双边中心汇率的上下，加入时还在蛇形浮动里的货币各为 2.25\%，其余成员可以选到 6\%，意大利选了 6\%\cite{bis1979}。到了界限，干预是强制的，数额不限\cite{bis1979}。
+% 据: b79_basket, b79_central, b79_bilateral, b79_margin, b79_wide, b79_unlimited
+
+谈判的焦点是纪律由谁来承担。一种意见按 ECU 中心汇率定干预界限，让强弱货币分摊干预的义务\cite{bis1979}。传统上货币坚挺的国家担心负担过重，主张沿用蛇形浮动的双边界限\cite{bis1979}。结果是折中：干预义务按双边界限，对 ECU 中心汇率的偏离只作为偏离指标\cite{bis1979}。一种货币偏离到最大可能偏离的 75\% 时，就推定当局要采取行动，或者说明不行动的理由\cite{bis1979}。
+% 据: b79_discipline, b79_issue, b79_strong, b79_compromise, b79_threshold, b79_presumption
+
+体系也带来了信贷。过渡期里，可用的短期与中期信贷增加到 250 亿 ECU，其中 140 亿是短期的\cite{bis1979}。短期信贷不附条件，中期信贷附有政策条件\cite{bis1979}。各国中央银行还把黄金与美元储备的 20\% 与欧洲货币合作基金互换，换出 230 多亿 ECU\cite{bis1979}。
+% 据: b79_credit, b79_short_uncond, b79_medium_cond, b79_swap, b79_swap2
+
+\begin{example}{ECU 篮子}\label{ex:euro-ecu}
+1979 年 3 月 13 日，篮子里有 0.828 马克、1.15 法国法郎与 109.0 里拉。这一天 1 ECU 的中心汇率合 2.51064 马克、5.79831 法郎与 1148.15 里拉\cite{bis1979}。（1）马克、法郎与里拉在篮子里各占多少？（2）法郎对马克的双边中心汇率是多少？（3）法郎与马克都守在 2.25\% 的界限内，两者之间的汇率最多能变动多少？
+\solution （1）马克占$0.828/2.51064=33.0\%$，法郎占$1.15/5.79831=19.8\%$，里拉占$109.0/1148.15=9.5\%$，与年报表中这一天的份额相同（本书的核对）。（2）$5.79831/2.51064=2.3095$法郎合 1 马克（本书的计算）。（3）界限是双边中心汇率的上下各 2.25\%，从上限走到下限，汇率变动中心汇率的 4.5\%（本书的计算）。
+\end{example}
+% 据: b79_t_heads, b79_t_dem, b79_t_frf, b79_t_itl, b79_t_shares
+
+体系起初并不稳定。Eichengreen 与 Wyplosz 数过，从 1979 年起到 1987 年 1 月，平价调整了 11 次，平均一年一次以上\cite{ew1993}。调整的需要来自各国通胀率的长期差距\cite{ew1993}。1987 年 1 月以后，直到 1992 年的危机，再也没有调整过\cite{ew1993}。他们把此后的体系叫作新的欧洲货币体系，分三个阶段讲：1987 年以后不调整平价，1990 年以后没有资本管制，1991 年以后不再稳定\cite{ew1993}。
+% 据: ew_stages, ew_eleven, ew_inflation, ew_norealign, ew_stage1, ew_stage2, ew_stage3
+
+资本管制是《单一欧洲法令》的牺牲品\cite{ew1993}。按这部法令，管制要在 1990 年 7 月 1 日以前取消，西班牙与爱尔兰可以延到 1992 年底，葡萄牙与希腊可以延到 1995 年底\cite{ew1993}。同一个日子也写进了经济与货币联盟的路线图。德洛尔（Jacques Delors，1925—2023）主持的委员会 1989 年提出，第一阶段不迟于 1990 年 7 月 1 日开始，那一天资本流动完全自由化的指令生效\cite{loc60,eichengreen1992,delors1989}。
+% 据: ew_casualty, ew_exempt, loc_delors, loc_delors_d, del_mandate, ei_delors, del_stage1
+
+这个委员会是 1988 年 6 月欧洲理事会在汉诺威设立的，任务是研究并提出走向经济与货币联盟的具体阶段\cite{delors1989}。委员会在报告里主张分三个阶段走到终点，终点是不可撤销地固定汇率，最后用单一货币\cite{delors1989}。它要求各国的预算受有约束力的规则管着，赤字设上限，不得向中央银行直接借款\cite{delors1989}。新的中央银行体系以物价稳定为目标，理事会不受各国政府与共同体机构的指示\cite{delors1989}。
+% 据: del_hanover, del_mandate, del_three, del_irrevocable, del_binding, del_ceiling, del_credit, del_price, del_independent
+
+1991 年 12 月，共同体十二国的首脑在马斯特里赫特就欧洲联盟条约达成一致\cite{bis1993}。国际清算银行把这种政治意志看作共同体最根本的黏合力，要从 20 世纪上半叶的历史去理解\cite{bis1993}。德洛尔委员会没有定时间表，时间表写进了条约：若到 1997 年底还没有定下第三阶段的开始日期，第三阶段就在 1999 年 1 月 1 日开始\cite{delors1989,ecb2001}。
+% 据: b93_maastricht, b93_political, b93_history, del_calendar, ecb_art121
+
+\section{第二代货币危机模型}\label{sec:euro-model}
+
+1992 年的危机怎么理解？Obstfeld 1994 年在法兰西银行的刊物上发表了《货币危机的逻辑》，其中第二个模型讲可调整的固定汇率\cite{obstfeld1994}。他说，这个模型以\chref{ch:credibility}的封闭经济模型为本，固定但可调整的平价会产生多重均衡\cite{obstfeld1994}。在有的均衡里，经济比汇率不可撤销地固定时更糟，因为对工资增长的预期侵蚀了竞争力\cite{obstfeld1994}。这类模型后来被叫作第二代货币危机模型，与之对照的第一代模型是\chref{ch:emcrises}的题目（本书的概括）。
+% 据: ob_title, ob_pub, ob_journal, ob_model2, ob_worse
+
+模型用对数。按购买力平价，汇率$e$就是国内价格，外国价格定为零\cite{obstfeld1994}。产出由实际工资决定，$u$是均值为零、前后独立的需求冲击\cite{obstfeld1994}。工资$w$在上一期定下，目标是维持实际工资不变\cite{obstfeld1994}。
+\begin{keyeq}
+y=\alpha(e-w)-u ,\qquad w=\E_{t-1}e .\label{eq:euro-output}
+\end{keyeq}
+政府每期选汇率，损失函数惩罚通胀（购买力平价下就是贬值率）与产出偏离目标$\tilde y>0$，$\theta$是通胀的相对权重\cite{obstfeld1994}。$\tilde y$大于零，可以代表劳动市场里根深蒂固的扭曲\cite{obstfeld1994}。
+\begin{keyeq}
+\ell_t=\frac{\theta}{2}\,(e_t-e_{t-1})^{2}+\frac12\,\bigl[\alpha(e_t-w_t)-u_t-\tilde y\bigr]^{2} .\label{eq:euro-loss}
+\end{keyeq}
+% 据: ob_ppp, ob_pstar, ob_shock, ob_wage, ob_eq23, ob_eq24, ob_eq26, ob_target, ob_ystar
+
+对$e_t$求最小，记$\lambda=\alpha^{2}/(\theta+\alpha^{2})$，得到政府的反应函数$e_t-e_{t-1}=\lambda u_t/\alpha+\lambda(w_t-e_{t-1})+\lambda \tilde y/\alpha$\cite{obstfeld1994}。工资已经定下，政府事后总想用一次意外的贬值抵消冲击，也想把产出推到自然水平以上\cite{obstfeld1994}。工人与企业懂得这一点，定工资时就把它算进去\cite{obstfeld1994}。理性预期下的贬值率是
+\begin{keyeq}
+e_t-e_{t-1}=\lambda\,\frac{u_t}{\alpha}+\frac{\lambda}{1-\lambda}\,\frac{\tilde y}{\alpha} .\label{eq:euro-bias}
+\end{keyeq}
+第二项就是\chref{ch:credibility}的通胀偏差，只有$\lambda=0$时才没有\cite{obstfeld1994}。固定汇率能消除偏差，却也让政府无法应对冲击，取舍要看经验\cite{obstfeld1994}。
+% 据: ob_lambda, ob_eq27, ob_surprise, ob_understand, ob_eq29, ob_bias, ob_tradeoff
+
+现实里没有哪国政府能在一切情形下都守住平价\cite{obstfeld1994}。Obstfeld 于是给调整平价加一个固定的代价$c$。设预期的贬值率是$\pi=\E_{t-1}e_t-e_{t-1}$，守住平价的损失是$\tfrac12(\alpha\pi+u+\tilde y)^{2}$，贬值的损失是$\tfrac12(1-\lambda)(\alpha\pi+u+\tilde y)^{2}+c$\cite{obstfeld1994}。两者相减，政府贬值的条件是
+\begin{keyeq}
+\tfrac12\,\lambda\,(\alpha\pi+u_t+\tilde y)^{2}>c .\label{eq:euro-escape}
+\end{keyeq}
+他说，这样的例外条款原则上能提高福利，平时约束通胀，只在最需要时才放开汇率\cite{obstfeld1994}。难处在于，触发贬值的冲击门槛取决于事先的贬值预期，预期又取决于市场认为门槛在哪里\cite{obstfeld1994}。这种循环可能产生多重均衡，一个本来看起来很稳的汇率，会因为均衡的突然转换而陷入危机\cite{obstfeld1994}。
+% 据: ob_nocommit, ob_cost, ob_pi, ob_lf, ob_lr, ob_eq31, ob_escape, ob_circular, ob_circular2, ob_switch
+
+设$u$在$[-\mu,\mu]$上均匀分布，市场相信冲击超过$\bar u$就会贬值\cite{obstfeld1994}。按上面的反应函数，事先的预期贬值率是$\pi=\delta(\bar u)$\cite{obstfeld1994}：
+\begin{keyeq}
+\delta(\bar u)=\frac{\lambda\,\dfrac{\mu-\bar u}{2\mu}\left(\dfrac{\mu+\bar u}{2\alpha}+\dfrac{\tilde y}{\alpha}\right)}{1-\lambda\,\dfrac{\mu-\bar u}{2\mu}} ,\qquad \sqrt{\lambda}\,\bigl[\alpha\,\delta(\bar u)+\bar u+\tilde y\bigr]=\sqrt{2c} .\label{eq:euro-threshold}
+\end{keyeq}
+左式是给定门槛时市场的预期，右式是给定预期时政府恰好不贬值的冲击\cite{obstfeld1994}。门槛是均衡，当且仅当两式同时成立\cite{obstfeld1994}。
+% 据: ob_uniform, ob_believe, ob_eq32, ob_eq34, ob_eq35, ob_twostep, ob_twostep2
+
+\begin{example}{两个门槛}\label{ex:euro-threshold}
+Obstfeld 的例子取$\alpha=1$，$\theta=0.15$，$\tilde y=0.01$，$\mu=0.03$\cite{obstfeld1994}。他没有写出$c$，本书取$\sqrt{2c}=0.03$，即$c=0.00045$（本书的设定）。（1）$\lambda$是多少？（2）用式~\eqref{eq:euro-threshold}求均衡门槛。（3）两个均衡里，每期贬值的概率与预期贬值率各是多少？
+\solution （1）$\lambda=1/1.15=0.87$，Obstfeld 说这是一个相当迁就的政府\cite{obstfeld1994}。（2）右式的左边是$\bar u$的 U 形函数（\figref{fig:euro_model}(a)），在$\bar u=-0.011$附近最低，约为 0.026，低于 0.03（本书的计算）。用 SciPy 的 brentq 在两侧求根，门槛是$\bar u=0.0098$与$\bar u=-0.0234$（本书的计算）。（3）贬值的概率是$(\mu-\bar u)/2\mu$：第一个均衡里是 34\%，第二个是 89\%（本书的计算）。预期贬值率$\delta$分别是每期 1.24\% 与 4.56\%（本书的计算）。若政府完全相机抉择，按式~\eqref{eq:euro-bias}，平均贬值率是$\lambda/(1-\lambda)\cdot \tilde y=6.67\%$（本书的计算）。
+\end{example}
+% 据: ob_params, ob_accommodative
+
+\fig{euro_model}{例外条款下的两个均衡（\exref{ex:euro-threshold}，本书的计算）。(a) 实线是式~\eqref{eq:euro-threshold}右式的左边，横线是$\sqrt{2c}=0.03$，两个交点是均衡门槛；(b) 市场相信的门槛$\bar u$与预期贬值率$\delta(\bar u)$（\%），方块标出两个均衡。$\alpha=1$，$\theta=0.15$，$\tilde y=0.01$，$\mu=0.03$。}{fig:euro_model}
+
+第二个均衡里，市场预期的贬值率高，工资涨得快，竞争力与失业的问题痛到除非冲击十分有利，否则一定贬值\cite{obstfeld1994}。他说，第二个均衡里当局较低的可信度是自我证实的\cite{obstfeld1994}。Obstfeld 说，经济学家还说不出哪一个均衡会出现，任何随机事件都可能触发转换\cite{obstfeld1994}。转换伴随着国内利率急升与储备流失，可储备流失并不是触发危机、迫使当局贬值的原因\cite{obstfeld1994}。
+% 据: ob_second, ob_selfvalid, ob_nottell, ob_random, ob_rates, ob_rates2, ob_reserves
+
+他还说，危机来自基本面还是来自自我实现的预期，这样非此即彼的划分是假的\cite{obstfeld1994}。模型里的基本面，是政府的偏好与约束造成的动态一致性问题\cite{obstfeld1994}。约束又取决于市场的预期，这种内生性加上当局守不住事先的规则，才产生多重均衡\cite{obstfeld1994}。把当局的手绑住的制度能消除多重均衡\cite{obstfeld1994}。按这个模型，汇率可以调整本身就是危机的来源，不可撤销的单一货币把$c$提到无穷大，也就去掉了例外条款（本书的推导）。
+% 据: ob_false, ob_fundamental, ob_endogenous, ob_tie
+
+\section{1992—1993 年的危机}\label{sec:euro-crisis}
+
+危机的背景在德国。国际清算银行说，德国的形势看来要求长期维持偏紧的货币政策，美德短期利差 1992 年 9 月升到 6.5 个百分点以上，是有记录以来最大的\cite{bis1993}。7 月中，联邦银行把贴现率从 8\% 意外地提到 8.75\%\cite{bis1993}。它面对的是统一以后过大的财政赤字与偏高的工资成本，德国的通胀又已经高于它希望的 2\% 上限\cite{bis1993}。钉住马克的国家，只好把利率维持在本来不必那么高的水平\cite{bis1993}。
+% 据: b93_tight, b93_diff, b93_july, b93_reunif, b93_above2, b93_hold
+
+政治上的打击接踵而来。1992 年 6 月，丹麦的公民投票否决了马斯特里赫特条约\cite{bis1993,ew1993}。6 月 3 日，法国宣布 9 月 20 日也就条约举行公决\cite{obstfeld1994}。8 月下旬，法国的民意测验显示条约可能被否决\cite{ew1993}。8 月 31 日，委员会主席德洛尔扬言，法国若否决条约他就辞职\cite{ew1993}。Eichengreen 与 Wyplosz 1993 年 2 月向欧洲的外汇交易员发了问卷，收回 132 份回答\cite{ew1993}。问交易员什么时候开始认为平价即将调整，选“丹麦公投刚过”的占 46.6\%，是各项里最多的（\tabref{tab:euro-survey}）\cite{ew1993}。
+% 据: b93_danish, ew_mitterrand, ob_june3, ew_poll, ew_delors, ew_survey, ew_t5_after
+
+\begin{table}[tbp]
+\centering\small
+\caption{交易员什么时候开始认为汇率机制的平价即将调整}\label{tab:euro-survey}
+\begin{tabularx}{\linewidth}{@{}X r@{}}
+\toprule
+回答 & \% \\
+\midrule
+丹麦 6 月公投之前 & 21.8 \\
+丹麦公投刚过 & 46.6 \\
+听到法国公投前的民意测验 & 15.1 \\
+芬兰危机与贬值前后 & 6.8 \\
+9 月瑞典危机前后 & 6.8 \\
+其他 & 9.1 \\
+\bottomrule
+\end{tabularx}
+\datasource{Eichengreen 与 Wyplosz 1993 年 2 月对欧洲外汇交易员的问卷，表 5\cite{ew1993}。他们发出 560 份问卷，收回 132 份。六项相加是 106.2\%（本书的计算）。}
+\end{table}
+% 据: ew_t5_q, ew_t5_before, ew_t5_after, ew_t5_poll, ew_t5_finn, ew_t5_swe, ew_t5_other, ew_560, ew_132
+
+压力先落在北欧与里拉上。9 月 8 日，芬兰马克再次被迫浮动\cite{obstfeld1994,bis1993}。次日，瑞典中央银行把边际贷款利率提到 75\%，政府宣布借入相当于 160 亿 ECU 的外汇\cite{bis1993}。9 月 4 日，意大利银行把贴现率提高 1.75 个百分点到 15\%，一周后里拉还是跌破了下限\cite{ew1993}。9 月 12、13 日的周末，里拉的中心汇率下调 3.5\%，其他货币相应上调\cite{bis1993}。周一，联邦银行降息，伦巴第利率降 0.25 个百分点，贴现率降 0.5 个百分点\cite{bis1993}。
+% 据: b93_finland, ob_finland, b93_sweden75, b93_ecu16, ew_lira415, ew_lira_floor, b93_lira35, b93_cut
+
+市场认为这些动作不够\cite{bis1993}。同一个周末，联邦银行行长施莱辛格（Helmut Schlesinger，1924—2024）想安排一次全面调整，以换取德国降息\cite{gnd60,ew1993}。意大利不愿贬值，英国与西班牙几天后被问到时也不愿\cite{ew1993}。9 月 15 日，报纸援引联邦银行的消息说，英镑贬值不能排除\cite{ew1993}。拉蒙特在下院说，正是这些被归于施莱辛格的话，引发了对英镑最后的冲击\cite{hansard1992}。
+% 据: b93_notenough, gnd_schlesinger, gnd_schlesinger_d, gnd_schlesinger_x, ew_weekend, ew_reluctant, ew_sep15, han_schlesinger
+
+\fig{euro_fx}{汇率机制的危机，1992 年 1 月—1993 年 12 月，日平均，以 1992 年 7 月 31 日为 100：1 马克合多少英镑、里拉、比塞塔与法国法郎（向上是本币对马克贬值）。两条竖线是 1992 年 9 月 16 日与 1993 年 8 月 2 日。据国际清算银行数据门户的美元汇率换算，马克、里拉、比塞塔与法郎的序列按欧元的换算率还原（本书的计算）\cite{bisdata60,ecbconv}。}{fig:euro_fx}
+
+9 月 16 日以后，英镑、里拉与比塞塔都离开了原来的平价（\figref{fig:euro_fx}）。按国际清算银行的日平均汇率，到 1992 年底，1 马克合的英镑比 7 月底多了 16\%（本书的计算）\cite{bisdata60}。同期 1 马克合的里拉多了 21\%，比塞塔多了 11\%（本书的计算）。下院辩论里，议员们说的平价是 2.95 马克\cite{hansard1992}。英镑 9 月 16 日的日平均是 2.78 马克，比这个平价低 6\%（本书的计算）。意大利银行后来宣布，仅 9 月它就花了 240 亿美元保卫里拉\cite{bis1993}。
+% 据: b93_italy24, han_295, han_parity
+
+\begin{case}{瑞典 · 1992 · 500\% 的隔夜利率}
+瑞典不在汇率机制里，它 1991 年单方面把克朗钉住 ECU\cite{bis1993}。1992 年夏天它正处在衰退中，失业率从 1982—1991 年平均的 2.4\% 跳到其后一整年的 5.3\%\cite{obstfeld1994}。政府预算从 1987—1991 年平均盈余 GDP 的 2.5\%，变成 1992 年赤字 7.1\%\cite{obstfeld1994}。银行体系陷入困境，经受不起高利率\cite{obstfeld1994}。克朗自 1990 年底以来实际大幅升值，1991 年春天从钉住贸易加权的一篮子货币改钉 ECU，又让它更受 1992 年美元贬值的拖累\cite{obstfeld1994}。
+% 据: b93_nordic, ob_recession, ob_unemp, ob_budget, ob_banks, ob_real
+
+守住平价的好处有两条。Obstfeld 说，政府认为退出事先宣布的名义锚会损害长期的可信度\cite{obstfeld1994}。瑞典也想用钉住 ECU 证明自己准备好了加入共同体，挪威与芬兰也是这样\cite{obstfeld1994}。他说，第二条动机至关重要\cite{obstfeld1994}。任何让贬值在共同体成员眼里更情有可原、或者降低入盟收益的事，都会动摇政府忍痛的决心\cite{obstfeld1994}。丹麦的公投就是第一个打击\cite{obstfeld1994}。
+% 据: ob_credibility, ob_ec_member, ob_crucial, ob_danish_shock
+
+芬兰 9 月 8 日浮动以后，瑞典开始全力保卫克朗，到 9 月 16 日把隔夜贷款利率提到年率 500\%\cite{obstfeld1994}。政治上就削减公共开支达成协议以后，市场平静下来，利率降到 50\%\cite{obstfeld1994,bis1993}。11 月中，政府没能为新的紧缩方案争取到全党的支持，当局决定让克朗浮动\cite{bis1993}。按国际清算银行的数字，六天里流出相当于 260 亿美元的外汇，约为瑞典 GNP 的 11\%\cite{bis1993}。
+% 据: ob_finland, ob_500, ob_agreement, b93_500to50, b93_nov, b93_float, b93_26bn
+
+Obstfeld 认为，两个月前还痛苦地抗争过的当局这次没有再用高利率，是因为经济上的痛苦会累积\cite{obstfeld1994}。英国与意大利退出、西班牙贬值以后，瑞典在向共同体靠拢这一点上也没有什么要证明的了\cite{obstfeld1994}。他说，储备的损失只是症状，不是原因\cite{obstfeld1994}。瑞典的放弃正对应\eqref{eq:euro-escape}：$u$不必再变，只要入盟的好处变小，相当于$c$变小，门槛就移动（本书的解读）。
+\end{case}
+% 据: ob_nov19, ob_cumulative, ob_little_prove, ob_symptom
+
+法国法郎的经过不同。9 月 20 日法国以微弱多数通过了条约\cite{obstfeld1994,bis1993}，此后三天法郎仍受到全力抛售\cite{bis1993}。法德两国当局用言语也用行动表明，法郎的平价完全正确\cite{bis1993}。到 9 月 23 日的七天里，法国花了 1,600 亿法郎（约 320 亿美元）保卫法郎\cite{bis1993}。9 月 23 日，法兰西银行把 5 至 10 天的回购利率提到 13\%\cite{bis1993}。这一下提高了 2.5 个百分点，隔夜利率一度超过 24\%\cite{bis1993}。只用了五天，资金就大量流回法国\cite{bis1993}。
+% 据: ob_petitoui, b93_narrow, b93_adamant, b93_ff160, b93_repo13, b93_overnight24, b93_reflow
+
+\begin{compare}{英国与法国，1992 年 9 月}{英国}{法国}
+\cmprow{加息}{一天之内宣布两次加息\cite{bis1993}，贴现率从 10\% 提到 12\%，再宣布 15\%\cite{ew1993}}{回购利率提到 13\%，隔夜利率一度超过 24\%\cite{bis1993}}
+\cmprow{干预}{据报道一天动用多达 200 亿美元\cite{ew1993}}{七天里 1,600 亿法郎，约 320 亿美元\cite{bis1993}}
+\cmprow{联邦银行}{行长被归于的话被认为引发了最后的冲击\cite{hansard1992}}{两国当局都表明平价正确\cite{bis1993}}
+\cmprow{到 1992 年底，1 马克合的本币}{比 7 月底多 16\%（本书的计算）}{比 7 月底多 0.9\%（本书的计算）}
+\cmprow{结果}{当天退出汇率机制\cite{bis1993}}{留在原来的平价上，五天后资金回流\cite{bis1993}}
+\end{compare}
+% 据: b93_twice, ew_sep16_rate, b93_repo13, b93_overnight24, ew_sep16_20bn, b93_ff160, han_schlesinger, b93_adamant, b93_suspend, b93_reflow
+
+危机拖了八个月，官方干预的规模前所未有\cite{bis1993}。英格兰银行后来公布的估计是，到 9 月底的四个月里官方干预超过 1,600 亿美元，大多是卖马克\cite{bis1993}。11 月 22 日，比塞塔与葡萄牙的埃斯库多各贬值 6\%\cite{bis1993}。爱尔兰中央银行一度把隔夜利率提到 100\%，挪威克朗 12 月 10 日浮动\cite{bis1993}。1993 年 1 月 30 日爱尔兰镑贬值 10\%，5 月 13 日比塞塔再贬 8\%，埃斯库多再贬 6.5\%\cite{bis1993}。
+% 据: b93_eight_months, b93_unprecedented, b93_160bn, b93_nov22, b93_irish100, b93_norway, b93_irish10, b93_may13, b93_may13_8, b93_may13_esc
+
+1993 年夏天轮到法郎。6 月底法国的失业率又上升，市场想起了高利率在萧条的经济里能守多久\cite{bis1994}。7 月最后一周法郎受到大规模抛售，7 月 30 日星期五，法郎与丹麦克朗都跌到窄幅的下限\cite{bis1994}。联邦银行 7 月买入的伙伴国货币接近 600 亿马克\cite{bis1994}。那个周末，各国决定把汇率机制的波动幅度暂时放宽到上下各 15\%，只有马克与荷兰盾之间仍是 2.25\%\cite{bis1994}。各国在正式公报里强调，现有的中心汇率仍然完全合理\cite{bis1994}。
+% 据: b94_unemp, b94_july, b94_jul30, b94_dm60, b94_15, b94_guilder, b94_justified
+
+宽幅以后，法郎并没有大跌。国际清算银行说，原来窄幅里的货币围绕不变的中心汇率，8 月最多相差 8\% 以上，9 月接近 9\%\cite{bis1994}。法国当局没有趁机大幅降息，24 小时利率只是逐步从 10\% 降下来\cite{bis1994}。按日平均汇率，1993 年底 1 马克合的法郎比 1992 年 7 月底只多 0.6\%（本书的计算）。国际清算银行认为一个原因是市场重新有了双向的风险\cite{bis1994}。
+% 据: b94_spread, b94_ff_rate, b94_twoway
+
+\begin{pitfall}[储备没有耗尽，汇率就守得住]
+储备是有限的，于是容易以为，危机要等储备耗尽才会发生（本书的概括）。1992 年的经过不是这样。瑞典 11 月放弃克朗以前，储备已经回升，利率也降了下来\cite{obstfeld1994}。Obstfeld 说，他的图看起来像储备在崩溃时降到零，那只是政府内部的记账惯例造成的假象\cite{obstfeld1994}。法国 9 月一周就动用了约 320 亿美元，却守住了平价\cite{bis1993}。按式~\eqref{eq:euro-escape}，决定贬值的是守住平价的痛苦与贬值的代价，储备只决定能拖多久（本书的解读）。
+\end{pitfall}
+% 据: ob_rose, ob_artifact, b93_ff160
+
+\section{马斯特里赫特：标准与央行}\label{sec:euro-maastricht}
+
+条约给加入货币联盟定了四条趋同标准，欧洲货币局 1998 年的趋同报告把条文抄在专栏里\cite{emi1998}。第一条是物价稳定：考察前一年的平均通胀，不超过物价最稳定的至多三个成员国 1.5 个百分点\cite{emi1998}。第二条是财政：不处在理事会认定的过度赤字之中\cite{emi1998}。第三条是汇率：至少两年守在汇率机制的正常波幅内，不主动贬值\cite{emi1998}。第四条是长期利率：不超过上述三国 2 个百分点\cite{emi1998}。
+% 据: emi_box, emi_price, emi_fiscal, emi_er, emi_er2, emi_rate
+
+过度赤字的界限写在第 104c 条与议定书里\cite{emi1998}。政府赤字的参考值是 GDP 的 3\%，政府债务的参考值是 GDP 的 60\%\cite{emi1998}。超过时并不当然算过度：赤字若已大幅持续下降到接近参考值，或者超出只是例外和暂时的，可以例外\cite{emi1998}。债务若在充分减少、以令人满意的速度接近参考值，也可以例外\cite{emi1998}。按理事会 1997 年 6 月的决定，只有丹麦、爱尔兰、卢森堡、荷兰与芬兰没有过度赤字\cite{emi1998}。
+% 据: emi_104c, emi_3, emi_60, emi_unless, emi_june97
+
+欧洲货币局 1998 年 3 月的报告里，通胀按 1997 年 2 月到 1998 年 1 月的调和消费物价指数算\cite{emi1998}。通胀最低的三国是奥地利、法国与爱尔兰，分别是 1.1\%、1.2\% 与 1.2\%\cite{emi1998}。三国平均 1.2\%，参考值是 2.7\%\cite{emi1998}。三国的长期利率平均 5.8\%，参考值是 7.8\%\cite{emi1998}。按报告的表 A，希腊的通胀、长期利率与 1997 年的赤字都高于参考值，十五国里只有它通胀超标（本书的核对）。按 1997 年的数字，意大利与比利时的债务都在 GDP 的 120\% 以上，债务在 60\% 以下的只有四国（本书的计算）。
+% 据: emi_title, emi_period, emi_three, emi_ref27, emi_ref78, emi_tableA, emi_tableA_d
+
+\fig{euro_converge}{欧盟十五国与趋同标准。(a) 调和消费物价的通胀与长期利率（\%，1997 年 2 月—1998 年 1 月），虚线是参考值 2.7\% 与 7.8\%；(b) 1997 年一般政府赤字与总债务（占 GDP 的 \%），虚线是 3\% 与 60\%。实心点是 1999 年首批采用欧元的 11 国。据欧洲货币局 1998 年趋同报告的表 A。}{fig:euro_converge}
+
+结果并不按数字一刀切（\figref{fig:euro_converge}）。1998 年 5 月，理事会认定的首批 11 国是比利时、德国、西班牙、法国、爱尔兰、意大利、卢森堡、荷兰、奥地利、葡萄牙与芬兰\cite{ecbemu}。债务高于 120\% 的意大利与比利时都在里面，债务低于 60\% 的英国却在外面（本书的对照）。2001 年欧洲央行写书时，不用欧元的欧盟成员国是丹麦、瑞典与英国\cite{ecb2001}。希腊 2001 年才加入\cite{ecb2001}。
+% 据: ecbemu_germany, ecb_outside, ecb_greece, conv_greece
+
+条约也定下了新中央银行的设计。按条约第 105 条，欧洲中央银行体系的首要目标是维持物价稳定\cite{ecb2001}。第 108 条规定，欧洲央行、各国中央银行与它们的决策机构成员都不得寻求或接受共同体机构与成员国政府的指示\cite{ecb2001}。第 101 条禁止它们向共同体机构与成员国政府透支或提供任何其他信贷\cite{ecb2001}。第 103 条是不救助条款，共同体与成员国都不为另一个成员国政府的债务负责\cite{ecb2001}。
+% 据: ecb_art105, ecb_art108, ecb_art101, ecb_art103
+
+物价稳定怎么量化？欧洲央行 1998 年定义为欧元区调和消费物价的同比涨幅低于 2\%，在中期里保持\cite{ecb2001}。它的策略有两根支柱，第一根给货币突出的地位，第二根分析其他经济与金融变量\cite{ecb2001}。广义货币 M3 增长的参考值，管理委员会定为每年 4.5\%\cite{ecb2001}。参考值不是货币目标，欧洲央行并不靠调利率把 M3 的增长维持在参考值上\cite{ecb2001}。
+% 据: ecb_def, ecb_medium, ecb_pillars, ecb_first, ecb_second, ecb_m3, ecb_notarget
+
+\begin{compare}{欧洲央行与联邦银行}{欧洲中央银行}{德意志联邦银行}
+\cmprow{法律依据}{条约与附在条约后的章程\cite{ecb2001}}{1957 年的《德意志联邦银行法》\cite{bbk1957}}
+\cmprow{目标}{首要目标是物价稳定\cite{ecb2001}}{保卫货币\cite{bbk1957}}
+\cmprow{独立}{不得寻求或接受政府的指示\cite{ecb2001}}{不受联邦政府的指示，但要支持政府的一般经济政策\cite{bbk1957}}
+\cmprow{货币的地位}{第一根支柱，M3 参考值 4.5\%\cite{ecb2001}}{1975—1998 年公布货币目标，1988 年起是 M3\cite{gerberding2004}}
+\cmprow{价格的数}{同比低于 2\%\cite{ecb2001}}{价格标准从 5\% 逐步降到 1.75\%\cite{gerberding2004}}
+\cmprow{最后贷款人}{条约没有明确的授权\cite{obstfeld1998}}{法律上也没有这个职责\cite{obstfeld1998}}
+\end{compare}
+% 据: ecb_statute, bb_act, ecb_art105, bb_s3, ecb_art108, bb_s12b, bb_s12a, ecb_m3, gwz_1975, gwz_t10m3, ecb_def, gwz_norm, ob98_lolr, ob98_bbk
+
+\section{最优货币区：欧元区合不合适}\label{sec:euro-oca}
+
+\chref{ch:mundell}讲过最优货币区的几条标准：劳动力流动、开放程度、生产多样化与财政转移、金融一体化（\tabref{tab:mundell-oca}）。蒙代尔（Robert Mundell，1932—2021）1961 年的标准是劳动力的流动\cite{mongelli2002,gnd37}。按这些标准，欧洲各国在 1990 年代初合不合适？Eichengreen 1992 年在普林斯顿的论文里用美国作参照\cite{eichengreen1992}。
+% 据: gnd_mundell, gnd_mundell_born, gnd_mundell_died, mg_start, mg_factor, ei_title
+
+好处先算。他转述欧洲委员会 1990 年的估计：换汇的成本对旅客平均是 2.5\%，对 500 万美元以上的零售交易只有 0.05\%\cite{eichengreen1992}。在货币用得多的大国，换汇成本约占 GDP 的 0.1\%，在小而开放、欠发达的成员国高达 1\%，全共同体平均 0.4\%\cite{eichengreen1992}。他说，十分之四个百分点的 GDP，对一个充满不确定的过程来说是不大的回报\cite{eichengreen1992}。
+% 据: ei_travelers, ei_large, ei_small, ei_average, ei_small_return
+
+代价在调整。1992 年的计划会取消欧洲各国之间人员流动的法律限制，文化与语言的障碍却还在\cite{eichengreen1992}。各国之内没有正式的障碍，可按美国的标准，流动也低\cite{eichengreen1992}。1980 年，美国有 6.2\% 的人换了所住的县，3.3\% 换了州\cite{eichengreen1992}。英格兰与威尔士只有 1.1\% 的人跨了统计区，德国只有 1.3\% 的人跨了州\cite{eichengreen1992}。意大利与西班牙等南欧国家更低\cite{eichengreen1992}。
+% 据: ei_barriers, ei_within, ei_low, ei_us_county, ei_uk, ei_south
+
+财政转移也少。Eichengreen 转述 Sachs 与 Sala-i-Martin 的估计，美国的联邦财政抵消一个州在衰退中约 35\% 的收入损失\cite{eichengreen1992}。他说，只要共同体的预算还只是共同体 GNP 的 1\% 多一点，就很难变成像美国与加拿大的联邦预算那样有再分配能力的机制\cite{eichengreen1992}。联邦政府支出占全部政府支出，比利时是 69\%，美国 64\%，德国 61\%\cite{eichengreen1992}。共同体的预算不超过成员国全部政府支出的 5\%\cite{eichengreen1992}。
+% 据: ei_sachs, ei_35, ei_budget1, ei_fed_share, ei_ec5
+
+\begin{compare}{货币联盟与固定汇率}{货币联盟}{可调整的固定汇率}
+\cmprow{能不能调整平价}{不能，汇率不可撤销地固定，最后用单一货币\cite{delors1989}}{能，1979 年到 1987 年 1 月调整了 11 次\cite{ew1993}}
+\cmprow{货币政策}{一家中央银行统一决定\cite{ecb2001}}{各国保留中央银行，实际上跟着马克走（本书的概括）}
+\cmprow{投机攻击}{没有可攻击的平价（本书的解读）}{门槛随预期移动，可能自我实现\cite{obstfeld1994}}
+\cmprow{退出的代价}{条约没有退出的规定（本书的核对）}{暂停参加即可，英国 1992 年当天退出\cite{bis1993}}
+\cmprow{冲击来了怎么办}{靠工资与物价、人的流动与财政转移（本书的概括）}{还可以贬值，如里拉与英镑\cite{bis1993}}
+\end{compare}
+% 据: del_irrevocable, ew_eleven, ecb_jan99, ob_circular, b93_suspend, b93_italy
+
+标准本身也可能变。Mongelli 2002 年为欧洲央行总结说，未来可能有两种相反的力量\cite{mongelli2002}。一种是专业化：各国更专业化，生产的多样性与收入的相关性下降，失去本国货币政策的代价变大\cite{mongelli2002}。另一种是最优货币区的内生性：事先不完全满足的标准，事后可能满足，因为货币联盟会促进贸易，让收入更加相关\cite{mongelli2002}。他问，各国结成货币联盟是因为彼此贸易多，还是结成以后贸易才多起来\cite{mongelli2002}？
+% 据: mg60_two, mg60_special, mg60_endog, mg60_trade, mg60_question
+
+设计缺口在财政与银行。Obstfeld 1998 年说，条约没有给欧洲央行最后贷款人的法定职责，对信贷机构的监管留在各国当局手里\cite{obstfeld1998}。条约也没有禁止它担当这个角色\cite{obstfeld1998}。他说，这是阻力最小的路，未必能有效地防止或处理金融危机\cite{obstfeld1998}。货币联盟也没有政治上统一的货币区里那种财政联邦制的缓冲\cite{obstfeld1998}。欧洲的结构刚性更大，地域与职业的流动更低，私人分散风险也更有限，这种缺失会比在美国更明显\cite{obstfeld1998}。
+% 据: ob98_lolr, ob98_national, ob98_notforbid, ob98_least, ob98_fiscal, ob98_rigid
+
+\section{争论}\label{sec:euro-debate}
+
+\subsubsection{1992 年：基本面还是自我实现}
+
+一方说是自我实现。Eichengreen 与 Wyplosz 认为，到 1992 年夏天，平稳过渡到货币联盟的预期一直稳住了这个体系\cite{ew1993}。条约的批准一出问题，紧缩政策的成本与收益就变了，市场预期政策终将放弃\cite{ew1993}。一国若被攻击逐出体系，就不再满足加入货币联盟的汇率条件，也就没有理由继续紧缩，所以攻击可能自我实现\cite{ew1993}。他们说，没有平价调整、没有资本管制，新的体系是撑不住的\cite{ew1993}。
+% 据: ew_stabilized, ew_doubts, ew_selffulfil, ew_insupportable
+
+另一方说是基本面。国际清算银行说，通胀虽然令人瞩目地趋同，好几个钉住汇率的国家竞争力却在下降，又正逢衰退\cite{bis1993}。守住平价的法郎、丹麦克朗与比利时法郎，靠的是健全的基本面加上当局明确的承诺\cite{bis1993}。Branson 在评论里不同意把崩溃归于投机攻击\cite{branson1993}。他说，德国统一要求马克实际升值，别的成员国的竞争力因此下降，这些数据支持基本面的模型\cite{branson1993}。
+% 据: b93_misaligned, b93_convergence, b93_sound, br_disagree, br_appreciation, br_reunif, br_fundamentals
+
+两方各有回应。自我实现的一方可以说，法郎 1993 年夏天的基本面看起来也是对的，照样被逐出窄幅\cite{bis1994}。国际清算银行自己也说，即使基本面被认为健全，在失业很高时，守住固定汇率所需的货币政策也可能很快被认为不可信\cite{bis1994}。基本面的一方可以说，被逐出的里拉与英镑有经常账户赤字与衰退，守住平价的法郎与丹麦克朗经常账户强得多\cite{bis1993}。Obstfeld 说这样非此即彼的划分是假的\cite{obstfeld1994}。Eichengreen 与 Wyplosz 自己也说，四种解释都适用于 1992 年，只是程度因国而异\cite{ew1993}。至今没有定论。
+% 据: b94_sound, b94_noncredible, b93_ca, b93_ca_four, b93_ca_strong, ob_false, ew_all_four
+
+\subsubsection{危机以后为什么反而走向单一货币}
+
+一种看法是经济上的。危机说明，资本自由流动以后，可调整的固定汇率守不住，剩下的路只有浮动或者单一货币（本书的概括）。国际清算银行 1994 年说，这次危机再次证明，在今天的国际资本市场上，潜在的资本流动大到官方干预不一定能可信地守住固定汇率\cite{bis1994}。按\secref{sec:euro-model}的模型，单一货币去掉了可调整的平价，也就去掉了多重均衡的来源\cite{obstfeld1994}。
+% 据: b94_lesson, ob_tie
+
+另一种看法是政治上的。国际清算银行说，对马斯特里赫特进程的政治承诺是危机的背景之一，共同体的政治意志要从 20 世纪上半叶的历史去理解\cite{bis1993}。按这种看法，单一货币是政治联合的一步，经济的账未必算得过来（本书的概括）。Eichengreen 估计的好处只有 GDP 的 0.4\%，代价却是失去调整的手段\cite{eichengreen1992}。
+% 据: b93_political, b93_history, ei_average
+
+两方也各有回应。经济的一方可以说，1993 年 8 月以后的宽幅机制运转得很好，汇率波动有限，可见市场并没有逼着欧洲只能二选一\cite{bis1994}。反过来，政治的一方要回答，为什么偏偏是在资本管制取消、平价调整失灵以后，各国才真的签字（本书的解读）。至今没有定论。
+% 据: b94_benign
+
+\begin{deeper}[史料说明]
+Obstfeld（1994）用的是作者在伯克利网站上的扫描本。按作者网页上的说明，法兰西银行 1998 年 10 月 20 日来信准许提供这篇文章\cite{obstfeld1994}。扫描本每页是一张图，没有文字层，引文按页面图像读出，页码按刊物\cite{obstfeld1994}。德洛尔委员会的报告，本书用的是欧洲央行网站上的扫描本，也没有文字层。国际清算银行三份年报的文字层是识别出来的，有的字母之间夹着空格，引文按页面图像核对。Eichengreen 与 Wyplosz 的文章与 Branson 的评论，用的是布鲁金斯网站上的扫描本，文字层把词连在一起。
+% 据: ob_perm, ob_scanned
+
+不一致之处：Obstfeld 说第二个均衡的预期贬值率是每期 5.71\%，按他的式 (34) 算出来是 4.6\% 左右，第一个均衡的 1.23\% 则与式 (34) 相符（本书的核对）。他没有写出$c$，本书按$\sqrt{2c}=0.03$算出的门槛 0.0098 与 $-0.0234$，与他写的 0.0099 与 $-0.0234$ 相近（本书的核对）。他的式 (29) 的第一项印作$\lambda u_t$，由他的式 (27) 与 (28) 推出来应是$\lambda u_t/\alpha$，例子里$\alpha=1$，两者相同（本书的核对）。式中的产出目标，Obstfeld 记作带星号的$y$，本书记作$\tilde y$，星号留给中性利率。
+% 据: ob_thr1, ob_thr2, ob_params, ob_eq29, ob_eq27
+
+欧洲委员会 1990 年的《一个市场，一种货币》本书没有引用原文，换汇成本的估计按 Eichengreen 1992 年的转述\cite{eichengreen1992}。马斯特里赫特条约的条文按欧洲货币局 1998 年的报告与欧洲央行 2001 年的书所附的摘录。
+% 据: ei_omom
+
+马克、里拉、比塞塔与法郎在国际清算银行数据门户里是按欧元表示的序列，本书乘以欧洲央行网站公布的换算率还原：1 欧元合 1.95583 马克、1936.27 里拉、166.386 比塞塔与 6.55957 法郎\cite{ecbconv}。
+\end{deeper}
+% 据: conv_dem, conv_itl, conv_esp, conv_frf
+
+\section{今天还剩什么}\label{sec:euro-legacy}
+
+欧元在 1999 年 1 月 1 日诞生\cite{ecbemu}。欧元现钞 2002 年 1 月 1 日按固定的换算率取代了各国的钞票与硬币\cite{ecbconv}。今天，27 个欧盟成员国里有 21 个以欧元为法偿货币，保加利亚是 2026 年开始用欧元的\cite{ecbconv}。
+% 据: ecbemu_stage3, conv_fixed, conv_21, conv_bulgaria
+
+\textbf{平价与谁付账。}\chref{ch:interwar}讲过，按哪个平价回去，决定了由谁承担调整。各国货币按固定的换算率并入欧元，法郎对马克的换算率是$6.55957/1.95583=3.3539$（本书的计算）。从此各国之间没有了可以调整的汇率，价格与工资的调整只能在各国之内进行，这与金本位下的国家面对的是同一类问题（本书的对照）。金本位下各国怎样调整，是\chref{ch:depressionworld}的题目。
+
+\textbf{财政规则与两处缺口。}\chref{ch:budget}讲过，意大利的赤字从 1989 年占 GDP 的 11.4\% 降到 1997 年的 2.7\%。趋同报告的表 A 里，意大利 1997 年的赤字也是 2.7\%，在 3\% 的参考值以内（本书的核对）。Obstfeld 1998 年担心的两处缺口，没有最后贷款人与没有财政联邦制，在欧债危机里都成了问题，那是\chref{ch:eurocrisis}的题目。
+
+\textbf{第二代模型。}按 Obstfeld 的模型，汇率可以调整的固定汇率，会因为预期的转换而崩溃。新兴市场的货币危机是\chref{ch:emcrises}的题目。
+
+\begin{takeaways}
+\begin{itemize}
+\item 欧洲货币体系 1979 年开始运行，以 ECU 为中心汇率的基准，干预按双边界限进行，多数货币上下各 2.25\%。1979 年到 1987 年 1 月平价调整了 11 次，此后五年没有调整。
+\item 1990 年资本管制取消以后，可调整的固定汇率失去了缓冲。1992 年 9 月 16 日英镑与里拉退出，1993 年 8 月波动幅度放宽到上下各 15\%。
+\item 第二代模型里，政府权衡守住平价的痛苦与贬值的代价，门槛取决于预期，预期又取决于门槛，所以可能有多重均衡，危机可以在基本面没变时发生。
+\item 马斯特里赫特条约的四条趋同标准是通胀、财政、汇率与长期利率；欧洲央行以物价稳定为首要目标，独立，不得向政府提供信贷。
+\item 按最优货币区的标准，欧洲各国的人员流动与财政转移都远不如美国；条约没有给欧洲央行最后贷款人的职责，也没有财政联邦制。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 在\exref{ex:euro-ecu}里，若马克对其他货币升值，马克在 ECU 篮子里的份额会怎样变？
+\item 按式~\eqref{eq:euro-escape}，若市场预期的贬值率$\pi$上升，政府更容易还是更难守住平价？
+\item 在\exref{ex:euro-threshold}里，若$c$变大，两个均衡门槛会怎样移动？若$c$大到$\sqrt{2c}$超过曲线在$\bar u=-\mu$处的值呢？
+\item 英国与法国 1992 年 9 月都遭到攻击，为什么一个退出、一个留下？用本章的两种解释各答一次。
+\item 为什么说马斯特里赫特的趋同标准与最优货币区的标准量的是不同的东西？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item 份额上升。篮子里马克的数量固定，马克升值以后，0.828 马克值更多的 ECU。
+\item 更难。$\alpha\pi$变大，同样的冲击$u$下，式左边更大，更容易超过$c$。
+\item $c$变大，横线上移，好的门槛$\bar u$向右移，坏的门槛向左移。横线高过曲线在$\bar u=-\mu$处的值时，坏的门槛移出了冲击的范围，只剩下平价从不调整的均衡。
+\item 自我实现的解释：法德两国的联合表态与巨额干预让市场相信法郎不会贬值，英国的门槛则因德国不肯大幅降息而动摇。基本面的解释：英国有经常账户赤字与衰退，汇率已经失调，法国的经常账户强得多。
+\item 趋同标准量的是名义变量：通胀、利率、赤字、债务与汇率的稳定。最优货币区的标准量的是调整的能力：人员流动、开放程度、生产的多样化与财政转移。
+\end{answers}
+
+欧元诞生以前，欧洲的汇率危机已经让人看到，攻击可以在储备还没有耗尽时突然到来。此后几年，墨西哥、东亚与俄罗斯接连出了货币危机。储备看起来还够的时候，投机攻击为什么会突然发生？

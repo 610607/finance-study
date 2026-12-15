@@ -1,0 +1,22 @@
+{
+  "title": "Table A of the European Monetary Institute's Convergence Report (March 1998): HICP inflation, the long-term interest rate, the general government balance and gross debt of the fifteen member states, 1996, 1997 and 1998",
+  "source": "European Monetary Institute, Convergence Report: Report required by Article 109j of the Treaty establishing the European Community (Frankfurt, March 1998), Table A 'Economic indicators and the Maastricht Treaty convergence criteria (excluding the exchange rate criterion)', p. 25 (PDF p. 33); the copy on the ECB's website",
+  "url": "https://www.ecb.europa.eu/pub/pdf/conrep/cr1998en.pdf",
+  "series": "country (as the table names it), year, hicp (HICP inflation, annual percentage change), long_rate (long-term interest rate, per cent), balance (general government surplus (+) or deficit (-), per cent of GDP), debt (general government gross debt, per cent of GDP). The year 1998 is the table's '1998(d)': the twelve months ending January 1998 for HICP inflation and the long-term rate, the European Commission's spring 1998 forecasts for the balance and the debt. The table's marks (*, **, ***: the three best performers in price stability; #: a deficit not over 3 per cent or a debt not over 60 per cent of GDP) are not copied. The table gives its source as the European Commission.",
+  "retrieved": "2026-12-15",
+  "license": "European Monetary Institute, 1998: 'All rights reserved. Photocopying for educational and non-commercial purposes permitted provided that the source is acknowledged.' (row emi_rights of euro_facts). The chapter draws a figure of its own from 60 of the table's figures and names the source; the table is not reproduced as an image.",
+  "used_in": [
+    60
+  ],
+  "fetch": "data/fetch/euro60.py",
+  "notes": "The figures are read from the text layer of PDF p. 33 (pdftotext without -layout), which gives the four columns one after another, each in the order of the fifteen countries and, within a country, of the three years; data/fetch/euro60.py rebuilds this file from the PDF. Chapter 60 uses the 1998 figures of inflation and the long-term rate and the 1997 figures of the balance and the debt, in its text and in Figure euro_converge.",
+  "documents": {
+    "emi98tab_60": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/conrep/cr1998en.pdf",
+      "format": "pdf",
+      "sha256": "b5f2cf6cf0f7cd8b6242d1e2e72528ff2b46b65622a989b321204bf6397e54dc",
+      "version": "European Monetary Institute, Convergence Report (March 1998), the copy on the ECB's website; the same file as emi98_60 of euro_facts",
+      "retrieved": "2026-12-15"
+    }
+  }
+}

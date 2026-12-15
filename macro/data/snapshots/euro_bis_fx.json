@@ -1,0 +1,57 @@
+{
+  "title": "Daily exchange rates against the US dollar of the pound, the Deutsche Mark, the lira, the French franc, the peseta and the Swedish krona, 1992-1993 (Chapter 60: the crisis of the exchange rate mechanism)",
+  "source": "Bank for International Settlements, BIS Data Portal: bilateral exchange rates (WS_XRU, daily, averages of observations through the period), CSV answers of the SDMX API (stats.bis.org)",
+  "url": "https://data.bis.org/topics/XRU",
+  "series": "date (YYYY-MM-DD, the business days on which the Portal gives at least one of the six values); gb_gbp: pounds sterling per US dollar; de_eur, it_eur, fr_eur, es_eur: Germany, Italy, France and Spain in euro per US dollar, the BIS's conversion of the mark, the lira, the franc and the peseta at the fixed rates of 1999 (the national currency = the value x 1.95583, 1936.27, 6.55957 and 166.386 respectively); se_sek: Swedish kronor per US dollar. The values are copied as the API prints them; an empty cell is a day the Portal marks as missing (NaN).",
+  "retrieved": "2026-12-15",
+  "license": "Source: BIS (Bank for International Settlements), BIS Data Portal. The Data Portal's terms (https://data.bis.org/help/legal, row bisdata_terms of floating_facts): the use of the statistics is unrestricted, provided that the BIS is cited as the source and that a translation is stated not to be an official BIS translation. The labels of the chapter's figure are the book's Chinese, not an official BIS translation.",
+  "used_in": [
+    60
+  ],
+  "fetch": "data/fetch/euro60.py",
+  "notes": "Chapter 60 uses the series in its text (the mark per pound, the lira, the franc and the peseta per mark on 31 July, 16 September and 31 December 1992, on 24 February and 31 December 1993; the lowest mark price of the pound) and in Figure euro_fx (the pound, the lira, the peseta, the franc and the krona against the mark, index 31 July 1992 = 100). A rate against the mark is the value of the mark (de_eur x 1.95583) over the value of the other currency, both in units per US dollar; the four euro series are first converted back with the fixed rates, which the ECB's page on the euro prints (rows conv_* of euro_facts). The six answers are listed under documents with their SHA-256; data/fetch/euro60.py rebuilds this file from them.",
+  "documents": {
+    "bisxrugb_60": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.GB.GBP.A?format=csv&labels=both&startPeriod=1992-01-01&endPeriod=1993-12-31",
+      "format": "txt",
+      "sha256": "5853aeffc677c55e26dcad3ad0b933385c3b5f7a07f38a28ffecccdb622ddb7b",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.GB.GBP.A (the United Kingdom, pounds sterling per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1992 - 31 December 1993",
+      "retrieved": "2026-12-15"
+    },
+    "bisxrude_60": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.DE.EUR.A?format=csv&labels=both&startPeriod=1992-01-01&endPeriod=1993-12-31",
+      "format": "txt",
+      "sha256": "7ff8d917004d7e8d430e73fcd0df39c427b205b1733ff62b280166b93809e5d7",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.DE.EUR.A (Germany, euro per US dollar (the mark converted at 1.95583)), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1992 - 31 December 1993",
+      "retrieved": "2026-12-15"
+    },
+    "bisxruit_60": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.IT.EUR.A?format=csv&labels=both&startPeriod=1992-01-01&endPeriod=1993-12-31",
+      "format": "txt",
+      "sha256": "b421661c2b76f89f5e722823962064ce936fe971c0bf82ddc1cfe0fe0e11f07a",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.IT.EUR.A (Italy, euro per US dollar (the lira converted at 1936.27)), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1992 - 31 December 1993",
+      "retrieved": "2026-12-15"
+    },
+    "bisxrufr_60": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.FR.EUR.A?format=csv&labels=both&startPeriod=1992-01-01&endPeriod=1993-12-31",
+      "format": "txt",
+      "sha256": "ad1dd10e719d4cc5d7beefefe9974094888e8538144c8395aee70b99169dad09",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.FR.EUR.A (France, euro per US dollar (the franc converted at 6.55957)), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1992 - 31 December 1993",
+      "retrieved": "2026-12-15"
+    },
+    "bisxrues_60": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.ES.EUR.A?format=csv&labels=both&startPeriod=1992-01-01&endPeriod=1993-12-31",
+      "format": "txt",
+      "sha256": "ee56040a860006a9154834d8a54155f6e3127cc34fc9a18c109727cbfb073bcf",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.ES.EUR.A (Spain, euro per US dollar (the peseta converted at 166.386)), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1992 - 31 December 1993",
+      "retrieved": "2026-12-15"
+    },
+    "bisxruse_60": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.SE.SEK.A?format=csv&labels=both&startPeriod=1992-01-01&endPeriod=1993-12-31",
+      "format": "txt",
+      "sha256": "4245740fe6221cc4f088c2c8cc314c994bbbd65f86bd4afc1b0a5ded09977353",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.SE.SEK.A (Sweden, Swedish kronor per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1992 - 31 December 1993",
+      "retrieved": "2026-12-15"
+    }
+  }
+}
