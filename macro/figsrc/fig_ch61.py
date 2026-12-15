@@ -171,16 +171,18 @@ def em_fx():
         else:
             a2.plot([ratio], [fall], ls="none", marker="o", ms=4.8, color=ACCENT, mec="white", mew=0.5, zorder=6)
     place = {"kr": (0.15, -3.0, "left", "top"), "id": (0.15, 0, "left", "center"), "th": (-0.12, 3.0, "right", "bottom"),
-             "my": (-0.5, 3.5, "left", "bottom"), "ph": (0.0, -3.5, "center", "top"), "mx": (0.1, 4.0, "right", "bottom")}
+             "my": (-0.55, 21.0, "left", "bottom"), "ph": (0.0, -3.5, "center", "top"), "mx": (0.1, 4.0, "right", "bottom")}
     for c, ratio, fall in pts:
         dx, dy, ha, va = place[c]
         _text(a2, ratio + dx, fall + dy, NAMES[c], AMBER if c == "mx" else ACCENT, ha=ha, va=va, size=7.6)
+        if c == "my":      # the label sits above, clear of Thailand's dot; a leader line joins it to its dot
+            a2.plot([ratio - 0.02, ratio - 0.17], [fall + 2.0, fall + dy - 0.8], color=ACCENT, lw=0.6, zorder=5)
     _text(a2, 1.08, 8, T("1 倍", "1×"), MUTED, weight="normal", size=7.6)
     a2.set_xlim(0, 5.6)
     a2.set_ylim(0, 95)
     a2.set_xlabel(T("短期外债 ÷ 储备", "short-term debt ÷ reserves"))
     a2.set_ylabel(T("一年内最大跌幅，%", "largest fall in a year, %"))
-    _title(a2, T("(b) 外债超过储备的跌得更深", "(b) Above one, deeper falls"))
+    _title(a2, T("(b) 短期外债多于储备的跌得深", "(b) Above one, deeper falls"))
     over = [f for _, r, f in pts if r > 1]
     under = [f for _, r, f in pts if r < 1]
     assert len(over) == 4 and len(under) == 2 and min(over) > max(under)

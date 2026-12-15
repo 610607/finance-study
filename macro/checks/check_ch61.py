@@ -662,14 +662,14 @@ def actual(i: float, f: float = KF) -> float:
     return min(IMAX, max(0.0, financed(i, f)))
 
 
-def kr_equilibria(f: float = KF) -> list[float]:
+def kr_equilibria(f: float = KF, lam_: float = KLAM) -> list[float]:
     """The fixed points of actual(): the corners and the crossing of financed() with the 45° line (brentq)."""
     out = []
-    if financed(0.0, f) <= 0:
+    if financed(0.0, f, lam_) <= 0:
         out.append(0.0)
-    if financed(IMAX, f) >= IMAX:
+    if financed(IMAX, f, lam_) >= IMAX:
         out.append(IMAX)
-    g = lambda i: financed(i, f) - i                                    # noqa: E731
+    g = lambda i: financed(i, f, lam_) - i                              # noqa: E731
     if g(0.0) * g(IMAX) < 0:
         out.append(brentq(g, 0.0, IMAX, xtol=1e-13))
     return sorted(out)
@@ -684,6 +684,12 @@ def eq13() -> float:
 def lam_star() -> float:
     """The leverage at which the slope of eq. (10) reaches one (brentq)."""
     return brentq(lambda l_: slope(KF, l_) - 1, 0.0, 10.0, xtol=1e-13)
+
+
+@lru_cache(maxsize=None)
+def lam_high() -> float:
+    """The leverage at which the entrepreneurs of H can just finance IMAX (brentq): below it H is no equilibrium."""
+    return brentq(lambda l_: financed(IMAX, KF, l_) - IMAX, 0.0, 10.0, xtol=1e-13)
 
 
 def third_generation() -> None:
@@ -775,7 +781,7 @@ def opening(F, Y, Q):
     has("b98_swing", "second half of 1997", "outflows of about the same size")
     said("泰国欠外国银行的短期债务（下文简称短期外债）是储备的 1.5 倍", t[2])
     said("1994 年底的墨西哥，这个比率是 5.2", 1994, F["rs_t5_mx"][2])
-    said("\\chref{ch:euro}讲过，1992 年欧洲的汇率危机里", 1992)
+    said("\\chref{ch:euro}讲过，在 Obstfeld 解释 1992 年欧洲汇率危机的模型里", 1992)
     say("问题由此而来：" + GUIDE)
 
 
@@ -858,6 +864,14 @@ def krugman_text(F, Y, Q):
     said("逼着泰国从 1996 年约占 GDP 10\\% 的经常账户逆差，转为 1998 年 8\\% 的盈余", t[1], t[0], t[3], t[2])
     said("这可能是 1920 年代那场转移问题之争", F["kr_transfer"][0])
     said("投资至多是财富的$1+\\lambda$倍", 1)
+    # eq. (3) from the market for the domestic good, and the slope (10) as (1 + λ) times dW/dI (the book's derivation)
+    said("工人的收入是产出的$1-\\alpha$", 1)
+    said("本国产品的供求相等就是$Y=(1-\\mu)I+(1-\\mu)(1-\\alpha)Y+qX$", 1, 1, 1)
+    said("投资每多 1，$q$就低$(1-\\mu)/X$，财富就多$(1-\\mu)F/X$（本书的推导）", 1, 1, 1)
+    for i in (0.0, 10.0, 40.0):
+        assert abs(KY - ((1 - KMU) * i + (1 - KMU) * (1 - KALPHA) * KY + q_of(i) * KX)) < 1e-9
+        assert abs(q_of(i) - q_of(i + 1) - (1 - KMU) / KX) < 1e-9
+        assert abs(wealth(i + 1) - wealth(i) - (1 - KMU) * KF / KX) < 1e-9
     said("这个斜率小于 1 时", F["kr_less1"][0])
     has("kr_less1", "is less than 1")
     said("斜率大于 1 时可能有多重均衡", 1)
@@ -882,9 +896,20 @@ def example_third(F):
     assert wealth(0.0) < 0 < wealth(IMAX)
     said("（4）若$F$只有 10 呢？", 10.0)
     said("斜率是 0.70，$I_f(0)=62$已超过 40，只剩 H", slope(10.0), 0, financed(0.0, 10.0), IMAX)
-    # the self-check: the leverage at which a crisis becomes possible
+    # the self-check: the leverage at which a crisis becomes possible. Two conditions: the slope above one, and H
+    # financeable, (1 + λ)W(IMAX) ≥ IMAX; with W(0) < 0 the second is the tighter (λ ≥ 5/3)
     said("斜率$(1+\\lambda)(1-\\mu)F/X$要大于 1，即$1+\\lambda>30/17.5$，$\\lambda>0.71$", 1, 1, 1, 1, KX,
          (1 - KMU) * KF, lam_star())
+    say("两个条件都要满足。斜率")
+    said("H 里企业家的财富是 15，还要借得到 40，即$(1+\\lambda)\\times 15\\ge 40$，$\\lambda\\ge 5/3\\approx 1.67$",
+         wealth(IMAX), IMAX, 1, wealth(IMAX), IMAX, 5, 3, lam_high())
+    assert abs(lam_high() - 5 / 3) < 1e-9 and lam_high() > lam_star() and wealth(0.0) < 0
+    said("所以$\\lambda$至少要约 1.67；$\\lambda$在 0.71 与 1.67 之间时，H 借不到 40，只剩 L（本书的计算）", lam_high(),
+         lam_star(), lam_high(), IMAX)
+    for l_ in (lam_star() + 0.01, 1.0, 1.5, lam_high() - 0.01):
+        assert slope(KF, l_) > 1 and kr_equilibria(KF, l_) == [0.0], l_       # only L
+    for l_ in (lam_high() + 0.01, 2.0, 3.0):
+        assert len(kr_equilibria(KF, l_)) == 3, l_                            # L, the middle one and H
 
 
 def mexico(F, Y, Q):
@@ -995,7 +1020,8 @@ def korea(F, Y, Q):
 def russia(F, Y, Q):
     said("\\chref{ch:intro}讲过，1998 年俄罗斯宣布不再偿付本国的卢布国债", 1998)
     assert F["co_six"] == [6]
-    said("经过六年的改革，1997 年看起来像是走向经济稳定的转折点", F["co_turning"][0])
+    say("经过六年的改革（\\chref{ch:transition}），1997 年")
+    said("1997 年看起来像是走向经济稳定的转折点", F["co_turning"][0])
     i = F["co_inflation"]
     said("通胀从 1995 年的 131\\% 降到 1996 年的 22\\%、1997 年的 11\\%", i[1], i[0], i[3], i[2], i[5], i[4])
     said("卢布被限制在 1 美元合 5 到 6 卢布的窄带里", 1, *F["co_band"])
@@ -1009,7 +1035,8 @@ def russia(F, Y, Q):
     said("到 1997 年底，短期国债（GKO）市场约 30\\% 由非居民持有", 1997, F["co_gko30"][0])
     has("co_gko30", "By late 1997")
     b = F["co_banks17"]
-    said("俄罗斯银行的外国负债从 1994 年占资产的 7\\% 升到 1997 年的 17\\%", b[1], b[0], b[3], b[2])
+    said("俄罗斯各家银行的外国负债从 1994 年占资产的 7\\% 升到 1997 年的 17\\%", b[1], b[0], b[3], b[2])
+    has("co_banks17", "Russian banks began borrowing")
     w = F["co_wages"]
     said("实际工资平均不到 1991 年的一半，只有约 40\\% 的劳动者", w[0], w[1])
     n = F["co_nov97"]
@@ -1046,11 +1073,14 @@ def russia(F, Y, Q):
     said("从 1 月到 8 月，股市跌掉了四分之三以上", 1, 8)
     assert F["co_stock75"] == [75]
     has("co_stock75", "From January to August")
-    said("8 月 17 日，政府让卢布贬值，对国内债务违约，宣布外国债权人的款项暂停支付 90 天", 8, F["co_aug17"][0],
+    said("8 月 17 日，政府让卢布贬值，对国内债务违约，宣布商业银行对外国债权人的支付暂停 90 天", 8, F["co_aug17"][0],
          F["co_halt"][0])
+    has("co_halt", "moratorium on payment by commercial banks to foreign creditors")
     said("按国际清算银行的大事记，俄罗斯 9 月 1 日停止支撑卢布", 9, F["b99_c_sep1"][0])
-    r0, r1, r2 = rate("ru", "1998-08-14"), rate("ru", "1998-09-09"), rate("ru", "1998-12-31")
-    said("按日平均，1 美元 8 月 14 日合 6.3 卢布，9 月 9 日合 15.8 卢布", 1, 8, 14, r0, 9, 9, r1)
+    r0, r1, r2 = rate("ru", "1998-08-14"), rate("ru", "1998-09-08"), rate("ru", "1998-12-31")
+    sep = series("ru")["1998-09-01":"1998-09-30"]
+    assert sep.idxmax() == pd.Timestamp("1998-09-08")   # the weakest day of September
+    said("按日平均，1 美元 8 月 14 日合 6.3 卢布，9 月 8 日最弱，合 20.8 卢布", 1, 8, 14, r0, 9, 8, r1)
     said("到年底是 20.7 卢布", r2)
     assert series("ru")["1998"].index.max() == pd.Timestamp("1998-12-31")
     said("全年的实际产出下降 4.9\\%", F["co_output"][0])
@@ -1112,12 +1142,17 @@ def hongkong(F, Y, Q):
     has("b99_hk_15bn", "in August")
     s = F["hk_seven"]
     assert s[0] == 7
-    said("1998 年 9 月 7 日，金管局推出七项技术措施，包括按 7.80 港元兑 1 美元的兑换保证与贴现窗", F["hk_seven2"][0], 9,
-         s[1], F["hk_cu"][1], F["hk_cu"][0])
+    said("1998 年 9 月 7 日，金管局推出七项技术措施，其中有兑换保证与贴现窗", F["hk_seven2"][0], 9, s[1])
     has("hk_seven", "(7 Sept)")
     has("hk_seven2", "September 1998")
     said("国际清算银行 1999 年说，香港与阿根廷 1998 年都守住了货币局", 1999, 1998)
     has("b99_boards", "last year")
+    # the conditions of a currency board (the guide's last goal): the BIS on Hong Kong, and on Argentina
+    said("阿根廷 2002 年没有守住，缺的是能向下调整的工资，负债又多以美元计价（本书的概括）", 2002)
+    has("b98_hk_test", "strict policy commitment and a robust financial system")
+    has("b99_uncomfortable", "uncomfortably high interest rates simply had to be accepted")
+    has("b02_rigid", "a rather rigid labour market")
+    has("b02_mismatch", "large domestic liabilities denominated in US dollars")
 
 
 def sin(F, Y, Q):
@@ -1155,8 +1190,20 @@ def debate(F, Y, Q):
     t = F["co_twice"]
     said("俄罗斯 1998 年 5 月两次加息，利率从 30\\% 提到 150\\%，8 月仍然违约", t[2], 5, t[0], t[1], 8)
     has("co_twice", "occurred in May 1998")
-    said("按他的式 (13)，\\exref{ex:em-third}的参数下这个斜率是 1.45，仍大于 1", 13, eq13(), 1)
+    said("按他的式 (13)，守住实际汇率、让产出调整时，\\exref{ex:em-third}的参数下$dI_f/dI$是 1.45，仍大于 1", 13, eq13(), 1)
     assert eq13() > 1
+    # each side's reply in the first debate: the fundamentals side has the regression of Sachs and others
+    v = F["stv_seventy"]
+    assert v == [3, 70]
+    say("三个基本面变量也解释了危机指数差异的将近七成")
+    has("stv_seventy", "predict almost 70 percent of the variation in the crisis index")
+    has("kr_allforms", "all forms of investment", "not protected by any form of implicit guarantee")
+    # and in the second: Indonesia let go; Mexico and Thailand held first; the BIS on waiting; Australia
+    has("b98_insolvent", "much of the affected corporate sector technically insolvent")
+    said("国际清算银行 1995 年就认为，等到储备低到市场逼着调整，回旋的余地已经很小", 1995)
+    has("b95_waiting", "Waiting until reserves have fallen so low that the market forces adjustment")
+    has("eh_aus_nosin", "Australia does not suffer from original sin")
+    say("可 Eichengreen 与 Hausmann 说，澳大利亚没有原罪，有原罪的国家未必学得来")
 
 
 def sources_box(F, Y, Q):
@@ -1170,6 +1217,10 @@ def sources_box(F, Y, Q):
     said("它 1999 年的年报文字层把百分号印成“0/0”", 1999, 0, 0)
     said("其中的图表到 2015 年", 2015)
     assert "charts run to 2015" in version("hkl_61")
+    # the slides give the weak-side undertaking's rate without a date (the text dates only the seven measures)
+    said("演示文稿把弱方兑换保证写作 1 美元合 7.80 港元", F["hk_cu"][0], F["hk_cu"][1])
+    has("hk_cu", "US$1 = HK$ 7.80")
+    say("没有说这个汇率从什么时候开始")
     said("泰国 1996 年的经常账户逆差，国际清算银行说是 GDP 的 8\\%\\cite{bis1998}，克鲁格曼说约 10\\%", 1996,
          F["b98_slump"][1], F["kr_thailand"][0])
     said("韩元浮动的日子，国际清算银行 1998 年的大事记是 12 月 16 日\\cite{bis1998}，1999 年的大事记是 12 月 6 日", 1998, 12,
@@ -1220,7 +1271,7 @@ def selfcheck(F, Y, Q):
     said("澳大利亚约 44\\% 的外债以本币计价，20\\% 的贬值只让外债的澳元价值多约 14\\%，央行还能降息", F["eh_aus_44"][0],
          F["eh_aus_20"][0], a["aud"])
     has("eh_aus_ease", "easing instead")
-    said("比索跌去七成以上，每 1 美元负债折成比索多 2.3 倍以上", 1, argentina_debt(F["b02_plunged"][0] / 100))
+    said("比索跌去七成以上，每 1 美元负债按市场汇率折成比索多 2.3 倍以上", 1, argentina_debt(F["b02_plunged"][0] / 100))
     assert F["b02_plunged"] == [70]
 
 
@@ -1247,6 +1298,8 @@ def captions(F, Y, Q):
          " 1998 年 8 月 14 日，阿根廷比索从 2001 年 12 月 28 日；港元（虚线，方块）从 1997 年 7 月 1 日起算",
          *parts[0:3], *parts[3:6], *parts[7:9], *parts[10:12], *parts[12:15], *parts[15:18], *parts[18:21])
     assert parts[6] == parts[9] == 1997
+    g0, g1 = AR_GAP
+    said("阿根廷比索 2002 年 1 月 10 日到 2 月 11 日没有数据，这一段画成直线", g0.year, g0.month, g0.day, g1.month, g1.day)
     said("亚洲五国按 1997 年年中的比率与 6 月 30 日以后的一年，墨西哥按 1994 年底的比率与 12 月 19 日以后的一年", 1997, 6, 30,
          1994, 12, 19)
 
@@ -1282,7 +1335,7 @@ def compare_cells(F) -> None:
          F["b02_plunged"][0])
     has("b02_plunged", "more than 70 % against the dollar")
     a = australia(F["eh_aus_44"][0] / 100, F["eh_aus_20"][0] / 100)
-    said("\\cmprow{1 美元负债折成本币}{多 25\\%（本书的计算）}{多 2.3 倍以上（本书的计算）}", 1, a["foreign"],
+    said("\\cmprow{1 美元负债按市场汇率折成本币}{多 25\\%（本书的计算）}{多 2.3 倍以上（本书的计算）}", 1, a["foreign"],
          argentina_debt(F["b02_plunged"][0] / 100))
     i = F["b02_inflation"]
     said("{低于 2\\%\\cite{eichengreen1999}}{三年通缩以后，2002 年预计超过 50\\%\\cite{bis2002}}", F["eh_aus_infl"][0], i[1],
@@ -1303,8 +1356,19 @@ STARTS = {"mx": "1994-12-19", "th": "1997-07-01", "id": "1997-08-13", "kr": "199
           "ar": "2001-12-28", "hk": "1997-07-01"}
 
 
+# the Argentine peso has no rate in the BIS series from 10 January to 11 February 2002 (the line is drawn straight)
+AR_GAP = (pd.Timestamp("2002-01-10"), pd.Timestamp("2002-02-11"))
+
+
 def figures_data() -> None:
     """What the figures and their captions assert of their data."""
+    raw = fx()[CUR["ar"]]
+    gap = raw[(raw.index >= AR_GAP[0]) & (raw.index <= AR_GAP[1])]
+    assert len(gap) > 0 and gap.isna().all()
+    before, after = raw[raw.index < AR_GAP[0]].dropna(), raw[raw.index > AR_GAP[1]].dropna()
+    assert before.index.max() == pd.Timestamp("2002-01-09") and after.index.min() == pd.Timestamp("2002-02-12")
+    a0 = pd.Timestamp(STARTS["ar"])
+    assert raw[(raw.index >= a0) & (raw.index <= a0 + pd.DateOffset(years=1))].drop(gap.index).notna().all()
     for c, d_ in STARTS.items():
         s = series(c)
         assert pd.Timestamp(d_) in s.index, (c, d_)
@@ -1358,8 +1422,9 @@ def ratio_panels() -> list[tuple[str, float, float]]:
 # the life dates other chapters give (checked there against their records): words, chapter
 OTHER_LIVES = [("Paul Krugman，1953 年生", "ch51_latamdebt"), ("Jeffrey D. Sachs，1954 年生", "ch51_latamdebt")]
 # what other chapters tell: (words of this chapter, chapter where it is told, words there)
-EVENTS = [("\\chref{ch:euro}讲过，1992 年欧洲的汇率危机里，储备流失并不是迫使当局贬值的原因", "ch60_euro",
-           "可储备流失并不是触发危机、迫使当局贬值的原因"),
+EVENTS = [("\\chref{ch:euro}讲过，在 Obstfeld 解释 1992 年欧洲汇率危机的模型里，储备流失并不是迫使当局贬值的原因",
+           "ch60_euro", "Obstfeld 说，经济学家还说不出哪一个均衡会出现"),
+          ("储备流失并不是迫使当局贬值的原因", "ch60_euro", "可储备流失并不是触发危机、迫使当局贬值的原因"),
           ("\\chref{ch:latamdebt}讲过布雷迪计划", "ch51_latamdebt", "\\section{债务积压与布雷迪计划}"),
           ("\\chref{ch:eastasia}讲过这份报告，研究组也说过，经济体与全球资本市场越连越紧", "ch42_eastasia",
            "发展中经济体与全球资本市场越连越紧"),
@@ -1580,8 +1645,8 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 61")
 
 
-MARKERS = {"本书的解读": 7, "本书的计算": 27, "本书的推导": 5,
-           "本书的概括": 11, "本书的设定": 2, "本书的核对": 2, "本书的对照": 1}
+MARKERS = {"本书的解读": 8, "本书的计算": 28, "本书的推导": 7,
+           "本书的概括": 12, "本书的设定": 2, "本书的核对": 2, "本书的对照": 1}
 
 
 def counts() -> None:
