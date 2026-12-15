@@ -1,8 +1,10 @@
 """Figures for Chapter 56 (内生增长).
 
 Style as in fig_ch55.py (docs/STYLE.md §7): bold "(a) …" titles that state the point, direct labels in the colour of
-their series, no legends. The second series of a panel is AMBER, dashed (4, 2), with squares: Romer's planner in
-endo_romer, the fully endogenous case in endo_jones and research productivity in endo_ideas.
+their series, no legends. Growth rates and the level of knowledge are real activity, so the first series of
+endo_romer and endo_jones is OUTPUT (the colour semantics of style.py), as are the TFP bars of endo_ideas; the
+effective researchers of endo_ideas stay INK. The second series of a panel is AMBER, dashed (4, 2), with squares:
+Romer's planner in endo_romer, the fully endogenous case in endo_jones and research productivity in endo_ideas.
 All numbers come from checks/check_ch56.py: Romer's (13) and (14) (romer_curve()), Jones's growth rate of knowledge
 after the share of researchers doubles, integrated with SciPy's solve_ivp (jones_path()), and the book's measures of
 research on the BEA's and Fernald's data (ideas_annual(), ideas_decades()).
@@ -63,25 +65,25 @@ def endo_romer():
     fig.subplots_adjust(left=0.09, right=0.97, top=0.88, bottom=0.15)
     _grid(ax)
     x = c["xiH"].to_numpy()
-    ax.plot(x, 100 * c["g"], color=INK, lw=1.9, zorder=4)
+    ax.plot(x, 100 * c["g"], color=OUTPUT, lw=1.9, zorder=4)
     ax.plot(x, 100 * c["sp"], lw=1.9, zorder=4, **{k: v for k, v in SECOND.items() if k != "marker"})
     pts = (C.R_XIH, 2 * C.R_XIH)
     for xx, word, side in zip(pts, (T("例子", "example"), T("一体化以后", "integrated")), (1, -1)):
         ax.axvline(xx, color=MUTED, lw=0.8, dashes=(1, 2), zorder=2)
         _text(ax, xx + side * 0.003, 21.0, word, MUTED, ha="left" if side > 0 else "right", weight="normal", size=7.6)
         g, sp = C.romer_g(xx), C.romer_sp(xx)
-        ax.plot([xx], [100 * g], color=INK, marker="o", ms=4.6, mec="white", mew=0.5, ls="none", zorder=6)
+        ax.plot([xx], [100 * g], color=OUTPUT, marker="o", ms=4.6, mec="white", mew=0.5, ls="none", zorder=6)
         ax.plot([xx], [100 * sp], color=AMBER, marker="s", ms=4.4, mec="white", mew=0.5, ls="none", zorder=6)
-        _text(ax, xx - 0.004, 100 * g + 0.5, _pct(g), INK, ha="right", va="bottom", size=7.6)
+        _text(ax, xx - 0.004, 100 * g + 0.5, _pct(g), OUTPUT, ha="right", va="bottom", size=7.6)
         _text(ax, xx - 0.004, 100 * sp + 0.6, _pct(sp), AMBER, ha="right", va="bottom", size=7.6)
-    _text(ax, 0.205, 100 * C.romer_g(0.205) - 1.6, T("均衡，式 (13)", "equilibrium, (13)"), INK, va="top")
+    _text(ax, 0.205, 100 * C.romer_g(0.205) - 1.6, T("均衡，式 (13)", "equilibrium, (13)"), OUTPUT, va="top")
     _text(ax, 0.160, 100 * C.romer_sp(0.160) + 1.2, T("计划者，式 (14)", "planner, (14)"), AMBER, ha="right",
           va="bottom")
     lr = C.Lam() * C.R_RHO
-    ax.plot([lr], [0], color=INK, marker="o", ms=4.0, mec="white", mew=0.5, ls="none", zorder=6, clip_on=False)
+    ax.plot([lr], [0], color=OUTPUT, marker="o", ms=4.0, mec="white", mew=0.5, ls="none", zorder=6, clip_on=False)
     note = ax.annotate(T("均衡从这里开始增长", "equilibrium growth starts here"), xy=(lr, 0.15), xytext=(0.135, 0.8),
-                       fontsize=7.6, color=INK, ha="left", va="center",
-                       arrowprops=dict(arrowstyle="-", color=INK, lw=0.7, shrinkA=1, shrinkB=2), zorder=8)
+                       fontsize=7.6, color=OUTPUT, ha="left", va="center",
+                       arrowprops=dict(arrowstyle="-", color=OUTPUT, lw=0.7, shrinkA=1, shrinkB=2), zorder=8)
     halo(note, 2.0)
     ax.set_xlim(0, 0.25)
     ax.set_ylim(0, 23)
@@ -109,16 +111,16 @@ def endo_jones():
 
     _grid(a1)
     a1.plot(np.r_[-30, 0], [100 * g] * 2, color=MUTED, lw=1.4, zorder=3)
-    a1.plot(t, 100 * semi(t)[0], color=INK, lw=1.9, marker="o", ms=3.4, mec="white", mew=0.4, markevery=every,
+    a1.plot(t, 100 * semi(t)[0], color=OUTPUT, lw=1.9, marker="o", ms=3.4, mec="white", mew=0.4, markevery=every,
             zorder=4)
     a1.plot(t, 100 * full(t)[0], lw=1.9, ms=3.4, mec="white", mew=0.4, markevery=every, zorder=4, **SECOND)
     a1.axhline(100 * g, color=MUTED, lw=0.8, dashes=(1, 2), zorder=2)
-    _text(a1, 150, 100 * semi(150)[0] + 0.12, T("半内生", "semi-endogenous"), INK, va="bottom")
+    _text(a1, 150, 100 * semi(150)[0] + 0.12, T("半内生", "semi-endogenous"), OUTPUT, va="bottom")
     _text(a1, 150, 100 * full(150)[0] - 0.12, T("完全内生", "fully endogenous"), AMBER, va="top")
     hl = C.jones_halflife()
-    a1.plot([hl], [100 * semi(hl)[0]], color=INK, marker="o", ms=4.6, mec="white", mew=0.5, zorder=6)
-    _text(a1, hl + 8, 100 * semi(hl)[0] + 0.05, T(f"{hl:.1f} 年后\n高出的一半", f"half the excess\nafter {hl:.1f} years"),
-          INK, weight="normal", size=7.6, va="bottom")
+    a1.plot([hl], [100 * semi(hl)[0]], color=OUTPUT, marker="o", ms=4.6, mec="white", mew=0.5, zorder=6)
+    _text(a1, hl + 8, 100 * semi(hl)[0] + 0.05, T(f"{hl:.1f} 年后\n高出的部分减半", f"half the excess\ngone after {hl:.1f} years"),
+          OUTPUT, weight="normal", size=7.6, va="bottom")
     _text(a1, 300, 100 * g - 0.12, T("原来的 2%", "old rate 2%"), MUTED, ha="right", va="top", weight="normal",
           size=7.6)
     a1.set_xlim(-30, T_END)
@@ -130,7 +132,7 @@ def endo_jones():
     _grid(a2)
     lv_semi = np.exp(semi(t)[1])
     lv_full = np.exp(full(t)[1])
-    a2.plot(t, lv_semi, color=INK, lw=1.9, marker="o", ms=3.4, mec="white", mew=0.4, markevery=every, zorder=4)
+    a2.plot(t, lv_semi, color=OUTPUT, lw=1.9, marker="o", ms=3.4, mec="white", mew=0.4, markevery=every, zorder=4)
     a2.plot(t, lv_full, lw=1.9, ms=3.4, mec="white", mew=0.4, markevery=every, zorder=4, **SECOND)
     limit = 2 ** (C.J_LAMBDA / (1 - C.J_PHI))
     a2.axhline(limit, color=MUTED, lw=0.8, dashes=(1, 2), zorder=2)
@@ -140,7 +142,7 @@ def endo_jones():
     a2.set_yticks([1, 4, 10, 100])
     a2.set_yticklabels(["1", "4", "10", "100"])
     a2.minorticks_off()
-    _text(a2, 160, limit * 1.25, T(f"半内生趋于 {limit:.0f} 倍", f"semi-endogenous: toward {limit:.0f}×"), INK,
+    _text(a2, 160, limit * 1.25, T(f"半内生趋于 {limit:.0f} 倍", f"semi-endogenous: toward {limit:.0f}×"), OUTPUT,
           va="bottom")
     _text(a2, 190, 85, T("完全内生\n没有上限", "fully endogenous:\nno limit"), AMBER, ha="right")
     a2.set_xlabel(T("年", "years"))

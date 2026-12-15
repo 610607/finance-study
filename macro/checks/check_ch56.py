@@ -66,7 +66,7 @@ SNAP, BEA, TFP = "endogenous_facts", "endogenous_bea", "endogenous_tfp"
 REUSED = {"ratex_facts": ("data/fetch/ratex48.py", ("loc_lucas_b", "loc_lucas_d", "loc_solow_b", "loc_solow_d")),
           "eastasia_facts": ("data/fetch/eastasia42.py",
                              ("y2_t8_6970", "y2_t8_8889", "y2_return", "y2_lowest", "y2_hk_return", "y2_barro_dr",
-                              "y2_kr_barking", "y2_masked", "y2_ahead", "y2_foreign", "y2_kr_couldbe",
+                              "y2_kr_barking", "y2_masked", "y2_victim", "y2_ahead", "y2_foreign", "y2_kr_couldbe",
                               "y2_kr_noevidence", "hs_exceed", "hs_reason")),
           "solow_facts": ("data/fetch/solow40.py", ("bs_alpha", "bs_alpha1")),
           "rbc_facts": ("data/fetch/rbc53.py", ("bea_pd", "sff_policy")),
@@ -181,6 +181,8 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'r90_ten': [('is |10', 'num'), ('worked |100', 'num')],
     'r90_1950s': [('the |1950', 'num')],
     'r90_premises': [('on |three', 'card')],
+    'pr18_nordhaus_b': [('born |1941', 'num')],
+    'pr25_mokyr_b': [('born |1946', 'num')],
     'r90_lucas': [('(|1988', 'num')],
     'r90_engineer': [('working |100', 'num')],
     'r90_noL': [('(|11', 'num')],
@@ -264,7 +266,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 67
+N_QUOTED = 69
 # printed page = PDF page + offset (Romer's pages are S + that number); Aghion's slides are cited by PDF page
 OFFSETS = {"romer1990_56": 70, "romer1990img_56": 70, "nb18_56": -2, "nb25_56": -2, "nb25img_56": -2,
            "ah1992_56": 321, "jones1995_56": 757, "jones1995q_56": 493, "jones2019_56": 858,
@@ -690,7 +692,7 @@ AH_9 = "1+g\\equiv\\frac{Y_{t+1}}{Y_t}=\\frac{Q_{t+1}}{Q_t}=(1-z)\\cdot1+z\\gamm
 AH_10 = "z=\\frac{\\gamma\\beta\\psi(1-\\alpha)L-1+\\beta}{\\gamma-1+\\beta} .\\label{eq:endogenous-ah}"
 AH_14 = "z^{SP}=\\frac{(\\gamma-1)\\beta\\psi(1-\\alpha)\\alpha^{-1/(1-\\alpha)}L-1+\\beta}{\\gamma-1} ."
 JONES_7 = "\\frac{\\dot A}{A}=\\xi\\,\\frac{L_A^{\\lambda}}{A^{1-\\phi}} ."
-JONES_8 = "g_A=g_{Y/L}=g_{C/L}=g_{K/L}=g=\\frac{\\lambda n}{1-\\phi} .\\label{eq:endogenous-jones}"
+JONES_8 = "g_A=g_{Y/L}=g_{C/L}=g_{K/L}=g\\equiv\\frac{\\lambda n}{1-\\phi} .\\label{eq:endogenous-jones}"
 AAZ = "A_{t+1}-A_t=\\mu_n(\\gamma-1)A_t+\\mu_m(\\bar A_t-A_t) ."
 JONES_ODE = "$\\dot g_A=g_A[\\lambda n-(1-\\phi)g_A]$"
 JONES_CLOSED = "$g_A=0.02/(1-0.5e^{-0.01t})$"
@@ -699,7 +701,7 @@ JONES_CLOSED = "$g_A=0.02/(1-0.5e^{-0.01t})$"
 def models() -> None:
     t = tex_text()
     # the equations as the sources print them (the renamings are stated in the text)
-    for eq, rid, words in ((AK_EQS, "j19_eqs", "Y_t = AK_t (1) K̇_t = sY_t − δK_t, (2)"),
+    for eq, rid, *words in ((AK_EQS, "j19_eqs", "Y_t = AK_t (1) K̇_t = sY_t − δK_t, (2)"),
                            (AK_KEY, "j19_eq3", "g_Y ≡ Ẏ_t/Y_t = sA − δ. (3)"),
                            (ROMER_1, "r90_eq1", "Y(H_Y, L, x) = H_Y^α L^β ∫_0^∞ x(i)^(1-α-β) di. (1')"),
                            (ROMER_3, "r90_eq3", "Ȧ = δH_A A, (3)"),
@@ -712,11 +714,11 @@ def models() -> None:
                            (AH_9, "nb25_eq9", "(1 − z*)·1 + z*·γ = 1 + z*(γ − 1). (9)"),
                            (AH_10, "nb25_eq10", "z* = (γβψ(1 − α)L − 1 + β)/(γ − 1 + β). (10)"),
                            (AH_14, "nb25_eq14", "z*_SP = ((γ − 1)βψ(1 − α)α^(−1/(1−α)) L − 1 + β)/(γ − 1). (14)"),
-                           (JONES_7, "j95_eq7", "Ȧ/A = δ̄ L_A^λ / A^(1−φ) (7)"),
-                           (JONES_8, "j95_eq7", "g_A = g_y = g_c = g_k = g = λn/(1 − φ), (8)"),
+                           (JONES_7, "j95_eq7", "Ȧ/A = δ L_A^λ / A^(1−φ) (7)"),
+                           (JONES_8, "j95_eq7", "g_A = g_y = g_c = g_k = g ≡ λn/(1 − φ), (8)"),
                            (AAZ, "ag_eq", "A_{t+1} − A_t = μ_n(γ − 1)A_t + μ_m(Ā_t − A_t)")):
         assert eq in t, eq
-        has(rid, words)
+        has(rid, *words)
     has("r90_eq11", "Λ = α/((1 - α - β)(α + β)). (12)")
     has("nb25_profit", "π(q) = (1 − α)qL")
     has("nb25_fn29", "γψ(1−α)L > 1/β−1 and 1 > βψ(1−α)L")
@@ -727,10 +729,11 @@ def models() -> None:
     # the renamings are stated: ξ for Romer's and Jones's δ, g^SP for Romer's g*, Π for the profit, no stars
     say("本书把他的 $\\delta$ 记作 $\\xi$，$\\delta$ 留给折旧", "本书照录，只把 $\\delta$ 记作 $\\xi$",
         "本书把他的 $g^{*}$ 记作 $g^{SP}$，星号留给中性利率", "本书把利润记作 $\\Pi$，$\\pi$ 留给通胀",
-        "本书去掉了他们给稳态变量加的星号", "本书把他的 $\\bar\\delta$ 记作 $\\xi$", "本书把他的 $g_Y$ 记作 $g$",
+        "本书去掉了他们给稳态变量加的星号", "他的式 (7) 如下，本书把他的 $\\delta$ 记作 $\\xi$：",
+        "本书把他的 $g_Y$ 记作 $g$",
         "本书把他们的总增长率记作 $1+g$")
     notes = meta()["notes"]
-    assert "writes ξ for Romer's and Jones's research productivity δ and δ̄" in notes
+    assert "writes ξ for Romer's and Jones's research productivity δ" in notes
     assert "g^SP for Romer's g*" in notes and "r, z, g and z^SP" in notes
     # the AK model: the growth rate rises one for one with sA
     assert math.isclose(ak_growth(AK_S1) - ak_growth(AK_S0), AK_A * (AK_S1 - AK_S0))
@@ -745,7 +748,8 @@ def models() -> None:
         assert math.isclose(g, xiH - Lam() * r, abs_tol=1e-12)
         assert romer_sp(xiH) > g
     for a, b in ((0.35, 0.35), (0.2, 0.5), (0.6, 0.1), (0.1, 0.1)):
-        assert math.isclose(Lam(a, b), Theta(a, b) / (1 - a - b)) and Lam(a, b) > Theta(a, b)
+        markup = 1 / (1 - a - b)
+        assert math.isclose(Lam(a, b), Theta(a, b) * markup) and markup > 1 and Lam(a, b) > Theta(a, b)
     # doubling H more than doubles g (the 自测题 2 answer)
     assert romer_g(2 * R_XIH) > 2 * romer_g(R_XIH)
     # Aghion and Howitt: (10) solves (5), (9) and the Euler equation 1 + g = β(1 + r) on the balanced path
@@ -764,6 +768,7 @@ def models() -> None:
         f = alpha ** (-1 / (1 - alpha))
         assert math.isclose(f, G / alpha) and G >= math.exp(alpha) - 1e-12 >= 1 + alpha - 1e-12
         assert f >= G / (G - 1) - 1e-9 and (gamma - 1) * f > gamma
+        assert (gamma * beta * K - 1 + beta > 0) == (gamma * K > 1 / beta - 1)      # footnote 29, first condition
         if gamma * beta * K - 1 + beta > 0:
             assert z < ah_sp(gamma, beta, K, alpha)
             n_ok += 1
@@ -783,6 +788,47 @@ def models() -> None:
     assert np.allclose(full(ts)[0], 2 * FULL_G0, rtol=1e-12)
     print(f"ok the equations as printed; Romer's, Aghion and Howitt's and Jones's claims ({n_ok} draws with growth); "
           f"solve_ivp agrees with the closed form")
+
+
+def compare_cells() -> None:
+    """The direction words of the three compare boxes are the signs the models compute."""
+    word = {True: "上升", False: "下降"}
+    # box 1: a permanent rise of the investment rate; Solow (solve_ivp) and AK
+    tt, gr = solow_path()
+    up_first, back = gr[1] > SOLOW_G, abs(gr[-1] - SOLOW_G) < 1e-6
+    assert back
+    g0, g1 = ak_growth(AK_S0), ak_growth(AK_S1)
+    say(f"\\cmprow{{投资率永久提高 5 个百分点}}{{增长率先{word[bool(up_first)]}，再回到原来的水平（本书的计算）}}"
+        f"{{增长率永久{word[g1 > g0]} 1.5 个百分点（本书的计算）}}")
+    # AK: the growth rate does not depend on K, so poor and rich grow alike
+    assert ak_growth(AK_S0) == AK_S0 * AK_A - AK_DELTA
+    say("{否，增长率与资本的多少无关（本书的推导）}")
+    # box 2: more research input or more productive research; Romer's g rises with ξH, Aghion and Howitt's z with
+    # ψ(1 - α)L (K here), which rises with L and with ψ
+    h = 1e-6
+    romer_up = all(romer_g(x + h) > romer_g(x) for x in np.linspace(0.04, 0.4, 37))
+    e = AH_EX
+    ah_up = all(ah_z(e["gamma"], e["beta"], K + h) > ah_z(e["gamma"], e["beta"], K)
+                for K in np.linspace(0.01, 0.9 / e["beta"], 50))
+    say(f"\\cmprow{{研究投入或研究效率提高}}{{$\\xi H$ 增大，增长率{word[romer_up]}（本书的推导）}}"
+        f"{{$\\psi$ 或 $L$ 增大，创造性破坏率{word[ah_up]}（本书的推导）}}")
+    # box 2: equilibrium against the optimum; Romer's planner grows faster, and in this chapter's version of Aghion and
+    # Howitt z < z^SP (models() draws it)
+    less = romer_sp(R_XIH) > romer_g(R_XIH) and ah_sp(e["gamma"], e["beta"], e["K"], e["alpha"]) > ah_z(
+        e["gamma"], e["beta"], e["K"])
+    say(f"{{研究{'太少' if less else '太多'}\\cite{{romer1990}}}}", f"本章的版本里{'太少' if less else '太多'}（本书的推导）")
+    # box 3: the researchers double; with φ = 1 the rate doubles for good, with φ < 1 it rises and returns
+    full, _ = jones_path(phi=1.0, n=0.0, g0=FULL_G0)
+    sol, _ = jones_path()
+    assert math.isclose(full(300)[0], 2 * FULL_G0)
+    semi_up = sol(0)[0] > jones_g()
+    semi_back = 0 < sol(400)[0] - jones_g() < 0.05 * (sol(0)[0] - jones_g())       # back to λn/(1 - φ)
+    assert semi_back
+    say(f"{{长期增长率翻一番（本书的计算）}}{{增长率先{word[bool(semi_up)]}，再回到原来的水平（本书的计算）}}")
+    # box 3: the long-run rate is proportional to n with φ < 1
+    assert math.isclose(jones_g(n=2 * J_N), 2 * jones_g())
+    say("{长期增长率与它成正比\\cite{jones1995}}")
+    print("ok the direction words of the three compare boxes are the computed signs")
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -813,13 +859,19 @@ def opening(F, Y, Q):
     said("今天美国每工作一小时的产出，价值是 100 年前的 10 倍", F["r90_ten"][1], F["r90_ten"][0])
     has("r90_1950s", "almost all the change in output per hour worked to technological change")
     said("1950 年代的经济学家把每小时产出的变化几乎全部归于技术变化", F["r90_1950s"][0])
+    has("r90_hedge", "effective labor force", "effective stock of capital", "has surely been important as well")
+    say("后来的分析看重有效劳动力与有效资本存量的增加，他说技术变化肯定也很重要")
     has("r90_conclusions", "too little human capital is devoted to research", "having a large population is not sufficient")
     has("pr18_romer", "for integrating technological innovations into long-run macroeconomic analysis")
     has("pr18_nordhaus", "for integrating climate change into long-run macroeconomic analysis")
+    noted("pr18_nordhaus_b", "William D. Nordhaus")
+    said("同年获奖的诺德豪斯（William D. Nordhaus，1941 年生）", F["pr18_nordhaus_b"][0])
     said("2018 年 10 月 8 日，瑞典皇家科学院决定把当年的经济学奖授予罗默", F["pr18_date"][1],
          month("pr18_date", "October"), F["pr18_date"][0])
-    said("2025 年 10 月 13 日，科学院把奖授予 Mokyr", F["pr25_date"][1], month("pr25_date", "October"),
+    said("2025 年 10 月 13 日，科学院把奖授予莫基尔", F["pr25_date"][1], month("pr25_date", "October"),
          F["pr25_date"][0])
+    noted("pr25_mokyr_b", "Joel Mokyr")
+    said("莫基尔（Joel Mokyr，1946 年生）", F["pr25_mokyr_b"][0])
     noted("pr25_three", "Joel Mokyr, Philippe Aghion and Peter Howitt")
     noted("pr25_half", "Mokyr's half")
     noted("pr25_ah", "jointly to Aghion and Howitt")
@@ -835,7 +887,7 @@ def world(F, Y, Q):
     has("j19_sh", "more than 100 countries back to 1950")
     said("他们用国际比较项目为 100 多个国家构造了可比的数据，最早到 1950 年", F["j19_sh"][2], F["j19_sh"][3])
     noted("nb18_115", "Figure 1")
-    said("科学院的图 1 画出 115 个国家 1960 年相对美国的收入与 1960—1981 年的平均增长率", 1, F["nb18_115"][3],
+    said("科学院在图 1 里画出 115 个国家 1960 年相对美国的收入与 1960—1981 年的平均增长率", 1, F["nb18_115"][3],
          F["nb18_115"][0], F["nb18_115"][1], F["nb18_115"][2])
     said("Jones 2019 年为罗默获奖写过一篇评述", Y["cr_jones2019"])
     noted("j19_counts", "Microsoft Academic")
@@ -874,7 +926,9 @@ def ak(F, Y, Q):
     said("0.8 与 1 的差别看似不大，半衰期却一个是 27 年，一个是无穷", *F["bs_alpha1"])
     has("nb18_spill", "In his 1986 paper", "spillover effect of capital formation", "no explicit decisions")
     said("罗默 1986 年的论文用资本形成的溢出补救这个缺点", F["nb18_spill"][0])
-    noted("nb18_rebelo", "Rebelo (1991)")
+    noted("nb18_rebelo", "Rebelo (1991)", "capital goods produced without labour")
+    has("nb18_rebelo", "without technological change", "produced without decreasing returns")
+    said("科学院还介绍了 Rebelo（1991）的模型", Y["nb18_rebelo"])
     noted("nb18_lucas2", "Lucas (1988)")
     said("在卢卡斯（1988）里，人力资本持续而内生地积累", Y["cr_lucas1988"])
     said("Jones 把这条思路追溯到 Uzawa（1965）", F["j19_uzawa"][0])
@@ -887,12 +941,16 @@ def ak(F, Y, Q):
     said("投资率永久提高 5 个百分点", 100 * (AK_S1 - AK_S0))
     said("增长率永久上升 1.5 个百分点", 100 * (g1 - g0))
     say("增长率先上升，再回到原来的水平（本书的计算）")
+    said("索洛模型的资本份额取 1，就是 AK 模型", F["nb18_peter"][1])
     said("资本份额 0.8 与 1 看似差别不大，半衰期却从 27 年变成无穷", *F["bs_alpha1"])
 
 
 def romer(F, Y, Q):
     said("罗默 1990 年的论文不再把增长当作资本积累的副产品", Y["cr_romer1990"])
     assert F["r90_premises"][0] == 3
+    has("r90_first", "lies at the heart of economic growth")
+    has("r90_second", "intentional actions taken by people who respond to market incentives")
+    say("一是技术变化，即把原材料组合起来的指令的改进，是经济增长的核心", "二是技术变化在很大程度上来自人们响应市场激励的有意行动")
     said("科学院说，罗默在 1990 年的论文里提出，一个长期增长模型最好具备五条性质", F["nb18_five"][0])
     assert F["nb18_five"][1] == 5 and all(f"{k}. " in Q["nb18_props"] for k in range(1, 6))
     has("r90_engineer", "the same human capital", "years of forgone participation in the labor market")
@@ -908,7 +966,13 @@ def romer(F, Y, Q):
     said("社会计划者的增长率是他的式 (14)", 14)
     noted("r90_higher", "of Θ for Λ and of 1 - Θ for 1")
     formula("用 $\\Theta$ 代替 $\\Lambda$、用 $1-\\Theta$ 代替 1")
-    formula("$\\Lambda$ 是 $\\Theta$ 除以 $1-\\alpha-\\beta$")
+    has("r90_markup", "Λ from equation (12)", "this coefficient Θ times the markup", "1/(1 − α − β)")
+    has("r90_part", "part of the difference")
+    has("r90_external", "correcting for the external effects", "production of new ideas")
+    noted("r90_external", "1 - Θ")
+    formula("$\\Lambda$ 等于 $\\Theta$ 乘以垄断部门的加成 $1/(1-\\alpha-\\beta)$")
+    formula("加成大于 1，所以 $\\Lambda$ 总比 $\\Theta$ 大（本书的推导）")
+    formula("分母里的 1 换成 $1-\\Theta$")
     # ex:endogenous-romer
     L_, th, g = Lam(), Theta(), romer_g(R_XIH)
     sp = romer_sp(R_XIH)
@@ -937,12 +1001,16 @@ def romer(F, Y, Q):
 def creative(F, Y, Q):
     said("他们 1992 年在《计量经济学》第 60 卷第 2 期发表", F["ah_vol"][2], F["ah_vol"][0], F["ah_vol"][1])
     noted("ah_schumpeter", "Schumpeter (1942, p. 83)")
-    said("他们引 Schumpeter（1942）的话", F["nb25_schumpeter"][0])
+    said("他们引熊彼特（1942）的话", F["nb25_schumpeter"][0])
+    has("nb25_sustained", "can actually be sustained")
     said("本书按科学院 2025 年科学背景里的离散时间版本讲", F["pr25_date"][1])
     has("nb25_innov", "z = xψ/q", "ψ > 0")
     said("成功的概率是 $z=x\\psi/q$，$\\psi>0$ 衡量研发的生产率", F["nb25_innov"][0])
     said("一次创新把质量提高到 $\\gamma$ 倍，$\\gamma>1$", F["nb25_step"][0])
     has("nb25_profit", "p = 1, y = qL")
+    has("nb25_units", "α units of a final output good into one unit of output")
+    has("nb25_alpha", "α ∈ (0, 1)")
+    formula("在位者每生产一单位产品要用掉 $\\alpha$ 单位最终品，$0<\\alpha<1$")
     formula("价格是 1，产量是 $qL$，利润是 $\\Pi(q)=(1-\\alpha)qL$")
     said("在位者的价值是他们的式 (4)", 4)
     said("自由进入给出式 (5)", 5)
@@ -958,6 +1026,7 @@ def creative(F, Y, Q):
     has("nb25_three", "partially go in opposing directions")
     said("科学院说，式 (10) 与式 (14) 之间有三处差别", F["nb25_three"][1], F["nb25_three"][2])
     has("nb25_stealing", "premultiplied by γ − 1", "just γ")
+    has("nb25_private", "only internalize the effect as long as they stay in business", "uncertain")
     said("第一处是分子的 $\\gamma$ 在计划者那里换成了 $\\gamma-1$", F["nb25_stealing"][0])
     noted("nb25_diff2", "the additive β in the denominator of (10)")
     said("第二处是式 (10) 分母里多出的 $\\beta$", 10)
@@ -970,6 +1039,7 @@ def creative(F, Y, Q):
     formula("$G/(G-1)$ 随 $G$ 递减，$\\gamma>G$ 时 $f>\\gamma/(\\gamma-1)$，即 $(\\gamma-1)f>\\gamma$")
     said("所以式 (14) 的分子大于式 (10) 的分子，分母 $\\gamma-1$ 又小于 $\\gamma-1+\\beta$；只要式 (10) 的分子为正",
          14, 10, 1, 1, 10)
+    said("脚注 29 的第一个条件正是这个分子为正（本书的推导）", 29)
     said("创新不剧烈的情形是阿吉翁与霍伊特（1992）的又一个新意", F["nb25_nondrastic"][0])
     e = AH_EX
     K = e["K"]
@@ -988,6 +1058,7 @@ def creative(F, Y, Q):
 def test(F, Y, Q):
     said("Jones 1995 年在《经济学季刊》上用时间序列检验内生增长模型", Y["cr_jones1995q"])
     said("可是 1950 年以来，多数 OECD 经济体", F["j95q_durables"][0])
+    has("j95q_criterion", "no large persistent changes", "must be offsetting")
     said("罗默的式 (3) 里，研究的人越多", 3)
     noted("j95_200k", "National Science Foundation")
     v = F["j95_200k"]
@@ -1005,8 +1076,12 @@ def test(F, Y, Q):
     formula("假定 $\\phi=1$，劳动力又在增长")
     said("$\\phi<1$ 时，稳态是他的式 (8)", 1, 8)
     has("nb18_semi", "Jones, 1995a", "Kortum, 1997")
-    said("Jones 2019 年回头评罗默的答案", Y["cr_jones2019"])
+    said("Jones 2019 年回头评罗默对持续增长的回答", Y["cr_jones2019"])
+    formula("这就是上面的 $\\phi=1$（本书的对照）")
     said("罗默（1990）最初的教训", F["j19_nonrival"][0])
+    has("j19_key", "proportional to the amount of research effort")
+    has("j19_opposite", "superficially critical", "the truth is actually the opposite")
+    has("j19_people", "a larger number of researchers", "raises everyone's income")
     # ex:endogenous-jones
     g = jones_g()
     sol, _ = jones_path()
@@ -1031,9 +1106,14 @@ def test(F, Y, Q):
          J_LAMBDA, J_PHI, 100 * J_N, 1, 100 * FULL_G0)
     assert FULL_G0 == g
     # the pitfall
-    said("过渡很长，高出的增长 40.5 年才减半，知识的水平最终是原来的 4 倍", hl, limit)
+    said("过渡很长，高出的增长 40.5 年才减半，知识的水平最终是原路径的 4 倍", hl, limit)
     said("科学院在 2025 年的科学背景里仍然说", F["pr25_date"][1])
+    # the Academy's verdict of 2018, after Jones's test
+    said("科学院在 2018 年的判断是", F["pr18_date"][1])
+    said("资本份额 $\\alpha$ 看来比以前以为的高得多，但小于 1", F["nb18_alpha"][0])
     has("nb25_toolow", "clearly points to growth being too low")
+    has("nb25_cutthroat", "cut-throat competition", "hard to recover R&D through future profits")
+    has("nb25_consistent", "spending too much on R&D", "business stealing effect")
 
 
 def ideas(F, Y, Q):
@@ -1099,8 +1179,8 @@ def case(F, Y, Q):
 def debate(F, Y, Q):
     said("Jones 2019 年说，长期的人均收入增长与人口增长率成正比", Y["cr_jones2019"])
     said("Kremer（1993）检验了罗默理论的一个关键含义", F["nb18_kremer"][0])
-    said("科学院在 2018 年的判断是", F["pr18_date"][1])
-    said("资本份额 $\\alpha$ 看来比以前以为的高得多，但小于 1", F["nb18_alpha"][0])
+    noted("bl_composition", "late 1990s")
+    said("1990 年代末，一些作者在回应总量证据时提出", 1990)
     said("科学院 2018 年说，研究补贴是纠正市场失灵所必需的", F["pr18_date"][1])
     noted("nb25_toolow", "(2019))")
     said("科学院 2025 年说，总量上的证据清楚地表明增长比社会最优低，并引了 Jones 与 Williams（1998、2000）",
@@ -1122,20 +1202,24 @@ def sources_box(F, Y, Q):
     noted("nb25_fn32", "footnote 32")
     said("Jones 1995 年的两篇论文据扫描本", Y["cr_jones1995"])
     said("从 1930 年代算起", F["bl_23"][0])
-    said("这是他们脚注 9 里的稳健性检验", 9)
+    said("后一种做法是他们脚注 9 里的一项稳健性检验", 9)
     said("全要素生产率用 Fernald 的序列，从 1950 年算起", FIRST)
 
 
 def legacy(F, Y, Q):
-    said("2025 年的奖一半给了 Mokyr", F["pr25_date"][1])
-    said("这个词是 Kuznets（1965）最先用的", F["nb25_useful"][0])
-    said("Mokyr（2002）认为有用的知识建立在两类知识上", F["nb25_twokinds"][0])
+    said("2025 年的奖一半给了莫基尔", F["pr25_date"][1])
+    said("这个词是库兹涅茨（1965）最先用的", F["nb25_useful"][0])
+    said("莫基尔（2002）认为有用的知识建立在两类知识上", F["nb25_twokinds"][0])
+    has("nb25_propositional", "natural phenomena and regularities of the physical world", "propositional knowledge")
+    has("nb25_prescriptive", "how things work in practice", "prescriptive knowledge")
     assert F["nb25_twokinds"][1] == 2
     said("科学院说，2000 年代以来，OECD 国家的生产率增长明显放慢", F["nb25_slow"][0])
     a = ideas_annual()
     recent = a.loc[2020:LAST, "tfp"].mean()
     assert recent < ideas_decades().loc[1950, "tfp"]
     said("美国 2020—2025 年全要素生产率的增长平均每年 1.1\\%，仍低于 1950 年代", 2020, LAST, recent, 1950)
+    assert a.loc[2021, "tfp"] > 0 > a.loc[2022, "tfp"]
+    said("这几年起伏很大，2021 年是 4.1\\%，2022 年是 $-1.0\\%$", 2021, a.loc[2021, "tfp"], 2022, -a.loc[2022, "tfp"])
 
 
 def takeaways(F, Y, Q):
@@ -1208,7 +1292,7 @@ EVENTS = [("泰勒把 2\\% 的均衡实际利率与 2.2\\% 的趋势增长相比
           ("资本份额得在 0.8 左右", "ch40_solow", "资本份额得在 0.8 左右"),
           ("它就是\\chref{ch:consumption}的欧拉方程在连续时间里的样子", "ch39_consumption", "这就是\\textbf{欧拉方程}"),
           ("\\chref{ch:eastasia}比较过的两座城市正好是一个检验", "ch42_eastasia", "他在 1992 年就比较过两座城市"),
-          ("\\chref{ch:divergence}讲过 Mokyr 对工业革命的解释，那一章说，内生增长理论问的正是 Mokyr 的问题，知识怎样积累",
+          ("\\chref{ch:divergence}讲过莫基尔对工业革命的解释，并说内生增长理论问的正是他的问题：知识怎样积累",
            "ch21_divergence", "内生增长理论问的正是 Mokyr 的问题，知识怎样积累"),
           ("增长放慢与低利率的关系是\\chref{ch:stagnation}的题目", "ch70_stagnation", "\\label{ch:stagnation}"),
           ("\\chref{ch:development}的结尾留下一个问题，技术与制度怎样进入增长理论", "ch41_development", "技术与制度怎样进入增长理论"),
@@ -1406,7 +1490,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 56")
 
 
-MARKERS = {"本书的解读": 13, "本书的计算": 31, "本书的推导": 21, "本书的概括": 9, "本书的设定": 5, "本书的对照": 8}
+MARKERS = {"本书的解读": 15, "本书的计算": 31, "本书的推导": 21, "本书的概括": 10, "本书的设定": 5, "本书的对照": 9}
 
 
 def counts() -> None:
@@ -1468,6 +1552,7 @@ def main() -> None:
                  selfcheck, ending):
         part(F, Y, Q)
     models()
+    compare_cells()
     arithmetic()
     figures_data()
     book(F, Q)
