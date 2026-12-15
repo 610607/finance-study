@@ -237,3 +237,12 @@ Notes for the later chapters:
   people or the institution (“各国在正式公报里强调”, “委员会在报告里主张”).
 - When an author's numerical example disagrees with his own formula, recompute it with SciPy, use the computed value in
   the text and say in the 史料说明 which printed figure disagrees and by how much.
+
+Carried over from the review of Chapter 60:
+- Read an author's footnote to its end before citing it for a claim: Obstfeld's note on Sweden's reserves goes on to
+  say they were arguably below zero, so it could not support "reserves were not exhausted".
+- In a debate, give each side the reply that answers the other side's point; check the chronology of a "why only
+  after" reply (capital controls ended in 1990, the treaty was signed in 1991).
+- A compare box needs its one-line `\cmpsum`; it summarizes, it does not point to another section.
+- Treaty articles: say which numbering a source prints (the ECB's book gives the Amsterdam numbering with the
+  Maastricht one as "ex Article").

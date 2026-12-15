@@ -669,6 +669,19 @@ def models() -> None:
     # (34): the fixed point by quad and brentq equals the printed formula
     for ubar in (-0.025, -0.01, 0.0, 0.0099, 0.02):
         assert abs(delta(ubar) - delta34(ubar)) < 1e-10, ubar
+        # the step the text gives: the probability of a devaluation is (μ − ū)/2μ and the mean shock when it
+        # happens is ½(μ + ū), both by quad over the uniform density 1/2μ
+        prob = quad(lambda u: 1 / (2 * MU), ubar, MU)[0]
+        mean = quad(lambda u: u / (2 * MU), ubar, MU)[0] / prob
+        assert abs(prob - (MU - ubar) / (2 * MU)) < 1e-12 and abs(mean - (MU + ubar) / 2) < 1e-12, ubar
+    # “括号里的量为正时，调整就是贬值，为负时是升值，下面的例子里升值从不划算”: with π = δ(ū) of either
+    # equilibrium (or π = 0, the corner of the self-check), no shock in [−μ, μ] makes ½λ(απ + u + ỹ)² exceed c
+    # where απ + u + ỹ < 0
+    eq = equilibria()
+    c = ROOT2C ** 2 / 2
+    for pi in (delta34(eq["good"]), delta34(eq["bad"]), 0.0):
+        z = ALPHA * pi - MU + YT                                   # the smallest value of the bracket
+        assert z >= 0 or 0.5 * lam() * z ** 2 < c, pi
     print("ok the reaction function, the inflation bias, the escape condition and eq. (34)")
 
 
@@ -764,6 +777,16 @@ def model_text(F, Y, Q):
     has("ob_model2", "closed-economy models by Barro and Gordon (1983) and Kydland and Prescott (1977)")
     said("第二项就是\\chref{ch:credibility}的通胀偏差，只有$\\lambda=0$时才没有", 0)
     has("ob_bias", "unless λ = 0")
+    has("ob_nocommit", "cannot credibly commit")                       # “能可信地承诺”
+    has("ob_worse", "may be worse off")                                # “可能”
+    # eq:euro-escape is the condition for a realignment (Obstfeld: “a realignment will occur whenever”); its sign
+    # gives the direction, and models() checks that a revaluation never pays in the example
+    say("两者相减，政府调整平价的条件是",
+        "括号里的量为正时，调整就是贬值，为负时是升值，下面的例子里升值从不划算（本书的核对）。")
+    # the step to eq. (34): (32) and the uniform distribution (models() checks both moments with quad)
+    say("预期贬值率等于贬值的概率$(\\mu-\\bar u)/2\\mu$，乘以贬值时的平均幅度",
+        "贬值时冲击的平均值是$\\tfrac12(\\mu+\\bar u)$，代进上面的反应函数，$\\pi$出现在等式两边")
+    has("ob_eq32", "Prob{u_t > ū}·E_{t−1}{e_t − e_{t−1} | u_t > ū}")
     p = F["ob_params"]
     assert p == [ALPHA, THETA, YT, MU]
     said("Obstfeld 的例子取$\\alpha=1$，$\\theta=0.15$，$\\tilde y=0.01$，$\\mu=0.03$", *p)
@@ -787,11 +810,19 @@ def model_text(F, Y, Q):
     hi = equilibria(0.032)
     assert hi["good"] > eq["good"] and hi["bad"] < eq["bad"]
     at_minus, at_plus = curve(-MU), curve(MU)
-    assert at_plus < at_minus                                  # 0.0373 < 0.0435
+    assert at_plus < at_minus                                  # 0.0373 < 0.0435: the good threshold leaves first
+    say("曲线在$\\bar u=\\mu$处比在$-\\mu$处低，好的门槛先移出冲击的范围，变成平价从不调整的均衡。")
+    # between the two values: no good threshold inside the range, the corner π = 0 is an equilibrium (the largest
+    # shock does not trigger a devaluation), and the bad threshold is still there
+    root2c = (at_plus + at_minus) / 2
+    assert all(curve(u) < root2c for u in [eq["min_u"] + k * (MU - eq["min_u"]) / 200 for k in range(201)])
+    assert math.sqrt(lam()) * (MU + YT) < root2c
+    bad = brentq(lambda u: curve(u) - root2c, -MU, eq["min_u"])
+    assert -MU < bad < eq["bad"]
     for root2c in (at_minus + 0.002, at_minus + 0.01):
         assert all(curve(u) < root2c for u in [-MU + k * 2 * MU / 200 for k in range(201)])
         assert math.sqrt(lam()) * (MU + YT) < root2c           # π = 0: the largest shock does not trigger a realignment
-    say("横线高过曲线在$\\bar u=-\\mu$处的值时，坏的门槛移出了冲击的范围，只剩下平价从不调整的均衡。")
+    say("横线再高过曲线在$\\bar u=-\\mu$处的值，坏的门槛也移出了范围，只剩下平价从不调整的均衡。")
     # the source box: Obstfeld's figures against eq. (34)
     t1, t2 = F["ob_thr1"], F["ob_thr2"]
     said("Obstfeld 说第二个均衡的预期贬值率是每期 5.71\\%，按他的式 (34) 算出来是 4.6\\% 左右", t2[2], 34,
@@ -810,7 +841,8 @@ def crisis(F, Y, Q):
     said("\\section{1992—1993 年的危机}", 1992, 1993)
     said("美德短期利差 1992 年 9 月升到 6.5 个百分点以上，是有记录以来最大的", 1992, 9, F["b93_diff"][0])
     has("b93_diff", "all-time high", "in September")
-    said("7 月中，联邦银行把贴现率从 8\\% 意外地提到 8.75\\%", 7, *F["b93_july"])
+    said("7 月中，联邦银行把贴现率从 8\\% 提到 8.75\\%，幅度出人意料", 7, *F["b93_july"])
+    has("b93_tight", "for some time")                                  # “在一段时间里”
     has("b93_july", "In mid-July", "unexpectedly large")
     said("德国的通胀又已经高于它希望的 2\\% 上限", F["b93_above2"][0])
     said("1992 年 6 月，丹麦的公民投票否决了马斯特里赫特条约", F["b93_danish"][0], 6)
@@ -938,6 +970,12 @@ def crisis93(F, Y, Q):
          pct(day("frf", "1993-12-31"), day("frf", "1992-07-31")))
     said("法国 9 月一周就动用了约 320 亿美元", 9, 10 * F["b93_ff160"][1])
     said("1992 年的经过不是这样。瑞典 11 月放弃克朗以前", 1992, 11)
+    has("ob_rose", "reserves rose")
+    # Obstfeld's note on the appearance of zero reserves in his figure 4 (row ob_artifact) is not used: the note goes
+    # on to say that, counting the National Debt Office's borrowing, Sweden's reserves were arguably below zero at the
+    # end of November 1992, so it does not support “储备没有耗尽” (reviewer's correction)
+    has("ob_artifact", "artifact of intra-government accounting conventions")
+    assert "记账惯例" not in tex_text()
 
 
 def compare_cells(F) -> None:
@@ -965,7 +1003,13 @@ def compare_cells(F) -> None:
     said("{价格标准从 5\\% 逐步降到 1.75\\%\\cite{gerberding2004}}", n[0], n[1])
     assert n[1] < n[0]                                                     # “降到”
     has("bb_s12b", "von Weisungen der Bundesregierung unabhängig")
-    has("bb_s12a", "die allgemeine Wirtschaftspolitik der Bundesregierung zu unterstützen")
+    has("bb_s12a", "die allgemeine Wirtschaftspolitik der Bundesregierung zu unterstützen", "unter Wahrung ihrer Aufgabe")
+    say("在不妨碍本身任务的前提下支持政府的一般经济政策")
+    # the one-line summaries: the same instruments and opposite outcomes; what the two banks share; the model's c
+    say("\\cmpsum{两国都加息，也都大规模干预，结局却相反；为什么会这样，两种解释的回答不同（本书的概括）。}",
+        "\\cmpsum{两家都不受政府指示，目标都是货币的稳定，也都没有法定的最后贷款人职责；",
+        "只有调整的代价$c$大到平价从不调整时，它在汇率上才与货币联盟无异（本书的推导）。}")
+    assert tex_text().count("\\cmpsum{") == tex_text().count("\\begin{compare}") == 3
     has("ob98_lolr", "no statutory mandate to act as a lender of last resort")
     has("ob98_bbk", "no statutory lender-of-lastresort role")
     # a currency union and an adjustable peg
@@ -1014,8 +1058,9 @@ def maastricht(F, Y, Q):
     over_infl = sorted(a.xs(1998, level="year").query("hicp > @r27[2]").index)
     over_rate = sorted(a.xs(1998, level="year").query("long_rate > @r78[5]").index)
     over_def = sorted(a.xs(1997, level="year").query("balance < -@F['emi_3'][0]").index)
-    assert over_infl == ["Greece"] and over_rate == ["Greece"] and "Greece" in over_def
-    said("按报告的表 A，希腊的通胀、长期利率与 1997 年的赤字都高于参考值，十五国里只有它通胀超标（本书的核对）", 1997)
+    assert over_infl == ["Greece"] and over_rate == ["Greece"] and over_def == ["Greece"], over_def
+    said("按报告的表 A，希腊的通胀、长期利率与 1997 年的赤字都高于参考值，这三项超标的，十五国里都只有它（本书的核对）",
+         1997)
     assert len(a.xs(1998, level="year")) == 15
     d97 = a.xs(1997, level="year")["debt"]
     said("按 1997 年的数字，意大利与比利时的债务都在 GDP 的 120\\% 以上，债务在 60\\% 以下的只有四国（本书的计算）", 1997,
@@ -1034,8 +1079,11 @@ def maastricht(F, Y, Q):
     has("ecbemu_germany", "Belgium, Germany, Spain, France, Ireland, Italy, Luxembourg, the Netherlands, Austria, "
                           "Portugal and Finland")
     assert len(FIRST11) == e[2]
-    said("债务高于 120\\% 的意大利与比利时都在里面，债务低于 60\\% 的英国却在外面（本书的对照）", 120, F["emi_60"][0])
-    assert {"Italy", "Belgium"} <= set(FIRST11) and "United Kingdom" not in FIRST11
+    said("债务高于 120\\% 的意大利与比利时都在里面（本书的对照）", 120)
+    assert {"Italy", "Belgium"} <= set(FIRST11)
+    # the United Kingdom is not set against them: it stayed out by its own notification (Protocol No. 11) and was not in
+    # the ERM, which no row of the snapshots records, so “债务低于 60% 的英国却在外面” misled (reviewer's correction)
+    assert "英国却在外面" not in tex_text()
     said("2001 年欧洲央行写书时，不用欧元的欧盟成员国是丹麦、瑞典与英国", F["ecb_outside"][0])
     has("ecb_outside", "Denmark, Sweden and the United Kingdom")
     said("希腊 2001 年才加入", F["ecb_greece"][3])
@@ -1044,10 +1092,15 @@ def maastricht(F, Y, Q):
     noted("ecb_art108", "Article 108")
     noted("ecb_art101", "Article 101")
     noted("ecb_art103", "Article 103")
+    noted("ecb_art105", "ex Article 105")
+    noted("ecb_art108", "ex Article 107")
+    noted("ecb_art101", "ex Article 104)")
+    noted("ecb_art103", "ex Article 104b")
     said("按条约第 105 条，欧洲中央银行体系的首要目标是维持物价稳定", 105)
-    said("第 108 条规定", 108)
-    said("第 101 条禁止它们", 101)
-    said("第 103 条是不救助条款", 103)
+    said("第 108 条（原第 107 条）规定", 108, 107)
+    said("第 101 条（原第 104 条）禁止它们", 101, 104)
+    said("第 103 条（原第 104b 条）是不救助条款", 103, 104)
+    has("ecb_notarget", "at any particular point in time")                 # “时时”
     noted("ecb_def", "announced in 1998")
     said("欧洲央行 1998 年定义为欧元区调和消费物价的同比涨幅低于 2\\%", 1998, F["ecb_def"][0])
     assert F["ecb_pillars"] == [2]
@@ -1089,12 +1142,21 @@ def debate(F, Y, Q):
     said("到 1992 年夏天，平稳过渡到货币联盟的预期一直稳住了这个体系", F["ew_stabilized"][0])
     said("法郎 1993 年夏天的基本面看起来也是对的", 1993)
     has("b94_sound", "current accounts were in surplus")
-    said("四种解释都适用于 1992 年", F["ew_all_four"][1])
-    assert F["ew_all_four"][0] == 4
+    # the source says “all four explanations”, which the text does not list: the number is left out (STYLE §12.1)
+    said("他们区分的几种解释都适用于 1992 年", F["ew_all_four"][1])
+    assert F["ew_all_four"][0] == 4 and "四种解释" not in tex_text()
     said("国际清算银行 1994 年说", 1994)
     said("共同体的政治意志要从 20 世纪上半叶的历史去理解", 20)
-    said("Eichengreen 估计的好处只有 GDP 的 0.4\\%", F["ei_average"][0])
-    said("1993 年 8 月以后的宽幅机制运转得很好", *F["b94_benign"], 8)
+    # the 0.4% is the European Commission's estimate of the saved conversion costs, which Eichengreen reports
+    said("按 Eichengreen 转述的估计，省下的换汇成本只有 GDP 的 0.4\\%", F["ei_average"][0])
+    has("ei_average", "They are said to average 0.4 percent of GDP")
+    has("ei_travelers", "The European Commission (1990) conjectures that currency conversion costs")
+    # the restrained fluctuations of the wide band are the political side's reply (no forced choice between floating
+    # and a single currency); the timing after the end of capital controls is the economic side's
+    said("政治的一方可以说，1993 年 8 月以后的宽幅机制里，汇率的波动相当克制", F["b94_benign"][0], 8)
+    has("b94_benign", "the fluctuations have been quite restrained")
+    say("经济的一方可以反问，各国为什么偏偏在资本管制取消以后签下条约")
+    assert F["ew_casualty"][1] < F["b93_maastricht"][1]                 # controls gone by 1990, the treaty in 1991
     for d in ("一方说是自我实现。", "另一方说是基本面。", "一种看法是经济上的。", "另一种看法是政治上的。"):
         say(d)
 
@@ -1109,6 +1171,9 @@ def sources_box(F, Y, Q):
          F["ei_omom"][1], F["ei_title"][1])
     said("马斯特里赫特条约的条文按欧洲货币局 1998 年的报告与欧洲央行 2001 年的书所附的摘录", F["emi_title"][1], 2001)
     assert "(2001)" in version("ecb01_60")
+    said("货币局在报告里用条约原来的编号，如第 104c 条", 104)
+    say("欧洲央行在书里印的是后来重新编号的条文，并注出原来的编号，正文把原来的编号写在括号里。")
+    say("他在正文里没有写出$c$的值，本书按", "他在正文里没有写出$c$的值，本书取")
     c = {k: F[f"conv_{k}"][1] for k in ("dem", "itl", "esp", "frf")}
     said("1 欧元合 1.95583 马克、1936.27 里拉、166.386 比塞塔与 6.55957 法郎", 1, c["dem"], c["itl"], c["esp"], c["frf"])
 
@@ -1120,8 +1185,10 @@ def legacy(F, Y, Q):
     f = F["conv_fixed"]
     said("欧元现钞 2002 年 1 月 1 日按固定的换算率取代了各国的钞票与硬币", f[1], 1, f[0])
     n = F["conv_21"]
-    said("今天，27 个欧盟成员国里有 21 个以欧元为法偿货币，保加利亚是 2026 年开始用欧元的", n[1], n[0],
-         F["conv_bulgaria"][1])
+    got = datetime.date.fromisoformat(meta()["sources"]["ecbconv_60"]["retrieved"])     # the page's date (STYLE §3)
+    said("截至 2026 年 12 月，27 个欧盟成员国里有 21 个以欧元为法偿货币", got.year, got.month, n[1], n[0])
+    said("保加利亚是 2026 年开始用欧元的", F["conv_bulgaria"][1])
+    say("在欧债危机里都成了问题（本书的解读）")
     c = F["conv_frf"][1] / F["conv_dem"][1]
     said("法郎对马克的换算率是$6.55957/1.95583=3.3539$（本书的计算）", F["conv_frf"][1], F["conv_dem"][1], c)
     said("意大利的赤字从 1989 年占 GDP 的 11.4\\% 降到 1997 年的 2.7\\%", 1989, 11.4, 1997, 2.7)
@@ -1236,7 +1303,7 @@ EVENTS = [("\\chref{ch:transition}讲过，中欧的改革者想把自己锚在�
           ("这个模型以\\chref{ch:credibility}的封闭经济模型为本", "ch49_credibility", "\\cite{bg1983}"),
           ("与之对照的第一代模型是\\chref{ch:emcrises}的题目", "ch61_emcrises", "推导三代货币危机模型（Krugman 1979"),
           ("新兴市场的货币危机是\\chref{ch:emcrises}的题目", "ch61_emcrises", "\\label{ch:emcrises}"),
-          ("在欧债危机里都成了问题，那是\\chref{ch:eurocrisis}的题目", "ch69_eurocrisis", "\\chapter{欧债危机}"),
+          ("在欧债危机里都成了问题（本书的解读），那是\\chref{ch:eurocrisis}的题目", "ch69_eurocrisis", "\\chapter{欧债危机}"),
           ("金本位下各国怎样调整，是\\chref{ch:depressionworld}的题目", "ch29_depressionworld", "“金色枷锁”"),
           (NEXT, "ch61_emcrises", "\\guidequestion{" + NEXT)]
 # the chapters this one names, and where their labels are
@@ -1440,7 +1507,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 60")
 
 
-MARKERS = {"本书的解读": 4, "本书的计算": 18, "本书的推导": 1, "本书的概括": 7, "本书的设定": 1, "本书的核对": 7,
+MARKERS = {"本书的解读": 5, "本书的计算": 18, "本书的推导": 2, "本书的概括": 9, "本书的设定": 1, "本书的核对": 8,
            "本书的对照": 2}
 
 
