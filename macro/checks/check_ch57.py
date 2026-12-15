@@ -73,7 +73,9 @@ SNAP, UK, AMECO, TEMP = "labor_facts", "labor_uk", "labor_ameco", "labor_temp"
 # the rows of other snapshots this chapter relies on, with the script that fetches each snapshot
 REUSED = {"naturalrate_facts": ("data/fetch/naturalrate44.py",
                                 ("loc_friedman", "f68_natural", "f68_immutable", "f68_manmade", "f68_minimum",
-                                 "f68_fn3", "f68_limits")),
+                                 "f68_fn3", "f68_limits", "gnd_phelps", "gnd_phelps_b")),
+          "consumption_facts": ("data/fetch/consumption39.py", ("loc_hall",)),
+          "islm_facts": ("data/fetch/islm33.py", ("loc_hicks",)),
           "rbc_facts": ("data/fetch/rbc53.py", ("reb_rudimentary", "adv_extensive")),
           "endogenous_facts": ("data/fetch/endogenous56.py", ("nb25_churn", "nb25_ten")),
           "budget_facts": ("data/fetch/budget50.py", ("am_license",)),
@@ -236,6 +238,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'pl_hall': [('Hall (|2005', 'num')],
     'pl_primary': [('over |25', 'num')],
     'pl_wages': [('in |1932', 'num')],
+    'pl_ltu_1980s': [('in the |1980', 'num')],
     'ml_title': [('December |8', 'num'), (', |2010', 'num')],
     'ml_house': [('|Two', 'card'), ('of |35', 'num')],
     'n01_title': [('October |10', 'num'), (', |2001', 'num')],
@@ -285,6 +288,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'pi_common': [('early |1980', 'num')],
     'pi_15': [('only |15', 'num'), ('the |22', 'num')],
     'pi_19': [('to |19', 'num')],
+    'pi_infl': [('from |-0.40', 'num'), ('to |0.12', 'num')],
     'boe_title': [('ley |32', 'num'), ('/|2021', 'num'), ('de |28', 'num'), ('núm. |313', 'num')],
     'boe_art15': [('artículo |15', 'num'), ('Artículo |15', 'num')],
 }
@@ -306,7 +310,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 104
+N_QUOTED = 106
 # printed page = PDF page + offset
 OFFSETS = {"nb10_57": -1, "nb10img_57": -1, "pisslec_57": 395, "mortlec_57": 358, "nb01_57": -1, "stiglec_57": 471,
            "iza534_57": -3, "bs1986_57": 13, "bs1986img_57": 13, "piie1714_57": 0}
@@ -708,6 +712,24 @@ def adf_p(s: pd.Series) -> float:
     return float(mackinnonp(t, regression="c", N=1))
 
 
+PHI_SIM, SIM_DRAWS = 0.95, 2000   # the power of the test: stationary AR(1) series with the European coefficient
+
+
+def adf_power(phi: float, n: int, draws: int = 2000, burn: int = 100) -> float:
+    """The share of `draws` simulated stationary AR(1) series u_t = φu_{t-1} + e_t (e standard normal, n years kept
+    after `burn`) in which adf_p() rejects the unit root at 5%: the power of the book's test (numpy's generator,
+    seed 57)."""
+    rng = np.random.default_rng(57)
+    hits = 0
+    for _ in range(draws):
+        e = rng.standard_normal(n + burn)
+        u = np.zeros(n + burn)
+        for t in range(1, n + burn):
+            u[t] = phi * u[t - 1] + e[t]
+        hits += adf_p(pd.Series(u[burn:])) < 0.05
+    return hits / draws
+
+
 @lru_cache(maxsize=None)
 def persistence() -> pd.DataFrame:
     a = ameco()
@@ -876,10 +898,12 @@ def opening(F, Y, Q):
     said("按统计局 2026 年 11 月 17 日发布的序列，2022 年 1—3 月失业的人是 129.1 万，2—4 月的空缺是 127.7 万",
          2026, 11, 17, 2022, 1, 3, mo.loc["2022-02", "unemployed"] / 10, 2, 4, mo.loc["2022-03", "vacancies"] / 10)
     assert mo.loc["2022-02", "unemployed"] > mo.loc["2022-03", "vacancies"]
+    # 反而: the bulletin said fewer unemployed than vacancies; the revised pair is the other way round
+    say("2—4 月的空缺是 127.7 万，失业的人反而略多")
     over = mo[mo["vacancies"] > mo["unemployed"]]
     assert list(over.index) == ["2022-04", "2022-06", "2022-07"], list(over.index)
     gap = (over["vacancies"] - over["unemployed"]).max()
-    said("空缺多于失业的人只有 3—5 月、5—7 月与 6—8 月三期，最多多 2.8 万", 3, 5, 5, 7, 6, 8, gap / 10)
+    said("空缺多于失业的人只有 3—5 月、5—7 月与 6—8 月三期，最多高出 2.8 万", 3, 5, 5, 7, 6, 8, gap / 10)
     # the prize of 2010, twelve years before
     assert F["ons_date"][0] - F["pr10_date"][1] == 12
     has("pr10_date", "11 October 2010", "The Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel")
@@ -916,7 +940,9 @@ def world(F, Y, Q):
         "the costs of mobility")
     has("pl_phelps", "microfoundation for the natural rate of unemployment")
     has("pl_tradeoff", "(the Phillips curve)")
-    said("皮萨里德斯在诺贝尔奖讲稿里回忆，在 Phelps 等人 1970 年编的文集里", F["pl_volume"][0])
+    has("pl_volume", "Edmund Phelps et al. (1970)")
+    said("皮萨里德斯在诺贝尔奖讲稿里回忆，在菲尔普斯（Edmund S. Phelps，1933—2026）等人 1970 年编的文集里",
+         F["gnd_phelps_b"][0], F["gnd_phelps"][0], F["pl_volume"][0])
     has("pl_wagedist", "required a wage distribution", "not consistent with the other assumptions")
     said("戴蒙德 1971 年与 Rothschild 1973 年指出", *F["pl_wagedist"])
     has("nb10_paradox", "the single monopoly price would prevail")
@@ -933,8 +959,12 @@ def world(F, Y, Q):
     # AMECO: the averages of two periods
     said("法国的失业率 1960—1973 年平均 2.1\\%，1983—1995 年平均 8.9\\%", 1960, 1973, mean("FRA", 1960, 1973), 1983,
          1995, mean("FRA", 1983, 1995))
-    said("同样两段，德国从 0.8\\% 升到 7.5\\%，西班牙从 2.6\\% 升到 18.4\\%，美国从 4.9\\% 升到 6.7\\%",
-         *[mean(c, a, b) for c in ("DEU", "ESP", "USA") for a, b in ((1960, 1973), (1983, 1995))])
+    said("同样两段，德国从 0.8\\% 升到 7.5\\%，西班牙从 2.6\\% 升到 18.4\\%（本书的计算）",
+         *[mean(c, a, b) for c in ("DEU", "ESP") for a, b in ((1960, 1973), (1983, 1995))])
+    said("美国只从 4.9\\% 升到 6.7\\%", mean("USA", 1960, 1973), mean("USA", 1983, 1995))
+    # “只”: the US rose less than each of the three European countries
+    assert all(mean("USA", 1983, 1995) - mean("USA", 1960, 1973) < mean(c, 1983, 1995) - mean(c, 1960, 1973)
+               for c in ("FRA", "DEU", "ESP"))
     assert "multiplied by the ratio of the two in 1991" in load_snapshot(AMECO)[1]["notes"]   # checked by FETCH
     said("德国 1991 年以前的数是西德的数乘以 1991 年两者之比", 1991, 1991)
     has("is_europe", "climbed in Europe over the past 25 years", "no trend seems to exist for the US")
@@ -956,7 +986,8 @@ def dmp(F, Y, Q):
     assert F["loc_beveridge"] == F["nb10_beveridge"]
     has("nb10_shift", "outward shift of the Beveridge curve")
     has("nb10_realloc", "job destruction rate", "outward shift")
-    has("nb10_along", "movements along the curve")
+    has("nb10_along", "movements along the curve", "the productivity of a match",
+        "due to technology or aggregate-demand factors")
     has("pl_origin", "keep the Beveridge curve away from the origin")
     has("nb10_cost", "flow cost, k")
     has("nb10_output", "output per worker, which is taken as exogenous")
@@ -993,6 +1024,9 @@ def dmp(F, Y, Q):
     said("本书用 SciPy 的 brentq 求根，$\\theta=1.03$", b["theta"])
     said("找到工作的比率每季度 1.37，失业率 6.8\\%，空缺率 7.0\\%，工资 0.958", b["alpha"], 100 * b["u"], 100 * b["v"],
          b["w"])
+    has("nb10_flows", "Time is continuous")
+    assert b["alpha"] > 1                                               # a rate, not a probability
+    said("比率按连续时间计，可以大于 1，它的倒数是平均的等待时间", 1)
     said("失业的人平均 $1/\\alpha$，即 0.73 个季度", 1, 1 / b["alpha"])
     assert 2 < 3 / b["alpha"] < 2.5                                     # 约两个多月
     z6, p95, a108, f12 = (steady(**kw) for _, kw in CASES[1:])
@@ -1018,12 +1052,26 @@ def dmp(F, Y, Q):
     has("pl_rotate", "rotates the job creation line clockwise", "the Beveridge curve does not move")
     has("pl_upvac", "unemployment increases and vacancies fall")
     has("pl_similar", "more frictions has more unemployment", "similar level of vacancies")
+    sp5, sa20 = steady(p=1 - P_DROP), steady(A=(1 - A_DROP) * BASE["A"])
+    assert sp5["u"] > b["u"] and sp5["v"] < b["v"]                      # “结果正是这样”: u up, v down
+    said("\\exref{ex:labor-dmp}里生产率降 5\\%，结果正是这样", 100 * P_DROP)
+    assert sa20["v"] > b["v"]
+    said("例题里匹配效率降 20\\% 时，空缺甚至多了", 100 * A_DROP)
     # Britain
     has("pl_britain", "Richard Jackman, Richard Layard and Pissarides (1989)", "Britain in the 1980s")
     said("Jackman、Layard 与他 1989 年论证，1980 年代英国失业的上升", *F["pl_britain"])
     has("pl_constant", "restrictive monetary and fiscal policies", "constant vacancies")
+    has("pl_ltu_buildup", "build-up of long-term unemployment")
     has("pl_ltu", "a year or more")
+    has("pl_ltu_serious", "serious consequence of recession", "disenfranchises workers from the labour force",
+        "quality of the workforce")
+    has("pl_ltu_1980s", "was not falling in the 1980s")
+    noted("pl_ltu_1980s", "booming")
+    said("1980 年代英国别的部门繁荣时失业率却不降", F["pl_ltu_1980s"][0])
+    has("pl_ltu_contain", "negative impact of long-term unemployment")
+    has("pl_ltu_shifts", "do not exhibit the big shifts in the Beveridge curve", "long persistence")
     has("pl_typical", "a negative aggregate shock")
+    has("pl_ltu_2008", "active policy also played an important role in containing long-term unemployment")
     said("2008 年的衰退里，英国经济在贝弗里奇图上走的", Y["pl_typical"])
     # the ONS's quarters
     said("\\figref{fig:lab_dmp}(b) 用统计局今天的数据画出 2001 年以来的路径", int(q_first()[:4]))
@@ -1063,7 +1111,7 @@ def wages(F, Y, Q):
     has("sl_full", "full employment", "could immediately get another job")
     has("sl_price", "a price for shirking")
     has("sl_device", "in equilibrium there had to be unemployment", "discipline device")
-    said("科学院 2001 年的科学背景这样概括这个模型", F["n01_title"][1])
+    said("科学院在 2001 年的科学背景里这样概括这个模型", F["n01_title"][1])
     has("n01_def", "exceeds a worker’s reservation wage")
     has("n01_survey", "random surveys")
     has("n01_fired", "caught shirking is fired")
@@ -1100,6 +1148,8 @@ def hysteresis(F, Y, Q):
     said("严格地说，当前失业依赖于过去的值，系数之和为 1，就是滞后效应", F["bs_fn1"][0])
     said("指系数之和接近 1、不一定等于 1 的情形", F["bs_loose"][0], F["bs_loose"][0])
     has("bs_loose", "close but not necessarily equal to 1")
+    said("系数之和等于 1 时，失业受到冲击后不再回到原来的水平；接近 1 时，也要很久才回去", F["bs_fn1"][0],
+         F["bs_loose"][0])
     said("对英国 1890—1985 年与美国 1892—1985 年的失业率估一阶自回归，系数分别是 0.93 与 0.90", *F["bs_years"],
          F["bs_ar_uk"][0], F["bs_ar_us"][0])
     has("bs_persistent", "at best a weak tendency to return to its mean")
@@ -1109,8 +1159,10 @@ def hysteresis(F, Y, Q):
     has("bs_demand", "rapid declines in the rate of inflation")
     has("bs_layard", "1967-70")
     v = F["bs_layard"]
-    said("与稳定通胀相容的失业率在英国从 1967—1970 年的 2.4 升到 1981—1983 年的 9.2，德国从 1.3 升到 6.2，法国从 2.2 升到 6.9",
-         v[1], 1970, v[0], v[3], v[4], v[2], v[5], v[6], v[7], v[8])
+    has("bs_layard", "unemployment rate consistent with steady inflation")      # a rate: the book prints %
+    said("与稳定通胀相容的失业率在英国从 1967—1970 年的 2.4\\% 升到 1981—1983 年的 9.2\\%", v[1], 1970, v[0], v[3],
+         v[4], v[2])
+    said("同期德国从 1.3\\% 升到 6.2\\%，法国从 2.2\\% 升到 6.9\\%", *v[5:9])
     has("bs_replacement", "shows no clear movement over time")
     said("衡量错配的指数也看不出 1960 年代以来结构变化加快", F["bs_mismatch"][0])
     has("bs_propagation", "such enduring effects")
@@ -1130,7 +1182,8 @@ def hysteresis(F, Y, Q):
     # AMECO: the AR(1) and the ADF test
     p = persistence()
     said("本书用 AMECO 的年度失业率重算 1960—2025 年的一阶自回归", Y0, Y1)
-    said("原假设是单位根，即系数之和为 1", F["bs_fn1"][0])
+    say("即把 $\\Delta u_t$ 对常数、$u_{t-1}$ 与 $\\Delta u_{t-1}$ 回归")
+    said("原假设是单位根，即 $u_{t-1}$ 的系数为 0，相当于自回归的系数之和为 1", 0, F["bs_fn1"][0])
     said("美国的系数是 0.75，法国与德国 0.96，西班牙、意大利与瑞典 0.95，日本 0.97",
          *[p.loc[c, "ar"] for c in ("USA", "FRA", "ESP", "JPN")])
     assert round(p.loc["DEU", "ar"], 2) == round(p.loc["FRA", "ar"], 2)          # one number for two countries
@@ -1143,13 +1196,19 @@ def hysteresis(F, Y, Q):
     said("英国的 $p$ 值是 0.07，法、德、西、意、瑞在 0.20 到 0.22 之间，日本是 0.41，在 5\\% 的水平上都拒绝不了",
          p.loc["GBR", "p"], five.min(), five.max(), p.loc["JPN", "p"], 5)
     said("statsmodels 0.14.5 的 adfuller 在 pandas 3 下导入时出错", 0.14, 5, 3)
+    # the power of the test: a stationary AR(1) with the European coefficient, as many years as AMECO's
+    assert round(p.loc["ESP", "ar"], 2) == PHI_SIM
+    power = adf_power(PHI_SIM, len(ameco()), draws=SIM_DRAWS)
+    assert power < 0.1, power                                                       # 不到一成
+    said("本书模拟了 2000 条平稳的序列，系数都是 0.95，长度都是 66 年", SIM_DRAWS, PHI_SIM, len(ameco()))
+    said("在 5\\% 的水平上，检验拒绝单位根的不到一成", 5)
     has("bs_trigger", "exogenous or be triggered by unemployment itself")
     has("bs_distinguish", "data can easily distinguish")
     a = ameco()
     said("德国的失业率 2005 年是 10.5\\%，2019 年降到 2.9\\%", 2005, a.loc[2005, "DEU"], 2019, a.loc[2019, "DEU"])
     # fig:lab_europe
-    said("(a) 美国、法国与德国的失业率，1960—2025 年；(b) 1960—2025 年失业率的一阶自回归系数（英国从 1971 年起）", Y0, Y1,
-         Y0, Y1, 1971)
+    said("(a) 美国、法国与德国的失业率，1960—2025 年，德国 1991 年以前是接上的西德数；(b) 1960—2025 年失业率的一阶自回归系数"
+         "（英国从 1971 年起）", Y0, Y1, 1991, Y0, Y1, 1971)
     said("据 AMECO 2026 年 11 月版的", 2026, 11)
     assert "24 November 2026" in load_snapshot(AMECO)[1]["documents"]["ameco_50"]["version"]
     # the third compare box
@@ -1170,7 +1229,7 @@ def institutions(F, Y, Q):
     b, z6 = steady(), steady(z=0.6)
     said("\\tabref{tab:labor-dmp}里，$z$ 从 0.4 升到 0.6，失业率从 6.8\\% 升到 8.3\\%", BASE["z"], 0.6, 100 * b["u"],
          100 * z6["u"])
-    has("nb10_duration", "increase the duration of unemployment")
+    has("nb10_duration", "tend to increase the duration of unemployment")
     has("nb10_exhaust", "Mortensen (1977)", "approaches benefit exhaustion")
     said("莫滕森 1977 年预言", F["nb10_exhaust"][0])
     has("nb10_corroborated", "very large number of studies from many countries")
@@ -1178,7 +1237,7 @@ def institutions(F, Y, Q):
     has("nb10_redtape", "lead to lower job creation")
     has("pl_south", "much stricter employment protection legislation")
     has("pl_eplsmall", "small and can go either way")
-    has("pl_flows", "longer durations of both unemployment and employment")
+    has("pl_flows", "longer durations of both unemployment and employment", "lower average labour productivity")
     has("pl_primary", "male workers over 25 years old", "women and youths")
     said("通常是 25 岁以上的男性", F["pl_primary"][0])
     has("nb10_oecd", "policies and institutions matter for long-run unemployment outcomes")
@@ -1219,7 +1278,7 @@ def institutions(F, Y, Q):
         assert abs(c[0] - (-c[1] + c[2] + c[3] + c[4])) < 0.051, c
     has("bdj_t_lf", "Log-points")
     said("按他们的表 1，以对数点计，西班牙的产出降了 5.0，德国降了 5.4", 1, es[1], de[1])
-    said("西班牙的失业率却升了 11.2，德国降了 0.4", es[0], de[0])
+    said("西班牙的失业率却升了 11.2 个百分点，德国降了 0.4 个百分点", es[0], de[0])
     assert es[0] > 0 > de[0] and es[2] > 0 > de[2] and es[3] > 0 > de[3]
     said("西班牙的每小时生产率升了 2.7，每人工时升了 1.8", es[2], es[3])
     said("德国的生产率降了 3.0，每人工时降了 2.6", de[2], de[3])
@@ -1231,7 +1290,7 @@ def institutions(F, Y, Q):
          tp.loc[("DE", 2008), "share"])
     said("15—64 岁雇员中临时合同的比例，1995—2025 年（欧盟统计局 lfsa\\_etpgan，标出序列中断与定义不同的年份）", 15, 64, 1995,
          2025)
-    said("(b) 失业率，1995—2025 年（AMECO 的 ZUTN）", 1995, 2025)
+    said("(b) 失业率，1995—2025 年（AMECO 的 ZUTN），灰底是 2008—2009 年", 1995, 2025, 2008, 2009)
     # the decree of 2021
     has("boe_title", "Real Decreto-ley 32/2021, de 28 de diciembre", "núm. 313, de 30/12/2021")
     said("2021 年 12 月 28 日，西班牙政府颁布第 32/2021 号皇家法令", F["boe_title"][1], 12, F["boe_title"][2],
@@ -1249,27 +1308,34 @@ def institutions(F, Y, Q):
 
 
 def debate(F, Y, Q):
-    said("皮萨里德斯把 1980 年代英国的失业上升归于摩擦加大与更慷慨的收入支持", F["pl_britain"][1])
+    said("皮萨里德斯把 1980 年代英国的失业上升归于摩擦加大，并说这可能与更慷慨的收入支持有关", F["pl_britain"][1])
     has("pl_reasons", "more generous income support for the unemployed")
     has("bdj_dual", "makes real reform much harder")
     has("bs_conclusive", "not necessarily conclusive evidence against a role for unemployment benefits")
     has("bs_eligibility", "changes in eligibility rules rather than benefit levels")
-    has("bs_rearmament", "rearmament")
-    has("bs_shocks", "long sequence of adverse shocks", "structural problems")
+    has("bs_rearmament", "rearmament", "Unemployment recovered to pre-Depression levels")
+    has("bs_shocks", "may be more the result of a long sequence of adverse shocks", "structural problems")
     said("布兰查德 2017 年看 22 个发达经济体 50 年里的 122 次衰退，其中 22 次与有意的反通胀相联", F["pi_title"][2],
          *F["pi_22"], F["pi_122"][0], F["pi_dis"][0])
     said("高出的幅度在 1 到 3 个百分点之间", *F["pi_13"])
+    has("pi_infl", "post-recession intervals ranges from -0.40 to 0.12 percent")
+    noted("pi_infl", "percentage points")
+    said("衰退以后通胀率每年平均的变化在 $-0.40$ 到 0.12 个百分点之间", *F["pi_infl"])
+    has("pi_natural", "small numbers", "mostly as a change in the natural rate")
     has("bs_unions", "bad times as well as unions")
     has("bs_relative", "not sufficiently powerful")
     said("布兰查德 2017 年也说，22 次衰退里只有 15 到 19 次之后失业上升，多数衰退又集中在 1980 年代初", F["pi_title"][2],
          F["pi_15"][1], F["pi_15"][0], F["pi_19"][0], F["pi_common"][0])
     # the second debate
-    said("科学院说，Shimer（2005）以后的一批论文发现", F["nb10_shimer"][0])
+    said("科学院说，继 Shimer（2005）之后，一批研究者发现", F["nb10_shimer"][0])
+    has("nb10_shimer", "a stream of recent papers")
+    formula("工资里有 $(1-\\beta)z$ 一项不随生产率变动")
     has("pl_shimer", "not enough to explain all the amplification")
     b, d = steady(), steady(p=1 - SHIMER_DP)
     said("生产率降 1\\%，紧度只降 1.8\\%，失业率从 6.80\\% 升到 6.86\\%", 100 * SHIMER_DP,
          100 * (1 - d["theta"] / b["theta"]), 100 * b["u"], 100 * d["u"])
-    said("Hall（2005）认为", F["pl_hall"][0])
+    has("pl_hall", "Robert Hall (2005)")
+    said("霍尔（Robert E. Hall，1943 年生）2005 年认为", F["loc_hall"][0], F["pl_hall"][0])
     has("pl_hallshow", "all the amplification of shocks")
     said("皮萨里德斯 2009 年梳理经验文献", F["nb10_p2009"][0])
     has("nb10_p2009", "wages in new matches are highly flexible")
@@ -1289,7 +1355,7 @@ def sources_box(F, Y, Q):
     said("Shapiro 与 Stiglitz（1984）的原文在 JSTOR 上", F["sl_ref"][2])
     said("他们的机制按斯蒂格利茨的讲稿与科学院 2001 年的科学背景转述", F["n01_title"][1])
     said("2001 年的科学背景没有文字层", F["n01_title"][1])
-    said("Shimer（2005）、Hall（2005）与 Hagedorn、Manovskii（2008）的正文没有读到", F["nb10_shimer"][0], F["pl_hall"][0],
+    said("Shimer（2005）、霍尔（2005）与 Hagedorn、Manovskii（2008）的正文没有读到", F["nb10_shimer"][0], F["pl_hall"][0],
          F["pl_hm2"][0])
     said("英国的数据是统计局 2026 年 11 月 17 日的版本，与 2022 年公报的数不同", 2026, 11, 17, F["ons_date"][0])
     assert F["ons_rate"][2] != mo_value("2022-02", "rate") and F["ons_vac"][1] != 1000 * mo_value("2022-03", "vacancies")
@@ -1305,7 +1371,7 @@ def mo_value(period: str, col: str) -> float:
 def legacy(F, Y, Q):
     has("nb10_bd", "Blanchard and Diamond (1990)", "stable matching process")
     has("nb10_pp", "Petrongolo and Pissarides (2001)", "constant returns")
-    said("Blanchard 与 Diamond（1990）在美国数据里找到稳定的匹配过程，Petrongolo 与皮萨里德斯（2001）综述经验文献",
+    said("布兰查德与戴蒙德（1990）在美国数据里找到稳定的匹配过程，Petrongolo 与皮萨里德斯（2001）综述经验文献",
          F["nb10_bd"][0], F["nb10_pp"][0])
     said("2021—2023 年各国的通胀里劳动市场贡献了多少", 2021, 2023)
     assert "\\chapter{2021—2023 年通胀}" in chapter("ch74_inflation21")
@@ -1316,12 +1382,12 @@ def legacy(F, Y, Q):
     said("他引萨默斯 2014 年的话说", F["pi_summers"][0])
     has("pi_abstract", "suggestive but not conclusive", "null hypothesis")
     has("pl_wages", "Sir John Hicks did in 1932")
-    said("像 Hicks 1932 年那样", F["pl_wages"][0])
+    said("像希克斯（John Hicks，1904—1989）1932 年那样", *F["loc_hicks"], F["pl_wages"][0])
     has("pl_institutions", "role of institutions")
     has("pl_finance", "integrate the financial sector with the labour market")
     a = ameco()
     assert a.loc[2025, "ESP"] > 2 * a.loc[2025, "DEU"]
-    said("失业率 2025 年仍有 10.5\\%，是德国的两倍多", 2025, a.loc[2025, "ESP"])
+    said("失业率 2025 年却仍有 10.5\\%，是德国的两倍多", 2025, a.loc[2025, "ESP"])
     assert tp_last("ES") < tp_peak("ES")
 
 
@@ -1335,7 +1401,10 @@ def tp_peak(g: str) -> float:
 
 def takeaways(F, Y, Q):
     say("贝弗里奇曲线 $u=\\phi/[\\phi+\\alpha(\\theta)]$ 把流入与流出失业的流量连在一起")
-    said("1960—2025 年欧洲各国失业率的单位根都拒绝不了，美国拒绝了", Y0, Y1)
+    p = persistence()
+    europe = [c for c in COUNTRIES if c not in ("USA", "JPN")]
+    assert len(europe) == 6 and (p.loc[europe, "p"] > 0.05).all() and p.loc["USA", "p"] < 0.05   # 六个
+    said("1960—2025 年，本书检验的六个欧洲国家在 5\\% 的水平上都拒绝不了单位根，美国拒绝了", Y0, Y1, 5)
 
 
 def selfcheck(F, Y, Q):
@@ -1379,7 +1448,8 @@ def figures_data() -> None:
 # ---------------------------------------------------------------------------------------------------
 # 5. The book
 # the life dates other chapters give (checked there against their records): words, chapter
-OTHER_LIVES = [("Milton Friedman，1912—2006", "ch44_naturalrate")]
+OTHER_LIVES = [("Milton Friedman，1912—2006", "ch44_naturalrate"), ("Edmund S. Phelps，1933—2026", "ch44_naturalrate"),
+               ("Robert E. Hall，1943 年生", "ch39_consumption"), ("John Hicks，1904—1989", "ch33_islm")]
 # what other chapters tell: (words of this chapter, chapter where it is told, words there)
 EVENTS = [("\\chref{ch:naturalrate}的自然率，是由劳动市场与商品市场的实际结构决定的失业率", "ch44_naturalrate",
            "方程组里要放进劳动市场与商品市场的实际结构"),
@@ -1405,7 +1475,9 @@ PERSONS = (("戴蒙德", "戴蒙德（Peter A. Diamond，1940 年生）"), ("莫
            ("皮萨里德斯", "皮萨里德斯（Christopher A. Pissarides，1948 年生）"),
            ("布兰查德", "布兰查德（Olivier Blanchard，1948 年生）"), ("萨默斯", "萨默斯（Lawrence H. Summers，1954 年生）"),
            ("弗里德曼", "弗里德曼（Milton Friedman，1912—2006）"), ("贝弗里奇(?!曲线|图)", "贝弗里奇（William Beveridge，1879—1963）"),
-           ("斯蒂格利茨", "斯蒂格利茨（Joseph E. Stiglitz，1943 年生）"))
+           ("斯蒂格利茨", "斯蒂格利茨（Joseph E. Stiglitz，1943 年生）"),
+           ("菲尔普斯", "菲尔普斯（Edmund S. Phelps，1933—2026）"), ("霍尔", "霍尔（Robert E. Hall，1943 年生）"),
+           ("希克斯", "希克斯（John Hicks，1904—1989）"))
 
 
 def book(F, Q):
@@ -1449,7 +1521,8 @@ ITEM_OF = {"nb10_57": "nobel2010adv", "nb10img_57": "nobel2010adv", "pr10_57": "
 OWN = {"nobel2010adv", "nobel2010", "pissarides2010", "mortensen2010", "nobel2001adv", "stiglitz2001", "ss1984",
        "lindbeck2002", "bs1986", "blanchard2017", "bdj2012", "ons2022", "onsdata", "eurostat57", "boe2021", "loc57"}
 # the works of other chapters' blocks this chapter cites
-OTHERS = {"ameco50", "friedman1968", "loc44", "rebelo2005", "nobel2004adv", "nobel2025adv", "statsmodels", "scipy"}
+OTHERS = {"ameco50", "friedman1968", "loc44", "rebelo2005", "nobel2004adv", "nobel2025adv", "statsmodels", "scipy",
+          "gnd44", "loc39", "loc33"}
 # the documents whose pages a bibliography item lists, with their twins
 PAGED = {"nobel2010adv": ("nb10_57", "nb10img_57"), "pissarides2010": ("pisslec_57",),
          "mortensen2010": ("mortlec_57",), "nobel2001adv": ("nb01_57",), "stiglitz2001": ("stiglec_57",),
@@ -1585,7 +1658,9 @@ def witnesses(F, Q):
     assert "nobel1995" in allitems
     # the other chapters' items say what this chapter uses
     for item, words in (("ameco50", ("第 57 章另用", "ZUTN", "labor\\_ameco.csv")),
-                        ("friedman1968", ("第 57 章用第 5、8、9 页",)), ("loc44", ("第 57 章另用弗里德曼",)),
+                        ("friedman1968", ("第 57 章用第 5、8、9 页",)), ("loc44", ("第 57 章另用弗里德曼与菲尔普斯的记录",)),
+                        ("gnd44", ("第 57 章另用菲尔普斯的记录",)), ("loc39", ("第 57 章另用霍尔的记录",)),
+                        ("loc33", ("第 57 章另用希克斯的记录",)),
                         ("rebelo2005", ("第 57 章另用第 18 页",)), ("nobel2004adv", ("第 57 章另用 PDF 第 23 页",)),
                         ("nobel2025adv", ("第 57 章另用第 20、31 页",)),
                         ("statsmodels", ("第 57 章另用", "OLS", "mackinnonp", "adfuller")),
@@ -1603,8 +1678,8 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 57")
 
 
-MARKERS = {"本书的解读": 8, "本书的计算": 28, "本书的推导": 7, "本书的概括": 6, "本书的设定": 3, "本书的核对": 10,
-           "本书的对照": 1}
+MARKERS = {"本书的解读": 11, "本书的计算": 30, "本书的推导": 7, "本书的概括": 6, "本书的设定": 3, "本书的核对": 10,
+           "本书的对照": 2}
 
 
 def counts() -> None:

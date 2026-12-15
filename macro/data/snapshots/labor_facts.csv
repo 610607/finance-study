@@ -109,8 +109,14 @@ pl_upvac,国际,2010,,,,,pisslec_57,p. 402 (PDF p. 7),Equilibrium unemployment i
 pl_britain,英国,1989,,1989;1980,,,pisslec_57,p. 402 (PDF p. 7),"Richard Jackman, Richard Layard and Pissarides (1989) first used it to argue that the rise in unemployment in Britain in the 1980s",Britain in the 1980s
 pl_constant,英国,1989,,,,,pisslec_57,p. 402 (PDF p. 7),"restrictive monetary and fiscal policies, took place at more or less constant vacancies.",constant vacancies
 pl_reasons,英国,2010,,,,,pisslec_57,p. 403 (PDF p. 8),"of the economy from an industrial to a service one intensified, and to more generous income support for the unemployed.","the reasons (the sentence begins on the page before: 'These could be associated with increased mismatch, as the transformation')"
+pl_ltu_buildup,英国,2010,,,,,pisslec_57,p. 403 (PDF p. 8),It was also very likely due to the build-up of long-term unemployment,Britain in the 1980s: long-term unemployment
 pl_ltu,英国,2010,,,,,pisslec_57,p. 403 (PDF p. 8),"Long-term unemployment, meaning unemployment that lasts for a year or more",long-term unemployment
 pl_ltu_incentive,英国,2010,,,,,pisslec_57,p. 403 (PDF p. 8),which disillusions the unemployed and damages the incentives they have to look for work.,long-term unemployment
+pl_ltu_serious,英国,2010,,,,,pisslec_57,p. 403 (PDF p. 8),is a serious consequence of recession that disenfranchises workers from the labour force and prolongs the impact that recession has on the quality of the workforce.,long-term unemployment: its cost
+pl_ltu_1980s,英国,2010,,1980,,,pisslec_57,p. 403 (PDF p. 8),It can explain why the unemployment rate in Britain was not falling in the 1980s,long-term unemployment and Britain in the 1980s (the sentence goes on: 'when the rest of the economy was booming')
+pl_ltu_contain,英国,2010,,,,,pisslec_57,p. 403 (PDF p. 8),Governments realised the negative impact of long-term unemployment,active labour market policies
+pl_ltu_shifts,英国,2010,,,,,pisslec_57,p. 403 (PDF p. 8),"For this reason, more recent recessions do not exhibit the big shifts in the Beveridge curve and the long persistence of the negative shocks in the labour market.",more recent recessions
+pl_ltu_2008,英国,2008,,,,,pisslec_57,p. 403 (PDF p. 8),active policy also played an important role in containing long-term unemployment.,Britain after 2008: active policy
 pl_typical,英国,2008,,,,,pisslec_57,p. 403 (PDF p. 8),The path of the economy in the Beveridge diagram in the recent recession is a typical example of the response of an economy to a negative aggregate shock.,Britain in 2008-2010
 pl_shimer,国际,2005,,2005,,,pisslec_57,p. 405 (PDF p. 10),"But as Robert Shimer (2005) has shown, it is not enough to explain all the amplification of the shocks required to match the data.",Shimer (2005)
 pl_hm,国际,2010,,,,,pisslec_57,p. 405 (PDF p. 10),Subsequent work has shown that it can be enough but only if the firm's profit share from the match is very small,the profit share
@@ -246,6 +252,8 @@ pi_13,国际,2017,,1;3,,,piie1714_57,p. 11 (PDF p. 11),"large and very persisten
 pi_common,国际,2017,,1980,,,piie1714_57,p. 11 (PDF p. 11),"First, the majority of recessions took place around the same time in the early 1980s",the first caveat
 pi_15,国际,2017,,15;22,,,piie1714_57,p. 12 (PDF p. 12),only 15 out of the 22 recessions are associated with increased unemployment,the second caveat
 pi_19,国际,2017,,19,,,piie1714_57,p. 12 (PDF p. 12),the number increases to 19.,the second caveat
+pi_infl,国际,2017,,-0.4;0.12,,,piie1714_57,p. 12 (PDF p. 12),The average annual change over the various post-recession intervals ranges from -0.40 to 0.12 percent.,"the third caveat: inflation after the recessions (the change of the inflation rate, so percentage points)"
+pi_natural,国际,2017,,,,,piie1714_57,p. 12 (PDF p. 12),These are small numbers and suggest that the change in the actual unemployment rate can be interpreted mostly as a change in the natural rate.,the third caveat: the natural rate rose
 boe_title,西班牙,2021,,32;2021;28;313,,,boe2021_57,web page,"Real Decreto-ley 32/2021, de 28 de diciembre, de medidas urgentes para la reforma laboral, la garantía de la estabilidad en el empleo y la transformación del mercado de trabajo. Publicado en: «BOE» núm. 313, de 30/12/2021.",the title and the publication
 boe_tasa,西班牙,2021,,,,,boe2021_57,web page,una anomalía que se expresa especialmente en una tasa de temporalidad inasumible,the preamble
 boe_art15,西班牙,2021,,15;15,,,boe2021_57,web page,"Se modifica el artículo 15, que queda redactado del siguiente modo: «Artículo 15. Duración del contrato de trabajo. 1. El contrato de trabajo se presume concertado por tiempo indefinido.","article 15 of the Estatuto de los Trabajadores, as amended"

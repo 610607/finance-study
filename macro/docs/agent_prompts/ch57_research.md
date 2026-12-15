@@ -31,7 +31,7 @@ three data files and runs the check.
 | onsterms_57, estatcopy_57 | The ONS's terms (Open Government Licence) and Eurostat's copyright notice | HTML |
 | cr_*, loc_*57 | Two Crossref records (Blanchard–Summers 1986; BDJ 2012) and seven LoC authority records | JSON |
 
-Reused rows: Friedman (1968) and his authority record (Chapter 44), Rebelo (2005) and the 2004 background (Chapter
+Reused rows: Friedman (1968) and the authority records of Friedman and Phelps (Chapter 44), Hall's (Chapter 39) and Hicks's (Chapter 33), Rebelo (2005) and the 2004 background (Chapter
 53), the 2025 background (Chapter 56), the European Commission's legal notice (Chapter 50) and the 2004 background's
 version date.
 
@@ -62,3 +62,5 @@ version date.
 - Persistence on AMECO 1960–2025 (the UK from 1971): AR(1) by OLS; the ADF regression (Δu on a constant, the lagged
   level and one lagged change) with statsmodels' OLS and `mackinnonp`, because statsmodels 0.14.5's `adfuller` fails
   on import under pandas 3 (the check asserts the failure). Only the US rejects a unit root (p < 0.01).
+- The power of that test (added in the review): 2,000 simulated stationary AR(1) series with coefficient 0.95 and
+  66 years (numpy's generator, seed 57); under one in ten reject the unit root at 5% (`adf_power()`).

@@ -104,19 +104,23 @@ def lab_dmp():
     crisis = q.loc["2008Q1":"2009Q4"]
     a2.plot(crisis["rate"], crisis["vacancies"], color=OUTPUT, lw=2.0, marker="o", ms=3.0, mec="white", mew=0.4,
             zorder=4)
-    marks = {"2001Q2": (-0.1, -70, "right", "top"), "2008Q1": (-0.15, 0, "right", "center"),
-             "2009Q4": (-0.1, -40, "right", "top"), "2022Q2": (0.15, 0, "left", "center"),
-             "2025Q4": (0.15, 25, "left", "bottom")}
-    for per, (dx, dy, ha, va) in marks.items():
+    # (dx, dy, ha, va, leader): a leader line where the label sits away from a crowded point
+    marks = {"2001Q2": (-0.25, -75, "right", "top", True), "2008Q1": (-0.45, 50, "right", "bottom", True),
+             "2009Q4": (-0.1, -40, "right", "top", False), "2022Q2": (0.15, 0, "left", "center", False),
+             "2025Q4": (0.15, 25, "left", "bottom", False)}
+    for per, (dx, dy, ha, va, leader) in marks.items():
         x, y = q.loc[per, "rate"], q.loc[per, "vacancies"]
         _dot(a2, x, y, INK, size=4.0)
-        _text(a2, x + dx, y + dy, per.replace("Q", T(" 年第 ", "Q")) + T(" 季", ""), INK, ha=ha, va=va,
-              weight="normal", size=7.6)
+        lab = _text(a2, x + dx, y + dy, per.replace("Q", T(" 年第 ", "Q")) + T(" 季", ""), INK, ha=ha, va=va,
+                    weight="normal", size=7.6)
+        if leader:
+            a2.annotate("", xy=(x, y), xytext=(x + dx, y + dy), zorder=6,
+                        arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkA=0, shrinkB=2.5))
     a2.set_xlim(3.3, 8.7)
     a2.set_ylim(300, 1400)
     a2.set_xlabel(T("失业率（%）", "unemployment rate (%)"))
     a2.set_ylabel(T("空缺（千个）", "vacancies (thousands)"))
-    _title(a2, T("(b) 英国：2008 年沿曲线下滑", "(b) UK: down the curve in 2008"))
+    _title(a2, T("(b) 英国：2008—2009 年沿曲线下滑", "(b) UK: down the curve in 2008–2009"))
     assert q["vacancies"].idxmax() == "2022Q2"
     return fig
 
@@ -143,7 +147,9 @@ def lab_europe():
     a1.set_xticks(range(1960, 2030, 10))
     a1.set_xticklabels([str(y) if y % 20 == 0 else "" for y in range(1960, 2030, 10)])
     a1.set_ylabel(T("失业率（%）", "unemployment rate (%)"))
-    _title(a1, T("(a) 欧洲的失业升上去就不下来", "(a) In Europe, unemployment rose and stayed"))
+    _title(a1, T("(a) 1975 年后，法、德的失业再没回到 1960 年代", "(a) After 1975, France and Germany never back to the 1960s"))
+    for c in ("FRA", "DEU"):                             # the title against the whole series
+        assert a.loc[1975:, c].min() > a.loc[1960:1969, c].max(), c
 
     _grid(a2, axis="x")
     names = {"USA": T("美国", "US"), "GBR": T("英国", "UK"), "FRA": T("法国", "France"), "DEU": T("德国", "Germany"),
@@ -155,7 +161,8 @@ def lab_europe():
     a2.barh(y, p.loc[order, "ar"], color=colors, height=0.62, alpha=0.85, zorder=3)
     for yy, c in zip(y, order):
         ar, pv = p.loc[c, "ar"], p.loc[c, "p"]
-        _text(a2, ar + 0.006, yy, T(f"{ar:.2f}（$p$={pv:.2f}）", f"{ar:.2f} ($p$={pv:.2f})"), colors[list(order).index(c)],
+        ps = "<0.01" if pv < 0.01 else f"={pv:.2f}"     # as the text says: below 0.01
+        _text(a2, ar + 0.006, yy, T(f"{ar:.2f}（$p${ps}）", f"{ar:.2f} ($p${ps})"), colors[list(order).index(c)],
               weight="normal", size=7.6)
     a2.set_yticks(y)
     a2.set_yticklabels([names[c] for c in order], fontsize=7.6)
@@ -163,7 +170,7 @@ def lab_europe():
     a2.axvline(1.0, color=INK, lw=0.8, dashes=(1, 2), zorder=2)
     a2.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0])
     a2.set_xlabel(T("一阶自回归系数", "AR(1) coefficient"))
-    _title(a2, T("(b) 在 5% 的水平上只有美国拒绝单位根", "(b) At 5%, only the US rejects a unit root"))
+    _title(a2, T("(b) 5% 水平上只有美国拒绝单位根", "(b) At 5%, only the US rejects a unit root"))
     assert order[0] == "USA" and p.loc["USA", "p"] < 0.01 and (p.drop(index="USA")["p"] > 0.05).all()
     return fig
 
@@ -205,6 +212,7 @@ def lab_spain():
     a2.set_xlim(1994, 2026)
     a2.set_ylim(0, 28)
     a2.set_ylabel(T("失业率（%）", "unemployment rate (%)"))
-    _title(a2, T("(b) 2008—2009 年两国走向相反", "(b) 2008–2009: opposite directions"))
-    assert a.loc[2009, "ESP"] > a.loc[2007, "ESP"] and a.loc[2009, "DEU"] < a.loc[2007, "DEU"]
+    _title(a2, T("(b) 2008 年起西班牙失业猛升，德国没有", "(b) From 2008, Spain's rate soared, Germany's did not"))
+    assert (a.loc[2007:2013, "ESP"].diff().dropna() > 0).all() and a.loc[2013, "ESP"] > 3 * a.loc[2007, "ESP"]
+    assert a.loc[2008:, "DEU"].max() < a.loc[2007, "DEU"]
     return fig
