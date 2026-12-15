@@ -1,0 +1,135 @@
+{
+  "title": "Currency crises in emerging markets: quotations of the BIS Annual Reports for 1995, 1998, 1999 and 2002, the HKMA's slides on the Linked Exchange Rate system, Krugman (1999), Obstfeld (1994), Radelet and Sachs (1998), Sachs, Tornell and Velasco (1996), Eichengreen and Hausmann (1999), Chiodo and Owyang (2002) and the Crossref record of Krugman (1979)",
+  "source": "bis.org (Annual Reports); hkma.gov.hk (slides); stonecenter.gc.cuny.edu (Krugman 1999); eml.berkeley.edu (Obstfeld's copy of his 1994 paper); brookings.edu (Brookings Papers on Economic Activity); kansascityfed.org (the Jackson Hole volume of 1999); fraser.stlouisfed.org (St. Louis Fed Review); api.crossref.org",
+  "url": "https://www.bis.org/publications/annual-report-1998.pdf",
+  "series": "id, dynasty (the country: 墨西哥, 泰国, 韩国, 印度尼西亚, 马来西亚, 菲律宾, 俄罗斯, 阿根廷, 香港, 澳大利亚, 秘鲁, 亚洲 for the region, 拉丁美洲, or 国际 for general findings and for the models), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch61.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'slide N' for the HKMA's slides; 'Crossref record'), quote (verbatim from the text layer, the page image or the record), note (where the row stands in its document)",
+  "retrieved": "2026-12-15",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced as an image (the chapter's figures are drawn from the BIS Data Portal's daily exchange rates, from the figures of Radelet and Sachs's Table 5 and from the book's own calculation of the models of Obstfeld and Krugman). BIS Annual Reports: the BIS's terms of use (https://www.bis.org/about/terms-conditions, rows bis_reuse, bis_translation and bis_original of floating_facts) allow a limited extract with the BIS cited as the source; the original content can be found at https://www.bis.org, and the translations in the book are not official BIS translations. The HKMA's slides: short phrases in Chinese translation, the slides cited. Krugman (1999), Radelet and Sachs (1998), Sachs, Tornell and Velasco (1996), Eichengreen and Hausmann (1999), Chiodo and Owyang (2002): short phrases in Chinese translation, the pages cited. Obstfeld (1994): the author's copy at Berkeley, offered with the permission of the Banque de France (row ob_perm of euro_facts), quoted in short phrases. The Crossref record is bibliographic metadata. No row quotes an e-mail address or an author or contact line: the author line of Krugman (1999), the acknowledgement footnotes of Radelet and Sachs and of Sachs, Tornell and Velasco, and the author footnote of Obstfeld (1994) are left out.",
+  "used_in": [
+    61
+  ],
+  "fetch": "data/fetch/emcrises61.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 61 (references_zh.tex): bis1995, bis1998, bis1999, bis2002, hkma, krugman1999, obstfeld1994 (Chapter 60's entry), radelet1998, sachs1996, eichengreen1999 (Chapter 5's entry, which Chapter 61 extends with the volume's PDF), chiodo2002 (Chapter 1's entry), krugman1979.",
+  "notes": "Every quotation of a source of format pdf or json is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, all strings of a JSON record; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. The text layer of the BIS's 69th Annual Report (1999) prints the per cent sign as '0/0'; the builder and data/fetch/emcrises61.py read it as '%'. Sources of format image: (1) the BIS's 65th Annual Report (1995) and the two Brookings Papers files are scans whose text layer was made by character recognition (letters spaced apart, words run together); each quotation of these is typed with its spacing from the page image and was found in the text layer of its PDF page once spaces and hyphens are removed (and, where the text layer reads a full stop as a comma, once . , ; : and quotation marks are removed too); the lines of Radelet and Sachs's Table 5 (rows rs_t5_*) are matched in the text made with -layout. (2) Three sentences with a printed fraction (6½, ±2¼, 4½), which the text layers print apart or misread, are kept under the keys bis98img_61 and bis02img_61; their parts between the fractions are found in order in the text layer of the page, and the fraction is read as a number (rule 'frac': '2¼' is 2.25). (3) Obstfeld (1994) is a scan without a text layer, the same file as obst94_60 of euro_facts; each quotation is typed from the page image and was checked against a Tesseract reading of its page (pdftoppm -r 300 -gray, tesseract -l eng), with spaces and hyphens removed and, where the reading misreads a Greek letter or a symbol, the words of three or more letters in order. Obstfeld's equations (4)-(9) and the sentences with Greek letters (key obst94img_61), and Krugman's equations (1), (3), (4), (8), (10) and (13) (key kr99img_61), were typed from the pages and are not checked by machine; the book writes Obstfeld's E, i* and T* as e, i^f and T_a, and Krugman's y and p as Y and q (Appendix B). Obstfeld prints 'the domestic-credit process in exogenous' (row ob_exogenous), quoted as printed. Readings of the numbers (checks/check_ch61.py): the figures the rules name, or every figure of the quotation; English cardinals ('two', 'twenty') as numbers. Eichengreen and Hausmann give 44 per cent of Australia's external debt in its own currency (row eh_aus_44) and, on the same page, say that the debt is mainly in Australian dollars so that a depreciation reduces its domestic value (row eh_aus_reduce); with 44 per cent, a depreciation of the Australian dollar raises the Australian-dollar value of the debt, and what falls is its US-dollar value: the chapter says so in its notes on sources. Not used: Krugman (1979) itself (only its Crossref record and the reference in Krugman 1999 were read); Flood and Garber (1984), whose Crossref record could not be fetched (HTTP 429 twice); Sachs, Tornell and Velasco's regressions, which the chapter quotes but does not redo.",
+  "sources": {
+    "bis95_61": {
+      "url": "https://www.bis.org/publications/annual-report-1995.pdf",
+      "format": "image",
+      "sha256": "b850e9f624c5f052d4343be576a9478d6423ddba8e0fbd0018e2632138014950",
+      "version": "Bank for International Settlements, 65th Annual Report, 1st April 1994 - 31st March 1995 (Basle, June 1995), Chapter VII, 'Capital flows and policy in the emerging markets', the section 'The Mexican financial crisis: coping with capital outflows': a scan whose text layer was made by character recognition (some letters spaced apart, words run together, fractions misread); its quotations are treated as read from the page images (format image): each is typed from the page with its printed spacing and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the original content can be found at https://www.bis.org; the translations in the book are not official BIS translations",
+      "retrieved": "2026-12-15"
+    },
+    "bis98_61": {
+      "url": "https://www.bis.org/publications/annual-report-1998.pdf",
+      "format": "pdf",
+      "sha256": "0b9976c3afdab36585aa025d34723be6579777a399fb4273aedf32a00d5b3711",
+      "version": "Bank for International Settlements, 68th Annual Report, 1st April 1997 - 31st March 1998 (Basle, June 1998), Chapters III and VII; the original content can be found at https://www.bis.org; the translations in the book are not official BIS translations",
+      "retrieved": "2026-12-15"
+    },
+    "bis98img_61": {
+      "url": "https://www.bis.org/publications/annual-report-1998.pdf",
+      "format": "image",
+      "sha256": "0b9976c3afdab36585aa025d34723be6579777a399fb4273aedf32a00d5b3711",
+      "version": "the same report: a sentence with '6½' and the line of Table VII.6 with '±2¼', whose fractions the text layer prints apart ('1⁄2'), read on the page images",
+      "retrieved": "2026-12-15"
+    },
+    "bis99_61": {
+      "url": "https://www.bis.org/publications/annual-report-1999.pdf",
+      "format": "pdf",
+      "sha256": "b1c4a32ce7b26c4cd1e78cc04eab20d263cda3796cd81dc80f8c6f104c8226ed",
+      "version": "Bank for International Settlements, 69th Annual Report, 1st April 1998 - 31st March 1999 (Basle, June 1999), Chapters III and VIII; its text layer prints the per cent sign as '0/0', which the builder reads as '%' (a space before '0/0' is dropped); the original content can be found at https://www.bis.org; the translations in the book are not official BIS translations",
+      "retrieved": "2026-12-15"
+    },
+    "bis99img_61": {
+      "url": "https://www.bis.org/publications/annual-report-1999.pdf",
+      "format": "image",
+      "sha256": "b1c4a32ce7b26c4cd1e78cc04eab20d263cda3796cd81dc80f8c6f104c8226ed",
+      "version": "the same report: a sentence with a per cent sign, which the text layer prints as '0/0', read on the page image; the builder finds it in the text layer of its page with '0/0' read as '%' and spaces removed",
+      "retrieved": "2026-12-15"
+    },
+    "bis02_61": {
+      "url": "https://www.bis.org/publications/aer-2002.pdf",
+      "format": "pdf",
+      "sha256": "55a79335e6f8f259f4f2e340ee7ac78ce6e40080a0618bd54ca7d327b1fbd165",
+      "version": "Bank for International Settlements, 72nd Annual Report, 1 April 2001 - 31 March 2002 (Basel, July 2002), Chapter III, 'Argentina'; the original content can be found at https://www.bis.org; the translations in the book are not official BIS translations",
+      "retrieved": "2026-12-15"
+    },
+    "bis02img_61": {
+      "url": "https://www.bis.org/publications/aer-2002.pdf",
+      "format": "image",
+      "sha256": "55a79335e6f8f259f4f2e340ee7ac78ce6e40080a0618bd54ca7d327b1fbd165",
+      "version": "the same report: a sentence with '4½', which the text layer prints as '41/2 %', read on the page image",
+      "retrieved": "2026-12-15"
+    },
+    "hkl_61": {
+      "url": "https://www.hkma.gov.hk/media/eng/publication-and-research/reference-materials/monetary/HKMA_LERS_English_version.pdf",
+      "format": "pdf",
+      "sha256": "d28cff632580a589c7ce51fe0f3d56f57509f34a7a24773e0cb37a1fc5f46684",
+      "version": "Hong Kong Monetary Authority, 'The Linked Exchange Rate system of Hong Kong' (slides; the file bears no date, and its charts run to 2015); the boxes of its two flow charts are quoted in the order of the text layer",
+      "retrieved": "2026-12-15"
+    },
+    "kr99_61": {
+      "url": "https://stonecenter.gc.cuny.edu/files/1999/11/krugman-balance-sheets-the-transfer-problem-and-financial-crises-1999.pdf",
+      "format": "pdf",
+      "sha256": "026d4b9ec3aa380ed8b5f58b47f665ade5e2e2d53126a047872eb699fcef35c3",
+      "version": "Paul Krugman, 'Balance Sheets, the Transfer Problem, and Financial Crises', International Tax and Public Finance 6, 1999, pp. 459-472, the copy on the website of the Stone Center on Socio-Economic Inequality (Graduate Center, CUNY); the author line of the first page is not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "kr99img_61": {
+      "url": "https://stonecenter.gc.cuny.edu/files/1999/11/krugman-balance-sheets-the-transfer-problem-and-financial-crises-1999.pdf",
+      "format": "image",
+      "sha256": "026d4b9ec3aa380ed8b5f58b47f665ade5e2e2d53126a047872eb699fcef35c3",
+      "version": "the same paper: equations (1), (3), (4), (8), (10) and (13), typed from the page (the text layer breaks fractions, subscripts and exponents apart); not checked by the builder",
+      "retrieved": "2026-12-15"
+    },
+    "obst94_61": {
+      "url": "https://eml.berkeley.edu/~obstfeld/ftp/currency_crises/cc.pdf",
+      "format": "image",
+      "sha256": "c266a753352ec331bf2ae63961c0346d76fef068c7e85b79c4eadafbfd72a986",
+      "version": "Maurice Obstfeld, 'The Logic of Currency Crises', Cahiers économiques et monétaires (Banque de France) 43, 1994, pp. 189-213, the author's copy at Berkeley: a scan without a text layer; its quotations are read from the page images (format image) and were checked by the builder against a Tesseract reading of the page made for that purpose only (spaces and hyphens removed; where symbols or Greek letters were misread, the words of three or more letters in order); the same file as obst94_60 of euro_facts (Chapter 60)",
+      "retrieved": "2026-12-15"
+    },
+    "obst94img_61": {
+      "url": "https://eml.berkeley.edu/~obstfeld/ftp/currency_crises/cc.pdf",
+      "format": "image",
+      "sha256": "c266a753352ec331bf2ae63961c0346d76fef068c7e85b79c4eadafbfd72a986",
+      "version": "the same paper: equations (4)-(9) of section 1.2 and the sentences with Greek letters, typed from the page images (not checked against the Tesseract reading)",
+      "retrieved": "2026-12-15"
+    },
+    "rs98_61": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1998/01/1998a_bpea_radelet_sachs_cooper_bosworth.pdf",
+      "format": "image",
+      "sha256": "6941dd9dbba06e62b2c98777a31bc8fba542fd065ef85bf26748dfc6a6a09f98",
+      "version": "Steven Radelet and Jeffrey D. Sachs, 'The East Asian Financial Crisis: Diagnosis, Remedies, Prospects', Brookings Papers on Economic Activity 1998(1), pp. 1-90 (with the comments of Richard N. Cooper and Barry P. Bosworth in the same file): a scan whose text layer was made by character recognition (some letters spaced apart, words run together, fractions misread); its quotations are treated as read from the page images (format image): each is typed from the page with its printed spacing and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the lines of Table 5 are matched in the text layer made with -layout; the acknowledgement footnote is not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "stv96_61": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1996/01/1996a_bpea_sachs_tornell_velasco_calvo_cooper.pdf",
+      "format": "image",
+      "sha256": "1837ef8a94e09227a692625768303d1f8801b6f5aba660f75809b40605afb47d",
+      "version": "Jeffrey D. Sachs, Aaron Tornell and Andrés Velasco, 'Financial Crises in Emerging Markets: The Lessons from 1995', Brookings Papers on Economic Activity 1996(1), pp. 147-215 (with the comments of Guillermo A. Calvo and Richard N. Cooper in the same file): a scan whose text layer was made by character recognition (some letters spaced apart, words run together, fractions misread); its quotations are treated as read from the page images (format image): each is typed from the page with its printed spacing and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the acknowledgement footnote is not quoted",
+      "retrieved": "2026-12-15"
+    },
+    "eh99_61": {
+      "url": "https://kansascityfed.org/documents/3551/1999-S99eich.pdf",
+      "format": "pdf",
+      "sha256": "93bca81509cb54aecd55ae67f125ef15d70588fd94cbc816fa1631824160f432",
+      "version": "Barry Eichengreen and Ricardo Hausmann, 'Exchange Rates and Financial Fragility', in New Challenges for Monetary Policy (Federal Reserve Bank of Kansas City, Economic Policy Symposium, Jackson Hole, 1999), pp. 329-368, the paper's PDF on the bank's website",
+      "retrieved": "2026-12-15"
+    },
+    "co02_61": {
+      "url": "https://fraser.stlouisfed.org/files/docs/publications/frbslreview/rev_stls_2002_v84_no6.pdf",
+      "format": "pdf",
+      "sha256": "75ef87a859cfea7d108e564e7a23efe0787edd8b8401d67256ae818aeec71b8e",
+      "version": "Anthony J. Chiodo and Michael T. Owyang, 'A Case Study of a Currency Crisis: The Russian Default of 1998', Federal Reserve Bank of St. Louis Review 84(6), November/December 2002, pp. 7-17; FRASER's PDF of the whole issue, the same file as chiodo2002 of intro_facts (Chapter 1)",
+      "retrieved": "2026-12-15"
+    },
+    "xref_krugman61": {
+      "url": "https://api.crossref.org/works/10.2307/1991793",
+      "format": "json",
+      "sha256": "9f111945881e461818e77622fb77b20563ba30cc657be2d14e938e1677424049",
+      "version": "Crossref REST API, the record of DOI 10.2307/1991793 (Krugman 1979); the article itself was not read",
+      "retrieved": "2026-12-15"
+    }
+  }
+}

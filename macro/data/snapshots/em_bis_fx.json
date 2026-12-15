@@ -1,0 +1,78 @@
+{
+  "title": "Daily exchange rates against the US dollar of the Mexican peso, the baht, the rupiah, the won, the ringgit, the Philippine peso, the Hong Kong dollar, the rouble and the Argentine peso, 1994-2002 (Chapter 61: currency crises in emerging markets)",
+  "source": "Bank for International Settlements, BIS Data Portal: bilateral exchange rates (WS_XRU, daily, averages of observations through the period), CSV answers of the SDMX API (stats.bis.org)",
+  "url": "https://data.bis.org/topics/XRU",
+  "series": "date (YYYY-MM-DD, the days on which the Portal gives at least one of the nine values); mx_mxn: Mexican pesos per US dollar; th_thb: baht per US dollar; id_idr: rupiah per US dollar; kr_krw: won per US dollar; my_myr: ringgit per US dollar; ph_php: Philippine pesos per US dollar; hk_hkd: Hong Kong dollars per US dollar; ru_rub: roubles per US dollar; ar_ars: Argentine pesos per US dollar. The values are copied as the API prints them; an empty cell is a day the Portal gives no value or marks as missing (NaN). The rouble is the Portal's RUB series (the rouble redenominated in 1998: 1 new rouble = 1,000 old); the chapter uses it from August 1998 only.",
+  "retrieved": "2026-12-15",
+  "license": "Source: BIS (Bank for International Settlements), BIS Data Portal. The Data Portal's terms (https://data.bis.org/help/legal, row bisdata_terms of floating_facts): the use of the statistics is unrestricted, provided that the BIS is cited as the source and that a translation is stated not to be an official BIS translation. The labels of the chapter's figure are the book's Chinese, not an official BIS translation.",
+  "used_in": [
+    61
+  ],
+  "fetch": "data/fetch/emcrises61.py",
+  "notes": "Chapter 61 uses the series in its text (the baht on 1 and 2 July 1997; the peso on 19 and 22 December 1994 and its lowest value to November 1995; the won on 30 June and 23 December 1997; the rouble on 14 August, 9 September and 31 December 1998; the Argentine peso on 28 December 2001 and 26 June 2002; the rupiah's weakest days in January and in all of 1998; the largest fall in a year from 30 June 1997 of the five Asian currencies) and in Figure em_fx (the dollar value of each currency in the year after its starting day, by calendar day, the starting day = 100; and the largest fall in the year after the starting day against Radelet and Sachs's ratio of short-term debt to reserves). The nine answers are listed under documents with their SHA-256; data/fetch/emcrises61.py rebuilds this file from them.",
+  "documents": {
+    "bisxrumx_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.MX.MXN.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "e6d045e3e6fa87b5561b403913cbfb6b0560e81f2bfd6a17d73852fe5ad6777a",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.MX.MXN.A (Mexico, Mexican pesos per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    },
+    "bisxruth_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.TH.THB.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "3bbf003a701a32c3fce1d19d79afd86cd5ebe5b774ce43f8ffb51a00e335278a",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.TH.THB.A (Thailand, baht per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    },
+    "bisxruid_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.ID.IDR.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "b128b26d727317c5530a99eada4defd12f993ab2d6ca79679060fda6c8244e31",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.ID.IDR.A (Indonesia, rupiah per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    },
+    "bisxrukr_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.KR.KRW.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "7b25b18291f646b362bc70e7f9dc2dac4e6c43119b5195a1ad3d1a38577964f0",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.KR.KRW.A (Korea, won per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    },
+    "bisxrumy_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.MY.MYR.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "dcfa2863e590a3a4afc2863b9e7794c6b13cea19a359044e3399e932ae2a6786",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.MY.MYR.A (Malaysia, ringgit per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    },
+    "bisxruph_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.PH.PHP.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "4dd1727facdc123962e264476481af37ff576f3143c4ba3c9d737f739020573c",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.PH.PHP.A (the Philippines, Philippine pesos per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    },
+    "bisxruhk_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.HK.HKD.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "d899e92e6313bf2f997041e139072d27a0852c76a2ef3a3f33adbc74d8506532",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.HK.HKD.A (Hong Kong SAR, Hong Kong dollars per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    },
+    "bisxruru_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.RU.RUB.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "d4641ac06e91714486adf6140af103f290f7799b3b40f47d4251b81e2ad94af7",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.RU.RUB.A (Russia, roubles per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    },
+    "bisxruar_61": {
+      "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.AR.ARS.A?format=csv&labels=both&startPeriod=1994-01-01&endPeriod=2002-12-31",
+      "format": "txt",
+      "sha256": "60bb9b60fd9d42cdc72731c0bbb44f5e68b4a68f8eeb48522ba537cc063cfc00",
+      "version": "BIS Data Portal, dataflow WS_XRU, series D.AR.ARS.A (Argentina, Argentine pesos per US dollar), daily, average of observations through the period; CSV answer of the SDMX API with labels, 1 January 1994 - 31 December 2002",
+      "retrieved": "2026-12-15"
+    }
+  }
+}

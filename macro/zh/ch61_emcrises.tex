@@ -1,15 +1,348 @@
-% 第 61 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 61 章”，写法见 docs/STYLE.md。
+% 第 61 章。数字与模型：checks/check_ch61.py；图：figsrc/fig_ch61.py。
+% 史料：emcrises_facts（取数脚本 data/fetch/emcrises61.py）；国际清算银行数据门户的日汇率 em_bis_fx 由同一个脚本生成；俄罗斯 1997—1998 年的窄带、短期国债的非居民份额、贷款利率、8 月 17 日与产出用第 1 章的 intro_facts（chiodo2002）；Obstfeld 1994 年的扫描本与第 60 章的 euro_facts 同一份；第二代模型的门槛用 checks/check_ch60.py 的函数。
 \chapter{新兴市场的货币危机}\label{ch:emcrises}
 
 \begin{chapterguide}
 \guidequestion{储备看起来还够的时候，投机攻击为什么会突然发生？}
 \begin{guidegoals}
-\item 推导三代货币危机模型（Krugman 1979；Obstfeld 1996；资产负债表与“原罪”）；
+\item 推导第一代货币危机模型（克鲁格曼 1979，按 Obstfeld 1994 的写法），与第二代对照，并用克鲁格曼 1999 年的资产负债表模型说明第三代；
 \item 分析墨西哥（1994）、亚洲（1997）、俄罗斯（1998）与阿根廷（2001）的危机，完整复盘俄罗斯 1998 年；
-\item 解释“原罪”（Eichengreen \& Hausmann 1999）与货币错配；
+\item 解释“原罪”（Eichengreen 与 Hausmann 1999）与货币错配；
 \item 以香港联系汇率作对照，讨论货币局制度成立的条件。
 \end{guidegoals}
 \guideprereq{\chref{ch:mundell}\enspace\nameref{ch:mundell}；\chref{ch:transition}\enspace\nameref{ch:transition}；\chref{ch:external}\enspace\nameref{ch:external}}
 \end{chapterguide}
 
-\chapterstub
+1997 年 7 月 2 日是星期三。这一天，泰国当局让泰铢浮动\cite{bis1998}。按国际清算银行数据门户的日平均，前一天 1 美元合 24.5 泰铢，这一天合 30.2 泰铢\cite{bisdata61}。一天之内，泰铢的美元价值少了约 19\%（本书的计算）。到这一年年底，泰铢对美元的价值跌去约 45\%\cite{bis1998}。
+% 据: b98_c_jul2, b98_45
+
+麻烦在年初就有了。国际清算银行说，1997 年初泰国的出口持续低迷，1996 年占 GDP 8\% 的经常账户逆差看不到缩小的希望\cite{bis1998}。上半年的干预挡不住资本外流，到 7 月初，当局只得让泰铢浮动\cite{bis1998}。按 Radelet 与萨克斯（Jeffrey D. Sachs，1954 年生）的表 5，1997 年年中泰国欠外国银行的短期债务是 456 亿美元\cite{radelet1998}。泰国的外汇储备是 314 亿美元\cite{radelet1998}。
+% 据: b98_slump, b98_forced, rs_t5_th
+
+钱的流向在一年里掉了头。Radelet 与萨克斯说，印度尼西亚、韩国、马来西亚、菲律宾与泰国五国的私人资本净流入，1996 年是 930 亿美元，1997 年变成净流出约 121 亿美元\cite{radelet1998}。这 1,050 亿美元的逆转，约为五国危机前美元 GDP 的 11\%\cite{radelet1998}。国际清算银行说，1996 年到 1997 年下半年，流向亚洲的资本从年率近 1,000 亿美元的流入，变成了大约同样规模的流出\cite{bis1998}。
+% 据: rs_t1_flows, rs_swing, b98_swing
+
+按这两个数，泰国欠外国银行的短期债务（下文简称短期外债）是储备的 1.5 倍\cite{radelet1998}。1994 年底的墨西哥，这个比率是 5.2\cite{radelet1998}。\chref{ch:euro}讲过，1992 年欧洲的汇率危机里，储备流失并不是迫使当局贬值的原因。问题由此而来：储备看起来还够的时候，投机攻击为什么会突然发生？
+% 据: rs_t5_title, rs_t5_cols, rs_t5_th, rs_t5_mx
+
+\section{当时的世界}\label{sec:em-world}
+
+1980 年代的债务危机以后，资本又回到了新兴市场。\chref{ch:latamdebt}讲过布雷迪计划。Radelet 与萨克斯说，五国的私人资本净流入从 1994 年的 405 亿美元涨到 1996 年的 930 亿美元\cite{radelet1998}。他们说，直到危机来临，外国投资者一直把资金涌进这个地区\cite{radelet1998}。
+% 据: rs_t1_flows, rs_flooded
+
+许多国家用钉住的汇率当名义锚。国际清算银行 1995 年说，汇率锚在几个较大的拉美国家很快压下了很高的通胀\cite{bis1995}。官方的汇率承诺看得见，便于动员公众支持稳定计划\cite{bis1995}。它接着说，在许多情形下，不能指望汇率锚是永久的\cite{bis1995}。国内工资与物价的惯性带来大额经常账户逆差时，汇率承诺的可信度就会削弱\cite{bis1995}。
+% 据: b95_anchor, b95_visibility, b95_notpermanent, b95_slippage
+
+固定汇率下，央行盯的是汇率，不是短期利率。香港金融管理局用联系汇率说明这一点\cite{hkma}。资金外流、港元受压时，货币局买入港元，货币基础收缩，利率上升\cite{hkma}。市场因为港元利率较高而买入港元，汇率就稳住了\cite{hkma}。资金流入时反过来，货币基础扩张，利率下降\cite{hkma}。利率由守住汇率的需要决定，央行不能再另定一个利率目标（本书的概括）。
+% 据: hk_out1, hk_out2, hk_out3, hk_in
+
+货币局是最硬的一种钉住。按金管局的说明，1982—1983 年中英两国就香港前途的谈判引发信心危机，港元大幅贬值\cite{hkma}。政府在 1983 年 10 月 17 日建立了联系汇率，这是一种货币局制度\cite{hkma}。货币基础全部由外汇储备支持，货币基础的变动要有储备的相应变动对应\cite{hkma}。金管局把货币政策的目标定为港元汇率稳定在约 7.80 港元兑 1 美元\cite{hkma}。
+% 据: hk_hist, hk_oct83, hk_board, hk_backed, hk_target
+
+多数国家的钉住没有这么硬。墨西哥用的是汇率带，危机以前宽约 12\%—13\%\cite{bis1995}。印度尼西亚用干预带，1997 年 7 月把带宽从 8\% 放宽到 12\%\cite{bis1998}。菲律宾事实上钉住美元\cite{bis1998}。俄罗斯 1997 年把卢布限制在 1 美元合 5 到 6 卢布的窄带里\cite{chiodo2002}。阿根廷与香港用货币局\cite{bis1995}。
+% 据: b95_band, b98_rupiah_band, b98_php_peg, co_band, b95_boards
+
+危机以前，亚洲的宏观管理是被当作榜样的。克鲁格曼（Paul Krugman，1953 年生）1999 年说，直到 1997 年夏天，许多人还在附和世界银行 1993 年那份报告的结论\cite{krugman1999}。那个结论是，良好的宏观与汇率管理是亚洲成功的要素之一\cite{krugman1999}。\chref{ch:eastasia}讲过这份报告，研究组也说过，经济体与全球资本市场越连越紧。按一般的标准，各国政府的预算状况良好\cite{krugman1999}。
+% 据: kr_miracle, kr_budget
+
+\section{第一代模型}\label{sec:em-first}
+
+最早的货币危机模型来自克鲁格曼 1979 年的论文\cite{krugman1979}。Obstfeld 1994 年说，克鲁格曼设想一国的储备一用完就必须放弃钉住\cite{obstfeld1994}。他的惊人发现是，有远见的投机者必然在储备耗尽以前发起攻击，在那一刻买走剩下的全部储备\cite{obstfeld1994}。这个时刻可以精确地确定\cite{obstfeld1994}。下面按 Obstfeld 文中第 1.2 节的写法讲\cite{obstfeld1994}。
+% 据: kx_title, ob_set_out, ob_remarkable, ob_precisely, ob_sec12
+
+设本币高能货币的需求是$M_t/P_t=A\exp(-\eta i_t)$，$A$是常数，$\eta>0$是货币需求对利率的敏感度\cite{obstfeld1994}。资本完全流动，有完全的预见，国内利率由利率平价决定，$i^{f}$是不变的外国利率\cite{obstfeld1994}。外国物价定为 1，按购买力平价，价格水平就是汇率$e_t$，即 1 单位外币合多少本币\cite{obstfeld1994}。
+\begin{keyeq}
+\frac{M_t}{P_t}=A\exp(-\eta\, i_t),\qquad i_t=i^{f}+\frac{\dot e_t}{e_t},\qquad P_t=e_t .\label{eq:em-money}
+\end{keyeq}
+% 据: ob_eq4, ob_eq4def, ob_eq5, ob_eq5img, ob_exrate, ob_ppp1, ob_eta
+
+央行的资产负债表是$M_t=C_t+e_t f_t$，$C_t$是国内信贷，$f_t$是以外币计的储备\cite{obstfeld1994}。克鲁格曼式的模型假定国内信贷外生，以不变的速度$\gamma>0$增长，国际收支的压力全由储备承担\cite{obstfeld1994}。汇率钉在$\bar e$时预期贬值为零，货币需求不变，$\bar M=\bar e A\exp(-\eta i^{f})$\cite{obstfeld1994}。记储备在货币里的份额为$\omega_t$，储备按下式减少\cite{obstfeld1994}：
+\begin{keyeq}
+M_t=C_t+e_t f_t,\qquad \frac{\dot C_t}{C_t}=\gamma,\qquad \frac{\dot f_t}{f_t}=-\frac{1-\omega_t}{\omega_t}\,\gamma\quad(e_t=\bar e) .\label{eq:em-reserves}
+\end{keyeq}
+% 据: ob_eq6, ob_exogenous, ob_eq7, ob_eq7img, ob_mbar, ob_eq8
+
+储备有下限，设为零；储备一碰到下限，当局就让汇率永久浮动\cite{obstfeld1994}。Obstfeld 用影子汇率找崩溃的时刻\cite{obstfeld1994}。影子汇率是储备全部落入私人手中以后，按当时的国内信贷让外汇市场出清的浮动汇率\cite{obstfeld1994}。浮动以后$M_t=C_t$，汇率与国内信贷同速上升，利率是$i^{f}+\gamma$（本书的推导）。取$A=1$，影子汇率是\cite{obstfeld1994}
+\begin{keyeq}
+\ln\tilde e_t=\eta\,(i^{f}+\gamma)+\ln C_t .\label{eq:em-shadow}
+\end{keyeq}
+% 据: ob_zero, ob_float, ob_intersect, ob_shadow_def, ob_eq9, ob_norm
+
+影子汇率与钉住的汇率相交的时刻$T_{\mathrm a}$，就是攻击的时刻\cite{obstfeld1994}。在此以前影子汇率低于$\bar e$，买走储备的人随后要贬值受损，没有人攻击（本书的解读）。在此以后，攻击能赚到一笔跳升的利得，没有人会等（本书的解读）。Obstfeld 说，均衡的要点是储备在$T_{\mathrm a}$一下子跳到零，而不是平滑地降到储备耗尽的$\hat T$\cite{obstfeld1994}。储备必须跳，汇率才不跳\cite{obstfeld1994}。预期贬值率从 0 升到$\gamma$，利率跟着升到$i^{f}+\gamma$，货币供给必须恰好减少到容纳实际货币需求的下降\cite{obstfeld1994}。
+% 据: ob_intersect, ob_jump, ob_jump2, ob_rises, ob_rises_img
+
+两个时刻之间的距离很简单（本书的推导）。没有攻击时，储备在国内信贷长到$\bar M$的那天耗尽。攻击那天$\tilde e=\bar e$，由式~\eqref{eq:em-shadow}，那天的国内信贷是$\bar M\exp(-\eta\gamma)$。国内信贷的增长率是$\gamma$，于是
+\begin{keyeq}
+\hat T-T_{\mathrm a}=\eta,\qquad \bar e\, f(T_{\mathrm a}^{-})=\bar M\,\bigl[1-\exp(-\eta\gamma)\bigr] .\label{eq:em-attack}
+\end{keyeq}
+攻击提前的年数正好等于$\eta$，攻击当天被一次买走的储备大于零（本书的推导）。Obstfeld 说，$\eta$越大，攻击越早\cite{obstfeld1994}。$\eta=0$时储备要到$\hat T$才归零，因为转为浮动不会让货币需求骤降\cite{obstfeld1994}。
+% 据: ob_bigger, ob_eta0
+
+\begin{example}{储备还剩多少时被攻击}\label{ex:em-first}
+设$A=1$，$\bar e=1$，$i^{f}=5\%$，$\eta=0.5$，国内信贷每年增长$\gamma=20\%$，开始时储备占货币的一半（本书的设定）。（1）没有攻击时，储备哪一年耗尽？（2）攻击在哪一年发生？（3）攻击当天被买走的储备有多少？
+\solution （1）$\bar M=\exp(-\eta i^{f})$，略小于 1。国内信贷从$\bar M/2$长到$\bar M$，要$\hat T=\ln 2/0.2=3.47$年（本书的计算）。（2）用 SciPy 的 brentq 解$\tilde e_t=\bar e$（\figref{fig:em_model}(a)），得$T_{\mathrm a}=2.97$年（本书的计算）。它比$\hat T$早半年，正是$\eta$（本书的计算）。（3）被买走的储备是货币量的$1-\exp(-\eta\gamma)$，即 9.5\%（本书的计算）。这约为开始时储备的 19\%（本书的计算）。利率从 5\% 跳到 25\%，实际货币需求恰好减少 9.5\%（本书的计算）。
+\end{example}
+
+\fig{em_model}{两代模型的例子（本书的计算）。(a) 第一代（\exref{ex:em-first}）：储备占货币的份额（\%）。虚线是没有攻击、储备平滑耗尽的路径，实线是有远见的投机者在$T_{\mathrm a}=2.97$年一次买走剩余储备的路径。(b) 第三代（\exref{ex:em-third}）：贷款人预期的投资（横轴）与实际的投资（纵轴），斜线是 45 度线；三个交点是三个均衡，中间那个不稳定。}{fig:em_model}
+
+Chiodo 与 Owyang 概括说，第一代模型把危机归于政府的债务与当局控制不住预算\cite{chiodo2002}。它的主要贡献，是指出国内财政政策与固定汇率之间的矛盾\cite{chiodo2002}。他们也说它有两个缺点\cite{chiodo2002}。它要求人们突然调高对贬值可能的估计，也解释不了危机为什么传到别国\cite{chiodo2002}。
+% 据: co_first, co_contribution, co_lacking, co_lacking2
+
+\begin{compare}{第一代与第二代模型}{第一代（克鲁格曼 1979）}{第二代（Obstfeld 1994，\chref{ch:euro}）}
+\cmprow{危机的根源}{国内信贷持续扩张，与钉住相矛盾\cite{obstfeld1994}}{守住平价的代价，政府在通胀与产出之间权衡\cite{obstfeld1994}}
+\cmprow{政府}{机械地用储备守汇率，国内信贷照常增长\cite{obstfeld1994}}{比较守与不守的损失，选小的一个\cite{obstfeld1994}}
+\cmprow{攻击的时刻}{影子汇率碰到平价的那一刻，可以算出\cite{obstfeld1994}}{取决于预期，可能有多重均衡\cite{obstfeld1994}}
+\cmprow{储备}{攻击当天一次被买光\cite{obstfeld1994}}{储备流失不是贬值的原因\cite{obstfeld1994}}
+\cmprow{参数变大时}{$\eta$变大，攻击提前（本书的推导）}{调整平价的代价$c$变大，好均衡的门槛右移（本书的计算）}
+\cmpsum{第一代的根源在国内信贷，攻击的时刻算得出来；第二代的根源在政府的权衡，攻击取决于预期，可能自我实现（本书的概括）。}
+\end{compare}
+% 据: ob_exogenous, ob_eq7, ob_intersect, ob_jump, ob_tradeoff, ob_eq31, ob_switch, ob_reserves
+
+\section{墨西哥，1994 年}\label{sec:em-mexico}
+
+\chref{ch:latamdebt}讲过 1982 年的墨西哥危机。1994 年的危机分两步。国际清算银行说，1994 年 3 月一位总统候选人遇刺，引发了对比索（即墨西哥的货币）的挤兑\cite{bis1995}。当局大幅提高利率、卖出储备，也让比索下跌\cite{bis1995}。到 3 月底，比索比 1993 年底低了约 8\%\cite{bis1995}。此后对汇率带能否维持的怀疑一直没有消除，当局不愿再加息，比索计价的证券越来越难卖\cite{bis1995}。
+% 据: b95_march, b95_8pct, b95_doubts
+
+到期的国债于是换成了 tesobonos，一种与美元挂钩的短期证券\cite{bis1995}。到 1994 年底，银行体系以外持有的 tesobonos 约 210 亿美元，一年前还不到 20 亿美元\cite{bis1995}。其中非居民持有 170 多亿美元\cite{bis1995}。商业银行也欠下了大量短期美元债\cite{bis1995}。按 Radelet 与萨克斯的表 5，1994 年底墨西哥的短期外债是 332 亿美元，储备只有 64 亿美元\cite{radelet1998}。
+% 据: b95_tesobonos, b95_tesobonos2, b95_21bn, b95_17bn, b95_banks, rs_t5_mx
+
+年底的第二次挤兑由恰帕斯州重新紧张的局势触发，这时储备已经耗尽，短期美元债又很重\cite{bis1995}。这一次国内利率没有像年初那样大幅提高\cite{bis1995}。12 月 20 日，当局调整汇率带，实际把下限贬了 13\%\cite{bis1995}。两天以后资本外逃不止，汇率改为浮动\cite{bis1995}。按日平均，1 美元 12 月 19 日合 3.5 比索，22 日合 4.9 比索\cite{bisdata61}。到 1995 年 11 月 9 日（\figref{fig:em_fx}(a)），比索的美元价值比 12 月 19 日少了 57\%（本书的计算）。
+% 据: b95_chiapas, b95_rates, b95_dec20, b95_float
+
+外部援助的规模前所未有，又有基金组织认可的稳定方案与短期利率的大幅提高，比索才得到喘息\cite{bis1995}。1994 年 12 月底到 1995 年 4 月底，非居民持有的 tesobonos 兑付了 70 多亿美元\cite{bis1995}。货币市场利率到 5 月中仍略高于 50\%\cite{bis1995}。一种估计说，1995 年 4 月的坏账占全部贷款的 15\%\cite{bis1995}。
+% 据: b95_assistance, b95_7bn, b95_50, b95_npl
+
+国际清算银行说，这一次与 1980 年代初的债务危机很不一样\cite{bis1995}。外部逆差与按许多标准都健康的微观、宏观基本面同时存在，经常账户逆差也不反映失控的预算赤字\cite{bis1995}。墨西哥逐步放宽了汇率带，到头来约 12\%—13\% 的带宽仍不足以让实际汇率向下调整\cite{bis1995}。它认为，等到储备低到市场逼着调整，当局后来回旋的余地就很小了\cite{bis1995}。
+% 据: b95_unlike, b95_healthy, b95_budget, b95_band, b95_waiting
+
+危机随后传开，被叫作龙舌兰效应\cite{sachs1996}。国际清算银行说，墨西哥是新兴市场的标杆，它的债券常被用作给别的新兴经济体的国际债券定价的基准\cite{bis1995}。比索贬值以后，几乎所有拉美发行人都进不了国际债券市场\cite{bis1995}。萨克斯、Tornell 与 Velasco 1996 年比较了 20 个新兴市场，发现危机并不是随意传播的\cite{sachs1996}。
+% 据: stv_tequila, b95_standard, b95_benchmark, b95_driedup, stv_twenty, stv_notrandom, stv_random2
+
+他们说，决定一国是否容易遭到攻击的有三条：实际汇率大幅升值，银行体系虚弱，外汇储备低\cite{sachs1996}。M2 与储备之比高、实际汇率高估、1994 年以前银行贷款大增的国家，1995 年的危机指数都偏高\cite{sachs1996}。这三个变量解释了危机指数差异的将近七成\cite{sachs1996}。墨西哥与秘鲁都有大幅的实际升值与贷款繁荣，只有墨西哥的危机指数高\cite{sachs1996}。区别在储备：秘鲁的 M2 只有储备的 1.4 倍，墨西哥是 9.1 倍\cite{sachs1996}。
+% 据: stv_three, stv_found, stv_seventy, stv_peru, stv_peru_m2
+
+\section{亚洲，1997 年}\label{sec:em-asia}
+
+泰铢浮动以后，压力很快转到别国。按国际清算银行的大事记，7 月 2 日泰铢浮动以后，压力扩散到菲律宾比索、马来西亚林吉特与印度尼西亚盾\cite{bis1998}。8 月 14 日印度尼西亚盾浮动\cite{bis1998}。10 月 20—23 日香港金融动荡，恒生指数三天跌了 23\%\cite{bis1998}。11 月 20 日，韩元每日波动的幅度放宽到上下 10\%\cite{bis1998}。12 月 16 日韩元浮动\cite{bis1998}。
+% 据: b98_c_jul2, b98_c_aug14, b98_c_oct, b98_c_nov20, b98_c_dec16
+
+传染先沿着地区走。国际清算银行认为，泰国的危机传到印度尼西亚、马来西亚与菲律宾，主要是因为投资者习惯把这几国放在一起看\cite{bis1998}。这只部分出于它们经济状况的相似\cite{bis1998}。危机以前，三国股市每周的涨跌就与泰国相关\cite{bis1998}。危机开始以后，各地股市之间的相关更强了\cite{bis1998}。\chref{ch:periphery}讲过，1890 年拉美各国一起受害，与它们共同的债权人英国关系很大。
+% 据: b98_group, b98_group2, b98_corr, b98_corr2
+
+Radelet 与萨克斯认为这是一场恐慌。他们说，这几次危机都有自我实现的成分：债权人撤资，层层叠加成金融恐慌，经济收缩得没有必要那么深\cite{radelet1998}。对每个债权人，抢在别人前面撤是理性的，合起来的结果却是灾难\cite{radelet1998}。东亚经济一代人以来非常成功，1997 年的危机又基本没有被预料到\cite{radelet1998}。他们认为，单用金融体系的缺陷解释不了危机的深度\cite{radelet1998}。
+% 据: rs_selffulfil, rs_rational, rs_successful, rs_unanticipated, rs_alone
+
+短期外债与储备之比，把五国分成了两组（本书的概括）。1997 年年中，韩国、印度尼西亚与泰国的短期外债分别是储备的 2.1、1.7 与 1.5 倍\cite{radelet1998}。马来西亚与菲律宾是 0.6 与 0.8 倍\cite{radelet1998}。从 1997 年 6 月 30 日起的一年里（\figref{fig:em_fx}(b)），前三国货币的美元价值最多跌去 55\%—84\%（本书的计算）。后两国跌去 42\%—47\%（本书的计算）。
+% 据: rs_t5_kr, rs_t5_id, rs_t5_th, rs_t5_my, rs_t5_ph
+
+\fig{em_fx}{危机中的汇率（国际清算银行数据门户，日平均；本书的计算）\cite{bisdata61}。(a) 1 单位本币值多少美元，以起算日为 100，横轴是起算以后的天数，画到一年：墨西哥比索从 1994 年 12 月 19 日起算，泰铢从 1997 年 7 月 1 日，印度尼西亚盾从 8 月 13 日，韩元从 11 月 19 日，卢布从 1998 年 8 月 14 日，阿根廷比索从 2001 年 12 月 28 日；港元（虚线，方块）从 1997 年 7 月 1 日起算。(b) 短期外债与储备之比\cite{radelet1998}，与此后一年里本币美元价值的最大跌幅：亚洲五国按 1997 年年中的比率与 6 月 30 日以后的一年，墨西哥按 1994 年底的比率与 12 月 19 日以后的一年。}{fig:em_fx}
+
+\begin{case}{韩国 · 1997 · 短期借来的钱}
+韩国的工业产能在 1990 年代中期大规模扩张，资金大多来自银行信贷\cite{bis1998}。大企业集团的债务与股本之比接近 500\%\cite{bis1998}。1996 年出口收入下滑，经常账户逆差扩大到 GDP 的近 5\%\cite{bis1998}。银行部门尤其依赖很短期的外国银行同业信贷额度\cite{bis1998}。1997 年 1 月韩宝钢铁破产，留下 58 亿美元债务，此后三美钢铁、起亚汽车也陷入困境\cite{radelet1998}。
+% 据: b98_kr_buildup, b98_kr_capacity, b98_kr_500, b98_kr_ca5, b98_kr_interbank, rs_hanbo
+
+国际清算银行说，韩国的经常账户逆差不大，通胀低，韩元 1995 年以来也一直在贬值，仍然受到很大压力\cite{bis1998}。到 11 月下旬，韩国似乎站在对短期外债违约的边缘\cite{bis1998}。按日平均，1 美元 6 月 30 日合 890 韩元，12 月 23 日合 1,960 韩元\cite{bisdata61}。12 月 4 日，基金组织批准了创纪录的 210 亿美元备用信贷，当即拨付 56 亿美元\cite{bis1998}。
+% 据: b98_kr_modest, b98_kr_brink, b98_c_dec4
+
+1998 年 1 月 29 日，韩国与外国债权人达成协议，把 240 亿美元的短期债务换成政府担保的贷款\cite{bis1998}。此后汇率稳住了，利率从 1997 年底推到的 30\% 左右回落\cite{bis1998}。代价也在上升：1998 年初制造业产量减少 10\%，失业率升到 6.5\%，通胀接近 10\%\cite{bis1998}。按 Radelet 与萨克斯的表 5，1997 年年中韩国的短期外债是 702 亿美元，储备是 341 亿美元\cite{radelet1998}。银行借短期的外币，撑着企业长期的投资，币种与期限都错配了（本书的解读）。
+\end{case}
+% 据: b98_c_jan29, b98_kr_rates, b98_kr_mounted, b98_kr_costs, b98_kr_costs2, rs_t5_kr
+
+这样的危机，前两代模型都解释得不好（本书的概括）。克鲁格曼说，亚洲各国几乎没有预警就遭遇了危机，看不出谁需要为竞争力或宏观的理由而贬值\cite{krugman1999}。他说，要理解 1997—1998 年新兴市场危机的数目与性质，需要第三代模型\cite{krugman1999}。他的候选强调两件事：企业的资产负债表决定它们能投资多少，资本流动影响实际汇率\cite{krugman1999}。
+% 据: kr_warning, kr_nodevalue, kr_third, kr_two
+
+他以泰国为例。资本流动的逆转，逼着泰国从 1996 年约占 GDP 10\% 的经常账户逆差，转为 1998 年 8\% 的盈余\cite{krugman1999}。他说，这可能是 1920 年代那场转移问题之争在历史上最惊人的例子\cite{krugman1999}。\chref{ch:weimar}讲过那场争论：一国要把本国的收入变成外币付给外国，借款一停，就得多出口或少进口。泰国经常账户的转向，一部分靠实际汇率大幅贬值，一部分靠衰退压缩进口\cite{krugman1999}。
+% 据: kr_thailand, kr_transfer, kr_swing
+
+克鲁格曼的模型只有一种本国产品，产出是$Y=K^{\alpha}L^{1-\alpha}$，资本只用一期\cite{krugman1999}。工人把收入全部花掉，企业家把收入全部储蓄并投资\cite{krugman1999}。国内支出有$\mu$的份额花在进口上，外国在本国产品上的支出可以忽略\cite{krugman1999}。出口以外国产品计固定为$X$，外国产品相对本国产品的价格$q$就是实际汇率\cite{krugman1999}。本国产品市场出清，给出
+\begin{keyeq}
+q=\frac{Y\,[1-(1-\alpha)(1-\mu)]-(1-\mu)\,I}{X} .\label{eq:em-q}
+\end{keyeq}
+投资越多，$q$越低\cite{krugman1999}。外国的钱进来投资，买的有一部分是本国产品，本币在实际上变贵（本书的解读）。
+% 据: kr_onegood, kr_cobb, kr_oneperiod, kr_workers, kr_entrepreneurs, kr_mu, kr_negligible, kr_X, kr_eq3, kr_higher
+
+企业家能借多少，受他们的财富限制，投资至多是财富的$1+\lambda$倍\cite{krugman1999}。企业家的债务一部分以本国产品计（$D$），一部分以外国产品计（$F$），财富是$W=\alpha Y-D-qF$\cite{krugman1999}。不受资金约束时，投资做到国内外的回报相等为止\cite{krugman1999}。$q$一升，以外国产品计的债务就变重（本书的解读）。于是，可以融资的投资$I_f$随实际投资$I$变化的斜率是\cite{krugman1999}
+\begin{keyeq}
+I\le(1+\lambda)\,W,\qquad W=\alpha Y-D-qF,\qquad \frac{dI_f}{dI}=\frac{(1+\lambda)(1-\mu)F}{X} .\label{eq:em-balance}
+\end{keyeq}
+% 据: kr_eq4, kr_DF, kr_eq8, kr_return, kr_eq10
+
+克鲁格曼说，这个斜率小于 1 时，模型里不会有亚洲那样的金融危机\cite{krugman1999}。斜率大于 1 时可能有多重均衡，贷款人信心的丧失会被金融崩溃所证实\cite{krugman1999}。三个均衡里，中间那个不稳定，可以不管\cite{krugman1999}。高均衡 H 里，投资做到国内外的回报相等\cite{krugman1999}。低均衡 L 里，贷款人不相信企业家有抵押品，不给钱，实际汇率因此贬值，企业家真的破产了\cite{krugman1999}。
+% 据: kr_less1, kr_nocrisis, kr_more1, kr_unstable, kr_H, kr_L, kr_L2
+
+他说，崩溃并不说明原来的投资不健全，问题在金融的脆弱\cite{krugman1999}。按式~\eqref{eq:em-balance}，脆弱的条件有三：杠杆高，边际进口倾向低，外币债务相对出口大\cite{krugman1999}。他也回答了为什么是亚洲、为什么是这时候\cite{krugman1999}。亚洲受害各国的杠杆都很高，可它们到 1990 年以后才开始大量借外币\cite{krugman1999}。
+% 据: kr_unsound, kr_factors, kr_whyasia, kr_leverage, kr_after1990
+
+\begin{example}{高均衡与低均衡}\label{ex:em-third}
+设$Y=100$，$\alpha=0.4$，$\mu=0.3$，$X=30$，$\lambda=2$，$D=0$，$F=25$；不受资金约束时，投资做到 40 为止（本书的设定）。（1）求$dI_f/dI$。（2）求三个均衡。（3）从 H 落到 L，实际汇率与企业家的财富怎样变？（4）若$F$只有 10 呢？
+\solution （1）按式~\eqref{eq:em-balance}，斜率是 1.75，大于 1（本书的计算）。（2）由式~\eqref{eq:em-q}，$q=(58-0.7I)/30$，$I_f=3W=1.75I-25$（本书的推导）。$I=40$时$I_f=45$，资金约束不起作用，这是 H（本书的计算）。$I_f(0)<0$，没有人能借到钱，$I=0$是 L（本书的计算）。中间的均衡在$I=100/3$（\figref{fig:em_model}(b)），用 brentq 求得（本书的计算）。（3）$q$从 1.00 升到 1.93，外国产品贵了 93\%（本书的计算）。企业家的财富从 15 变成$-8.3$，资不抵债（本书的计算）。（4）斜率是 0.70，$I_f(0)=62$已超过 40，只剩 H（本书的计算）。
+\end{example}
+
+\section{俄罗斯，1998 年}\label{sec:em-russia}
+
+\chref{ch:intro}讲过，1998 年俄罗斯宣布不再偿付本国的卢布国债。Chiodo 与 Owyang 说，经过六年的改革，1997 年看起来像是走向经济稳定的转折点\cite{chiodo2002}。通胀从 1995 年的 131\% 降到 1996 年的 22\%、1997 年的 11\%\cite{chiodo2002}。卢布被限制在 1 美元合 5 到 6 卢布的窄带里\cite{chiodo2002}。石油卖到每桶 23 美元，按近年的标准是高价\cite{chiodo2002}。
+% 据: co_six, co_turning, co_inflation, co_band, co_oil23
+
+1997 年 9 月，俄罗斯重新安排了 600 多亿美元苏联旧债的偿还，获准加入巴黎俱乐部\cite{chiodo2002}。一个月后，它又与伦敦俱乐部签了 330 亿美元、分 23 年偿还的协议\cite{chiodo2002}。分析人士预料它的信用评级会提高\cite{chiodo2002}。限制非居民购买政府证券的规定取消了，到 1997 年底，短期国债（GKO）市场约 30\% 由非居民持有\cite{chiodo2002}。俄罗斯银行的外国负债从 1994 年占资产的 7\% 升到 1997 年的 17\%\cite{chiodo2002}。
+% 据: co_paris, co_london, co_ratings, co_removed, co_gko30, co_banks17
+
+问题也还在。税收收不上来，公共部门的赤字一直很高\cite{chiodo2002}。实际工资平均不到 1991 年的一半，只有约 40\% 的劳动者按时拿到全额工资\cite{chiodo2002}。1997 年 11 月，亚洲危机以后卢布遭到攻击，中央银行守住了汇率，损失了近 60 亿美元储备\cite{chiodo2002}。12 月起，占俄罗斯硬通货收入多达三分之二的石油与有色金属开始跌价\cite{chiodo2002}。
+% 据: co_tax, co_tax2, co_wages, co_nov97, co_oildrop
+
+1998 年 3 月 23 日，总统突然解散了整个政府，任命一位进政府不到一年的前银行与石油公司高管当总理\cite{chiodo2002}。国家杜马（议会下院）拖了一个月，4 月 24 日才批准\cite{chiodo2002}。5 月初，中央银行行长在例行汇报里警告三年内会有债务危机，在场的记者把话传了出去，被理解为要贬值\cite{chiodo2002}。新总理在采访里说，税收比目标低 26\%，政府“现在相当穷”\cite{chiodo2002}。
+% 据: co_fired, co_fired2, co_duma_def, co_duma, co_dubinin, co_dubinin2, co_poor
+
+到 5 月 18 日，国债收益率涨到 47\%\cite{chiodo2002}。中央银行把对银行的贷款利率从 30\% 提到 50\%，两天里用掉 10 亿美元储备守卢布\cite{chiodo2002}。到 5 月 27 日，国债的需求塌了下去，每周的拍卖卖不出足够的债来借新还旧\cite{chiodo2002}。贷款利率又被提到 150\%\cite{chiodo2002}。石油这时跌到每桶 11 美元，不到一年前的一半\cite{chiodo2002}。6 月中央银行又损失了 50 亿美元储备\cite{chiodo2002}。
+% 据: co_may18, co_may19, co_auction, co_auction2, co_lending, co_oil11, co_june
+
+7 月，基金组织批准再提供 112 亿美元，其中 48 亿美元立即拨付\cite{chiodo2002}。可 5 月到 8 月，约有 40 亿美元以资本外逃的形式离开了俄罗斯\cite{chiodo2002}。政府希望反危机计划多带来 710 亿卢布收入，杜马通过的部分只能多带来 30 亿卢布\cite{chiodo2002}。8 月 13 日，股票、债券与外汇市场一起崩溃，卢布债券的年收益率超过 200\%\cite{chiodo2002}。从 1 月到 8 月，股市跌掉了四分之三以上\cite{chiodo2002}。
+% 据: co_imf, co_flight, co_71bn, co_aug13, co_yield, co_stock75
+
+8 月 17 日，政府让卢布贬值，对国内债务违约，宣布外国债权人的款项暂停支付 90 天\cite{chiodo2002}。按国际清算银行的大事记，俄罗斯 9 月 1 日停止支撑卢布\cite{bis1999}。按日平均，1 美元 8 月 14 日合 6.3 卢布，9 月 9 日合 15.8 卢布\cite{bisdata61}。到年底是 20.7 卢布\cite{bisdata61}。全年的实际产出下降 4.9\%，而不是原先预期的小幅增长\cite{chiodo2002}。
+% 据: co_aug17, co_halt, b99_c_sep1, co_output, co_instead
+
+Chiodo 与 Owyang 说，要评价这次贬值，三代模型都需要\cite{chiodo2002}。按第一代模型，高额的政府债务与下降的收入让俄罗斯容易遭到攻击\cite{chiodo2002}。钉住汇率下它不能靠铸币税融资，印卢布只会增加压力\cite{chiodo2002}。私人部门仍能按固定汇率把卢布换成外币，政府唯一的办法就是耗尽外汇储备\cite{chiodo2002}。按第二代模型，收入的短缺让人预期政府会靠增发货币减轻债务负担\cite{chiodo2002}。按第三代模型，提高利率并没有增加企业能借到的资金\cite{chiodo2002}。
+% 据: co_generations, co_revenue, co_seign, co_printing, co_printing2, co_only, co_expect, co_firms
+
+\section{阿根廷，2001 年，与货币局}\label{sec:em-board}
+
+\chref{ch:hyperinflation}讲过，阿根廷 1991 年 4 月 1 日起实行可兑换，1 万奥斯特拉尔兑 1 美元。国际清算银行说，1991—1997 年阿根廷经济表现良好、经得起冲击，银行体系稳健，大多为外资所有\cite{bis2002}。进入 2001 年时，它的经济已经衰退了很久\cite{bis2002}。1990 年代末大宗商品价格疲软，巴西 1999 年贬值与美元走强让比索实际升值，贸易品部门的利润下降\cite{bis2002}。名义汇率固定，实际汇率只能靠单位劳动成本下降来调整，劳动市场又相当僵硬\cite{bis2002}。
+% 据: b02_good, b02_recession, b02_commodity, b02_rigid
+
+2001 年 6 月，当局把约 300 亿美元到期的外债换成长期债券，有的新债利率接近 16\%\cite{bis2002}。7 月底，政府宣布零赤字计划，各级政府只能花实际收到的收入\cite{bis2002}。7、8 月居民开始从银行提取存款，外汇储备急剧下降\cite{bis2002}。11 月下旬，债券利差升到 3,000 个基点以上\cite{bis2002}。存款外流加剧，政府限制了提款与向国外的汇款\cite{bis2002}。12 月下旬，政府暂停支付外债\cite{bis2002}。
+% 据: b02_swap, b02_zero, b02_withdraw, b02_3000, b02_freeze, b02_suspend
+
+2002 年 1 月初，政府放弃货币局，先宣布双重汇率，后改为浮动\cite{bis2002}。银行体系里的美元贷款按一比一换成比索，美元存款按 1 美元合 1.4 比索换算\cite{bis2002}。当时的市场汇率是 1 美元合约 2 比索，到 5 月超过 3 比索\cite{bis2002}。按日平均，6 月 26 日 1 美元合 3.9 比索，比索的美元价值比 2001 年底少了 75\%（本书的计算）。2001 年的实际 GDP 萎缩了 4.5\%\cite{bis2002}。
+% 据: b02_abandon, b02_pesify, b02_market, b02img_gdp
+
+国际清算银行列了几条原因。一是阿根廷很封闭，负债又重：2001 年商品出口只占 GDP 的 10\%，外债却占 55\%\cite{bis2002}。外债约为货物与服务出口的 400\%，2000 年底短期外债约为储备的 115\%\cite{bis2002}。二是公私部门都有大量美元负债，挣美元的资产却很少\cite{bis2002}。可兑换的安排让比索与美元看起来等价，掩盖了货币错配\cite{bis2002}。中央银行想遏制挤兑，它的行动明显受货币局安排的限制\cite{bis2002}。
+% 据: b02_closed, b02_exports, b02_400, b02_115, b02_115b, b02_mismatch, b02_masked, b02_circumscribed
+
+\chref{ch:goldstandard}讲过，货币局用的是 1844 年英格兰银行发行部的设计：兑换有保证，遇到挤兑，能借出去的只有储备里超出发行的那一部分。阿根廷 2001 年的银行挤兑，正碰上了这个设计的边界（本书的解读）。
+
+香港的货币局在 1997—1998 年守住了。国际清算银行 1998 年说，靠着严格的政策承诺与稳健的金融体系，香港的货币局成功经受了迄今最严峻的考验\cite{bis1998}。它 1999 年又说，香港 1997 年与 1998 年多次在外汇与股票市场同时承受强大的压力，这越来越被看作操纵市场\cite{bis1999}。按当局的说法，1998 年年中有人试图“双边操作”，同时卖空股票与港元\cite{bis1999}。货币局之下，汇率压力会推高利率，股价随之下跌，空头两头获利\cite{bis1999}。8 月 14 日，当局开始在股票市场干预\cite{bis1999}。这个月里，当局在股票与期货市场买入约 150 亿美元，相当于当时股市市值的 6\%\cite{bis1999}。
+% 据: b98_hk_test, b99_hk_pressure, b99_hk_double, b99_hk_rates, b99_c_hk, b99_hk_15bn
+
+干预以后，利率回落，股价止跌\cite{bis1999}。为了打消外界对自由市场传统的担心，当局承诺与所持的股票保持距离、逐步卖出\cite{bis1999}。1998 年 9 月 7 日，金管局推出七项技术措施，包括按 7.80 港元兑 1 美元的兑换保证与贴现窗\cite{hkma}。国际清算银行 1999 年说，香港与阿根廷 1998 年都守住了货币局，代价都是不得不接受高得难受的利率\cite{bis1999}。
+% 据: b99_hk_eased, b99_hk_armslength, hk_seven, hk_seven2, hk_window, hk_cu, b99_boards, b99_uncomfortable
+
+\begin{compare}{货币局与可调整的钉住}{货币局（香港，阿根廷）}{可调整的钉住（墨西哥，泰国）}
+\cmprow{规则}{货币基础全部由外汇储备支持，用规则约束政策\cite{hkma,bis1995}}{汇率带可以调整，墨西哥逐步放宽了带宽\cite{bis1995}}
+\cmprow{国内信贷}{货币基础的变动要有储备的相应变动对应\cite{hkma}}{墨西哥的银行信贷 1990 年代初迅速扩张\cite{bis1995}}
+\cmprow{资金外流时的利率}{货币基础收缩，利率上升\cite{hkma}}{墨西哥 1994 年底没有大幅加息\cite{bis1995}}
+\cmprow{挤兑时的央行}{行动受货币局安排的限制\cite{bis2002}}{卖出储备，最后让汇率浮动\cite{bis1995}}
+\cmprow{1990 年代的结果}{香港 1998 年守住，阿根廷 2002 年放弃\cite{bis1999,bis2002}}{墨西哥 1994 年、泰国 1997 年放弃\cite{bis1995,bis1998}}
+\cmprow{放弃时}{美元的存款与贷款按不同的非市场比价换成比索\cite{bis2002}}{本币贬值，外币债务的本币负担加重（本书的概括）}
+\cmpsum{货币局用规则把利率交给汇率，守得住时代价是高利率；可调整的钉住留着回旋的余地，也就留着可以攻击的平价（本书的概括）。}
+\end{compare}
+% 据: hk_backed, b95_boards, b95_widening, b95_credit, hk_out2, b95_rates, b02_circumscribed, b95_dec20, b95_float, b99_boards, b02_abandon, b98_c_jul2, b02_converted
+
+\section{原罪与货币错配}\label{sec:em-sin}
+
+\chref{ch:external}讲过原罪：本币不能用来向外国借款，甚至在国内也不能用来借长期的钱。Eichengreen 与 Hausmann 1999 年在杰克逊霍尔的会议上，把汇率与金融脆弱之间关系的看法分成三种\cite{eichengreen1999}。一是道德风险：政府的隐性担保让投资者不承担全部风险，于是过度冒险\cite{eichengreen1999}。二是原罪\cite{eichengreen1999}。三是承诺问题：金融合同要跨时履行，处理承诺问题的制度太弱\cite{eichengreen1999}。
+% 据: eh_three, eh_moral, eh_moral2, eh_sin61, eh_commit, eh_overtime
+
+他们说，原罪之下金融脆弱无法避免\cite{eichengreen1999}。国内的投资要么有币种错配，用美元为挣比索的项目融资，要么有期限错配，用短期贷款为长期项目融资\cite{eichengreen1999}。错配的根子在银行与企业谨慎与否以外：外债只能以外币计价的国家，按定义就无法对冲\cite{eichengreen1999}。他们说，经合组织以外的国家，以本币计价的外债基本上都几乎没有\cite{eichengreen1999}。
+% 据: eh_unavoidable, eh_prudence, eh_nonoecd
+
+原罪让汇率政策两难\cite{eichengreen1999}。守汇率要提高利率、抽紧流动性，银行只得收回贷款，借短用长的借款人还不上，就可能引发银行危机\cite{eichengreen1999}。放手让汇率下跌，有币种错配的银行与企业又会受到重创\cite{eichengreen1999}。他们说，固定与浮动都有问题\cite{eichengreen1999}。一条出路是干脆不要本国汇率，实行美元化\cite{eichengreen1999}。另一条是像澳大利亚那样，建立深而流动的本币长期债券市场，从原罪里得到救赎\cite{eichengreen1999}。
+% 据: eh_dilemma, eh_defend, eh_float, eh_both, eh_dollarize, eh_dollarize2, eh_aus_deep, eh_redemption
+
+货币错配不是新问题。\chref{ch:tokugawa}讲过，清代的纳税人收入是铜钱，负担的却是银两，银贵就像本币贬值。\chref{ch:periphery}讲过，阿根廷用纸比索的收入还黄金的债，比索一贬值，债务就变重。阿根廷 2002 年碰到的是同一件事，黄金换成了美元（本书的对照）。\chref{ch:silver}讲过，钉住别国货币的经济，货币条件由别人决定。
+
+澳大利亚是他们举的反例。Eichengreen 与 Hausmann 说，澳大利亚的贸易条件在亚洲危机中下降约 10\%，决策者让汇率承受冲击，没有加息，反而放松了货币政策\cite{eichengreen1999}。澳元对美元贬值 20\%，通胀仍低于 2\%，经济以 4\% 以上的速度增长\cite{eichengreen1999}。他们说，原因在于澳大利亚没有原罪，约 44\% 的外债以本币计价\cite{eichengreen1999}。按这个比例，澳元对美元贬值 20\%，外币债折成澳元多 25\%（本书的计算）。全部外债的澳元价值只多约 14\%，美元价值反而少约 9\%（本书的计算）。
+% 据: eh_aus_counter, eh_aus_tot, eh_aus_ease, eh_aus_20, eh_aus_infl, eh_aus_growth, eh_aus_nosin, eh_aus_44
+
+\begin{compare}{本币贬值以后：澳大利亚与阿根廷}{澳大利亚，1997—1998 年}{阿根廷，2002 年}
+\cmprow{负债的币种}{外债约 44\% 以本币计价\cite{eichengreen1999}}{公私部门都有大量美元负债，政府在国内的债务也多以美元计价\cite{bis2002}}
+\cmprow{本币对美元}{贬值 20\%\cite{eichengreen1999}}{跌去 70\% 以上\cite{bis2002}}
+\cmprow{1 美元负债折成本币}{多 25\%（本书的计算）}{多 2.3 倍以上（本书的计算）}
+\cmprow{通胀}{低于 2\%\cite{eichengreen1999}}{三年通缩以后，2002 年预计超过 50\%\cite{bis2002}}
+\cmprow{产出}{每年增长 4\% 以上\cite{eichengreen1999}}{2001 年萎缩 4.5\%，2002 年预计再降 10\%—15\%\cite{bis2002}}
+\cmpsum{两国都让本币大幅贬值；澳大利亚的外债四成多是本币债，贬值没有压垮资产负债表，阿根廷的美元负债却让贬值变成了危机（本书的概括）。}
+\end{compare}
+% 据: eh_aus_44, b02_mismatch, b02_domestic, eh_aus_20, b02_plunged, eh_aus_infl, b02_inflation, eh_aus_growth, b02img_gdp
+
+\begin{pitfall}[本币贬值总能帮助复苏]
+本币贬值让本国产品便宜，增加出口，于是容易以为贬值总能帮助复苏（本书的概括）。有外币债务时，贬值也加重债务的本币负担。\exref{ex:em-third}里，实际汇率贬值让企业家资不抵债，投资落到零。国际清算银行说，印度尼西亚盾 1998 年 1 月下旬最低时，不到危机前价值的六分之一\cite{bis1998}。外债的利息成本膨胀，受影响的企业部门大多在技术上资不抵债\cite{bis1998}。澳大利亚的外债四成多以本币计价\cite{eichengreen1999}，20\% 的贬值只让全部外债的澳元价值多约 14\%（本书的计算）。贬值是帮是害，要看外债用什么货币计价（本书的解读）。
+\end{pitfall}
+% 据: b98_rupiah_low, b98_insolvent, eh_aus_44
+
+\section{争论}\label{sec:em-debate}
+
+\subsubsection{恐慌还是基本面}
+
+一方说是恐慌。克鲁格曼概括说，Radelet 与萨克斯强烈主张，这些国家没有做错什么，投资基本健全\cite{krugman1999}。至多可以说它们有某种金融脆弱，容易受国际贷款人自我实现的悲观之害\cite{krugman1999}。萨克斯、Tornell 与 Velasco 也认为，墨西哥 1994 年 12 月遭到的是自我实现的投机攻击\cite{sachs1996}。他们说，比索的持有人损失惨重，可见这次攻击没有被预料到\cite{sachs1996}。
+% 据: kr_rs, kr_fragility, stv_selffulfil, stv_losses
+
+另一方说是基本面与道德风险。按这种看法，政府对银行与权贵的隐性担保，是对投资的一笔隐藏的大补贴\cite{krugman1999}。银行没有资产抵补的负债就是隐藏的政府债务，健全的预算只是表象\cite{krugman1999}。克鲁格曼说，这种过度借贷的看法一度是主流，他自己 1998 年的阐述也起了作用\cite{krugman1999}。萨克斯等人提到，克鲁格曼 1996 年认为比索危机是可以预见的\cite{sachs1996}。
+% 据: kr_subsidy, kr_hidden, kr_illusion, kr_orthodoxy, stv_foreseen, stv_fn3
+
+两方各有回应。恐慌的一方可以说，危机以前所有形式的投资都在繁荣，包括外国直接买股票与房地产，这些投资显然没有隐性担保\cite{krugman1999}。坏账多半是危机的结果，不是原因\cite{krugman1999}。基本面的一方可以说，泰国金融公司、韩国财阀的过度扩张无可否认\cite{krugman1999}。克鲁格曼 1999 年改了看法，说自己错了，Obstfeld 是对的：不假定多重均衡，就解释不了 1997—1998 年的传染\cite{krugman1999}。可他的模型里，脆弱的条件仍是杠杆、进口倾向与外币债务这些基本面\cite{krugman1999}。至今没有定论。
+% 据: kr_allforms, kr_badloans, kr_crony, kr_obstright, kr_capitulate, kr_factors
+
+\subsubsection{加息守汇率还是放手}
+
+一方主张守。克鲁格曼说，外币债务带来金融创伤的风险，是基金组织劝亚洲各国用高利率守汇率、不让本币一跌了之的主要原因\cite{krugman1999}。国际清算银行认为，墨西哥 1994 年底的那次挤兑压倒当局，一个原因是利率没有像年初那样大幅提高\cite{bis1995}。香港 1998 年接受了很高的利率，守住了货币局\cite{bis1999}。
+% 据: kr_imf, b95_rates, b99_boards
+
+另一方主张放。Chiodo 与 Owyang 说，按第三代模型，信贷市场脆弱时提高利率会进一步限制企业的融资\cite{chiodo2002}。贷款对利率很敏感时，降低利率刺激投资反而有益\cite{chiodo2002}。俄罗斯 1998 年 5 月两次加息，利率从 30\% 提到 150\%，8 月仍然违约\cite{chiodo2002}。
+% 据: co_third_rates, co_lower, co_lower2, co_twice
+
+两方各有回应。放手的一方要面对克鲁格曼的另一半结论：守住实际汇率关上了一个通道，却打开了另一个\cite{krugman1999}。杠杆高时，产出会自我强化地下降\cite{krugman1999}。按他的式 (13)，\exref{ex:em-third}的参数下这个斜率是 1.45，仍大于 1（本书的计算）。他说，守还是放是真实的选择，两个答案却可能同样糟\cite{krugman1999}。守的一方可以说，放手的印度尼西亚，外债的本币成本膨胀，企业大多资不抵债\cite{bis1998}。放的一方可以说，墨西哥与泰国都是先守，等储备低了才放，回旋的余地更小\cite{bis1995}。至今没有定论。
+% 据: kr_another, kr_output, kr_eq13, kr_choice, b98_insolvent, b95_waiting
+
+\begin{deeper}[史料说明]
+克鲁格曼 1979 年的原文本书只读到 Crossref 的元数据，刊名与卷页按克鲁格曼 1999 年的参考文献，模型按 Obstfeld 1994 年的写法\cite{krugman1979,krugman1999,obstfeld1994}。Obstfeld 的文章仍用作者在伯克利网站上的扫描本，没有文字层，引文按页面图像读出\cite{obstfeld1994}。他把外国利率与攻击的时刻都记作加星号的字母，本书按附录 B 改记为$i^{f}$与$T_{\mathrm a}$，汇率记作$e$。克鲁格曼 1999 年把产出记作小写的$y$，把实际汇率记作$p$，本书按附录 B 改记为$Y$与$q$。
+
+Radelet 与萨克斯 1998 年的文章、萨克斯等人 1996 年的文章，用的是布鲁金斯网站上的扫描本，文字层是识别出来的。国际清算银行 1995 年的年报也是这样的扫描本，引文按页面图像核对。它 1999 年的年报文字层把百分号印成“0/0”，引文按页面上的百分号录入。香港金管局关于联系汇率的说明是一套演示文稿，没有日期，其中的图表到 2015 年。
+
+不一致之处：泰国 1996 年的经常账户逆差，国际清算银行说是 GDP 的 8\%\cite{bis1998}，克鲁格曼说约 10\%\cite{krugman1999}。韩元浮动的日子，国际清算银行 1998 年的大事记是 12 月 16 日\cite{bis1998}，1999 年的大事记是 12 月 6 日\cite{bis1999}。卢布改为浮动的日子，Chiodo 与 Owyang 的正文是 8 月 17 日，所附的年表是 9 月 2 日\cite{chiodo2002}。国际清算银行在大事记里记下的，是 9 月 1 日俄罗斯停止支撑卢布\cite{bis1999}。
+% 据: kx_title, kx_journal, kx_doi, kr_ref1979, b99_c_dec6, co_floated, co_sep2, b99_c_sep1
+
+印度尼西亚盾的低点，国际清算银行 1998 年说 1 月下旬超过 1 美元合 15,000 盾\cite{bis1998}。数据门户的日平均里，1998 年 1 月最弱的一天是 26 日的 13,600 盾，全年最弱是 6 月 17 日的 15,250 盾（本书的核对）。Eichengreen 与 Hausmann 说澳大利亚约 44\% 的外债以本币计价，同一页又说它的外债主要以澳元计价，贬值会减少而不是增加外债的本币价值\cite{eichengreen1999}。按 44\% 算，澳元贬值时外债的澳元价值仍会增加，减少的是它的美元价值（本书的核对）。
+
+萨克斯、Tornell 与 Velasco 的危机指数，是对美元的贬值率与储备变动率的加权平均，从 1994 年 11 月底算到 1995 年前六个月的各月底\cite{sachs1996}。权数是两者过去十年方差的倒数\cite{sachs1996}。本书引用的是他们的结论，没有重做回归。
+% 据: eh_aus_44, eh_aus_reduce, stv_index, stv_weights
+\end{deeper}
+
+\section{今天还剩什么}\label{sec:em-legacy}
+
+\textbf{两极的汇率制度。}国际清算银行 1999 年说，新兴市场的主要教训是避开可变的钉住，要么采用硬得多的安排，要么自愿实行管理浮动\cite{bis1999}。马来西亚走了第三条路，1998 年 9 月把林吉特钉住美元，同时严格管制资本外流\cite{bis1999}。\chref{ch:mundell}讲过三选二。这些危机里，钉住的汇率碰上自由的资本，各国最后都放弃了其中一样（本书的概括）。
+% 据: b99_lesson, b99_c_malaysia, b99_my_peg
+
+\textbf{储备、原罪与危机。}\chref{ch:external}讲过斯里兰卡 2022 年的危机：储备耗尽、外币债务与汇率崩溃同时发生。本章的几次危机是同一个模式（本书的概括）。为什么有的货币能借外债、有的不能，是\chref{ch:hierarchy}的题目。
+
+\textbf{初级产品的价格。}俄罗斯 1998 年以前石油跌到每桶 11 美元，阿根廷 1990 年代末碰上大宗商品价格疲软\cite{chiodo2002,bis2002}。\chref{ch:development}讲过，初级产品出口国的收入随价格起落。
+
+\begin{takeaways}
+\begin{itemize}
+\item 第一代模型里，国内信贷的扩张与钉住矛盾；有远见的投机者在储备耗尽以前一次买光储备，攻击比储备自然耗尽早$\eta$年。
+\item 第二代模型里，攻击取决于预期，可能有多重均衡；第三代模型里，外币债务、高杠杆与资本流动对实际汇率的影响，让信心的丧失自我证实。
+\item 墨西哥 1994 年用美元挂钩的短期国债拖延调整，年底短期外债是储备的 5 倍多；危机传到储备低、实际汇率高估、贷款繁荣的国家。
+\item 亚洲 1997 年，短期外债超过储备的三国跌得最深；资本流动的逆转迫使经常账户大幅转向，这是一个转移问题。
+\item 俄罗斯 1998 年，财政、预期与金融三种机制都在起作用；阿根廷 2002 年，货币局掩盖的美元负债让退出的代价极高，香港 1998 年守住了货币局。
+\item 原罪之下，固定与浮动都有问题：守汇率伤银行，放汇率伤资产负债表；外债四成多以本币计价的澳大利亚，贬值没有压垮资产负债表。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 在\exref{ex:em-first}里，若$\eta$从 0.5 提到 1，攻击提前还是推后？攻击当天被买走的储备变多还是变少？
+\item 为什么在第一代模型里，投机者不会等到储备自然耗尽那天才去买外币？
+\item 在\exref{ex:em-third}里，杠杆$\lambda$至少多大，才会出现多重均衡？
+\item 墨西哥 1994 年把比索国债换成 tesobonos，这让危机来时的局面更好还是更坏？
+\item 澳大利亚与阿根廷都让本币贬值，结果为什么相反？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item 提前。$T_{\mathrm a}=\hat T-\eta$，$\eta$越大越早；被买走的储备是货币量的$1-\exp(-\eta\gamma)$，$\eta$越大越多。
+\item 影子汇率超过平价以后，谁先买到外币，谁就能在浮动时赚到汇率的跳升；人人都想抢先，攻击就提前到影子汇率碰到平价的那一刻。
+\item 斜率$(1+\lambda)(1-\mu)F/X$要大于 1，即$1+\lambda>30/17.5$，$\lambda>0.71$。
+\item 更坏。比索国债贬值时由持有人承担损失，tesobonos 与美元挂钩，贬值让政府的负担按比例加重，储备又已经很少。
+\item 澳大利亚约 44\% 的外债以本币计价，20\% 的贬值只让外债的澳元价值多约 14\%，央行还能降息；阿根廷的负债多以美元计价，比索跌去七成以上，每 1 美元负债折成比索多 2.3 倍以上，银行与企业的资产负债表随之崩溃。
+\end{answers}
+
+危机以后，泰国的经常账户 1998 年已经转为盈余\cite{krugman1999}。新兴市场的钱开始流向发达国家，发达国家的产出与通胀却越来越平稳（本书的概括）。经济波动为什么变小了？平静之下积累了什么？
+% 据: kr_thailand
