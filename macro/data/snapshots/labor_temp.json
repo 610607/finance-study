@@ -1,0 +1,23 @@
+{
+ "title": "Temporary employees as a percentage of all employees aged 15-64: the EU-27, Germany, Spain, France, Italy and Portugal, 1995-2025 (Chapter 57: Spain's dual labour market)",
+ "source": "Eurostat, 'Temporary employees by citizenship - % of total employees' (lfsa_etpgan), the European Union Labour Force Survey, through Eurostat's dissemination API (JSON-stat 2.0), the dataset as updated on 10 December 2026; DOI 10.2908/LFSA_ETPGAN",
+ "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_etpgan?format=JSON&lang=EN&sex=T&age=Y15-64&citizen=TOTAL&geo=ES&geo=FR&geo=DE&geo=PT&geo=IT&geo=EU27_2020",
+ "series": "year; geo (EU27_2020, DE, ES, FR, IT, PT); share: temporary employees, percent of all employees, both sexes, aged 15-64, all citizenships (repr of the float; empty where Eurostat gives no value); flag: Eurostat's status, 'b' break in time series, 'd' definition differs (see metadata), 'bd' both",
+ "retrieved": "2026-12-15",
+ "license": "Eurostat's copyright notice: 'Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged' (row estat_reuse of labor_facts); the book names Eurostat and the dataset.",
+ "used_in": [
+  57
+ ],
+ "fetch": "data/fetch/labor57.py",
+ "citation": "eurostat57",
+ "notes": "The extract fixes freq A, unit PC, sex T, age Y15-64 and citizen TOTAL; data/fetch/labor57.py checks the label, the dimensions, the years and the labels of the flags, and keeps every value with its flag. Spain's series is flagged 'b' in 2005, 2006 and 2009, 'bd' in 2021 and 'd' from 2022; Germany's 'b' in 2005, 2006, 2010, 2012, 2020 and 2021. The book's figure marks the flagged years. Eurostat revises the dataset; a later extract changes the hash, and data/fetch/labor57.py reports it and compares the rebuilt CSV.",
+ "documents": {
+  "estat_57": {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/lfsa_etpgan?format=JSON&lang=EN&sex=T&age=Y15-64&citizen=TOTAL&geo=ES&geo=FR&geo=DE&geo=PT&geo=IT&geo=EU27_2020",
+   "format": "json",
+   "sha256": "85478f3bed2dafbbc0166b63b845b9a8b0ad191be6091f8bde4c6c4f070e10af",
+   "version": "Eurostat, lfsa_etpgan, JSON-stat 2.0 extract of the dataset updated 2026-12-10T23:00:00+0100",
+   "retrieved": "2026-12-15"
+  }
+ }
+}

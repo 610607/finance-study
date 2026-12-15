@@ -1,4 +1,5 @@
-% 第 57 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 57 章”，写法见 docs/STYLE.md。
+% 第 57 章。数字与模型：checks/check_ch57.py；图：figsrc/fig_ch57.py。
+% 史料：labor_facts（取数脚本 data/fetch/labor57.py）；英国的空缺与失业 labor_uk、各国失业率 labor_ameco、临时合同比例 labor_temp 由同一个脚本生成；弗里德曼的话与生卒年用第 44 章的 naturalrate_facts，Rebelo 与科学院 2004 年的话用第 53 章的 rbc_facts，2025 年的科学背景用第 56 章的 endogenous_facts，AMECO 的许可用第 50 章的 budget_facts。
 \chapter{劳动市场与失业}\label{ch:labor}
 
 \begin{chapterguide}
@@ -12,4 +13,297 @@
 \guideprereq{\chref{ch:naturalrate}\enspace\nameref{ch:naturalrate}}
 \end{chapterguide}
 
-\chapterstub
+2022 年 5 月 17 日，英国国家统计局发布当月的劳动市场公报\cite{ons2022}。统计局说，2022 年 1—3 月的失业率比上一季度降了 0.3 个百分点，到 3.7\%\cite{ons2022}。统计局又说，自有记录以来第一次，失业的人少于空缺的岗位\cite{ons2022}。2—4 月的空缺升到 1,295,000 个，又创了纪录\cite{ons2022}。一百多万个岗位在等人，一百多万人在找工作，两件事同时发生（本书的概括）。
+% 据: ons_date, ons_release, ons_rate, ons_first, ons_vac
+
+这组数后来修订过。按统计局 2026 年 11 月 17 日发布的序列，2022 年 1—3 月失业的人是 129.1 万，2—4 月的空缺是 127.7 万，失业的人仍然多一些（本书的核对）\cite{onsdata}。按同一时段的三个月平均比，空缺多于失业的人只有 3—5 月、5—7 月与 6—8 月三期，最多多 2.8 万（本书的核对）。不管修订前后，两个数几乎一样大。
+% 据: onsdata_release
+
+十二年前，瑞典皇家科学院已经提过同一个问题。2010 年 10 月 11 日，科学院把当年的经济学奖授予戴蒙德（Peter A. Diamond，1940 年生）、莫滕森（Dale T. Mortensen，1939—2014）与皮萨里德斯（Christopher A. Pissarides，1948 年生）\cite{nobel2010,loc57}。获奖的理由是他们对有搜寻摩擦的市场的分析\cite{nobel2010}。科学院在新闻稿里问：为什么在有大量空缺岗位的同时，有这么多人失业\cite{nobel2010}？
+% 据: pr10_date, pr10_award, pr10_question, pr10_diamond, pr10_mortensen, pr10_pissarides, loc_diamond, loc_mortensen_b, loc_mortensen_d, loc_pissarides
+
+\chref{ch:endogenous}的结尾留下的也是这个问题。科学院 2025 年说，增长伴随着更多的进入、退出与劳动市场上的流转\cite{nobel2025adv}。在美国，典型的一年里超过 10\% 的企业进入或退出市场\cite{nobel2025adv}。旧岗位消失，新岗位出现，人从一处走到另一处要花时间（本书的解读）。\chref{ch:rbc}的模型没有这段路。Rebelo 说，多数周期模型对劳动市场的描述很粗糙，企业在竞争的现货市场上雇人，没有失业\cite{rebelo2005}。
+% 据: nb25_churn, nb25_ten, reb_rudimentary
+
+欧洲的问题更难回答。布兰查德（Olivier Blanchard，1948 年生）与萨默斯（Lawrence H. Summers，1954 年生）1986 年写道，英国的失业率在 1945—1970 年最高只到 3.3\%。1970 年以来它几乎不停地上升，当时已超过 12\%\cite{loc57,bs1986}。他们说，西欧的失业持续上升，挑战了多数宏观理论的一个前提，即存在一个经济会向它回归的自然失业率\cite{bs1986}。两个问题由此而来：为什么同时存在大量空缺岗位和大量失业者？欧洲的失业为什么长期居高不下？
+% 据: loc_blanchard, loc_summers, bs_33, bs_12, bs_premise
+
+\section{当时的世界}\label{sec:labor-world}
+
+\chref{ch:naturalrate}的自然率，是由劳动市场与商品市场的实际结构决定的失业率。弗里德曼（Milton Friedman，1912—2006）列举的结构里，有收集空缺岗位与可用劳动的信息的成本，也有流动的成本\cite{loc44,friedman1968}。这些成本怎样决定失业，他没有写成模型（本书的概括）。皮萨里德斯在诺贝尔奖讲稿里回忆，在 Phelps 等人 1970 年编的文集里，搜寻被当作自然率与菲利普斯曲线的微观基础\cite{pissarides2010}。可其中的菲利普斯曲线模型要先假定一个工资的分布，戴蒙德 1971 年与 Rothschild 1973 年指出，这与模型的其他假设不一致\cite{pissarides2010}。科学院说，戴蒙德证明了，买卖双方互相寻找、卖方事先定价时，哪怕搜寻成本极小，唯一的均衡也是垄断价格\cite{nobel2010adv}。这就是所谓戴蒙德悖论\cite{nobel2010adv}。
+% 据: loc_friedman, f68_natural, pl_heading, pl_volume, pl_phelps, pl_tradeoff, pl_wagedist, nb10_title, nb10_name, nb10_paradox, nb10_minute
+
+皮萨里德斯换了一个角度。他说，失业的人找的不是一个好工资，而是一个好的匹配\cite{pissarides2010}。工人各有特点，岗位的要求各不相同，雇主也在挑人，匹配要花时间\cite{pissarides2010}。他把这些摩擦装进一个匹配函数，并说它像生产函数一样是一个黑箱\cite{pissarides2010}。他认为，这个角度让失业既不是“自愿的”，也不是“非自愿的”\cite{pissarides2010}。国际劳工组织与经合组织对失业的定义正是没有工作、在找工作、可以上岗\cite{pissarides2010}。
+% 据: pl_match, pl_features, pl_blackbox, pl_neither, pl_ilo
+
+科学院说，这类模型的成果后来叫作戴蒙德—莫滕森—皮萨里德斯模型，简称 DMP 模型\cite{nobel2010adv}。特别重要的是莫滕森与皮萨里德斯 1994 年的论文与皮萨里德斯 1985 年的论文\cite{nobel2010adv}。有了它，就可以直接分析雇人与解雇的成本、最低工资、税收与失业救济怎样影响失业与福利\cite{nobel2010adv}。\chref{ch:rbc}里科学院 2004 年说，数据里的波动主要来自就业人数的变化，那一章的简单模型只看每个工人的工时\cite{nobel2004adv}。DMP 模型补上的正是就业人数这一头（本书的对照）。
+% 据: nb10_dmp, nb10_key, nb10_key85, nb10_policies, adv_extensive
+
+欧洲的失业正是在这些年里升起来的。按欧盟委员会的 AMECO 数据库，法国的失业率 1960—1973 年平均 2.1\%，1983—1995 年平均 8.9\%（本书的计算）\cite{ameco50}。同样两段，德国从 0.8\% 升到 7.5\%，西班牙从 2.6\% 升到 18.4\%，美国从 4.9\% 升到 6.7\%（本书的计算）。德国 1991 年以前的数是西德的数乘以 1991 年两者之比，AMECO 这样把两段接起来（本书的核对）。Lindbeck 与 Snower 在 2002 年的综述里列出他们的理论要回答的问题，第一个就是：为什么过去 25 年里欧洲的失业节节上升，美国却看不出趋势\cite{lindbeck2002}？
+% 据: is_title, is_europe
+
+\section{搜寻与匹配}\label{sec:labor-dmp}
+
+莫滕森在讲稿里用自己的事说明什么是搜寻摩擦。他和妻子决定从住了 35 年的房子搬进公寓，找了好几位中介，花了很多时间才找到合意又付得起的一套\cite{mortensen2010}。现在要卖旧房子，买家在哪里\cite{mortensen2010}？他说，双方为这笔交易花的全部时间与精力，就是搜寻与匹配的摩擦\cite{mortensen2010}。找工作也一样\cite{mortensen2010}。
+% 据: ml_title, ml_house, ml_agents, ml_time, ml_buyer, ml_frictions, ml_job
+
+\subsubsection{流量与贝弗里奇曲线}
+
+科学院按皮萨里德斯（1985）写出一个基准模型\cite{nobel2010adv}。劳动力 $L$ 人，不是就业就是失业；岗位以外生的比率 $\phi$ 消失，就业的人随之失业\cite{nobel2010adv}。新的雇佣由匹配函数 $H=h(uL,vL)$ 决定，$u$ 是失业率，$v$ 是空缺率，函数对两个变量递增、凹、规模报酬不变\cite{nobel2010adv}。劳动市场的紧度是 $\theta\equiv v/u$。失业的人找到工作的比率是 $\alpha(\theta)=h(1,v/u)$，空缺找到人的比率是 $h(u/v,1)$，科学院记作 $q(\theta)$\cite{nobel2010adv}。本书的 $q$ 是实际汇率，所以把它记作 $\psi(\theta)$。市场越紧，工人越容易找到工作，企业越难招到人\cite{nobel2010adv}。
+% 据: nb10_pissarides85, nb10_flows, nb10_matching, nb10_crs, nb10_rates, nb10_fill, nb10_tighter
+
+稳态时流入失业的 $\phi(1-u)L$ 等于流出失业的 $\alpha(\theta)uL$，失业率就是科学背景的式 (5)\cite{nobel2010adv}：
+\begin{keyeq}
+u=\frac{\phi}{\phi+\alpha(\theta)} .\label{eq:labor-beveridge}
+\end{keyeq}
+因为 $\theta\equiv v/u$，这个式子在失业与空缺之间画出一条向下倾斜的曲线，以英国经济学家贝弗里奇（William Beveridge，1879—1963）命名，叫贝弗里奇曲线\cite{nobel2010adv,loc57}。匹配效率变差，曲线在 $(u,v)$ 平面上外移\cite{nobel2010adv}。岗位的重新配置加快，岗位消失的比率上升，曲线也外移\cite{nobel2010adv}。生产率与总需求不出现在式~\eqref{eq:labor-beveridge}里，它们的变化只让经济沿着曲线移动\cite{nobel2010adv}。
+% 据: nb10_steady, nb10_eq5, nb10_beveridge, loc_beveridge, nb10_shift, nb10_realloc, nb10_along
+
+皮萨里德斯说，正是摩擦让贝弗里奇曲线离开原点\cite{pissarides2010}。他举的摩擦有岗位要求的技能与失业者技能的错配、地点的差别，也有传递岗位信息的制度\cite{pissarides2010}。教科书常说的摩擦性失业与结构性失业，在这里都表现为曲线离原点有多远（本书的解读）。
+% 据: pl_origin, pl_mismatch
+
+\subsubsection{企业与工资}
+
+企业开一个空缺，每期付成本 $k$\cite{nobel2010adv}。空缺按 $\psi(\theta)$ 招到人，岗位按 $\phi$ 消失，每个工人的产出是外生的\cite{nobel2010adv}。科学院把它记作 $y$，本书的 $y$ 是产出缺口，所以记作 $p$。企业只要有利可图就开空缺，自由进入使空缺的价值为零。由此得到科学背景的式 (10)\cite{nobel2010adv}：
+\begin{keyeq}
+p-w=\frac{(r+\phi)k}{\psi(\theta)} .\label{eq:labor-jc}
+\end{keyeq}
+$r$ 是贴现率，$w$ 是工资\cite{nobel2010adv}。科学院说，这是模型里关键的需求关系。市场越紧，招人越贵，要靠更低的工资才能不亏\cite{nobel2010adv}。
+% 据: nb10_cost, nb10_firm, nb10_output, nb10_free, nb10_eq10, nb10_demand, nb10_costly
+
+工资由企业与工人谈判决定，用纳什解，工人的相对谈判力是 $\beta$\cite{nobel2010adv}。谈判的结果是工人分得匹配的总剩余的 $\beta$ 那一份\cite{nobel2010adv}。整理以后得到科学背景的式 (13)\cite{nobel2010adv}：
+\begin{keyeq}
+w=(1-\beta)z+\beta(p+k\theta) .\label{eq:labor-wage}
+\end{keyeq}
+科学院把失业救济（或失业时闲暇与家庭生产的价值）记作 $b$，本书的 $b$ 是债务率，所以记作 $z$\cite{nobel2010adv}。科学院说，工资随失业救济、劳动生产率与市场紧度上升\cite{nobel2010adv}。
+% 据: nb10_nash, nb10_beta, nb10_share, nb10_eq13, nb10_benefit, nb10_wageup
+
+\begin{deeper}[式~\eqref{eq:labor-wage}是怎么来的]
+科学院给出价值函数，并在脚注 6 与 7 里说明怎样代入\cite{nobel2010adv}。本书补出中间几步，记号按上面的改法（本书的推导）。失业与就业的价值 $U$、$W$ 满足 $rU=z+\alpha(\theta)(W-U)$，$rW=w+\phi(U-W)$。空缺与在岗岗位的价值记作 $X$、$J$（科学院记作 $V$、$J$，本书的 $V$ 是货币流通速度），满足 $rX=-k+\psi(\theta)(J-X)$，$rJ=p-w+\phi(X-J)$。自由进入 $X=0$ 给出 $J=k/\psi(\theta)$，再代入 $J$ 的式子就是式~\eqref{eq:labor-jc}。纳什解 $W-U=\beta(W-U+J)$ 给出 $W-U=\beta k/[(1-\beta)\psi(\theta)]$。代入 $rU$ 的式子，并用 $\alpha(\theta)=\theta\psi(\theta)$，得 $rU=z+\beta k\theta/(1-\beta)$。工资方程 $w=\beta p+(1-\beta)rU$ 是科学背景的式 (12)，把 $rU$ 代进去就是式~\eqref{eq:labor-wage}。
+\end{deeper}
+% 据: nb10_fn6, nb10_fn7, nb10_values, nb10_values89, nb10_eq11, nb10_eq12
+
+式~\eqref{eq:labor-jc}与式~\eqref{eq:labor-wage}定出 $w$ 与 $\theta$，式~\eqref{eq:labor-beveridge}再定出失业率，空缺率是 $v=u\theta$\cite{nobel2010adv}。皮萨里德斯的画法是过原点画一条斜率为均衡 $\theta$ 的直线，它与贝弗里奇曲线的交点就是整个经济的均衡\cite{pissarides2010}。他在图里把这条直线标作岗位创造线\cite{pissarides2010}。
+% 据: nb10_equilibrium, pl_line, pl_linelabel
+
+科学院说，匹配函数常用的形式是 $h(u,v)=Au^{\lambda}v^{1-\lambda}$，$\lambda$ 是匹配对失业的弹性\cite{nobel2010adv}。于是 $\alpha(\theta)=A\theta^{1-\lambda}$，$\psi(\theta)=A\theta^{-\lambda}$（本书的推导）。科学院说，按 Hosios（1990）的条件，$\lambda=\beta$ 时均衡在约束之下是有效率的\cite{nobel2010adv}。纳什谈判本身却没有理由让这个条件成立\cite{nobel2010adv}。
+% 据: nb10_cd, nb10_hosios, nb10_nohosios
+
+\begin{example}{一个季度模型}\label{ex:labor-dmp}
+以一个季度为一期，取 $p=1$，$z=0.4$，$k=0.5$，$\beta=\lambda=0.5$，$A=1.35$，$\phi=0.10$，$r=0.012$（本书的设定）。把式~\eqref{eq:labor-wage}代入式~\eqref{eq:labor-jc}，得到只含 $\theta$ 的方程 $(1-\beta)(p-z)=k[\beta\theta+(r+\phi)\theta^{\lambda}/A]$（本书的推导）。本书用 SciPy 的 brentq 求根，$\theta=1.03$\cite{scipy}。找到工作的比率每季度 1.37，失业率 6.8\%，空缺率 7.0\%，工资 0.958（本书的计算）。
+
+\solution 失业的人平均 $1/\alpha$，即 0.73 个季度，约两个多月找到工作（本书的计算）。\tabref{tab:labor-dmp}一次改一个参数。失业救济从 0.4 升到 0.6，紧度降到 0.66，失业率升到 8.3\%。生产率降 5\%，失业率升到 7.1\%，空缺率降到 6.7\%。匹配效率 $A$ 降 20\%，失业率升到 8.5\%，空缺率反而升到 8.4\%。岗位消失的比率从 0.10 升到 0.12，失业率升到 8.1\%（本书的计算）。
+\end{example}
+
+\begin{table}[htbp]
+\caption{\exref{ex:labor-dmp}的稳态：一次改一个参数}\label{tab:labor-dmp}
+\begin{tabularx}{\linewidth}{@{}l Y Y Y Y@{}}
+\toprule
+情形 & 紧度 $\theta$ & 失业率（\%） & 空缺率（\%） & 工资 $w$ \\\midrule
+基准 & 1.03 & 6.80 & 7.01 & 0.958 \\
+失业救济 $z=0.6$ & 0.66 & 8.33 & 5.54 & 0.966 \\
+生产率 $p=0.95$ & 0.94 & 7.10 & 6.67 & 0.910 \\
+匹配效率 $A=1.08$ & 0.99 & 8.50 & 8.44 & 0.948 \\
+岗位消失 $\phi=0.12$ & 1.00 & 8.15 & 8.18 & 0.951 \\
+\bottomrule
+\end{tabularx}
+\datasource{\exref{ex:labor-dmp}的参数，每行只改一个；$\theta$ 由 SciPy 的 brentq 求出，其余按式~\eqref{eq:labor-beveridge}—\eqref{eq:labor-wage}。本书的计算\cite{nobel2010adv,scipy}。}
+\end{table}
+
+\fig{lab_dmp}{贝弗里奇曲线。(a) \exref{ex:labor-dmp}的模型：生产率降 5\% 时岗位创造线变平，经济沿曲线向右下移动；匹配效率降 20\% 时曲线外移。(b) 英国 2001 年第 2 季到 2025 年第 4 季的失业率与空缺数（季度，三个月平均），粗线是 2008 年第 1 季到 2009 年第 4 季，标出几个季度。(b) 据英国国家统计局 2026 年 11 月 17 日发布的序列 MGSX 与 AP2Y\cite{onsdata}。}{fig:lab_dmp}
+% 据: onsdata_release, ons_ogl
+
+两种冲击的差别，皮萨里德斯在讲稿里画成两个经济的比较。总体活动水平降低，新岗位的利润下降，岗位创造线顺时针转，贝弗里奇曲线不动\cite{pissarides2010}。均衡的失业上升，空缺下降\cite{pissarides2010}。摩擦更大的经济曲线离原点更远，失业更多，空缺却可能差不多\cite{pissarides2010}。\exref{ex:labor-dmp}里，空缺甚至多了（本书的计算）。
+% 据: pl_lower, pl_rotate, pl_upvac, pl_similar
+
+\begin{compare}{总需求下降与摩擦加大}{生产率降 5\%}{匹配效率降 20\%}
+\cmprow{贝弗里奇曲线}{不动，经济沿曲线移动\cite{pissarides2010}}{外移\cite{nobel2010adv}}
+\cmprow{失业率}{上升（本书的计算）}{上升（本书的计算）}
+\cmprow{空缺率}{下降（本书的计算）}{上升（本书的计算）}
+\cmprow{紧度 $\theta$}{下降（本书的计算）}{下降（本书的计算）}
+\cmpsum{只看失业率分不出两者，要同时看空缺。按式~\eqref{eq:labor-beveridge}，$p$ 不出现在曲线里，$A$ 出现在 $\alpha(\theta)$ 里，所以前者只让经济沿曲线移动，后者让曲线本身移动（本书的推导）。}
+\end{compare}
+
+皮萨里德斯用这个办法读英国的数据。他说，Jackman、Layard 与他 1989 年论证，1980 年代英国失业的上升，在紧缩的货币与财政政策带来的最初一轮猛增之后，是在空缺大体不变的情况下发生的\cite{pissarides2010}。原因应当是摩擦加大，可能与经济从工业转向服务业时错配加剧有关，也可能与对失业者更慷慨的收入支持有关\cite{pissarides2010}。他还提到长期失业，即持续一年或以上的失业，它让失业者灰心，削弱他们找工作的动力\cite{pissarides2010}。2008 年的衰退里，英国经济在贝弗里奇图上走的，是一个经济受到负的总量冲击时的典型路径\cite{pissarides2010}。
+% 据: pl_britain, pl_constant, pl_reasons, pl_ltu, pl_ltu_incentive, pl_typical
+
+\figref{fig:lab_dmp}(b) 用统计局今天的数据画出 2001 年以来的路径。2008 年第 1 季，失业率 5.2\%，空缺 69.8 万；2009 年第 4 季，失业率 7.8\%，空缺 45.4 万（本书的核对）\cite{onsdata}。这是沿曲线向右下移动。2022 年第 2 季，失业率 3.8\%，空缺 129.4 万，是这段时间的最高点（本书的核对）。到 2025 年第 4 季，失业率回到 5.2\%，空缺 73.9 万，比 2007 年第 4 季同样的失业率下多 5.2 万（本书的计算）。美国的情形不同。科学院 2010 年说，这次危机里美国的贝弗里奇曲线明显外移，原因还不清楚\cite{nobel2010adv}。
+% 据: nb10_usshift
+
+\section{工资为什么不降下来}\label{sec:labor-wages}
+
+失业的人若愿意少拿一点，企业为什么不雇他们？Lindbeck 与 Snower 列了三种回答\cite{lindbeck2002}。第一种是政府的规定，例如最低工资法，或者法律把工会的工资协议推广到没有工会的工人，企业接受外部人的低价就违法\cite{lindbeck2002}。第二种是效率工资，工资降了，员工的平均生产率可能下降，辞职率也可能上升\cite{lindbeck2002}。第三种是内部人—外部人理论：让外部人压价不合内部人的利益，内部人又有办法把这一点强加给雇主\cite{lindbeck2002}。
+% 据: is_underbid, is_gov, is_eff, is_quit, is_io
+
+\subsubsection{效率工资}
+
+斯蒂格利茨（Joseph E. Stiglitz，1943 年生）2001 年获经济学奖\cite{loc57,nobel2001adv}。他在诺贝尔奖讲稿里说，许多企业声称付高工资能让员工更卖力，他与 Shapiro 1984 年要弄清这句话的道理\cite{stiglitz2001,ss1984}。工人都一样、工资都一样时，若充分就业，因偷懒被开除的人马上能在别处以同样的工资找到工作，高工资起不了激励作用\cite{stiglitz2001}。若有失业，偷懒就有代价\cite{stiglitz2001}。他说，他们证明了均衡时必须有失业，失业是迫使工人干活的纪律手段\cite{stiglitz2001}。
+% 据: loc_stiglitz, n01_laureates, sl_title, sl_claim, sl_problem, sl_full, sl_price, sl_device, sl_ref
+
+科学院 2001 年的科学背景这样概括这个模型。效率工资按定义高于工人的保留工资，让工人有动力好好干以保住工作\cite{nobel2001adv}。雇主随机抽查员工的努力，被发现偷懒的人被开除，只能拿到更低的保留工资\cite{nobel2001adv}。雇主与员工各自的最优行为，结果是均衡的失业\cite{nobel2001adv}。
+% 据: n01_title, n01_def, n01_survey, n01_fired, n01_equilibrium
+
+下面按这个思路写一个简化的版本，不是他们原文的方程（本书的设定）。工人努力每期花费 $\gamma$，偷懒的人每期以比率 $d$ 被发现并开除，岗位以 $\phi$ 消失，失业的人每期领 $z$，与上一节一样以比率 $\alpha$ 找到工作。不偷懒与偷懒一样好时，就业比失业多出的价值必须是 $\gamma/d$。再用稳态的流量 $\alpha=\phi(1-u)/u$，得到不偷懒所需的最低工资（本书的推导）：
+\begin{keyeq}
+w=z+\gamma+\frac{\gamma}{d}\left(r+\frac{\phi}{u}\right) .\label{eq:labor-nsc}
+\end{keyeq}
+失业率越低，失业的人越快找到工作，开除的威胁越轻，工资就要越高。$u$ 趋于零时，所需的工资趋于无穷，所以均衡里一定有失业（本书的推导）。
+% 据: n01_ss
+
+\begin{example}{不偷懒的工资}\label{ex:labor-shirk}
+以年为期，取 $z=0$，$\gamma=0.2$，$d=0.5$，$\phi=0.1$，$r=0.05$，劳动的边际产出 $p=1$（本书的设定）。按式~\eqref{eq:labor-nsc}，失业率 10\% 时所需的工资是 0.62，5\% 时 1.02，2\% 时 2.22，1\% 时 4.22（本书的计算）。
+
+\solution 企业最多付到 $p=1$。令式~\eqref{eq:labor-nsc}的工资等于 1，得均衡的失业率 $u=\phi/[(p-z-\gamma)d/\gamma-r]=5.13\%$（本书的推导与计算）。抽查得更勤，$d=1$，失业率降到 2.53\%。失业救济 $z=0.3$，失业率升到 8.33\%（本书的计算）。救济让失业不那么可怕，要维持同样的纪律，就得有更多的失业（本书的解读）。
+\end{example}
+
+\subsubsection{内部人与外部人}
+
+Lindbeck 与 Snower 说，内部人是位置受劳动周转成本保护的在职员工，外部人没有这种保护，他们可能失业，也可能在非正规的竞争性部门工作\cite{lindbeck2002}。周转成本包括解雇在职员工的成本与雇用、培训新人的成本\cite{lindbeck2002}。它们一部分由雇主承担，内部人因此有了市场势力\cite{lindbeck2002}。成本有两类，一类是让外部人在企业里能干活所必需的，一类来自内部人的寻租\cite{lindbeck2002}。内部人可以互相合作，却拒绝与愿意拿更少钱的外部人合作\cite{lindbeck2002}。他们说，外部人的失业是“非自愿的”，也是浪费\cite{lindbeck2002}。
+% 据: is_insiders, is_outsiders, is_ltc, is_ltc2, is_borne, is_rent, is_cooperate, is_involuntary
+
+\begin{compare}{效率工资与内部人—外部人}{效率工资}{内部人—外部人}
+\cmprow{谁不肯接受压价}{企业：降工资可能降低生产率、提高辞职率\cite{lindbeck2002}}{内部人：压价不合他们的利益\cite{lindbeck2002}}
+\cmprow{高工资从哪里来}{企业自己要用它维持努力\cite{nobel2001adv}}{周转成本给内部人的市场势力\cite{lindbeck2002}}
+\cmprow{失业的作用}{纪律手段\cite{stiglitz2001}}{外部人被排除在谈判之外（本书的概括）}
+\cmpsum{两者都让工资高于出清的水平；Lindbeck 与 Snower 说，政府的规定、效率工资与内部人—外部人的冲突常常是相互关联的\cite{lindbeck2002}。}
+\end{compare}
+% 据: is_related
+
+\section{滞后效应与欧洲的失业}\label{sec:labor-hysteresis}
+
+布兰查德与萨默斯 1986 年的论文发表在第一卷《NBER 宏观经济学年刊》上\cite{bs1986}。他们在脚注里给出定义：严格地说，当前失业依赖于过去的值，系数之和为 1，就是滞后效应\cite{bs1986}。他们把这个词用得宽一些，指系数之和接近 1、不一定等于 1 的情形\cite{bs1986}。若是这样，失业受到冲击后不回到原来的水平，自然率会跟着实际的失业走（本书的解读）。
+% 据: cr_bs1986, cr_bs1986_annual, bs_first, bs_fn1, bs_loose
+
+他们先看一百年的数据。对英国 1890—1985 年与美国 1892—1985 年的失业率估一阶自回归，系数分别是 0.93 与 0.90\cite{bs1986}。他们说，失业确实持续得出奇，回归均值的倾向至多很弱\cite{bs1986}。持续性主要来自不常发生的水平变化：英国 1920—1940 年升上去，二战时降下来，一直低到 1960 年代\cite{bs1986}。只看时间序列，看不出水平为什么变\cite{bs1986}。
+% 据: bs_years, bs_ar_uk, bs_ar_us, bs_persistent, bs_level, bs_cause
+
+标准的解释都不够。总需求的冲击若不改变自然率，高失业应当伴随通胀快速下降，可通胀降得比过去的关系预测的少得多\cite{bs1986}。他们转述 Layard 等人的估计，与稳定通胀相容的失业率在英国从 1967—1970 年的 2.4 升到 1981—1983 年的 9.2，德国从 1.3 升到 6.2，法国从 2.2 升到 6.9\cite{bs1986}。供给一方，英国的平均替代率，即税后失业救济与收入之比，看不出明显的变动\cite{bs1986}。衡量错配的指数也看不出 1960 年代以来结构变化加快\cite{bs1986}。冲击找得到，难的是解释冲击为什么影响那么久\cite{bs1986}。
+% 据: bs_demand, bs_smaller, bs_layard, bs_replacement, bs_mismatch, bs_propagation
+
+他们考虑了三条渠道：物质资本、人力资本，以及内部人与外部人\cite{bs1986}。他们认为最有希望的是第三条，并取一个极端的情形：工资全由在职的内部人与企业谈判决定，外部人不参与，内部人只关心保住自己的工作\cite{bs1986}。没有冲击时，内部人的任何就业水平都能自我维持\cite{bs1986}。有冲击时，就业的变动近似随机游走：一次不利的冲击减少就业，一些人失去内部人的身份，人数更少的内部人再把工资定在维持这个更低就业的水平上\cite{bs1986}。
+% 据: bs_three, bs_promising, bs_extreme, bs_insiders, bs_selfsustain, bs_walk
+
+他们的模型里，一个内部人群体期初有 $n_0$ 个成员，企业的劳动需求是式 (2.1)，$n=-cw+e$\cite{bs1986}。变量都取对数，$n$ 是就业，$w$ 是实际工资，$e$ 是技术冲击，在 $[\E e-a,\E e+a]$ 上均匀分布，$a$ 衡量冲击的不确定程度\cite{bs1986}。本书的 $e$ 是汇率，所以把冲击记作 $\varepsilon$。群体在知道冲击以前定工资，企业再按劳动需求雇人或裁人\cite{bs1986}。群体最大化代表性成员的效用，即就业的概率加上工资的 $b$ 倍\cite{bs1986}。本书的 $b$ 是债务率，所以把这个系数记作 $\omega$。最优的工资给出就业\cite{bs1986}：
+\begin{keyeq}
+n=n_0-a\left(2\frac{\omega}{c}-1\right)+(\varepsilon-\E\varepsilon) .\label{eq:labor-bs}
+\end{keyeq}
+动态的结果取决于谁算内部人\cite{bs1986}。若成员资格永不改变，每期的就业是同一个常数加上冲击，冲击是白噪声，就业也是白噪声\cite{bs1986}。若成员资格总与当期就业一致，这一期的成员就是上一期就业的人\cite{bs1986}。他们证明，这时最优工资里的常数项变了，就业却是带漂移的随机游走，失业有了滞后效应\cite{bs1986}。
+% 据: bs_eq21, bs_logs, bs_logs2, bs_uniform, bs_before, bs_utility, bs_linear, bs_eqn, bs_infinity, bs_white, bs_one, bs_walk24
+
+\begin{compare}{自然率与滞后效应}{自然率}{滞后效应}
+\cmprow{失业对自身过去值的系数之和}{小于 1，冲击过后回到自然率（本书的概括）}{等于 1，或者接近 1\cite{bs1986}}
+\cmprow{布兰查德与萨默斯模型里的内部人}{成员资格永不改变\cite{bs1986}}{成员资格总与当期就业一致\cite{bs1986}}
+\cmprow{就业意外降 1\% 以后，下一期的预期就业}{回到原来的水平（本书的计算）}{仍低 1\%（本书的计算）}
+\cmprow{用扩张政策压低失业}{弗里德曼：货币政策只能在很有限的时期内钉住失业率\cite{friedman1968}}{布兰查德与萨默斯：在欧洲很可能有效\cite{bs1986}}
+\cmpsum{布兰查德 2017 年说，问题在于货币政策对潜在产出的效应有多大、多持久，而不在于有没有、是不是永久\cite{blanchard2017}。}
+\end{compare}
+% 据: bs_fn1, bs_loose, bs_infinity, bs_one, f68_limits, bs_policy, pi_persistence
+
+本书用 AMECO 的年度失业率重算 1960—2025 年的一阶自回归（本书的计算）\cite{ameco50}。美国的系数是 0.75，法国与德国 0.96，西班牙、意大利与瑞典 0.95，日本 0.97（本书的计算）。英国从 1971 年起才有数，系数 0.93（本书的计算）。再做增广的迪基—富勒检验，原假设是单位根，即系数之和为 1。美国的 $p$ 值小于 0.01，在 1\% 的水平上拒绝单位根（本书的计算）。英国的 $p$ 值是 0.07，法、德、西、意、瑞在 0.20 到 0.22 之间，日本是 0.41，在 5\% 的水平上都拒绝不了（本书的计算）。
+% 据: am_license
+
+statsmodels 0.14.5 的 adfuller 在 pandas 3 下导入时出错，本书用同一个库的 OLS 跑它的回归，即 $\Delta u_t$ 对常数、$u_{t-1}$ 与 $\Delta u_{t-1}$ 回归，再用库里的 mackinnonp 求 $p$ 值\cite{statsmodels}。拒绝不了单位根，不等于证明了滞后效应。布兰查德与萨默斯自己就说，持续性可能来自水平的变化，水平的变化可能是外生的，也可能由失业本身触发，数据很难区分\cite{bs1986}。德国的失业率 2005 年是 10.5\%，2019 年降到 2.9\%（本书的核对）\cite{ameco50}。
+% 据: bs_trigger, bs_distinguish
+
+\fig{lab_europe}{欧洲的失业高而持久。(a) 美国、法国与德国的失业率，1960—2025 年；(b) 1960—2025 年失业率的一阶自回归系数（英国从 1971 年起），柱旁是增广迪基—富勒检验的 $p$ 值。据 AMECO 2026 年 11 月版的 ZUTN（欧盟统计局定义）。本书的计算\cite{ameco50,statsmodels}。}{fig:lab_europe}
+
+\section{制度}\label{sec:labor-institutions}
+
+弗里德曼 1968 年说，“自然”不是说它不可改变，决定它的许多市场特征是人为的、政策造成的\cite{friedman1968}。他举的例子是法定最低工资、Walsh-Healey 法与 Davis-Bacon 法以及工会的力量，它们都使自然率比没有它们时更高\cite{friedman1968}。他还在脚注里说，自然率不一定对应失业人数与空缺数相等的那一点\cite{friedman1968}。
+% 据: f68_immutable, f68_manmade, f68_minimum, f68_fn3
+
+DMP 模型把这些制度放进同一个框架。科学院说，失业救济提高了失业的价值，减少工人从工资协议得到的好处，工资压力上升，岗位创造减少，失业更高，实际工资也更高\cite{nobel2010adv}。科学院在新闻稿里说，一个结论是更慷慨的失业救济带来更高的失业与更长的搜寻时间\cite{nobel2010}。\tabref{tab:labor-dmp}里，$z$ 从 0.4 升到 0.6，失业率从 6.8\% 升到 8.3\%（本书的计算）。经验研究大体也表明，更慷慨的救济会延长失业的持续时间\cite{nobel2010adv}。莫滕森 1977 年预言，失业的人越接近救济期满，找到工作的比率越高，许多国家的大量研究证实了这一点\cite{nobel2010adv}。
+% 据: nb10_ubraise, pr10_benefits, nb10_duration, nb10_exhaust, nb10_corroborated
+
+雇佣保护要分开看。科学院说，以遣散费付给被解雇工人的解雇成本不改变匹配的总剩余，不影响岗位创造与失业\cite{nobel2010adv}。繁文缛节那样的成本减少匹配的剩余，岗位创造随之减少\cite{nobel2010adv}。皮萨里德斯说，南欧国家的雇佣保护比北欧国家严得多，更比美国与英国严\cite{pissarides2010}。他说，经验研究表明雇佣保护对失业的影响很小，方向也不一定，可流量变小，劳动与岗位的周转减少，失业与就业的持续时间都变长\cite{pissarides2010}。它往往有利于主要劳动力，通常是 25 岁以上的男性，伤害妇女与青年\cite{pissarides2010}。科学院对经合组织国家面板研究的概括是，政策与制度对长期的失业有影响，雇佣保护对总失业影响不大，却提高青年失业与平均失业时间\cite{nobel2010adv}。
+% 据: nb10_firing, nb10_severance, nb10_redtape, pl_south, pl_eplsmall, pl_flows, pl_primary, nb10_oecd, nb10_epl
+
+失业救济也分两种。皮萨里德斯说，不附条件、慷慨的救济让工人没有很强的动力尽快接受工作，贝弗里奇曲线离原点更远，这叫消极政策\cite{pissarides2010}。在找工作期间支持失业者、同时鼓励更努力地找的政策，叫积极政策，可以把曲线推向原点\cite{pissarides2010}。瑞典是推行积极劳动市场政策的领头者\cite{pissarides2010}。他说，1980 年代劳动市场表现很差以后，多数国家在 1990 年代从消极政策转向积极政策\cite{pissarides2010}。
+% 据: pl_passive, pl_active, pl_sweden, pl_switch, pl_switch90
+
+\begin{pitfall}[失业救济只会让人不去找工作]
+救济延长失业的证据很多\cite{nobel2010adv}。可科学院也说，戴蒙德 1981 年证明，有搜寻外部性时，即使所有人都是风险中性的，引入失业救济也可能是有理由的\cite{nobel2010adv}。救济让找工作的人在接受岗位时更挑剔，这给了公共干预一个效率上的理由\cite{nobel2010adv}。按皮萨里德斯的区分，问题更多在于救济附不附条件\cite{pissarides2010}。
+\end{pitfall}
+% 据: nb10_duration, nb10_diamond81, nb10_selective, pl_passive
+
+西班牙是双轨劳动市场的极端例子。Bentolila、Dolado 与 Jimeno 2012 年说，从 1984 年起，西班牙在失业率接近 20\% 时率先采用在边际上改革劳动市场的办法，即放开所谓非典型的雇用合同\cite{bdj2012}。他们说，在这样的双轨市场里，内部人只是持有受严格保护的无固定期限合同的人，合同灵活的雇员更像外部人，他们承担就业调整的主要冲击\cite{bdj2012}。按他们给的数，1980 年欧洲雇员中临时合同的比例约 7.5\%，写作时约 14\%，葡萄牙 23\%，西班牙 25\%\cite{bdj2012}。
+% 据: cr_bdj2012, bdj_title, bdj_journal, bdj_license, bdj_1984, bdj_insiders, bdj_outsiders, bdj_temp
+
+他们说，西班牙的失业率在经合组织里一直名列最高之列，起伏又大得惊人：1978 年约 5\%，1985 年超过 17\%，1990 年回落到约 13\%，1994 年又升到 20\%\cite{bdj2012}。1995—2006 年的长期扩张中，2007 年降到 8\%，写作时已接近 25\%\cite{bdj2012}。尽管长期合同的解雇成本很高，就业却非常不稳定\cite{bdj2012}。Bentolila 与 Jimeno 2006 年的解释主要是宏观冲击与一组格外容易产生失业的制度相互作用，包括雇佣保护、失业救济与集体谈判\cite{bdj2012}。
+% 据: bdj_highest, bdj_swings, bdj_2007, bdj_volatile, bdj_bj2006a, bdj_bj2006
+
+\begin{case}{西班牙与德国 · 2008—2009 · 同样的衰退，不同的失业}
+Bentolila、Dolado 与 Jimeno 用一个近似恒等式分解 2008 年第 1 季到 2009 年第 4 季失业率的变化：失业率的变化约等于产出增长的负数，加上每小时生产率、每人工时与劳动力的增长\cite{bdj2012}。按他们的表 1，以对数点计，西班牙的产出降了 5.0，德国降了 5.4\cite{bdj2012}。西班牙的失业率却升了 11.2，德国降了 0.4\cite{bdj2012}。西班牙的每小时生产率升了 2.7，每人工时升了 1.8。德国的生产率降了 3.0，每人工时降了 2.6\cite{bdj2012}。
+% 据: bdj_okun, bdj_identity, bdj_table, bdj_t_u, bdj_t_y, bdj_t_prod, bdj_t_hours, bdj_t_lf
+
+他们说，生产率逆周期、受到不利冲击后工资与工时不调整，很大程度上是西班牙劳动市场制度框架的结果\cite{bdj2012}。两国的临时合同比例差得很远。按欧盟统计局的数据，2008 年 15—64 岁雇员中临时合同的比例，西班牙 29.2\%，德国 14.8\%（本书的核对）\cite{eurostat57}。产出降得差不多，调整的方式不同：西班牙靠解除临时合同，德国的企业缩短工时，留住了人（本书的解读）。
+% 据: bdj_institutions
+\end{case}
+
+\fig{lab_spain}{西班牙与德国。(a) 15—64 岁雇员中临时合同的比例，1995—2025 年（欧盟统计局 lfsa\_etpgan，标出序列中断与定义不同的年份）；(b) 失业率，1995—2025 年（AMECO 的 ZUTN）。本书的核对\cite{eurostat57,ameco50}。}{fig:lab_spain}
+% 据: estat_reuse, am_license
+
+2021 年 12 月 28 日，西班牙政府颁布第 32/2021 号皇家法令\cite{boe2021}。政府在法令的序言里说，西班牙的临时合同比例高得无法承受\cite{boe2021}。修改后的《劳动者章程》第 15 条规定，劳动合同推定为无固定期限，定期合同只能因生产的情况或替代他人而订立\cite{boe2021}。因生产情况订立的定期合同不得超过六个月，行业集体协议可以延长到一年\cite{boe2021}。按欧盟统计局的数据，西班牙的临时合同比例从 2021 年的 25.4\% 降到 2025 年的 15.4\%（本书的核对）\cite{eurostat57}。2021 年起的数带有定义不同的标记，下降有多少来自法令，数据本身说不清（本书的解读）。
+% 据: boe_title, boe_tasa, boe_art15, boe_estatuto, boe_causes, boe_six, boe_year
+
+\section{争论}\label{sec:labor-debate}
+
+\textbf{欧洲的失业：冲击还是制度？}一方看重制度。科学院对面板研究的概括是，政策与制度对长期的失业有影响\cite{nobel2010adv}。皮萨里德斯把 1980 年代英国的失业上升归于摩擦加大与更慷慨的收入支持\cite{pissarides2010}。Lindbeck 与 Snower 的理论把劳动周转成本放在中心\cite{lindbeck2002}。西班牙的经验显示双轨的雇佣保护让真正的改革更难\cite{bdj2012}。布兰查德与萨默斯自己也说，替代率不变不一定是反对救济起作用的结论性证据，有人认为失业保险的主要变化在领取资格，不在救济水平\cite{bs1986}。
+% 据: nb10_oecd, pl_reasons, is_ltc, bdj_dual, bs_conclusive, bs_eligibility
+
+另一方看重冲击与传播。布兰查德与萨默斯说，替代率看不出明显变动，错配也没有加剧\cite{bs1986}。他们把今天的欧洲与美国的大萧条相比，美国靠重整军备扩张总需求，失业很快降下来\cite{bs1986}。他们认为，欧洲的滞后效应更可能是一长串不利冲击的结果，而不是结构问题的结果\cite{bs1986}。布兰查德 2017 年看 22 个发达经济体 50 年里的 122 次衰退，其中 22 次与有意的反通胀相联\cite{blanchard2017}。这些衰退以后，失业上升得多而持久，高出的幅度在 1 到 3 个百分点之间，视他比较的组合而定\cite{blanchard2017}。
+% 据: bs_replacement, bs_mismatch, bs_rearmament, bs_shocks, pi_title, pi_22, pi_122, pi_dis, pi_13
+
+两方各有回应。制度一方可以引 Bentolila 与 Jimeno：冲击与制度相互作用，同样的冲击遇上不同的制度，结果不同\cite{bdj2012}。冲击一方，布兰查德与萨默斯承认，坏年景与工会都可能带来滞后效应，证据不足以判断两者谁更重要\cite{bs1986}。布兰查德 2017 年也说，22 次衰退里只有 15 到 19 次之后失业上升，多数衰退又集中在 1980 年代初\cite{blanchard2017}。至今没有定论。
+% 据: bdj_bj2006, bs_unions, bs_relative, pi_15, pi_19, pi_common
+
+\textbf{失业为什么波动这么大？}科学院说，Shimer（2005）以后的一批论文发现，基准的 DMP 模型产生的波动比数据小得多\cite{nobel2010adv}。皮萨里德斯说，按 Shimer 的结果，纳什工资里的那点粘性不足以解释所需的放大\cite{pissarides2010}。\exref{ex:labor-dmp}可以说明这一点。生产率降 1\%，紧度只降 1.8\%，失业率从 6.80\% 升到 6.86\%（本书的计算）。
+% 据: nb10_shimer, pl_shimer
+
+一方主张工资粘性。Hall（2005）认为，摩擦带来的垄断力使工资没有通常的供求来钉住，纳什工资只是可能的结果之一\cite{pissarides2010}。皮萨里德斯说，Hall 证明了与这个论证相容的工资粘性足以给出数据里看到的全部放大\cite{pissarides2010}。另一方怀疑粘性。皮萨里德斯 2009 年梳理经验文献，认为新匹配的工资非常灵活，所以工资粘性不是答案\cite{nobel2010adv}。他说，后来的研究表明，只有企业从匹配得到的利润份额很小，纳什工资的这点粘性才够，他举的是 Hagedorn 与 Manovskii（2008）和他自己 2009 年的文章\cite{pissarides2010}。科学院也说，失业时闲暇（或家庭生产）的价值取多少，对模型的周期性质很要紧\cite{nobel2010adv}。\exref{ex:labor-dmp}里把 $z$ 提到 0.95，再调整 $k$ 让紧度不变，生产率降 1\% 时紧度降 21.4\%，失业率升到 7.60\%（本书的计算）。可失业时的价值占产出的 95\%，本身就有争议（本书的解读）。科学院说，DMP 模型仍是主力，可别的路子无疑还会被拿来比较\cite{nobel2010adv}。至今没有定论。
+% 据: pl_hall, pl_hallshow, nb10_p2009, pl_hm, pl_hm2, nb10_leisure, nb10_workhorse
+
+\begin{deeper}[史料说明]
+Shapiro 与 Stiglitz（1984）的原文在 JSTOR 上，本书没有取得，网上个人与课程网站的扫描本不用。他们的机制按斯蒂格利茨的讲稿与科学院 2001 年的科学背景转述，题名、卷期与页码按讲稿的参考文献；\eqref{eq:labor-nsc}是本书的简化版本。2001 年的科学背景没有文字层，引文按 Tesseract 的识别文字核对页面；斯蒂格利茨讲稿的文字层把字母隔开，引文去掉空格后核对。Shimer（2005）、Hall（2005）与 Hagedorn、Manovskii（2008）的正文没有读到，按科学背景与皮萨里德斯讲稿的转述。布兰查德与萨默斯的论文用萨默斯网站上的 JSTOR 副本，文字层切掉了行首行尾，引文取完整的部分，方程按页面图像录入。英国的数据是统计局 2026 年 11 月 17 日的版本，与 2022 年公报的数不同。临时合同的比例用欧盟统计局 lfsa\_etpgan（按国籍分）的合计。经合组织的数据接口与美国劳工统计局拒绝访问，没有用。
+\end{deeper}
+
+\section{今天还剩什么}\label{sec:labor-legacy}
+
+匹配函数站住了。科学院说，Blanchard 与 Diamond（1990）在美国数据里找到稳定的匹配过程，Petrongolo 与皮萨里德斯（2001）综述经验文献，认为有很强的证据支持规模报酬不变\cite{nobel2010adv}。空缺与失业之比，即上面的紧度 $\theta$，后来成了衡量劳动市场松紧的常用指标（本书的概括）。2021—2023 年各国的通胀里劳动市场贡献了多少，是\chref{ch:inflation21}的题目。
+% 据: nb10_bd, nb10_pp
+
+金融危机以后，滞后效应重新受到重视（本书的概括）。布兰查德 2017 年说，1980 年代欧洲的自然率似乎每次衰退以后都上升，后来大缓和来了，关于滞后效应的研究几乎消失\cite{blanchard2017}。他引萨默斯 2014 年的话说，这次金融危机比任何人预料的都更有力地证实了滞后效应\cite{blanchard2017}。布兰查德自己的结论是，证据有启发，但不是结论性的，决策者应当以自然率假说为原假设，同时保持开放，给其他假说一些权重\cite{blanchard2017}。萨默斯的长期停滞论是\chref{ch:stagnation}的题目。
+% 据: pi_1980s, pi_disappeared, pi_summers, pi_abstract
+
+皮萨里德斯在讲稿的结尾说，像 Hicks 1932 年那样，他们发现工资理论是理解劳动市场的关键\cite{pissarides2010}。他提了三件未做完的事：把制度更完整地放进模型，工资粘性，以及把金融部门与劳动市场结合起来\cite{pissarides2010}。西班牙的改革还在进行。临时合同的比例降下来了，失业率 2025 年仍有 10.5\%，是德国的两倍多（本书的核对）\cite{ameco50}。
+% 据: pl_wages, pl_institutions, pl_stickiness, pl_finance
+
+\begin{takeaways}
+\begin{itemize}
+\item 失业与空缺同时存在，是因为找工作与招人都要花时间；贝弗里奇曲线 $u=\phi/[\phi+\alpha(\theta)]$ 把流入与流出失业的流量连在一起。
+\item 总需求下降让经济沿贝弗里奇曲线移动，失业升、空缺降；摩擦加大让曲线外移，失业升、空缺不一定降。
+\item 效率工资与内部人—外部人理论解释工资为什么不降到出清的水平：前者是企业不愿降，后者是内部人不让降。
+\item 布兰查德与萨默斯用内部人的身份解释欧洲失业的持久；1960—2025 年欧洲各国失业率的单位根都拒绝不了，美国拒绝了，可这还不能证明滞后效应。
+\item 制度的影响要分开看：救济提高失业与失业时间，遣散费不改变岗位创造，繁文缛节减少岗位创造；雇佣保护对总失业影响小，却改变流量与谁承担调整。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 按式~\eqref{eq:labor-beveridge}，$\phi=0.10$、$\alpha=1.37$ 时失业率是多少？$\alpha$ 降到 1.08 呢？
+\item 为什么只看失业率分不清总需求冲击与摩擦冲击？还要看什么？
+\item 在式~\eqref{eq:labor-nsc}里，抽查的比率 $d$ 提高，均衡的失业率怎样变？为什么？
+\item 布兰查德与萨默斯的模型里，内部人的名单固定不变与每期更新，冲击的影响有什么不同？
+\item 遣散费与繁文缛节式的解雇成本，对岗位创造的影响为什么不同？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item $0.10/(0.10+1.37)=6.8\%$；$\alpha=1.08$ 时 $0.10/1.18=8.5\%$（本书的计算）。
+\item 两者都使失业上升；总需求下降时空缺下降，摩擦加大时空缺可能不降，所以要同时看空缺，看经济是沿贝弗里奇曲线移动还是曲线外移。
+\item 下降：开除的威胁更可信，较少的失业就足以维持纪律；\exref{ex:labor-shirk}里 $d$ 从 0.5 升到 1，失业率从 5.13\% 降到 2.53\%。
+\item 名单固定时，冲击过后就业回到原来的水平；名单每期更新时，$n_0$ 等于上一期的就业，冲击永久留下，就业近似随机游走。
+\item 遣散费是付给工人的转移，不改变匹配的总剩余；繁文缛节是真实的耗费，减少剩余，企业开的空缺随之减少。
+\end{answers}
+
+2022 年春天英国的失业人数与空缺数几乎一样多，按弗里德曼的脚注，这也不一定就是自然率（本书的解读）。同一时期，日本的失业率一直不高。按 AMECO，日本的失业率 1990 年是 2.1\%，泡沫破裂以后 2002 年最高也只到 5.4\%\cite{ameco50}。失业没有像欧洲那样升到两位数，增长却停了下来。广场协议之后的日本发生了什么？泡沫破裂为什么让经济停滞了这么久？

@@ -10,7 +10,8 @@
     53,
     54,
     55,
-    56
+    56,
+    57
   ],
   "fetch": "data/fetch/credibility49.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 49 (references_zh.tex): pj1979, feds2005, fomctr49, fra1977, hh1978, kp1977, bg1983, rogoff1983, df1994, gk2005, walsh1994, mp1997, bbk1957, bis1985, nobel2004, wdi49, loc49, gnd49.",

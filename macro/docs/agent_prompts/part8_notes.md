@@ -132,3 +132,28 @@ Notes for the later chapters:
 - Duke University's repository answers with an Anubis bot challenge: a refusal, not retried; copies on course pages
   are mirrors and are not used.
 - B230RC (population) is in thousands, so R&D / (GDP / B230RC) is in thousands of persons.
+
+## 第 57 章 `ch:labor` 劳动市场与失业 (`zh/ch57_labor.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch57_research.md`. The DMP model as the 2010 scientific
+background writes Pissarides (1985), solved with SciPy's `brentq` in a quarterly example; the book's simplified
+no-shirking condition (Shapiro and Stiglitz 1984 not obtained; told through Stiglitz's lecture and the 2001
+background); Blanchard and Summers's insider rule. Three data sets: the ONS's MGSX, MGSC and AP2Y (release of 17
+November 2026), AMECO's ZUTN for eight countries (Germany linked to West Germany before 1991, as AMECO does), Eurostat's
+`lfsa_etpgan` with its flags. Hands Chapter 58 its question (“广场协议之后的日本发生了什么？泡沫破裂为什么让经济停滞了这么久？”)
+through Japan's low unemployment after the bubble.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 58 (Japan's question), Ch 74 (the labour market
+in the 2021–2023 inflation), Ch 70 (hysteresis after the crisis and secular stagnation).
+
+Notes for the later chapters:
+- statsmodels 0.14.5's `adfuller` fails on import under pandas 3 (`deprecate_kwarg()` missing an argument). Run the
+  ADF regression with the library's OLS and take the p-value from `statsmodels.tsa.adfvalues.mackinnonp`, as
+  `adfuller` does; say the change in the text and the bibliography, and assert the failure in the check so that a
+  fixed library is noticed.
+- ONS three-month figures are labelled by their middle month (the “Feb–Apr” period is “2022 MAR”); a quarter equals
+  its middle month's figure. The ONS's CSV generator gives each series' title, CDID and release date in its header.
+- Eurostat's JSON-stat carries flags (b, d); keep them in the snapshot, draw flagged years apart and say what a break
+  means for the comparison.
+- The Stiglitz lecture's text layer spaces the letters out: find quotations with spaces removed. The 2001 background
+  has no text layer: Tesseract.
