@@ -976,14 +976,15 @@
 
 - **核心问题**：技术进步从哪里来？
 - **学完本章应能**：
-  - 推导 AK 模型与罗默（1990）基于知识非竞争性的模型
-  - 解释卢卡斯（1988）的人力资本模型
-  - 概括阿吉翁与霍伊特（1992）的创造性破坏模型
-  - 讨论这些模型对研发补贴、专利与竞争政策的含义，以及它们的实证检验（Jones 1995）
+  - 推导 AK 模型与罗默（1990）基于知识非竞争性的模型，比较均衡的增长率与计划者的增长率
+  - 用一个最简的人力资本模型说明卢卡斯（1988）的思路
+  - 概括阿吉翁与霍伊特（1992）的创造性破坏模型，说明分散的均衡与最优有哪三处差别
+  - 讨论这些模型对研发补贴、专利与竞争政策的含义，用 Jones（1995）的规模效应检验与美国 1950 年以来的数据检验它们
 - **候选文献**：Romer (1986)、(1990)；Lucas (1988)；Aghion & Howitt (1992)；Jones (1995)
 - **案例**：东亚增长争论的再讨论
 - **对照框候选**：外生增长 vs 内生增长
 - **前置**：第 40 章（索洛增长模型）
+- **已写成（2026-12）**：以 1988 年 5 月布法罗的会议与罗默（1990）开场（Maddison 的 100 年 10 倍；摘要里的非竞争、部分排他与四条结论；2018 年与 2025 年的经济学奖），以第 55 章交来的问题结束开场。七节：当时的世界（2018 年科学背景的黑箱、Summers 与 Heston、115 国图；Jones 2019 的引用统计与卢卡斯的马歇尔讲座）；AK 模型与人力资本（Jones 的式 (1)—(3)，\exref{ex:endogenous-ak}，Barro 与 Sala-i-Martin 的 0.8 与 1；罗默 1986 的溢出、Rebelo；本书的最简人力资本模型；对照框“外生增长与内生增长”）；罗默的模型（三个前提、五条性质、式 ($1'$)、(3)、(11)—(14)，\exref{ex:endogenous-romer}，图 endo\_romer）；创造性破坏（2025 年科学背景的离散版本式 (4)、(5)、(9)、(10)、(14)，三处差别，深入框证明剧烈创新时分散的创造性破坏率总是太低；增长有输家；对照框“品种扩张与质量阶梯”）；检验（Jones 1995 的时间序列检验与规模效应，式 (7)、(8)，\exref{ex:endogenous-jones} 用 SciPy 的 solve\_ivp，图 endo\_jones，误区框；Bloom 等 2020；本书按其脚注 9 用经济分析局的研发与 Fernald 的全要素生产率重算 1950—2019 年，表 tab:endogenous-ideas 与图 endo\_ideas；对照框“完全内生与半内生”；案例框新加坡与香港 · 1969—1989）；争论（规模效应还在不在；补贴研发还是保护竞争）；今天还剩什么（知识怎样积累、增长放慢了、离前沿多远、人口与人工智能）。结尾把创造性破坏的流转交给第 57 章：“为什么同时存在大量空缺岗位和大量失业者？”
 
 #### 第 57 章 `ch:labor` 劳动市场与失业 — `zh/ch57_labor.tex`
 *Labour markets and unemployment*
@@ -1523,5 +1524,6 @@ sec:hyperinflation-world tab:hyperinflation-peaks sec:hyperinflation-cagan eq:hy
 sec:rbc-world sec:rbc-model eq:rbc-foc sec:rbc-calibration ex:rbc-calibration sec:rbc-solve tab:rbc-moments sec:rbc-residual sec:rbc-test sec:rbc-debate sec:rbc-legacy
 sec:nk-world sec:nk-staggered eq:nk-nkpc sec:nk-menu sec:nk-solve ex:nk-calvo tab:nk-theta sec:nk-test sec:nk-debate sec:nk-legacy
 sec:consensus-world sec:consensus-taylor eq:consensus-taylor ex:consensus-taylor sec:consensus-model eq:consensus-is eq:consensus-pc tab:consensus-irf sec:consensus-principle eq:consensus-principle tab:consensus-cgg sec:consensus-design sec:consensus-test sec:consensus-debate sec:consensus-legacy
+sec:endogenous-world sec:endogenous-ak eq:endogenous-ak ex:endogenous-ak sec:endogenous-romer eq:endogenous-romer ex:endogenous-romer sec:endogenous-ah eq:endogenous-ah sec:endogenous-test eq:endogenous-jones ex:endogenous-jones tab:endogenous-ideas sec:endogenous-debate sec:endogenous-legacy
 nav:contents nav:compare
 ```

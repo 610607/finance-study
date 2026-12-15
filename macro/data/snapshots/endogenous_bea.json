@@ -1,0 +1,32 @@
+{
+ "title": "US investment in research and development, GDP and population, 1950Q1-2025Q4, for the book's recomputation of research productivity in Chapter 56",
+ "source": "U.S. Bureau of Economic Analysis, National Income and Product Accounts (tables 1.5.5, 3.9.5, 1.1.5 and 2.1), the bulk files of the NIPA release",
+ "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+ "series": "date (the first day of the quarter); Y006RC: gross private domestic investment in research and development (table 1.5.5, line 39); Y057RC: gross government investment in research and development (table 3.9.5, line 8); A191RC: gross domestic product (table 1.1.5, line 1): millions of current dollars, seasonally adjusted annual rate; B230RC: population, midperiod, thousands (table 2.1, line 40)",
+ "retrieved": "2026-12-14",
+ "license": "BEA: public domain, 'Unless stated otherwise, the information posted on the BEA web site is in the public domain and may be used or reproduced without specific permission.' with the credit line 'Source: U.S. Bureau of Economic Analysis' (row bea_pd of rbc_facts). The book cites it (bibitem bea53) and says that the research measures are its own calculation.",
+ "used_in": [
+  56
+ ],
+ "fetch": "data/fetch/endogenous56.py",
+ "citation": "bea53",
+ "notes": "The values are copied from NipaDataQ.txt without its thousands separators; data/fetch/endogenous56.py checks that SeriesRegister.txt still gives each code the label, the metric and the table line above. checks/check_ch56.py takes each year's value as the mean of its four quarters (a seasonally adjusted annual rate), and computes, after Bloom, Jones, Van Reenen and Webb (2020, footnote 9: R&D deflated by nominal GDP per person), the effective research of a year as (Y006RC + Y057RC) / (A191RC / B230RC), in thousands of persons: the number of people whose average income the year's R&D spending would buy. Bloom et al.'s main measure differs: investment in all intellectual property products (R&D, software and entertainment originals) deflated by the earnings of men with four or more years of college.",
+ "documents": {
+  "beaq_56": {
+   "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+   "format": "csv",
+   "sha256": "56e46669144568702da248a9eb8894d889c1b00c81ce351fb05739351baf63dd",
+   "version": "the BEA's bulk file of quarterly NIPA values (NipaDataQ.txt); the same copy as beaq_55 of consensus_us",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  },
+  "bearg_56": {
+   "url": "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",
+   "format": "csv",
+   "sha256": "ca115f99e36952117ab91fdecc1b1a602296d6d70ee05ab5efec0a76d093c0d0",
+   "version": "the BEA's register of the NIPA series (SeriesRegister.txt); the same copy as bearg_55 of consensus_us",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  }
+ }
+}

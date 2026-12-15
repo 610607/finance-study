@@ -1,15 +1,353 @@
-% 第 56 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 56 章”，写法见 docs/STYLE.md。
+% 第 56 章。数字与模型：checks/check_ch56.py；图：figsrc/fig_ch56.py。
+% 史料：endogenous_facts（取数脚本 data/fetch/endogenous56.py）；美国的研发、GDP 与人口 endogenous_bea、全要素生产率 endogenous_tfp 由同一个脚本生成；卢卡斯与索洛的生卒年用第 48 章的记录；新加坡与香港用第 42 章的 eastasia_facts，Barro 与 Sala-i-Martin 用第 40 章的 solow_facts。
 \chapter{内生增长}\label{ch:endogenous}
 
 \begin{chapterguide}
 \guidequestion{技术进步从哪里来？}
 \begin{guidegoals}
-\item 推导 AK 模型与罗默（1990）基于知识非竞争性的模型；
-\item 解释卢卡斯（1988）的人力资本模型；
-\item 概括阿吉翁与霍伊特（1992）的创造性破坏模型；
-\item 讨论这些模型对研发补贴、专利与竞争政策的含义，以及它们的实证检验（Jones 1995）。
+\item 推导 AK 模型与罗默（1990）基于知识非竞争性的模型，比较均衡的增长率与计划者的增长率；
+\item 用一个最简的人力资本模型说明卢卡斯（1988）的思路；
+\item 概括阿吉翁与霍伊特（1992）的创造性破坏模型，说明分散的均衡与最优有哪三处差别；
+\item 讨论这些模型对研发补贴、专利与竞争政策的含义，用 Jones（1995）的规模效应检验与美国 1950 年以来的数据检验它们。
 \end{guidegoals}
 \guideprereq{\chref{ch:solow}\enspace\nameref{ch:solow}}
 \end{chapterguide}
 
-\chapterstub
+1988 年 5 月，纽约州立大学布法罗分校开了一个讨论经济发展问题的会\cite{romer1990}。罗默（Paul M. Romer，1955 年生）为它写了一篇论文，两年后登在《政治经济学杂志》第 98 卷第 5 期的第 2 部分，题为《内生的技术变化》\cite{loc56,romer1990}。论文的第一句引 Maddison（1982）说，今天美国每工作一小时的产出，价值是 100 年前的 10 倍\cite{romer1990}。罗默接着说，1950 年代的经济学家把每小时产出的变化几乎全部归于技术变化\cite{romer1990}。
+% 据: r90_conf, loc_romer, loc_romer_b, r90_title, r90_jpe, cr_romer1990, r90_ten, r90_1950s
+
+罗默在摘要里说，模型里的增长来自技术变化，技术变化又来自追求利润的人有意的投资决策\cite{romer1990}。技术作为投入，既不是普通的商品，也不是公共品，而是一种非竞争、部分排他的物品\cite{romer1990}。非竞争的物品带来非凸性，价格接受者的竞争维持不下去，均衡是垄断竞争\cite{romer1990}。他的主要结论有四条。人力资本的存量决定增长率，均衡时投入研究的人力资本太少。融入世界市场会提高增长率，人口多却不足以带来增长\cite{romer1990}。
+% 据: r90_intentional, r90_nonrival, r90_monopolistic, r90_conclusions
+
+2018 年 10 月 8 日，瑞典皇家科学院决定把当年的经济学奖授予罗默，表彰他把技术创新纳入长期的宏观经济分析\cite{nobel2018}。同年获奖的 Nordhaus 把气候变化纳入同样的分析\cite{nobel2018}。2025 年 10 月 13 日，科学院把奖授予 Mokyr、阿吉翁（Philippe Aghion，1956 年生）与霍伊特（Peter Howitt，1946 年生）\cite{nobel2025,loc56}。表彰的是他们解释了创新驱动的经济增长\cite{nobel2025}。一半给 Mokyr，因为他找出了靠技术进步持续增长的前提\cite{nobel2025}。另一半由阿吉翁与霍伊特分享，表彰他们以创造性破坏实现持续增长的理论\cite{nobel2025}。
+% 据: pr18_date, pr18_romer, pr18_nordhaus, pr25_date, pr25_three, pr25_all, pr25_half, pr25_ah, loc_aghion, loc_howitt, nbc_quote
+
+\chref{ch:consensus}的结尾，泰勒把 2\% 的均衡实际利率与 2.2\% 的趋势增长相比。货币政策稳得住通胀与缺口，趋势本身却不由它决定。\chref{ch:solow}里索洛（Robert M. Solow，1924—2023）的模型把储蓄率当作给定\cite{loc48}。储蓄率决定稳态的人均产出有多高，决定不了它长期增长得多快。长期的增长来自模型以外的技术进步，\chref{ch:rbc}也把技术当作外来的冲击。这一章看技术怎样进入模型，又怎样接受数据的检验。
+% 据: loc_solow_b, loc_solow_d
+
+\section{当时的世界}\label{sec:endogenous-world}
+
+科学院在 2018 年的科学背景里说，索洛模型里的技术变化从一个黑箱里外生地到来\cite{nobel2018adv}。1984 年，一套更全面的跨国数据刚刚问世，即 Summers 与 Heston 的数据\cite{nobel2018adv}。按 Jones 的说法，他们用国际比较项目为 100 多个国家构造了可比的数据，最早到 1950 年\cite{jones2019}。科学院说，罗默注意到并强调，这些数据显示各国之间的差异非常持久，不只是人均产出，增长率也是\cite{nobel2018adv}。而且没有证据表明穷国比富国增长得快\cite{nobel2018adv}。科学院的图 1 画出 115 个国家 1960 年相对美国的收入与 1960—1981 年的平均增长率\cite{nobel2018adv}。\chref{ch:solow}讲过，参数相同时模型预测穷国增长得快，这叫绝对收敛。
+% 据: nb18_blackbox, nb18_sh, j19_sh, nb18_persist, nb18_115
+
+新的理论很快成了热门。Jones 2019 年为罗默获奖写过一篇评述，他按 Microsoft Academic 统计，1973—1983 年发表的增长论文里，被引用超过 1,000 次的有 49 篇\cite{jones2019}。1986—1996 年，这个数增加到 266 篇，是原来的 5 倍多\cite{jones2019}。他说，卢卡斯（Robert E. Lucas Jr.，1937—2023）1988 年发表的马歇尔讲座影响极大，卢卡斯是罗默在芝加哥的博士导师之一\cite{loc48,jones2019}。\chref{ch:ratex}讲过卢卡斯的理性预期。科学院说，卢卡斯与罗默早期的工作同时而独立地走了人力资本这条路，他是 1995 年经济学奖的得主\cite{nobel2018adv}。
+% 据: j19_counts, j19_marshall, loc_lucas_b, loc_lucas_d, nb18_lucas, cr_jones2019
+
+罗默的问题也来自贸易与发展。他在论文里问，为什么中国或印度这样国内市场很大的国家，并不能用国内市场代替与世界其余地方的贸易\cite{romer1990}。\chref{ch:eastasia}争过东亚的高速增长靠的是出口还是投资（本书的对照）。增长率在国与国之间差得很远，又差得很久，就要问是什么让它不回落（本书的概括）。
+% 据: r90_china
+
+\section{AK 模型与人力资本}\label{sec:endogenous-ak}
+
+要让增长不停下来，先要让某种可积累的东西报酬不递减。科学院说，增长若来自某种生产要素的内生积累，要使均衡增长率长期不变，积累的技术必须是线性的\cite{nobel2018adv}。在资本份额为 $\alpha$ 的索洛模型里，$\alpha<1$ 时增长会逐渐停下来，$\alpha=1$ 时则以不变的速度持续\cite{nobel2018adv}。
+% 据: nb18_linear, nb18_peter
+
+$\alpha=1$ 的模型叫 AK 模型。Jones 写出它最简单的形式，即他的式 (1) 与式 (2)：
+\[
+Y_t=AK_t ,\qquad \dot K_t=sY_t-\delta K_t .
+\]
+$A$ 是外生、不变的生产率参数，$s$ 是外生、不变的投资率\cite{jones2019}。$\delta$ 是折旧率（本书的概括）。产出的增长率就是他的式 (3)，本书把他的 $g_Y$ 记作 $g$：
+\begin{keyeq}
+g\equiv\frac{\dot Y_t}{Y_t}=sA-\delta .\label{eq:endogenous-ak}
+\end{keyeq}
+Jones 说，投资率永久提高，经济的增长率就永久提高\cite{jones2019}。资本的边际产出总是 $A$，不随资本的积累而下降（本书的推导）。\chref{ch:solow}讲过哈罗德与多马的处方：储蓄率翻一番，增长率也翻一番。AK 模型给了这个处方一个新古典的版本（本书的解读）。
+% 据: j19_eqs, j19_as, j19_eq3, j19_permanent
+
+这个特例由来已久。Jones 说，它的早期版本出自 von Neumann（1945）与 Frankel（1962），索洛（1956）也明确分析过\cite{jones2019}。1980 年代，卢卡斯（1988）、Jones 与 Manuelli（1990）、Rebelo（1991）都属于这一类，罗默（1986）在稍宽的解释下也算\cite{jones2019}。罗默（1986）把 $K$ 解释为知识，卢卡斯（1988）把它换成人力资本\cite{jones2019}。Jones 说，AK 的洞见是一颗理论的火花，“点亮了一千盏灯”\cite{jones2019}。
+% 据: j19_ak, j19_ak80, j19_hc, j19_lamps, cr_romer1986, cr_lucas1988
+
+\begin{example}{储蓄率与增长率}\label{ex:endogenous-ak}
+设 $A=0.3$，$\delta=0.05$（本书的设定）。投资率是 20\% 时，按式~\eqref{eq:endogenous-ak}，$g=0.2\times0.3-0.05=0.01$，即每年 1\%（本书的计算）。投资率提高到 25\%，$g=0.25\times0.3-0.05=0.025$，即每年 2.5\%（本书的计算）。投资率每高 1 个百分点，增长率就永久高 0.3 个百分点（本书的计算）。在\chref{ch:solow}的索洛模型里，同样提高储蓄率只在一段时间里增长得更快\cite{solow1987}。Barro 与 Sala-i-Martin 说，新古典模型要配上他们估计的收敛速度，资本份额得在 0.8 左右，报酬递减才来得慢\cite{bsm1990}。他们说，0.8 与 1 的差别看似不大，半衰期却一个是 27 年，一个是无穷\cite{bsm1990}。
+\end{example}
+% 据: bs_alpha, bs_alpha1
+
+科学院指出，把生产函数做成资本的线性函数，同时就让劳动这样不积累的要素变得不那么重要\cite{nobel2018adv}。罗默 1986 年的论文用资本形成的溢出补救这个缺点\cite{nobel2018adv}。增长于是成了普通资本积累的副产品，没有人明确地决定把资源花在研发上\cite{nobel2018adv}。科学院介绍，Rebelo 说明，资本这种可积累的要素若在生产中没有递减的报酬，经济就能在没有技术变化时长期增长\cite{nobel2018adv}。
+% 据: nb18_labor, nb18_spill, nb18_rebelo
+
+卢卡斯走的是人力资本。按科学院的概括，在卢卡斯（1988）里，人力资本持续而内生地积累，实际上是在索洛的框架里扩充劳动投入\cite{nobel2018adv}。这使资本的回报不下降，物质资本也就能持续积累\cite{nobel2018adv}。Jones 把这条思路追溯到 Uzawa（1965），那里技术的增长率由劳动力中从事教育的比例决定\cite{jones2019}。Jones 又说，卢卡斯的模型里个人积累人力资本，可同样没有发明\cite{jones2019}。
+% 据: nb18_lucas2, j19_uzawa, j19_noinvent
+
+罗默另有评论。他说，卢卡斯实际上假定，生出非竞争、非排他物品的是人力资本的生产，而不是物质资本的生产\cite{romer1990}。他说，Arrow 的干中学与卢卡斯都把这种物品当作普通物品生产的无意的副产品\cite{romer1990}。这类模型把一种比任何个人都活得久的知识，与一种随人而去的、劳动市场意义上的人力资本合在了一起\cite{romer1990}。
+% 据: r90_lucas, r90_outlive
+
+卢卡斯的机制可以用一个最简的版本说明（本书的设定）。每个人把 $1-u$ 的时间用来学习，人力资本按 $\dot h=B(1-u)h$ 积累。人力资本的增长率就是 $B(1-u)$，与已有的 $h$ 多少无关，这是人力资本的 AK（本书的解读）。产出用物质资本与有效劳动 $uhL$，规模报酬不变，平衡增长路径上人均产出与 $h$ 同速增长（本书的推导）。取 $B=0.1$，$u=0.8$，增长率是每年 2\%（本书的计算）。学习的时间增加到 30\%，增长率就升到 3\%，而且是永久的（本书的计算）。
+% 据: nb18_lucas2
+
+\begin{compare}{外生增长与内生增长}{索洛模型}{AK 模型}
+\cmprow{资本的报酬}{随资本的积累递减\cite{nobel2018adv}}{不变，边际产出总是 $A$（本书的推导）}
+\cmprow{长期增长率由什么决定}{外生的技术进步\cite{nobel2018adv}}{$sA-\delta$，取决于投资率\cite{jones2019}}
+\cmprow{投资率永久提高 5 个百分点}{增长率先上升，再回到原来的水平（本书的计算）}{增长率永久上升 1.5 个百分点（本书的计算）}
+\cmprow{劳动}{与资本一起决定产出\cite{nobel2018adv}}{在 $Y=AK$ 里不出现\cite{nobel2018adv}}
+\cmprow{穷国是否长得快}{参数相同时是，即绝对收敛（\chref{ch:solow}）}{否，增长率与资本的多少无关（本书的推导）}
+\cmpsum{差别只在资本的报酬递减不递减；Barro 与 Sala-i-Martin 说，资本份额 0.8 与 1 看似差别不大，半衰期却从 27 年变成无穷\cite{bsm1990}。}
+\end{compare}
+% 据: nb18_peter, nb18_blackbox, nb18_labor, j19_eq3, bs_alpha1
+
+\section{罗默的模型}\label{sec:endogenous-romer}
+
+罗默 1990 年的论文不再把增长当作资本积累的副产品。他说，论证建立在三个前提上\cite{romer1990}。第三个前提是，一套新指令的成本一旦付出，指令就可以一再使用而不增加成本，开发新的、更好的指令相当于付出一笔固定成本\cite{romer1990}。科学院说，罗默在 1990 年的论文里提出，一个长期增长模型最好具备五条性质\cite{nobel2018adv}。第一，思想的积累是长期增长的源泉。第二，思想是非竞争的。第三，思想的存量越大，越容易找到新思想。第四，思想由一种有成本、有目的的活动创造。第五，思想可以被拥有，所有者可以按市场价格出售使用权\cite{nobel2018adv}。
+% 据: r90_premises, r90_fixed, nb18_five, nb18_props
+
+非竞争是说，两家企业可以同时使用同一个思想。排他是另一回事，科学院说，即使能同时使用，也可能靠法规与专利，或者靠加密这样的技术，把其中一家排除在外\cite{nobel2018adv}。罗默因此强调，思想与市场势力相伴而行\cite{nobel2018adv}。
+% 据: nb18_exclude, nb18_power
+
+罗默把知识分成两部分，一部分是竞争性的人力资本 $H$，一部分是非竞争的技术成分 $A$\cite{romer1990}。人力资本按放弃参加劳动市场的年数计，所以今天一位受过大学教育的工程师，与 100 年前的一位，人力资本相同\cite{romer1990}。最终品的生产是他的式 ($1'$)：
+\[
+Y(H_Y,L,x)=H_Y^{\alpha}L^{\beta}\int_0^{\infty}x(i)^{1-\alpha-\beta}\,di .
+\]
+$H_Y$ 是用于生产最终品的人力资本，$L$ 是劳动，$x(i)$ 是第 $i$ 种耐用的生产资料（本书的概括）。这里的 $\alpha$ 与 $\beta$ 是罗默的记号，与上一节的资本份额不同。研究部门按他的式 (3) 生产新的设计，本书把他的 $\delta$ 记作 $\xi$，$\delta$ 留给折旧：
+\[
+\dot A=\xi H_A A .
+\]
+$H_A$ 是从事研究的人力资本，$H_Y$ 与 $H_A$ 之和是人力资本的总量 $H$（本书的概括）。研究的产出与已有的知识 $A$ 成正比，科学院说，这里隐含着一种动态的外部性，有时叫“站在巨人的肩上”\cite{nobel2018adv}。
+% 据: r90_separate, r90_engineer, r90_eq1, r90_eq3, nb18_shoulders
+
+一个设计由发明者持有专利，按垄断价格出租，研究的回报就是这笔垄断利润的现值（本书的概括）。罗默说，人力资本的机会成本是在制造业里立即能挣到的工资\cite{romer1990}。利率越高，净收入流的现值越低，投入研究的人力资本越少，增长率越低\cite{romer1990}。这就是他的式 (11) 与式 (12)，本书照录，只把 $\delta$ 记作 $\xi$：
+\[
+g=\xi H_A=\xi H-\Lambda r ,\qquad \Lambda=\frac{\alpha}{(1-\alpha-\beta)(\alpha+\beta)} .
+\]
+消费一侧是 $g=\dot C/C=(r-\rho)/\sigma$，$\rho$ 是时间偏好率\cite{romer1990}。它就是\chref{ch:consumption}的欧拉方程在连续时间里的样子（本书的对照）。两式联立，得到他的式 (13)：
+\begin{keyeq}
+g=\frac{\xi H-\Lambda\rho}{\sigma\Lambda+1} .\label{eq:endogenous-romer}
+\end{keyeq}
+% 据: r90_oppcost, r90_lower, r90_eq11, r90_euler, r90_eq13
+
+人力资本越多，增长越快；越不耐心，越不愿意让消费随时间变化，增长越慢（本书的推导）。罗默说，式 (11) 令人意外的是，劳动 $L$ 与耐用品的成本参数都不出现\cite{romer1990}。他也说，这种恰好的抵消在模型里并不稳健\cite{romer1990}。他的结论是，市场越大，研究越多，增长越快\cite{romer1990}。这里的市场按人力资本量，不按人口量（本书的解读）。人力资本的存量太低，增长可能根本不会发生\cite{romer1990}。按式~\eqref{eq:endogenous-romer}，$\xi H\le\Lambda\rho$ 时增长率不为正（本书的推导）。
+% 据: r90_noL, r90_cancel, r90_market, r90_toolow
+
+罗默比较了两个相同的经济，各自孤立与完全一体化。一体化以后，求增长率时要把 $H$ 换成全世界的人力资本 $2H$\cite{romer1990}。他说，对增长要紧的，是融入一个人力资本多的经济，而不是人口多的经济\cite{romer1990}。所以即使对中国或印度这样人口多的国家，贸易的动机也可能很重要\cite{romer1990}。
+% 据: r90_2H, r90_integration, r90_large
+
+社会计划者的增长率是他的式 (14)。本书把他的 $g^{*}$ 记作 $g^{SP}$，星号留给中性利率：
+\[
+g^{SP}=\frac{\xi H-\Theta\rho}{\Theta\sigma+(1-\Theta)} ,\qquad \Theta=\frac{\alpha}{\alpha+\beta} .
+\]
+罗默说，用 $\Theta$ 代替 $\Lambda$、用 $1-\Theta$ 代替 1，使社会最优的研究投入更多，社会最优的增长率更高\cite{romer1990}。$\Lambda$ 是 $\Theta$ 除以 $1-\alpha-\beta$，总比 $\Theta$ 大（本书的推导）。耐用品按垄断价格出售，用得太少；研究者又不为后来者站在自己肩上得到报酬（本书的解读）。科学院说，即使有无限期的专利激励研究，市场均衡的研究与资本积累还是太少，增长率太低\cite{nobel2018adv}。罗默说，在模型的范围里，补贴 $A$ 的积累就能达到社会最优\cite{romer1990}。科学院说，研究补贴这样设计得好的政策，是纠正这一市场失灵所必需的\cite{nobel2018adv}。
+% 据: r90_eq14, r90_higher, nb18_toolittle, r90_subsidize, nb18_subsidy
+
+\begin{example}{均衡与最优差多少}\label{ex:endogenous-romer}
+取 $\alpha=\beta=0.35$，$\rho=0.02$，$\sigma=2$，$\xi H=0.12$（本书的设定）。$\Lambda=0.35/(0.3\times0.7)\approx1.667$，$\Theta=0.5$（本书的计算）。按式~\eqref{eq:endogenous-romer}，$g=(0.12-1.667\times0.02)/(2\times1.667+1)\approx0.02$，即每年 2\%（本书的计算）。利率 $r=\rho+\sigma g=0.06$，研究部门用掉人力资本的六分之一，约 16.7\%（本书的计算）。计划者的增长率是 $g^{SP}=(0.12-0.5\times0.02)/(0.5\times2+0.5)\approx0.0733$，研究用掉人力资本的约 61.1\%（本书的计算）。均衡要有增长，$\xi H$ 要大于 $\Lambda\rho\approx0.033$；计划者只要大于 $\Theta\rho=0.01$（本书的计算）。两个这样的经济一体化，$\xi H$ 变成 0.24，均衡的增长率升到 4.77\%，计划者的升到 15.33\%（本书的计算）。
+\end{example}
+
+\fig{endo_romer}{罗默（1990）的增长率与人力资本。横轴是 $\xi H$，即全部人力资本都做研究时知识的增长率；均衡按式 (13)，计划者按式 (14)，增长率为负时取零。$\alpha=\beta=0.35$，$\rho=0.02$，$\sigma=2$；两条竖线是\exref{ex:endogenous-romer}的经济与两个这样的经济一体化以后。本书的计算\cite{romer1990}。}{fig:endo_romer}
+
+\section{创造性破坏}\label{sec:endogenous-ah}
+
+罗默的新思想是一个新的品种，旧的品种照样有人用。阿吉翁与霍伊特看的是另一种创新。他们 1992 年在《计量经济学》第 60 卷第 2 期发表《通过创造性破坏实现增长的模型》\cite{ah1992}。他们在摘要里说，增长的源泉是由一个竞争性的研究部门做出的纵向创新\cite{ah1992}。下一次研究可能毁掉这一次研究创造的租金，对未来研究的预期因此会抑制当前的研究\cite{ah1992}。他们引 Schumpeter（1942）的话，说创造性破坏的过程是资本主义的根本事实\cite{ah1992}。科学院说，Schumpeter 把创造性破坏看作自由市场经济必然衰亡的种子，阿吉翁与霍伊特的看法与他截然不同\cite{nobel2025adv}。
+% 据: ah_vol, cr_ah1992, ah_vertical, ah_discourage, ah_schumpeter, nb25_schumpeter, nb25_demise
+
+本书按科学院 2025 年科学背景里的离散时间版本讲\cite{nobel2025adv}。一个潜在的进入者在研发上花费 $x$（按最终品计），成功的概率是 $z=x\psi/q$，$\psi>0$ 衡量研发的生产率\cite{nobel2025adv}。$q$ 是现有产品的质量（本书的概括）。一次创新把质量提高到 $\gamma$ 倍，$\gamma>1$\cite{nobel2025adv}。科学院说，这也是“站在巨人的肩上”\cite{nobel2025adv}。成功的创新者成为新的在位者，价格是 1，产量是 $qL$，利润是 $\Pi(q)=(1-\alpha)qL$\cite{nobel2025adv}。本书把利润记作 $\Pi$，$\pi$ 留给通胀。在位者的价值是他们的式 (4)。本书去掉了他们给稳态变量加的星号：
+\[
+v(q)=\frac{(1+r)(1-\alpha)L}{r+z}\,q .
+\]
+$z$ 在分母里：下一次创新来得越快，在位者的租金越早被毁掉（本书的解读）。自由进入给出式 (5)：
+\[
+r+z=\gamma\psi(1-\alpha)L .
+\]
+% 据: nb25_innov, nb25_step, nb25_shoulders, nb25_profit, nb25_eq4, nb25_eq5
+
+家庭的消费欧拉方程是 $C_{t+1}/C_t=\beta(1+r_{t+1})$，$\beta$ 是贴现因子\cite{nobel2025adv}。这里的 $\alpha$ 与 $\beta$ 是他们的记号，与罗默的不同。每一期有 $z$ 的产品升级，总的增长是他们的式 (9)。本书把他们的总增长率记作 $1+g$：
+\[
+1+g\equiv\frac{Y_{t+1}}{Y_t}=\frac{Q_{t+1}}{Q_t}=(1-z)\cdot1+z\gamma=1+z(\gamma-1) .
+\]
+平衡增长时消费与产出同速增长，三式联立，得到他们的式 (10)：
+\begin{keyeq}
+z=\frac{\gamma\beta\psi(1-\alpha)L-1+\beta}{\gamma-1+\beta} .\label{eq:endogenous-ah}
+\end{keyeq}
+要有内点解，他们假定 $\gamma\psi(1-\alpha)L>1/\beta-1$，并且 $1>\beta\psi(1-\alpha)L$\cite{nobel2025adv}。
+% 据: nb25_log, nb25_eq9, nb25_eq10, nb25_fn29
+
+式~\eqref{eq:endogenous-ah}里，创造性破坏率 $z$ 随创新的幅度 $\gamma$、研发的生产率 $\psi$、劳动力 $L$ 与贴现因子 $\beta$ 上升（本书的推导）。这与阿吉翁、霍伊特的摘要一致：平均增长率与增长率的方差都随创新的幅度、熟练劳动力的规模与研究的生产率上升，随时间偏好率下降\cite{ah1992}。罗默的模型里劳动 $L$ 不影响增长，这里却影响（本书的对照）。
+% 据: ah_size, ah_pref
+
+专利在这里的位置与罗默不同。科学院说，专利保不住在位企业的租金不被创造性地毁掉\cite{nobel2025adv}。专利挡不住创造性破坏，阻止进入却挡得住\cite{nobel2025adv}。在位者在自己的产品线上创新，得到的比新进入者少，因为那会部分地蚕食自己的利润\cite{nobel2025adv}。这就是 Arrow（1962）所说的替代效应\cite{nobel2025adv}。
+% 据: nb25_patent, nb25_lobby, nb25_arrow
+
+计划者的创造性破坏率是他们的式 (14)。
+\[
+z^{SP}=\frac{(\gamma-1)\beta\psi(1-\alpha)\alpha^{-1/(1-\alpha)}L-1+\beta}{\gamma-1} .
+\]
+科学院说，式 (10) 与式 (14) 之间有三处差别，方向部分相反\cite{nobel2025adv}。第一处是分子的 $\gamma$ 在计划者那里换成了 $\gamma-1$，这是所谓抢生意效应\cite{nobel2025adv}。计划者只计入每次创新相对于起点的质量增量，成功的创新者却不计入它的利润有一部分只是从对手那里抢来的\cite{nobel2025adv}。第二处是式 (10) 分母里多出的 $\beta$\cite{nobel2025adv}。后来的创新建立在前面的创新之上，计划者把创新看作永久的，完全计入这种知识溢出，这把分散的创造性破坏率压得比计划者的低\cite{nobel2025adv}。第三处是式 (14) 里的因子 $\alpha^{-1/(1-\alpha)}$，垄断竞争的企业定价太高，中间投入用得太少\cite{nobel2025adv}。
+% 据: nb25_eq14, nb25_three, nb25_stealing, nb25_internal, nb25_stolen, nb25_diff2, nb25_diff2b, nb25_diff3
+
+科学院说，结果分散的创造性破坏率一般说来可能太高，也可能太低\cite{nobel2025adv}。第一处差别打开了分散的增长率高于社会最优的可能\cite{nobel2025adv}。阿吉翁与霍伊特在摘要里也说，自由放任下的增长率可能高于也可能低于最优\cite{ah1992}。私人研究企业不计入自己的创新毁掉的租金，这带来抢生意效应\cite{ah1992}。他们还说，把创新的幅度也内生化以后，抢生意效应又使创新太小\cite{ah1992}。
+% 据: nb25_either, nb25_toohigh, ah_more, ah_stealing, ah_small
+
+\begin{deeper}[这个版本里的分散均衡总是太低]
+科学院在脚注 26 里假定创新是剧烈的，即 $\gamma>\alpha^{-\alpha/(1-\alpha)}$\cite{nobel2025adv}。记 $G=\alpha^{-\alpha/(1-\alpha)}$，$f=\alpha^{-1/(1-\alpha)}$，则 $f=G/\alpha$（本书的推导）。由 $-\ln\alpha\ge1-\alpha$ 得 $G\ge e^{\alpha}\ge1+\alpha$，于是 $f\ge G/(G-1)$。$G/(G-1)$ 随 $G$ 递减，$\gamma>G$ 时 $f>\gamma/(\gamma-1)$，即 $(\gamma-1)f>\gamma$（本书的推导）。所以式 (14) 的分子大于式 (10) 的分子，分母 $\gamma-1$ 又小于 $\gamma-1+\beta$；只要式 (10) 的分子为正，就有 $z<z^{SP}$（本书的推导）。在这个版本里，三处差别合起来，分散的创造性破坏率总是低于最优，太高的可能只能来自别的设定（本书的推导）。科学院说，创新不剧烈的情形是阿吉翁与霍伊特（1992）的又一个新意\cite{nobel2025adv}。例如 $\alpha=0.5$ 时，剧烈要求 $\gamma>2$；取 $\gamma=2.5$，$\beta=0.95$，$\psi(1-\alpha)L=0.04$，$z$ 约 1.84\%，$z^{SP}$ 约 11.87\%（本书的计算）。
+\end{deeper}
+% 据: nb25_drastic, nb25_nondrastic
+
+增长有输家。科学院说，增长不像抬高所有船只的潮水，它会产生绝对的输家\cite{nobel2025adv}。理论还预言，增长伴随着更多的进入、退出与劳动市场上的流转\cite{nobel2025adv}。在美国，典型的一年里超过 10\% 的企业进入或退出市场\cite{nobel2025adv}。
+% 据: nb25_tide, nb25_churn, nb25_ten
+
+\begin{compare}{品种扩张与质量阶梯}{罗默（1990）}{阿吉翁与霍伊特（1992）}
+\cmprow{新思想是什么}{一种新的耐用品，与旧的并存\cite{romer1990}}{同一种产品的质量提高到 $\gamma$ 倍\cite{nobel2025adv}}
+\cmprow{研究者的回报}{无限期专利下的垄断利润\cite{nobel2018adv}}{领先到被下一次创新取代为止\cite{nobel2025adv}}
+\cmprow{均衡与最优}{研究总是太少（本书的推导）}{一般可能太多也可能太少\cite{nobel2025adv}；本章的版本里太少（本书的推导）}
+\cmprow{劳动力 $L$ 增加}{增长率不变\cite{romer1990}}{创造性破坏率上升（本书的推导）}
+\cmprow{研发更有效率（$\xi$ 或 $\psi$ 提高）}{增长率上升（本书的推导）}{增长率上升（本书的推导）}
+\cmpsum{两者都靠有目的的研发与暂时的垄断；差别在新思想是添一种还是换掉一种，后者才有输家（本书的概括）。}
+\end{compare}
+
+\section{检验}\label{sec:endogenous-test}
+
+AK 模型最先受到检验。Jones 1995 年在《经济学季刊》上用时间序列检验内生增长模型\cite{jones1995q}。他说，内生增长文献的一个标志是，可能受政策影响的变量永久改变，增长率就永久改变\cite{jones1995q}。可是 1950 年以来，多数 OECD 经济体耐用品投资占 GDP 的比例上升了\cite{jones1995q}。他说，二战后这些经济体的人均 GDP 增长率几乎没有持续的上升，有变化也是下降\cite{jones1995q}。他据此认为，许多 AK 式的模型与基于研发的内生增长模型都被这个标准否定了\cite{jones1995q}。
+% 据: cr_jones1995q, j95q_hallmark, j95q_durables, j95q_little, j95q_reject
+
+同一年，Jones 在《政治经济学杂志》上提出另一个问题\cite{jones1995}。他在摘要里说，许多基于研发的增长模型预言有规模效应，这与工业化经济的时间序列证据不符\cite{jones1995}。罗默的式 (3) 里，研究的人越多，知识增长得越快（本书的解读）。他说，发明需要发明者\cite{jones1995}。按他引的美国国家科学基金会的数，美国从事研发的科学家与工程师 1950 年不到 20 万，1987 年将近 100 万\cite{jones1995}。他说，美国的人均增长率完全没有类似这五倍的增长\cite{jones1995}。战后全要素生产率的增长相对稳定，甚至在下降\cite{jones1995}。
+% 据: cr_jones1995, j95_abstract, j95_inventors, j95_200k, j95_flat
+
+Jones 的办法是让研究的产出随研究的人数与知识的存量变化，但不必按比例（本书的概括）。他的式 (7) 如下，本书把他的 $\bar\delta$ 记作 $\xi$：
+\[
+\frac{\dot A}{A}=\xi\,\frac{L_A^{\lambda}}{A^{1-\phi}} .
+\]
+$L_A$ 是研究人员的人数，$\lambda$ 满足 $0<\lambda\le1$，衡量研究的重复\cite{jones1995}。$\phi>0$ 是正的外部回报的情形\cite{jones1995}。罗默的式 (3) 相当于 $\lambda=\phi=1$（本书的对照）。Jones 说，$\phi=1$ 代表一个完全任意的报酬递增程度\cite{jones1995}。若照罗默、Grossman 与 Helpman、阿吉翁与霍伊特的模型假定 $\phi=1$，劳动力又在增长，平衡增长路径就不存在\cite{jones1995}。
+% 据: j95_eq4, j95_lambda, j95_phi, j95_arbitrary, j95_nobgp
+
+$\phi<1$ 时，稳态是他的式 (8)。本书把他的人均产出、人均消费与人均资本的增长率记作 $g_{Y/L}$、$g_{C/L}$ 与 $g_{K/L}$，$n$ 是人口的增长率：
+\begin{keyeq}
+g_A=g_{Y/L}=g_{C/L}=g_{K/L}=g=\frac{\lambda n}{1-\phi} .\label{eq:endogenous-jones}
+\end{keyeq}
+Jones 在摘要里说，长期增长率只取决于通常当作外生的参数，包括人口的增长率\cite{jones1995}。他说，稳态增长率不受政府税收政策的影响，包括投资税收抵免与研发补贴\cite{jones1995}。像在索洛模型里一样，研发与资本积累的补贴没有长期的增长效应，只在通向新稳态的过渡中影响增长\cite{jones1995}。科学院后来把这类模型叫作半内生增长模型\cite{nobel2018adv}。它们引入递减的报酬，但让增长的人口抵消它，长期的技术增长率就与人口的增长率连在一起\cite{nobel2018adv}。
+% 据: j95_eq7, j95_exog, j95_policy, j95_transition, nb18_semi
+
+Jones 2019 年回头评罗默的答案。他说，罗默（1990）最初的教训是，非竞争性意味着报酬递增\cite{jones2019}。他又说，这个答案有两个问题。一是只要假定不变的研究投入带来知识的指数增长，思想的非竞争性就不起本质的作用。二是有大量的经验证据表明，这个假定并不好\cite{jones2019}。
+% 据: j19_nonrival, j19_problems
+
+\begin{example}{研究人员翻一番}\label{ex:endogenous-jones}
+取 $\lambda=1$，$\phi=0.5$，$n=1\%$（本书的设定）。按式~\eqref{eq:endogenous-jones}，$g=0.01/(1-0.5)=0.02$，即每年 2\%（本书的计算）。设研究人员占人口的比例一下子翻一番。知识的增长率当时从 2\% 跳到 4\%，然后按 $\dot g_A=g_A[\lambda n-(1-\phi)g_A]$ 回落（本书的推导）。本书用 SciPy 的 solve\_ivp 求解，与解析解 $g_A=0.02/(1-0.5e^{-0.01t})$ 一致\cite{scipy}。高出的 2 个百分点 40.5 年后减半，100 年后增长率还有 2.45\%（本书的计算）。知识的水平 50 年后是原路径的 1.94 倍，100 年后是 2.66 倍，最终是 4 倍（本书的计算）。若 $\phi=1$、人口不增长，同样的翻番使增长率从 2\% 永久地升到 4\%（本书的计算）。
+\end{example}
+% 据: cr_scipy
+
+\fig{endo_jones}{研究人员占人口的比例在第 0 年翻一番以后。(a) 知识的增长率；(b) 知识的水平相对原路径的倍数（对数刻度）。半内生：$\lambda=1$，$\phi=0.5$，人口每年增长 1\%；完全内生：$\phi=1$，人口不增长，原来的增长率同为 2\%。本书用 SciPy 的 solve\_ivp 计算\cite{jones1995,scipy}。}{fig:endo_jones}
+
+\begin{pitfall}[长期增长率不受政策影响，所以研发政策无关紧要]
+Jones 的结论是稳态增长率不受补贴影响，补贴在过渡中仍然影响增长\cite{jones1995}。按\exref{ex:endogenous-jones}，过渡很长，高出的增长 40.5 年才减半，知识的水平最终是原来的 4 倍（本书的计算）。政策改变的是水平，而这个水平要几代人才走完（本书的解读）。科学院在 2025 年的科学背景里仍然说，总量证据清楚地表明增长比社会最优低\cite{nobel2025adv}。
+\end{pitfall}
+% 据: j95_transition, nb25_toolow
+
+研究越来越多，增长却不加快，这是不是思想越来越难找？Bloom、Jones、Van Reenen 与 Webb 2020 年在《美国经济评论》上发表《思想越来越难找了吗？》\cite{bloom2020}。他们在摘要里说，来自各个行业、产品与企业的证据都显示，研究的投入在大幅上升，研究生产率在急剧下降\cite{bloom2020}。摩尔定律说芯片密度定期翻一番，他们说这相当于每年 35\% 的不变指数增长\cite{bloom2020}。他们说，今天实现这种翻番所需的研究人员，是 1970 年代初的 18 倍多\cite{bloom2020}。半导体的研究生产率每年下降 7\%\cite{bloom2020}。
+% 据: cr_bloom2020, bl_abstract, bl_35, bl_moore, bl_seven
+
+他们也算了整个美国经济。投入用国民收入与产品账户里的知识产权产品投资，主要是研发，也包括软件、音乐、书籍与电影\cite{bloom2020}。他们用受过四年或以上大学教育的男性的平均年收入去平减，得到研发支出能雇得起的有效研究人员数\cite{bloom2020}。产出是全要素生产率的增长，1950 年以来用劳工统计局私人企业部门的多要素生产率\cite{bloom2020}。他们算出，1930 年代以来研究的投入增加到 23 倍，平均每年增长 4.3\%\cite{bloom2020}。研究生产率降得更多，降为原来的 1/41，平均每年 $-5.1\%$\cite{bloom2020}。他们说，研究生产率不变的假设碰上了 Jones（1995）指出的一个著名的问题\cite{bloom2020}。
+% 据: bl_input, bl_deflate, bl_tfp, bl_23, bl_jones
+
+本书按同样的思路重算美国 1950—2019 年（本书的计算）。研发支出取经济分析局账户里企业与政府的研发投资，按他们的脚注 9，用名义人均 GDP 平减\cite{bea53,bloom2020}。他们说，按式 (12) 前后的讨论，这样做是可行的，结果也大体相似\cite{bloom2020}。全要素生产率的增长取 Fernald 的企业部门序列\cite{fernald2014}。研究生产率是全要素生产率的增长除以有效研究人员（本书的设定）。
+% 据: bl_gdp, bl_similar, bea_pd
+
+研发支出占 GDP 的比例从 1950 年的 1.0\% 升到 2019 年的 3.2\%（本书的计算）。按十年平均，有效研究人员从 1950 年代的 260 万增加到 2010 年代的 947 万（本书的计算）。这是原来的 3.6 倍，平均每年增长约 2.2\%（本书的计算）。全要素生产率的增长却从每年 2.3\% 降到 0.8\%（本书的计算）。研究生产率因此降为 1950 年代的约 1/11，平均每年下降约 4\%（本书的计算）。期间与量法都不同，方向却与 Bloom 等人相同（本书的对照）。Jones 1995 年看到的事实，到 2019 年还在（本书的解读）。
+% 据: j95_flat
+
+\begin{table}[htbp]
+\caption{美国的研究投入与全要素生产率（十年平均）}\label{tab:endogenous-ideas}
+\begin{tabularx}{\linewidth}{@{}l Y Y Y Y@{}}
+\toprule
+年代 & 全要素生产率增长（\%） & 研发占 GDP（\%） & 有效研究人员（百万） & 研究生产率（1950 年代 = 1） \\\midrule
+1950 年代 & 2.34 & 1.56 & 2.60 & 1.000 \\
+1960 年代 & 2.04 & 2.71 & 5.22 & 0.434 \\
+1970 年代 & 1.07 & 2.38 & 5.11 & 0.232 \\
+1980 年代 & 0.51 & 2.74 & 6.50 & 0.086 \\
+1990 年代 & 1.07 & 2.66 & 7.05 & 0.169 \\
+2000 年代 & 0.75 & 2.75 & 8.11 & 0.103 \\
+2010 年代 & 0.78 & 2.95 & 9.47 & 0.091 \\
+\bottomrule
+\end{tabularx}
+\datasource{研发为经济分析局国民收入与产品账户里企业（Y006RC）与政府（Y057RC）的研发投资，有效研究人员是研发支出除以名义人均 GDP（A191RC 除以 B230RC），各年取四个季度的平均；全要素生产率增长为 Fernald 企业部门序列的年度增长率。研究生产率是全要素生产率增长除以有效研究人员，以 1950 年代为 1。本书的计算\cite{bea53,fernald2014,bloom2020}。}
+\end{table}
+
+\fig{endo_ideas}{美国的研究投入与全要素生产率（1950—2019 年）。(a) 有效研究人员，即研发支出除以名义人均 GDP，单位百万人；(b) 全要素生产率的增长（各年代的平均，柱）与研究生产率（以 1950 年代为 1，对数刻度）。研发为企业与政府的研发投资，全要素生产率为 Fernald 的企业部门序列。本书的计算\cite{bea53,fernald2014}。}{fig:endo_ideas}
+
+\begin{compare}{完全内生与半内生}{罗默（1990）：$\phi=1$}{Jones（1995）：$\phi<1$}
+\cmprow{研究人员翻一番}{长期增长率翻一番（本书的计算）}{增长率先上升，再回到原来的水平（本书的计算）}
+\cmprow{人口增长率}{不出现在增长率里（本书的推导）}{长期增长率与它成正比\cite{jones1995}}
+\cmprow{研发补贴}{永久提高增长率（本书的推导）}{只在过渡中提高增长率\cite{jones1995}}
+\cmprow{美国 1950 年以来研究投入增加}{应当看到增长加快（本书的推导）}{与增长不加快相容（本书的解读）}
+\cmpsum{分歧在 $\phi$ 是不是 1；Jones 说，$\phi=1$ 是一个完全任意的报酬递增程度\cite{jones1995}。}
+\end{compare}
+% 据: j95_arbitrary, j95_policy
+
+\begin{case}{新加坡与香港 · 1969—1989 · 资本的回报降了没有}
+AK 模型说，资本的边际产出不随积累下降；索洛模型说，资本越积越多，回报越来越低（本书的对照）。\chref{ch:eastasia}比较过的两座城市正好是一个检验。Young 按国民账户推算新加坡资本的实际回报，1969—1970 年是 0.401，1988—1989 年降到 0.128\cite{young1992}。他说，粗略的跨国估计表明，到 1980 年代中期，新加坡物质资本的回报大概是世界上最低的之一\cite{young1992}。香港的回报起伏不定，但一直在 20\% 以上\cite{young1992}。
+% 据: y2_t8_6970, y2_t8_8889, y2_return, y2_lowest, y2_hk_return
+
+Barro 在评论里说，照现在的样子，这些结果说的更多是资本的报酬递减，而不是技术变化\cite{young1992}。Krugman 的评论更直接，他说这意味着许多“新增长理论”找错了方向\cite{young1992}。Young 自己的解释是有限的干中学。新加坡各部门里也许有学习带来的生产率提高，可经济不断转向生产率更低的行业，在总量上掩盖了它\cite{young1992}。他说，经济被不断推着在学习成熟以前就去生产生产率更低的产品\cite{young1992}。先锋企业的参与者绝大多数是外资\cite{young1992}。Krugman 说，这也许对，可论文里没有正面的证据\cite{young1992}。
+% 据: y2_barro_dr, y2_kr_barking, y2_masked, y2_ahead, y2_foreign, y2_kr_couldbe, y2_kr_noevidence
+
+另一种算法讲的是另一个故事。Hsieh 用要素价格算生产率，即对偶法，新加坡的估计比原始法每年高出 2 个多百分点\cite{hsieh2002}。他说，差距大是因为新加坡资本的回报一直不变，可新加坡的国民账户显示资本积累很快\cite{hsieh2002}。回报若真的不变，新加坡就更像 AK 模型，问题就成了国民账户里的资本是不是高估了（本书的解读）。同一座城市，按一种算法是报酬递减的样本，按另一种算法却是报酬不变的样本（本书的解读）。
+% 据: hs_exceed, hs_reason
+\end{case}
+
+\section{争论}\label{sec:endogenous-debate}
+
+\textbf{规模效应还在不在？}Jones 2019 年说，长期的人均收入增长与人口增长率成正比，这个结论也许令人意外，甚至有争议，增长文献至今还在争\cite{jones2019}。他自己举了两个问题。德国是否因为人多，就该比卢森堡富？加纳是否因为人口增长快，就该比中国长得快\cite{jones2019}？他的回答是，思想跨越国界流动，一个国家的表现与它自己的人口没有紧密的联系\cite{jones2019}。支持规模效应的一方有长时段的证据。科学院说，Kremer（1993）检验了罗默理论的一个关键含义，即人多的社会增长应当更快\cite{nobel2018adv}。他回到很久以前，看相互隔绝的社会，找到了支持\cite{nobel2018adv}。Jones 也说，看几千年的增长，这个预言站得住\cite{jones2019}。
+% 据: j19_debated, j19_germany, j19_borders, nb18_kremer, nb18_kremer2, j19_kremer
+
+另一种怀疑针对检验本身。按 Bloom 等人的转述，早先的一些论文认为，构成效应可能使总量证据产生误导，也许微观层面的研究生产率其实稳定\cite{bloom2020}。总的研究增加了，可能只是用在更多的产品品种上，每个品种的研究人员、研究生产率与增长率都不变\cite{bloom2020}。Bloom 等人的回答是到微观层面去看，行业、产品与企业的证据都显示研究生产率在下降\cite{bloom2020}。科学院在 2018 年的判断是，对各国相对增长表现的共识，大概在索洛基于收敛的理论与内生增长理论之间\cite{nobel2018adv}。资本份额 $\alpha$ 看来比以前以为的高得多，但小于 1\cite{nobel2018adv}。至今没有定论。
+% 据: bl_composition, bl_variety, bl_abstract, nb18_between, nb18_alpha
+
+\textbf{补贴研发，还是保护竞争？}一方主张补贴。科学院 2018 年说，研究补贴是纠正市场失灵所必需的\cite{nobel2018adv}。科学院 2025 年说，总量上的证据清楚地表明增长比社会最优低，并引了 Jones 与 Williams（1998、2000）\cite{nobel2025adv}。它同时说，一刀切的研发补贴不是最优的\cite{nobel2025adv}。Jones 的模型里，补贴只在过渡中提高增长率\cite{jones1995}。
+% 据: nb18_subsidy, nb25_toolow, nb25_onesize, j95_policy
+
+另一方看重竞争与进入。科学院在介绍阿吉翁等人关于竞争与创新的倒 U 形关系时说，更多的竞争可能促进前沿企业的增长，却抑制非前沿企业的增长\cite{nobel2025adv}。没有挑战的垄断者通常也没有多少创新的动力，盘踞的在位者往往阻止进入，阻碍增长，有时还借助政府的政策\cite{nobel2025adv}。专利夹在两者中间。罗默的模型要靠专利给的市场势力，阿吉翁与霍伊特的模型里专利却挡不住创造性破坏（本书的对照）\cite{nobel2018adv,nobel2025adv}。至今没有定论。
+% 据: nb25_invU, nb25_monopolists, nb18_power, nb25_lobby
+
+\begin{deeper}[史料说明]
+卢卡斯 1988 年的论文与罗默 1986 年的论文，本书都没有取得全文，只据 Crossref 的记录与科学院、罗默（1990）、Jones（2019）的转述\cite{lucas1988,romer1986}。正文里的人力资本模型是本书为说明机制写的最简版本，不是卢卡斯的原式。
+% 据: cr_lucas1988, cr_romer1986
+
+罗默（1990）据作者网站上的 PDF，引到第 S71—S98 页；式 ($1'$)、(3)、(11)—(14) 与欧拉方程按页面图像录入\cite{romer1990}。阿吉翁与霍伊特（1992）只用到第 323、324 页的摘要与引言开头，模型按科学院 2025 年科学背景的离散时间版本，与原文的写法不同，本书没有逐式核对\cite{ah1992,nobel2025adv}。那份科学背景的文字层把星号读成问号，式 (4)、(9)、(10)、(14) 与脚注 26、29、32 按页面图像读\cite{nobel2025adv}。Jones 1995 年的两篇论文据扫描本，文字由本书做光学字符识别，式子按页面图像读\cite{jones1995,jones1995q}。
+% 据: r90_eq1, r90_eq13, nb25_eq4, nb25_eq10, nb25_fn32, j95_eq7
+
+本书的重算与 Bloom 等人的量法不同。他们的投入是知识产权产品投资，用大学毕业男性的收入平减，产出用劳工统计局的多要素生产率，从 1930 年代算起\cite{bloom2020}。本书只用研发投资，用名义人均 GDP 平减，这是他们脚注 9 里的稳健性检验\cite{bloom2020}。劳工统计局的序列本书没有取得，全要素生产率用 Fernald 的序列，从 1950 年算起\cite{fernald2014}。Jones 引的科学家与工程师人数出自美国国家科学基金会，本书没有核对原表\cite{jones1995}。
+% 据: bl_input, bl_deflate, bl_tfp, bl_gdp, j95_200k
+\end{deeper}
+
+\section{今天还剩什么}\label{sec:endogenous-legacy}
+
+\textbf{知识怎样积累。}2025 年的奖一半给了 Mokyr。科学院说，按 Mokyr 的看法，推动起飞、进入持续增长的，最终是有用知识的扩张，这个词是 Kuznets（1965）最先用的\cite{nobel2025adv}。Mokyr（2002）认为有用的知识建立在两类知识上，他还造了“工业启蒙”这个词\cite{nobel2025adv}。\chref{ch:divergence}讲过 Mokyr 对工业革命的解释，那一章说，内生增长理论问的正是 Mokyr 的问题，知识怎样积累。罗默与 Jones 把知识的生产写成研究人员与已有知识的函数，Mokyr 问的是这个函数在历史上从哪里来（本书的对照）。
+% 据: nb25_useful, nb25_twokinds, nb25_ie
+
+\textbf{增长放慢了。}科学院说，2000 年代以来，OECD 国家的生产率增长明显放慢\cite{nobel2025adv}。许多发达经济的企业进入率与退出率下降，岗位的再配置也在减少，这佐证了生产率放慢伴随着创造性破坏的减少\cite{nobel2025adv}。按 Fernald 的序列，美国 2020—2025 年全要素生产率的增长平均每年 1.1\%，仍低于 1950 年代（本书的计算）\cite{fernald2014}。增长放慢与低利率的关系是\chref{ch:stagnation}的题目。
+% 据: nb25_slow, nb25_dynamism
+
+\textbf{离前沿多远。}阿吉翁在诺贝尔奖演讲里用了 Acemoglu、阿吉翁与 Zilibotti 的一个式子\cite{aghion2025}。
+\[
+A_{t+1}-A_t=\mu_n(\gamma-1)A_t+\mu_m(\bar A_t-A_t) .
+\]
+$\mu_n$ 是创新的速度，$\mu_m$ 是模仿前沿 $\bar A_t$ 的速度\cite{aghion2025}。他说，影响这两者的政策，对一个国家增长的作用取决于它离世界技术前沿有多近\cite{aghion2025}。\chref{ch:development}的结尾留下一个问题，技术与制度怎样进入增长理论。离前沿远时模仿要紧，近时创新与进入要紧，阻止进入的在位者与它背后的政策就成了制度问题（本书的解读）。
+% 据: ag_eq, ag_aaz
+
+\textbf{人口与人工智能。}按式~\eqref{eq:endogenous-jones}，长期增长与人口增长连在一起。人口增长放慢、人工智能会不会改变增长率，是\chref{ch:demography}的题目。阿吉翁在演讲的结论里说，创造性破坏能带来持续而包容的增长与繁荣，前提是有适当的政策\cite{aghion2025}。他说，人工智能有相当大的增长与创造就业的潜力，同样需要适当的政策\cite{aghion2025}。
+% 据: ag_inclusive, ag_ai
+
+\begin{takeaways}
+\begin{itemize}
+\item 要让增长不停，某种可积累的东西报酬不能递减。AK 模型里 $g=sA-\delta$，投资率永久提高，增长率就永久提高；卢卡斯的人力资本模型把同样的线性放在人力资本上。
+\item 罗默（1990）把技术看作非竞争、部分排他的思想，由追求利润的研究有意地生产。均衡增长率是 $g=(\xi H-\Lambda\rho)/(\sigma\Lambda+1)$，随人力资本上升，与劳动 $L$ 无关；均衡的研究太少，计划者的增长率更高。
+\item 阿吉翁与霍伊特（1992）的创新换掉旧的产品，在位者的租金被下一次创新毁掉。分散的均衡与最优有三处差别，方向部分相反，一般可能太高也可能太低。
+\item Jones（1995）指出，美国的研究人员 1950—1987 年增加到约五倍，增长率却没有上升。他的半内生模型里 $g=\lambda n/(1-\phi)$，补贴只在过渡中影响增长。
+\item 按本书的重算，美国的有效研究人员 1950 年代到 2010 年代增加到 3.6 倍，全要素生产率的增长从 2.3\% 降到 0.8\%，研究生产率降为约 1/11。
+\item 规模效应在不在、补贴研发还是保护竞争，至今没有定论。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item AK 模型里 $A=0.4$，$\delta=0.06$。投资率从 20\% 提高到 25\%，增长率怎样变化？在索洛模型里呢？
+\item 按式~\eqref{eq:endogenous-romer}，人力资本 $H$ 翻一番，均衡增长率会不会也翻一番？为什么人口多的国家不一定长得快？
+\item 用\exref{ex:endogenous-romer}的参数，$\xi H$ 至少多大，均衡才有增长？计划者呢？
+\item 按式~\eqref{eq:endogenous-jones}，$\lambda=1$，$\phi=0.6$，人口每年增长 1\%，长期增长率是多少？人口增长停下来呢？
+\item 阿吉翁与霍伊特的模型里，为什么专利保不住在位者，阻止进入却保得住？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item $0.2\times0.4-0.06=0.02$，$0.25\times0.4-0.06=0.04$，增长率从 2\% 永久升到 4\%；在索洛模型里，增长率只在过渡中升高，长期回到技术进步的速度。
+\item 不会，$g=(\xi H-\Lambda\rho)/(\sigma\Lambda+1)$ 里分子减去了 $\Lambda\rho$，翻一番以后增长率多于原来的两倍；要紧的是人力资本，不是人口，人口 $L$ 不出现在式里。
+\item 均衡要求 $\xi H>\Lambda\rho\approx0.033$，计划者要求 $\xi H>\Theta\rho=0.01$。
+\item $0.01/(1-0.6)=0.025$，即每年 2.5\%；人口不增长，长期增长率趋于零。
+\item 专利只禁止别人使用同一种产品，挡不住别人做出更好的产品把它取代；阻止进入则让更好的产品根本进不了市场。
+\end{answers}
+
+回到开场。罗默讲的是新思想怎样加进经济，阿吉翁与霍伊特讲的是旧的怎样被换掉（本书的概括）。被换掉的不只是产品。按科学院的说法，在美国，典型的一年里超过 10\% 的企业进入或退出市场\cite{nobel2025adv}。企业换了，工人也要换工作，旧的岗位消失，新的岗位出现，换的时候有人失业，也有岗位空着（本书的解读）。为什么同时存在大量空缺岗位和大量失业者？
+% 据: nb25_ten, nb25_churn

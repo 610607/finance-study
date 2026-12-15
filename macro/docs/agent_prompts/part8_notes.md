@@ -107,3 +107,28 @@ Notes for the later chapters:
   (`unlig`); an unnumbered title page is `title page (PDF p. 1)` in the juan column.
 - Hammond's handbook is the source for the inflation-targeting countries and dates until 2012; later chapters that
   need later dates must find another source (the BIS and RBNZ pages refused).
+
+## 第 56 章 `ch:endogenous` 内生增长 (`zh/ch56_endogenous.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch56_research.md`. Four models from their sources (the AK
+model as Jones 2019 writes it; Romer's (11)–(14); the 2025 scientific background's discrete Aghion–Howitt; Jones's
+(7)–(8), integrated with SciPy's `solve_ivp`) and the book's own minimal human-capital model (Lucas 1988 was not
+obtained). One recomputation on today's data: research productivity after Bloom et al.'s footnote 9 (BEA R&D over
+nominal GDP per person; Fernald's TFP growth), 1950–2019. Hands Chapter 57 its question (“为什么同时存在大量空缺岗位和
+大量失业者？”), through the churning that creative destruction brings.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 57 (churning and unemployment), Ch 70 (the
+productivity slowdown and low rates), Ch 79 (population growth and AI in the semi-endogenous model).
+
+Notes for the later chapters:
+- Scans without a text layer (Jones 1995, both papers) can be read with Tesseract (`pdftoppm -r 300`, `tesseract
+  … eng`); each quotation is compared with the page image and found in the OCR text with spaces and hyphens removed.
+  Record this in the source's `version` and repeat it in the fetch script when tesseract is installed.
+- A scientific background that writes stars for steady-state values (the 2025 one) clashes with the book's reserved
+  star (r*): drop the stars and say so; Romer's g* becomes g^SP. Say every renaming in the text and in the snapshot's
+  notes.
+- A claim the book derives beyond its source (here: with drastic innovations the decentralized rate is always below
+  the planner's) goes in a deeper box marked 本书的推导, and the script checks it on random draws.
+- Duke University's repository answers with an Anubis bot challenge: a refusal, not retried; copies on course pages
+  are mirrors and are not used.
+- B230RC (population) is in thousands, so R&D / (GDP / B230RC) is in thousands of persons.

@@ -8,7 +8,8 @@
   "used_in": [
     53,
     54,
-    55
+    55,
+    56
   ],
   "fetch": "data/fetch/rbc53.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 53 (references_zh.tex): prescott2004, kydland2004, nobel2004adv, rebelo2005, hayashi2003, hayashi2002, kawamoto2005, fernald2014, bea53, statsmodels, kp1982, hp1997, klein2000.",

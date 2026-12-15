@@ -1,5 +1,5 @@
 numpy>=2.0
-scipy>=1.10
+scipy>=1.10          # Chapter 56: integrate.solve_ivp (RK45) for Jones's growth paths, checked with 1.18.1
 pandas>=2.0
 matplotlib>=3.7
 fonttools>=4.40
