@@ -6,7 +6,7 @@ too close to AMBER, the colour of the parallel rate), the firm's profit and outp
 in tr_output. The second series of a panel is AMBER, dashed (4, 2), with squares: the parallel exchange rate in
 tr_poland, the buyers in tr_dualtrack, Russia in tr_output. All numbers come from checks/check_ch59.py
 (poland_panels(), dual_panels(), output_panels()): Lipton and Sachs's Table 4, the dual-track example
-(ex:transition-dualtrack) and the Maddison Project Database 2023. Every title is asserted against the series it
+(ex:transition-dualtrack) and Penn World Table 10.01. Every title is asserted against the series it
 describes.
 """
 from __future__ import annotations
@@ -171,8 +171,8 @@ def tr_dualtrack():
 
 @figure("tr_output")
 def tr_output():
-    """GDP per head of Poland, Russia, China and India, 1985-2010, 1989 = 100 (Maddison Project Database 2023), log
-    scale: Poland solid, Russia dashed (AMBER, squares), China dash-dot, India thin."""
+    """GDP per head of Poland, Russia, China and India, 1985-2010, 1990 = 100 (Penn World Table 10.01, rgdpna/pop;
+    Russia from 1990), log scale: Poland solid, Russia dashed (AMBER, squares), China dash-dot, India thin."""
     d = C.output_panels()
     pol, rus, chn, ind = d["POL"], d["RUS"], d["CHN"], d["IND"]
     fig, ax = plt.subplots(figsize=(FIG_W, 2.8))
@@ -185,23 +185,24 @@ def tr_output():
     ax.plot(chn.index, chn.values, color=PRICE, lw=1.5, dashes=(5, 1.5, 1, 1.5), zorder=4)
     ax.plot(ind.index, ind.values, color=MUTED, lw=0.9, zorder=4)
     ends = {}
-    for s, name, color, dy in ((pol, T("波兰", "Poland"), OUTPUT, 1.08), (rus, T("俄罗斯", "Russia"), AMBER, 1.0),
-                               (chn, T("中国", "China"), PRICE, 1.0), (ind, T("印度", "India"), MUTED, 0.92)):
-        ends[name] = s.loc[2010] * dy                 # Poland and India end close together: one above, one below
+    for s, name, color, dy in ((pol, T("波兰", "Poland"), OUTPUT, 0.93), (rus, T("俄罗斯", "Russia"), AMBER, 1.0),
+                               (chn, T("中国", "China"), PRICE, 1.0), (ind, T("印度", "India"), MUTED, 1.05)):
+        ends[name] = s.loc[2010] * dy                 # Poland and India end close together: one below, one above
         _text(ax, 2010.4, ends[name], name, color, size=7.6)
     ax.set_xlim(1985, 2010)
-    ax.set_ylim(55, 520)
+    ax.set_ylim(50, 450)
     ax.yaxis.set_major_locator(FixedLocator([60, 100, 200, 400]))
     ax.yaxis.set_minor_locator(NullLocator())
     ax.set_yticklabels(["60", "100", "200", "400"])
-    ax.set_xticks([1985, 1989, 1995, 2000, 2003, 2010])
-    ax.set_ylabel(T("1989 年 = 100（对数坐标）", "1989 = 100 (log scale)"))
-    back_p = next(y for y in range(1990, 2011) if pol.loc[y] > 100)
-    back_r = next(y for y in range(1990, 2011) if rus.loc[y] >= 100)
-    _title(ax, T(f"波兰 {back_p} 年、俄罗斯 {back_r} 年才回到 1989 年的水平",
-                 f"Poland regained 1989 in {back_p}, Russia in {back_r}"))
-    assert (back_p, back_r) == (1995, 2003)
-    assert rus.min() > 55 and chn.max() < 520 and pol.loc[1990:1991].max() < 100
+    ax.set_xticks([1985, 1990, 1994, 2000, 2006, 2010])
+    ax.set_ylabel(T("1990 年 = 100（对数坐标）", "1990 = 100 (log scale)"))
+    back_p = next(y for y in range(1991, 2011) if pol.loc[y] > 100)
+    back_r = next(y for y in range(1991, 2011) if rus.loc[y] >= 100)
+    _title(ax, T(f"波兰 {back_p} 年、俄罗斯 {back_r} 年才回到 1990 年的水平",
+                 f"Poland regained 1990 in {back_p}, Russia in {back_r}"))
+    assert (back_p, back_r) == (1994, 2006)
+    assert rus.index[0] == 1990 and rus.min() > 50 and chn.max() < 450 and pol.loc[1991:1993].max() < 100
+    assert min(s.min() for s in (pol, chn, ind)) > 50
     labels = sorted(ends.values())
     assert all(b / a > 1.12 for a, b in zip(labels, labels[1:]))                 # the end labels do not collide
     return fig

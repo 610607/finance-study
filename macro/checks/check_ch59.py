@@ -12,13 +12,17 @@ Inputs:
                                 GND records. data/fetch/verify_web_quotes.py checks the quotations of the text layers;
                                 data/fetch/transition59.py fetches the documents and checks each quotation on its page
   transition_wdi                the World Bank's official exchange rates of China and India, 1985-2000 (PA.NUS.FCRF)
-  maddison2023_transition       the Maddison Project Database 2023: GDP per head and population of Poland, Russia,
-                                Ukraine, China and India, 1984-2010
+  pwt1001_transition            Penn World Table 10.01: real GDP (rgdpna) and population of Poland, Russia, Ukraine,
+                                China and India, 1984-2010 (Russia and Ukraine from 1990); its licence and the citation
+                                it asks for are rows of oil_facts (Chapter 47)
+  maddison2023_transition       the Maddison Project Database 2023, the same economies and years: only for the source
+                                box, which compares its Russia and Ukraine with Penn World Table's
   wb_inflation_annual           Russia's consumer price inflation, 1993-1999 (Chapter 1)
   REUSED                        Sachs's (Chapter 51), Kornai's and Mao's (Chapter 43) and Blanchard's (Chapter 57)
                                 authority records, Kornai's word for the shortage economy (Chapter 43), Caballero, Hoshi
                                 and Kashyap on the transition economies (Chapter 58), the licence of the World Bank's
-                                data (Chapter 48), checked by the scripts of their chapters
+                                data (Chapter 48) and of Penn World Table (Chapter 47), checked by the scripts of their
+                                chapters
   zh/...                        the statements of other chapters that this chapter repeats (EVENTS); the chapters that
                                 point here (POINTERS)
 
@@ -30,7 +34,7 @@ This script
    (KEYWORDS) in the rows; the quotations stay short;
 3. checks each number of the text with said(): the phrase is in the text and each number is the value of a row, a
    teaching input, a result of the book's arithmetic (the examples) or of the book's measures on Lipton and Sachs's
-   Table 4, the Maddison Project's and the World Bank's data; every Arabic number of the text must lie in a phrase said()
+   Table 4, Penn World Table's, the Maddison Project's and the World Bank's data; every Arabic number of the text must lie in a phrase said()
    read (coverage()); every chain a = b of plain arithmetic in the text's math holds (arithmetic());
 4. checks the dual-track market of the example with SciPy (quad for the areas under the demand curve, brentq for the
    market price), the profit identity of eq:transition-dualtrack on other markets, the chain of Blanchard and Kremer by
@@ -62,13 +66,15 @@ PREV = "广场协议之后的日本发生了什么？泡沫破裂为什么让经
 FETCH = "data/fetch/transition59.py"
 SNAP, WDI, MPD, CPI = "transition_facts", "transition_wdi", "maddison2023_transition", "wb_inflation_annual"
 MPD_FETCH = "data/fetch/maddison2023_transition59.py"
+PWT, PWT_FETCH = "pwt1001_transition", "data/fetch/pwt1001_transition59.py"
 # the rows of other snapshots this chapter relies on, with the script that fetches each snapshot
 REUSED = {"latamdebt_facts": ("data/fetch/latamdebt51.py", ("loc_sachs", "loc_sachs_d")),
           "planned_facts": ("data/fetch/planned43.py", ("loc_kornai", "loc_kornai_note", "gnd_kornai", "gnd_name",
                                                        "k80_shortage", "loc_mao")),
           "labor_facts": ("data/fetch/labor57.py", ("loc_blanchard",)),
           "japanbubble_facts": ("data/fetch/japanbubble58.py", ("ck_transition", "ck_soe")),
-          "ratex_facts": ("data/fetch/ratex48.py", ("wdi_license",))}
+          "ratex_facts": ("data/fetch/ratex48.py", ("wdi_license",)),
+          "oil_facts": ("data/fetch/oil47.py", ("pwt_license", "pwt_cite"))}
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -165,10 +171,41 @@ def gdp(c: str, y: int) -> float:
     return gdppc(c, y) * float(mpd().loc[(c, y), "pop_thousands"])
 
 
-def index89(c: str) -> pd.Series:
-    """GDP per head, 1989 = 100."""
+def mindex89(c: str) -> pd.Series:
+    """The Maddison Project's GDP per head, 1989 = 100 (the source box's comparison)."""
     s = mpd().loc[c, "gdppc_2011usd"]
     return 100 * s / s.loc[1989]
+
+
+@lru_cache(maxsize=None)
+def pwt() -> pd.DataFrame:
+    """Penn World Table 10.01: real GDP (million 2017 US$ at constant national prices) and population (millions)."""
+    df, m = load_snapshot(PWT)
+    assert 59 in m["used_in"] and m["fetch"] == PWT_FETCH
+    assert list(df.columns) == ["countrycode", "country", "year", "rgdpna", "pop", "i_outlier", "i_xr"]
+    assert df[["rgdpna", "pop"]].notna().all().all() and (df["i_outlier"] == "Regular").all()
+    first = df.groupby("countrycode")["year"].min().to_dict()
+    assert first == {"POL": 1984, "CHN": 1984, "IND": 1984, "RUS": 1990, "UKR": 1990}, first
+    assert (df.groupby("countrycode")["year"].max() == 2010).all()
+    assert (df.groupby("countrycode")["year"].count() == 2010 - df.groupby("countrycode")["year"].min() + 1).all()
+    return df.set_index(["countrycode", "year"])
+
+
+def real(c: str, y: int) -> float:
+    """Real GDP (rgdpna)."""
+    return float(pwt().loc[(c, y), "rgdpna"])
+
+
+def perhead(c: str) -> pd.Series:
+    """GDP per head: rgdpna / pop, by year."""
+    d = pwt().loc[c]
+    return d["rgdpna"] / d["pop"]
+
+
+def index(c: str, base: int) -> pd.Series:
+    """GDP per head, base year = 100."""
+    s = perhead(c)
+    return 100 * s / s.loc[base]
 
 
 @lru_cache(maxsize=None)
@@ -294,6 +331,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'bk_paired1': [('only |one', 'card'), ('only |one', 'card')],
     'bk_value': [('of |zero', 'card'), ('to |one', 'card')],
     'bk_two': [('of |two', 'card')],
+    'ro_failed': [('putsch of |1991', 'num')],
     'ro_poland': [('about |20', 'num'), ('the |two', 'card'), ('in |1989', 'num'), ('after |six', 'card'), ('or |seven', 'card')],
     'ro_russia': [('about |40', 'num'), ('the |four', 'card'), ('in |1991', 'num')],
     'ro_china': [('in |1984', 'num'), ('almost |80', 'num')],
@@ -365,7 +403,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 126
+N_QUOTED = 127
 # printed page = PDF page + offset
 OFFSETS = {"ls90_59": 74, "ls90img_59": 74, "ls92_59": 212, "bk97_59": 1089, "wdr96_59": -12, "bs91_59": 0}
 BYPDF = ("rol02_59", "lqr_59")              # author's versions, cited by PDF page
@@ -679,7 +717,7 @@ def models() -> None:
         grid = [best + d for d in (-0.5, -0.1, 0.1, 0.5)]
         assert all(dual_profit(p, best, pbar, xbar, c) > dual_profit(p, q, pbar, xbar, c) for q in grid)
         assert abs(best - p / k) < 1e-9 and best > xbar
-    say("所以只要$x$大于$\\bar x$，企业就按$C'(x)=p$生产，与完全放开时一样（本书的推导）")
+    say("所以只要按$C'(x)=p$定出的产量大于$\\bar x$，企业就按它生产，与完全放开时一样（本书的推导）")
     # the chain: (1/2)^n by backward induction; the threshold falls as n rises
     for n in range(1, 8):
         assert abs(chain_share(n) - 0.5 ** n) < 1e-12 and chain_share(n + 1) < chain_share(n)
@@ -707,9 +745,12 @@ def opening(F, Y, Q):
     has("ls_jan1", "Deputy Prime Minister Leszek Balcerowicz")
     said("团结工会领导的政府 1989 年 9 月 12 日才上台", F["ls_sep12"][1], 9, F["ls_sep12"][0])
     has("ls_sep12", "September")
-    said("兹罗提的官方汇率从每美元 6,500 兹罗提贬到 9,500 兹罗提，同时可以自由兑换", F["ls_devalue"][1],
+    said("兹罗提的官方汇率从每美元 6,500 兹罗提贬到 9,500 兹罗提，同时实行可兑换", F["ls_devalue"][1],
          F["ls_devalue"][2])
     has("ls_devalue", "currency convertibility was established")
+    has("ls_current", "enterprises are prohibited")                 # not free convertibility: see ls_current
+    say("剩下的价格管制大多已经取消")
+    has("ls_controls5", "most of the remaining price controls")
     said("受管制的只剩约 5\\% 的消费价格与 5\\% 的生产者价格", F["ls_controls5"][1], F["ls_controls5"][2])
     # the first months, Table 4 (monthly averages, note b)
     infl = t4("inflation")
@@ -719,7 +760,7 @@ def opening(F, Y, Q):
     said("1 月最后两周物价只涨了 1.3\\% 与 0.5\\%", 1, F["ls_weekly"][0], F["ls_weekly"][1])
     has("ls_weekly", "Ministry of Finance", "weekly price survey")
     say("按财政部每周的物价调查，1 月最后两周")
-    said("私人兑换所里的美元价格，也一直在 9,500 兹罗提上下几个百分点之内", F["ls_kantor"][1])
+    said("私人兑换所里的美元价格，也一直在 9,500 兹罗提上下一两个百分点之内", F["ls_kantor"][1])
     has("ls_kantor", "within a couple of percent")
     # Russia
     said("两年以后轮到俄罗斯。1992 年初", F["lr_start"][0])
@@ -727,7 +768,11 @@ def opening(F, Y, Q):
     has("loc_gaidar", "Gaĭdar")
     has("loc_gaidar_d", "Gaidar, Yegor")
     has("lr_gaidar", "Acting Prime Minister Yegor Gaidar")
-    said("代总理盖达尔（Yegor Gaidar，1956—2009）", F["loc_gaidar_b"][0], F["loc_gaidar_x"][0])
+    # Gaidar led the reform from the start of 1992; Lipton and Sachs, writing eight months later (lr_eight), call him
+    # Acting Prime Minister: no row dates the title, so the text gives none
+    said("俄罗斯在盖达尔（Yegor Gaidar，1956—2009）主持下开始了激进的经济改革\\cite{loc59,lipton1992}",
+         F["loc_gaidar_b"][0], F["loc_gaidar_x"][0])
+    assert "代总理" not in tex_text()
     has("lr_freed", "main exception to price liberalization is energy")
     said("Lipton 与萨克斯（Jeffrey D. Sachs，1954 年生）的说法，1992 年 1 月消费物价上涨了 250\\%", F["loc_sachs_d"][0],
          F["lr_250"][1], 1, F["lr_250"][0])
@@ -741,7 +786,9 @@ def opening(F, Y, Q):
     said("1984 年，工业也实行了双轨", F["ro_fn3"][0])
     has("ro_fn3", "implemented in industry")
     has("ro_frozen", "frozen at a preexisting level")
-    said("波兰的实际 GDP 在价格放开以后的两年里下降了约 20\\%，六七年以后才超过转轨前的水平", F["ro_poland"][0])
+    said("波兰的实际 GDP 在价格放开以后的两年里下降了约 20\\%，随后较快恢复增长，六七年以后超过了转轨前的水平",
+         F["ro_poland"][0])
+    has("ro_poland", "recovered growth rather quickly")
     assert F["ro_poland"][1] == 2 and F["ro_poland"][3:] == [6, 7]
     said("俄罗斯 1991 年以后的四年里下降了约 40\\%", F["ro_russia"][2], F["ro_russia"][0])
     assert F["ro_russia"][1] == 4
@@ -766,16 +813,21 @@ def world(F, Y, Q):
          F["lr_overhang3"][2])
     assert F["lr_overhang3"][0] == 3
     k0, k1, k2 = F["lr_m2_65"][1] / 100, F["lr_overhang3"][1] / 100, F["lr_overhang3"][2] / 100
-    said("这相当于$k$从 0.65 降到 0.10—0.15（本书的解读）", k0, k1, k2)
+    # 0.65 is money over income at the fixed prices, M/(P̄Y); k, the ratio people wish to hold, is what remains after
+    # the freeing of prices (Chapter 35 takes k as fixed)
+    said("0.65 是按固定价格算的$M/(\\bar PY)$，0.10—0.15 是放开以后人们愿意持有的$k$（本书的解读）", k0, k1, k2)
+    assert "$k$从" not in tex_text()
     has("lr_imf_modest", "repeatedly argued that the monetary overhang was modest")
     said("它与别的机构 1991 年初算过，物价上涨 45\\% 就能消除过剩货币", F["lr_imf45"][0], F["lr_imf45"][1])
     # Poland's 1989
     said("波兰的过剩货币在 1989 年已经开始变成公开的通胀", F["ls_three"][1])
-    say("这一年有三件事把波兰推向恶性通胀")
+    say("这一年似乎有三件事起了关键作用，把物价的螺旋推成了恶性通胀")
+    has("ls_three", "appear to have played key roles", "pushing the spiral into a hyperinflation")
     assert F["ls_three"][0] == 3
     said("3 月，居民获准在平行市场合法买卖外汇", 3)
     has("ls_march", "turning the black market white")
-    said("4 月实行了工资指数化，保证工资的涨幅不低于零售物价涨幅的 80\\%", 4, F["ls_april"][1])
+    said("4 月实行了工资指数化，意在保证工资的涨幅不低于零售物价涨幅的 80\\%", 4, F["ls_april"][1])
+    has("ls_april", "was intended to guarantee")
     said("8 月，共产党政府的最后一项重要改革放开了大部分食品零售价格，官方统计的食品价格当月上涨 180\\%", 8,
          F["ls_food180"][0])
     has("ls_august", "August 19")
@@ -785,6 +837,8 @@ def world(F, Y, Q):
     c89 = chain(infl[:12])
     said("把 1989 年 12 个月的涨幅连乘，物价全年涨到 7.4 倍（本书的计算）", 1989, 12, c89)
     said("1988 年 12 月到 1989 年 12 月消费物价上涨了 636\\%", 1988, 12, 1989, 12, F["ls_636"][0])
+    said("他们在表 3 的注里另说", 3)
+    noted("ls_636", "a note to Table 3")
     assert abs(c89 - (1 + F["ls_636"][0] / 100)) < 0.05                                      # 相近
     off, ratio = t4("official"), t4("ratio")
     said("官方汇率从 1989 年 1 月的每美元 506 兹罗提贬到 12 月的 5,235 兹罗提", 1989, 1, off[0], 12, off[11])
@@ -838,7 +892,8 @@ def poland(F, Y, Q):
     has("ls_fragile", "Fragile governments")
     has("ls_machiavelli", "bring all of the bad news forward")
     say("他们还引了一条有名的劝告：政府应当把坏消息一次说完")
-    has("ls_argentine", "coalitions")
+    has("ls_argentine", "coalitions", "probably the greatest political risk")
+    say("东欧最大的政治风险大概是", "这种一步到位的办法常被叫作\\textbf{休克疗法}（shock therapy）")
     said("准备从 1989 年秋天就开始了", F["ls_prep"][0])
     has("ls_prep_budget", "removing the fiscal pressure for money creation")
     said("主要工业部门的实际工资 8 月到 11 月下降了 37\\%", 8, 11, F["ls_prep_wage"][0])
@@ -896,17 +951,18 @@ def poland(F, Y, Q):
     has("ls_output30", "production sold")
     say("按 Lipton 与萨克斯引的唯一全面的工业数据，1990 年第 1 季")
     has("ls_output30", "The only comprehensive data available on industrial activity")
-    pol = index89("POL")
+    pol = index("POL", 1989)
     trough = pol.loc[1989:2000].idxmin()
     back = next(y for y in range(1990, 2011) if pol.loc[y] > 100)
     assert trough == 1991
-    said("波兰的人均 GDP 1991 年比 1989 年低 16\\%，1995 年才回到 1989 年的水平以上（本书的计算）", trough, 1989,
-         100 - pol.loc[1991], back, 1989)
+    said("按 Penn World Table 10.01 的数据，波兰的人均 GDP 1991 年比 1989 年低 18\\%，1996 年才回到 1989 年的水平以上（本书的计算）",
+         10.01, trough, 1989, 100 - pol.loc[1991], back, 1989)
     # the pitfall
     has("ls_overstate", "greatly overstate the actual decline in real living standards")
     has("ls_queue", "official prices do not capture the effective prices (including queuing)")
     has("ls_queues_gone", "such as medicines, queues have all but disappeared")
-    has("ls_inflationtax", "inflation tax")
+    has("ls_inflationtax", "inflation tax", "overstates the real consumption level that it can support")
+    say("按物价折算的实际工资高估了它撑得起的消费")
     said("认为自己的物质生活至少不算差的人，1989 年秋天是 13\\%，1990 年 1 月是 20\\%，3 月是 27\\%", 1989,
          F["ls_polls"][0], 1990, 1, F["ls_polls"][1], 3, F["ls_polls"][2])
     has("ls_polls", "last fall")
@@ -944,11 +1000,12 @@ def russia(F, Y, Q):
          1994, cpi().loc[1994], 1995, cpi().loc[1995])
     said("到 1997 年才降到 15\\%", 1997, cpi().loc[1997])
     assert (cpi().loc[1993:1996] > 40).all() and cpi().loc[1997] < 20
-    rus = index89("RUS")
-    trough = rus.loc[1989:2000].idxmin()
-    back = next(y for y in range(1990, 2011) if rus.loc[y] >= 100)
-    said("俄罗斯的人均 GDP 1996 年最低，只有 1989 年的 66\\%，到 2003 年才回到 1989 年的水平（本书的计算）", trough, 1989,
-         rus.loc[trough], back, 1989)
+    rus = index("RUS", 1990)                       # the workbook's Russia starts in 1990
+    trough = rus.idxmin()
+    back = next(y for y in range(1991, 2011) if rus.loc[y] >= 100)
+    said("按 Penn World Table，俄罗斯的人均 GDP 1998 年最低，只有 1990 年的 57\\%，到 2006 年才回到 1990 年的水平（本书的计算）",
+         trough, 1990, rus.loc[trough], back, 1990)
+    assert rus.loc[1997] > rus.loc[1996]           # not a fall in every year to 1998: the text says only where it ends
     said("1992 年 7 月登记的失业者只有 25 万人，占劳动力的 0.3\\%", F["lr_unemp"][0], 7, F["lr_unemp"][1] / 1e4,
          F["lr_unemp"][2])
     say("按 Lipton 与萨克斯引的数")
@@ -983,17 +1040,21 @@ def dualtrack(F, Y, Q):
     said("Lau、Qian 与 Roland 2000 年把这叫作没有输家的改革", 2000)
     has("lqr_journal", "Journal of Political Economy")
     has("lqr_transfer", "implicit lump")
-    has("lqr_enforce", "enforcement of the plan for achieving Pareto improvement")
+    has("lqr_enforce", "enforcement of the plan for achieving Pareto improvement",
+        "full liberalization of the market track for achieving efficiency")
+    say("计划的执行对实现帕累托改进至关重要，市场轨的完全放开对实现效率至关重要", "前提是计划能执行、市场轨完全放开")
     has("wd_box22_costly1", "costly to implement")
     has("wd_box22_costly", "strict enforcement", "corruption")
     has("wd_costs", "rampant corruption and rent seeking", "regional disparities")
     w = F["wd_rev34"]
     said("从 1978 年占 GNP 的 34\\% 降到 1994 年的 17\\%", w[1], w[0], w[3], w[2])
     has("wd_rev_soe", "smaller contributions by state enterprises")
+    has("wd_rev34", "Despite rapid economic growth in China")
+    say("另一个代价落在财政上（本书的解读）", "尽管经济增长很快，中国政府收入在改革期间的下降也很剧烈")
     said("1988 年的税收承包制正式认可了国有企业谈判纳税", F["wd_contract"][0])
     said("到 1994 年以前，中国一直缺少有效的税收征管", F["wd_taxadmin"][0])
     # the two decisions of December 1993
-    said("1994 年的改革就是冲着这两件事来的（本书的概括）", F["tx_date"][0] + 1)
+    said("1994 年的分税制就是冲着收入下降与征管薄弱来的（本书的概括）", F["tx_date"][0] + 1)
     d = F["tx_date"]
     said("1993 年 12 月 15 日，国务院决定从 1994 年 1 月 1 日起实行分税制", d[0], d[1], d[2], d[0] + 1, 1, 1)
     has("tx_jan1", "一九九四年一月一日")
@@ -1002,7 +1063,8 @@ def dualtrack(F, Y, Q):
     has("tx_two", "两套税务机构")
     has("tx_vat", "增值税中央分享百分之七十五，地方分享百分之二十五")
     said("增值税由中央分享 75\\%，地方分享 25\\%", 75, 25)
-    said("1994 年建立的国家税务局提高了中央在全部收入中的份额", F["wd_nts"][0])
+    said("1994 年建立的国家税务局帮助提高了中央在全部收入中的份额", F["wd_nts"][0])
+    has("wd_nts", "has helped increase")
     f = F["fx_date"]
     said("1993 年 12 月 25 日，国务院决定从 1994 年 1 月 1 日起实现汇率并轨", f[0], f[1], f[2], f[0] + 1, 1, 1)
     has("fx_jan1", "一九九四年一月一日")
@@ -1055,16 +1117,21 @@ def output(F, Y, Q):
     said("前苏联地区 1989—1994 年 GDP 实际下降了 35\\%", k[1], k[2], k[3])
     e = F["wd_elec"]
     said("1989—1994 年中东欧 5 国的 GDP 平均下降约 16\\%", e[2], e[3], e[1], e[0])
-    said("独联体 11 国下降约 30\\%", e[5], e[4])
+    said("前苏联的 11 个新独立国家下降约 30\\%", e[5], e[4])
+    has("wd_elec", "eleven NIS")
     has("wd_elec_bound", "lower bound to the output decline")
+    has("wd_elec", "they suggest")                       # estimates the World Bank cites
+    say("按世界银行引用的用电量估计")
     has("wd_overzealous", "blamed overzealous stabilization")
     assert F["wd_three"][0] == 3
     has("wd_three", "demand shifts due to liberalization", "the collapse of the CMEA and the Soviet Union",
         "supply disruptions")
-    say("下降主要由三个因素驱动")
+    say("下降主要由三个因素驱动", "二是苏联集团的经济互助委员会（经互会）与苏联本身的解体")
     has("bk_frontier", "far inside their production frontier", "output to increase")
     has("bk_coercive", "coercive power of the central planner")
-    has("bk_paired1", "only one supplier", "only one buyer")
+    has("bk_paired1", "For many inputs", "only one supplier", "For many of their goods", "only one buyer")
+    say("布兰查德与 Kremer 从一个矛盾讲起（本书的概括）", "去掉扭曲，产出本该上升才对\\cite{blanchard1997}",
+        "许多投入品，企业只知道一家供应商，许多产品也只知道一家买主")
     has("bk_paired", "knows only the supplier it was paired with")
     has("bk_chain", "requires n steps of production", "different state firm")
     has("bk_value", "Intermediate goods have a value of zero", "normalized to one")
@@ -1085,7 +1152,8 @@ def output(F, Y, Q):
     has("bk_china_reasons", "several reasons")
     has("bk_china_low", "lower level of industrial development", "many small factories")
     has("bk_china_quota", "quotas for delivery of materials to state factories")
-    has("bk_china_commit", "commitment to maintain state firms, using subsidies if necessary")
+    has("bk_china_commit", "commitment to maintain state firms, using subsidies if necessary", "may have lengthened horizons")
+    say("他们在结论里拿中国作对照", "这可能拉长了企业的眼光")
     say("一是工业化程度较低", "二是政府保持着政治控制", "三是政府承诺维持国有企业")
 
 
@@ -1098,7 +1166,12 @@ def example_chain(F):
     assert s3 > C_SET
     said("$(1/2)^5\\approx0.031<0.1$", 1, 2, s5, C_SET)
     assert s5 < C_SET
-    said("最多下降$1-0.031\\approx0.97$，链条的产出几乎全部损失，换来的私人产出只有 0.1", 1, s5, 1 - s5, C_SET)
+    # with c = 0.1 the chain's output 1 is replaced by the private output c: total output falls by 1 - c; the bound
+    # 1 - (1/2)^n of eq:transition-chain is the fall when c is just above (1/2)^n
+    said("（3）链条的产出 1 全部损失，换来的私人产出只有 0.1，总产出下降 0.9（本书的计算）", 1, C_SET, 1 - C_SET)
+    said("式中的上限$1-0.031\\approx0.97$，是$c$刚超过门槛、链条刚好断开时的下降（本书的推导）", 1, s5, 1 - s5)
+    assert 1 - C_SET < 1 - s5
+    said("产出下降多少？与式中的上限比呢？")
 
 
 def india(F, Y, Q):
@@ -1121,14 +1194,16 @@ def india(F, Y, Q):
     said("这一年批发物价上涨 12.1\\%，消费物价上涨 13.6\\%", F["in_wpi"][2], F["in_cpi"][0])
     j = F["in_jul13"]
     said("7 月 1 日与 3 日的两次汇率调整", 7, j[0], j[1])
-    has("in_qr", "from a regime of quantitative restrictions to a price based mechanism")
+    has("in_qr", "the beginning of a transition from a regime of quantitative restrictions to a price based mechanism")
+    say("危机的一个根源在财政（本书的概括）", "标志着开始从数量管制转向价格机制")
     said("卢比对美元的年平均官方汇率 1990 年是 17.50，1991 年是 22.74，1992 年是 25.92", 1990, fx("IND", 1990), 1991,
          fx("IND", 1991), 1992, fx("IND", 1992))
-    ind = mpd().loc["IND", "gdppc_2011usd"]
+    ind = perhead("IND")
     falls = [y for y in range(1985, 2011) if ind.loc[y] < ind.loc[y - 1]]
     assert falls == [1991]
-    said("印度的人均 GDP 只在 1991 年比上年低 1.2\\%，1992 年就超过了 1990 年（本书的计算）", 1991,
-         -pct(ind.loc[1991], ind.loc[1990]), 1992, 1990)
+    said("按 Penn World Table，印度的人均 GDP 只在 1991 年比上年低约 1\\%，1992 年就超过了 1990 年（本书的计算）", 1991,
+         round(-pct(ind.loc[1991], ind.loc[1990])), 1992, 1990)
+    assert 0.5 < -pct(ind.loc[1991], ind.loc[1990]) < 1.5
     assert ind.loc[1992] > ind.loc[1990]
     said("\\begin{case}{印度 · 1991 · 危机推出的改革}", 1991)
 
@@ -1141,20 +1216,32 @@ def debate(F, Y, Q):
     said("世界银行 1996 年的结论是", F["wd_title"][0])
     has("wd_answer", "faster and more consistent reform is better")
     has("wd_stronger", "smaller output decline", "stronger recovery")
+    noted("wd_stronger", "the caption of Figure 2.2")
+    say("它在一幅图的标题里写道，放开得越彻底、越持久")
     has("wd_slower", "slower adjustment has not meant a smaller drop in output")
     has("ro_constituency", "creating constituencies for further reforms")
     has("ro_rents", "without eliminating preexisting rents")
     has("ro_nolosers", "without creating losers", "without violating political constraints")
+    say("所以没有输家，也就不违背政治约束", "瓦解得以减轻")
     has("ro_disorg", "disorganization effects of price liberalization can be reduced")
     has("bk_gradualism", "justification for gradualism")
     has("lr_oil", "world price")
     said("第 3 季又放松了预算与信贷", 3)
     said("匈牙利放开得早、调整拖到 1995 年，仍没能避免深度衰退", F["wd_hungary"][0])
     has("wd_hungary", "relatively liberalized economy", "deep transformational recession")
+    has("ro_failed", "would probably have failed", "contract enforcement difficult")
+    said("Roland 认为，1991 年政变失败以后政府随之瓦解，合同难以执行，双轨若在那里试行，很可能也会失败", F["ro_failed"][0])
+    has("bk_limited", "limited")
+    has("bk_against", "factors outside the model still militate strongly against subsidizing state firms")
+    say("布兰查德与 Kremer 自己也说，他们的模型只为渐进提供了有限的理论依据，模型之外的因素仍强烈反对补贴国有企业")
+    has("ls92_advisors", "former advisors to the Polish government", "current advisors to the Russian government")
+    said("1992 年他们说自己是波兰政府的前顾问、俄罗斯政府的现任顾问", F["lr_start"][0])
+    has("ls92_shock", "'Shock Therapy'")
+    say("这种一步到位的办法常被叫作\\textbf{休克疗法}（shock therapy）")
     has("wd_nosimple", "no single or simple answer")
     has("wd_china_both", "both a successful reformer and a gradual one")
     has("wd_gdr_title", "The instant transition")
-    say("东德的转轨几乎是一夜之间完成的")
+    say("转轨最快的是东德，几乎一夜之间就完成了")
     has("wd_gdr_pop", "a quarter of western Germany's population", "a mere tenth of its gross domestic product")
     say("统一时东部有西部四分之一的人口，GDP 却只有西部的十分之一")
     has("wd_gdr_inst", "market-proven institutional and legal framework")
@@ -1162,8 +1249,9 @@ def debate(F, Y, Q):
     has("wd_gdr_700", "close to $700 billion")
     has("wd_gdr_wage", "highest in the world", "mass unemployment")
     said("要不是提前退休等计划，失业率会超过 30\\%", F["wd_gdr_30"][0])
-    has("ro_recover", "ability to enforce the law and to protect property rights",
+    has("ro_recover", "ability to enforce the law and to protect property rights", "seems to be a key reason",
         "not facing the prospect of entry to the European Union")
+    say("一个关键原因似乎在于执法与保护产权的能力")
     # the second debate
     has("wd_somesay", "gradualism contributed to the reforms' success")
     has("wd_key", "in both countries, was the reforms themselves")
@@ -1171,7 +1259,11 @@ def debate(F, Y, Q):
     assert F["wd_fit"][0] == 2
     has("wd_vietnam", "Vietnam was broader and faster")
     said("越南放开得比中国更广、更快，产出照样年均增长 7\\% 以上", F["wd_vietnam7"][0])
-    has("ro_disentangle", "absence of democracy")
+    # Roland's sentence answers those who dismiss China's experience because China is not a democracy (the sentence
+    # before it, PDF p. 14): it is put on the side of the design, not as a concession
+    has("ro_disentangle", "However, it is very difficult to disentangle", "uniquely due to the absence of democracy")
+    say("常有人以中国不是民主国家为由看轻它的经验；Roland 回应说，中国的转轨哪些方面纯粹出于没有民主，很难分清")
+    assert "Roland 自己也承认" not in tex_text()
     say("布兰查德与 Kremer 列的三个原因，也有两个属于起点与政治控制（本书的解读）",
         "配额继续执行正是布兰查德与 Kremer 列的第二个原因")
 
@@ -1200,17 +1292,47 @@ def sources_box(F, Y, Q):
          F["lr_250"][0], F["lr_245"][2])
     has("lr_245", "245 percent monthly increase in January")
     c89 = chain(t4("inflation")[:12])
-    said("他们的表 4 按月连乘，1989 年全年是 7.4 倍，他们在正文里说上涨 636\\%，即 7.36 倍，差在月度数的舍入（本书的核对）",
-         4, 1989, c89, F["ls_636"][0], 1 + F["ls_636"][0] / 100)
-    said("Roland 说波兰在两年里下降约 20\\%，按 Maddison 项目的数据，波兰的 GDP 1989—1991 年下降 15\\%", F["ro_poland"][0],
-         1989, 1991, -pct(gdp("POL", 1991), gdp("POL", 1989)))
+    said("他们的表 4 按月连乘，1989 年全年是 7.4 倍。", 4, 1989, c89)
+    said("他们在表 3 的注里说消费物价上涨 636\\%，即 7.36 倍。两者相差不到 1\\%（本书的核对）", 3, F["ls_636"][0],
+         1 + F["ls_636"][0] / 100, math.ceil(100 * abs(c89 / (1 + F["ls_636"][0] / 100) - 1)))
+    noted("ls_636", "a note to Table 3")
+    assert abs(c89 / (1 + F["ls_636"][0] / 100) - 1) < 0.01
+    # rounding alone does not close the gap: with every monthly rate at the bottom of its rounding the chain is still
+    # above 7.365, the top of 636% rounded (so the source box does not blame the rounding)
+    low = chain([x - 0.05 for x in t4("inflation")[:12]])
+    assert low > 1 + (F["ls_636"][0] + 0.5) / 100 - 1e-4
+    assert "差在月度数的舍入" not in tex_text()
+    said("官方数字常常夸大转轨中的下降\\cite{blanchard1997,wdr1996}，几个来源用的数据与时段也不同")
+    has("bk_unofficial", "shift to unofficial, unreported activities")
+    has("wd_russia40a", "after adjusting for these biases")
+    # Roland's three periods (two years after 1989; four years after 1991; the decade after 1984) and the World Bank's
+    has("ro_poland", "in the two years after price liberalization started in 1989")
+    has("ro_russia", "in the four years following the beginning of transition in 1991")
+    has("ro_china", "grew by almost 80 percent over the following decade")
+    assert F["ro_poland"][:3] == [20, 2, 1989] and F["ro_russia"][:3] == [40, 4, 1991] and F["ro_china"][:2] == [1984, 80]
+    said("Roland 说，波兰的 GDP 在两年里下降约 20\\%，俄罗斯在 1991 年以后的四年里下降约 40\\%，中国在 1984 年以后的十年里增长近 80\\%",
+         F["ro_poland"][0], F["ro_russia"][2], F["ro_russia"][0], F["ro_china"][0], F["ro_china"][1])
     has("wd_russia40a", "in Russia, for example, out")
     has("wd_russia40", "put fell by about 40 percent during 1990-95")
-    said("俄罗斯的下降，Roland 说是约 40\\%，世界银行说 1990—1995 年约 40\\%，按 Maddison 项目的数据 1991—1995 年是 29\\%（本书的计算）",
-         F["ro_russia"][0], F["wd_russia40"][1], 1995, F["wd_russia40"][0], 1991, 1995,
-         -pct(gdp("RUS", 1995), gdp("RUS", 1991)))
-    said("中国 1984—1994 年的 GDP，Roland 说增长了近 80\\%，Maddison 项目的数是 75\\%（本书的计算）", F["ro_china"][0],
-         F["ro_china"][0] + 10, F["ro_china"][1], pct(gdp("CHN", 1994), gdp("CHN", 1984)))
+    said("世界银行说俄罗斯 1990—1995 年下降约 40\\%", F["wd_russia40"][1], 1995, F["wd_russia40"][0])
+    p89, r91, c84 = F["ro_poland"][2], F["ro_russia"][2], F["ro_china"][0]
+    said("按 Penn World Table，同样的时段里波兰下降 18\\%，俄罗斯下降 35\\%，中国增长 76\\%（本书的计算）",
+         -pct(real("POL", p89 + 2), real("POL", p89)), -pct(real("RUS", r91 + 4), real("RUS", r91)),
+         pct(real("CHN", c84 + 10), real("CHN", c84)))
+    said("按世界银行的时段，俄罗斯下降 38\\%（本书的计算）", -pct(real("RUS", 1995), real("RUS", 1990)))
+    said("Maddison 项目 2023 年版里俄罗斯与乌克兰的数，和 Penn World Table 相差很大", 2023)
+    mr, mu = mindex89("RUS"), mindex89("UKR")
+    m_back = next(y for y in range(1990, 2011) if mr.loc[y] >= 100)
+    said("按 Maddison 项目，俄罗斯的人均 GDP 2003 年就回到 1989 年的水平，2010 年是 1989 年的 1.7 倍（本书的核对）",
+         m_back, 1989, 2010, 1989, mr.loc[2010] / 100)
+    said("乌克兰 2010 年也还有 1989 年的 95\\%（本书的核对）", 2010, 1989, mu.loc[2010])
+    # Penn World Table's Russia is back to its 1990 level only in 2006 and Ukraine at 71% of 1990 in 2010 (legacy())
+    assert m_back + 3 <= next(y for y in range(1991, 2011) if index("RUS", 1990).loc[y] >= 100)
+    assert mu.loc[2010] - index("UKR", 1990).loc[2010] > 20
+    say("Maddison 项目没有按国别写明俄罗斯这些年的来源，也没有写明领土范围，本书的产出数字因此用 Penn World Table（本书的设定）")
+    mm = load_snapshot(MPD)[1]
+    assert "the territory behind each figure is not stated" in mm["notes"]
+    assert "names no source by country" in mm["notes"] and mm["sources_by_country"]["RUS"] == []
     say("Brookings 网站上的扫描本，文字层把词连在一起")
 
 
@@ -1222,9 +1344,9 @@ def legacy(F, Y, Q):
     say("国有企业、地方政府与银行信贷后来怎样纠缠在一起，是\\chref{ch:chinacredit}的题目")
     said("俄罗斯的财政问题拖到了 1998 年", 1998)
     said("消费物价 1998 年上涨 27.7\\%，1999 年又上涨 85.7\\%", 1998, cpi().loc[1998], 1999, cpi().loc[1999])
-    rus, ukr = index89("RUS"), index89("UKR")
-    said("俄罗斯的人均 GDP 2010 年是 1989 年的 1.7 倍，乌克兰仍只有 1989 年的 95\\%（本书的计算）", 2010, 1989,
-         rus.loc[2010] / 100, 1989, ukr.loc[2010])
+    rus, ukr = index("RUS", 1990), index("UKR", 1990)
+    said("按 Penn World Table，俄罗斯的人均 GDP 2010 年比 1990 年高 11\\%，乌克兰只有 1990 年的 71\\%（本书的计算）", 2010, 1990,
+         rus.loc[2010] - 100, 1990, ukr.loc[2010])
     has("ro_geo", "geopolitical factors are quite important")
     has("ro_eu", "virtually nil")
     has("ro_satellite", "satellite country of the Soviet empire", "western block")
@@ -1239,7 +1361,7 @@ def takeaways(F, Y, Q):
          infl[14])
     said("却在 1992 年第 3 季放松了预算与信贷，高通胀拖到 1995 年", 1992, 3, 1995)
     assert cpi().loc[1995] > 100 and cpi().loc[1996] < 50
-    said("1994 年，中国用分税制与汇率并轨收拢了双轨留下的财政与外汇缺口", F["tx_date"][0] + 1)
+    said("1994 年，中国用分税制应对中央财政收入比重的下降，又用汇率并轨结束了汇率的双轨", F["tx_date"][0] + 1)
 
 
 def selfcheck(F, Y, Q):
@@ -1283,14 +1405,19 @@ def compare_cells(F) -> None:
     said("\\cmprow{头一个月的物价}{比上月高 78.6\\%\\cite{lipton1990}}{上涨 250\\%\\cite{lipton1992}}", infl[12],
          F["lr_250"][0])
     said("{第 3 季的货币融资可能高达当季 GDP 的三分之一\\cite{lipton1992}}", 3)
-    said("\\cmprow{此后的月通胀}{3 月降到 4.7\\%\\cite{lipton1990}}{8 月仍在 9\\% 左右\\cite{lipton1992}}", 3, infl[14], 8,
-         F["lr_aug9"][0])
-    pol, rus = index89("POL"), index89("RUS")
+    # months since the start: Poland's reform began in January 1990 (March is its third month), Russia's in January 1992
+    assert F["ls_jan1"][0] == 1 and F["lr_aug9"][1] == F["lr_start"][0] == 1992
+    said("\\cmprow{此后的月通胀}{第 3 个月（3 月）降到 4.7\\%\\cite{lipton1990}}{第 8 个月（8 月）仍在 9\\% 左右\\cite{lipton1992}}",
+         3, 3, infl[14], 8, 8, F["lr_aug9"][0])
+    # back to the level of the year before the reform: Poland's 1989 (reform 1990), Russia's 1991 (reform 1992)
+    pol = index("POL", 1989)
+    rus = index("RUS", 1991)
     back_p = next(y for y in range(1990, 2011) if pol.loc[y] > 100)
-    back_r = next(y for y in range(1990, 2011) if rus.loc[y] >= 100)
-    said("\\cmprow{人均 GDP 回到 1989 年}{1995 年（本书的计算）}{2003 年（本书的计算）}", 1989, back_p, back_r)
-    said("高通胀拖到 1995 年，产出的回升也晚了八年（本书的对照）", 1995)
-    assert back_r - back_p == 8
+    back_r = next(y for y in range(1992, 2011) if rus.loc[y] > 100)
+    assert F["ls_jan1"][1] == 1990 and F["lr_start"][0] == 1992
+    said("\\cmprow{人均 GDP 回到改革前一年的水平}{1996 年（本书的计算）}{2006 年（本书的计算）}", back_p, back_r)
+    said("高通胀拖到 1995 年，从改革开始算，产出的回升也多用了八年（本书的对照）", 1995)
+    assert (back_r - F["lr_start"][0]) - (back_p - F["ls_jan1"][1]) == 8
     said("俄罗斯在第 3 季松了口", 3)
     # shock therapy and the dual track
     said("\\cmprow{代表}{Lipton 与萨克斯；世界银行 1996 年的报告}", F["wd_title"][0])
@@ -1300,8 +1427,8 @@ def compare_cells(F) -> None:
     say("{持币者与拿工资的人，实际货币与实际工资大降\\cite{lipton1990}}")
     falls_p = [y for y in range(1985, 2011) if pol.loc[y] < pol.loc[y - 1]]
     assert pol.loc[1990] < pol.loc[1989] and pol.loc[1991] < pol.loc[1990] and pol.loc[1992] > pol.loc[1991]
-    said("{波兰的人均 GDP 先降后升，1995 年回到 1989 年以上（本书的计算）}", back_p, 1989)
-    chn = mpd().loc["CHN", "gdppc_2011usd"]
+    said("{波兰的人均 GDP 先降后升，1996 年回到 1989 年以上（本书的计算）}", back_p, 1989)
+    chn = perhead("CHN")
     falls = [y for y in range(1985, 2011) if chn.loc[y] < chn.loc[y - 1]]
     assert falls == [1989, 1990, 1998], falls
     worst = max(-pct(chn.loc[y], chn.loc[y - 1]) for y in falls)
@@ -1321,11 +1448,17 @@ def figures_data() -> None:
     said("(a) 月通胀率（\\%），1989 年 1 月—1990 年 3 月，浅色是 1989 年，深色是 1990 年", 1989, 1, 1990, 3, 1989, 1990)
     said("据 Lipton 与萨克斯的表 4", F_["ls_t4_title"][0])
     assert len(T4) == 15
-    m = mpd()
-    for c in ("POL", "RUS", "CHN", "IND"):
+    m = pwt()
+    for c in ("POL", "CHN", "IND"):
         assert all((c, y) in m.index for y in range(1985, 2011))
-    said("转轨中的人均 GDP，1985—2010 年，以 1989 年为 100", 1985, 2010, 1989, 100)
-    said("据 Maddison 项目 2023 年版", 2023)
+    assert all(("RUS", y) in m.index for y in range(1990, 2011)) and ("RUS", 1989) not in m.index
+    said("转轨中的人均 GDP，1985—2010 年，以 1990 年为 100，俄罗斯从 1990 年开始", 1985, 2010, 1990, 100, 1990)
+    said("人均 GDP 是按 2017 年本国价格计的实际 GDP 除以人口，据 Penn World Table 10.01", 2017, 10.01)
+    sm = load_snapshot(PWT)[1]
+    assert "constant 2017 national prices" in sm["definitions"]["rgdpna"]
+    assert "row pwt_license of oil_facts" in sm["license"] and "row pwt_cite of oil_facts" in sm["license"]
+    has("pwt_license", "CC-BY-4.0")
+    has("pwt_cite", "The Next Generation of the Penn World Table")
     print(f"ok the data of the figures: {len(T4)} months of Table 4, {2010 - 1985 + 1} years of four economies")
 
 
@@ -1344,7 +1477,8 @@ def dual_panels() -> dict:
 
 
 def output_panels() -> dict:
-    return {c: index89(c).loc[1985:2010] for c in ("POL", "RUS", "CHN", "IND")}
+    """fig:tr_output: GDP per head, 1990 = 100, 1985-2010 (Russia from 1990)."""
+    return {c: index(c, 1990).loc[1985:2010] for c in ("POL", "RUS", "CHN", "IND")}
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1424,7 +1558,7 @@ ITEM_OF = {"ls90_59": "lipton1990", "ls90img_59": "lipton1990", "ls92_59": "lipt
 OWN = {"lipton1990", "lipton1992", "blanchard1997", "roland2002", "lau2000", "wdr1996", "india1991", "gwy1993tax",
        "gwy1993fx", "gnd59", "loc59", "wdi59", "mpd59src"}
 # the works of other chapters' blocks this chapter cites
-OTHERS = {"kornai1980", "loc43", "gnd43", "loc51", "loc57", "mpd2023", "wdi2026", "chk2008"}
+OTHERS = {"kornai1980", "loc43", "gnd43", "loc51", "loc57", "mpd2023", "wdi2026", "chk2008", "pwt1001"}
 # the documents whose pages a bibliography item lists
 PAGED = {"lipton1990": "ls90_59", "lipton1992": "ls92_59", "blanchard1997": "bk97_59", "wdr1996": "wdr96_59"}
 
@@ -1499,8 +1633,9 @@ def witnesses(F, Q):
     mm = load_snapshot(MPD)[1]
     assert "CC BY 4.0" in mm["license"] and "mpd59src" in mm["license"]
     text, items, allitems = block()
-    assert FETCH in text and MPD_FETCH in unescape(text)
-    for n in ("transition\\_facts", "transition\\_wdi", "maddison2023\\_transition"):
+    assert FETCH in text and MPD_FETCH in unescape(text) and PWT_FETCH in unescape(text)
+    assert "第 47 章 oil\\_facts 两行" in text
+    for n in ("transition\\_facts", "transition\\_wdi", "maddison2023\\_transition", "pwt1001\\_transition"):
         assert n in text, n
     assert f"共 {len(items)} 条" in text
     assert set(items) == OWN, sorted(set(items) ^ OWN)
@@ -1553,7 +1688,11 @@ def witnesses(F, Q):
             assert unescape(s)[:60] in unescape(items["mpd59src"]), c
     assert unescape(mm["sources_all"][0])[:60] in unescape(items["mpd59src"])
     # the other chapters' items say what this chapter uses
-    for item, words in (("mpd2023", ("第 59 章用波兰、俄罗斯、乌克兰、中国与印度 1984—2010 年的数", "mpd59src")),
+    pm = load_snapshot(PWT)[1]
+    (pdoc,) = pm["documents"].values()
+    assert unescape(pdoc["url"]) in unescape(allitems["pwt1001"]) and pdoc["sha256"] in allitems["pwt1001"]
+    for item, words in (("mpd2023", ("第 59 章的史料说明用其中俄罗斯与乌克兰的数与 Penn World Table 对照", "mpd59src")),
+                        ("pwt1001", ("第 59 章另用", "pwt1001\\_transition.csv", "pwt1001\\_transition59.py")),
                         ("wdi2026", ("第 59 章另用", "俄罗斯 1993—1999 年")),
                         ("loc51", ("第 59 章另用萨克斯的记录",)), ("loc43", ("第 59 章另用科尔奈与毛泽东的记录",)),
                         ("gnd43", ("第 59 章另用科尔奈的记录",)), ("kornai1980", ("第 59 章另用",)),
@@ -1570,7 +1709,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 59")
 
 
-MARKERS = {"本书的解读": 13, "本书的计算": 25, "本书的推导": 3, "本书的概括": 9, "本书的设定": 4, "本书的核对": 2,
+MARKERS = {"本书的解读": 13, "本书的计算": 26, "本书的推导": 4, "本书的概括": 11, "本书的设定": 5, "本书的核对": 4,
            "本书的对照": 3, "本书的换算": 1}
 
 

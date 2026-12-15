@@ -1,0 +1,124 @@
+countrycode,country,year,rgdpna,pop,i_outlier,i_xr
+POL,Poland,1984,410410.25,36.863948,Regular,Market-based
+POL,Poland,1985,425339.21875,37.13387,Regular,Market-based
+POL,Poland,1986,443311.34375,37.359522999999996,Regular,Market-based
+POL,Poland,1987,451990.71875,37.544331,Regular,Market-based
+POL,Poland,1988,470670.375,37.697356,Regular,Market-based
+POL,Poland,1989,471425.125,37.832566,Regular,Market-based
+POL,Poland,1990,416990.0,37.960193,Regular,Market-based
+POL,Poland,1991,387735.78125,38.082948,Regular,Market-based
+POL,Poland,1992,397487.21875,38.197587,Regular,Market-based
+POL,Poland,1993,412346.53125,38.30135,Regular,Market-based
+POL,Poland,1994,434171.21875,38.389466999999996,Regular,Market-based
+POL,Poland,1995,464354.15625,38.458638,Regular,Market-based
+POL,Poland,1996,492751.21875,38.509665999999996,Regular,Market-based
+POL,Poland,1997,524529.0625,38.544841,Regular,Market-based
+POL,Poland,1998,548869.9375,38.564195,Regular,Market-based
+POL,Poland,1999,574419.5,38.567854,Regular,Market-based
+POL,Poland,2000,600618.3125,38.556692999999996,Regular,Market-based
+POL,Poland,2001,608177.5625,38.529582,Regular,Market-based
+POL,Poland,2002,620558.875,38.488647,Regular,Market-based
+POL,Poland,2003,642269.0625,38.441824,Regular,Market-based
+POL,Poland,2004,674272.25,38.399558,Regular,Market-based
+POL,Poland,2005,697917.9375,38.368949,Regular,Market-based
+POL,Poland,2006,740708.1875,38.35445,Regular,Market-based
+POL,Poland,2007,793013.6875,38.353338,Regular,Market-based
+POL,Poland,2008,826319.9375,38.356786,Regular,Market-based
+POL,Poland,2009,849722.875,38.351915999999996,Regular,Market-based
+POL,Poland,2010,881506.9375,38.329781,Regular,Market-based
+RUS,Russian Federation,1990,3265563.25,147.53156099999998,Regular,Estimated
+RUS,Russian Federation,1991,3102289.5,147.99559299999999,Regular,Estimated
+RUS,Russian Federation,1992,2652452.0,148.26858099999998,Regular,Estimated
+RUS,Russian Federation,1993,2421689.0,148.37358,Regular,Estimated
+RUS,Russian Federation,1994,2114134.25,148.34944099999998,Regular,Estimated
+RUS,Russian Federation,1995,2027454.875,148.227466,Regular,Estimated
+RUS,Russian Federation,1996,1954309.0,148.020847,Regular,Market-based
+RUS,Russian Federation,1997,1981300.75,147.730019,Regular,Market-based
+RUS,Russian Federation,1998,1875403.0,147.360604,Regular,Market-based
+RUS,Russian Federation,1999,1994511.75,146.91591499999998,Regular,Market-based
+RUS,Russian Federation,2000,2194873.5,146.404903,Regular,Market-based
+RUS,Russian Federation,2001,2306617.25,145.83072099999998,Regular,Market-based
+RUS,Russian Federation,2002,2416038.0,145.2157,Regular,Market-based
+RUS,Russian Federation,2003,2592309.0,144.610882,Regular,Market-based
+RUS,Russian Federation,2004,2778331.5,144.08064299999998,Regular,Market-based
+RUS,Russian Federation,2005,2955483.25,143.672116,Regular,Market-based
+RUS,Russian Federation,2006,3196456.25,143.403256,Regular,Market-based
+RUS,Russian Federation,2007,3469276.75,143.266212,Regular,Market-based
+RUS,Russian Federation,2008,3651342.75,143.248764,Regular,Market-based
+RUS,Russian Federation,2009,3365775.25,143.326913,Regular,Market-based
+RUS,Russian Federation,2010,3517360.5,143.479274,Regular,Market-based
+UKR,Ukraine,1990,905352.3125,51.463105,Regular,Estimated
+UKR,Ukraine,1991,826598.75,51.461273,Regular,Estimated
+UKR,Ukraine,1992,744382.6875,51.415965,Regular,Estimated
+UKR,Ukraine,1993,638517.1875,51.31601,Regular,Estimated
+UKR,Ukraine,1994,492079.40625,51.147773,Regular,Estimated
+UKR,Ukraine,1995,432288.84375,50.903785,Regular,Estimated
+UKR,Ukraine,1996,388871.40625,50.580475,Regular,Market-based
+UKR,Ukraine,1997,377250.90625,50.187276,Regular,Market-based
+UKR,Ukraine,1998,369917.25,49.746522999999996,Regular,Market-based
+UKR,Ukraine,1999,369322.28125,49.288734,Regular,Market-based
+UKR,Ukraine,2000,391078.09375,48.838065,Regular,Market-based
+UKR,Ukraine,2001,427187.34375,48.401655999999996,Regular,Market-based
+UKR,Ukraine,2002,449612.65625,47.980039,Regular,Market-based
+UKR,Ukraine,2003,492752.0625,47.582460999999995,Regular,Market-based
+UKR,Ukraine,2004,550873.875,47.217493,Regular,Market-based
+UKR,Ukraine,2005,567792.4375,46.890772,Regular,Market-based
+UKR,Ukraine,2006,610782.4375,46.607395,Regular,Market-based
+UKR,Ukraine,2007,660963.3125,46.366353,Regular,Market-based
+UKR,Ukraine,2008,675792.0625,46.158711,Regular,Market-based
+UKR,Ukraine,2009,573501.0,45.970940999999996,Regular,Market-based
+UKR,Ukraine,2010,575061.5625,45.792089999999995,Regular,Market-based
+CHN,China,1984,2414971.0,1058.1719759999999,Regular,Market-based
+CHN,China,1985,2602347.25,1075.589361,Regular,Market-based
+CHN,China,1986,2780601.0,1095.014109,Regular,Market-based
+CHN,China,1987,3008488.0,1116.095476,Regular,Market-based
+CHN,China,1988,3142030.0,1137.724227,Regular,Market-based
+CHN,China,1989,3153668.75,1158.357397,Regular,Market-based
+CHN,China,1990,3165272.0,1176.883674,Regular,Market-based
+CHN,China,1991,3300483.75,1192.897284,Regular,Market-based
+CHN,China,1992,3556377.75,1206.7112439999999,Regular,Market-based
+CHN,China,1993,3920962.75,1218.817055,Regular,Market-based
+CHN,China,1994,4256331.0,1230.020031,Regular,Market-based
+CHN,China,1995,4657186.5,1240.920535,Regular,Market-based
+CHN,China,1996,4990733.0,1251.636186,Regular,Market-based
+CHN,China,1997,5274995.0,1261.9960119999998,Regular,Market-based
+CHN,China,1998,5305999.5,1271.98235,Regular,Market-based
+CHN,China,1999,5573186.0,1281.5148319999998,Regular,Market-based
+CHN,China,2000,5962253.0,1290.550765,Regular,Market-based
+CHN,China,2001,6370915.0,1299.129752,Regular,Market-based
+CHN,China,2002,6969823.0,1307.352257,Regular,Market-based
+CHN,China,2003,7496914.0,1315.303521,Regular,Market-based
+CHN,China,2004,8225812.5,1323.084641,Regular,Market-based
+CHN,China,2005,9019761.0,1330.77638,Regular,Market-based
+CHN,China,2006,9982318.0,1338.408647,Regular,Market-based
+CHN,China,2007,10976751.0,1345.993888,Regular,Market-based
+CHN,China,2008,11616248.0,1353.5694839999999,Regular,Market-based
+CHN,China,2009,12577917.0,1361.1694189999998,Regular,Market-based
+CHN,China,2010,13947309.0,1368.8106149999999,Regular,Market-based
+IND,India,1984,1125042.0,766.83341,Regular,Market-based
+IND,India,1985,1184155.0,784.360008,Regular,Market-based
+IND,India,1986,1240717.0,801.975244,Regular,Market-based
+IND,India,1987,1289915.75,819.682102,Regular,Market-based
+IND,India,1988,1414106.125,837.46893,Regular,Market-based
+IND,India,1989,1498207.75,855.3346779999999,Regular,Market-based
+IND,India,1990,1581110.375,873.277798,Regular,Market-based
+IND,India,1991,1597820.125,891.273209,Regular,Market-based
+IND,India,1992,1685419.0,909.307016,Regular,Market-based
+IND,India,1993,1765489.375,927.40386,Regular,Market-based
+IND,India,1994,1883052.0,945.601831,Regular,Market-based
+IND,India,1995,2025683.75,963.9225879999999,Regular,Market-based
+IND,India,1996,2178613.0,982.365243,Regular,Market-based
+IND,India,1997,2266842.75,1000.9000299999999,Regular,Market-based
+IND,India,1998,2407034.0,1019.483581,Regular,Market-based
+IND,India,1999,2619954.25,1038.058156,Regular,Market-based
+IND,India,2000,2720586.5,1056.575549,Regular,Market-based
+IND,India,2001,2851826.75,1075.000085,Regular,Market-based
+IND,India,2002,2960309.5,1093.3171889999999,Regular,Market-based
+IND,India,2003,3193001.25,1111.523144,Regular,Market-based
+IND,India,2004,3445980.75,1129.623456,Regular,Market-based
+IND,India,2005,3719020.5,1147.609927,Regular,Market-based
+IND,India,2006,4018801.0,1165.486291,Regular,Market-based
+IND,India,2007,4326674.0,1183.209472,Regular,Market-based
+IND,India,2008,4460225.5,1200.6697649999999,Regular,Market-based
+IND,India,2009,4810883.0,1217.726215,Regular,Market-based
+IND,India,2010,5219692.0,1234.28117,Regular,Market-based

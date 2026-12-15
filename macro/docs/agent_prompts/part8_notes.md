@@ -189,7 +189,8 @@ Written by the editor; research record `docs/agent_prompts/ch59_research.md`. Th
 1992) for Poland and Russia, the World Development Report 1996 and Roland (2002) for China's dual track, the title page
 and abstract of Lau, Qian and Roland (2000) for the reform without losers (the model is the book's own example),
 Blanchard and Kremer (1997) for disorganization, and India's budget speech of July 1991 as the case. Data: Lipton and
-Sachs's Table 4 (monthly, from the scan), the Maddison Project Database (Chapter 21's workbook), the World Bank's
+Sachs's Table 4 (monthly, from the scan), Penn World Table 10.01 (rgdpna/pop, the workbook of Chapters 40, 42 and 47;
+the Maddison Project Database only as a comparison in the 史料说明), the World Bank's
 official exchange rates of China and India, Chapter 1's consumer prices for Russia. Hands Chapter 60 its question
 (“欧洲为什么在 1992 年的汇率危机之后，反而走向了单一货币？”) through central Europe's wish to anchor itself on the West.
 
@@ -204,5 +205,11 @@ Notes for the later chapters:
   exchange rate (PA.NUS.FCRF) came back in one page for two countries. Ask for few countries at a time.
 - The Maddison workbook names no source by country for Poland, Russia, Ukraine or India after 1984, only its general
   line for 2008–2022; the former USSR (SUN) is not used.
+- For the former Soviet republics use Penn World Table (it starts in 1990), not the Maddison Project Database 2023:
+  the reviewer found Maddison's Russia far off the national accounts (back to its 1989 level by 2003 and 1.7 times it
+  in 2010, against PWT's 1990 level regained only in 2006 and 1.11 times it in 2010; Ukraine 95% of 1989 against PWT's
+  71% of 1990). Chapter 59 switched in the editor's round and gives the difference in its 史料说明.
+- Before writing a number from a sample, compare it with the sources' own statements (Roland's and the World Bank's
+  falls): a database that disagrees with all of them by a third is the first thing to doubt.
 - The two State Council decisions of December 1993 are on Chinese Wikisource (raw wikitext by revision id); the
   Shenzhen government's copy failed with a TLS error.
