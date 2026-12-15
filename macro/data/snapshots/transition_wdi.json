@@ -1,0 +1,26 @@
+{
+  "title": "World Development Indicators: the official exchange rates of China and India, 1985-2000",
+  "source": "World Bank, World Development Indicators (source 2 of the API v2, lastupdated 2026-11-11)",
+  "url": "https://api.worldbank.org/v2/",
+  "series": "indicator, countrycode, country, year, value: the observations of the API that are not empty. The indicator, in the API's words: PA.NUS.FCRF ('Official exchange rate (LCU per US$, period average)'): yuan per dollar for China, rupees per dollar for India.",
+  "retrieved": "2026-12-15",
+  "license": "CC BY 4.0: the metadata of PA.NUS.FCRF give 'License_Type CC BY-4.0 License_URL https://datacatalog.worldbank.org/public-licenses#cc-by' (row wdi_license of ratex_facts). The book credits the World Bank's World Development Indicators in the text and the bibliography (wdi59) and says that the depreciations are its own calculation.",
+  "used_in": [
+    59
+  ],
+  "fetch": "data/fetch/transition59.py",
+  "citation": "World Bank, World Development Indicators, API v2, lastupdated 2026-11-11 (bibitem wdi59 of Chapter 59)",
+  "notes": "The API returns the series of both countries for the whole period in one page (per_page=1000; data/fetch/transition59.py checks 'pages' = 1). A value is stored as the API gives it (repr of the float). The rate is a yearly average: China's unification of its two exchange rates on 1 January 1994 shows as the step from 1993 to 1994.",
+  "definitions": {
+    "PA.NUS.FCRF": "Official exchange rate (LCU per US$, period average)"
+  },
+  "documents": {
+    "wdifx_59": {
+      "url": "https://api.worldbank.org/v2/country/CHN;IND/indicator/PA.NUS.FCRF?format=json&per_page=1000&date=1985:2000",
+      "format": "json",
+      "sha256": "4f7b3d6351aa686886251a53f36cb7fa76d0e0d0c7bfe831e0c27aad82517543",
+      "version": "World Bank, World Development Indicators API (v2, source 2, lastupdated 2026-11-11), PA.NUS.FCRF, CHN and IND 1985-2000",
+      "retrieved": "2026-12-15"
+    }
+  }
+}

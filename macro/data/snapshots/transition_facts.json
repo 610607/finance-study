@@ -1,0 +1,128 @@
+{
+  "title": "The transition from plan to market: quotations of Lipton and Sachs (1990, 1992), Blanchard and Kremer (1997), Roland (2002), Lau, Qian and Roland (2000), the World Bank's World Development Report 1996, India's budget speech of 1991, the State Council's two decisions of December 1993 and name authority records",
+  "source": "brookings.edu (Lipton and Sachs); dash.harvard.edu (Blanchard and Kremer); eml.berkeley.edu (Roland; Lau, Qian and Roland); api.crossref.org; documents1.worldbank.org (World Development Report 1996); indiabudget.gov.in (the budget speech); zh.wikisource.org (the State Council's decisions); id.loc.gov; lobid.org",
+  "url": "https://documents1.worldbank.org/curated/en/917191468155732199/pdf/158920REPLACEMENT0WDR01996.pdf",
+  "series": "id, dynasty (the country: 波兰, 俄罗斯, 中国, 印度, 德国, 匈牙利, 越南, or 国际 for general findings), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch59.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'wikitext', 'Crossref record' or 'authority record'), quote (verbatim from the text layer, the page image or the record), note (where the row stands in its document)",
+  "retrieved": "2026-12-15",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced as an image (the chapter's figures are drawn from the monthly figures of Lipton and Sachs's Table 4, from the Maddison Project Database and from the book's own calculations). The Brookings Papers on Economic Activity (Brookings Institution): short phrases in Chinese translation, the pages cited. Blanchard and Kremer (1997): the copy in Harvard University's DASH repository, made available under its terms for Other Posted Material, quoted in short phrases. Roland (2002) and the title page of Lau, Qian and Roland (2000): the author's versions on Roland's page at Berkeley, quoted in short phrases. World Development Report 1996: 'All rights reserved' (row wd_rights96, Oxford University Press for the World Bank): short phrases in translation, the pages cited. India's budget speech and the State Council's decisions are government documents, quoted in short phrases. No row quotes an e-mail address or an author or contact line: the acknowledgement footnote of Blanchard and Kremer, the author note of Roland's version and the acknowledgement footnote of Lau, Qian and Roland are left out. Crossref's record and the authority records of the Library of Congress (rows loc_*) and of the Deutsche Nationalbibliothek (rows gnd_*) are bibliographic metadata.",
+  "used_in": [
+    59
+  ],
+  "fetch": "data/fetch/transition59.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 59 (references_zh.tex): lipton1990, lipton1992, blanchard1997, roland2002, lau2000 (with Crossref's record), wdr1996, india1991, gwy1993tax, gwy1993fx, loc59, gnd59.",
+  "notes": "Every quotation of a source that is not 'image' is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, all strings of a JSON record, the wikitext as served; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), so the misreadings of the text layers stay in the quotations, and each PDF quotation was found on the one PDF page its juan column gives. The two papers of the Brookings Papers on Economic Activity (keys ls90_59 and ls92_59) are scans whose text layer runs words together; they are treated as read from page images (format 'image'): each quotation is typed with its spacing from the page and was found by the builder in the text layer of the PDF page its juan column gives once spaces and hyphens are removed; the column headings of Table 4 (row ls_t4_heads, key ls90img_59) were read on the image of PDF p. 36 and each row ls_t4_<month> is the run of figures of one line of the table. Readings of the numbers (checks/check_ch59.py, READINGS): the figures the rules name, or every figure of the quotation for the rows the script lists in ALL, English cardinals ('two', 'three') as numbers. Not obtained or not used: the full text of Lau, Qian and Roland (2000) (the chapter uses its title page and abstract, and Roland's own summary in Roland 2002), Naughton (1995) and Kornai's The Road to a Free Economy; the Shenzhen government's copy of the State Council's decisions (the connection failed); the World Bank's consumer prices for Poland, China and India (its API timed out; Russia's come from the snapshot of Chapter 1). Lipton and Sachs give Russia's consumer price rise of January 1992 as 250 per cent in one place (lr_250) and 245 per cent in another (lr_245); the chapter gives both and says so.",
+  "sources": {
+    "ls90_59": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1990/01/1990a_bpea_lipton_sachs_fischer_kornai.pdf",
+      "format": "image",
+      "sha256": "2046435297332ead385f04add0dfd9bef3be40621d7052d4193746283369f4ad",
+      "version": "David Lipton and Jeffrey Sachs, 'Creating a Market Economy in Eastern Europe: The Case of Poland', Brookings Papers on Economic Activity 1990(1), pp. 75-147, with the comments of Stanley Fischer and Janos Kornai and the general discussion (printed page = PDF page + 74), text layer that runs words together, so its quotations are treated as read from a scan without a text layer (format image): each is typed with its spacing and was found by the builder in the text layer of its page once spaces and hyphens are removed",
+      "retrieved": "2026-12-15"
+    },
+    "ls90img_59": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1990/01/1990a_bpea_lipton_sachs_fischer_kornai.pdf",
+      "format": "image",
+      "sha256": "2046435297332ead385f04add0dfd9bef3be40621d7052d4193746283369f4ad",
+      "version": "The same PDF: the column headings of Table 4 (p. 110) read on the image of PDF p. 36 rendered with pdftoppm at 110 dpi, where the text layer scatters them over the lines",
+      "retrieved": "2026-12-15"
+    },
+    "ls92_59": {
+      "url": "https://www.brookings.edu/wp-content/uploads/1992/06/1992b_bpea_lipton_sachs_mau_phelps.pdf",
+      "format": "image",
+      "sha256": "4cedf5034856734808fdc9d6ddb68846b972eb39dd5175a443cfb78028153620",
+      "version": "David Lipton and Jeffrey D. Sachs, 'Prospects for Russia's Economic Reforms', Brookings Papers on Economic Activity 1992(2), pp. 213-283, with the comments of Vladimir Mau and Edmund S. Phelps and the general discussion (printed page = PDF page + 212), text layer that runs words together, so its quotations are treated as read from a scan without a text layer (format image): each is typed with its spacing and was found by the builder in the text layer of its page once spaces and hyphens are removed",
+      "retrieved": "2026-12-15"
+    },
+    "bk97_59": {
+      "url": "https://dash.harvard.edu/bitstream/handle/1/3659691/Kremer_Disorganization.pdf?sequence=2",
+      "format": "pdf",
+      "sha256": "d711092ced3c7d26230bc6664dc47d5d855c05b997b44a0217c990b4a8538258",
+      "version": "Olivier Blanchard and Michael Kremer, 'Disorganization', The Quarterly Journal of Economics 112(4), November 1997, pp. 1091-1126: the copy in Harvard University's DASH repository, made available under its terms for Other Posted Material (PDF p. 1 is DASH's cover sheet; printed page = PDF page + 1089). The text layer prints '2' for the minus sign, ',' for '<' and '.' for '>', and an exponent on the line ((1/2)n for (1/2)^n); the quotations keep these readings",
+      "retrieved": "2026-12-15"
+    },
+    "rol02_59": {
+      "url": "https://eml.berkeley.edu/~groland/pubs/polectrans_jpe.pdf",
+      "format": "pdf",
+      "sha256": "38c87a9a0e42d8ace47b4da058f45a0159f7345100796b1cb73de19a481db353",
+      "version": "Gérard Roland, 'The Political Economy of Transition', the author's version on his page at the University of California, Berkeley, of the article in the Journal of Economic Perspectives 16(1), Winter 2002, pp. 29-50 (34 PDF pages, cited by PDF page)",
+      "retrieved": "2026-12-15"
+    },
+    "lqr_59": {
+      "url": "https://eml.berkeley.edu/~groland/pubs/reform.pdf",
+      "format": "pdf",
+      "sha256": "66d72fcafc0357600df27d8027fa5be5617a9bf179fa90a84891f74314f13199",
+      "version": "Lawrence J. Lau, Yingyi Qian and Gérard Roland, 'Reform without Losers: An Interpretation of China's Dual-Track Approach to Transition': the title page and abstract on Roland's page (2 PDF pages; the acknowledgement footnote is not quoted)",
+      "retrieved": "2026-12-15"
+    },
+    "crlqr_59": {
+      "url": "https://api.crossref.org/works/10.1086/262113",
+      "format": "json",
+      "sha256": "eccd0687512b7f853763191113a7864d4701ee039510a550f24ad124516caac7",
+      "version": "Crossref's record of DOI 10.1086/262113 (Lau, Qian and Roland, Journal of Political Economy 108(1), 2000, pp. 120-143)",
+      "retrieved": "2026-12-15"
+    },
+    "wdr96_59": {
+      "url": "https://documents1.worldbank.org/curated/en/917191468155732199/pdf/158920REPLACEMENT0WDR01996.pdf",
+      "format": "pdf",
+      "sha256": "565745d6e1ee81b8ae4436792fe2b244ff4a97eeebebecfdcb326a2bd4b81225",
+      "version": "The World Bank, World Development Report 1996: From Plan to Market (Oxford University Press, 1996), the PDF of the World Bank's Documents & Reports (260 pages; printed page = PDF page - 12 from PDF p. 13). The text layer drops the em dashes and reads some CEE as 'GEE'; the quotations keep these readings",
+      "retrieved": "2026-12-15"
+    },
+    "bs91_59": {
+      "url": "https://www.indiabudget.gov.in/doc/bspeech/bs199192.pdf",
+      "format": "pdf",
+      "sha256": "9e20921dd7ec11367be7c7e584e3e7f9971a7de0db206363ad1d936c8b028791",
+      "version": "Government of India, Ministry of Finance, Budget 1991-92, Speech of Shri Manmohan Singh, Minister of Finance, 24 July 1991, Part A (31 PDF pages; printed page = PDF page)",
+      "retrieved": "2026-12-15"
+    },
+    "tax85_59": {
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2083976&action=raw",
+      "format": "txt",
+      "sha256": "2c0daf3653263ea0224b223f345f45baac6cd692ba9d676263f88e8019440a53",
+      "version": "国务院关于实行分税制财政管理体制的决定（国发〔1993〕85号，1993 年 12 月 15 日）: the wikitext of revision 2083976 of the Chinese Wikisource page, transcribed from the State Council's Gazette, 1993, no. 30",
+      "retrieved": "2026-12-15"
+    },
+    "fx89_59": {
+      "url": "https://zh.wikisource.org/w/index.php?oldid=2105930&action=raw",
+      "format": "txt",
+      "sha256": "d282dffcd1cdc2fe2474ada00e9efb87913bc454beb9f4e1974719391614234a",
+      "version": "国务院关于进一步改革外汇管理体制的通知（国发〔1993〕89号，1993 年 12 月 25 日）: the wikitext of revision 2105930 of the Chinese Wikisource page (marked as 50 per cent proofread)",
+      "retrieved": "2026-12-15"
+    },
+    "gnd_singh59": {
+      "url": "https://lobid.org/gnd/119241374.json",
+      "format": "json",
+      "sha256": "742346cfafdc0e209952c1514c1e1b6eab300c5d1f1c0a5505cdf7be10fedc81",
+      "version": "Gemeinsame Normdatei, record 119241374 (lobid.org JSON; its picture is not used)",
+      "retrieved": "2026-12-15"
+    },
+    "loc_balcerowicz59": {
+      "url": "https://id.loc.gov/authorities/names/n87112341.madsrdf.json",
+      "format": "json",
+      "sha256": "1e881b788f679dc84f709934813c500dd934218543f4cf89fd549616bfe56e93",
+      "version": "Library of Congress Name Authority File, record n87112341 (MADS/RDF JSON)",
+      "retrieved": "2026-12-15"
+    },
+    "loc_gaidar59": {
+      "url": "https://id.loc.gov/authorities/names/n81017742.madsrdf.json",
+      "format": "json",
+      "sha256": "afe20c8de5044b1123cdde84069959b27aa969d4622706c66ed49e8f9d0c7132",
+      "version": "Library of Congress Name Authority File, record n81017742 (MADS/RDF JSON)",
+      "retrieved": "2026-12-15"
+    },
+    "loc_singh59": {
+      "url": "https://id.loc.gov/authorities/names/n89294611.madsrdf.json",
+      "format": "json",
+      "sha256": "53070b3edb5c8543ed9141174265660187306d1b9edc0574341b3029d9d31047",
+      "version": "Library of Congress Name Authority File, record n89294611 (MADS/RDF JSON)",
+      "retrieved": "2026-12-15"
+    },
+    "loc_deng59": {
+      "url": "https://id.loc.gov/authorities/names/n81021998.madsrdf.json",
+      "format": "json",
+      "sha256": "9bb13866f6d64af643adf7e55dded295f30e2900a3390b3ddcae9ea096137999",
+      "version": "Library of Congress Name Authority File, record n81021998 (MADS/RDF JSON)",
+      "retrieved": "2026-12-15"
+    }
+  }
+}
