@@ -1,0 +1,42 @@
+{
+ "title": "United Kingdom: the unemployment rate, the number of unemployed and the number of vacancies, 2001Q2-2025Q4 and every three-month period from February-April 2001 to October-December 2025 (Chapter 57: the Beveridge curve)",
+ "source": "Office for National Statistics, Labour market statistics time series (dataset LMS): MGSX (Labour Force Survey), MGSC (Labour Force Survey) and AP2Y (Vacancy Survey), the release of 17 November 2026",
+ "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
+ "series": "period: a quarter (2001Q2) or a three-month period named by its middle month (2001-05 is April to June 2001), as the ONS names it; kind: quarter or month; rate: MGSX, unemployment rate, aged 16 and over, seasonally adjusted, percent; unemployed: MGSC, unemployed, aged 16 and over, seasonally adjusted, thousands; vacancies: AP2Y, UK vacancies, total, thousands (the ONS's rolling three-month average)",
+ "retrieved": "2026-12-15",
+ "license": "The ONS's terms and conditions: 'Most content on this website is subject to Crown copyright protection and is published under the Open Government Licence (OGL)' (row ons_ogl of labor_facts). The snapshot keeps three columns of the three files for the book's calculations and figure; the book credits the ONS.",
+ "used_in": [
+  57
+ ],
+ "fetch": "data/fetch/labor57.py",
+ "citation": "onsdata",
+ "titles": {
+  "MGSX": "Unemployment rate (aged 16 and over, seasonally adjusted): %",
+  "MGSC": "LFS: Unemployed: UK: All: Aged 16+: 000s: SA: Annual = 4 quarter average",
+  "AP2Y": "UK Vacancies (thousands) - Total"
+ },
+ "notes": "Each file has a header (title, CDID, release date 17-11-2026, next release), annual rows, quarterly rows ('2001 Q2') and rows of three-month periods named by their middle month ('2022 FEB' is January to March 2022). data/fetch/labor57.py checks the titles and the release date and that each quarter's value equals the value of the period named by its middle month, so a quarter is that three-month period. The vacancy series begins in April-June 2001 (2001 MAY), so the snapshot begins there. The series are revised with each monthly release: a later release changes the hashes, and data/fetch/labor57.py reports it and compares the rebuilt CSV.",
+ "documents": {
+  "onsmgsx_57": {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
+   "format": "txt",
+   "sha256": "d058f9cc72b74205ecce678e8e4fda0db6dfbcc7dcffba86681e672a8c71332a",
+   "version": "Office for National Statistics, series MGSX (unemployment rate, aged 16 and over, seasonally adjusted), the CSV file of the release of 17 November 2026 (dataset LMS); the same copy as row onsdata_release of labor_facts",
+   "retrieved": "2026-12-15"
+  },
+  "onsmgsc_57": {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsc/lms",
+   "format": "txt",
+   "sha256": "2d1417ac9a45cea5ef622ded4c16656e2c730579c1227e212b30b7d8cd53349d",
+   "version": "Office for National Statistics, series MGSC (unemployed, aged 16 and over, seasonally adjusted, thousands), the CSV file of the release of 17 November 2026 (dataset LMS)",
+   "retrieved": "2026-12-15"
+  },
+  "onsap2y_57": {
+   "url": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms",
+   "format": "txt",
+   "sha256": "2b1b2a26951783eb8a9dd21dfbf0e8a4bafce78014ece4e9dc9b2d1d8d02e474",
+   "version": "Office for National Statistics, series AP2Y (UK vacancies, thousands, the Vacancy Survey), the CSV file of the release of 17 November 2026 (dataset LMS)",
+   "retrieved": "2026-12-15"
+  }
+ }
+}

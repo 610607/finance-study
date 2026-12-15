@@ -6,7 +6,8 @@
   "retrieved": "2026-12-14",
   "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced (the chapter's figures are drawn from the BEA's national accounts, Fernald's TFP series and the book's own calculations). Romer (The University of Chicago Press), Aghion and Howitt (The Econometric Society; Harvard's DASH makes its copy available under the terms for Other Posted Material), Jones (The University of Chicago Press; the Quarterly Journal of Economics; the editors of the Scandinavian Journal of Economics) and Bloom et al. (American Economic Association): short phrases in Chinese translation with the pages cited, equations copied in full with their numbers, and their numbers cited as facts; nothing is reprinted. The scientific backgrounds, press releases and lecture slides are published by the Nobel Prize organisation and The Royal Swedish Academy of Sciences on nobelprize.org; short quotations with attribution (the site's terms are recorded in row nbc_quote of credibility_facts). The JSTOR covers of Jones's papers and the first page of Bloom et al. print e-mail addresses; no row quotes them. The Crossref and Library of Congress records (rows cr_*, loc_*) are bibliographic metadata.",
   "used_in": [
-    56
+    56,
+    57
   ],
   "fetch": "data/fetch/endogenous56.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 56 (references_zh.tex): promer1990, romer1986, lucas1988, ah1992, jones1995, jones1995q, jones2019, bloom2020, nobel2018adv, nobel2025adv, nobel2018, nobel2025, aghion2025, scipy, loc56; a Crossref record is cited with the work it describes.",

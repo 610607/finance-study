@@ -1,0 +1,23 @@
+{
+ "title": "The unemployment rate (Eurostat's definition) of the United States, the United Kingdom, France, Germany, Spain, Italy, Sweden and Japan, 1960-2025 (Chapter 57: hysteresis)",
+ "source": "European Commission, Directorate General for Economic and Financial Affairs, AMECO (the annual macro-economic database), the archive of all series ameco0.zip",
+ "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+ "series": "year; one column per country (USA, GBR, FRA, DEU, ESP, ITA, SWE, JPN): <country>.1.0.0.0.ZUTN, 'Unemployment rate: total :- Member States: definition EUROSTAT', (Percentage of active population) (AMECO1.TXT), repr of the float; 'NA' left empty",
+ "retrieved": "2026-12-15",
+ "license": "The European Commission's legal notice: 'content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence' (row am_license of budget_facts); the book credits AMECO and says which numbers are its own calculation (the AR(1) coefficients and the unit-root tests, the averages of periods).",
+ "used_in": [
+  57
+ ],
+ "fetch": "data/fetch/labor57.py",
+ "citation": "European Commission, AMECO (bibitem ameco50 of Chapter 50, which Chapter 57 also uses)",
+ "notes": "The archive is the copy that Chapter 50 read (key ameco_50 of budget_italy_1969_1998, its files dated 24 November 2026); data/fetch/labor57.py reads AMECO1.TXT from it (Latin-1, semicolon-separated, one row per series with a column per year from 1960) and checks the title and the unit of each row. Germany's values for 1960-1990 are West Germany's (D_W.1.0.0.0.ZUTN of the same file) multiplied by the ratio of the two in 1991, to three decimals; data/fetch/labor57.py checks this, and the book says so. The United Kingdom's row begins in 1971 ('NA' before). AMECO is revised with each forecast of the Commission: a later archive changes the hash, and data/fetch/labor57.py reports it and compares the rebuilt CSV.",
+ "documents": {
+  "ameco_50": {
+   "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+   "format": "zip",
+   "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+   "version": "AMECO, the archive of all series (ameco0.zip, 7,358,991 bytes; its files dated 24 November 2026)",
+   "retrieved": "2026-12-13"
+  }
+ }
+}
