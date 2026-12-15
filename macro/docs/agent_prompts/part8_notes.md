@@ -267,3 +267,24 @@ Notes for the later chapters:
   won's float), give both in the 史料说明; the narrative follows one of them, cited.
 - A document is never the subject of a sentence: “大事记说” was caught by the check (“国际清算银行在大事记里记下的，是…”).
 
+## 第 62 章 `ch:moderation` 全球失衡与大缓和 (`zh/ch62_moderation.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch62_research.md`. The Great Moderation follows Bernanke
+(2004), Blanchard and Simon (2001), Kahn, McConnell and Perez-Quiros (2002), Ahmed, Levin and Wilson (2002) and Stock and
+Watson (2003), with the BEA's data; the saving glut Bernanke (2005), Greenspan's conundrum (2005) and Obstfeld and Rogoff
+(2009); the bubble Greenspan (1996, 2002), Bernanke and Gertler (1999), Borio and Lowe (2002) and Shiller's data; the
+debates Borio and Disyatat (2011), Rajan (2005) and Kohn (2005). China and Germany 2000–2007 is the case. Hands Chapter
+63 its question, Chapter 64 the end of the moderation, Chapter 65 lean against clean, Chapter 69 the euro area's
+imbalances.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 63 (the question), Ch 64, Ch 65, Ch 69.
+
+Notes for the later chapters:
+- Sums in the text (the five surplus economies; Saudi Arabia and Russia) are computed from the unrounded data, not
+  from rounded parts: the check caught two drafts that added rounded figures.
+- The World Bank's current accounts of Japan start in 1996 and of Russia in 1994 (API v2, 2026-11): a sum over them
+  starts in 1996, and the caption says so.
+- Shiller's workbooks carry no terms of use: keep only the columns and years used, cite him, draw the book's own charts.
+- When a source dates a document wrongly (Greenspan's testimony of 16 February 2005, whose page title prints 2004), say
+  so in the 史料说明 and cite the date the page gives in its head.
+

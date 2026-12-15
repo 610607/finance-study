@@ -1074,6 +1074,7 @@
 - **案例**：中国与德国的经常账户顺差
 - **对照框候选**：好政策 vs 好运气
 - **前置**：第 55 章（新共识：三方程模型、泰勒规则与通胀目标制）
+- **已写成（2026-12）**：以 2004 年 2 月 20 日伯南克在东部经济学会的讲话《大缓和》开场（季度产出增长的标准差降了一半，通胀的波动降了约三分之二；按经济分析局现在的数据，1960—1983 年 4.3 个百分点、1984—2007 年 2.0 个百分点），接伯南克 2005 年的 6,350 亿美元逆差与世界银行 2006 年五个顺差经济体的 7,706 亿美元，引出问题。七节：当时的世界（Clarida、Galí 与 Gertler 的通胀系数，Blanchard 与 Simon 的两次长扩张，七国集团，发展中国家从逆差到顺差，中国的储备）；波动小了多少（20 个季度的滚动标准差 `fig:mod_vol`(a)，三家的量法与断点，通胀的下降）；三种解释（伯南克与 Ahmed 等人的三分法，Kahn 等人的存货说，泰勒曲线 `eq:mod-taylor` 与例题 `ex:mod-taylor`，`fig:mod_vol`(b)；自回归反事实 `eq:mod-ar` 与 `ex:mod-ar`：下降几乎全来自冲击变小；Stock 与 Watson 的政策模拟，伯南克的回应；对照框好政策与好运气）；储蓄过剩（伯南克 2005 的问题与三个来源，两地的资本市场模型 `eq:mod-glut` 与 `ex:mod-glut`，格林斯潘 2005 年的谜与 H.15 的利率 `fig:mod_imb`(b)，Obstfeld 与 Rogoff 论顺差国，Dooley 等人的布雷顿森林再现说，石油出口国；案例框中国与德国 2000—2007 `fig:mod_imb`(a)）；泡沫与央行（格林斯潘 1996 年的非理性繁荣，Shiller 的经周期调整市盈率 `fig:mod_bubble`(a) 与第 58 章的估值式，伯南克与 Gertler 1999 对 Borio 与 Lowe 2002 的信贷缺口，对照框不另盯资产价格与逆风而行，格林斯潘 2002 年的回顾，2001 年的浅衰退）；被忽视的风险（房价 `fig:mod_bubble`(b)，Stock 与 Watson、Ahmed 等人的保留，误区框）；争论（失衡的根子：伯南克对 Obstfeld 与 Rogoff、Borio 与 Disyatat；金融发展让世界更危险了吗：Rajan 对 Kohn）。史料说明（网页与打字稿，格林斯潘证词的年份，伯南克表 1 与世界银行的出入，Shiller 数据的条件）。今天还剩什么交给第 63、64、65、69 章。数字由 `checks/check_ch62.py` 核对（`data/fetch/moderation62.py`）。
 
 #### 第 63 章 `ch:minsky` 另一条线：明斯基、存量–流量一致模型与 MMT — `zh/ch63_minsky.tex`
 *The other line: Minsky, stock–flow consistent models and MMT*
