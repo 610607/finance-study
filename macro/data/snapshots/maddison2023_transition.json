@@ -1,0 +1,26 @@
+{
+  "title": "GDP per head of Poland, Russia, Ukraine, China and India, 1984-2010 (Maddison Project Database 2023)",
+  "source": "Maddison Project Database, version 2023 (J. Bolt and J. L. van Zanden), workbook 'mpd2023_web.xlsx', sheet 'Full data', DataverseNL, doi:10.34894/INZBF2",
+  "url": "https://dataverse.nl/api/access/datafile/421302",
+  "series": "country (ISO code), year, gdppc_2011usd ('gdppc': real GDP per head in 2011 international dollars), pop_thousands ('pop': mid-year population, thousands)",
+  "retrieved": "2026-12-15",
+  "license": "CC BY 4.0 (DataverseNL). The workbook's 'Notes' sheet sets a citation policy: 'CONDITIONS UNDER WHICH ALL ORIGINAL PAPERS MUST BE CITED: a) If the data is shown in any graphical form b) If subsets of the full dataset that include less than a dozen (12) countries are used for statistical analysis or any other purposes'. The chapter shows the data in a figure of four economies and cites the original sources listed in 'sources_by_country' (copied from the sheets 'Sources' and 'Maddison original sources', the rows whose period covers any of 1984-2010) and the general source of the sheet 'Sources' ('sources_all'), in the bibliography item mpd59src.",
+  "used_in": [
+    59
+  ],
+  "fetch": "data/fetch/maddison2023_transition59.py",
+  "notes": "Workbook SHA-256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6 (the copy of Chapter 21). For these five economies the sheets 'Sources' and 'Maddison original sources' list a source whose period touches 1984-2010 only for China (Wu 2014, 1952-2008); for the other years and economies the workbook names no source by country, apart from its general line for 2008-2022 ('sources_all'). Russia's only row in 'Sources' gives the period 1860-1885 (Kuboniwa 2019) and the former USSR's rows (SUN, 'Based on GDP and population data for their successor states' from 1991) are not used: the territory behind each figure is not stated in the workbook. The chapter's indexes (1989 = 100), its falls and recoveries of GDP per head and its changes of total GDP (GDP per head times population) are the book's own calculation (checks/check_ch59.py).",
+  "citation": "Bolt, J. and J. L. van Zanden (2024), 'Maddison style estimates of the evolution of the world economy: A new 2023 update', Journal of Economic Surveys, doi:10.1111/joes.12618",
+  "sources_all": [
+    "Sources: GDP pc: 2008 - 2022: Total Economy Database the Conference Board for all countries included in TED. Otherwise UN national accounts statistics"
+  ],
+  "sources_by_country": {
+    "POL": [],
+    "RUS": [],
+    "UKR": [],
+    "CHN": [
+      "Sources, 1952–2008: Wu, Harry X. (2014), “China’s growth and productivity performance debate revisited – Accounting for China’s sources of growth with a new data set” The Conference Board Economics Program Working Paper Series EWP#14-01."
+    ],
+    "IND": []
+  }
+}

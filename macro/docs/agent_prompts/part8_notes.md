@@ -182,3 +182,27 @@ Notes for the later chapters:
 - A person named in an earlier chapter keeps that chapter's form and source (Bernanke “1953— ” as in Chapter 28).
 - Nikkei's index site, the Deposit Insurance Corporation and the NDL search refuse automated access: say so in the
   史料说明 and use the secondary accounts.
+
+## 第 59 章 `ch:transition` 苏联解体与转轨：休克疗法与双轨渐进 (`zh/ch59_transition.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch59_research.md`. The story follows Lipton and Sachs (1990,
+1992) for Poland and Russia, the World Development Report 1996 and Roland (2002) for China's dual track, the title page
+and abstract of Lau, Qian and Roland (2000) for the reform without losers (the model is the book's own example),
+Blanchard and Kremer (1997) for disorganization, and India's budget speech of July 1991 as the case. Data: Lipton and
+Sachs's Table 4 (monthly, from the scan), the Maddison Project Database (Chapter 21's workbook), the World Bank's
+official exchange rates of China and India, Chapter 1's consumer prices for Russia. Hands Chapter 60 its question
+(“欧洲为什么在 1992 年的汇率危机之后，反而走向了单一货币？”) through central Europe's wish to anchor itself on the West.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 60 (the question), Ch 61 (Russia 1998 and crises
+where an exchange rate meets a budget), Ch 72 (China's state firms, local governments and credit).
+
+Notes for the later chapters:
+- The Brookings Papers scans have a text layer that runs words together: type each quotation from the page and find it
+  in the page's text layer with spaces and hyphens removed (format `image`, as for Sachs 1985 in Chapter 51); read
+  table headings on a page image.
+- The World Bank's API timed out for the consumer price series (FP.CPI.TOTL.ZG) of several countries; the official
+  exchange rate (PA.NUS.FCRF) came back in one page for two countries. Ask for few countries at a time.
+- The Maddison workbook names no source by country for Poland, Russia, Ukraine or India after 1984, only its general
+  line for 2008–2022; the former USSR (SUN) is not used.
+- The two State Council decisions of December 1993 are on Chinese Wikisource (raw wikitext by revision id); the
+  Shenzhen government's copy failed with a TLS error.

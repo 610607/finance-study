@@ -8,7 +8,8 @@
  "used_in": [
   48,
   55,
-  56
+  56,
+  59
  ],
  "fetch": "data/fetch/ratex48.py",
  "citation": "Each row is cited to its document in the bibliography block of Chapter 48 (references_zh.tex): boston1978, muth1961, lucas1973, lucas1976, sargentwallace1974, fischer1977, bmr1988, wps1087, bcra1978, bcra1980, bcra1981, nobel1995, wdi48, loc48.",

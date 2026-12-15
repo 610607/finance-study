@@ -1,15 +1,276 @@
-% 第 59 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 59 章”，写法见 docs/STYLE.md。
+% 第 59 章。数字与模型：checks/check_ch59.py；图：figsrc/fig_ch59.py。
+% 史料：transition_facts（取数脚本 data/fetch/transition59.py）；世界银行的人民币与卢比官方汇率 transition_wdi 由同一个脚本生成；Maddison 的人均 GDP 与人口 maddison2023_transition（取数脚本 data/fetch/maddison2023_transition59.py）；俄罗斯的消费物价用第 1 章的 wb_inflation_annual，世界银行数据的许可用第 48 章的 ratex_facts；萨克斯的规范档用第 51 章的 latamdebt_facts，科尔奈的用第 43 章的 planned_facts，布兰查德的用第 57 章的 labor_facts，毛泽东的生卒年用第 43 章的 planned_facts，Caballero、Hoshi 与 Kashyap 的话用第 58 章的 japanbubble_facts。
 \chapter{苏联解体与转轨：休克疗法与双轨渐进}\label{ch:transition}
 
 \begin{chapterguide}
 \guidequestion{从计划到市场，该一步到位，还是双轨渐进？}
 \begin{guidegoals}
 \item 解释苏联末期的货币过剩与 1992 年价格放开后的高通胀；
-\item 比较波兰（1990）、俄罗斯（1992）的“休克疗法”与中国的价格双轨制及 1994 年财税、汇率改革；
+\item 比较波兰（1990）、俄罗斯（1992）的休克疗法与中国的价格双轨制及 1994 年财税、汇率改革；
 \item 用 Lau, Qian \& Roland (2000) 说明“没有输家的改革”的机制；
 \item 评估转轨中产出下降的原因与争论，并以印度 1991 年国际收支危机作对照。
 \end{guidegoals}
 \guideprereq{\chref{ch:planned}\enspace\nameref{ch:planned}；\chref{ch:hyperinflation}\enspace\nameref{ch:hyperinflation}}
 \end{chapterguide}
 
-\chapterstub
+1990 年 1 月 1 日，波兰开始了一场激进的改革\cite{lipton1990}。设计它的经济班子由副总理巴尔采罗维奇（Leszek Balcerowicz，1947 年生）领导\cite{loc59,lipton1990}。团结工会领导的政府 1989 年 9 月 12 日才上台\cite{lipton1990}。这一天，兹罗提的官方汇率从每美元 6,500 兹罗提贬到 9,500 兹罗提，同时可以自由兑换\cite{lipton1990}。在此之前，剩下的价格管制几乎全部取消，受管制的只剩约 5\% 的消费价格与 5\% 的生产者价格\cite{lipton1990}。
+% 据: ls_jan1, loc_balcerowicz, loc_balcerowicz_b, ls_sep12, ls_devalue, ls_controls5
+
+物价跳了一下就停住了。按官方的消费物价指数，1990 年 1 月的平均物价比上月高 78.6\%\cite{lipton1990}。2 月又高 23.9\%，3 月只高 4.7\%\cite{lipton1990}。按财政部每周的物价调查，1 月最后两周物价只涨了 1.3\% 与 0.5\%\cite{lipton1990}。私人兑换所里的美元价格，也一直在 9,500 兹罗提上下几个百分点之内\cite{lipton1990}。
+% 据: ls_t4_jan90, ls_t4_avg, ls_t4_feb90, ls_t4_mar90, ls_weekly, ls_kantor
+
+两年以后轮到俄罗斯。1992 年初，俄罗斯在代总理盖达尔（Yegor Gaidar，1956—2009）主持下开始了激进的经济改革\cite{loc59,lipton1992}。年初大多数价格放开，能源除外\cite{lipton1992}。按 Lipton 与萨克斯（Jeffrey D. Sachs，1954 年生）的说法，1992 年 1 月消费物价上涨了 250\%，许多商品涨了十倍以上\cite{loc51,lipton1992}。可是到 8 月，通胀仍在每月 9\% 左右\cite{lipton1992}。
+% 据: loc_gaidar, loc_gaidar_d, loc_gaidar_b, loc_gaidar_x, lr_start, lr_gaidar, lr_freed, loc_sachs, loc_sachs_d, lr_250, lr_aug9
+
+中国走的是另一条路。中国的价格改革从 1978 年底开始，计划价格与市场价格并存，这叫双轨制\cite{wdr1996}。1984 年，工业也实行了双轨：原有的计划合同冻结在原来的水平，计划外的产出放开价格\cite{roland2002}。三条路的结果很不一样。Roland 说，波兰的实际 GDP 在价格放开以后的两年里下降了约 20\%，六七年以后才超过转轨前的水平\cite{roland2002}。俄罗斯 1991 年以后的四年里下降了约 40\%\cite{roland2002}。中国 1984 年放开价格以后，实际 GDP 十年里增长了近 80\%\cite{roland2002}。
+% 据: wd_box22_title, ro_dual84, ro_fn3, ro_poland, ro_russia, ro_china
+
+\chref{ch:japanbubble}讲过，日本的银行给僵尸企业续贷的那些年，东欧与苏联解体后的各国正在拆掉计划经济。计划经济留下的账，有的国家选择一次算清，有的选择慢慢消化（本书的概括）。问题由此而来：从计划到市场，该一步到位，还是双轨渐进？
+
+\section{当时的世界}\label{sec:transition-world}
+
+计划经济的价格由国家定，钱却越发越多。\chref{ch:planned}讲过，科尔奈（János Kornai，1928—2021）把这样的经济叫作短缺经济\cite{kornai1980,loc43,gnd43}。Lipton 与萨克斯 1990 年分析东欧的转轨，也沿着科尔奈的思路，把短缺放在中心\cite{lipton1990}。按\chref{ch:reconstruction}的式~\eqref{eq:reconstruction-overhang}，价格固定在$\bar P$时，居民愿意持有的货币是$k\bar PY$，多出来的就是过剩货币。放开价格以后，价格水平升到$P=M/(kY)$，$P/\bar P=M/(k\bar PY)$。
+% 据: ls_kornai, k80_shortage, loc_kornai, gnd_kornai
+
+苏联末期的过剩货币很大。Lipton 与萨克斯说，俄罗斯继承的局面里，广义货币 M2 与 GNP 之比已经升到 65\% 左右\cite{lipton1992}。卢布是苏联与俄罗斯的货币单位。价格放开以后的三个月里，过剩货币消失了，卢布的货币供应降到 GDP 的 10\%—15\%\cite{lipton1992}。按上面的式子，这相当于$k$从 0.65 降到 0.10—0.15（本书的解读）。国际货币基金组织却一再认为过剩货币不大，它与别的机构 1991 年初算过，物价上涨 45\% 就能消除过剩货币\cite{lipton1992}。
+% 据: lr_m2_65, lr_overhang3, lr_imf_modest, lr_imf45
+
+\begin{example}{价格要涨多少}\label{ex:transition-overhang}
+设按固定价格计，俄罗斯手里的货币相当于 GDP 的 65\%，放开价格以后人们只愿意持有 GDP 的 10\%—15\%，货币与产量都不变（本书的设定）。（1）按式~\eqref{eq:reconstruction-overhang}，价格水平要涨到原来的几倍？（2）基金组织估计的 45\% 相当于假定$k$是多少？（3）1992 年 1 月物价上涨 250\%，即涨到 3.5 倍。这落在哪两个估计之间？
+\solution （1）$P/\bar P=0.65/0.15\approx4.3$，$0.65/0.10=6.5$，要涨到 4.3—6.5 倍（本书的计算）。（2）$k=0.65/1.45\approx0.45$，即假定放开以后人们仍愿意持有 GDP 的 45\%，远高于后来的 10\%—15\%（本书的计算）。（3）3.5 倍比 1.45 倍高得多，又低于 4.3 倍。此后物价每月还在涨，三个月合起来离 4.3—6.5 倍不远（本书的解读）。
+\end{example}
+
+波兰的过剩货币在 1989 年已经开始变成公开的通胀。Lipton 与萨克斯说，这一年有三件事把波兰推向恶性通胀\cite{lipton1990}。3 月，居民获准在平行市场合法买卖外汇，黑市变成了白市，助长了对本币的逃离\cite{lipton1990}。4 月实行了工资指数化，保证工资的涨幅不低于零售物价涨幅的 80\%\cite{lipton1990}。8 月，共产党政府的最后一项重要改革放开了大部分食品零售价格，官方统计的食品价格当月上涨 180\%\cite{lipton1990}。
+% 据: ls_three, ls_march, ls_april, ls_august, ls_food180
+
+按他们的表 4，1989 年 8 月的月通胀率是 39.5\%，10 月是 54.8\%\cite{lipton1990}。把 1989 年 12 个月的涨幅连乘，物价全年涨到 7.4 倍（本书的计算）。他们在正文里另说，1988 年 12 月到 1989 年 12 月消费物价上涨了 636\%，与连乘的结果相近\cite{lipton1990}。官方汇率从 1989 年 1 月的每美元 506 兹罗提贬到 12 月的 5,235 兹罗提\cite{lipton1990}。平行市场的汇率 1 月是官方汇率的 6.7 倍，12 月缩小到 1.7 倍\cite{lipton1990}。
+% 据: ls_t4_aug89, ls_t4_oct89, ls_636, ls_t4_jan89, ls_t4_dec89
+
+俄罗斯继承的局面更糟。Lipton 与萨克斯列出：1991 年的预算赤字估计相当于 GNP 的 20\%，几乎全靠发行货币弥补\cite{lipton1992}。外债超过 650 亿美元，外汇储备耗尽\cite{lipton1992}。十五个新独立的国家共用一种货币，各有一家新的中央银行，互不协调地发行\cite{lipton1992}。1991 年，俄罗斯中央银行还把大量廉价贷款给了国有企业\cite{lipton1992}。这一年批发物价上涨约 140\%，它的再贴现利率只有 6\%—9\%\cite{lipton1992}。它给政府以外部门的贷款共 2,970 亿卢布，相当于年初卢布货币存量的 58\%\cite{lipton1992}。
+% 据: lr_deficit20, lr_debt65, lr_fifteen, lr_cbr_cheap, lr_cbr_1991, lr_cbr140, lr_cbr297, lr_cbr297b
+
+中国的起点不同。世界银行在 1996 年的《世界发展报告》里说，改革开始时，农业雇用了 71\% 的劳动力，并被课以重税来支持工业\cite{wdr1996}。中国的生产结构从来没有像苏联那样扭曲，国防部门也从来没有那么大\cite{wdr1996}。所以中国可以推迟国有工业的深层改革，1978—1994 年国有部门的就业还增加了 2,000 万人\cite{wdr1996}。
+% 据: wd_agri71, wd_distort, wd_soe20m
+
+\section{波兰：一步到位}\label{sec:transition-poland}
+
+Lipton 与萨克斯为一步到位给了两条理由。经济上，转轨是一张无缝的网\cite{lipton1990}。没有能用的价格体系，结构改革就无从谈起；不消除过剩需求、不让货币可兑换，价格体系又建不起来\cite{lipton1990}。政治上，脆弱的政府在任期之初最有能力采取强硬措施\cite{lipton1990}。他们还引了一条有名的劝告：政府应当把坏消息一次说完\cite{lipton1990}。他们认为，东欧最大的政治风险是“阿根廷陷阱”，即衰退部门的工人、经理与官僚结成联盟，挫败必要的调整\cite{lipton1990}。
+% 据: ls_seamless, ls_seamless2, ls_fragile, ls_machiavelli, ls_argentine
+
+准备从 1989 年秋天就开始了。Lipton 与萨克斯说，新政府先恢复了对预算的一部分控制，消除了为财政印钞的压力\cite{lipton1990}。工资指数化收紧了，指数化的补偿不能再加在别的加薪之上，主要工业部门的实际工资 8 月到 11 月下降了 37\%\cite{lipton1990}。波兰国家银行努力让信贷增长低于通胀，第 4 季以兹罗提计的广义货币下降了 27\%\cite{lipton1990}。兹罗提在平行市场上回升，每美元从 9 月最低时的约 10,000 兹罗提回到 11 月的约 7,000 兹罗提\cite{lipton1990}。官方汇率则一步步贬到 12 月底的 6,500 兹罗提\cite{lipton1990}。12 月两者的差价平均只有 64\%，是 15 年多来最小的\cite{lipton1990}。
+% 据: ls_prep, ls_prep_budget, ls_prep_wage, ls_prep_m2, ls_prep_parallel, ls_prep_official, ls_prep_spread
+
+稳定靠五项互相配合的政策\cite{lipton1990}。一是大幅削减补贴与投资，迅速恢复预算平衡。二是严控银行体系的净国内信贷，大幅提高利率。三是货币贬值并可兑换，再稳定在新的汇率上。四是用税收限制国有企业工资总额的增长。五是放开价格，公用事业等受管制的部门则把价格一次调到位\cite{lipton1990}。价格放开带来一次纠正性的通胀，相当于压低兹罗提货币的实际价值\cite{lipton1990}。
+% 据: ls_five, ls_five_1, ls_five_2, ls_five_3, ls_five_4, ls_five_5, ls_corrective
+
+工资是这套方案里最难的一环（本书的解读）。工资指数化的法律 1989 年底到期以后，政府定了一个标准：企业的工资总额 1 月最多按零售物价涨幅的 30\% 增加，此后按 20\%\cite{lipton1990}。超出标准的部分按 200\% 以上的税率征税\cite{lipton1990}。他们说，这是完全放开工资与冻结工资之间的折中\cite{lipton1990}。国有企业缺少所有者的约束，经理既不愿也无力抵抗工人的加薪要求\cite{lipton1990}。
+% 据: ls_norm, ls_tax200, ls_compromise, ls_managers
+
+财政与中央银行也被管住了。议会立法禁止波兰国家银行给预算贷款，只留少量季节性信贷\cite{lipton1990}。1990 年的预算要把赤字从 1989 年超过 GDP 的 8\% 压到 1\%\cite{lipton1990}。1 月 1 日，波兰的流动国际储备只够从西方进口一个月\cite{lipton1990}。所以只对经常账户交易实行可兑换，企业不许在平行市场买卖外汇\cite{lipton1990}。
+% 据: ls_nbp, ls_deficit, ls_reserves, ls_current
+
+汇率成了有效的名义锚\cite{lipton1990}。第一季度官方汇率一直没动，平行市场与官方汇率之间没有明显的差价\cite{lipton1990}。他们在表 4 里还列了以兹罗提计的实际广义货币，以 1988 年第 4 季为 100\cite{lipton1990}。它 1989 年 3 月是 88，1990 年 1 月降到 32\cite{lipton1990}。实际货币余额缩到原来的 36\%（本书的计算）。物价上涨把过剩的货币变成了普通的货币，走的是式~\eqref{eq:reconstruction-overhang}里放开价格的那条路（本书的解读）。
+% 据: ls_anchor, ls_q1fixed, ls_nospread, ls_t4_money, ls_t4_heads
+
+\fig{tr_poland}{波兰的稳定。(a) 月通胀率（\%），1989 年 1 月—1990 年 3 月，浅色是 1989 年，深色是 1990 年；(b) 兹罗提对美元的汇率（兹罗提/美元，对数坐标），实线是官方汇率，虚线是官方汇率乘以表中平行汇率与官方汇率之比。据 Lipton 与萨克斯的表 4\cite{lipton1990}；平行汇率的换算是本书的计算。}{fig:tr_poland}
+% 据: ls_t4_title, ls_t4_src, ls_t4_jan89, ls_t4_feb89, ls_t4_mar89, ls_t4_apr89, ls_t4_may89, ls_t4_jun89, ls_t4_jul89, ls_t4_aug89, ls_t4_sep89, ls_t4_oct89, ls_t4_nov89, ls_t4_dec89, ls_t4_jan90, ls_t4_feb90, ls_t4_mar90
+
+\begin{compare}{西德 1948 年与波兰 1990 年}{西德 1948 年}{波兰 1990 年}
+\cmprow{过剩货币}{换货币：德国马克是新的货币，较大的旧存款最终按 100 比 6.5 换成它（\chref{ch:reconstruction}）}{不换货币，放开价格，实际广义货币降到 1989 年 3 月的 36\%（本书的计算）}
+\cmprow{价格}{放开几乎全部工业制成品的价格（\chref{ch:reconstruction}）}{只剩约 5\% 的消费价格受管制\cite{lipton1990}}
+\cmprow{名义锚}{新的货币与它的发行限额（本书的概括）}{每美元 9,500 兹罗提的固定汇率\cite{lipton1990}}
+\cmprow{改革后几个月的物价}{1948 年 6—12 月，工业品的生产者价格涨了 14\%，食品涨了 18\%（\chref{ch:reconstruction}）}{1990 年 1—3 月，月平均的物价涨到 12 月的 2.3 倍（本书的计算）}
+\cmpsum{两国都在同一个时刻放开价格、管住货币。西德把多余的钱砍掉，物价涨得少；波兰让物价把多余的钱吃掉，物价先跳一级（本书的对照）。}
+\end{compare}
+
+代价随之而来。1990 年 3 月，五个主要工业部门的实际工资比 1989 年 11 月低 36\%，这是不含奖金的数\cite{lipton1990}。含奖金则低 14\%\cite{lipton1990}。登记的失业人数从 1 月的不到 5 万人升到 3 月底的约 26.6 万人\cite{lipton1990}。这约占 1,800 万劳动力的 1.5\%\cite{lipton1990}。按 Lipton 与萨克斯引的唯一全面的工业数据，1990 年第 1 季工业的销售产值比上年同期下降约 30\%\cite{lipton1990}。按 Maddison 项目的数据，波兰的人均 GDP 1991 年比 1989 年低 16\%，1995 年才回到 1989 年的水平以上（本书的计算）\cite{mpd2023,mpd59src}。
+% 据: ls_realwage, ls_unemp, ls_output30
+
+\begin{pitfall}[实际工资降了三分之一，生活也就差了三分之一]
+Lipton 与萨克斯提醒，在短缺经济里，实际工资的下降大大夸大了生活水平的下降\cite{lipton1990}。官方价格没有算进排队的代价\cite{lipton1990}。放开价格以后，除了药品等仍按管制价格出售的商品，排队几乎消失了\cite{lipton1990}。恶性通胀时手里的工资每天在贬值，结束通胀本身也让同样的工资买得到更多东西\cite{lipton1990}。民意调查也是这个方向：认为自己的物质生活至少不算差的人，1989 年秋天是 13\%，1990 年 1 月是 20\%，3 月是 27\%\cite{lipton1990}。可世界银行也说，大多数转轨国家改革初期的生活水平确实下降了\cite{wdr1996}。
+\end{pitfall}
+% 据: ls_overstate, ls_queue, ls_queues_gone, ls_inflationtax, ls_polls, wd_living
+
+\section{俄罗斯：放开了价格，没有管住信贷}\label{sec:transition-russia}
+
+俄罗斯的变化来得很快。Lipton 与萨克斯说，短短八个月里，指令经济几乎所有集中的运作都停了，新的商业结构迅速发展，莫斯科出现了售货亭热\cite{lipton1992}。
+% 据: lr_eight, lr_kiosk
+
+俄罗斯的第一步与波兰相同（本书的概括）。盖达尔决定用放开价格与经济活动来消除过剩货币，配合紧缩的货币与财政政策\cite{lipton1992}。1992 年 1 月 29 日的总统令宣布，凡是没有明令禁止的经济活动都允许\cite{lipton1992}。可能源没有放开。1992 年夏天，一吨石油约 2,000 卢布，合 10—20 美元\cite{lipton1992}。这只有世界价格的 10\%—20\%\cite{lipton1992}。仍受管制的商品短缺更严重了，牛奶的队伍越排越长\cite{lipton1992}。
+% 据: lr_attack, lr_decree, lr_oil, lr_milk
+
+财政起初管得不错。Lipton 与萨克斯说，预算的国内融资从 1991 年约占 GDP 的 20\% 降到 1992 年上半年的约 2\%\cite{lipton1992}。政府大幅削减补贴、军费与企业投资，开征 28\% 的增值税\cite{lipton1992}。可收入也在崩塌，从 1990 年约占苏联 GNP 的 37\% 降到 1992 年第 1 季约占俄罗斯 GNP 的 24\%\cite{lipton1992}。
+% 据: lr_dom20, lr_vat, lr_rev
+
+中央银行也动了。1992 年 1 月，俄罗斯中央银行把再融资利率从 6\% 提高到 20\%\cite{lipton1992}。几个月后它到了 50\%，最后到 80\%，准备金要求也逐步定为 20\%\cite{lipton1992}。Lipton 与萨克斯说，这些措施不足以应对稳定的难题，却是货币管理上的一场革命\cite{lipton1992}。
+% 据: lr_rate, lr_revolution
+
+缺口出在第 3 季（本书的概括）。政府向工业与一些地区大幅让步，预算的货币融资可能高达当季 GDP 的三分之一\cite{lipton1992}。他们警告，照这个方向下去，此前的成果会被恶性通胀完全吞掉\cite{lipton1992}。亏损的企业总能拿到贷款，\chref{ch:soviet}与\chref{ch:planned}讲的软预算约束在转轨中又回来了（本书的解读）。按世界银行的数据，俄罗斯的消费物价 1993 年上涨 874\%，1994 年 308\%，1995 年 197\%\cite{wdi2026}。到 1997 年才降到 15\%\cite{wdi2026}。
+% 据: lr_q3, lr_dissipate
+
+产出跌得更深，也更久。按 Maddison 项目的数据，俄罗斯的人均 GDP 1996 年最低，只有 1989 年的 66\%，到 2003 年才回到 1989 年的水平（本书的计算）\cite{mpd2023,mpd59src}。失业却不高。按 Lipton 与萨克斯引的数，1992 年 7 月登记的失业者只有 25 万人，占劳动力的 0.3\%\cite{lipton1992}。
+% 据: lr_unemp
+
+\begin{compare}{波兰 1990 年与俄罗斯 1992 年}{波兰 1990 年}{俄罗斯 1992 年}
+\cmprow{价格}{只剩约 5\% 的消费价格受管制\cite{lipton1990}}{能源仍受管制，石油只有世界价格的 10\%—20\%\cite{lipton1992}}
+\cmprow{头一个月的物价}{比上月高 78.6\%\cite{lipton1990}}{上涨 250\%\cite{lipton1992}}
+\cmprow{中央银行与预算}{法律禁止中央银行给预算贷款\cite{lipton1990}}{第 3 季的货币融资可能高达当季 GDP 的三分之一\cite{lipton1992}}
+\cmprow{此后的月通胀}{3 月降到 4.7\%\cite{lipton1990}}{8 月仍在 9\% 左右\cite{lipton1992}}
+\cmprow{人均 GDP 回到 1989 年}{1995 年（本书的计算）}{2003 年（本书的计算）}
+\cmpsum{两国的第一步都是放开价格。波兰随后管住了预算与中央银行，俄罗斯在第 3 季松了口；高通胀拖到 1995 年，产出的回升也晚了八年（本书的对照）。}
+\end{compare}
+
+\section{中国：双轨}\label{sec:transition-dualtrack}
+
+中国的改革先从农村开始。世界银行说，毛泽东（1893—1976）去世、文化大革命被否定以后，1978 年开始的改革为合资企业打开了门，并开始放开价格，先在边际上，再逐步扩大\cite{loc43,wdr1996}。早期的改革大多在农村\cite{wdr1996}。为农业去集体化而在地方发起的家庭承包责任制推广到各地，政府提高农产品的收购价格，增加农民的收入\cite{wdr1996}。新的乡镇企业获准按市场原则经营\cite{wdr1996}。到 1984 年，改革扩展到城市经济\cite{wdr1996}。世界银行把“摸着石头过河”记作邓小平（1904—1997）的话，用它概括这种分阶段的办法\cite{loc59,wdr1996}。
+% 据: loc_mao, wd_ch1_1978, wd_ch1_rural, wd_ch1_hrs, wd_ch1_tve, wd_ch1_1984, loc_deng, wd_deng
+
+世界银行在《世界发展报告》的一个框里介绍了中国的双轨价格改革\cite{wdr1996}。改革从农业开始，慢慢扩展到消费品，再到中间产品\cite{wdr1996}。每一处都在受管制的市场旁边长出一个自由市场，国家按较低的计划价格供应的数量保持不变\cite{wdr1996}。自由市场的供应增长很快，计划价格则一步步提高，直到接近市场价格\cite{wdr1996}。到 1994 年底，九成以上的零售价格与八到九成的农产品、中间产品价格已经放开\cite{wdr1996}。1992 年最后的食品价格管制取消时，按固定价格出售的食品已不到 20\%，两轨的合并几乎没有造成扰动\cite{wdr1996}。
+% 据: wd_box22_title, wd_box22_seq, wd_box22_parallel, wd_box22_raise, wd_box22_1994, wd_box22_1992
+
+1984 年的工业双轨更明确。Roland 说，计划内的产出维持计划价格，计划合同冻结在原有的水平并强制执行\cite{roland2002}。计划外多生产的部分，价格与数量全部放开，生产者自己定价、自己选客户，市场轨上的利润全归自己\cite{roland2002}。Lau、Qian 与 Roland 2000 年把这叫作没有输家的改革\cite{lau2000}。他们说，继续执行原有的计划、同时放开市场，可以理解为向潜在的输家做隐含的一次总付转移\cite{lau2000}。
+% 据: ro_frozen, ro_dual_plan, ro_dual_plan2, ro_dual_margin, lqr_title, lqr_journal, lqr_transfer
+
+这句话可以写成一个式子（本书的推导）。一家企业必须按计划价格$\bar p$交付计划量$\bar x$，计划外的产出按市场价格$p$出售，成本是$C(x)$。它的利润是
+\begin{keyeq}
+\Pi=\bar p\,\bar x+p\,(x-\bar x)-C(x)=\bigl[\,p\,x-C(x)\,\bigr]-(p-\bar p)\,\bar x .\label{eq:transition-dualtrack}
+\end{keyeq}
+方括号里是按市场价格算的利润，最后一项与产量$x$无关。所以只要$x$大于$\bar x$，企业就按$C'(x)=p$生产，与完全放开时一样（本书的推导）。$(p-\bar p)\bar x$是计划内的买方少付的钱，它就是那笔一次总付的转移（本书的解读）。
+% 据: lqr_transfer, lqr_enforce
+
+\begin{example}{一个双轨的市场}\label{ex:transition-dualtrack}
+某种产品的需求是$p=10-x$，成本是$C(x)=x^2/2$，所以边际成本是$x$（本书的设定）。计划规定企业按$\bar p=2$交付$\bar x=4$，计划内的产品分给出价最高的买方，买方可以在市场上买卖（本书的设定）。（1）只有计划时，企业的利润与买方的剩余各是多少？（2）实行双轨呢？（3）完全放开呢？
+\solution （1）利润$2\times4-16/2=0$。买方得到 4 单位，价值是需求曲线下 0 到 4 的面积 32，付 8，剩余 24（本书的计算）。（2）市场价格由$10-x=x$定出，$p=5$，$x=5$。利润$2\times4+5\times1-25/2=0.5$。买方得到 5 单位，价值 37.5，付 13，剩余 24.5。两方都比只有计划时多（本书的计算）。（3）利润$5\times5-12.5=12.5$，买方剩余$37.5-25=12.5$，比只有计划时少了 11.5（本书的计算）。双轨与完全放开的总剩余都是 25，差别只在谁拿多少：$(p-\bar p)\bar x=3\times4=12$，正好是买方在两种安排之间的差额（本书的推导）。
+\end{example}
+
+\fig{tr_dualtrack}{双轨的账（\exref{ex:transition-dualtrack}，本书的计算）。(a) 需求$p=10-x$与边际成本$x$，计划量$\bar x=4$按$\bar p=2$交付，市场价格$p=5$；阴影是计划内买方少付的$(p-\bar p)\bar x$，深色的小三角是从 4 单位增加到 5 单位得到的剩余。(b) 只有计划、双轨与完全放开时企业的利润与买方的剩余。}{fig:tr_dualtrack}
+
+这个安排有两个前提。Lau 等人强调，计划的执行对实现帕累托改进至关重要\cite{lau2000}。要是计划内的产品被挪到市场上去卖，计划内的买方就成了输家（本书的解读）。世界银行也说，双轨的执行代价很高：要大量人手管理配给与分配，要严格执法、重罚违规，才能限制管制产品流向自由市场，遏制腐败\cite{wdr1996}。它还列了别的代价：没有更快融入世界贸易的损失、猖獗的腐败与寻租，以及扩大的地区差距\cite{wdr1996}。
+% 据: lqr_enforce, wd_box22_costly1, wd_box22_costly, wd_costs
+
+另一个代价落在财政上。世界银行说，改革期间中国政府收入的下降同样剧烈，从 1978 年占 GNP 的 34\% 降到 1994 年的 17\%\cite{wdr1996}。下降的大部分来自国有企业上缴的减少\cite{wdr1996}。1988 年的税收承包制正式认可了国有企业谈判纳税\cite{wdr1996}。到 1994 年以前，中国一直缺少有效的税收征管\cite{wdr1996}。
+% 据: wd_rev34, wd_rev_soe, wd_contract, wd_taxadmin
+
+1994 年的改革就是冲着这两件事来的（本书的概括）。1993 年 12 月 15 日，国务院决定从 1994 年 1 月 1 日起实行分税制，理由之一是中央财政收入的比重不断下降\cite{gwy1993tax}。税种划分为中央税、地方税与共享税，中央与地方分设两套税务机构\cite{gwy1993tax}。增值税由中央分享 75\%，地方分享 25\%\cite{gwy1993tax}。世界银行说，1994 年建立的国家税务局提高了中央在全部收入中的份额\cite{wdr1996}。
+% 据: tx_title, tx_date, tx_jan1, tx_share, tx_split, tx_two, tx_vat, wd_nts
+
+汇率也在同一天并轨。1993 年 12 月 25 日，国务院决定从 1994 年 1 月 1 日起实现汇率并轨，实行以市场供求为基础的、单一的、有管理的浮动汇率制，取消外汇留成与上缴\cite{gwy1993fx}。按世界银行的数据，人民币对美元的官方汇率，年平均 1993 年是 5.76 元，1994 年是 8.62 元\cite{wdi59}。官方汇率一年里贬了约三分之一（本书的计算）。双轨从商品走到外汇，最后一步也是并轨（本书的概括）。
+% 据: fx_title, fx_date, fx_jan1, fx_unify, fx_retention
+
+\section{产出为什么下降}\label{sec:transition-output}
+
+下降的幅度很大。布兰查德（Olivier Blanchard，1948 年生）与 Kremer 1997 年看的是官方数字\cite{loc57,blanchard1997}。前苏联 15 个国家里有 10 个，1996 年的 GDP 估计不到 1989 年的一半\cite{blanchard1997}。官方数字大半反映了经济活动转入不报告的地下\cite{blanchard1997}。可是调整了地下经济的研究仍然发现，产出下降很大：Kaufmann 与 Kaliberda 估计，前苏联地区 1989—1994 年 GDP 实际下降了 35\%\cite{blanchard1997}。世界银行按用电量估计，1989—1994 年中东欧 5 国的 GDP 平均下降约 16\%\cite{wdr1996}。独联体 11 国下降约 30\%\cite{wdr1996}。按用电量的估计也有问题，世界银行说它大概给出了下降幅度的下限\cite{wdr1996}。
+% 据: loc_blanchard, bk_title, bk_journal, bk_tenof15, bk_unofficial, bk_kk35, wd_elec, wd_elec_bound
+
+\fig{tr_output}{转轨中的人均 GDP，1985—2010 年，以 1989 年为 100。实线是波兰，虚线是俄罗斯，点划线是中国，细线是印度。据 Maddison 项目 2023 年版\cite{mpd2023,mpd59src}；指数是本书的计算。}{fig:tr_output}
+
+为什么会下降？世界银行说，早期的研究主要看中东欧，把最初的下降归咎于过头的稳定政策\cite{wdr1996}。可现在的证据表明，下降主要由三个因素驱动\cite{wdr1996}。一是放开以后需求的转移。二是经互会与苏联的解体。三是制度缺失与激励扭曲带来的供给中断\cite{wdr1996}。
+% 据: wd_overzealous, wd_three
+
+布兰查德与 Kremer 觉得这还不够\cite{blanchard1997}。苏联体制下价格与贸易的扭曲那么多，这些国家原本必定在生产可能性边界以内很远的地方\cite{blanchard1997}。去掉扭曲，产出本该上升才对（本书的解读）。他们的解释叫作瓦解。计划经济下，保证生产与交货的主要工具是计划者的强制力\cite{blanchard1997}。计划结束以后，每家企业只认识原来配给它的那一家供应商与那一家买主，只能一对一地讨价还价\cite{blanchard1997}。
+% 据: bk_frontier, bk_coercive, bk_paired1, bk_paired
+
+他们用一条生产链说明\cite{blanchard1997}。一种产品要经过$n$道工序，每道工序由一家国有企业完成，最终产品的价格是 1，中间产品本身一文不值\cite{blanchard1997}。初级产品的供应者还有一个私人机会，价值是$c$\cite{blanchard1997}。合同无法事先签订，每家企业都要先生产，成本沉没以后才与下一家谈判，谈判平分剩余\cite{blanchard1997}。从最后一道工序往回推，
+\begin{keyeq}
+\text{第一家中间生产者分到}\ \Bigl(\tfrac12\Bigr)^{n},\qquad \text{生产继续}\iff c<\Bigl(\tfrac12\Bigr)^{n},\qquad \text{产出最多下降}\ 1-\Bigl(\tfrac12\Bigr)^{n}.\label{eq:transition-chain}
+\end{keyeq}
+链条越长，触发崩溃所需的私人机会就越小\cite{blanchard1997}。他们强调，崩溃要两个条件同时出现：私人机会变好，政府失去强制力\cite{blanchard1997}。
+% 据: bk_chain, bk_value, bk_c, bk_sunk, bk_nash, bk_half, bk_cond, bk_loss, bk_complex, bk_two
+
+\begin{example}{生产链有多脆弱}\label{ex:transition-chain}
+按式~\eqref{eq:transition-chain}，设初级产品的私人机会$c=0.1$，即最终产品价值的十分之一（本书的设定）。（1）链条有 3 道工序时，生产会继续吗？（2）5 道呢？（3）5 道工序的链条断了以后，产出最多下降多少？政府若还能强制交货呢？
+\solution （1）$(1/2)^3=0.125>0.1$，第一家中间生产者出得起比$c$高的价钱，生产继续（本书的计算）。（2）$(1/2)^5\approx0.031<0.1$，初级产品的供应者宁可去做自己的小生意，整条链停下（本书的计算）。（3）最多下降$1-0.031\approx0.97$，链条的产出几乎全部损失，换来的私人产出只有 0.1。政府若还能强制交货，产出不会下降\cite{blanchard1997}。
+\end{example}
+% 据: bk_cond, bk_coerce_nofall
+
+他们用中国检验这个想法\cite{blanchard1997}。中国的产出在转轨中上升，这很难用解释东欧产出下降的许多理由来说明\cite{blanchard1997}。他们说，按他们的理论，中国可能有几个原因不那么容易瓦解\cite{blanchard1997}。一是工业化程度较低，毛泽东又有意把工业分散到许多小厂，链条本来就短\cite{blanchard1997}。二是政府保持着政治控制，国有工厂的物资仍按配额交付\cite{blanchard1997}。三是政府承诺维持国有企业，必要时给补贴，企业与供应商的关系因此能维持下去\cite{blanchard1997}。
+% 据: bk_china_rise, bk_china_reasons, bk_china_low, bk_china_quota, bk_china_commit
+
+\begin{case}{印度 · 1991 · 危机推出的改革}
+印度不是苏联式的计划经济，可它也有四十年的工业化计划\cite{india1991}。1991 年 7 月 24 日，财政部长曼莫汉·辛格（Manmohan Singh，1932—2024）向议会提交 1991—1992 年度的预算\cite{loc59,gnd59,india1991}。他说，上任才一个月的新政府继承的是一个陷入深度危机的经济\cite{india1991}。尽管 1990 年 7 月与 1991 年 1 月向基金组织借了大笔款项，外汇储备仍然急剧减少\cite{india1991}。当时的外汇储备约 250 亿卢比，只够两个星期的进口\cite{india1991}。卢比是印度的货币单位。他用的数是 2,500 克若尔，克若尔是印度的计数单位，等于一千万（本书的换算）。
+% 据: in_plan40, bs91_date, loc_singh, gnd_singh, gnd_singh_b, gnd_singh_x, in_crisis, in_imf, in_fortnight
+
+危机的根源在财政。按他的数，1990—1991 年度中央政府的财政赤字超过 GDP 的 8\%，1980 年代初是 6\%\cite{india1991}。这一年批发物价上涨 12.1\%，消费物价上涨 13.6\%\cite{india1991}。改革从汇率与贸易开始。他说，7 月 1 日与 3 日的两次汇率调整，是贸易政策改革最初的两大步之一，标志着从数量管制转向价格机制\cite{india1991}。按世界银行的数据，卢比对美元的年平均官方汇率 1990 年是 17.50，1991 年是 22.74，1992 年是 25.92\cite{wdi59}。
+% 据: in_deficit8, in_wpi, in_cpi, in_jul13, in_qr
+
+印度与波兰一样，是危机把改革推上了台面（本书的对照）。不同的是，印度的产出没有大跌。按 Maddison 项目的数据，印度的人均 GDP 只在 1991 年比上年低 1.2\%，1992 年就超过了 1990 年（本书的计算）\cite{mpd2023,mpd59src}。印度的改革放开的是许可证与汇率，没有一条要拆掉的计划生产链（本书的解读）。
+\end{case}
+
+\section{争论}\label{sec:transition-debate}
+
+\textbf{快还是慢？}主张快的一方说，转轨是一张无缝的网，单项改革行不通，政府又只有短暂的政治窗口\cite{lipton1990,roland2002}。世界银行把波兰的做法叫作一次“大爆炸”：1990 年 1 月一次放开 90\% 的价格，取消大部分贸易壁垒，让货币在经常账户下可兑换\cite{wdr1996}。世界银行 1996 年的结论是，对中东欧与独联体的大多数经济来说，答案已经清楚：更快、更一致的改革更好\cite{wdr1996}。它说，放开得越彻底、越持久，产出的下降就越小，回升也越强\cite{wdr1996}。调整得慢的国家，产出并没有降得少\cite{wdr1996}。
+% 据: ls_seamless, ro_window, wd_big_bang, wd_answer, wd_stronger, wd_slower
+
+主张慢的一方说，恰当的改革顺序能先拿出看得见的成果，为下一步改革培养支持者\cite{roland2002}。双轨制在放开价格时不剥夺原有的租金，所以没有输家，也就不碰政治约束\cite{roland2002,lau2000}。继续执行计划合同，还能减轻放开价格带来的瓦解\cite{roland2002}。布兰查德与 Kremer 也问，维持现有生产网络的需要，是否为渐进提供了理由\cite{blanchard1997}。
+% 据: ro_constituency, ro_rents, ro_nolosers, ro_disorg, bk_gradualism
+
+两方各有回应。快的一方可以说，俄罗斯算不上真正的一步到位：能源没有放开，第 3 季又放松了预算与信贷\cite{lipton1992}。世界银行也说，匈牙利放开得早、调整拖到 1995 年，仍没能避免深度衰退\cite{wdr1996}。
+% 据: lr_oil, lr_q3, wd_hungary
+
+慢的一方可以说，世界银行自己承认，快与慢这个问题没有单一或简单的答案\cite{wdr1996}。它也说，中国既是成功的改革者，又是渐进的改革者\cite{wdr1996}。
+% 据: wd_nosimple, wd_china_both
+
+东德的转轨几乎是一夜之间完成的\cite{wdr1996}。统一时东部有西部四分之一的人口，GDP 却只有西部的十分之一\cite{wdr1996}。统一带来了现成的制度与近 7,000 亿美元的资金\cite{wdr1996}。可工资的上涨让东部的单位劳动成本升到世界最高，结果是大规模失业\cite{wdr1996}。要不是提前退休等计划，失业率会超过 30\%\cite{wdr1996}。Roland 认为，中欧从产出下降中回升，俄罗斯等没有入盟前景的国家下降得久，一个关键原因在于执法与保护产权的能力\cite{roland2002}。照这个说法，中欧回升得快，不全是速度的功劳（本书的解读）。至今没有定论。
+% 据: wd_gdr_title, wd_gdr_pop, wd_gdr_inst, wd_gdr_700, wd_gdr_wage, wd_gdr_30, ro_recover
+
+\textbf{中国的成功靠双轨，还是靠起点？}一方认为靠的是双轨的设计：没有输家，计划合同照常执行，瓦解被挡住了\cite{roland2002,lau2000}。另一方认为起点同样要紧。世界银行说，有人认为渐进有助于中国的成功，可在中国与越南，关键都是改革本身\cite{wdr1996}。改革的设计与顺序适合两国的经济与政治结构，也适合别的初始条件\cite{wdr1996}。中国农业劳动力多、生产结构扭曲少、国防部门小，都属于这样的初始条件（本书的解读）。布兰查德与 Kremer 列的三个原因，也有两个属于起点与政治控制（本书的解读）。
+% 据: wd_somesay, wd_key, wd_fit, bk_china_low, bk_china_quota
+
+两方也各有回应。双轨的一方可以说，配额继续执行正是布兰查德与 Kremer 列的第二个原因，它属于设计（本书的解读）。起点的一方可以说，越南放开得比中国更广、更快，产出照样年均增长 7\% 以上\cite{wdr1996}。Roland 自己也承认，中国的转轨有哪些成绩只能归于没有民主，很难分清\cite{roland2002}。至今没有定论。
+% 据: wd_vietnam, wd_vietnam7, ro_disentangle
+
+\begin{compare}{休克疗法与双轨渐进}{休克疗法}{双轨渐进}
+\cmprow{代表}{Lipton 与萨克斯；世界银行 1996 年的报告}{Lau、Qian 与 Roland；布兰查德与 Kremer 的部分论证}
+\cmprow{价格}{一次放开，只留约 5\% 受管制\cite{lipton1990}}{计划内冻结，计划外放开；1994 年底九成以上的零售价格放开\cite{roland2002,wdr1996}}
+\cmprow{谁吃亏}{持币者与拿工资的人，实际货币与实际工资大降\cite{lipton1990}}{计划内的买方保住了租金，没有输家\cite{lau2000}}
+\cmprow{产出}{波兰的人均 GDP 先降后升，1995 年回到 1989 年以上（本书的计算）}{中国的人均 GDP 只在 1989、1990 与 1998 年比上年略低，每次不到 2\%（本书的计算）}
+\cmprow{要什么条件}{政府的政治窗口\cite{roland2002}}{能执行计划的政府\cite{lau2000}}
+\cmpsum{两者的目标都是价格由市场决定。分歧在怎样处理旧体制留下的租金与生产链：一次清掉，还是让它们在新体制旁边慢慢缩小（本书的概括）。}
+\end{compare}
+
+\begin{deeper}[史料说明]
+Lau、Qian 与 Roland（2000）只读到 Roland 网站上的标题页与摘要，模型按摘要与 Roland（2002）的转述，\exref{ex:transition-dualtrack}是本书自己的设定。Roland（2002）用的是他网站上的作者稿，页码按 PDF。Lipton 与萨克斯的两篇文章用的是 Brookings 网站上的扫描本，文字层把词连在一起，引文按印刷的写法录入，表 4 的栏目名在页面图像上核对（本书的核对）。Naughton（1995）与科尔奈的《通向自由经济之路》没有读到。国务院 1993 年的两份文件按维基文库的录入本，分税制的那一份录自《国务院公报》，外汇的那一份标注为校对未完成；深圳市政府网站的公报本连接失败。世界银行的数据接口在写作时多次超时，波兰、中国与印度的消费物价没有取得；俄罗斯的消费物价用第 1 章的快照，世界银行没有 1993 年以前的数。
+
+不一致之处：Lipton 与萨克斯在一处说俄罗斯 1992 年 1 月的消费物价上涨了 250\%，在另一处说是 245\%。他们的表 4 按月连乘，1989 年全年是 7.4 倍，他们在正文里说上涨 636\%，即 7.36 倍，差在月度数的舍入（本书的核对）。Roland 说波兰在两年里下降约 20\%，按 Maddison 项目的数据，波兰的 GDP 1989—1991 年下降 15\%。俄罗斯的下降，Roland 说是约 40\%，世界银行说 1990—1995 年约 40\%，按 Maddison 项目的数据 1991—1995 年是 29\%（本书的计算）。中国 1984—1994 年的 GDP，Roland 说增长了近 80\%，Maddison 项目的数是 75\%（本书的计算）。官方数字常常夸大转轨中的下降，几个来源用的数据与时段也不同。
+\end{deeper}
+% 据: lqr_title, ro_title, tx_from, fx_quality, ls_t4_heads, lr_245, ls_636, ro_poland, ro_russia, wd_russia40a, wd_russia40, ro_china
+
+\section{今天还剩什么}\label{sec:transition-legacy}
+
+软预算约束没有随计划一起消失。世界银行说，中国用越来越多的廉价信贷补贴亏损的国有企业，效率损失很大\cite{wdr1996}。靠着很高的国民储蓄，中国暂时消化了这笔代价，经济没有失去根本的稳定\cite{wdr1996}。\chref{ch:japanbubble}引 Caballero、Hoshi 与 Kashyap 的话说，在许多转轨经济里，国有企业由国有银行供给资金继续经营，压抑了私人部门\cite{chk2008}。国有企业、地方政府与银行信贷后来怎样纠缠在一起，是\chref{ch:chinacredit}的题目。
+% 据: wd_cheapcredit, wd_saving96, ck_transition, ck_soe
+
+俄罗斯的财政问题拖到了 1998 年。\chref{ch:intro}讲过，这一年卢布短期国债违约，卢布贬值，消费物价 1998 年上涨 27.7\%，1999 年又上涨 85.7\%\cite{wdi2026}。汇率与财政碰在一起的危机，是\chref{ch:emcrises}的题目。按 Maddison 项目的数据，俄罗斯的人均 GDP 2010 年是 1989 年的 1.7 倍，乌克兰仍只有 1989 年的 95\%（本书的计算）\cite{mpd2023,mpd59src}。\chref{ch:solow}讲过，苏联的投资在上升，增长率却一个十年比一个十年低。解体以后各国的回升也极不均匀（本书的概括）。
+
+中欧与前苏联的差别，Roland 还归于地缘政治\cite{roland2002}。他说，中欧国家预期会加入欧盟，这增强了它们建立执法、守法与产权保护的激励，前苏联国家几乎没有入盟的前景，也就没有这种激励\cite{roland2002}。对这些国家的许多人来说，转轨最重要的意义是从苏联的卫星国变成西方阵营的一员\cite{roland2002}。入盟的前景集中了人们的预期，让转轨显得可信，走回头路的代价也变大了\cite{roland2002}。
+% 据: ro_geo, ro_eu, ro_satellite, ro_credibility, ro_reverse
+
+\begin{takeaways}
+\begin{itemize}
+\item 计划经济留下了过剩货币。按式~\eqref{eq:reconstruction-overhang}，放开价格以后价格水平按$M/(k\bar PY)$上涨：俄罗斯 1992 年 1 月物价上涨 250\%，三个月后过剩货币消失。
+\item 波兰 1990 年一次放开价格、贬值并可兑换，同时管住预算、信贷与工资，月通胀从 78.6\% 降到 4.7\%；俄罗斯放开了价格，却在 1992 年第 3 季放松了预算与信贷，高通胀拖到 1995 年。
+\item 中国的双轨制冻结计划内的数量与价格，计划外按市场定价；式~\eqref{eq:transition-dualtrack}说明，企业按市场价格决定产量，$(p-\bar p)\bar x$是给计划内买方的一次总付转移，所以可以没有输家，前提是计划能执行。
+\item 1994 年，中国用分税制与汇率并轨收拢了双轨留下的财政与外汇缺口。
+\item 产出的下降有需求转移、经互会解体与供给中断等原因；布兰查德与 Kremer 的生产链说明，强制力消失以后，链条越长越容易断。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 按式~\eqref{eq:reconstruction-overhang}，若放开价格以后人们愿意持有的货币比例$k$下降得更多，价格水平会怎样？
+\item 波兰为什么要在放开价格的同时对超标准的工资总额重税？
+\item 在\exref{ex:transition-dualtrack}里，若计划量$\bar x=6$，大于市场的产量 5，式~\eqref{eq:transition-dualtrack}的结论还成立吗？
+\item 按式~\eqref{eq:transition-chain}，链条从 3 道工序增加到 4 道，触发崩溃的私人机会$c$的门槛变成多少？
+\item 为什么说印度 1991 年的改革与波兰 1990 年的改革都是危机推出来的？两者的产出为什么不同？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item 价格水平涨得更高，因为$P/\bar P=M/(k\bar PY)$与$k$成反比。
+\item 价格放开带来一次纠正性的通胀；若工资跟着涨，就会形成工资与物价的螺旋，国有企业的经理又没有力量抵抗加薪。
+\item 不成立。计划量超过市场的产量时，企业的产量就是$\bar x$，边际成本高于市场价格，配置不再有效率，企业还要承担亏损。
+\item $(1/2)^4=0.0625$，私人机会超过最终产品价值的约 6\% 就会让链条停下。
+\item 印度遇到外汇储备只够两星期进口的危机，波兰遇到恶性通胀，危机让改革在政治上可行。印度要放开的是许可证与汇率，没有一条要拆掉的计划生产链；波兰的国有企业失去了计划者的协调，产出先降。
+\end{answers}
+
+中欧的改革者想把自己锚在西欧（本书的概括）。可西欧自己的汇率在 1992 年出了一场危机，随后又走向单一货币。欧洲为什么在 1992 年的汇率危机之后，反而走向了单一货币？
