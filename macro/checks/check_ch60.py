@@ -1301,7 +1301,7 @@ EVENTS = [("\\chref{ch:transition}讲过，中欧的改革者想把自己锚在�
            "赤字从 1989 年占 GDP 的 11.4\\% 降到 1997 年的 2.7\\%"),
           ("第二项就是\\chref{ch:credibility}的通胀偏差", "ch49_credibility", "通胀偏差}（inflation bias）"),
           ("这个模型以\\chref{ch:credibility}的封闭经济模型为本", "ch49_credibility", "\\cite{bg1983}"),
-          ("与之对照的第一代模型是\\chref{ch:emcrises}的题目", "ch61_emcrises", "推导三代货币危机模型（Krugman 1979"),
+          ("与之对照的第一代模型是\\chref{ch:emcrises}的题目", "ch61_emcrises", "推导第一代货币危机模型（克鲁格曼 1979"),
           ("新兴市场的货币危机是\\chref{ch:emcrises}的题目", "ch61_emcrises", "\\label{ch:emcrises}"),
           ("在欧债危机里都成了问题（本书的解读），那是\\chref{ch:eurocrisis}的题目", "ch69_eurocrisis", "\\chapter{欧债危机}"),
           ("金本位下各国怎样调整，是\\chref{ch:depressionworld}的题目", "ch29_depressionworld", "“金色枷锁”"),

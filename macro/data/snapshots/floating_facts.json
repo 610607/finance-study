@@ -9,7 +9,8 @@
   46,
   55,
   58,
-  60
+  60,
+  61
 ],
  "fetch": "data/fetch/floating46.py",
  "citation": "Each row is cited to its document in the bibliography block of Chapter 46 (references_zh.tex): nixon1971, nixon1971b, frus46a, frus46b, pvma1972, bis1972, bis1973, bis1974, bis1976, bisdata46, dornbusch1976, meeserogoff1983, meese1981, boj1986, epa1972, ojc1972, loc46; Rich (2003) and Powell (2005) are the items rich2003 (Chapter 45) and powell2005 (Chapter 37), the same copies; the editor merges the pages of Chapter 46 into them.",

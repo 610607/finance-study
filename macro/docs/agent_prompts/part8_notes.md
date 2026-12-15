@@ -246,3 +246,24 @@ Carried over from the review of Chapter 60:
 - A compare box needs its one-line `\cmpsum`; it summarizes, it does not point to another section.
 - Treaty articles: say which numbering a source prints (the ECB's book gives the Amsterdam numbering with the
   Maastricht one as "ex Article").
+
+## 第 61 章 `ch:emcrises` 新兴市场的货币危机 (`zh/ch61_emcrises.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch61_research.md`. The first-generation model follows
+Obstfeld (1994) §1.2 (Krugman 1979 read only through its Crossref record and Krugman 1999's references); the third
+generation Krugman (1999)'s balance-sheet model, with the book's example of three equilibria. The crises follow the BIS
+Annual Reports of 1995, 1998, 1999 and 2002, Radelet and Sachs (1998) with Table 5, Sachs, Tornell and Velasco (1996),
+Chiodo and Owyang (2002) for the full story of Russia 1998, and the HKMA's slides for Hong Kong; original sin follows
+Eichengreen and Hausmann (1999), Australia as the counter-case. Korea 1997 is the case. Data: the BIS Data Portal's
+daily rates of nine currencies (1994–2002). Hands Chapter 62 its question and Chapter 76 original sin.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 62 (the question), Ch 76 (why some currencies
+can borrow abroad).
+
+Notes for the later chapters:
+- A model's numerical example that the book sets itself (the parameters of `ex:em-third`) is marked 本书的设定 and every
+  derived number is computed in the check (brentq for the equilibria and the leverage threshold).
+- When two documents of one institution date an event differently (the BIS's chronologies of 1998 and 1999 for the
+  won's float), give both in the 史料说明; the narrative follows one of them, cited.
+- A document is never the subject of a sentence: “大事记说” was caught by the check (“国际清算银行在大事记里记下的，是…”).
+
