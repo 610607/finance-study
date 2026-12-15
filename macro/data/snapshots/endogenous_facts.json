@@ -1,0 +1,205 @@
+{
+  "title": "Endogenous growth: quotations of Romer (1990), Aghion and Howitt (1992), Jones (1995) in the Journal of Political Economy and in the Quarterly Journal of Economics, Jones (2019) on Romer, Bloom, Jones, Van Reenen and Webb (2020), the scientific backgrounds of the Prize in Economic Sciences of 2018 and 2025, the press releases of the two prizes, Aghion's Nobel lecture, Crossref records and Library of Congress name authority records",
+  "source": "paulromer.net (Romer's paper); dash.harvard.edu (Aghion and Howitt); web.stanford.edu (Jones's papers, Bloom et al.); nobelprize.org (the scientific backgrounds, the press releases, Aghion's lecture); api.crossref.org; id.loc.gov",
+  "url": "https://paulromer.net/posts/2015/pdf/Endogenous.pdf",
+  "series": "id, dynasty (the country: 美国, or 国际 for the general statements), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch56.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page: Romer's pages are S71-S102; 'DASH's cover (PDF p. 1)' and 'JSTOR's cover (PDF p. 1)' for the repositories' first pages; 'PDF p. N' for Aghion's slides; for the equations typed from a page image, the page and the words 'read from the page image'; 'web page', 'API record' or 'authority record'), quote (verbatim from the text layer, the OCR text, the page image or the record), note (what the row says)",
+  "retrieved": "2026-12-14",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced (the chapter's figures are drawn from the BEA's national accounts, Fernald's TFP series and the book's own calculations). Romer (The University of Chicago Press), Aghion and Howitt (The Econometric Society; Harvard's DASH makes its copy available under the terms for Other Posted Material), Jones (The University of Chicago Press; the Quarterly Journal of Economics; the editors of the Scandinavian Journal of Economics) and Bloom et al. (American Economic Association): short phrases in Chinese translation with the pages cited, equations copied in full with their numbers, and their numbers cited as facts; nothing is reprinted. The scientific backgrounds, press releases and lecture slides are published by the Nobel Prize organisation and The Royal Swedish Academy of Sciences on nobelprize.org; short quotations with attribution (the site's terms are recorded in row nbc_quote of credibility_facts). The JSTOR covers of Jones's papers and the first page of Bloom et al. print e-mail addresses; no row quotes them. The Crossref and Library of Congress records (rows cr_*, loc_*) are bibliographic metadata.",
+  "used_in": [
+    56
+  ],
+  "fetch": "data/fetch/endogenous56.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 56 (references_zh.tex): romer1990, romer1986, lucas1988, ah1992, jones1995, jones1995q, jones2019, bloom2020, nobel2018adv, nobel2025adv, nobel2018, nobel2025, aghion2025, scipy, loc56; a Crossref record is cited with the work it describes.",
+  "notes": "Every quotation of a document with a text layer is copied from the text as data/fetch/verify_web_quotes.py extracts it (pdftotext with and without -layout, the text of an HTML page; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Romer's paper is a scan whose text layer is good enough to be searched; its equations, whose symbols the text layer garbles (8 for δ, q for η), are typed from the page images (rows r90_eq1, r90_eq3, r90_eq11, r90_euler, r90_eq13, r90_eq14). Aghion and Howitt's scan carries an OCR text layer that runs words together: its rows (ah_*) were found by the builder, and are found by data/fetch/endogenous56.py, in the text of their PDF page once spaces and hyphens are removed from both. Jones's two papers of 1995 are scans without a text layer: the builder read them with Tesseract OCR (pdftoppm at 300 dpi, tesseract with its English model), compared each quotation with the page image, and found it in the OCR text of its page once spaces and hyphens are removed; data/fetch/endogenous56.py repeats the OCR when tesseract is installed and counts the rows otherwise. Rows typed from page images (the equations of Romer, Jones, the 2025 background and Aghion's slide; footnotes 29 and 32 of the 2025 background) are not checked against a text. The 2025 background writes r*, z*, g* and z*_SP; the chapter writes r, z, g and z^SP (its star is kept for the neutral rate r*), and writes ξ for Romer's and Jones's research productivity δ (δ is depreciation in the AK model; Jones's δ̄ = δA^φ, the arrival rate of new ideas in his equations (4)-(5), is not used) and g^SP for Romer's g*. Readings of the numbers (checks/check_ch56.py): the figures the rules name, English cardinals ('three', 'five', 'four', 'two') as numbers. Not obtained: Lucas (1988), whose publisher's site refuses automated reading and whose copy in Duke University's repository is behind a bot challenge (the chapter describes his model through Romer (1990), the 2018 background and Jones (2019), and writes its own minimal version); Romer (1986), Rebelo (1991), Kremer (1993), Aghion et al. (2005), Acemoglu, Aghion and Zilibotti (2006) and Jones and Williams (1998), cited through the backgrounds, Jones (2019) and Aghion's slides; Young (1992) and Krugman's and Barro's comments are rows of eastasia_facts (Chapter 42).",
+  "sources": {
+    "romer1990_56": {
+      "url": "https://paulromer.net/posts/2015/pdf/Endogenous.pdf",
+      "format": "pdf",
+      "sha256": "97fedcd0fa544a664cd4604b05638dbe3010d1746eb346ee79f81201185c0379",
+      "version": "Paul M. Romer, 'Endogenous Technological Change', Journal of Political Economy 98(5, Part 2), October 1990, pp. S71-S102: a scan of the published pages with a text layer, on the author's site (printed page = S + (PDF page + 70))",
+      "retrieved": "2026-12-14"
+    },
+    "romer1990img_56": {
+      "url": "https://paulromer.net/posts/2015/pdf/Endogenous.pdf",
+      "format": "image",
+      "sha256": "97fedcd0fa544a664cd4604b05638dbe3010d1746eb346ee79f81201185c0379",
+      "version": "the same file as romer1990_56: equations (1'), (3) and (11)-(14) and the Euler equation are typed from the page images, whose symbols the text layer garbles",
+      "retrieved": "2026-12-14"
+    },
+    "nb18_56": {
+      "url": "https://www.nobelprize.org/uploads/2018/10/advanced-economicsciencesprize2018.pdf",
+      "format": "pdf",
+      "sha256": "47edcec17318af336b8f7cb2a40259a20c618a947761599e86afc81435ebc53a",
+      "version": "The Committee for the Prize in Economic Sciences in Memory of Alfred Nobel, 'Economic Growth, Technological Change, and Climate Change', scientific background, 8 October 2018, The Royal Swedish Academy of Sciences (printed page = PDF page - 2)",
+      "retrieved": "2026-12-14"
+    },
+    "nb25_56": {
+      "url": "https://www.nobelprize.org/uploads/2025/10/advanced-economicsciencesprize2025-1.pdf",
+      "format": "pdf",
+      "sha256": "dd3fbcbd15c339d2b9c733264b0f7a501357f2d682fe32d7c1b1cfeedd800739",
+      "version": "The Committee for the Prize in Economic Sciences in Memory of Alfred Nobel, scientific background to the Prize in Economic Sciences 2025, The Royal Swedish Academy of Sciences, October 2025 (printed page = PDF page - 2)",
+      "retrieved": "2026-12-14"
+    },
+    "nb25img_56": {
+      "url": "https://www.nobelprize.org/uploads/2025/10/advanced-economicsciencesprize2025-1.pdf",
+      "format": "image",
+      "sha256": "dd3fbcbd15c339d2b9c733264b0f7a501357f2d682fe32d7c1b1cfeedd800739",
+      "version": "the same file as nb25_56: equations (4), (9), (10) and (14) and footnotes 29 and 32 are typed from the page images, where the text layer drops the stars and the fraction bars",
+      "retrieved": "2026-12-14"
+    },
+    "jones2019img_56": {
+      "url": "https://web.stanford.edu/~chadj/RomerNobel.pdf",
+      "format": "image",
+      "sha256": "b9286b3f00c1302957153fd63005c292058419465c7bf123e27c21e110b85e7e",
+      "version": "the same file as jones2019_56: equations (1)-(3) are typed from the page images, where the text layer drops the dots of the time derivatives",
+      "retrieved": "2026-12-14"
+    },
+    "aghlecimg_56": {
+      "url": "https://www.nobelprize.org/uploads/2025/12/lecture-aghion.pdf",
+      "format": "image",
+      "sha256": "d10900a74b2684acb84d81b454a03d645ffd1b205fe5365e023219800a795865",
+      "version": "the same file as aghlec_56: the equation of slide 33 is typed from the page image",
+      "retrieved": "2026-12-14"
+    },
+    "pr18_56": {
+      "url": "https://www.nobelprize.org/prizes/economic-sciences/2018/press-release/",
+      "format": "html",
+      "sha256": "e896b20169986a0c40bb39efe23574bd917dce1f2d743ceba6f3ed197568c664",
+      "version": "The Royal Swedish Academy of Sciences, press release of 8 October 2018 on the Prize in Economic Sciences 2018 (web page)",
+      "retrieved": "2026-12-14"
+    },
+    "pr25_56": {
+      "url": "https://www.nobelprize.org/prizes/economic-sciences/2025/press-release/",
+      "format": "html",
+      "sha256": "367812a875a8f1116af47e46a92d144e8cdb7250a8d3b03590c8dcadc6520f9d",
+      "version": "The Royal Swedish Academy of Sciences, press release of 13 October 2025 on the Prize in Economic Sciences 2025 (web page)",
+      "retrieved": "2026-12-14"
+    },
+    "aghlec_56": {
+      "url": "https://www.nobelprize.org/uploads/2025/12/lecture-aghion.pdf",
+      "format": "pdf",
+      "sha256": "d10900a74b2684acb84d81b454a03d645ffd1b205fe5365e023219800a795865",
+      "version": "Philippe Aghion, 'The Economics of Creative Destruction', Nobel Prize lecture, the slides (55 pages; cited by PDF page)",
+      "retrieved": "2026-12-14"
+    },
+    "ah1992_56": {
+      "url": "https://dash.harvard.edu/server/api/core/bitstreams/7312037d-2b2d-6bd4-e053-0100007fdf3b/content",
+      "format": "image",
+      "sha256": "fa4500c6a4fd7274214c2983545a3534640ce64bb27701aa14d58a68d7d5ff60",
+      "version": "Philippe Aghion and Peter Howitt, 'A Model of Growth Through Creative Destruction', Econometrica 60(2), March 1992, pp. 323-351, a scan of the published pages in Harvard's DASH repository, made available under its terms for Other Posted Material (LAA); the first PDF page is DASH's cover (printed page = PDF page + 321); the text layer is the scanner's OCR, which often runs words together, so its quotations are checked as format image: each was found by the builder in the text of its PDF page once spaces and hyphens are removed from both",
+      "retrieved": "2026-12-14"
+    },
+    "jones1995_56": {
+      "url": "https://web.stanford.edu/~chadj/JonesJPE95.pdf",
+      "format": "image",
+      "sha256": "03bf9374bcfd127067df8ccd81499d702c39b31006d74fc70a88eaf0056a7354",
+      "version": "Charles I. Jones, 'R & D-Based Models of Economic Growth', Journal of Political Economy 103(4), August 1995, pp. 759-784, a JSTOR scan on the author's page at Stanford University; the first PDF page is JSTOR's cover, whose contact address is not quoted (printed page = PDF page + 757); a scan without a text layer: the builder read its pages with Tesseract OCR (pdftoppm at 300 dpi), and each quotation, compared with the page image, was found in the OCR text of its PDF page once spaces and hyphens are removed from both; the equations are typed from the page images",
+      "retrieved": "2026-12-14"
+    },
+    "jones1995q_56": {
+      "url": "https://web.stanford.edu/~chadj/JonesQJE1995.pdf",
+      "format": "image",
+      "sha256": "6e750c3bbc93f7e3dc0e8396fd79ba5b7817f3e5670124cb6a88fb2014699813",
+      "version": "Charles I. Jones, 'Time Series Tests of Endogenous Growth Models', Quarterly Journal of Economics 110(2), May 1995, pp. 495-525, a JSTOR scan on the author's page at Stanford University (printed page = PDF page + 493); a scan without a text layer: the builder read its pages with Tesseract OCR (pdftoppm at 300 dpi), and each quotation, compared with the page image, was found in the OCR text of its PDF page once spaces and hyphens are removed from both; the equations are typed from the page images",
+      "retrieved": "2026-12-14"
+    },
+    "jones2019_56": {
+      "url": "https://web.stanford.edu/~chadj/RomerNobel.pdf",
+      "format": "pdf",
+      "sha256": "b9286b3f00c1302957153fd63005c292058419465c7bf123e27c21e110b85e7e",
+      "version": "Charles I. Jones, 'Paul Romer: Ideas, Nonrivalry, and Endogenous Growth', Scandinavian Journal of Economics 121(3), 2019, pp. 859-883, the published pages on the author's page at Stanford University (printed page = PDF page + 858)",
+      "retrieved": "2026-12-14"
+    },
+    "bloom2020_56": {
+      "url": "https://web.stanford.edu/~chadj/IdeaPF.pdf",
+      "format": "pdf",
+      "sha256": "a612b28829cbc90a66d3b42c001b4f46c6c24d4ac38a0e4b3fe1a06eb7c0656d",
+      "version": "Nicholas Bloom, Charles I. Jones, John Van Reenen and Michael Webb, 'Are Ideas Getting Harder to Find?', American Economic Review 110(4), April 2020, pp. 1104-1144, the published pages on Jones's page at Stanford University (printed page = PDF page + 1103; the first page prints the authors' e-mail addresses, not quoted)",
+      "retrieved": "2026-12-14"
+    },
+    "cr_romer1990_56": {
+      "url": "https://api.crossref.org/works/10.1086/261725",
+      "format": "json",
+      "sha256": "e08b64d6acb1820683e4af22963e59f64b4df2a8230cbfb02d11bfb844918d48",
+      "version": "Crossref, the record of DOI 10.1086/261725: Romer (1990), Journal of Political Economy",
+      "retrieved": "2026-12-14"
+    },
+    "cr_romer1986_56": {
+      "url": "https://api.crossref.org/works/10.1086/261420",
+      "format": "json",
+      "sha256": "057ec07bbcfb53d76b399b813c97c1d0aec43ae5b06b9b3be2acb353ce8838ef",
+      "version": "Crossref, the record of DOI 10.1086/261420: Romer (1986), Journal of Political Economy",
+      "retrieved": "2026-12-14"
+    },
+    "cr_lucas1988_56": {
+      "url": "https://api.crossref.org/works/10.1016/0304-3932(88)90168-7",
+      "format": "json",
+      "sha256": "7a90bcb8b7778f8b8bd05abca00b7165ffd04c3a6e3893112fe07b7e748819c8",
+      "version": "Crossref, the record of DOI 10.1016/0304-3932(88)90168-7: Lucas (1988), Journal of Monetary Economics",
+      "retrieved": "2026-12-14"
+    },
+    "cr_ah1992_56": {
+      "url": "https://api.crossref.org/works/10.2307/2951599",
+      "format": "json",
+      "sha256": "c265da355c303a93a4bb2eff3c25f3ec7aa55d18216968d0962841ce5df87129",
+      "version": "Crossref, the record of DOI 10.2307/2951599: Aghion and Howitt (1992), Econometrica",
+      "retrieved": "2026-12-14"
+    },
+    "cr_jones1995_56": {
+      "url": "https://api.crossref.org/works/10.1086/262002",
+      "format": "json",
+      "sha256": "dcb53215f0ab8e487a9abd95516bce25e022b9c3d28560d48ae7349d6bb79d30",
+      "version": "Crossref, the record of DOI 10.1086/262002: Jones (1995), Journal of Political Economy",
+      "retrieved": "2026-12-14"
+    },
+    "cr_jones1995q_56": {
+      "url": "https://api.crossref.org/works/10.2307/2118448",
+      "format": "json",
+      "sha256": "2a91493a3accc3193498e2ac589c8793a1ed8324837c91f31c3027f3c10772ad",
+      "version": "Crossref, the record of DOI 10.2307/2118448: Jones (1995), Quarterly Journal of Economics",
+      "retrieved": "2026-12-14"
+    },
+    "cr_jones2019_56": {
+      "url": "https://api.crossref.org/works/10.1111/sjoe.12370",
+      "format": "json",
+      "sha256": "2d4477be915fb9810b94660738c7dd9c41dbaf50bdfba9698227e07c2f74cf53",
+      "version": "Crossref, the record of DOI 10.1111/sjoe.12370: Jones (2019), Scandinavian Journal of Economics",
+      "retrieved": "2026-12-14"
+    },
+    "cr_bloom2020_56": {
+      "url": "https://api.crossref.org/works/10.1257/aer.20180338",
+      "format": "json",
+      "sha256": "7e2c715c9b17e7020cab7bc7c7ce98c8692bf663533b38dd2e7539c340742133",
+      "version": "Crossref, the record of DOI 10.1257/aer.20180338: Bloom, Jones, Van Reenen and Webb (2020), American Economic Review",
+      "retrieved": "2026-12-14"
+    },
+    "cr_scipy_56": {
+      "url": "https://api.crossref.org/works/10.1038/s41592-019-0686-2",
+      "format": "json",
+      "sha256": "d92da5bc0eb32748c6f23b5e96ae74bac75662f5ee32963a96ff2b9813d2d578",
+      "version": "Crossref, the record of DOI 10.1038/s41592-019-0686-2: Virtanen et al. (2020), Nature Methods (SciPy 1.0)",
+      "retrieved": "2026-12-14"
+    },
+    "loc_romer56": {
+      "url": "https://id.loc.gov/authorities/names/n86005012.madsrdf.json",
+      "format": "json",
+      "sha256": "038541929823c748821e2d734459ac39e9ca405b9dcf6c08c508f69c08cdba1a",
+      "version": "Library of Congress Name Authority File, record n86005012 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    },
+    "loc_aghion56": {
+      "url": "https://id.loc.gov/authorities/names/n88043542.madsrdf.json",
+      "format": "json",
+      "sha256": "a4b35b9de9dd94f879dd74170402c8830799a0401cc621ec0ca45ebfe4d41527",
+      "version": "Library of Congress Name Authority File, record n88043542 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    },
+    "loc_howitt56": {
+      "url": "https://id.loc.gov/authorities/names/n86029896.madsrdf.json",
+      "format": "json",
+      "sha256": "46e68d1304127695fbefa77bb3bb9ecc853a7aaa16acfa5347230cefb2e70bf7",
+      "version": "Library of Congress Name Authority File, record n86029896 (MADS/RDF JSON)",
+      "retrieved": "2026-12-14"
+    }
+  }
+}
