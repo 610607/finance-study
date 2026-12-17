@@ -1,0 +1,120 @@
+{
+  "title": "Secular stagnation, the neutral rate and debt at low interest rates: quotations of Lawrence H. Summers's keynote address at the NABE Policy Conference (24 February 2014, Business Economics 2014); Ben S. Bernanke's blog posts of 31 March and 1 April 2015 on secular stagnation and the global savings glut and Summers's reply of 1 April 2015; the Federal Reserve Bank of New York's page on the natural rate of interest and its Terms of Use; Thomas Laubach and John C. Williams, 'Measuring the Natural Rate of Interest' (November 2001); Kathryn Holston, Thomas Laubach and John C. Williams (2016, 2023); Łukasz Rachel and Lawrence H. Summers, 'On Secular Stagnation in the Industrialized World' (Brookings Papers on Economic Activity, Spring 2019) with Arvind Krishnamurthy's comment, and its Brookings page; Olivier Blanchard, 'Public Debt and Low Interest Rates' (PIIE Working Paper 19-4, February 2019); Ricardo Reis, 'The constraint on public debt when r < g but g < m' (BIS Working Papers No 939, May 2021)",
+  "source": "larrysummers.com (Summers 2014); brookings.edu (Bernanke's and Summers's posts, Rachel and Summers with the comments, its page); newyorkfed.org (the r-star page, the Terms of Use, Holston, Laubach and Williams 2023); federalreserve.gov (Laubach and Williams 2001); frbsf.org (Holston, Laubach and Williams 2016); piie.com (Blanchard); bis.org (Reis)",
+  "url": "http://larrysummers.com/wp-content/uploads/2014/06/NABE-speech-Lawrence-H.-Summers1.pdf",
+  "series": "id, dynasty (the country or group: 美国, 日本, 欧元区, 国际), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch70.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for Summers 2014, the PDF page for the other PDFs; 'web page' for the pages of the Brookings Institution and the New York Fed), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "The New York Fed's pages: its Terms of Use grant a non-exclusive license to use, copy and distribute content with the attribution it gives (rows ny_tou, ny_attrib). Reis's BIS Working Paper: 'Brief excerpts may be reproduced or translated provided the source is stated' (row re_license). The Federal Reserve Board's and the Federal Reserve Bank of San Francisco's working papers, the New York Fed's Staff Report, Summers's address, Bernanke's and Summers's posts, Rachel and Summers's paper with the comments and Blanchard's working paper: short phrases in Chinese translation, the pages cited, read in the copies their authors or institutions host. No figure, chart or table of any source is reproduced: the chapter's figures are drawn from the New York Fed's workbook (snapshots stagnation_hlw, stagnation_hlwpar), the Federal Reserve's H.15 (stagnation_us), the BEA (bea_nipa_annual), AMECO (stagnation_japan) and the Ministry of Finance (mof_jgb_curves). No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the contact lines of the New York Fed's page and the Brookings page, the authors' e-mails and thanks in Laubach and Williams, Holston, Laubach and Williams and Reis, the thanks and the biographical note of Summers's address, Blanchard's author's note and the institute's address, and Rachel and Summers's conflict of interest disclosure are left out.",
+  "used_in": [
+    70
+  ],
+  "fetch": "data/fetch/stagnation70.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 70 (references_zh.tex): summers2014, bernanke2015a, bernanke2015b, summers2015, nyfed2026, lw2001, hlw2016, hlw2023, rachel2019, blanchard2019, reis2021.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Rachel and Summers's PDF carries Arvind Krishnamurthy's comment (rows kr_*). Summers's sentence on the relative price of capital goods is broken by a figure in the text layer, so row su_r4 stops at 'the relative price'; the numbers of his Figure 12 (rows su_tax40, su_formula, su_cases) are read from the text layer of the figure, which the chapter recomputes and does not reproduce. The New York Fed's page drops the first letter of its first paragraph into a decorated capital, so row ny_models begins with 'Laubach-Williams'. Readings of the numbers (checks/check_ch70.py): the figures its rules name, in order (a row without rules reads every figure it prints; a row with an empty list reads none); English cardinals as numbers.",
+  "sources": {
+    "summers14_70": {
+      "url": "http://larrysummers.com/wp-content/uploads/2014/06/NABE-speech-Lawrence-H.-Summers1.pdf",
+      "format": "pdf",
+      "sha256": "7d121da8074cce00e28ed208f83f44f1ba8b9996b1dbffa6cab14a1334838d7d",
+      "version": "Lawrence H. Summers, 'U.S. Economic Prospects: Secular Stagnation, Hysteresis, and the Zero Lower Bound', Business Economics 49 (2), 2014, pp. 65-73 (keynote address at the NABE Policy Conference, 24 February 2014; printed page = PDF page + 64), the PDF on the author's website; the thanks of the opening and the biographical note are not quoted, no figure is reproduced",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bern15a_70": {
+      "url": "https://www.brookings.edu/articles/why-are-interest-rates-so-low-part-2-secular-stagnation/",
+      "format": "html",
+      "sha256": "cc16fdb12f8713d826985bcfe4197e80f694e7d85f8093dfb667fec2deccaace",
+      "version": "Ben S. Bernanke, 'Why are interest rates so low, part 2: Secular stagnation', Brookings Institution, Ben Bernanke's Blog, 31 March 2015, the page read as text (tags removed), December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bern15b_70": {
+      "url": "https://www.brookings.edu/articles/why-are-interest-rates-so-low-part-3-the-global-savings-glut/",
+      "format": "html",
+      "sha256": "136ca606ef0fc21a3fd2a8acf0b4c9141b49411081fc5ef7f3544e7e8dbb72df",
+      "version": "Ben S. Bernanke, 'Why are interest rates so low, part 3: The Global Savings Glut', Brookings Institution, Ben Bernanke's Blog, 1 April 2015, the page read as text (tags removed), December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "summ15_70": {
+      "url": "https://www.brookings.edu/articles/on-secular-stagnation-larry-summers-responds-to-ben-bernanke/",
+      "format": "html",
+      "sha256": "0db790f7114bc87ecf5212ce9fdc2822288e1bb2536a4c4324f64bba01a67ddb",
+      "version": "Lawrence H. Summers, 'On secular stagnation: Larry Summers responds to Ben Bernanke', Brookings Institution, Ben Bernanke's Blog, 1 April 2015, the page read as text (tags removed), December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "rstar_70": {
+      "url": "https://www.newyorkfed.org/research/policy/rstar",
+      "format": "html",
+      "sha256": "be7d5e106ab2d87ead5775d74e2426bd50501e348aee403c25ff7d5c391e2f1d",
+      "version": "Federal Reserve Bank of New York, 'Measuring the Natural Rate of Interest' (the r-star page), read as text (tags removed), December 2026; the contact line is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "nyfedtou_70": {
+      "url": "https://www.newyorkfed.org/privacy/termsofuse.html",
+      "format": "html",
+      "sha256": "88a93e8089455cd9bd131ea48d87dc90fa190e71e53e427372220ae7a25a328f",
+      "version": "Federal Reserve Bank of New York, Terms of Use, read as text (tags removed), December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "lw01_70": {
+      "url": "https://www.federalreserve.gov/pubs/feds/2001/200156/200156pap.pdf",
+      "format": "pdf",
+      "sha256": "d3620af2582459089badc479dc7787f0b74bcb81ac67e17e73af9cba97b2d7af",
+      "version": "Thomas Laubach and John C. Williams, 'Measuring the Natural Rate of Interest', Board of Governors of the Federal Reserve System, Finance and Economics Discussion Series 2001-56, November 2001, the PDF on the Federal Reserve Board's website (PDF pages); the authors' contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "hlw16_70": {
+      "url": "https://www.frbsf.org/wp-content/uploads/wp2016-11.pdf",
+      "format": "pdf",
+      "sha256": "5fe29ff0555b957ef3f9bb88c1770d16f3debbd55ee4352ce1b5f45d95a927c5",
+      "version": "Kathryn Holston, Thomas Laubach and John C. Williams, 'Measuring the Natural Rate of Interest: International Trends and Determinants', Federal Reserve Bank of San Francisco Working Paper 2016-11, December 2016, the PDF on the bank's website (PDF pages); the authors' contact lines and thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "hlw23_70": {
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr1063.pdf",
+      "format": "pdf",
+      "sha256": "8e979f9586cde90b45ead78df33735ac0df5ccba9b4d070ec33ffb36c97e0ce8",
+      "version": "Kathryn Holston, Thomas Laubach and John C. Williams, 'Measuring the Natural Rate of Interest after COVID-19', Federal Reserve Bank of New York Staff Reports, no. 1063, June 2023, the PDF on the bank's website (PDF pages); the authors' contact lines and thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "rs19_70": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2019/03/RachelSummers_web.pdf",
+      "format": "pdf",
+      "sha256": "9f1ca5407b3ec8177b74b99e2b949c8b70c2fb37874961e07b87d085e8e40606",
+      "version": "Łukasz Rachel and Lawrence H. Summers, 'On Secular Stagnation in the Industrialized World', Brookings Papers on Economic Activity, Spring 2019, with the comments of Gauti Eggertsson and Arvind Krishnamurthy and the general discussion, the typeset PDF (76 pages) on the Brookings Institution's website (PDF pages); the conflict of interest disclosure is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "rs19page_70": {
+      "url": "https://www.brookings.edu/articles/on-falling-neutral-real-rates-fiscal-policy-and-the-risk-of-secular-stagnation/",
+      "format": "html",
+      "sha256": "5f1e2554487dbf945ab9e13de01a3271acebbebaf343864d8872fd9922532262",
+      "version": "Brookings Institution, the page of Rachel and Summers's paper in the Spring 2019 Brookings Papers on Economic Activity, read as text (tags removed), December 2026; the contact line is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "blanchard19_70": {
+      "url": "https://www.piie.com/sites/default/files/documents/wp19-4.pdf",
+      "format": "pdf",
+      "sha256": "685ccd1e4311719b5a5765fa520fe677edb6cee55f0e4ab79f8b3266e1d1fa41",
+      "version": "Olivier Blanchard, 'Public Debt and Low Interest Rates', Peterson Institute for International Economics Working Paper 19-4, February 2019, the PDF on the institute's website (PDF pages); the author's note and the institute's address are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "reis21_70": {
+      "url": "https://www.bis.org/publications/working-paper-939-constraint-public-debt-when-r-g-g-m.pdf",
+      "format": "pdf",
+      "sha256": "a737cf0e02df5ff85f9b4d3e0e7229c17f0c490bd614c91d01e6ab3a972c292f",
+      "version": "Ricardo Reis, 'The constraint on public debt when r < g but g < m', BIS Working Papers No 939, May 2021, the PDF on the Bank for International Settlements' website (PDF pages); 'Brief excerpts may be reproduced or translated provided the source is stated'; the author's contact line and thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    }
+  }
+}

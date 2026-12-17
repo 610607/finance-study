@@ -485,3 +485,40 @@ Notes for the later chapters:
   real depreciation in Shambaugh is a fall of the home currency's real value (a rise of q = eP^f/P); “primary law” is
   the EU treaties; the minimum period between issue and purchase is the ECB's explanation, the conclusion the Court's;
   give an order's own date, not its press release's; keep qualifiers such as “by mid-2011, not including guarantees”.
+
+## 第 70 章 `ch:stagnation` 长期停滞、中性利率与低利率下的债务 (`zh/ch70_stagnation.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch70_research.md`. Summers's NABE keynote of 24 February
+2014 (the Business Economics text on his own site), Bernanke's two Brookings blog posts of 31 March and 1 April 2015 and
+Summers's reply, the New York Fed's r-star page, Terms of Use and its workbook of current Holston–Laubach–Williams
+estimates (December 2026), Laubach and Williams's FEDS working paper of 2001, Holston, Laubach and Williams (FRBSF
+working paper 2016-11; New York Fed Staff Report 1063, 2023), Rachel and Summers in BPEA Spring 2019 (with
+Krishnamurthy's comment and the general discussion), Blanchard's PIIE working paper 19-4 and Reis's BIS working paper
+939. Data: the Federal Reserve Board's H.15 (one zip of XML), BEA's annual nominal GDP, Chapter 3's MOF yields and
+Chapter 50's AMECO archive for Japan. Answers Chapter 69's question and hands Chapter 71 its own (why “who gets the
+money” decides what a policy does).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 71 (the question), 73 (the pandemic deficits and
+the US $r-g$ gap), 74 (the rise of rates from 2022), 75 (who pays the debt; Japan), 79 (population).
+
+Notes for the later chapters:
+- The New York Fed's workbook is revised with every update; quote the copy and say “这一版”. Its estimates are
+  one-sided. The workbook writes trend growth g; Ch 70 writes it γ (g is nominal growth in the debt dynamics). The 90%
+  band (±1.645 final standard errors, normal) is the book's own setting.
+- H.15's whole release comes as one zip (Output.aspx?rel=H15&filetype=zip); the XML header carries a contact e-mail
+  that is never copied. Monthly series start in April 1953, so full-year means start in 1954. The release name “H.15”
+  is masked in the check script so that it is not read as a number.
+- MOF's JGB curves keep only month-ends before 2013: Japan's annual 10-year yield is the mean of month-end values
+  (the case box says so).
+- Rachel and Summers's BPEA PDF carries Krishnamurthy's comment and the discussion; write “讨论纪要里，X 说”. Summers
+  2014: printed page = PDF page + 64. Blanchard 2019: do not quote the Author's Note.
+- Readability: the first draft had dec2 at 6.2 per thousand. Narrative values are rounded to one decimal; the examples
+  keep the workbook's precision (1.085, 5.001 and so on), so a reader can redo them.
+- Not obtained: Laubach and Williams's published version of 2003, Summers's IMF speech (Bernanke's account only),
+  Caballero–Farhi–Gourinchas on safe assets, Sheiner 2018 (only as Blanchard reports it). The 史料说明 says so.
+- After the review: r − g in the legacy is the gap by which nominal growth exceeds the 10-year yield (9.6 points in 2021,
+  0.7 in 2025); say which way round. A debate gives each side its own concessions from its own source (Bernanke's
+  credit-risk caveat, Summers's “I agree with Ben” on the open economy); a commentator who argues both ways
+  (Krishnamurthy: more fiscal space with high convenience yields, but too much debt is no longer safe) goes on both
+  sides. Blanchard prefers his tax-adjusted Figure 6, whose low average rate largely reflects the non-neutrality of
+  taxation to inflation in the 1970s and 1980s.
