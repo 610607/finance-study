@@ -1,0 +1,240 @@
+{
+ "title": "The currency hierarchy, sanctions and de-dollarization: quotations of the joint statement of 26 February 2022 and the U.S. Treasury's releases of 28 February 2022 and 10 December 2024; the G7 leaders' statement on ERA loans (25 October 2024); the European Commission's proposal of a Reparations Loan to Ukraine (COM(2025) 3502, 3 December 2025) and the European Council's conclusions of 18 December 2025; Bertaut, von Beschwitz and Curcuru, 'The International Role of the U.S. Dollar - 2025 Edition' (FEDS Notes, 18 July 2025) and the Federal Reserve's releases of 31 October 2013, 19 and 31 March 2020 and 28 July 2021; the ECB's The international role of the euro (June 2025 and June 2026); Pan Gongsheng's speech at the Lujiazui Forum (18 June 2025), the People's Bank of China's page of its leaders and its RMB internationalization report of 2026; Gourinchas, Rey and Govillot, 'Exorbitant Privilege and Exorbitant Duty' (IMES 2010-E-20); the Bureau of Economic Analysis's release of 24 September 2026 and its historical comparisons; Bonizzi, Kaltenbrunner and Michell (2019) and Wray (2019), real-world economics review no. 89; the Banco Central del Ecuador's Memoria Anual 2000 and La Economía Ecuatoriana Luego de 10 Años de Dolarización (2010); the BCEAO's pages 'Histoire du Franc CFA' and 'Réforme du franc CFA' (21 December 2019); the ECB's Convergence Report of June 2025 and its release of 1 January 2026; the Library of Congress's record of Jamil Mahuad",
+ "source": "bidenwhitehouse.archives.gov; home.treasury.gov; commission.europa.eu; www.eeas.europa.eu; www.federalreserve.gov; www.ecb.europa.eu; www.pbc.gov.cn; www.imes.boj.or.jp; www.bea.gov; paecon.net and www.paecon.net; contenido.bce.fin.ec; www.bceao.int; id.loc.gov",
+ "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-international-role-of-the-u-s-dollar-2025-edition-20250718.html",
+ "series": "id, dynasty (美国, 欧盟, 七国集团, 国际, 中国, 厄瓜多尔, 西非 or 保加利亚), year (of the document; of birth for the authority record), year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch76.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs, 'unnumbered (PDF p. N)' for an unnumbered page, 'summary p. N (PDF p. M)' for the summary of the People's Bank's report; 'web page' for the pages; 'authority record' for the record), quote (verbatim from the text of the page, the text layer of the PDF or the record), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-17",
+ "license": "Official publications quoted in short passages with the source stated, for criticism and teaching: the United States' (the White House's archived statements, the Treasury's releases, the Federal Reserve Board's note and releases and the Bureau of Economic Analysis's release and table, in the public domain; Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts)); the European Union's (the Commission's proposal and the European Council's conclusions as the European External Action Service publishes them; reuse is authorised provided the source is acknowledged); the ECB's reports and pages (reproduction permitted provided the source is acknowledged); the People's Bank of China's speech, page and report (short quotations with the source stated); the Banco Central del Ecuador's report and study and the BCEAO's pages (short quotations with the source stated). Papers in copyright, read in the copies their publishers or institutions host (the IMES discussion paper of Gourinchas, Rey and Govillot, whose first page reads 'Do not reprint or reproduce without permission'; the real-world economics review's PDFs of Bonizzi, Kaltenbrunner and Michell and of Wray): short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. The copies read are not committed. No figure, chart or table of any source is reproduced (rows of the BCEAO's table of parities and of the BEA's table of historical comparisons are cited for their numbers). No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact or acknowledgement line: the title-page footnote of the IMES paper, the affiliations and the comment address of the review's papers, the media contacts of the Federal Reserve's and the ECB's releases and the contact block of the European External Action Service's page are left out. The Library of Congress's authority record is a fact of the record.",
+ "used_in": [
+  76
+ ],
+ "fetch": "data/fetch/hierarchy76.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 76 (references_zh.tex): js2022 (the joint statement), ust2022 (the Treasury's release of 28 February 2022), era2024 (the G7 statement and the Treasury's release of 10 December 2024), ec2025rl, euco2025, bertaut2025, frbswap76 (the four releases of the Federal Reserve), ecbire2025, ecbire2026, pan2025 (the speech and the page of the leaders), pbcrmb2026, gourinchas2010 (Chapter 36's item, with a note of Chapter 76), bea2026q2 (the release and the table), bonizzi2019, wray2019, bce2000, bce2010, bceao2019 (the two pages of the BCEAO), ecbbg76 (the Convergence Report and the release of 1 January 2026), loc76.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized, words hyphenated at a line end joined, the line breaks inside Chinese text removed), and each PDF quotation was found on the one PDF page its juan column gives. Printed pages: the Commission's proposal, its cover unnumbered, then PDF page - 1; the ECB's two reports and its Convergence Report, PDF page - 1; the People's Bank's report, the summary on PDF pages 2-4 printed 1-3, the text PDF page - 6; the IMES paper, its abstract page (PDF page 3) unnumbered, then PDF page - 3; the BEA's release as it prints ('Page N of 6'), its table of historical comparisons one unnumbered page; the review's two papers, Bonizzi, Kaltenbrunner and Michell PDF page + 45, Wray (the whole issue) as printed; the Banco Central del Ecuador's report PDF page + 31 and its study PDF page - 1. The BCEAO's table of parities writes decimals with a comma (1,70; 655,957) and the Banco Central del Ecuador's report writes thousands with a point (25.000): checks/check_ch76.py reads them so. The ECB's sentence on the central banks that made no changes in the currencies they invested in begins 'over two-thirds of', with 'two-thirds' hyphenated at the end of a line: the row quotes the rest. The ECB's report of June 2025 says that the decline in the holdings of euro area government debt of the countries not geopolitically aligned with the West 'have been limited to 5% of pre-invasion levels' and, in its special feature, that they 'dropped by 5% relative to pre-invasion levels': a decline of 5%. The Library of Congress's record of Mahuad has no dates in its heading; a source note from the Diccionario biográfico ecuatoriano (2000) gives his birth; another source note of the record, from a web site of 2004, gives the date of his fall wrongly and is not used. Readings of the numbers (checks/check_ch76.py): every figure a quotation prints, in order, unless READINGS names its figures; dates count as figures.",
+ "sources": {
+  "js0226_76": {
+   "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/02/26/joint-statement-on-further-restrictive-economic-measures/",
+   "format": "html",
+   "sha256": "a15798e98b1c06ae64dd6ded9a1150cd42b387ea7e309613a0aea06906fe1f6a",
+   "version": "The White House (archived site of the Biden administration), statement, 'Joint Statement on Further Restrictive Economic Measures', February 26, 2022",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "jy0612_76": {
+   "url": "https://home.treasury.gov/news/press-releases/jy0612",
+   "format": "html",
+   "sha256": "56e55add2cd8e3093d1e5c6831e91bb411991d796d6d3a42387292f9aa50e18f",
+   "version": "U.S. Department of the Treasury, press release jy0612, 'Treasury Prohibits Transactions with Central Bank of Russia and Imposes Sanctions on Key Sources of Russia’s Wealth', February 28, 2022",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "era_76": {
+   "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/10/25/g7-leaders-statement-on-extraordinary-revenue-acceleration-era-loans/",
+   "format": "html",
+   "sha256": "b3c1659c4d924bbdeb8871685e4a7fc1dbaba8b7af7b65359026485fedb077a8",
+   "version": "The White House (archived site of the Biden administration), statement, 'G7 Leaders’ Statement on Extraordinary Revenue Acceleration (ERA) Loans', October 25, 2024",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "jy2744_76": {
+   "url": "https://home.treasury.gov/news/press-releases/jy2744",
+   "format": "html",
+   "sha256": "1375d7f18d9d42d5d33de6a6ecbce1366d95fcdb93659c424d6868c6efddef80",
+   "version": "U.S. Department of the Treasury, press release jy2744, December 10, 2024 (the disbursement of $20 billion of ERA loans)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecrl_76": {
+   "url": "https://commission.europa.eu/document/download/ceae8dde-0291-4ee3-8519-80b30317bf35_en",
+   "format": "pdf",
+   "sha256": "2fd4f5ea1d28c9f03ada71bccf8264dedd13840ace7e73b445a759921d1e6897",
+   "version": "European Commission, Proposal for a Regulation of the European Parliament and of the Council establishing the Reparations Loan to Ukraine, COM(2025) 3502 final, Brussels, 3.12.2025 (PDF; the cover unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "euco1218_76": {
+   "url": "https://www.eeas.europa.eu/delegations/ukraine/european-council-18-december-2025-ukraine_en",
+   "format": "html",
+   "sha256": "b49af602bd6a267cb8440cd17d8745cd9db3c6c70dd15551080f6df05750aef3",
+   "version": "European External Action Service, Delegation of the European Union to Ukraine, 'European Council, 18 December 2025, Ukraine' (the conclusions and the extract of EUCO 26/25)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed25_76": {
+   "url": "https://www.federalreserve.gov/econres/notes/feds-notes/the-international-role-of-the-u-s-dollar-2025-edition-20250718.html",
+   "format": "html",
+   "sha256": "e567bef3b6d47d16073be5e67c2e3ce727465e8d5148891af4b4b1d84fa80b78",
+   "version": "Carol Bertaut, Bastian von Beschwitz and Stephanie Curcuru, 'The International Role of the U.S. Dollar - 2025 Edition', FEDS Notes, Board of Governors of the Federal Reserve System, July 18, 2025, https://doi.org/10.17016/2380-7172.3856",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed131031_76": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20131031a.htm",
+   "format": "html",
+   "sha256": "9b38e5f304eb9a8a30ba2b579824b6146d9e5ca6ab9fc918a10769fc9adae6ab",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve and other central banks convert temporary bilateral liquidity swap arrangements to standing arrangements', October 31, 2013",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed200319_76": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200319b.htm",
+   "format": "html",
+   "sha256": "155be305a166451bc8144419d78b16fbe9ed1c3272f2bcce907cd19703083091",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve announces the establishment of temporary U.S. dollar liquidity arrangements with other central banks', March 19, 2020",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed200331_76": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200331a.htm",
+   "format": "html",
+   "sha256": "6c97845c791875a09146e9b94251b1057533b8c18546374ed287709f87e96974",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve announces establishment of a temporary FIMA Repo Facility to help support the smooth functioning of financial markets', March 31, 2020",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed210728_76": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210728b.htm",
+   "format": "html",
+   "sha256": "1de0bae1d2fa3784ec0ef4f23a0dc80dddbfc33bff284217c016cc65514e1b05",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve establishes standing overnight repurchase agreement facilities', July 28, 2021",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ire2606_76": {
+   "url": "https://www.ecb.europa.eu/pub/pdf/ire/ecb.ire202606.en.pdf",
+   "format": "pdf",
+   "sha256": "6da2056294ee27804eb2f9b242d08a7e99dd020917f8a42fa62e5a5716e76d8f",
+   "version": "European Central Bank, The international role of the euro, June 2026 (PDF; printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ire2506_76": {
+   "url": "https://www.ecb.europa.eu/pub/pdf/ire/ecb.ire202506.en.pdf",
+   "format": "pdf",
+   "sha256": "80b2401a642ee3d975a1f13fc987a9cce36cf7c3e3cd4a3c38a9250e007215f0",
+   "version": "European Central Bank, The international role of the euro, June 2025 (PDF; printed page = PDF page - 1); Box 1, 'Gold demand: the role of the official sector and geopolitics', prepared by Anja Brüggen, Maurizio Michael Habib, Roger Gomis and Alessandro Vallin",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bkm19_76": {
+   "url": "https://paecon.net/PAEReview/issue89/Bonizzi-et-al89.pdf",
+   "format": "pdf",
+   "sha256": "ea57a2c689fbbf80f8fefb12fd4be9be0c910e25a1aef4c0ff718635e9dc20e8",
+   "version": "Bruno Bonizzi, Annina Kaltenbrunner and Jo Michell, 'Monetary sovereignty is a spectrum: modern monetary theory and developing countries', real-world economics review, issue no. 89, 2019, pp. 46-61 (PDF, 16 pages; printed page = PDF page + 45)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "wray19_76": {
+   "url": "https://www.paecon.net/PAEReview/issue89/whole89.pdf",
+   "format": "pdf",
+   "sha256": "6ac3047a41956df2c5e8ad2c47fd1bbc813fcb3da3e9826fb642b93ce903432b",
+   "version": "L. Randall Wray, 'Alternative paths to modern money theory', real-world economics review, issue no. 89, 2019, pp. 5-22, read in the whole issue (PDF; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "pan25_76": {
+   "url": "https://www.pbc.gov.cn/hanglingdao/128697/128734/128871/2025080618572472629/index.html",
+   "format": "html",
+   "sha256": "c409e61a434e6e8a31feefb79993ac5443fccb8f21094bed3c0cbe0c2fa37686",
+   "version": "中国人民银行，《关于全球金融治理的若干思考——中国人民银行行长潘功胜在2025陆家嘴论坛上的主题演讲》，页面日期 2025-06-18",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "panbio_76": {
+   "url": "https://www.pbc.gov.cn/hanglingdao/128697/128734/index.html",
+   "format": "html",
+   "sha256": "ee12e566dc11b8cb2d04fd3f57beb92dd012fc8468dc341dd82ebdf5fbcf0ade",
+   "version": "中国人民银行，行领导页面：潘功胜",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "rmb26_76": {
+   "url": "https://www.pbc.gov.cn/huobizhengceersi/214481/3871621/2026092417255087166/2026092417241322246.pdf",
+   "format": "pdf",
+   "sha256": "fafb490bc765f8fdf48c8f7bb09470f10a2b3600696667f27c81e37e93557685",
+   "version": "中国人民银行，《2026 年人民币国际化报告》（PDF；概要 PDF 第 2—4 页印第 1—3 页，正文印刷页码 = PDF 页码 - 6）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "grg10_76": {
+   "url": "https://www.imes.boj.or.jp/research/papers/english/10-E-20.pdf",
+   "format": "pdf",
+   "sha256": "bebbb275a2cd84d71c44830509ffec4ae8bfeb6e3ddb2e5cc90564ace980dfc9",
+   "version": "Pierre-Olivier Gourinchas, Helene Rey and Nicolas Govillot, 'Exorbitant Privilege and Exorbitant Duty', IMES Discussion Paper No. 2010-E-20, Institute for Monetary and Economic Studies, Bank of Japan, August 2010 (PDF; the title and abstract page, PDF page 3, unnumbered, then printed page = PDF page - 3)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bce00_76": {
+   "url": "https://contenido.bce.fin.ec/documentos/PublicacionesNotas/Catalogo/Memoria/2000/1raparte.pdf",
+   "format": "pdf",
+   "sha256": "2a4ae37cdc7499b16f6569e7b6aab578d75a5fd6906054afd9115738874437dd",
+   "version": "Banco Central del Ecuador, Memoria Anual 2000, primera parte (PDF; printed page = PDF page + 31)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "dol10_76": {
+   "url": "https://contenido.bce.fin.ec/documentos/PublicacionesNotas/Notas/Dolarizacion/Dolarizacion10anios.pdf",
+   "format": "pdf",
+   "sha256": "45294750657a0fc8eecf02b5103e1cd17fa2b05663e6fd81e42909e7e1de50b0",
+   "version": "Banco Central del Ecuador, Dirección General de Estudios, La Economía Ecuatoriana Luego de 10 Años de Dolarización, 2010 (PDF; printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bceaoref_76": {
+   "url": "https://www.bceao.int/fr/communique-presse/communique-de-presse-reforme-du-franc-cfa",
+   "format": "html",
+   "sha256": "318a2565602d88d52268d561c0db836c1c06fecc8a170b95bae386e8dc11cddd",
+   "version": "Banque Centrale des Etats de l'Afrique de l'Ouest (BCEAO), 'Communiqué de presse - Réforme du franc CFA', 21 décembre 2019",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bceaohist_76": {
+   "url": "https://www.bceao.int/fr/content/histoire-du-franc-cfa",
+   "format": "html",
+   "sha256": "9578f47a5abec7d5dc2e78c35d2d2a47bbbf855a93de337bc6ae160f9eaad380",
+   "version": "Banque Centrale des Etats de l'Afrique de l'Ouest (BCEAO), 'Histoire du Franc CFA'",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecbcr25_76": {
+   "url": "https://www.ecb.europa.eu/press/other-publications/convergence/pdf/ecb.cr202506~8941e288b6.en.pdf",
+   "format": "pdf",
+   "sha256": "c3882a759f0b5c4b3ad24bb38591cdc210ce51e3ae799dd6aea95a00b8db2518",
+   "version": "European Central Bank, Convergence Report, June 2025 (PDF; printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecbbg_76": {
+   "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr260101~c830245e42.en.html",
+   "format": "html",
+   "sha256": "052495dc686332ee01de1d7cc04982f4775e6de7de1d0454f7dbfa61d851558c",
+   "version": "European Central Bank, press release, 'Bulgaria introduces the euro', 1 January 2026",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "beaq2_76": {
+   "url": "https://www.bea.gov/sites/default/files/2026-09/ita-iip226.pdf",
+   "format": "pdf",
+   "sha256": "65efd4327b2c2389ac6700a5c6e0e1f913232fa05c3ae2903ed3a2319d56b533",
+   "version": "Bureau of Economic Analysis, news release, 'U.S. International Transactions and International Investment Position, 2nd Quarter 2026' (PDF, 6 pages; printed 'Page N of 6' = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "beahist_76": {
+   "url": "https://www.bea.gov/sites/default/files/2026-09/ita-iip226-hist.pdf",
+   "format": "pdf",
+   "sha256": "6accf1f63970ed7bb0ff1e24cefa3f9c53602b19c43f152a5ec9608482748273",
+   "version": "Bureau of Economic Analysis, 'U.S. International Transactions, 2nd Quarter 2026: Historical Comparisons', September 24, 2026 (PDF; one page, unnumbered)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_mahuad76": {
+   "url": "https://id.loc.gov/authorities/names/nb99159987.madsrdf.json",
+   "format": "json",
+   "sha256": "f0e8c5047c19dcaae35e89420f0cffa44fc6d935cf8d4021a6ca135859cb1495",
+   "version": "Library of Congress Name Authority File, 'Mahuad, Jamil' (nb99159987), without dates in the heading; a source note gives 'b. July 29, 1949 in Loja; president of Ecuador'",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
