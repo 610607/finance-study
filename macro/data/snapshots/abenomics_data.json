@@ -1,0 +1,47 @@
+{
+ "title": "The Bank of Japan's accounts, the monetary base and the yen-dollar rate (Bank of Japan) and Japan's consumer prices (BIS), monthly, from January 2012 (Chapter 67: Abenomics and yield curve control)",
+ "source": "Bank of Japan, Time-Series Data Search, its API (getDataCode; databases BS01, MD01, FM08); Bank for International Settlements, BIS Data Portal (dataset WS_LONG_CPI)",
+ "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=BS01&startDate=201201&endDate=202611&code=MABJMA5B,MABJMA003,MABJMTA,MABJML1,MABJML11",
+ "series": "series, period (YYYY-MM), value, as the answers print them. jgb: MABJMA5B, 'Bank of Japan Accounts/Assets/Japanese Government Securities/Japanese Government Bonds'; etf: MABJMA003, '.../Pecuniary Trusts (Index-Linked Exchange-Traded Funds Held as Trust Property) (k)'; total: MABJMTA, total assets; banknotes: MABJML1, 'Bank of Japan Accounts/Liabilities and Net Assets/Banknotes'; current: MABJML11, '.../Current Deposits' (all five at the end of the month, 100 million yen); base: MABS1AN11, 'Monetary Base/Average Amounts Outstanding' (100 million yen); yen: FXERM07, 'US.Dollar/Yen Spot Rate at 17:00 in JST, Average in the Month, Tokyo Market' (yen per U.S. dollar); cpi: WS_LONG_CPI M.JP.771, Japan's consumer prices, all items, year-on-year change in per cent (BIS). From 2012-01 to 2026-11 (the Bank of Japan's series) and 2026-09 (the consumer prices)",
+ "retrieved": "2026-12-17",
+ "license": "The Bank of Japan's terms: 'The information included in the site may be copied or reproduced with the exceptions below. When copying or reproducing, the source, the Bank of Japan, should be explicitly credited' (row boj_copy of japanbubble_facts); the notice on the API asks a service that uses it to credit it (row boj_api). BIS Data Portal terms (https://data.bis.org/help/legal): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation'. The book credits the Bank of Japan and the BIS under each figure that draws on these series, says which numbers are its own calculation, and says that its Chinese labels of the BIS's series are not an official BIS translation.",
+ "citation": "Bank of Japan, Time-Series Data Search (bibitem bojdata67 of Chapter 67); BIS, consumer prices (WS_LONG_CPI; bibitem bis2026cpi of Chapter 67)",
+ "used_in": [
+  67
+ ],
+ "fetch": "data/fetch/abenomics67.py",
+ "documents": {
+  "bojbs_67": {
+   "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=BS01&startDate=201201&endDate=202611&code=MABJMA5B,MABJMA003,MABJMTA,MABJML1,MABJML11",
+   "format": "txt",
+   "sha256": "0303f78b88505215961f3fed8443e3c40cb80d9e3c48a3e53a258fac81de1a6e",
+   "version": "the API's answer for five series of the Bank of Japan's accounts (BS01, end of month), 2012-01 to 2026-11 (last update of the series 3 December 2026); the answer begins with the time it was made",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bojmd_67": {
+   "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=MD01&startDate=201201&endDate=202611&code=MABS1AN11,MABS1AN113,MABS2AN116",
+   "format": "txt",
+   "sha256": "458388a080ddde220e17ebbbad934b08c8e391fa2ef78d73534aea6fd0648d79",
+   "version": "the API's answer for three series of the monetary base (MD01, average amounts outstanding), 2012-01 to 2026-11 (last update 2 December 2026); the snapshot keeps MABS1AN11, the monetary base",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bojfx_67": {
+   "url": "https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=FM08&startDate=201201&endDate=202611&code=FXERM07",
+   "format": "txt",
+   "sha256": "a94b8987390b5e884b927941e464c1b039eb8b3f1c66305463de7e86da16aee6",
+   "version": "the API's answer for FXERM07 (FM08), 2012-01 to 2026-11 (last update 3 December 2026)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "biscpi_67": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.JP.771?format=csv",
+   "format": "csv",
+   "sha256": "f97a2c9ec88add20b690eca21aeb94621566a9e9e719c5d4797c83d820fddcc7",
+   "version": "BIS Data Portal, dataset WS_LONG_CPI (consumer prices), key M.JP.771: Japan, monthly, year-on-year change in per cent, the SDMX API v2 response in CSV (1947-08 to 2026-09)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
