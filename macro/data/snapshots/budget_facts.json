@@ -11,7 +11,8 @@
     58,
     63,
     68,
-    69
+    69,
+    70
   ],
   "fetch": "data/fetch/budget50.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 50 (references_zh.tex): bdi1981, signorini2025, bfp2011, sw1981, ricardo1888, barro1974, erp1984, ameco50, loc50; and to items of other chapters: modigliani1985 (Chapter 39), hansard1980 (Chapter 45).",

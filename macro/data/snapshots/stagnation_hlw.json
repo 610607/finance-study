@@ -1,0 +1,24 @@
+{
+ "title": "The Holston-Laubach-Williams estimates of the natural rate of interest r*, the trend growth rate g and the other determinants z for the United States, Canada and the euro area, quarterly, 1961Q1-2026Q3 (Chapter 70)",
+ "source": "Federal Reserve Bank of New York, 'Measuring the Natural Rate of Interest', the workbook of current Holston-Laubach-Williams model estimates (sheet 'HLW Estimates')",
+ "url": "https://www.newyorkfed.org/medialibrary/media/research/economists/williams/data/Holston_Laubach_Williams_current_estimates.xlsx",
+ "series": "quarter (YYYYQn); us_g, ca_g, ea_g: the trend growth rate g (per cent a year); us_z, ca_z, ea_z: the other determinants z (percentage points); us_rstar, ca_rstar, ea_rstar: the natural rate r* (per cent a year); the United States (us), Canada (ca) and the euro area (ea); repr of the float as the workbook stores it; an empty cell where the workbook has no value (the euro area before 1972Q1)",
+ "retrieved": "2026-12-17",
+ "license": "The New York Fed's Terms of Use: 'The New York Fed grants you a non-exclusive license, subject to the Terms, to use, copy, and distribute Content for your personal or business purposes.' (row ny_tou of stagnation_facts), with the attribution it gives, 'Content from the New York Fed subject to the Terms of Use at newyorkfed.org.' (row ny_attrib). The book credits the Federal Reserve Bank of New York and Holston, Laubach and Williams (bibitem nyfed2026data) and says which numbers are its own calculation (the decomposition, the averages, the 90% band).",
+ "used_in": [
+  70
+ ],
+ "fetch": "data/fetch/stagnation70.py",
+ "citation": "nyfed2026data",
+ "notes": "The workbook says its estimates are one-sided and that its final data point is 2026Q3; data/fetch/stagnation70.py checks the title row, those two lines, the three group headers (columns B, F, J and N of the sheet) and the empty separating columns before it reads the numbers. The New York Fed revises the estimates with new data, so a later download changes the hash and the numbers: the script reports a new hash and compares the rebuilt CSV. The chapter writes the trend growth rate as γ, because g is GDP growth in the chapter (the workbook and the paper write g). The workbook's other sheets (the LW estimates, the input data) are not read.",
+ "documents": {
+  "hlwdata_70": {
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/economists/williams/data/Holston_Laubach_Williams_current_estimates.xlsx",
+   "format": "xlsx",
+   "sha256": "10bbbcfd2d2462e65bb9c221aa6212ac15a68fddba3b89d8857938d808f95ace",
+   "version": "Holston_Laubach_Williams_current_estimates.xlsx, the workbook linked as 'Current model estimates' under the HLW estimates of the New York Fed's r-star page; sheets 'HLW Estimates' (final data point 2026Q3, all estimates one-sided) and 'Parameters'",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

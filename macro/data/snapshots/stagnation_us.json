@@ -1,0 +1,29 @@
+{
+ "title": "Monthly averages of the 1-year and 10-year Treasury constant maturity yields (April 1953 to November 2026) and of the 10-year inflation-indexed yield (January 2003 to November 2026), for Chapter 70",
+ "source": "Board of Governors of the Federal Reserve System, Data Download Program, release H.15 (the whole release as one zip of SDMX-style XML, H15_data.xml)",
+ "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+ "series": "month (YYYY-MM); gs1: RIFLGFCY01_N.M, the 1-year Treasury constant maturity yield; gs10: RIFLGFCY10_N.M, the 10-year Treasury constant maturity yield; tips10: RIFLGFCY10_XII_N.M, the 10-year inflation-indexed Treasury constant maturity yield (all monthly averages, per cent a year, as the XML prints them; an empty cell before a series starts)",
+ "retrieved": "2026-12-17",
+ "license": "Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites it (bibitem h15data) and says which statements are its own calculation (the annual means, r - g, the rollover arithmetic).",
+ "used_in": [
+  70
+ ],
+ "fetch": "data/fetch/stagnation70.py",
+ "citation": "h15data",
+ "notes": "data/fetch/stagnation70.py checks that each series keeps its short description (see 'definitions') and that every one of its observations was read, with no gap after a series starts. checks/check_ch70.py averages the months of a full calendar year; Blanchard (2019) started in 1950 and used annual data of his own, so the book's means (1954-2018) differ from his by up to a few tenths of a point; his count of decades with the rate below growth is the same. The header of the XML names a contact e-mail address, which is not copied.",
+ "definitions": {
+  "RIFLGFCY01_N.M": "1-year Treasury constant maturity",
+  "RIFLGFCY10_N.M": "10-year Treasury constant maturity",
+  "RIFLGFCY10_XII_N.M": "10-year inflation indexed Treasury constant maturity"
+ },
+ "documents": {
+  "h15_70": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+   "format": "zip",
+   "sha256": "597f82e6075f58c028e44a91228f44a2cbfca8daf85da43824e74e5abd23274d",
+   "version": "H.15 data download, all series of the release in one zip (H15_data.xml prepared 2026-12-16T16:40:02), retrieved 2026-12-17; a newer copy than h15_62",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

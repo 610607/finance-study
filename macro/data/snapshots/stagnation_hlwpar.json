@@ -1,0 +1,24 @@
+{
+ "title": "The parameters of the Holston-Laubach-Williams estimates: the samples, the coefficient c on trend growth and the standard errors of r* and g, for the United States, Canada and the euro area (Chapter 70)",
+ "source": "Federal Reserve Bank of New York, the workbook of current Holston-Laubach-Williams model estimates (sheet 'Parameters')",
+ "url": "https://www.newyorkfed.org/medialibrary/media/research/economists/williams/data/Holston_Laubach_Williams_current_estimates.xlsx",
+ "series": "parameter: sample (the estimation sample as the workbook writes it), c (the coefficient on trend growth in r* = c g + z), se_rstar_sample and se_g_sample (the standard errors of r* and g, sample average), se_rstar_final and se_g_final (the standard errors at the final observation), percentage points; columns us, ca, ea; repr of the floats",
+ "retrieved": "2026-12-17",
+ "license": "The New York Fed's Terms of Use: 'The New York Fed grants you a non-exclusive license, subject to the Terms, to use, copy, and distribute Content for your personal or business purposes.' (row ny_tou of stagnation_facts), with the attribution it gives, 'Content from the New York Fed subject to the Terms of Use at newyorkfed.org.' (row ny_attrib). The book credits the Federal Reserve Bank of New York and Holston, Laubach and Williams (bibitem nyfed2026data) and says which numbers are its own calculation (the decomposition, the averages, the 90% band).",
+ "used_in": [
+  70
+ ],
+ "fetch": "data/fetch/stagnation70.py",
+ "citation": "nyfed2026data",
+ "notes": "The same copy of the workbook as stagnation_hlw. data/fetch/stagnation70.py reads the six rows by their labels in the sheet. The 90% band of the chapter is the point estimate plus and minus 1.645 final standard errors, a normal approximation that is the book's own (本书的设定).",
+ "documents": {
+  "hlwdata_70": {
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/economists/williams/data/Holston_Laubach_Williams_current_estimates.xlsx",
+   "format": "xlsx",
+   "sha256": "10bbbcfd2d2462e65bb9c221aa6212ac15a68fddba3b89d8857938d808f95ace",
+   "version": "Holston_Laubach_Williams_current_estimates.xlsx, the workbook linked as 'Current model estimates' under the HLW estimates of the New York Fed's r-star page; sheets 'HLW Estimates' (final data point 2026Q3, all estimates one-sided) and 'Parameters'",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
