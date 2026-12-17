@@ -1,0 +1,185 @@
+{
+ "title": "China: credit, capital controls and a managed exchange rate: quotations of the People's Bank of China's briefing of 13 August 2015 (the transcript on the page of SAFE's Shanghai branch); the PBoC's announcement No. 16 of 21 July 2005 and its notice of the central parity of 11 August 2015; the commentary of chinamoney of 7 January 2016; the PBoC's Monetary Policy Report for 2015 Q3; Xinhua's report of the State Council's meeting of 5 November 2008 (reposted by the Ministry of Finance); Chong-En Bai, Chang-Tai Hsieh and Zheng (Michael) Song, 'The Long Shadow of China's Fiscal Expansion' (Brookings Papers on Economic Activity, Fall 2016, with the comments of Maurice Obstfeld and Linda Tesar and the general discussion); Wei Chen, Xilu Chen, Chang-Tai Hsieh and Zheng (Michael) Song, 'A Forensic Examination of China's National Accounts' (BPEA, Spring 2019, with the comment of David Dollar and the general discussion); John G. Fernald, Eric Hsu and Mark M. Spiegel, 'Is China Fudging Its GDP Figures?' (FRBSF Working Paper 2019-19); the National Bureau of Statistics's releases of the PPI and the CPI for November 2026 and four of its interpretations (September 2016, 2016, March 2026, 2025); the Ministry of Finance's accounts of 2021 and 2025 and the transcript of the press conference of 8 November 2024; the Library of Congress's records of Yi Gang, Wen Jiabao and Li Keqiang",
+ "source": "www.safe.gov.cn (the briefing); www.pbc.gov.cn (the 2005 announcement, the parity of 11 August 2015, the Monetary Policy Report); www.chinamoney.com.cn; www.mof.gov.cn, gks.mof.gov.cn and m.mof.gov.cn (Xinhua's report, the accounts, the press conference); www.brookings.edu (the two Brookings Papers); www.frbsf.org; www.stats.gov.cn; id.loc.gov",
+ "url": "https://www.safe.gov.cn/shanghai/2015/0826/15.html",
+ "series": "id, dynasty (中国), year (of the document), year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch72.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs, 'abstract (PDF p. 2)' and 'cover (PDF p. 1)' for unnumbered pages; 'web page' for the pages; 'authority record' for the records), quote (verbatim from the text of the page, the text layer of the PDF or the record), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-17",
+ "license": "Official publications of the People's Republic of China (the PBoC, SAFE, the Ministry of Finance, the National Bureau of Statistics, chinamoney, Xinhua's report as reposted by the Ministry of Finance) quoted in short passages with the source stated, for criticism and teaching; the copies read are not committed. SAFE's legal statement allows only licensed non-commercial reprinting of its content: the transcript on its page is quoted in short passages and no SAFE file is part of this repository (the precedent of Chapter 5, external_facts). Articles in copyright, read to verify in the copies their publishers or institutions host (the Brookings Institution's PDFs of the Brookings Papers; the Federal Reserve Bank of San Francisco's working paper); short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. No figure, chart or table of any source is reproduced. No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the footnote of Fernald, Hsu and Spiegel (thanks and e-mails, PDF p. 2), the Conflict of Interest Disclosure of Chen, Chen, Hsieh and Song (PDF p. 1), the authors' affiliations and the ACKNOWLEDGMENTS of Bai, Hsieh and Song (PDF p. 35) are left out. The Library of Congress's authority records are facts of the records.",
+ "used_in": [
+  72
+ ],
+ "fetch": "data/fetch/chinacredit72.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 72 (references_zh.tex): brief2015, pbc2005, pbc2015, chinamoney2016, mpr2015, xinhua2008, bhs2016, cchs2019, fhs2019, nbsppi2026, nbscpi2026, nbs2016sep, nbs2016y, nbs2026apr, nbs2026jan, mofcn2022, mofcn2026, mofcn2024, loc72.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized, spaces next to Chinese characters dropped), and each PDF quotation was found on the one PDF page its juan column gives. The Ministry of Finance's mobile page of the press conference is in GB2312 and is read as gb18030, its superset ('encoding' in 'sources'). Xinhua's report prints full-width digits, read as digits after NFKC. The general discussions of the two Brookings Papers are the editors' reported summaries, not the participants' words. Readings of the numbers (checks/check_ch72.py): every figure a quotation prints, in order, unless READINGS names its figures; dates count as figures.",
+ "sources": {
+  "brief15_72": {
+   "url": "https://www.safe.gov.cn/shanghai/2015/0826/15.html",
+   "format": "html",
+   "sha256": "34381d9f5c130d4d35ebf08d3e8b4a38be7fa7e3811ec04ed20191ffaf75e8cc",
+   "version": "国家外汇管理局上海市分局，公告信息，《完善人民币兑美元汇率中间价报价吹风会文字实录》（中国人民银行 2015 年 8 月 13 日上午的吹风会），发布日期 2015-08-26",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "pbc05_72": {
+   "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125922/125945/2816977/index.html",
+   "format": "html",
+   "sha256": "df11434b9f48fce1159320bc18307ff7f75928ffedbdc4af28cb814f86567175",
+   "version": "中国人民银行公告〔2005〕第 16 号，《中国人民银行关于完善人民币汇率形成机制改革的公告》，2005 年 7 月 21 日",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "pbcpar_72": {
+   "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125217/125925/2928626/index.html",
+   "format": "html",
+   "sha256": "6e32d15abb9da95b57c902e43a815a55d9f0cfb31975088ce8251d7c735bf7f6",
+   "version": "中国人民银行，《2015年8月11日中国外汇交易中心受权公布人民币汇率中间价公告》，2015-08-11 09:13:18",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cm16_72": {
+   "url": "https://www.chinamoney.com.cn/chinese/rdgz/20160107/1003364.html",
+   "format": "html",
+   "sha256": "91ab2288f76b9bbfa70115852d71aa05942e5296330f7c733cc1188ab80d1bd4",
+   "version": "中国货币网特约评论员，《2015年人民币兑美元汇率中间价更加市场化》，中国货币网，2016-01-07",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "mpr15_72": {
+   "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125227/125957/2161441/4e34b7dafed8490d8612a70b893f479f/2015110619161324598.pdf",
+   "format": "pdf",
+   "sha256": "d7cb2c71ed91a1e87fb5fb14f39868da66d3ad94a3033152fc85f832e1d47900",
+   "version": "中国人民银行货币政策分析小组，《中国货币政策执行报告 2015 年第三季度》，2015 年 11 月 6 日 (PDF, 65 pages; printed page = PDF page - 6)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "xh08_72": {
+   "url": "http://www.mof.gov.cn/zhengwuxinxi/caijingshidian/xinhuanet/200811/t20081110_88926.htm",
+   "format": "html",
+   "sha256": "71b968502d1e364a75d87db0581b595eae21ffd26f145b179479783c16299d10",
+   "version": "新华网 2008 年 11 月 9 日电，《国务院提出实行积极财政政策和适度宽松货币政策》，财政部网站“财经视点·新华社”栏目转载",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bhs16_72": {
+   "url": "https://www.brookings.edu/wp-content/uploads/2017/02/baitextfall16bpea.pdf",
+   "format": "pdf",
+   "sha256": "e2c5cb558f708970174adc9daa16357dfd382ca1346221501dc74438c9c64e42",
+   "version": "Chong-En Bai, Chang-Tai Hsieh and Zheng (Michael) Song, 'The Long Shadow of China's Fiscal Expansion', Brookings Papers on Economic Activity, Fall 2016, pp. 129-181, with the comments of Maurice Obstfeld and Linda Tesar and the general discussion (Brookings PDF, 53 pages; printed page = PDF page + 128)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cchs19_72": {
+   "url": "https://www.brookings.edu/wp-content/uploads/2019/03/ChenEtAl_web.pdf",
+   "format": "pdf",
+   "sha256": "1b33dc81c4000cf970a8bb7d77583774ed6abad3f7ef4e11a48cd9f203fafd44",
+   "version": "Wei Chen, Xilu Chen, Chang-Tai Hsieh and Zheng (Michael) Song, 'A Forensic Examination of China's National Accounts', Brookings Papers on Economic Activity, Spring 2019, pp. 77-141, with the comments of David Dollar and Wei Xiong and the general discussion (Brookings PDF, 65 pages; printed page = PDF page + 76)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fhs19_72": {
+   "url": "https://www.frbsf.org/economic-research/files/wp2019-19.pdf",
+   "format": "pdf",
+   "sha256": "ca3bd2f85073cb283eccb2b54feab2cbe865c0a51744a92376c7ecd3ec1ada0c",
+   "version": "John G. Fernald, Eric Hsu and Mark M. Spiegel, 'Is China Fudging Its GDP Figures? Evidence from Trading Partner Data', Federal Reserve Bank of San Francisco Working Paper 2019-19, August 2019 (PDF, 49 pages; the abstract on PDF page 2; printed page = PDF page - 2 from PDF page 3)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbsppi_72": {
+   "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+   "format": "html",
+   "sha256": "e2288949b5ca15bfe8fa2543af0c55201007048a58eda143fd1d7800725f6296",
+   "version": "国家统计局，《2026年11月份工业生产者出厂价格同比上涨5.3%》，2026/12/09，附注",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbscpi_72": {
+   "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+   "format": "html",
+   "sha256": "4e7e09b3a19f44806d019af72bb90b1360cc59df8a5aaff1a6887405e6d8fad8",
+   "version": "国家统计局，《2026年11月份居民消费价格同比上涨0.6%》，2026/12/09，附注",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbs1609_72": {
+   "url": "https://www.stats.gov.cn/sj/sjjd/202302/t20230202_1895778.html",
+   "format": "html",
+   "sha256": "cded7bef20c0f65ee226599ee0146a387eb154ebee4eeafc3f17a2e48af4ed0a",
+   "version": "国家统计局城市司高级统计师余秋梅，《9月份CPI同比涨幅扩大，PPI同比由负转正》（解读 2016 年 9 月份 CPI、PPI 数据），国家统计局网站",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbs16_72": {
+   "url": "https://www.stats.gov.cn/sj/sjjd/202302/t20230202_1895817.html",
+   "format": "html",
+   "sha256": "10feb9f07347780ef80409b0eee6b2d27cdbca00b4d30771f6b540b297b5a78f",
+   "version": "邢志宏，《2016年居民消费价格温和上涨，工业生产价格由降转升》，国家统计局网站",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbs2603_72": {
+   "url": "https://www.stats.gov.cn/sj/zxfbhjd/202604/t20260410_1963265.html",
+   "format": "html",
+   "sha256": "68b9dd1a9b936cd60ae1a46ea52f5a4ed93eedbb6ba92b53ea6e154ef1428f91",
+   "version": "国家统计局城市司首席统计师董莉娟，《2026年3月份CPI同比上涨 PPI同比由降转涨》，2026/04/10",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbs25_72": {
+   "url": "https://www.stats.gov.cn/sj/sjjd/202601/t20260119_1962341.html",
+   "format": "html",
+   "sha256": "94739b7a0076d6c9a22f157e974b3b3eb5107d14ddef43193a343c6de4a6264c",
+   "version": "王有捐，《2025年CPI总体平稳 PPI低位回升》，国家统计局网站，2026/01/19",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "mof21_72": {
+   "url": "http://gks.mof.gov.cn/tongjishuju/202201/t20220128_3785692.htm",
+   "format": "html",
+   "sha256": "0f4921f527a956dcc4fca966252d17ddf85313c2716793934cec5b5bb820c27c",
+   "version": "财政部国库司，《2021年财政收支情况》，2022 年 1 月 29 日（页面所署的日期；网址里是 20220128）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "mof25_72": {
+   "url": "https://gks.mof.gov.cn/tongjishuju/202601/t20260130_3982923.htm",
+   "format": "html",
+   "sha256": "e0e4fd9e4f9571b98197a857dd5cd2c07836970556e373c03e09fb89c8f9af82",
+   "version": "财政部国库司，《2025年财政收支情况》，2026 年 1 月 30 日",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "mof24_72": {
+   "url": "http://m.mof.gov.cn/czxw/202411/t20241109_3947230.htm",
+   "format": "html",
+   "sha256": "c12010c1754ab2ba0402808b12e5db6a2eea9490837329013a09939d0c5cbeb0",
+   "version": "财政部新闻办公室，《增加地方政府债务限额置换存量隐性债务有关政策情况——全国人大常委会办公厅新闻发布会文字实录》（2024 年 11 月 8 日），财政部网站 2024 年 11 月 9 日（GB2312）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0",
+   "encoding": "gb18030"
+  },
+  "loc_yigang72": {
+   "url": "https://id.loc.gov/authorities/names/n97050942.madsrdf.json",
+   "format": "json",
+   "sha256": "901839e5366e29507b8ca45909f3bec72caedd0bfd610f9349483eb3e5d36497",
+   "version": "Library of Congress Name Authority File, 'Yi, Gang, 1958-' (n97050942)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_wen72": {
+   "url": "https://id.loc.gov/authorities/names/nr2001016294.madsrdf.json",
+   "format": "json",
+   "sha256": "89956724bc7ea42106a309d68d3d36c0b37041b6b4928dc62cd524e3caa674ad",
+   "version": "Library of Congress Name Authority File, 'Wen, Jiabao, 1942-' (nr2001016294)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_li72": {
+   "url": "https://id.loc.gov/authorities/names/no2008027457.madsrdf.json",
+   "format": "json",
+   "sha256": "e12a66b1f13677244dd9e8da61f54afe83bd1945450f2d46fba000d51044428f",
+   "version": "Library of Congress Name Authority File, 'Li, Keqiang, 1955-2023' (no2008027457)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

@@ -18,8 +18,9 @@ same for the other rows of a quotation snapshot (columns id, value, numeral, fil
 txt, or image (a scanned page read by eye: such rows are counted but not checked here, and the
 source entry says which page was read). An entry may add "user_agent" for a host that refuses the default
 one, and "charmap" for a PDF whose fonts put characters in Unicode's private use area: an object that maps each
-such character to the one printed, applied to the extracted text before it is normalized. Each document is downloaded once into
-$WEB_CACHE (default ~/.cache/finance-study/web) and its SHA-256 is compared with the one recorded
+such character to the one printed, applied to the extracted text before it is normalized. A web page that is not
+in UTF-8 names its "encoding" (China's Ministry of Finance's mobile site serves GB2312, read as gb18030, its
+superset). Each document is downloaded once into $WEB_CACHE (default ~/.cache/finance-study/web) and its SHA-256 is compared with the one recorded
 when the chapter was written; a different hash is reported (the site may have changed the file)
 but the quotations are still searched. Text and quotation are compared after normalizing
 whitespace (a space next to a Chinese character is dropped), line-end hyphenation, typographic quotes
@@ -88,14 +89,14 @@ def strings_in(obj) -> list[str]:
     return []
 
 
-def text_of(path: Path, fmt: str) -> str:
+def text_of(path: Path, fmt: str, encoding: str = "utf-8") -> str:
     if fmt == "pdf":
         # pdftotext's reading order joins words hyphenated at line ends (and also ranges such as
         # "5-" + "12%"); -layout keeps the lines as printed. Search both.
         runs = [subprocess.run(["pdftotext", "-enc", "UTF-8", *opt, str(path), "-"], capture_output=True, text=True,
                                check=True).stdout for opt in ([], ["-layout"])]
         return "\n\f\n".join(runs)
-    raw = path.read_text(encoding="utf-8", errors="replace")
+    raw = path.read_text(encoding=encoding, errors="replace")
     if fmt == "html":
         raw = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S | re.I)
         return html.unescape(re.sub(r"<[^>]+>", " ", raw))
@@ -160,7 +161,8 @@ def main(paths: list[Path], offline: bool) -> None:
                     path, msg = fetch(key, src, offline)
                     if msg:
                         notes.append(f"{snap.name}:{key}: {msg}")
-                    texts[key] = normalize(remap(text_of(path, src["format"]), src)) if path else None
+                    texts[key] = (normalize(remap(text_of(path, src["format"], src.get("encoding", "utf-8")), src))
+                                  if path else None)
                 if texts[key] is None:
                     skipped += 1
                     continue

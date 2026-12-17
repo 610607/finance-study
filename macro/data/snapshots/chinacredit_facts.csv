@@ -1,0 +1,217 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+br_title,中国,2015,,,,,brief15_72,web page,完善人民币兑美元汇率中间价报价吹风会文字实录,the title of the page
+br_date,中国,2015,,8;13;10;30,,,brief15_72,web page,8 月 13 日上午 10 ： 30 ，中国人民银行举行关于完善人民币兑美元汇率中间价报价吹风会,the first line of the transcript
+br_posted,中国,2015,,2015;8;26,,,brief15_72,web page,2015-08-26,the page's 发布日期
+br_statement,中国,2015,,8;11,,,brief15_72,web page,8 月 11 号，人民银行发布了关于完善人民币兑美元汇率中间价报价的声明,"邵伏军, director of the PBoC's general office, opening the briefing"
+br_yi_title,中国,2015,,,,,brief15_72,web page,中国人民银行副行长、国家外汇管理局局长易纲先生,邵伏军 introducing the speakers
+br_zhang_title,中国,2015,,,,,brief15_72,web page,中国人民银行行长助理张晓慧女士,邵伏军 introducing the speakers
+br_gap3,中国,2015,,3,,,brief15_72,web page,根据市场调查和分析师的普遍估计，这种既与国内因素有关，也与国际因素有关的偏差大约累积了 3% 左右,"张晓慧, on the gap between the central parity and the market rate"
+br_deviation,中国,2015,,,,,brief15_72,web page,一段时间以来，中间价与市场汇率偏离的幅度比较大，影响了中间价的市场基准地位和权威性,张晓慧
+br_bis14,中国,2015,,2014;10.28;9.54,,,brief15_72,web page,根据国际清算银行的测算， 2014 年以来，人民币名义有效汇率和实际有效汇率分别升值 10.28% 和 9.54%,张晓慧
+br_fed,中国,2015,,,,,brief15_72,web page,部分预期认为，美联储将在今年年内加息，这导致美元总体走强，欧元和日元趋弱,张晓慧
+br_nobasis,中国,2015,,,,,brief15_72,web page,当前不存在人民币汇率持续贬值的基础,张晓慧
+br_quote,中国,2015,,,,,brief15_72,web page,就是每天早晨在开盘以前由中间价的报价商报一个他们认为比较合适的中间价,"易纲, answering the FT"
+br_aug10,中国,2015,,8;10;6.11;6.21;1000,,,brief15_72,web page,以 8 月 10 号为例，报出来的中间价是在 6.11 ，当前的收盘价比如是在 6.21 ，差了 1000 个基准点,易纲
+br_trim,中国,2015,,,,,brief15_72,web page,我们去掉最高价和最低价，中间样本剩下来的加权平均值就是我们每天公布的中间价,易纲
+br_close,中国,2015,,,,,brief15_72,web page,这个机制完善了以后，报价商就会参考昨天的收盘价，同时也参考供求关系,易纲
+br_managed,中国,2015,,,,,brief15_72,web page,中国采取的汇率制度大家都非常清楚，是有管理的浮动汇率制度,易纲
+br_2pct,中国,2015,,2,,,brief15_72,web page,现在每天波动幅度还是在 2% 以内,"易纲, on the daily band"
+br_exit,中国,2015,,,,,brief15_72,web page,央行已经退出了常态式的干预,易纲
+br_10pct,中国,2015,,10,,,brief15_72,web page,你刚才说的官方认为人民币要贬值 10% 以促进出口，这个完全是无稽之谈,"易纲, answering 香港经济日报"
+br_neer,中国,2015,,1994;71;98,,,brief15_72,web page,1994 年汇率并轨改革以来，根据国际清算银行 BIS 的统计，人民币的名义有效汇率到现在升值了 71% ，人民币实际有效汇率升值了 98%,易纲
+br_828,中国,2015,,2005;7;21;8.28,,,brief15_72,web page,2005 年 7 月 21 号，大家知道人民币和美元脱钩，从 8.28 元开始浮动了,易纲
+br_neer05,中国,2015,,2005;7;21;46;55.7,,,brief15_72,web page,从 2005 年 7 月 21 号以来，人民币的名义有效汇率相对一揽子汇率升值了 46% ，实际有效汇率升值了 55.7%,易纲
+br_reserves,中国,2015,,3.99;3.65;3000,,,brief15_72,web page,在过去一年里，外汇储备从 3.99 万亿美元降到了 3.65 万亿美元，大数降了 3000 亿美元,易纲
+br_deposits,中国,2015,,1080;700,,,brief15_72,web page,去年以来，我们境内居民和企业在境内银行的美元存款大幅度增加，去年大数增加了 1080 亿，今年上半年大概增加了 700 多亿美元,"易纲, the first of three parts of the fall"
+br_odi,中国,2015,,,,,brief15_72,web page,最近国有企业、民营企业等各种企业走出去的步伐很大，对外投资力度很大,"易纲, the second part"
+br_valuation,中国,2015,,,,,brief15_72,web page,这一年以来欧元和日元等其他货币兑美元都贬值了很多，我们的外汇储备是一个分散化的外汇储备,"易纲, the third part"
+br_3000plus,中国,2015,,3000,,,brief15_72,web page,第三块，美元少了3000多亿，大家别忘了还有一个汇率的变化,"易纲, the fall of the reserves"
+br_1996,中国,2015,,1993;1996,,,brief15_72,web page,那时候我们就提出了一个目标，就是最终要使人民币成为可兑换货币。 1993 年中国提出这个目标，在 1996 年，中国实现了经常项目可兑换,易纲
+br_plenum,中国,2015,,,,,brief15_72,web page,如果你要看十八届三中全会的决定，其中有一段就是稳步实现资本项目可兑换,易纲
+br_ownpace,中国,2015,,,,,brief15_72,web page,中国资本项目可兑换的日程是依照中国自己定的日程表向前稳步推进的,易纲
+br_question,中国,2015,,,,,brief15_72,web page,请问汇率调整和可能进行的有效管理是否会影响国内的流动性和利率水平？,the question of 经济日报
+br_framework,中国,2015,,,,,brief15_72,web page,汇率政策是一个综合协调的框架，因为利率、汇率、资本流动、货币供应量这些变量都是相互联系的,易纲
+br_m2,中国,2015,,2;7;13.3,,,brief15_72,web page,M27 月份的数据显示，增长率为 13.3%,易纲 (the page runs M2 and 7 月份 together)
+br_stabilizer,中国,2015,,,,,brief15_72,web page,一个有弹性的汇率是经济发展的稳定器，也是国际收支的稳定器,易纲
+br_rigid,中国,2015,,,,,brief15_72,web page,一个僵化的、固定的汇率是不适合中国国情的，也是不可持续的,易纲
+pb05_no,中国,2005,,2005;16,,,pbc05_72,web page,中国人民银行公告〔2005〕第 16 号,the title
+pb05_regime,中国,2005,,2005;7;21,,,pbc05_72,web page,自2005年7月21日起，我国开始实行以市场供求为基础、参考一篮子货币进行调节、有管理的浮动汇率制度。人民币汇率不再盯住单一美元,article 1
+pb05_close,中国,2005,,,,,pbc05_72,web page,中国人民银行于每个工作日闭市后公布当日银行间外汇市场美元等交易货币对人民币汇率的收盘价，作为下一个工作日该货币对人民币交易的中间价格,article 2
+pb05_811,中国,2005,,2005;7;21;19;0;1;8.11,,,pbc05_72,web page,2005年7月21日19∶00时，美元对人民币交易价格调整为1美元兑8.11元人民币，作为次日银行间外汇市场上外汇指定银行之间交易的中间价,article 3
+pb05_band,中国,2005,,,,,pbc05_72,web page,每日银行间外汇市场美元对人民币的交易价仍在人民银行公布的美元交易中间价上下千分之三的幅度内浮动,article 4 (千分之三: 0.3 per cent)
+par_0811,中国,2015,,2015;8;11;1;6.2298,,,pbcpar_72,web page,2015年8月11日银行间外汇市场人民币汇率中间价为：1美元对人民币6.2298元,"the PBoC's notice, 09:13:18"
+cm_author,中国,2016,,2016;1;7,,,cm16_72,web page,中国货币网特约评论员 2016年1月7日,the byline
+cm_mechanism,中国,2016,,,,,cm16_72,web page,做市商在每日银行间外汇市场开盘前，参考上日银行间外汇市场收盘汇率，综合考虑外汇供求情况以及国际主要货币汇率变化向中国外汇交易中心提供中间价报价,the mechanism from 11 August 2015
+cm_50bp,中国,2016,,2015;8;11;50;1,,,cm16_72,web page,2015年8月11日以来，人民币兑美元汇率中间价与上日银行间外汇市场收盘汇率的点差大多数时间都保持在50个基点以内，最低时甚至仅有1个基点,
+cm_33bp,中国,2016,,2015;8;11;2015;33;2015;2015;8;10;874,,,cm16_72,web page,2015年8月11日至2015年末，两者平均点差为33个基点，比2015年初至2015年8月10日的平均点差大幅下降了874个基点,
+cm_depreciation,中国,2016,,,,,cm16_72,web page,做市商参考上日收盘汇率和一篮子货币走势提供的人民币兑美元汇率中间价报价倾向贬值方向，使得最终形成的中间价呈现了一定贬值态势,
+mpr_date,中国,2015,,,,,mpr15_72,cover (PDF p. 1),中国人民银行货币政策分析小组,
+mpr_box3,中国,2015,,3,,,mpr15_72,p. 19 (PDF p. 25),专栏3完善人民币汇率中间价报价机制,box 3
+mpr_bis,中国,2015,,2014;2015;7;11.6;11.3,,,mpr15_72,p. 19 (PDF p. 25),根据国际清算银行的测算，2014年以来至2015年7月人民币名义有效汇率和实际有效汇率分别升值11.6%和11.3%,box 3
+mpr_macropru,中国,2015,,,,,mpr15_72,p. 19 (PDF p. 25),同时采取了宏观审慎措施，抑制投机性交易，防止顺周期行为和“羊群效应”,box 3
+mpr_notadmin,中国,2015,,,,,mpr15_72,p. 19 (PDF p. 25),这些宏观审慎措施并非行政管制，而是具有价格型、透明、非歧视性、临时性的特征,box 3
+mpr_reserve20,中国,2015,,2015;9;1;20,,,mpr15_72,p. 12 (PDF p. 18),中国人民银行自2015年9月起按月对金融机构代客远期售汇业务签约额收取外汇风险准备金，冻结期为1年，外汇风险准备金率暂定为20%,"part 2, section 4"
+mpr_surplus,中国,2015,,2015;4241,,,mpr15_72,p. 20 (PDF p. 26),2015年前三季度货物贸易顺差达4241亿美元,box 3
+mpr_res369,中国,2015,,2015;6;3.69,,,mpr15_72,p. 47 (PDF p. 53),截至2015年6月末，外汇储备余额为3.69万亿美元,part 4
+xh_meeting,中国,2008,,5,,,xh08_72,web page,国务院总理温家宝５日主持召开国务院常务会议，研究部署进一步扩大内需促进经济平稳较快增长的措施,"Xinhua, Beijing, 9 November (full-width digits)"
+xh_policy,中国,2008,,,,,xh08_72,web page,当前要实行积极的财政政策和适度宽松的货币政策,
+xh_ten,中国,2008,,,,,xh08_72,web page,会议确定了当前进一步扩大内需、促进经济增长的十项措施,
+xh_credit,中国,2008,,,,,xh08_72,web page,取消对商业银行的信贷规模限制，合理扩大信贷规模,the tenth measure
+xh_4tn,中国,2008,,2010;4,,,xh08_72,web page,初步匡算，实施上述工程建设，到２０１０年底约需投资４万亿元,full-width digits
+xh_q4,中国,2008,,1000,,,xh08_72,web page,今年四季度先增加安排中央投资１０００亿元,
+loc_yi,中国,1958,,1958,,,loc_yigang72,authority record,"Yi, Gang, 1958-","born March 5, 1958 in Beijing; president of the PBoC"
+loc_wen,中国,1942,,1942,,,loc_wen72,authority record,"Wen, Jiabao, 1942-","Premier, March 2003 to March 2013"
+loc_li,中国,1955,,1955;2023,,,loc_li72,authority record,"Li, Keqiang, 1955-2023",Premier 2013-2023
+bhs_4tn,中国,2016,,2009;2010;4;11,,,bhs16_72,p. 129 (PDF p. 1),"In 2009 and 2010, China undertook a fiscal stimulus program worth 4 trillion yuan, roughly equivalent to 11 percent of its annual GDP.",abstract
+bhs_lfv,中国,2016,,,,,bhs16_72,p. 129 (PDF p. 1),This program was largely financed by off-balance-sheet companies,abstract; 'known as local financing vehicles'
+bhs_lfv_name,中国,2016,,,,,bhs16_72,p. 129 (PDF p. 1),known as local financing vehicles,abstract
+bhs_prohibited,中国,2016,,,,,bhs16_72,p. 130 (PDF p. 2),although local governments were legally prohibited from borrowing or running deficits,
+bhs_land,中国,2016,,,,,bhs16_72,p. 130 (PDF p. 2),"A typical arrangement would be for a local government to transfer ownership of a plot of land to an LFV, and then the LFV would use the land as collateral to borrow from banks and shadow banks (trust products), as well as to issue bonds.",
+bhs_inv4,中国,2016,,4;2009;2010,,,bhs16_72,p. 130 (PDF p. 2),the investment rate increased by about 4 percent of GDP in 2009 and 2010,
+bhs_inv48,中国,2016,,2014;48,,,bhs16_72,p. 131 (PDF p. 3),"By 2014, the investment rate stood at 48 percent of GDP",
+bhs_partial,中国,2016,,,,,bhs16_72,p. 131 (PDF p. 3),"the fiscal stimulus was really a partial financial liberalization. It was only partial because financial constraints were lifted only for local governments, and not for private financial institutions or state-owned banks.",
+bhs_continued,中国,2016,,,,,bhs16_72,p. 131 (PDF p. 3),continued to grow even after the stimulus program was over,
+bhs_11pct,中国,2016,,2014;2015;11;2.4;8.6,,,bhs16_72,p. 132 (PDF p. 4),"In 2014 and 2015, we estimate that the off-balance-sheet spending by local governments accounted for about 11 percent of GDP, of which 2.4 percent was spent on local infrastructure projects and 8.6 percent on what are essentially private commercial projects.",
+bhs_hedge,中国,2016,,,,,bhs16_72,p. 132 (PDF p. 4),"There are clearly many other forces behind the slowdown in Chinese growth, and we do not attempt to draw these out here; but the long shadow of the Chinese fiscal stimulus driven by the behavior of local governments is likely an important force.",
+bhs_80pct,中国,2016,,1994;80,,,bhs16_72,p. 134 (PDF p. 6),"In 1994, for example, almost 80 percent of all tax revenues were collected and spent by local governments",before the reform
+bhs_taxsharing,中国,2016,,1994,,,bhs16_72,p. 134 (PDF p. 6),"The ""tax-sharing reform"" of 1994 removed local governments' control over the allocation of local tax revenues.",
+bhs_seized,中国,2016,,,,,bhs16_72,p. 135 (PDF p. 7),many local governments seized land from farmers and urban residents and resold the land to private firms and developers,
+bhs_budgetlaw,中国,2016,,1994,,,bhs16_72,p. 135 (PDF p. 7),the 1994 Budget Law made it illegal for local governments to incur budget deficits,
+bhs_7170,中国,2016,,7170;2013,,,bhs16_72,p. 145 (PDF p. 17),"According to the audit conducted by the NAO, there were 7,170 LFVs in June 2013.",NAO: the National Audit Office
+bhs_doubled,中国,2016,,2009;2010,,,bhs16_72,p. 145 (PDF p. 17),"after the controls over LFVs were lifted in early 2009, the number of these off-balance-sheet companies soared, and had doubled by 2010",
+bhs_bondissuing,中国,2016,,,,,bhs16_72,p. 145 (PDF p. 17),The number of bond-issuing LFVs continued to grow after the end of the stimulus program,
+bhs_diff2015,中国,2016,,2015,,,bhs16_72,p. 147 (PDF p. 19),The difference in 2015 is very large,
+bhs_gap,中国,2016,,,,,bhs16_72,p. 147 (PDF p. 19),is the stock of debt of the LFVs' commercial subsidiaries,the gap between their estimate and the NAO's official debt
+bhs_1200,中国,2016,,1200;2010;1700;2013,,,bhs16_72,p. 145 (PDF p. 17),"increasing from 1,200 in 2010 to about 1,700 by 2013",
+bhs_45tn,中国,2016,,23;45,,,bhs16_72,p. 147 (PDF p. 19),"official debt stood at 23 trillion yuan, but our estimate of LFVs' true debt is about 45 trillion yuan",
+bhs_2014law,中国,2016,,2014;1994,,,bhs16_72,p. 151 (PDF p. 23),"in August 2014, when the 1994 Budget Law was amended to allow provincial governments to issue bonds, subject to quotas set by the State Council",
+bhs_doc40,中国,2016,,2015;40,,,bhs16_72,p. 152 (PDF p. 24),in May 2015 the State Council issued a new decree (document 40) that reversed its attempts to crack down on LFV borrowing,
+bhs_urged,中国,2016,,,,,bhs16_72,p. 152 (PDF p. 24),this decree urged financial institutions to continue to lend to LFVs,
+bhs_favored,中国,2016,,,,,bhs16_72,p. 163 (PDF p. 35),have used this newfound power to channel financial resources toward favored private firms,conclusion
+bhs_undo,中国,2016,,,,,bhs16_72,p. 163 (PDF p. 35),may make it very difficult to undo LFVs in the future,conclusion
+ob_head,中国,2016,,,,,bhs16_72,p. 166 (PDF p. 38),COMMENT BY MAURICE OBSTFELD,
+ob_agree,中国,2016,,,,,bhs16_72,p. 167 (PDF p. 39),I agree with most of the paper.,
+ob_thin,中国,2016,,,,,bhs16_72,p. 167 (PDF p. 39),But the evidence presented to support this causality is thin.,
+ob_implying,中国,2016,,,,,bhs16_72,p. 167 (PDF p. 39),The paper comes close to implying that the significant slowdown of Chinese growth in recent years is a direct consequence of the fiscal response to the crisis and the failure to fully reverse it.,
+ob_sharp,中国,2016,,,,,bhs16_72,p. 167 (PDF p. 39),The country's growth slowdown has been so sharp that I find it hard to see misallocations from local government borrowing as quantitatively important enough to be the main driver.,
+ob_deficit10,中国,2016,,10,,,bhs16_72,p. 168 (PDF p. 40),"China is currently running a fiscal deficit of about 10 percent of GDP, far above the official deficit",
+ob_surely,中国,2016,,,,,bhs16_72,p. 171 (PDF p. 43),Credit misallocation is surely hurting potential growth; but it is also likely that without some of the measures China's government is currently undertaking,
+ob_lower,中国,2016,,,,,bhs16_72,p. 171 (PDF p. 43),realized growth would actually now be lower,
+ts_12pct,中国,2016,,2009;10;12,,,bhs16_72,p. 172 (PDF p. 44),"During the 2009-10 period, the Chinese government undertook a massive fiscal expansion on the order of 12 percent of annual GDP",COMMENT BY LINDA TESAR
+ts_plausible,中国,2016,,,,,bhs16_72,p. 175 (PDF p. 47),It seems equally plausible that an increase in funds to the financial sector that is channeled to particular firms could take these firms out of competition for loans,
+ts_short,中国,2016,,,,,bhs16_72,p. 176 (PDF p. 48),they fall a bit short of being fully convincing that there is a widespread misallocation of capital,
+ts_open,中国,2016,,,,,bhs16_72,p. 176 (PDF p. 48),Whether this inefficiency was large enough to cast such a long shadow through the mechanism they suggest remains an open question.,
+gd_head,中国,2016,,,,,bhs16_72,p. 177 (PDF p. 49),GENERAL DISCUSSION,a reported summary of the discussion
+gd_cohen,中国,2016,,,,,bhs16_72,p. 179 (PDF p. 51),Gerald Cohen took issue with Tesar's implication that a misallocation of capital is a second-order effect.,
+gd_firstorder,中国,2016,,,,,bhs16_72,p. 179 (PDF p. 51),could have substantial first-order implications for growth,Cohen
+gd_151,中国,2016,,151;185;2013,,,bhs16_72,p. 179 (PDF p. 51),"China ranked 151 out of 185 in 2013 in terms of the ease of ""starting a business.""",Cohen
+gd_hsieh_nostim,中国,2016,,,,,bhs16_72,p. 180 (PDF p. 52),Hsieh responded first by saying that the present paper did not intend to say anything about the fiscal stimulus and the consequences of spending on infrastructure.,
+gd_hsieh_inst,中国,2016,,,,,bhs16_72,p. 180 (PDF p. 52),"Rather, the paper's main argument is about the changes in the underlying institutions that the stimulus brought about.",
+gd_hsieh_2015,中国,2016,,2015,,,bhs16_72,p. 180 (PDF p. 52),"By 2015, most of the spending by the local financing vehicles was on state-owned and private firms' ""commercial projects.""",
+gd_hsieh_misalloc,中国,2016,,,,,bhs16_72,p. 181 (PDF p. 53),"The way one should think about misallocation is not as the allocation of resources to inefficient firms, but rather as the allocation of resources such that the gap in the return to resources across firms is increased.",in response to Tesar's and Cohen's questions
+gd_hsieh_cronies,中国,2016,,,,,bhs16_72,p. 181 (PDF p. 53),they are efficient but are receiving more capital than that dictated by the return on all the other firms' projects,
+cc_incentive,中国,2019,,,,,cchs19_72,p. 77 (PDF p. 1),"because local governments are rewarded for meeting growth and investment targets, they have an incentive to skew local statistics",abstract
+cc_adjust5,中国,2019,,5,,,cchs19_72,p. 77 (PDF p. 1),The adjustments made by the NBS have averaged about 5 percent of GDP since the mid-2000s.,abstract
+cc_after2008,中国,2019,,2008,,,cchs19_72,p. 77 (PDF p. 1),"Local statistics increasingly misrepresent the true numbers after 2008, but there was no corresponding change in the adjustment made by the NBS.",abstract
+cc_indicators,中国,2019,,,,,cchs19_72,p. 79 (PDF p. 3),"The indicators include satellite night lights, national tax revenue, electricity consumption, railway cargo flow, exports, and imports.",
+cc_accurate,中国,2019,,2007;8,,,cchs19_72,p. 79 (PDF p. 3),Our estimate suggests that the adjustments made by the NBS were roughly accurate until 2007-8 but that the adjustments made after this date no longer appear to be accurate.,
+cc_18,中国,2019,,2010;2016;1.8,,,cchs19_72,p. 79 (PDF p. 3),Our baseline estimate of GDP growth from 2010 to 2016 is about 1.8 percentage points lower than the official growth rate.,
+cc_7pp,中国,2019,,2016;7,,,cchs19_72,p. 79 (PDF p. 3),"Furthermore, our estimate of the aggregate investment and savings rate in 2016 is about 7 percentage points lower than the official numbers.",
+cc_dejure,中国,2019,,,,,cchs19_72,p. 80 (PDF p. 4),"Although the local statistical bureaus are de jure branches of the NBS and are supposed to follow the statistical procedures set by the NBS, de facto they are branches of local governments.",
+dl_head,中国,2019,,,,,cchs19_72,p. 128 (PDF p. 52),COMMENT BY DAVID DOLLAR,
+dl_story,中国,2019,,,,,cchs19_72,p. 128 (PDF p. 52),creating incentives for overreporting industrial value added,'The authors tell a plausible story of local government officials ...'
+dl_vat17,中国,2019,,17,,,cchs19_72,p. 129 (PDF p. 53),"China has long had a VAT on goods, set at 17 percent.",
+dl_noincentive,中国,2019,,,,,cchs19_72,p. 129 (PDF p. 53),"they have no incentive to overreport it, given that most of it must be turned over to the central authorities",the local finance bureaus
+dl_1150,中国,2019,,2010;16;11.50;10.37,,,cchs19_72,p. 129 (PDF p. 53),nominal GDP growth is reduced for the 2010-16 period from an official estimate of 11.50 percent a year to 10.37 percent a year,
+dl_965,中国,2019,,9.65,,,cchs19_72,p. 129 (PDF p. 53),"A similar adjustment to construction and wholesale and retail trade reduces estimated growth further, to 9.65 percent per year",
+dl_exempt,中国,2019,,2008,,,cchs19_72,p. 129 (PDF p. 53),"When the global financial crisis hit in 2008, the government reinstituted the VAT exemptions as a way of stimulating exports.",
+dl_strength,中国,2019,,,,,cchs19_72,p. 130 (PDF p. 54),A strength of the paper is that is has a second approach to estimating an alternative GDP series,sic 'is has'
+dl_1088,中国,2019,,2010;16;10.88,,,cchs19_72,p. 130 (PDF p. 54),"For the period 2010-16, the reestimated growth rate averaged 10.88 percent a year",
+dl_two,中国,2019,,1.8,,,cchs19_72,p. 130 (PDF p. 54),The first approach suggests that GDP growth in China is overestimated by 1.8 percentage points a year; this is the number cited in the paper's abstract.,
+dl_062,中国,2019,,0.62,,,cchs19_72,p. 130 (PDF p. 54),"The second approach finds a much smaller distortion, of 0.62 percentage point a year.",
+dl_crisis,中国,2019,,2010;2011,,,cchs19_72,p. 130 (PDF p. 54),"It turns out that the difference in the estimates arises almost completely from the estimates for the crisis years, 2010 and 2011.",
+dl_33,中国,2019,,3.3;0.4,,,cchs19_72,p. 131 (PDF p. 55),growth was overestimated by 3.3 percentage points a year; the statistical approach finds that official numbers underestimated actual growth by 0.4 percentage point a year,2010-11
+dl_1213,中国,2019,,2012;16;1.3;1.0,,,cchs19_72,p. 131 (PDF p. 55),"For the 2012–16 period, conversely, the two approaches provide very similar estimates. The VAT approach finds official GDP growth to be overestimated by 1.3 percentage point, compared with 1.0 according to the statistical approach.",
+dl_robust,中国,2019,,1,,,cchs19_72,p. 131 (PDF p. 55),"Hence, what is robust is that in recent years China's growth numbers have been overstated by about 1 percentage point.",
+dl_invrate,中国,2019,,,,,cchs19_72,p. 132 (PDF p. 56),"we can only conclude that the investment and savings rates are likely overestimated in official data, but it is difficult to say precisely by how much",
+gd2_hsieh_gross,中国,2019,,,,,cchs19_72,p. 140 (PDF p. 64),Chang-Tai Hsieh clarified that their VAT number is the gross number before rebates.,general discussion
+gd2_hsieh_rebates,中国,2019,,,,,cchs19_72,p. 140 (PDF p. 64),any tax exemptions took the form of rebates on the export side,general discussion
+gd2_hsieh_deflators,中国,2019,,,,,cchs19_72,p. 140 (PDF p. 64),Hsieh explained that they used the official deflators and hoped that someone else would investigate whether the official deflator numbers were right.,general discussion
+gd2_hsieh_12,中国,2019,,1;2,,,cchs19_72,p. 140 (PDF p. 64),He clarified that their paper only claims that GDP growth might be about 1 or 2 percent lower per year.,general discussion
+gd2_hsieh_other,中国,2019,,,,,cchs19_72,p. 140 (PDF p. 64),this discrepancy in the official numbers is similar to those in other countries,general discussion
+fh_cyclical,中国,2019,,,,,fhs19_72,abstract (PDF p. 2),Chinese statistics have broadly become more reliable in measuring cyclical fluctuations over time,
+fh_little,中国,2019,,,,,fhs19_72,abstract (PDF p. 2),"However, GDP adds little information relative to combinations of other indicators.",
+fh_2013,中国,2019,,2013,,,fhs19_72,abstract (PDF p. 2),"Moreover, since 2013, Chinese GDP growth has shown little volatility around a gradually slowing trend.",
+fh_imports,中国,2019,,,,,fhs19_72,abstract (PDF p. 2),"We propose using imports, measured as reported exports of trading partners, as an alternative benchmark",
+fh_li,中国,2019,,2007,,,fhs19_72,p. 2 (PDF p. 4),"in 2007 current Premier Li Keqiang, was reported as saying that his province's government focused on ""alternative indicators,"" rather than official GDP data (Wikileaks, 2007)",
+fh_spurious,中国,2019,,2013,,,fhs19_72,p. 6 (PDF p. 8),We conclude that China's apparent Great Moderation since 2013 is largely spurious.,
+ppi_def,中国,2026,,,,,nbsppi_72,web page,工业生产者出厂价格指数反映工业企业产品第一次出售时的出厂价格的变化趋势和变动幅度。,附注
+ppi_purchase_def,中国,2026,,,,,nbsppi_72,web page,工业生产者购进价格指数反映工业企业作为中间投入产品的购进价格的变化趋势和变动幅度。,附注
+ppi_cover,中国,2026,,41;1300;9;800,,,nbsppi_72,web page,工业生产者出厂价格统计调查涵盖 41 个工业行业大类、 1300 多个基本分类的工业产品价格；工业生产者购进价格统计调查涵盖 9 大类、 800 多个基本分类的工业产品价格。,附注
+ppi_firms,中国,2026,,4,,,nbsppi_72,web page,工业生产者价格调查采取重点调查与典型调查相结合的调查方法，涉及全国 4 万多家工业企业。,附注; 4 万
+ppi_base,中国,2026,,2026;1;2025,,,nbsppi_72,web page,2026 年 1 月起，我国 PPI 开始编制和发布以 2025 年为基期的价格指数,附注
+ppi_nov,中国,2026,,2026;11;5.3;0.3,,,nbsppi_72,web page,2026 年 11 月份，全国工业生产者出厂价格同比上涨 5.3% ，环比下降 0.3% 。,
+ppi_nov_purchase,中国,2026,,8.4;0.4,,,nbsppi_72,web page,工业生产者购进价格同比上涨 8.4% ，环比上涨 0.4% 。,
+ppi_jannov,中国,2026,,1;11;2.9;4.4,,,nbsppi_72,web page,1 - 11 月平均，工业生产者出厂价格比上年同期上涨 2.9% ，工业生产者购进价格上涨 4.4% 。,
+cpi_def,中国,2026,,,,,nbscpi_72,web page,居民消费价格指数（ Consumer Price Index ，简称 CPI ）是度量居民生活消费品和服务价格水平随着时间变动的相对数,附注
+cpi_cover,中国,2026,,8;268,,,nbscpi_72,web page,8 大类、 268 个基本分类,附注
+cpi_points,中国,2026,,31;500;12,,,nbscpi_72,web page,全国 31 个省（区、市）约 500 个市县、近 12 万家价格调查点,附注; 12 万
+cpi_nov,中国,2026,,2026;11;0.6,,,nbscpi_72,web page,2026 年 11 月份，全国居民消费价格同比上涨 0.6% 。,
+ppi1609_turn,中国,2016,,9;0.1;54;2012;3,,,nbs1609_72,web page,9 月份，工业生产者出厂价格同比上涨 0.1% ，结束了同比连续 54 个月下降的态势，自 2012 年 3 月以来首次由负转正。,2016年9月
+ppi1609_policy,中国,2016,,,,,nbs1609_72,web page,在稳增长、去产能、去库存政策作用下，国内工业行业供需矛盾有所缓解，重点行业库存、销量均出现向好态势，加之国际市场原油、铁矿石、有色金属等大宗商品行情有所好转,
+ppi16_year,中国,2017,,2016;1.4;3.8,,,nbs16_72,web page,2016 年 PPI 下降 1.4% ，比上年收窄 3.8 个百分点,
+ppi16_policy,中国,2017,,,,,nbs16_72,web page,在供给侧结构性改革、适度扩大总需求等政策作用下,
+ppi16_mild,中国,2017,,,,,nbs16_72,web page,PPI 对 CPI 的传导相对温和,
+ppi2603_turn,中国,2026,,0.9;0.5;41,,,nbs2603_72,web page,全国 PPI 同比由上月下降 0.9% 转为上涨 0.5% ，为连续下降 41 个月后首次上涨。,2026年3月
+core_def,中国,2026,,,,,nbs2603_72,web page,扣除食品和能源价格的核心CPI,the definition of core CPI
+cpi25_flat,中国,2026,,,,,nbs25_72,web page,CPI 全年同比持平,2025
+core25,中国,2026,,2025;0.7;0.2,,,nbs25_72,web page,2025 年全年上涨 0.7% ，涨幅比上年扩大 0.2 个百分点,core CPI
+ppi25_year,中国,2026,,2025;2.6,,,nbs25_72,web page,2025 年， PPI 同比下降 2.6% ,
+mof21_land,中国,2022,,87051;3.5,,,mof21_72,web page,国有土地使用权出让收入87051亿元，同比增长3.5%,2021
+mof25_fund,中国,2026,,52648;8.2,,,mof25_72,web page,地方政府性基金预算本级收入 52648 亿元，比上年下降8.2%,2025
+mof25_land,中国,2026,,41518;14.7,,,mof25_72,web page,国有土地使用权出让收入41518亿元，比上年下降14.7%,2025
+mof25_general,中国,2026,,216045,,,mof25_72,web page,216045亿元,2025 一般公共预算收入
+hd_meeting,中国,2024,,2024;11;8;16,,,mof24_72,web page,全国人大常委会办公厅于2024年11月8日下午16时举行新闻发布会，财政部部长蓝佛安出席,
+hd_6tn,中国,2024,,6;2024;2026;2,,,mof24_72,web page,这6万亿元债务限额，分三年安排，2024—2026年每年2万亿元，支持地方用于置换各类隐性债务,
+hd_hidden,中国,2024,,2023;14.3,,,mof24_72,web page,2023年末，经过逐个项目甄别、逐级审核上报，全国隐性债务余额为14.3万亿元,
+hd_land,中国,2024,,,,,mof24_72,web page,税收收入不及预期，土地出让收入大幅下降，各地隐性债务化解的难度加大,
+hd_8000,中国,2024,,8000,,,mof24_72,web page,连续五年每年从新增地方政府专项债券中安排8000亿元,
+hd_4tn,中国,2024,,4,,,mof24_72,web page,累计可置换隐性债务4万亿元,
+hd_10tn,中国,2024,,10,,,mof24_72,web page,直接增加地方化债资源10万亿元,
+hd_shanty,中国,2024,,2029;2,,,mof24_72,web page,2029年及以后年度到期的棚户区改造隐性债务2万亿元，仍按原合同偿还,
+hd_23,中国,2024,,2028;14.3;2.3;2.86;4600,,,mof24_72,web page,2028年之前，地方需消化的隐性债务总额从14.3万亿元大幅降至2.3万亿元，平均每年消化额从2.86万亿元减为4600亿元，不到原来的六分之一,
+hd_85,中国,2024,,85;30;40.7;14.3;67.5,,,mof24_72,web page,政府全口径债务总额为85万亿元，其中，国债30万亿元，地方政府法定债务40.7万亿元，隐性债务14.3万亿元，政府负债率为67.5%,end-2023
+hd_zero,中国,2024,,,,,mof24_72,web page,持续保持“零容忍”的高压监管态势,
+hd_rain,中国,2024,,,,,mof24_72,web page,把这项政策比作是一场及时雨,蓝佛安
+hd_g20,中国,2024,,85,,,mof24_72,web page,同期我国政府全口径债务总额为85万亿元,同期: end-2023
+mof21_fund,中国,2022,,93936;4.5,,,mof21_72,web page,地方政府性基金预算本级收入93936亿元，同比增长4.5%,2021
+mof25_general2,中国,2026,,2025;216045;1.7,,,mof25_72,web page,2025年，全国一般公共预算收入216045亿元，比上年下降1.7%,
+hd_npc,中国,2024,,6,,,mof24_72,web page,再加上这次全国人大常委会批准的6万亿元债务限额,
+hd_from2024,中国,2024,,2024;8000,,,mof24_72,web page,从2024年开始，连续五年每年从新增地方政府专项债券中安排8000亿元，补充政府性基金财力，专门用于化债,
+xh_tenth,中国,2008,,,,,xh08_72,web page,十是加大金融对经济增长的支持力度,the tenth measure
+dl_plausible,中国,2019,,,,,cchs19_72,p. 128 (PDF p. 52),The authors tell a plausible story,Dollar
+dl_proxy,中国,2019,,,,,cchs19_72,p. 129 (PDF p. 53),The authors use the VAT growth as a proxy for industrial value-added growth.,the first approach
+dl_regression,中国,2019,,,,,cchs19_72,p. 130 (PDF p. 54),"The second approach relies on regression analysis, specifically, a panel across provinces and over time.",
+dl_predict,中国,2019,,2016,,,cchs19_72,p. 130 (PDF p. 54),It is then used to predict provincial industrial value added until 2016.,
+gd2_shambaugh,中国,2019,,2009,,,cchs19_72,p. 140 (PDF p. 64),Jay Shambaugh described a time in about 2009 when the U.S. government was especially concerned that China was increasing its VAT rebates,general discussion
+bhs_three,中国,2016,,1990,,,bhs16_72,p. 134 (PDF p. 6),Three key institutional reforms in the 1990s created the severe budget constraints faced by local governments.,
+bhs_until,中国,2016,,1990,,,bhs16_72,p. 134 (PDF p. 6),"Until the early 1990s, taxes were largely under the control of local governments.",
+br_foreign,中国,2015,,10,,,brief15_72,web page,昨天有外媒引述，接近官方人士希望一次性贬值大概在 10% 左右，以保证出口的稳定,the question of a reporter (香港经济日报)
+br_cang,中国,2015,,,,,brief15_72,web page,实际上境内的企业和居民在境内银行系统美元存款的增加，是一种藏汇于民,"易纲, on the first block"
+br_good,中国,2015,,,,,brief15_72,web page,现在有一部分转到企业的美元存款和居民的美元存款上了，这是一个好的现象,"易纲, on the first block"
+br_normal,中国,2015,,,,,brief15_72,web page,总体而言，我观察到的中国的国际收支，就是你所说的资本流动，应该是在一个正常范围内的,"易纲, after the three blocks"
+cm_dollar,中国,2016,,,,,cm16_72,web page,美元指数经过短暂调整后再次走强,the context of cm_depreciation
+hd_rain_oct,中国,2024,,10;12,,,mof24_72,web page,为什么我在10月12日的发布会上，把这项政策比作是一场及时雨呢,蓝佛安: he had used the image at the press conference of 12 October
+mof25_local,中国,2026,,122082;2.4,,,mof25_72,web page,地方一般公共预算本级收入122082亿元，比上年增长2.4 %,2025
+mof21_local,中国,2022,,111077,,,mof21_72,web page,地方一般公共预算本级收入1 11077亿元,2021; the page prints the figure with a space after its first digit
+bhs_third_change,中国,2016,,,,,bhs16_72,p. 136 (PDF p. 8),The third change that came in the late 1990s was the reorganization of state-owned banks,
+bhs_appoint,中国,2016,,,,,bhs16_72,p. 136 (PDF p. 8),the power of local Communist Party officials over the appointments of local bank officers was removed and centralized by the People’s Bank of China,
+bhs_fell,中国,2016,,1994;80,,,bhs16_72,p. 134 (PDF p. 6),in 1994 the tax share of local governments fell from almost 80 percent to,
+bhs_fell2,中国,2016,,50;40,,,bhs16_72,p. 135 (PDF p. 7),50 and then 40 percent,the end of the sentence of bhs_fell
+ob_reprise,中国,2016,,,,,bhs16_72,p. 171 (PDF p. 43),"measures that reprise, on a smaller scale, some of what was done during the crisis",
+ob_store,中国,2016,,,,,bhs16_72,p. 171 (PDF p. 43),they are returning to infrastructure spending and credit growth in a way that may simply store up problems for later,
+ts_surely,中国,2016,,,,,bhs16_72,p. 176 (PDF p. 48),The authors are surely right that the policy’s implementation was less than efficient,
+gd_hsieh_corrupt,中国,2016,,2012,,,bhs16_72,p. 180 (PDF p. 52),"probably the most important force behind the slowdown in growth is that when President Xi Jinping came to power in the fall of 2012, his main agenda was the crackdown on corruption",general discussion
+gd2_fischer,中国,2019,,,,,cchs19_72,p. 139 (PDF p. 63),Stanley Fischer observed the small difference between the official numbers and what Chen and his colleagues find.,general discussion
+gd2_wright,中国,2019,,,,,cchs19_72,p. 139 (PDF p. 63),observed a misreporting number roughly double that of Chen and colleagues,general discussion: Wright on Hu and Yao
+gd2_wright_data,中国,2019,,,,,cchs19_72,p. 139 (PDF p. 63),Wright observed that Hu and Yao do not use any Chinese data to generate this number.,general discussion
