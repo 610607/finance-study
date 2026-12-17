@@ -6,7 +6,8 @@
   "retrieved": "2026-12-15",
   "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced (the chapter's figures are drawn from the Bureau of Economic Analysis's national accounts, the Federal Reserve's H.15, the World Bank's World Development Indicators and Shiller's data, and from the book's own calculation of its models). The Federal Reserve Board's speeches, testimony and discussion papers: the Board's material is in the public domain and may be copied with the Board cited as the source (row frb_public of latamdebt_facts). Borio and Lowe (2002): the copyright page allows brief excerpts with the source cited (row bl_copyright); Borio and Disyatat (2011): the original content can be found at https://www.bis.org, and the translations in the book are not official BIS translations. The other papers: short phrases in Chinese translation, the pages cited. Shiller's page has a disclaimer and no terms of use; only its description of the data is quoted. No row quotes an e-mail address or an author, contact or acknowledgement line: the author footnotes of Kahn, McConnell and Perez-Quiros and of Ahmed, Levin and Wilson, the acknowledgement notes of Stock and Watson, of Blanchard and Simon and of Kohn, and the address and e-mail on the copyright pages of the BIS papers are left out.",
   "used_in": [
-    62
+    62,
+    63
   ],
   "fetch": "data/fetch/moderation62.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 62 (references_zh.tex): bernanke2004, bernanke2005, greenspan1996, greenspan2002, greenspan2005, stock2003, kahn2002, blanchard2001, ahmed2002, bernanke1999, rajan2005, kohn2005, obstfeld2009, borio2011, borio2002, shiller62.",

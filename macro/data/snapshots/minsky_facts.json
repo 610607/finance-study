@@ -1,0 +1,128 @@
+{
+  "title": "Minsky, stock-flow consistent models and MMT: quotations of Minsky (1992), Godley (1999), Godley and Lavoie (2007), Wray (1998), Tymoigne and Wray (2013), Wray, Dantas, Fullwiler, Tcherneva and Kelton (2018), Galasso and Ravallion (2003), the Clark Center's IGM survey of 13 March 2019, Drumetz and Pfister (2021), Powell's testimony of 26 February 2019, Kuroda's press conference of 25 April 2019, and the Library of Congress's authority records of Godley, Powell and Kuroda",
+  "source": "levyinstitute.org (Working Papers 74, 252, 494 and 778, the Strategic Analysis of 1999, the research project report of 2018 and the publication pages); documents1.worldbank.org (Policy Research Working Paper 3165); kentclarkcenter.org (the IGM Economic Experts Panel); banque-france.fr (Working Paper 833); govinfo.gov (the hearing record S. Hrg. 116-2); boj.or.jp (the summary of the Governor's press conference); id.loc.gov (authority records)",
+  "url": "https://www.levyinstitute.org/pubs/wp74.pdf",
+  "series": "id, dynasty (the country: 美国, 阿根廷, 日本, or 国际 for general findings and models), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch63.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'web page' for the HTML pages; 'authority record' for the Library of Congress's records), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced (the chapter's figures are drawn from the Bureau of Economic Analysis's national accounts and from the book's own calculation of its models; the two points of Godley (1999) on the balances figure are numbers he prints in his text). The Levy Economics Institute's papers print 'Copyright © Levy Economics Institute 1992-2013 All rights reserved' (row mn_copyright), 'Copyright © 1999 by The Jerome Levy Economics Institute.' (row gd_copyright) and 'Copyright © The Levy Economics Institute 2007 All rights reserved.' (row gl_copyright). These and the Institute's other papers quoted here (Wray 1998, Tymoigne and Wray 2013, the report of 2018): short phrases in Chinese translation, the pages cited. The Clark Center's page prints '© 2026 Clark Center Forum . All Rights Reserved.' (row ig_copyright): the question, the counts and one short comment are quoted. Galasso and Ravallion (2003), World Bank Policy Research Working Paper 3165, and Drumetz and Pfister (2021), Banque de France Working Paper 833: short phrases in translation, the pages cited; the Banque de France's paper says it does not necessarily express the Bank's views (row bf_disclaimer). The hearing record on govinfo.gov is a work of the United States government, in the public domain (17 U.S.C. § 105). The Bank of Japan: the Bank's terms (row bjcr of alternatives_facts) allow its material to be copied with the Bank credited as the source; the summary of the press conference is quoted in short phrases. The authority records of the Library of Congress (rows loc_*) are public data. No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the inside cover of Godley (1999) below its copyright line, the author note and the acknowledgement footnote of Godley and Lavoie (2007), the author notes of Drumetz and Pfister (2021), the address line of Galasso and Ravallion (2003) and the names of the commenters' accounts on the Clark Center's page are left out.",
+  "used_in": [
+    63
+  ],
+  "fetch": "data/fetch/minsky63.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 63 (references_zh.tex): minsky1992, godley1999, godley2007, wray1998, tymoigne2013, wray2018, galasso2003, igm2019, drumetz2021, powell2019, boj2019, loc63.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; strings of the JSON records; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Godley (1999) is a scan whose text layer runs its two columns together and joins words: it is registered with format 'image', its quotations are typed with the printed spacing, and data/fetch/minsky63.py checks each one, spaces and hyphens removed, against the text of its page extracted with pdftotext -raw. A quotation broken by a page is split into two rows (suffix _b). Readings of the numbers (checks/check_ch63.py): the figures the rules name, or every figure of the quotation; English cardinals as numbers. Godley and Lavoie (2007) print iota = .2 at the head of their Table 2 (row gl_params); the table's numbers follow from their model with iota = 2, and its middle column prints a deficit (2.2 per cent of GDP) and a primary surplus that do not agree with its own total outlays and taxes (rows gl_t2_def, gl_t2_gt, gl_t2_ty): the chapter says so in its notes on sources. The primary surplus of the table's last column is 4.87 per cent of GDP in the model and is printed 4.8, cut rather than rounded (rows gl_t2_ps, gl_48). The Levy Institute's page dates Godley (1999) 1 January 1999 (row gdpg_date), but the report cites the CBO's revised outlook of July (row gd_cbo). Wray (1998) prints no date; the Institute's page gives 1 September 1998 (row wr_date). Kelton (2020) is quoted at second hand from Drumetz and Pfister (row bf_kelton). Galasso and Ravallion count about two million households (row gr_2m), Wray and others two million workers (row ps_2m).",
+  "sources": {
+    "min92_63": {
+      "url": "https://www.levyinstitute.org/pubs/wp74.pdf",
+      "format": "pdf",
+      "sha256": "2f398ba68576fb9bb670294aa383f19511f7b6698ba8a177b3739862e484db61",
+      "version": "Hyman P. Minsky, 'The Financial Instability Hypothesis', Working Paper No. 74, The Jerome Levy Economics Institute of Bard College, May 1992 (prepared for the Handbook of Radical Political Economy, edited by Philip Arestis and Malcolm Sawyer, 1993), 10 pages, printed page = PDF page - 1: a publication of the Levy Economics Institute of Bard College, its PDF on the institute's website",
+      "retrieved": "2026-12-17"
+    },
+    "god99_63": {
+      "url": "https://www.levyinstitute.org/pubs/SA_1999_Godley.pdf",
+      "format": "image",
+      "sha256": "d26b33a1cebec45053918f2d320dd46b082d022b2e6ae44c2597a28d48f3e8b2",
+      "version": "Wynne Godley, Seven Unsustainable Processes: Medium-Term Prospects and Policies for the United States and the World, Special Report, The Jerome Levy Economics Institute of Bard College, 1999 (28 pages, printed page = PDF page), a scan with a text layer (ocrmypdf) whose two columns pdftotext interleaves in its default and -layout readings, so its quotations are treated as read from page images (format image): each is typed with its spacing and was found by the builder in the text layer of its page read with pdftotext -raw, once spaces and hyphens are removed; the inside cover's address, telephone and e-mail lines are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "godpg_63": {
+      "url": "https://www.levyinstitute.org/publications/seven-unsustainable-processes/",
+      "format": "html",
+      "sha256": "aec3a644571e2f792f16bb6ffefc04a9044564fdb1923b4c492e24c58d8eda46",
+      "version": "the Levy Institute's page of Godley's Strategic Analysis 'Seven Unsustainable Processes', read as text (tags removed)",
+      "retrieved": "2026-12-17"
+    },
+    "gl07_63": {
+      "url": "https://www.levyinstitute.org/pubs/wp_494.pdf",
+      "format": "pdf",
+      "sha256": "aa159f8edeccf1e41f93d5cf451c39e2c8a11ee97a968d846bab47cfcb0e115e",
+      "version": "Wynne Godley and Marc Lavoie, 'Fiscal Policy in a Stock-Flow Consistent (SFC) Model', Working Paper No. 494, The Levy Economics Institute of Bard College, April 2007, 27 pages, printed page = PDF page; the authors' note with their acknowledgements is not quoted: a publication of the Levy Economics Institute of Bard College, its PDF on the institute's website",
+      "retrieved": "2026-12-17"
+    },
+    "wray98_63": {
+      "url": "https://www.levyinstitute.org/pubs/wp252.pdf",
+      "format": "pdf",
+      "sha256": "c4ed8ccf3211d4f5b9806dba909b7af75ad7958016767fc3a1a49bd6b235f305",
+      "version": "L. Randall Wray, 'Modern Money', Working Paper No. 252, The Jerome Levy Economics Institute, 1998 (13 pages, no printed page numbers; the date is that of the institute's page, row wr_date): a publication of the Levy Economics Institute of Bard College, its PDF on the institute's website",
+      "retrieved": "2026-12-17"
+    },
+    "wray98pg_63": {
+      "url": "https://www.levyinstitute.org/publications/modern-money/",
+      "format": "html",
+      "sha256": "28fadda879a289c93be5d3e1590f5aa5d48bfa41178d5350e167d3492974d45b",
+      "version": "the Levy Institute's page of Wray's Working Paper No. 252, read as text (tags removed)",
+      "retrieved": "2026-12-17"
+    },
+    "tw13_63": {
+      "url": "https://www.levyinstitute.org/pubs/wp_778.pdf",
+      "format": "pdf",
+      "sha256": "b7d26fc080aa5ac595c01bd7d13e21062e44c678eb37e38da3ba88b7c7e8e65e",
+      "version": "Éric Tymoigne and L. Randall Wray, 'Modern Money Theory 101: A Reply to Critics', Working Paper No. 778, Levy Economics Institute of Bard College, November 2013, printed page = PDF page - 1: a publication of the Levy Economics Institute of Bard College, its PDF on the institute's website",
+      "retrieved": "2026-12-17"
+    },
+    "pse18_63": {
+      "url": "https://levyinstitute.org/wp-content/uploads/2024/02/rpr_4_18.pdf",
+      "format": "pdf",
+      "sha256": "43276e947c574a3fcd331b9cdd565e036ae7dde908feb46707d0d166ce3e1cc8",
+      "version": "L. Randall Wray, Flavia Dantas, Scott Fullwiler, Pavlina R. Tcherneva and Stephanie A. Kelton, Public Service Employment: A Path to Full Employment, Research Project Report, Levy Economics Institute of Bard College, April 2018, printed page = PDF page - 4: a publication of the Levy Economics Institute of Bard College, its PDF on the institute's website",
+      "retrieved": "2026-12-17"
+    },
+    "gr03_63": {
+      "url": "https://documents1.worldbank.org/curated/en/293801468769297568/pdf/wps3165.pdf",
+      "format": "pdf",
+      "sha256": "56a0aba8c2d2ac3703fe52f5f6c275f420ba0a30cf761da117449c5457914d2d",
+      "version": "Emanuela Galasso and Martin Ravallion, 'Social Protection in a Crisis: Argentina's Plan Jefes y Jefas', World Bank Policy Research Working Paper 3165, November 2003, printed page = PDF page; the authors' note and the address line of the first page are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "igm19_63": {
+      "url": "https://kentclarkcenter.org/surveys/modern-monetary-theory/",
+      "format": "html",
+      "sha256": "79ed1f7577683d6c3e2807e0366aa9605d5c6aa141c78699221441f6e48ec0b7",
+      "version": "the Clark Center Forum's page of the poll of its US Economic Experts Panel on modern monetary theory, 13 March 2019, read as text (tags removed)",
+      "retrieved": "2026-12-17"
+    },
+    "bdf21_63": {
+      "url": "https://www.banque-france.fr/system/files/2023-01/wp833.pdf",
+      "format": "pdf",
+      "sha256": "91b3e5bb556ddad056b83051a952901a20648e145ff4cbf14e362bf594ccaf70",
+      "version": "Françoise Drumetz and Christian Pfister, 'The Meaning of MMT', Banque de France Working Paper 833, September 2021 (front matter numbered i-iii, then printed page = PDF page - 3); the authors' notes are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "pow19_63": {
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-116shrg35838/html/CHRG-116shrg35838.htm",
+      "format": "html",
+      "sha256": "397668dc0cd5ca243d28a3f3d9c673c76b9bf17ce93fcfc0269daeb8fd9e3ee8",
+      "version": "The Semiannual Monetary Policy Report to the Congress, hearing before the Committee on Banking, Housing, and Urban Affairs, United States Senate, 26 February 2019, S. Hrg. 116-2, the text edition of the U.S. Government Publishing Office (govinfo), read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "boj19_63": {
+      "url": "https://www.boj.or.jp/about/press/kaiken_2019/kk190426a.htm",
+      "format": "html",
+      "sha256": "6b8dcf3e6e3daa8f05cddba14f65ec797fa1a6f9c74e86e7dc991138d078c088",
+      "version": "日本銀行, 総裁記者会見要旨 (Kuroda's press conference of 25 April 2019, the summary published on 26 April 2019), the page of the Bank of Japan's website read as text (tags removed); the address and telephone lines at its foot are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "loc_godley63": {
+      "url": "https://id.loc.gov/authorities/names/n83237971.madsrdf.json",
+      "format": "json",
+      "sha256": "2050d1e6716f8a6d6124c94b24d32204701d97fd2d9cefa9b0ac03561783e162",
+      "version": "Library of Congress Name Authority File, record n83237971 (MADS/RDF JSON)",
+      "retrieved": "2026-12-17"
+    },
+    "loc_powell63": {
+      "url": "https://id.loc.gov/authorities/names/no91001201.madsrdf.json",
+      "format": "json",
+      "sha256": "742c8e53d0de98e9f0d77c5e7c577d4beffdf3da31ed1a4457429be0de86c93b",
+      "version": "Library of Congress Name Authority File, record no91001201 (MADS/RDF JSON)",
+      "retrieved": "2026-12-17"
+    },
+    "loc_kuroda63": {
+      "url": "https://id.loc.gov/authorities/names/n81060799.madsrdf.json",
+      "format": "json",
+      "sha256": "3e9dad1e7e3c2ae23a30573aaa02bb309f71c35d096a88c21c8c785e9abe0ecf",
+      "version": "Library of Congress Name Authority File, record n81060799 (MADS/RDF JSON)",
+      "retrieved": "2026-12-17"
+    }
+  }
+}
