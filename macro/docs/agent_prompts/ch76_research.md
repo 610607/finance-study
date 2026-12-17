@@ -69,3 +69,10 @@ Weiss (2022, 2025) is told after the Fed note; Arslanalp, Eichengreen and Simpso
 survey of 2024 and the ECB's two surveys of 2026 after the ECB. The Central Bank of Russia's site serves only a script
 shell, so no Russian document is used. Whether the ECO was introduced was not found on the BCEAO's site. The 史料说明
 says so.
+
+After the review: Pan's speech names the former governor 周小川. The Library of Congress record
+`n88268868` (Zhou, Xiaochuan, 1948-) was found through id.loc.gov, but none of its facts other than the name is in
+the chapter's sources (the PBoC's list of governors gives his years in office, 2002.12–2018.3, not his birth), so the
+text writes 生卒年未详. The gov.cn biography page cited by search results returned 404. The BEA's release does not
+call its 2026 Q2 figures preliminary (only the table of the first quarter's revisions uses the word), so the text does
+not either.

@@ -235,3 +235,29 @@ bg_exchange,保加利亚,2025,,,,,ecbcr25_76,p. 56 (PDF p. 57),the Bulgarian Nat
 bg_euro,保加利亚,2026,,1;2026,,,ecbbg_76,web page,Bulgaria introduces the euro 1 January 2026 Euro banknotes and coins start circulating in Bulgaria,the heading and the first point of the release
 bg_21,保加利亚,2026,,21,,,ecbbg_76,web page,Bulgaria becomes 21st euro area member,the third point
 bg_seat,保加利亚,2026,,,,,ecbbg_76,web page,the Governor of the Bulgarian National Bank gains a seat on the Governing Council of the ECB,the release
+fed_tsy_little,美国,2025,,2022,,,fed25_76,web page,"the current foreign share of Treasury holdings is little changed since 2022 and is broadly comparable to the foreign-held shares of government debt securities of the euro area, Japan, and the United Kingdom",the sentence after fed_tsy2014
+e25_geo,国际,2025,,,,,ire2506_76,p. 10 (PDF p. 11),Surveys suggest that central banks continued to point to geopolitics as a key factor influencing their medium-term investment decisions,"section 1.1, before e25_90"
+e25_palpable,国际,2025,,,,,ire2506_76,p. 10 (PDF p. 11),"By contrast, at the time the surveys were conducted, these concerns were less palpable in the short term.",the next sentence
+e25_overall,国际,2025,,,,,ire2506_76,p. 13 (PDF p. 14),"Overall, the responses indicate that",Box 1: the lead-in of e25_hedge
+e26_issuers,国际,2026,,,,,ire2606_76,p. 12 (PDF p. 13),More common changes were to issuers and counterparties.,footnote 9
+fima_smooth,美国,2020,,,,,fed200331_76,web page,This facility should help support the smooth functioning of the U.S. Treasury market,the sentence of fima_alt
+fima_services,美国,2020,,,,,fed200331_76,web page,The Federal Reserve provides U.S. dollar-denominated banking services to FIMA account holders in support of Federal Reserve objectives,the sentence that ends with fima_pred
+rl_limited,欧盟,2025,,,,,ecrl_76,p. 2 (PDF p. 3),"Despite the massive needs of Ukraine, the ability for the Ukrainian state to take on more debt is severely limited.","explanatory memorandum, near rl_debt"
+euco_calls,欧盟,2025,,,,,euco1218_76,web page,calls on the Council and the European Parliament to continue working on the technical and legal aspects,the sentence of euco_rl
+euco_budget,欧盟,2025,,,,,euco1218_76,web page,any mobilisation of resources of the Union’s budget as a guarantee for this loan,"point 3, the clause before euco_czech"
+bce_encaje,厄瓜多尔,2000,,,,,bce00_76,p. 80 (PDF p. 49),Se mantiene el encaje como instrumento regulador de la liquidez y se ha implementado un mecanismo de reciclaje de liquidez.,"'Sin embargo, no todos los instrumentos de gestión monetaria han sido suprimidos ...'"
+dol_transfer,厄瓜多尔,2010,,,,,dol10_76,p. 41 (PDF p. 42),"una importante transferencia de riqueza de los agentes tenedores de activos en sucres y pasivos en dólares, hacia los agentes tendedores de pasivos en sucres y activos en dólares","'el proceso de dolarización implicó considerables costos, sobre todo ...' ('tendedores' as printed)"
+dol_debt4,厄瓜多尔,2010,,100;1999;4,,,dol10_76,p. 41 (PDF p. 42),un agente tenedor de una deuda equivalente a 100 mil sucres en 1999 pasó a tener una deuda de apenas USD 4,the other half of dol_100mil ('mientras que ...')
+dol_window,厄瓜多尔,2010,,1990;2009,,,dol10_76,p. 57 (PDF p. 58),Entre 1990 y 2009,the window of dol_91
+dol_factors,厄瓜多尔,2010,,,,,dol10_76,p. 57 (PDF p. 58),El cambio de moneda fue importante en el cambio en la inflación sin desestimar otros importantes factores,the same page
+dol_floods,厄瓜多尔,2010,,,,,dol10_76,p. 57 (PDF p. 58),fenómenos naturales (inundaciones y sequías),the first of the other factors
+dol_liqlevel,厄瓜多尔,2010,,,,,dol10_76,p. 57 (PDF p. 58),el nivel de liquidez en la economía,the last of the other factors; world prices ('precios internacionales') are between
+pan_two,中国,2025,,,,,pan25_76,web page,这些讨论大致有两个方向。,the sentence after pan_geo
+pan_sdrlimits,中国,2025,,,,,pan25_76,web page,SDR成为国际主导货币，在政治层面上面临着国际共识和驱动力不足的问题，而且目前市场的规模、深度、流动性不足，发挥的作用比较有限。,the paragraph of pan_zhou
+bkm_dec,国际,2019,,,,,bkm19_76,p. 46 (PDF p. 1),and thus do not apply to developing and emerging countries (DECs),"abstract, the end of bkm_critics' sentence"
+bkm_three,国际,2019,,,,,bkm19_76,p. 57 (PDF p. 12),are insufficient to achieve policy autonomy,"'Firstly, the threefold criteria identified by MMT - ... - ...'"
+bkm_shortage,国际,2019,,,,,bkm19_76,p. 57 (PDF p. 12),"Even if these criteria are met, nations may still face foreign exchange shortages.",the next sentence
+bkm_nocredit,国际,2019,,,,,bkm19_76,p. 56 (PDF p. 11),"For all these reasons, long-term credit for development is simply not available in many DECs.",before bkm_partly
+bkm_contingent,国际,2019,,,,,bkm19_76,p. 56 (PDF p. 11),Therefore the success of such solutions remains contingent on the ability of the local currency to be exchanged internationally to buy foreign currency.,after bkm_medium
+wray_spill,国际,2019,,,,,wray19_76,p. 8 (PDF p. 8),"And, to a great extent, policy failures in these big and rich nations spill over to produce problems for the rest of the world.",the same page as wray_notapply
+wray_benefit,国际,2019,,,,,wray19_76,p. 8 (PDF p. 8),it is likely that developing nations would benefit if all sovereign currency nations recognized the implications of MMT and used them to their advantage,the same page

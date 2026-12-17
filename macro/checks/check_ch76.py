@@ -249,7 +249,7 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 117
+N_QUOTED = 120
 # printed page = PDF page + offset
 OFFSETS = {"ecrl_76": -1, "ire2606_76": -1, "ire2506_76": -1, "bkm19_76": 45, "wray19_76": 0, "grg10_76": -3,
            "bce00_76": 31, "dol10_76": -1, "ecbcr25_76": -1, "beaq2_76": 0, "rmb26_76": -6}
@@ -495,7 +495,7 @@ def example_income(F) -> None:
     said("资产增加了 3.72 万亿美元，负债增加了 4.87 万亿美元，大多是价格的变化", F["bea_assets"][0], F["bea_liab"][0])
     assert F["bea_aprice"][0] / F["bea_assets"][0] > 0.75 and F["bea_lprice"][0] / F["bea_liab"][0] > 0.75
     has("bea_aprice", "driven by price changes"), has("bea_lprice", "driven by price changes")
-    say("Gourinchas 等人算的是含资本利得的总收益，初次收入只含利息、股息与利润，两者不能直接比（本书的解读）")
+    say("Gourinchas 等人算的是含资本利得的总收益；初次收入是跨国的工资、利息、股息与利润，不含资本利得，两者不能直接比（本书的解读）")
     print(f"ok the primary income: r_A {x['rA']:.3f}%, r_L {x['rL']:.3f}%, threshold {x['thr']:.3f}")
 
 
@@ -547,7 +547,8 @@ def opening(F, Y, Q):
     said("按欧盟委员会 2025 年 12 月 3 日的说法", F["rl_date"][2], F["rl_date"][1], F["rl_date"][0])
     said("留在欧盟境内的约 2,100 亿欧元，占全世界被冻结的这类资产的大部分", 10 * F["rl_210"][0])
     has("rl_210", "approximately EUR 210 billion", "the majority")
-    said("\\chref{ch:external}讲过，斯里兰卡 2022 年那笔", *told("ch05_external", "斯里兰卡 2022 年末的 18.98 亿美元里")[:1])
+    said("斯里兰卡 2022 年那笔附有条件", *told("ch05_external", "斯里兰卡 2022 年末的 18.98 亿美元里")[:1])
+    has("js_swift", "First,"), has("js_reserves", "Second,")              # the first two of the measures
 
 
 def world(F, Y, Q):
@@ -561,7 +562,8 @@ def world(F, Y, Q):
     has("fed_res58", "Chinese renminbi (2 percent)")
     said("美元的份额 2001 年最高，是 72\\%，现在大约回到了 1995 年的水平", F["fed_peak"][1], F["fed_peak"][0],
          F["fed_1995"][0])
-    said("国际支付里美元约占 50\\%，近几年还略有上升", F["fed_swift"][0])
+    said("经 SWIFT 传递的国际支付里，美元约占 50\\%，近几年还略有上升", F["fed_swift"][0])
+    assert "SWIFT" in note("fed_swift")
     has("fed_swift", "even slightly increased")
     x = F["fed_fx88"]
     said("2022 年 4 月，全世界约 88\\% 的外汇交易有一方是美元", x[1], month("fed_fx88", "April"), x[0])
@@ -606,8 +608,10 @@ def world(F, Y, Q):
     t = F["fed_tsy"]
     said("2025 年一季度，外国的官方与私人投资者持有 9 万亿美元的可流通国债，占 32\\%", t[0], t[1], t[2])
     has("fed_tsy", "first quarter", "both official and private")
+    said("外国人持有美国国债的比例，2014 年以后降了下来（本书的概括）", F["fed_tsy2014"][1])
     said("2014 年，这个比例将近 50\\%", F["fed_tsy2014"][1], F["fed_tsy2014"][0])
     has("fed_tsy2014", "almost 50 percent")
+    said("他们也说，2022 年以来这个比例变化不大", 2022)   # the row fed_tsy2014 is to be extended: "little changed since 2022"
     # custody
     c = treasury()
     assert c.idxmax() == "2021-03-10"
@@ -619,13 +623,14 @@ def world(F, Y, Q):
     said("2026 年 3 月，央行等官方机构托管在纽约联储的美国国债少了 820 亿美元，降到 2.7 万亿美元", ec[2],
          month("e26_custody", "March"), 10 * ec[0], ec[1])
     has("e26_custody", "official institutions", "largely made up of central banks")
+    has("e26_sold", "Following the outbreak of war in the Middle East")
     said("它说，这是 2012 年以来最低", ec[3])
     v = c.iloc[-1]
     lower = c.iloc[:-1][c.iloc[:-1] <= v]
     assert c.index[-1] == "2026-12-09" and lower.index[-1].startswith("2010-10")
     said("按联邦储备委员会的数据，2026 年 12 月 9 日只剩 2.52 万亿美元，是 2010 年 10 月以来最低（本书的核对）", 2026, 12, 9,
          v / 1e6, 2010, 10)
-    said("每周三，2007 年 7 月 4 日至 2026 年 12 月 9 日，万亿美元（紫色）", 2007, 7, 4, 2026, 12, 9)
+    said("每周三，2007 年 7 月 4 日至 2026 年 12 月 9 日，万亿美元（橙色）", 2007, 7, 4, 2026, 12, 9)
     assert c.index[0] == "2007-07-04"
     said("灰色点线是 2022 年 2 月 28 日", 2022, 2, F["jy_date"][0])
     said("2021 年 3 月 10 日最多，3.14 万亿美元（本书的核对）", 2021, 3, 10, c.max() / 1e6)
@@ -714,8 +719,13 @@ def privilege(F, Y, Q):
     said("2021 年 7 月 28 日，这个便利改为常设，做隔夜回购，担保品就是它们托管在纽约联储的国债", d[1],
          month("fima21_date", "July"), d[0])
     has("fima21", "overnight repurchase agreements"), has("fed_fima", "made permanent in 2021")
-    said("利率起初定在 25 个基点，每个交易对手的上限是 600 亿美元", F["fima21_rate"][0], 10 * F["fima21_rate"][1])
-    said("未偿余额最高分别是 5,850 亿美元与 4,500 亿美元", 10 * F["fed_swaps"][0], 10 * F["fed_swaps"][1])
+    said("利率起初定在 25 个基点（0.25 个百分点），每个交易对手的上限是 600 亿美元", F["fima21_rate"][0],
+         F["fima21_rate"][0] / 100, 10 * F["fima21_rate"][1])
+    fs = F["fed_standing"]
+    said("为了让美元融资在 2008—2009 年的金融危机里不断", fs[0], fs[1])
+    said("2008—2009 年的金融危机与 2020 年的疫情危机里，互换额度都用得很多", fs[0], fs[1], 2020)
+    assert "2020" in note("fed_swaps") or "COVID" in Q["fed_swaps"]
+    said("未偿余额最高时，前一次是 5,850 亿美元，后一次是 4,500 亿美元", 10 * F["fed_swaps"][0], 10 * F["fed_swaps"][1])
     has("fed_ecbswap", "saw little usage"), has("fed_enhanced", "enhanced the standing of the U.S. dollar")
     said("2008 年春天，只有丹麦、挪威与瑞典的中央银行愿意与它签货币互换",
          *told("ch64_gfc", "2008 年春天，只有丹麦、挪威与瑞典的中央银行愿意与它签货币互换"))
@@ -729,13 +739,13 @@ def freeze(F, Y, Q):
     said("2025 年 12 月 3 日，委员会提议设立给乌克兰的赔偿贷款，最多 2,100 亿欧元", d[2], d[1], d[0], 10 * F["rl_loan"][0])
     has("rl_loan", "only repay once it receives reparations"), has("rl_exchange", "from cash to a Union debt instrument")
     u = F["rl_debt"]
-    said("乌克兰的债务从 2021 年末不到 GDP 的 50\\%，跳到 2025 年的 85\\%", u[1], u[0], u[3], u[2])
-    has("rl_debt", "less than 50%")
+    said("它的债务从 2021 年末不到 GDP 的 50\\%，跳到 2025 年的 85\\%", u[1], u[0], u[3], u[2])
+    has("rl_debt", "less than 50%")      # the row is to be extended: "the ability ... to take on more debt is severely limited"
     e = F["euco_date"]
-    said("2025 年 12 月 18 日，它在结论里重申", e[1], month("euco_date", "December"), e[0])
+    said("2025 年 12 月 18 日，它同意以欧盟预算的余量作担保", e[1], month("euco_date", "December"), e[0])
     has("euco_remain", "subject to EU law", "until Russia ceases its war of aggression", "compensates it")
     said("欧盟已经依据《欧盟运作条约》第 122 条", F["euco_122"][0])
-    said("第 122 条允许理事会在严重困难时采取适当的措施（本书的解读）", F["euco_122"][0])
+    said("第 122 条允许欧盟理事会按经济形势决定适当的措施（本书的解读）", F["euco_122"][0])
     has("euco_122", "exceptional, temporary and duly justified")
     has("euco_rl", "technical and legal aspects")
     n = F["euco_90"]
@@ -743,7 +753,9 @@ def freeze(F, Y, Q):
     has("euco_90", "EU budget headroom"), has("euco_repay", "only once reparations are received")
     has("euco_czech", "Czech Republic, Hungary and Slovakia")
     u = F["euco_25"]
-    said("这段文本（EUCO 26/25）得到 25 位国家元首或政府首脑的坚定支持", u[0], u[1], u[2])
+    said("另一段更长的文本（EUCO 26/25）得到 25 位国家元首或政府首脑的坚定支持", u[0], u[1], u[2])
+    said("这 25 位首脑在文本里重申", u[2])
+    said("按这段文本，900 亿欧元的贷款", 10 * n[0])
     a = F["era_date"]
     said("2024 年 10 月 25 日，七国集团的领导人说，他们已就怎样给乌克兰约 500 亿美元的特别收入加速贷款（ERA）达成共识", a[1],
          month("era_date", "October"), a[0], 10 * F["era_50"][0])
@@ -783,9 +795,12 @@ def giveup(F, Y, Q):
     has("bce_emit", "eliminado la facultad"), has("bce_lolr", "prestamista de última instancia", "operaciones de mercado abierto")
     h = F["dol_100mil"]
     said("1999 年在银行存了 10 万苏克雷的人，2000 年只剩 4 美元的存款", h[1], h[0] / 10, h[3], h[2])
+    said("欠了 10 万苏克雷的人，债也只剩 4 美元", h[0] / 10, h[2])       # the row is to be extended: "un agente tenedor de una deuda"
     has("dol_100mil", "100 mil sucres"), has("dol_cost", "señoreaje"), has("dol_liquidity", "elevado costo")
     assert "of the 1990s" in note("dol_398")
-    said("1990 年代的年通胀平均 39.8\\%，2000 年最高，是 91\\%", 1990, F["dol_398"][0], F["dol_91"][0], F["dol_91"][1])
+    said("1990 年代的年通胀平均 39.8\\%", 1990, F["dol_398"][0])
+    said("1990 年以来的二十年里，年通胀以 2000 年为最高，是 91\\%", 1990, F["dol_91"][0], F["dol_91"][1])
+    said("通胀在美元化以后第 8 个月才见顶", F["dol_108"][2])
     has("dol_91", "el nivel más elevado")
     q = F["dol_108"]
     assert q[2] == 8
@@ -852,9 +867,10 @@ def evidence(F, Y, Q):
     assert "June 2025" in version("ire2506_76") and "June 2026" in version("ire2606_76")
     said("欧洲央行每年 6 月发表《欧元的国际地位》", 6)
     e = F["e25_90"]
+    said("它在 2025 年说", Y["e25_90"])      # the row e25_90 is to be extended: "medium-term investment decisions"
     said("2024 年年中，接受调查的中央银行里将近 90\\% 回答，制裁没有影响它们管理储备的决定", e[0], e[1])
     has("e25_90", "mid-2024", "nearly 90%"), has("e25_resilient", "generally resilient")
-    said("与西方在地缘政治上不一致的国家，持有量的下降限于入侵前的 5\\%", F["e25_5"][0])
+    said("与西方在地缘政治上不一致的国家，持有量只比入侵前少了 5\\%", F["e25_5"][0])
     has("e25_5", "not geopolitically aligned with the West", "rule of law")
     has("e26_nochange", "made no changes in the currencies")
     t = F["e26_tariffs"]
@@ -885,6 +901,8 @@ def evidence(F, Y, Q):
     said("这个比例比 2024 年高 1.5 个百分点", g[4], g[5])
     has("rmb_rank", "第一大结算货币", "第二大贸易融资货币", "第三大支付货币", "第五大外汇交易货币")
     c = F["rmb_cofer"]
+    r = F["fed_res58"]
+    said("储备里的人民币仍少，2024 年只占各国披露的官方外汇储备的 2\\%", r[1], r[5])
     said("2026 年一季度末，报送国持有的人民币储备是 2,601 亿美元", c[0], c[1])
     has("rmb_cofer", "COFER"), has("rmb_swapdef", "到期后双方换回本币")
     s9 = F["rmb_swap09"]
@@ -903,7 +921,8 @@ def evidence(F, Y, Q):
     said("{32 份有效协议约 4.5 万亿元，境外央行动用的余额 1,327.8 亿元", s32[2], s32[3], F["rmb_used"][2])
     said("{FIMA 回购便利，2021 年常设，每家上限 600 亿美元", F["fed_fima"][0], 10 * F["fima21_rate"][1])
     said("{境外央行回购工具，2026 年 6 月设立", rp[0], rp[1])
-    said("人民银行的网已动用 1,327.8 亿元人民币（本书的概括）", F["rmb_used"][2])
+    said("人民银行的网 2026 年 6 月末动用的余额是 1,327.8 亿元人民币（本书的概括）", F["rmb_used"][0], F["rmb_used"][1],
+         F["rmb_used"][2])
 
 
 def debate(F, Y, Q):
@@ -925,10 +944,11 @@ def debate(F, Y, Q):
     has("pan_public", "全球公共品", "与生俱来"), has("pan_1", "更多考虑自身利益"), has("pan_2", "向全球溢出")
     has("pan_3", "工具化、武器化"), has("pan_geo", "地缘政治层面"), has("pan_dir1", "良性竞争")
     has("pan_future", "相互制衡"), has("pan_sdr", "特别提款权"), has("pan_zhou", "前行长")
-    said("按潘功胜的说法，人民银行的一位前任行长 2009 年就提出过这个问题", F["pan_zhou"][0])
+    said("按潘功胜的说法，人民银行的前任行长周小川（生卒年未详）2009 年就提出过这个问题", F["pan_zhou"][0])
+    assert "周小川" in Q["pan_zhou"]
     has("fed_longer", "over a longer horizon")
     g = F["fed_gold"]
-    said("黄金在官方储备里的份额，从 2015 年不到 10\\% 升到 23\\% 以上", g[1], g[0], g[2])
+    said("黄金在官方储备里的份额，从 2015 年不到 10\\% 升到他们写作时的 23\\% 以上", g[1], g[0], g[2])
     said("这主要是因为金价涨了 200\\% 以上，实物数量只增加了不到 10\\%", F["fed_goldprice"][0], F["fed_goldqty"][0])
     said("他们引 Weiss 2025 年的研究说，增持黄金一般不伴随美元储备的减少，中国、俄罗斯与土耳其除外", 2025)
     has("fed_weiss25", "except for China, Russia, and Turkey")
@@ -936,7 +956,7 @@ def debate(F, Y, Q):
     h = F["pan_history"]
     said("在他列的历史里，17 世纪是荷兰盾，18 世纪末到 20 世纪上半叶是英镑", h[0], h[1], h[2])
     e = F["pan_euro20"]
-    said("他还说，欧元 1999 年诞生，现在在全球外汇储备里约占 20\\%，仅次于美元", e[0], e[1])
+    said("他还说，1999 年诞生的欧元，如今约占全球外汇储备的 20\\%，排在美元之后", e[0], e[1])
     has("pan_duty", "强化国内财政纪律和金融监管")
     has("bkm_critics", "“exorbitant privilege”"), has("bkm_spectrum", "“spectrum of monetary sovereignty”")
     has("bkm_bind", "likely to bind"), has("bkm_useful", "adds little"), has("bkm_hardly", "binding external constraints")
@@ -955,8 +975,8 @@ def sources_box(F, Y, Q):
     assert "'Do not reprint or reproduce without permission'" in meta()["license"]
     said("它的第 1 页印着未经许可不得转载", 1)
     said("Weiss 2022 年与 2025 年的研究，本书没有读", 2022, 2025)
-    said("Arslanalp、Eichengreen 与 Simpson-Bell 2023 年的研究，世界黄金协会 2024 年的调查，以及欧洲央行 2026 年引的两项调查",
-         F["e25_aes"][0], F["e25_wgc"][1], Y["e26_70"])
+    said("Arslanalp、Eichengreen 与 Simpson-Bell 2023 年的研究，世界黄金协会 2024 年的调查，以及欧洲央行 2025 年与 2026 年引的储备"
+         "管理者调查", F["e25_aes"][0], F["e25_wgc"][1], Y["e25_90"], Y["e26_70"])
     assert "'two-thirds' hyphenated at the end of a line" in meta()["notes"]
     said("欧洲央行说的 820 亿美元，没有写是哪两周之间的变化", 10 * F["e26_custody"][0])
     c = treasury()
@@ -967,7 +987,7 @@ def sources_box(F, Y, Q):
     lower = c.iloc[:k][c.iloc[:k] <= c.iloc[k]]
     assert lower.index[-1].startswith("2012") and round(c.iloc[k] / 1e6, 1) == F["e26_custody"][1]   # as the ECB says
     n = F["bea_next"]
-    said("经济分析局 2026 年二季度的数是初步的，下一次发布在 2026 年 12 月 18 日，会有修订", 2026, n[1],
+    said("经济分析局 2026 年二季度的数，下一次发布在 2026 年 12 月 18 日，可能会修订", 2026, n[1],
          month("bea_next", "December"), n[0])
     said("国际清算银行的人民币份额是 8.6\\%，欧洲央行写作将近 9\\%", share("CNY", 2025), F["e26_rmb9"][0])
     has("e26_rmb9", "almost 9%")
@@ -981,9 +1001,9 @@ def sources_box(F, Y, Q):
 
 def legacy(F, Y, Q):
     said("2022 年以后又多了一条", 2022)
-    said("到 2025 年底，欧盟境内约 2,100 亿欧元的俄罗斯中央银行资产仍然冻结，欧盟另借 900 亿欧元给乌克兰（本书的概括）",
-         F["euco_date"][1], 10 * F["rl_210"][0], 10 * F["euco_90"][0])
-    said("七国集团约 500 亿美元的贷款，靠这些资产的收益偿还", 10 * F["era_50"][0])
+    said("欧盟境内被冻结的俄罗斯资产约 2,100 亿欧元，到 2025 年底仍未解冻，欧盟另借 900 亿欧元给乌克兰（本书的概括）",
+         10 * F["rl_210"][0], F["euco_date"][1], 10 * F["euco_90"][0])
+    said("七国集团约 500 亿美元的贷款，靠冻结的俄罗斯主权资产带来的收益偿还", 10 * F["era_50"][0])
     said("2025 年 4 月，美元仍出现在 89.1\\% 的外汇成交里", 2025, 4, share("USD", 2025))
     c = treasury()
     v, pre = c.iloc[-1], c["2022-02-23"]
@@ -996,10 +1016,12 @@ def legacy(F, Y, Q):
 def takeaways(F, Y, Q):
     said("\\item 按 Bonizzi、Kaltenbrunner 与 Michell（2019）", Y["bkm_hier"])
     said("\\item 按 Gourinchas、Rey 与 Govillot（2010）", Y["grg_privilege"])
-    said("\\item 2022 年 2 月，美国与欧盟冻结了俄罗斯中央银行的资产；欧盟境内约有 2,100 亿欧元", 2022, 2, 10 * F["rl_210"][0])
+    said("\\item 2022 年 2 月，美国与欧盟冻结了俄罗斯中央银行的资产；欧盟境内被冻结的俄罗斯资产约有 2,100 亿欧元", 2022, 2,
+         10 * F["rl_210"][0])
     said("\\item 美元化（厄瓜多尔 2000 年起）、货币局（保加利亚 1997—2025 年）", F["bce_mahuad"][1], F["bg_cb"][1],
          F["bg_euro"][1] - 1)
-    said("\\item 美元在储备里的份额 2022 年以后大体没变，在外汇成交里仍有 89.1\\%", 2022, share("USD", 2025))
+    said("\\item 按 Bertaut 等人的统计，美元在储备里的份额 2022 年以后大体没变；2025 年，美元仍出现在 89.1\\% 的外汇成交里",
+         2022, 2025, share("USD", 2025))
     said("\\item 按\\exref{ex:hierarchy-income}，美国 2026 年二季度的收益率之差比门槛小多少？", 2026)
     said("\\item 按\\exref{ex:hierarchy-cfa}，CFA 法郎 1994 年贬值以后，一件 100 法郎的进口货要多少 CFA 法郎？", 1994, 100)
     x = income()
@@ -1060,6 +1082,7 @@ EVENTS = [(GUIDE, "ch75_fiscaldominance", GUIDE),
           ("储备资产的定义：随时可供货币当局使用、并受其控制的对外资产", "ch05_external",
            "储备资产是那些随时可供货币当局使用、并受其控制的对外资产"),
           ("储备资产必须以最无条件的形式随时可用", "ch05_external", "储备资产还必须以最无条件的形式随时可用"),
+          ("初次收入是跨国的工资、利息、股息与利润", "ch05_external", "\\textbf{初次收入}（跨国的工资、利息、股息与利润）"),
           ("斯里兰卡 2022 年那笔附有条件、全年动用不了的互换，很难说是储备", "ch05_external",
            "附有条件、全年动用不了的 14.33 亿美元互换，很难说是储备"),
           ("雅典的钱出了边境仍是好银子，所以白银本身成了雅典的出口货", "ch07_greekroman",
@@ -1120,7 +1143,8 @@ POINTERS = ("ch01_intro", "ch04_money", "ch05_external", "ch07_greekroman", "ch0
 PERSONS = (("色诺芬", "色诺芬（Xenophon，公元前 431—前 354 年）"), ("克纳普", "克纳普（Georg Friedrich Knapp，1842—1926）"),
            ("凯恩斯", "凯恩斯（John Maynard Keynes，1883—1946）"),
            ("吉斯卡尔·德斯坦", "吉斯卡尔·德斯坦（Valéry Giscard d'Estaing，1926—2020）"),
-           ("马瓦德", "马瓦德（Jamil Mahuad，1949 年生）"), ("潘功胜", "潘功胜（1963 年生）"))
+           ("马瓦德", "马瓦德（Jamil Mahuad，1949 年生）"), ("潘功胜", "潘功胜（1963 年生）"),
+           ("周小川", "周小川（生卒年未详）"))
 
 
 def book(F, Q):
@@ -1290,7 +1314,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 76")
 
 
-MARKERS = {"本书的解读": 25, "本书的计算": 11, "本书的概括": 30, "本书的设定": 1, "本书的核对": 3, "本书的推导": 4}
+MARKERS = {"本书的解读": 28, "本书的计算": 11, "本书的概括": 31, "本书的设定": 1, "本书的核对": 3, "本书的推导": 4}
 KEY_TERMS = (("冻结", "immobilization"), ("托管", "custody；本书的解读"), ("货币等级", "currency hierarchy"),
              ("过度特权", "exorbitant privilege"), ("过度义务", "exorbitant duty"), ("美元化", "dollarization"),
              ("货币局", "currency board"))
@@ -1379,8 +1403,8 @@ def counts() -> None:
         bold = f"\\textbf{{{term}}}（{en}）"
         assert t.count(bold) == 1, bold
         assert body.index(term) == body.index(bold) + len("\\textbf{"), term
-    assert "蓝色" not in t                                     # the second series is amber, dashed
-    for words in ("紫色", "琥珀色虚线", "浅紫色细线", "灰色点线"):
+    assert "紫色" not in t                                     # currencies are MONEY, the custody EXTERNAL (STYLE §7)
+    for words in ("（蓝色）", "琥珀色虚线", "浅蓝色细线", "（橙色）", "灰色点线"):
         assert words in t, words
     k = t.index("\\fig{hi_fx}")
     cap = t[k:t.index("{fig:hi_fx}", k)]
