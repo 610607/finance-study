@@ -1,0 +1,32 @@
+{
+ "title": "Japan, China, the Republic of Korea, India and the World: population, population by broad age group, total fertility rate and life expectancy at birth, 1950-2100 (World Population Prospects 2024, medium variant), for Chapter 79",
+ "source": "United Nations, Department of Economic and Social Affairs, Population Division (2024), World Population Prospects 2024, the CSV files of the standard indicators: Demographic Indicators (medium variant) and Population by 5-year age groups and sex (medium variant)",
+ "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+ "series": "location (as the files name it: Japan, China, Republic of Korea, India, World); year; pop (TPopulation1July: the total population on 1 July, thousands, as the file prints it); young, working, old (the population aged 0-14, 15-64 and 65 and over, thousands: the sums of PopTotal over the five-year age groups 0-4 to 10-14, 15-19 to 60-64 and 65-69 to 100+, computed by data/fetch/demography79.py); tfr (TFR: live births per woman); lex (LEx: life expectancy at birth, years)",
+ "retrieved": "2026-12-17",
+ "license": "The United Nations' World Population Prospects 2024. Secondary references the book found describe the WPP 2024 publications and data as licensed under Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO), which allows reuse with attribution; the Population Division's own licence pages could not be read (the site's pages are scripts, and its publication PDFs returned 'not found' to the book's requests), so the book attributes the data to the Population Division, names the edition, the files and the variant, and says which numbers are its own calculation (the age groups' sums, the shares, the dependency ratios, the peaks). The snapshot keeps five locations and seven columns of the two files.",
+ "used_in": [
+  79
+ ],
+ "fetch": "data/fetch/demography79.py",
+ "citation": "unwpp2024",
+ "notes": "The medium variant of WPP 2024 covers 1950-2100. The edition was published in 2024, so its values from 2024 on are projections (the book's reading). China is the country as the United Nations defines it in these files (its population differs from the National Bureau of Statistics' count: in 2022, 1,425 million on 1 July against the Bureau's 1,411.75 million at the end of the year). data/fetch/demography79.py checks that the age groups of every location and year are the 21 groups 0-4 to 100+ and that their sum equals the total population within 0.01 thousand. The share aged 65 and over is old / (young + working + old); the total dependency ratio, as Shirai defines it (row si_def of demography79_facts), is (young + old) / working.",
+ "documents": {
+  "wppdi79": {
+   "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+   "format": "csv.gz",
+   "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+   "version": "World Population Prospects 2024, WPP2024_Demographic_Indicators_Medium.csv.gz (gzipped CSV), retrieved 2026-12-17",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "wppage79": {
+   "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz",
+   "format": "csv.gz",
+   "sha256": "a04d7d1486a5eb2832cc812d599448f0a71e8ac9e1e7e6fa4066673d6a2487cd",
+   "version": "World Population Prospects 2024, WPP2024_PopulationByAge5GroupSex_Medium.csv.gz (gzipped CSV), retrieved 2026-12-17",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

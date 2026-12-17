@@ -193,3 +193,23 @@ Notes for the later chapters:
 - A date a document sets for its own end is a plan (定在 … 到期), not a fact, unless a later document confirms it.
 - Each side of a debate gets its own replies from its own source (the CEA's energy argument and its core-goods
   sentence; Kavanaugh's conclusion), and a later speech's concession is 在同一次讲话里也说, not 已经.
+
+## Chapter 79 (人口、AI 与长期增长)
+
+- A projection series (WPP 2024's medium variant) is a forecast from its publication year on: say where the
+  projection starts in the text and on the figure (a grey line at 2024), and say which variant.
+- A peak in a projected series need not be the last high: China's working-age population rises again in 2024–2027
+  after its 2015 peak. Give two years' values instead of 一直下降, and assert in the check what the text implies
+  (the 2015 level is never reached again).
+- Two counts of one country (the UN's 1 July population and the NBS's year-end count) differ in scope: state both
+  definitions and the gap in the 史料说明, and check the direction they share (both peak in 2021).
+- A model the book extends (Chapter 39's simple life-cycle model plus a pension) is the book's derivation: integrate
+  it numerically with a library (SciPy's `quad`, with the kink at retirement as a break point) and compare with the
+  closed form; never trust the closed form alone.
+- An estimate quoted second-hand (Goldman Sachs, Juselius and Takats, Svanberg) is told as the citing paper's
+  report (Acemoglu 转述, 按这项研究) and listed in the 史料说明.
+- Keep a paper's own figure for a per-year rate when it gives one (Aghion and Bunel report Acemoglu's 0.07 points a
+  year); the book's own division (0.066) is a 核对 beside it, not a correction.
+- A key term whose first occurrence sits in a quotation of a speaker (人口红利) is still bold at that first
+  occurrence; the definition follows in the speaker's words.
+- A parenthetical remark of a speaker is told as 她在括号里说; 注说 and the like are on the forbidden list.

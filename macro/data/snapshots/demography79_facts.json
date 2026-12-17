@@ -1,0 +1,144 @@
+{
+ "title": "Demography, AI and long-run growth: quotations of the National Bureau of Statistics' release of 17 January 2023 and Wang Pingping's article of 18 January 2023; Goodhart and Pradhan (BIS Working Paper 656, 2017); Auclert, Malmberg, Martenet and Rognlie (BFI Working Paper 2021-98); Mian, Straub and Sufi (Jackson Hole, 2021); the speeches of Shirakawa (30 May 2012) and Shirai (September 2012), the Bank of Japan's page on its 30th Governor and Keio University's page on Shirai; Acemoglu, 'The Simple Macroeconomics of AI' (12 May 2024); Aghion and Bunel (June 2024); Byrne, Fernald and Reinsdorf (FEDS 2016-017); Cook's speech of 28 September 2026; the Library of Congress's records of Masaaki Shirakawa and Sayuri Shirai",
+ "source": "www.stats.gov.cn; researchonline.lse.ac.uk; bfi.uchicago.edu; www.kansascityfed.org; www.boj.or.jp; www.keio.ac.jp; economics.mit.edu; www.frbsf.org; www.federalreserve.gov; id.loc.gov",
+ "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901709.html",
+ "series": "id, dynasty (中国, 国际, 日本 or 美国), year (of the document, or of the fact it states; of birth for an authority record), year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch79.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs: 'p. N (PDF p. M)', 'unnumbered (PDF p. N)' for an unnumbered page; 'web page' for the pages; 'authority record' for the records), quote (verbatim from the text of the page, the text layer of the PDF or the record), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-17",
+ "license": "Official publications quoted in short passages with the source stated, for criticism and teaching: the Federal Reserve Board's speech and discussion paper, in the public domain (Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts)); the Federal Reserve Bank of San Francisco's note (the bank's site policy, row sff_policy of rbc_facts: reproduction appropriately credited, not for private gain); the Bank of Japan's speeches and page ('The information included in the site may be copied or reproduced with the exceptions below. When copying or reproducing, the source, the Bank of Japan, should be explicitly credited.', row boj_terms of floating_facts); the release of China's National Bureau of Statistics and Wang Pingping's article on its site (at most a few words quoted, the numbers used, the rest paraphrased, with the source stated); Keio University's page (the facts of the biography only). Papers in copyright, read in the copies their authors' institutions host: Goodhart and Pradhan's working paper (© 2017 Bank for International Settlements; LSE Research Online allows one copy 'to facilitate their private study or for non-commercial research', rows gp_copyright and gp_rights): paraphrased only, never quoted in the book, with the pages cited; Auclert, Malmberg, Martenet and Rognlie's working paper, Mian, Straub and Sufi's symposium paper, Acemoglu's paper and Aghion and Bunel's note: short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. The copies read are not committed. No figure, chart or table of any source is reproduced: the figures of Chapter 79 draw the United Nations' data (demography79_wpp) and the book's own model. No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact, acknowledgement or dedication line: the corresponding author's e-mail address in Goodhart and Pradhan's paper, the e-mail addresses and acknowledgements of the other papers, the Bank of Japan's address and telephone, the personal pages and directorships on Keio University's page and the media contacts of the Federal Reserve's page are left out. The Library of Congress's authority records are facts of the records.",
+ "used_in": [
+  79
+ ],
+ "fetch": "data/fetch/demography79.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 79 (references_zh.tex): nbs2023, wang2023, gp2017, ammr2021, mss2021, shirakawa2012, shirai2012, bojgov79, keio79, acemoglu2024, ab2024, bfr2016, cook2026, loc79; the 2025 communique (cnstat_79) is the item nbs2026 of Chapter 78's block.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized, words hyphenated at a line end joined, the line breaks inside Chinese text removed), and each PDF quotation was found on the one PDF page its juan column gives. Printed pages: Goodhart and Pradhan's paper, the cover page of LSE Research Online and then pages without numbers ('unnumbered (PDF p. N)'); Auclert, Malmberg, Martenet and Rognlie's, the BFI cover unnumbered, then PDF page - 1; Mian, Straub and Sufi's, PDF page + 386 (pp. 387 ff. of the symposium volume); Acemoglu's, the title page unnumbered, then PDF page - 1; Aghion and Bunel's, printed page = PDF page; Byrne, Fernald and Reinsdorf's, two pages unnumbered, then PDF page - 2. A quotation that crosses a word hyphenated at a line end of a PDF is cut before it or split into two rows (bfr_pace and bfr_pace2: 'more than 1-' and '3/4 percent per year' on the next line). The Bank of Japan prints the date of Shirai's speeches as September 7, 2012 (the speeches were given September 3-7); its address carries 120910. The Library of Congress's record of Shirai gives her name in Chinese characters with her year of birth (1963) and a source note calling her a professor at Keio University, which matches Keio University's page: the book writes 白井早由里（Sayuri Shirai，1963 年生）. The record of Shirakawa has no dates, and the Bank of Japan's page gives his term but no date of birth: the book writes 生卒年未详. Readings of the numbers (checks/check_ch79.py): every figure a quotation prints, in order, unless READINGS names its figures; dates count as figures.",
+ "sources": {
+  "nbs22_79": {
+   "url": "https://www.stats.gov.cn/sj/zxfb/202302/t20230203_1901709.html",
+   "format": "html",
+   "sha256": "c01bd8f294bb45ad043ae7f39909ff99c384dcdf3c627c780f947596f6126a93",
+   "version": "国家统计局，《2022 年国民经济顶住压力再上新台阶》，2023 年 1 月 17 日（网页）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cnstat_79": {
+   "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html",
+   "format": "html",
+   "sha256": "38686120cd89155f7614f959d12252b386ada9cda282edd1777616afab0bfcc6",
+   "version": "国家统计局，《中华人民共和国 2025 年国民经济和社会发展统计公报》，2026 年 2 月 28 日（网页；第 78 章读过的同一页，key cnstat_78）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbswpp_79": {
+   "url": "https://www.stats.gov.cn/sj/sjjd/202302/t20230202_1896742.html",
+   "format": "html",
+   "sha256": "c928ce490e17dbcc840bdab8f463debcef84ae02cf40c7ffec552741b0076d83",
+   "version": "王萍萍，《人口总量略有下降 城镇化水平继续提高》，2023 年 1 月 18 日，国家统计局网站转载自中国经济网（网页）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "gp_79": {
+   "url": "https://researchonline.lse.ac.uk/id/eprint/84208/1/Goodhart_Demographics%20will%20reverse_2017.pdf",
+   "format": "pdf",
+   "sha256": "4929dc777607243d846db1d9eff3379a58ddc12252fdb7ba8a03b88a3488930c",
+   "version": "Charles Goodhart and Manoj Pradhan, 'Demographics will reverse three multi-decade global trends', BIS Working Papers No 656, 2017; the authors' version of 18 May 2017 in LSE Research Online (PDF; the cover page of LSE Research Online, then the paper without page numbers)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "amm_79": {
+   "url": "https://bfi.uchicago.edu/wp-content/uploads/2021/08/BFI_WP_2021-98.pdf",
+   "format": "pdf",
+   "sha256": "a9ef14c5d54de5b587be6a09e725c4ab514e1e77a532097bf26a60b70793aa75",
+   "version": "Adrien Auclert, Hannes Malmberg, Frédéric Martenet and Matthew Rognlie, 'Demographics, Wealth, and Global Imbalances in the Twenty-First Century', Becker Friedman Institute Working Paper 2021-98, August 2021 (PDF; the cover unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "mss_79": {
+   "url": "https://www.kansascityfed.org/documents/8755/Sufi_JH21.pdf",
+   "format": "pdf",
+   "sha256": "1086ef1a468d24218aefd3b065c44c7a5ce90d0cc985142b29d5a0e148e964b4",
+   "version": "Atif Mian, Ludwig Straub and Amir Sufi, 'What Explains the Decline in r*? Rising Income Inequality Versus Demographic Shifts', in Macroeconomic Policy in an Uneven Economy, Federal Reserve Bank of Kansas City Economic Policy Symposium, Jackson Hole, 2021, pp. 387 ff. (PDF; printed page = PDF page + 386)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "shir_79": {
+   "url": "https://www.boj.or.jp/en/about/press/koen_2012/ko120530a.htm",
+   "format": "html",
+   "sha256": "de2361dc152fc359ed07fb5d45b1d77f12a1afd1da3939f56809235335337c87",
+   "version": "Masaaki Shirakawa, 'Demographic Changes and Macroeconomic Performance: Japanese Experiences', opening remarks at the 2012 BOJ-IMES Conference, Tokyo, May 30, 2012 (Bank of Japan web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "shirai_79": {
+   "url": "https://www.boj.or.jp/en/about/press/koen_2012/ko120910a.htm",
+   "format": "html",
+   "sha256": "9e65bb0e59b4eedc64efe562e5ba9b25f8833d280f6a05ccfe353f6bdb660944",
+   "version": "Sayuri Shirai, 'Have Demographic Changes Affected Japan's Macroeconomic Performance? -- Some Implications for Monetary Policy --', speeches at the Bank of Finland, the Riksbank and Stockholm University, given September 3-7, 2012; the page is dated September 7, 2012 (Bank of Japan web page; its address carries 120910)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bojgov_79": {
+   "url": "https://www.boj.or.jp/en/about/outline/history/pre_gov/sousai30.htm",
+   "format": "html",
+   "sha256": "daa70bd940b53ee65b772f6d7c17befd09e90b47a989988b2c3736aa07d43694",
+   "version": "Bank of Japan, 'The 30th Governor : Masaaki Shirakawa' (web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "keio_79": {
+   "url": "https://www.keio.ac.jp/en/researcher/100012482/",
+   "format": "html",
+   "sha256": "7ff6ed99e1ceec5a314f3a091724a906a763f0fa5aa48b6fa80ff052a4b0d2dc",
+   "version": "Keio University, Researchers Information System, 'Shirai, Sayuri' (web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "acem_79": {
+   "url": "https://economics.mit.edu/sites/default/files/2024-05/The%20Simple%20Macroeconomics%20of%20AI.pdf",
+   "format": "pdf",
+   "sha256": "fb3e28ab676a2653f1d6ad64cc56ac6e8c00d8abe676e11fa35f3418f36a7784",
+   "version": "Daron Acemoglu, 'The Simple Macroeconomics of AI', paper prepared for Economic Policy, version of May 12, 2024 (PDF on the MIT Department of Economics site; the title page unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ab_79": {
+   "url": "https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf",
+   "format": "pdf",
+   "sha256": "06aff67f329d06cc74c2059201dacb62d3d6086385a40a3f1ae5440b435b0030",
+   "version": "Philippe Aghion and Simon Bunel, 'AI and Growth: Where Do We Stand?', note, June 2024 (PDF on the Federal Reserve Bank of San Francisco's site; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bfr_79": {
+   "url": "https://www.federalreserve.gov/econresdata/feds/2016/files/2016017pap.pdf",
+   "format": "pdf",
+   "sha256": "d0ce117a6c51052a80e9361e6890dfdd6dcd5b387b26eba89e348ca7af2e458c",
+   "version": "David M. Byrne, John G. Fernald and Marshall B. Reinsdorf, 'Does the United States have a Productivity Slowdown or a Measurement Problem?', Finance and Economics Discussion Series 2016-017, Board of Governors of the Federal Reserve System, March 2016 (PDF; two pages unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cook26_79": {
+   "url": "https://www.federalreserve.gov/newsevents/speech/cook20260928a.htm",
+   "format": "html",
+   "sha256": "4fef5d2ffd588aa56bce08e2c62e5e004da8408d11782ec50113eb8922399d9a",
+   "version": "Lisa D. Cook, speech on artificial intelligence and the economy at Oakland Tech Week, Oakland, California, September 28, 2026 (Board of Governors' web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_shirai79": {
+   "url": "https://id.loc.gov/authorities/names/no94011424.madsrdf.json",
+   "format": "json",
+   "sha256": "2d73636fb10cb6c52ce2e681ead894f4546d50d50d9c701f413bacb4d39b3fff",
+   "version": "Library of Congress Name Authority File, 'Shirai, Sayuri' (no94011424)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_shirakawa79": {
+   "url": "https://id.loc.gov/authorities/names/no2001002607.madsrdf.json",
+   "format": "json",
+   "sha256": "6427b7e3166619a5800ef629f184c05152713f276371a37adf23ebd8c9c4d49f",
+   "version": "Library of Congress Name Authority File, 'Shirakawa, Masaaki' (no2001002607)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
