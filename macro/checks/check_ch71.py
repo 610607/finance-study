@@ -215,6 +215,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'pa_us8010': [('the |1980', 'num'), ('-|2010', 'num')],
     'pa_pareto': [('g = |2', 'num'), ('g = |3', 'num'), ('b = |2.28', 'num'), ('b = |3.25', 'num')],
     'pa_top1': [('top |1', 'num'), ('around |50', 'num'), ('-|60', 'num')],
+    'pa_literally': [('top |1', 'num'), ('around |20', 'num'), ('-|30', 'num')],
     'pa_unusual': [('the |1914', 'num'), ('-|1945', 'num')],
     'pa_fig3': [('about |6', 'num'), ('-|7', 'num'), ('to |2', 'num'), ('-|3', 'num'), ('in |1950', 'num'),
                 ('-|1960', 'num'), ('to |5', 'num'), ('-|6', 'num'), ('in |2000', 'num'), ('- |2010', 'num')],
@@ -228,6 +229,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'ar_notcorrelated': [('richest |1', 'num'), ('top |1', 'num')],
     'ar_27': [('columns |1', 'num'), ('-|3', 'num'), ('have |27', 'num')],
     'ar_sig10': [('at |10', 'num')],
+    'ar_panels': [('use |10', 'num'), ('and |20', 'num')],
     'ro_housing': [('since |1948', 'num')],
     'kmv_mpc25': [('around |25', 'num'), ('Souleles |2006', 'num'), ('al. |2013', 'num')],
     'kmv_twoassets': [('in |two', 'card')],
@@ -286,7 +288,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 76
+N_QUOTED = 78
 # printed page = PDF page + offset (Kuznets: PDF page 1 is p. 1, then PDF pages 2-3 are a plate); the other PDFs are
 # cited by their PDF pages
 OFFSETS = {"kuz55_71": -2, "pk15aer_71": 47, "pk15jep_71": 66, "kmv18_71": 696, "kv18_71": 166, "kvw14_71": 76,
@@ -527,6 +529,11 @@ def example_tank(F) -> None:
     has("kmv_weighted", "approximately equals the population fraction of spenders Λ")
     has("kmv_total", "exactly as in RANK"), has("kmv_capital", "does not feature capital and investment")
     has("kmv_knife", "infinite labor supply elasticity"), has("kmv_scaled", "exactly offsetting factor")
+    has("kmv_debtgov", "differs from RANK only if there is both a debt-issuing government")
+    has("kmv_transfers", "non-Ricardian hand-to-mouth households who receive a positive share of the transfers")
+    say("只有政府发行债务、手停口停的家庭又分得一部分转移支付时，总效应才与 RANK 不同",
+        "而且政府不发债或手停口停的家庭分不到转移")
+    has("kmv_persistent", "implausibly persistent"), say("他们说这样的冲击持久得不合情理")
     said("1-\\Lambda", 1)                               # (1 - Lambda) wherever it is printed
     said("两项相加等于 1", 1)
     said("花光收入的家庭直接效应为零、间接效应为 1", F["kmv_weighted"][1])
@@ -641,6 +648,11 @@ def example_hank(F) -> None:
     said("当季的实际利率降了 0.17 个百分点，全来自意外的通胀", -100 * d["r"][0])
     # r_0 = (1 + rstar_{-1} + phi pi_{-1})/(1 + pi_0) - 1: the cut of rstar at 0 enters r only at 1
     assert abs(d["r"][0] + (1 + ss["r"]) * d["pi"][0]) < 1e-9 and d["pi"][0] > 0
+    # “规则定的名义利率反而略有上升，降的是实际利率”: i_t = rstar_t + phi pi_t rises a little (by less than a twentieth
+    # of the cut) for ten years, while the real rate r falls for two years
+    di = SHOCK * PERSIST ** np.arange(T) + ss["phi"] * d["pi"]
+    assert (di[:40] > 0).all() and di[:40].max() < -SHOCK / 20 and (d["r"][:8] < 0).all()
+    say("通胀升了，规则定的名义利率反而略有上升，降的是实际利率（本书的计算）")
     ys = year_shares(h)
     said("（2）第一年四个季度合计，直接效应只占 4.6\\%，工资占 77.1\\%", 2, 100 * ys["r"], 100 * ys["w"])
     said("税占 63.2\\%，利润占$-44.9\\%$", 100 * ys["Tax"], 100 * ys["Div"])
@@ -649,7 +661,7 @@ def example_hank(F) -> None:
     assert p["r"][0] > 0 and p["r"][1] > 0 and (p["r"][2:20] < 0).all()
     said("（3）按技能比例发一笔转移，当季多花 6.7\\%，第一年合计 12.7\\%", 3, 100 * h["mpc"], 100 * h["mpc4"])
     said("17.3\\% 的家庭资产为零", 100 * h["limit"])
-    said("这比\\secref{sec:heterogeneity-world}里约 25\\% 的数小得多", F["kmv_mpc25"][0])
+    said("这个边际消费倾向比\\secref{sec:heterogeneity-world}里约 25\\% 的数小得多", F["kmv_mpc25"][0])
     assert h["mpc"] < F["kmv_mpc25"][0] / 100 / 3
     ys0 = year_shares(h0)
     said("用包里原来的格点，30.8\\% 的家庭资产为零，第一年的直接效应几乎为零", 100 * h0["limit"])
@@ -666,6 +678,7 @@ def example_rg(F) -> None:
     has("pa_golden", "modified \"golden rule\" r = θ + γ g", "θ is the rate of time preference",
         "γ is the curvature of the utility function")
     has("pj_hds", "special case of the general Harrod-Domar-Solow steady-state formula β = s/g")
+    has("pj_net", "(net-of-depreciation) saving rate"), say("$s$是扣除折旧以后的储蓄率")
     has("pj_beta", "fixed, exogenous saving rate s", "β = s/g will rise even more strongly as g declines")
     assert r == th + ga * g and (r2, g2) == (r, g) and reinv == 100 * g / r and cons == 100 - reinv
     said("（1）$\\rho=3\\%$，$\\gamma=2$，$g=1\\%$，$r$是多少？（2）每个家庭要把资本收入的多少再投资", 1, th, ga, g, 2)
@@ -738,7 +751,10 @@ def tank(F, Y, Q):
          *told("ch54_newkeynesian", "曼昆（N. Gregory Mankiw，1958 年生）"), F["dg_campbell"][0])
     assert F["dg_campbell"] == F["kv_tank"] == F["kmv_campbell"]
     has("kv_tank", "Two-Agent New Keynesian model (TANK)"), has("dg_campbell", "can be traced back to")
-    has("kmv_outweigh", "far outweigh direct effects such as intertemporal substitution")
+    has("kmv_outweigh", "far outweigh direct effects such as intertemporal substitution")    # “比如改变今天花与明天花的取舍”
+    has("kmv_rank", "Representative Agent New Keynesian (RANK)")
+    say("只有一个代表性家庭的新凯恩斯模型叫 RANK（Representative Agent New Keynesian）",
+        "利率本身改变消费，比如改变今天花与明天花的取舍")
 
 
 def hank_section(F, Y, Q):
@@ -763,9 +779,10 @@ def hank_section(F, Y, Q):
     has("au_three", "earnings heterogeneity channel", "Fisher channel", "interest rate exposure channel")
     assert F["au_amplify"] == [3]
     has("au_earnings", "unlikely to be")
-    said("这个渠道得名于费雪（Irving Fisher，1867—1947）1933 年的论述", *told("ch25_wicksell", "费雪（Irving Fisher，1867—1947）"),
-         F["au_fisher"][0])
-    has("au_fisher", "nominal creditors losing and nominal debtors gaining")
+    said("他说，自费雪（Irving Fisher，1867—1947）1933 年的论述以来，文献里讨论这个渠道已有很长的历史，这就是费雪渠道",
+         *told("ch25_wicksell", "费雪（Irving Fisher，1867—1947）"), F["au_fisher"][0])
+    has("au_fisher", "nominal creditors losing and nominal debtors gaining", "this is the Fisher channel",
+        "has a long history in the literature since Fisher (1933)")
     has("au_ure", "short", "term certificates of deposit tend to have positive UREs", "large long-term")
     has("au_ure2", "bond investments or adjustable-rate mortgage liabilities tend to have negative UREs")
     has("au_redistribute", "away from the first group towards the second group")
@@ -798,8 +815,11 @@ def longrun(F, Y, Q):
     has("kz_signif", "limited to a few countries"), has("kz_tentative", "first world war—or earlier")
     assert F["kz_puzzle"] == [2]
     has("kz_agri", "industrialization and urbanization"), has("kz_rural", "somewhat narrower")
+    has("kz_urban", "increasing weight of urban population"), say("城市人口的比重越来越大，分配较不平均的那一部分就越来越重")
     has("kz_counter", "Factors Counteracting the Concentration of Saving")
     has("kz_legis", "inheritance taxes"), has("kz_indirect", "indirectly", "rent controls", "artificially low")
+    has("kz_indirect", "reduces the economic value of accumulated wealth stored in fixed-price securities",
+        "legal restriction of the yield on accumulated property")
     has("kz_view", "long-term utility of wide income inequalities")
     has("kz_swing", "One might thus assume a long swing", "widening in the early phases", "narrowing in the later")
     en = F["kz_england"]
@@ -825,7 +845,7 @@ def longrun(F, Y, Q):
     has("pa_toolittle", "too little historical data")
     m = load_snapshot(TOP10)[1]
     assert "Chapter9TablesFigures.xlsx" in m["source"] and "'TS9.4'" in m["source"]
-    said("第 9 章的一张表给出欧美收入最高一成的份额，按十年平均，标在 1900、1910……2010 年上", 9, 1900, 1910, 2010)
+    said("在第 9 章的一张表里，他列出欧美收入最高一成的份额，按十年平均，标在 1900、1910……2010 年上", 9, 1900, 1910, 2010)
     d = top10()
     assert d.index[0] == 1900 and d.index[1] == 1910 and d.index[-1] == 2010
     said("美国 1930 年是 45.1\\%，1970 年降到 33.4\\%", 1930, top("us", 1930), 1970, top("us", 1970))
@@ -836,7 +856,10 @@ def longrun(F, Y, Q):
     said("法国 2010 年是 33.0\\%，比 1910 年的 46.6\\% 低得多", 2010, top("fr", 2010), 1910, top("fr", 1910))
     said("他概括说，1900—1910 年前后，欧洲的这一份额高于美国；2000—2010 年前后，美国高得多", *F["pa_fig1"])
     has("pa_fig1", "higher in Europe than in the United States around 1900-1910", "a lot higher in the United States")
-    said("按工作簿，不含瑞典的欧洲 1910 年是 45.9\\%，美国是 40.9\\%", 1910, top("europe", 1910), top("us", 1910))
+    # “不含瑞典的欧洲，是英国、德国与法国三国的简单平均”: the column equals the mean of the three at every decade
+    say("工作簿里不含瑞典的欧洲，是英国、德国与法国三国的简单平均（本书的核对）")
+    assert (d[["uk", "de", "fr"]].mean(axis=1) - d["europe"]).abs().max() < 1e-12
+    said("按工作簿，它 1910 年是 45.9\\%，美国是 40.9\\%", 1910, top("europe", 1910), top("us", 1910))
     said("2010 年反过来，欧洲是 36.9\\%，美国是 47.9\\%", 2010, top("europe", 2010), top("us", 2010))
     f3 = F["pa_fig3"]
     said("欧洲的私人财富在第一次世界大战以前值 6 到 7 年的国民收入", f3[0], f3[1])
@@ -869,7 +892,7 @@ def longrun(F, Y, Q):
 
 def china_case(F, Y, Q):
     xr = F["xr_pyz"]
-    said("\\begin{case}{中国 · 1978—2015 · 财富回到家庭}", *xr)
+    said("\\begin{case}{中国 · 1978—2015 · 公有财富转向私人}", *xr)
     said("估计了中国 1978—2015 年收入与财富的积累和分配", *xr)
     has("pyz_surveys", "massive under-reporting, particularly at the top")
     ra = F["pyz_ratio"]
@@ -878,7 +901,8 @@ def china_case(F, Y, Q):
     sv = F["pyz_saving"]
     said("储蓄能解释这一上升的 50\\% 到 60\\%", sv[0], sv[1])
     assert sv[3] + sv[1] == 100 and sv[0] + sv[4] == 100
-    say("储蓄与资产涨价，各占财富上升的约一半")
+    say("储蓄与资产涨价，大致各占财富收入比上升的一半")
+    assert abs((sv[0] + sv[1]) / 2 - 50) <= 5 and abs((sv[3] + sv[4]) / 2 - 50) <= 5    # 55% and 45%: “大致各占一半”
     pu = F["pyz_public"]
     said("公共财产在国民财富里的份额，1978 年约为 70\\%", pu[1], pu[0])
     said("到 2015 年，它降到约 30\\%", pu[3], pu[2])
@@ -903,7 +927,14 @@ def demand(F, Y, Q):
     say("这正是萨默斯那条理由的逻辑（本书的解读）")
     bd = F["bc_date"]
     has("loc_bernanke", "(b. 12-13-53)")
-    said("伯南克（Ben Bernanke，1953— ）2015 年 6 月 1 日在布鲁金斯学会的博客上", 1900 + F["loc_bernanke"][0], bd[1], 6, bd[0])
+    said("前美联储主席伯南克（Ben Bernanke，1953— ）2015 年 6 月 1 日在布鲁金斯学会的博客上", 1900 + F["loc_bernanke"][0], bd[1], 6,
+         bd[0])
+    told("ch65_frictions", "美联储主席伯南克（Ben Bernanke，1953— ）")
+    has("bc_correct", "begins with the (correct) observation", "raising asset prices, like stock prices")
+    say("这种批评通常从一个正确的观察出发：货币宽松部分是靠推高股价等资产价格起作用的")
+    has("bc_bivens", "by far the largest impact"), say("“最大的影响”，远远超过其他影响")
+    has("bc_notfollow", "stocks are disproportionately held by the wealthy", "it does not follow")
+    say("他承认，宽松确实推高股价，股票也多在富人手里", "由此推不出联储近来的政策总体上让穷人与中产阶级比富人吃了亏")
     told("ch28_depressionus", "伯南克（Ben Bernanke，1953— ）")
     has("bc_date", "June 1, 2015"), has("bc_critique", "exacerbated inequality")
     u = F["bc_unemployment"]
@@ -920,7 +951,8 @@ def demand(F, Y, Q):
     has("bc_sp", "first quarter of this year")
     said("实际是 2063，略低一些", sp[8])
     assert sp[8] < sp[7]
-    has("bc_trend", "deep structural changes"), has("bc_transient", "modest and transient")
+    has("bc_trend", "deep structural changes"), has("bc_transient", "By comparison to the influence", "modest and transient")
+    say("相比之下，货币政策对不平等的影响几乎肯定是温和而短暂的")
     has("bc_province", "province of elected officials, not the Fed")
 
 
@@ -930,12 +962,24 @@ def debate(F, Y, Q):
     has("dg_inflation", "strict inflation targeting"), has("dg_focus", "exclusively on its implications for aggregate")
     has("kvw_spender", "are misleading")
     said("Kaplan 与 Violante 2018 年说，对另一些问题", 2018)
-    has("kv_shortcut", "strong equivalence with HANK", "fiscal transfers of different sizes and signs")
+    has("kv_shortcut", "TANK can approach strong equivalence with HANK", "fiscal transfers of different sizes and signs")
+    say("TANK 可以接近与 HANK 强等价")
+    has("dg_tank1", "fails to capture two key channels"), say("标准的 TANK 抓不住 HANK 里决定总消费反应的两个关键渠道")
+    has("dg_wealthy", "poor and wealthy hand-to-mouth households", "abstracting from the presence of idiosyncratic")
+    say("在 TANK 里再分出穷的与富裕的手停口停家庭，仍不引入个人的收入风险")
+    said("Kaplan 与 Violante 在 2018 年的文章里已经承认", 2018)
+    has("kv_strong", "both the impulse responses and the transmission mechanisms are the same")
+    say("强等价是说，两种模型对冲击的反应一样，传导的机制也一样")
     pa = F["pa_pareto"]
     said("$r-g$从 2\\% 升到 3\\%，就足以推高倒帕累托系数", *pa[:2])
     said("按他的数，系数从 2.28 升到 3.25", *pa[2:])
     has("pa_pareto", "is sufficient to move the inverted Pareto coefficient")
-    said("这样的变化足以把最富 1\\% 的财富份额推到约 50\\%—60\\%", *F["pa_top1"])
+    say("简单的模拟显示，$r-g$从 2\\% 升到 3\\%", "照字面理解，这相当于从财富不平等温和的经济，变成不平等很高的经济")
+    has("pa_indicator", "an indicator of top end inequality", "steeply rising function")
+    say("这个系数是顶端不平等的一个指标，随$r-g$急剧上升")
+    has("pa_literally", "Taken literally", "moderate wealth inequality"), has("pa_top1", "present-day Europe or the United States")
+    said("前者如今天的欧洲或美国，最富 1\\% 占财富约 20\\%—30\\%", *F["pa_literally"])
+    said("后者如第一次世界大战以前的欧洲，约占 50\\%—60\\%", *F["pa_top1"][1:])
     has("pa_top1", "such as pre-World War I Europe")
     p9 = F["pj_90"]
     said("19 世纪法国、英国与瑞典最富一成的财富份额约为 90\\%", p9[5], p9[1])
@@ -946,12 +990,16 @@ def debate(F, Y, Q):
     has("ar_insig", "negative estimate that is statistically insignificant")
     said("在 10\\% 的水平上显著，与皮凯蒂的预言相反", F["ar_sig10"][0])
     has("ar_sig10", "the opposite of the prediction")
+    said("改用 10 年与 20 年为一期的面板数据，关系仍然为负，只是不再显著", *F["ar_panels"])
+    has("ar_panels", "continues to be negative but is now statistically insignificant")
     has("ar_consistent", "constant or even declining inequality", "policy, technology, and the capital stock")
-    has("ar_labor", "sits somewhat uneasily"), has("ar_misguided", "misguided")
+    has("ar_labor", "sits somewhat uneasily"), has("ar_misguided", "quest for general laws of capitalism is misguided",
+                                                        "endogenous evolution of technology and of the institutions")
     assert "Spring 2015" in version("rog15_71")
     said("Rognlie 2015 年从另一面提出质疑", 2015)
     said("他说，1948 年以来净资本份额上升了，拆开来看，上升全部来自住房部门", F["ro_housing"][0])
     has("ro_housing", "come entirely from the housing sector")
+    has("ro_3to9", "even as the private sector fell")             # the private sector beside housing (本书的解读)
     r3 = F["ro_3to9"]
     said("住房在净资本份额中的平均部分从约 3\\% 升到 9\\%", r3[0], r3[1])
     said("私人部门的部分则从 23\\% 降到 20\\%", r3[2], r3[3])
@@ -990,6 +1038,7 @@ def legacy(F, Y, Q):
     ls = told("ch40_solow", "劳动报酬占 GDP 的份额 1950 年约 63\\%，2019 年约 60\\%")
     said("美国劳动报酬占 GDP 的份额 1950 年约 63\\%", ls[0], ls[1])
     said("2019 年，这一份额约为 60\\%", ls[2], ls[3])
+    say("两个数口径不同：前者是劳动报酬占 GDP 的份额，后者扣除了折旧（本书的解读）")
     told("ch40_solow", "按 Penn World Table 10.01，美国每个就业者的实际 GDP")
     said("在刘易斯（W. Arthur Lewis，1915—1991）的模型里，增长的头一个阶段是利润的份额上升",
          *told("ch41_development", "刘易斯（W. Arthur Lewis，1915—1991）"))
@@ -1006,6 +1055,11 @@ def takeaways(F, Y, Q):
 
 
 def ending(F, Y, Q):
+    # back to the opening: Kuznets in Detroit
+    say("库兹涅茨在底特律说，美国的储蓄几乎都在收入最高的一成手里。储蓄若多于国内的投资，多出来的部分就流到国外（本书的解读）。")
+    has("kz_twothirds", "in the United States", "top decile comes close to accounting for all of it")
+    say("储蓄率升得更快，顺差来自储蓄跑赢了投资")
+    told("ch62_moderation", "中国的顺差来自储蓄跑赢了投资")
     said("\\chref{ch:moderation}讲过，中国的投资率在 2000 年代节节上升，储蓄率升得更快",
          told("ch62_moderation", "中国的投资率在 2000 年代节节上升，危机时超过 45\\%，储蓄率升得更快")[0])
     said("\\chref{ch:transition}讲过，中国从 1994 年起实行以市场供求为基础的、有管理的浮动汇率",
@@ -1079,6 +1133,7 @@ EVENTS = [(GUIDE, "ch70_stagnation", GUIDE),
           ("不知道个人收入的分配，就不能衡量经济福利", "ch02_accounts", "不知道个人收入的分配，就不能衡量经济福利"),
           ("新钱先到谁手里，决定了通胀与资产价格上涨的分配后果", "ch16_mercantilism", "新钱先到谁手里，决定了通胀与资产价格上涨的分配后果"),
           ("中国的投资率在 2000 年代节节上升", "ch62_moderation", "中国的投资率在 2000 年代节节上升"),
+          ("顺差来自储蓄跑赢了投资", "ch62_moderation", "中国的顺差来自储蓄跑赢了投资"),
           ("以市场供求为基础的、有管理的浮动汇率", "ch59_transition", "以市场供求为基础的、单一的、有管理的浮动汇率制"),
           (NEXT, "ch72_chinacredit", "\\guidequestion{" + NEXT + "}")]
 # the chapters this chapter names, with their files
@@ -1247,7 +1302,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 71")
 
 
-MARKERS = {"本书的解读": 23, "本书的计算": 14, "本书的推导": 1, "本书的概括": 11, "本书的设定": 5, "本书的核对": 6}
+MARKERS = {"本书的解读": 30, "本书的计算": 15, "本书的推导": 1, "本书的概括": 11, "本书的设定": 5, "本书的核对": 7}
 KEY_TERMS = (("代表性家庭", "representative agent"),
              ("异质主体新凯恩斯模型", "Heterogeneous Agent New Keynesian，HANK"),
              ("手停口停", "hand-to-mouth"), ("富裕的手停口停", "wealthy hand-to-mouth"),

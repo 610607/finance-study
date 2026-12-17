@@ -555,3 +555,10 @@ Notes for the later chapters:
 - `said()` slack and None: as in Ch 70, approximate numbers are None with their own assertion.
 - Not to copy: KMV's, D–G's, Auclert's and PYZ's e-mails, addresses and thanks; Piketty's AER footnote address and his
   JEP e-mail line; the package's setup.cfg e-mail; Acemoglu–Robinson's affiliations and notes.
+- Lessons of the review: a condition of a result goes with it wherever it is repeated (KMV's TANK equals RANK only
+  without government debt or without transfers to the hand-to-mouth; takeaway too); “such as” in a definition
+  (direct effects “such as” intertemporal substitution) is part of the definition; a compare box goes after the
+  terms it uses; a hedge of the source (“simple simulations”, “taken literally”, “can approach”, “approaching”,
+  “by comparison”) is kept; a concession dated before the other side's claim is not a reply (say “已经”); a remark
+  that does not name the opponent is marked as such; a single-panel figure has no title, and a third series of the
+  same quantity is a tint of the first colour (STYLE §7.1).
