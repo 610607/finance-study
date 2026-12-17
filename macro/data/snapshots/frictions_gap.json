@@ -1,0 +1,58 @@
+{
+ "title": "Credit-to-GDP ratios, their one-sided HP trends and the credit-to-GDP gaps of Spain and the United States, quarterly (BIS)",
+ "source": "Bank for International Settlements, BIS Data Portal (dataset WS_CREDIT_GAP, credit-to-GDP gaps)",
+ "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.C?format=csv",
+ "series": "country (ES Spain, US United States), quarter (YYYY-Qn), ratio (CG_DTYPE A: credit to the private non-financial sector from all sectors, percentage of GDP), trend (B: the one-sided Hodrick-Prescott trend of the ratio, lambda 400,000, percentage of GDP), gap (C: ratio less trend, percentage points); each country's ratio from its first quarter (Spain 1970-Q1, the United States 1947-Q4), the trend and the gap from ten years later (Spain 1980-Q1, the United States 1957-Q4), to 2026-Q2, as the responses print them",
+ "retrieved": "2026-12-17",
+ "license": "BIS Data Portal terms (https://data.bis.org/help/legal): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation'. The Chinese labels in the book are not an official BIS translation; the caption of fig:frictions_gap says so.",
+ "citation": "Source: BIS, credit-to-GDP gaps (WS_CREDIT_GAP). Bibliography item bis2026gap of Chapter 65.",
+ "used_in": [
+  65
+ ],
+ "fetch": "data/fetch/frictions65.py",
+ "documents": {
+  "bisgap_es_a_65": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.ES.P.A.A?format=csv",
+   "format": "csv",
+   "sha256": "dbdf081423cc7512335d87cecae60024130a3d4f291c12fbc4fdd09966f03da7",
+   "version": "BIS Data Portal, dataset WS_CREDIT_GAP (credit-to-GDP gaps), key Q.ES.P.A.A: Spain, credit to the private non-financial sector from all sectors, ratio (percentage of GDP), quarterly, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bisgap_es_b_65": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.ES.P.A.B?format=csv",
+   "format": "csv",
+   "sha256": "1f2b3fdd481508fadc7d8b17901b85060f49a7ee753411518fe21fae84ee67c3",
+   "version": "BIS Data Portal, dataset WS_CREDIT_GAP (credit-to-GDP gaps), key Q.ES.P.A.B: Spain, credit to the private non-financial sector from all sectors, trend (percentage of GDP), quarterly, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bisgap_es_c_65": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.ES.P.A.C?format=csv",
+   "format": "csv",
+   "sha256": "09f430b06e65933ff951933879c7f91b7276ead3e9ffa5496b8921882ab11e26",
+   "version": "BIS Data Portal, dataset WS_CREDIT_GAP (credit-to-GDP gaps), key Q.ES.P.A.C: Spain, credit to the private non-financial sector from all sectors, gap (percentage points of GDP), quarterly, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bisgap_us_a_65": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.A?format=csv",
+   "format": "csv",
+   "sha256": "edb2f046cd6038f5f8c1ddddcbaa6f274c063023f49561d977192c1c3f8d7e76",
+   "version": "BIS Data Portal, dataset WS_CREDIT_GAP (credit-to-GDP gaps), key Q.US.P.A.A: United States, credit to the private non-financial sector from all sectors, ratio (percentage of GDP), quarterly, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bisgap_us_b_65": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.B?format=csv",
+   "format": "csv",
+   "sha256": "391a897544f6ffd276b3824a4413f133a55f23cfea2b75ec13062bc436fed263",
+   "version": "BIS Data Portal, dataset WS_CREDIT_GAP (credit-to-GDP gaps), key Q.US.P.A.B: United States, credit to the private non-financial sector from all sectors, trend (percentage of GDP), quarterly, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bisgap_us_c_65": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/Q.US.P.A.C?format=csv",
+   "format": "csv",
+   "sha256": "1ca07e9448df917a6ec6e3be53eed7422505b17412d191406dc4844f43096ff6",
+   "version": "BIS Data Portal, dataset WS_CREDIT_GAP (credit-to-GDP gaps), key Q.US.P.A.C: United States, credit to the private non-financial sector from all sectors, gap (percentage points of GDP), quarterly, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  }
+ },
+ "notes": "The BIS computes the trend with a one-sided Hodrick-Prescott filter, lambda 400,000, on the data up to each quarter (the Basel Committee's guidance of December 2010, rows cc_onesided, cc_lambda of frictions_facts). checks/check_ch65.py recomputes the trend of every quarter with statsmodels' hpfilter on the ratio up to that quarter and finds the BIS's trend to its four decimals (the largest difference 5e-5, the rounding); it also runs the filter once on the whole sample (two-sided, the end-point comparison of the chapter's debate). The fetch script checks that each gap is the ratio less the trend to the four decimals. The responses' TITLE_TS column is empty: the series are identified by their key columns (BORROWERS_CTY, TC_BORROWERS P, TC_LENDERS A, CG_DTYPE, UNIT_MEASURE 770)."
+}

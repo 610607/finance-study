@@ -52,12 +52,17 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) finance-study quotation check"
 CJK_GAP = re.compile(r"(?<=[\u3000-\u303f\u3400-\u9fff]) | (?=[\u3000-\u303f\u3400-\u9fff])")
 
 
+LIGATURES = {"ff", "fi", "fl", "ffi", "ffl"}
+
+
 def remap(text: str, src: dict) -> str:
-    """The text with the source's "charmap" applied (characters the PDF's fonts put in the private use area)."""
+    """The text with the source's "charmap" applied: characters the PDF's fonts put in the private use area, or an
+    ordinary character a font draws in place of a ligature (the fonts of Gertler and Kiyotaki 2010 put fi at U+2026)."""
     m = src.get("charmap")
     if not m:
         return text
-    assert all(len(k) == 1 and 0xE000 <= ord(k) <= 0xF8FF for k in m), "charmap maps private-use characters only"
+    assert all(len(k) == 1 and (0xE000 <= ord(k) <= 0xF8FF or v in LIGATURES) for k, v in m.items()), \
+        "charmap maps private-use characters, or a character a font draws for a ligature, only"
     return text.translate(str.maketrans(m))
 
 
