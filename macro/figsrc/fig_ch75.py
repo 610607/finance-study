@@ -1,8 +1,8 @@
 """Figures for Chapter 75 (财政主导与财政价格理论).
 
 Style as in fig_ch74.py (docs/STYLE.md §7): bold titles that state the point, direct labels in the colour of their
-series, no legends; a single-panel figure has no title. Government debt and government bond yields are FISCAL, the
-policy rate MONEY; the second series of a panel is AMBER, dashed (4, 2) with squares; a third series of the same unit is
+series, no legends; a single-panel figure has no title. Government debt and government bond yields are FISCAL; the
+second series of a panel (the policy rate too) is AMBER, dashed (4, 2) with squares; a third series of the same unit is
 a light tint of the first colour, thin (STYLE §7.1). Reference lines are MUTED and dotted.
 All numbers come from checks/check_ch75.py: gilt_panel() (Bank of England Database, snapshot fiscal75_gilts),
 debt_panel() (AMECO, snapshot fiscal75_ameco) and yields_panel() (Ministry of Finance, Japan, fiscal75_jgb; H.15,
@@ -19,7 +19,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "checks"))
 import check_ch75 as C
-from style import AMBER, FIG_W, FISCAL, LIGHT, MONEY, MUTED, T, ZH, clean_axes, figure, halo, tint
+from style import AMBER, FIG_W, FISCAL, LIGHT, MUTED, T, ZH, clean_axes, figure, halo, tint
 
 SECOND = dict(color=AMBER, dashes=(4, 2), marker="s")
 DOT = dict(color=MUTED, lw=0.8, dashes=(1, 2), zorder=2)
@@ -149,7 +149,7 @@ def fd_debt():
 def fd_yields():
     """(a) The 10-year (FISCAL) and 30-year (AMBER dashed with squares) JGB yields, every business day from 4 January
     2024 to 30 November 2026. (b) The 10-year Treasury yield (FISCAL, monthly mean, H.15) and the midpoint of the target
-    range of the federal funds rate (MONEY, end of month, BIS), January 2019 to November 2026."""
+    range of the federal funds rate (AMBER dashed with squares, end of month, BIS), January 2019 to November 2026."""
     c = C.yields_panel()
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(FIG_W, 4.6), gridspec_kw=dict(hspace=0.5))
     fig.subplots_adjust(left=0.09, right=0.86, top=0.94, bottom=0.07)
@@ -177,10 +177,10 @@ def fd_yields():
     _grid(a2)
     m = np.array([C.month_value(k) for k in c["months"]])
     g, ff = c["gs10"], c["ff"]
-    a2.plot(m, ff, color=MONEY, lw=1.4, drawstyle="steps-post", zorder=5)
+    a2.plot(m, ff, lw=1.2, ms=2.4, mec="white", mew=0.3, markevery=6, drawstyle="steps-post", zorder=5, **SECOND)
     a2.plot(m, g, color=FISCAL, lw=1.6, zorder=6)
     _text(a2, m[-1] + 0.15, g[-1] + 0.25, T("十年期国债", "10-year"), FISCAL, clip_on=False)
-    _text(a2, m[-1] + 0.15, ff[-1] - 0.25, T("联邦基金利率\n（中点）", "federal funds\n(midpoint)"), MONEY,
+    _text(a2, m[-1] + 0.15, ff[-1] - 0.25, T("联邦基金利率\n（中点）", "federal funds\n(midpoint)"), AMBER,
           clip_on=False)
     assert (g[-1] + 0.25) - (ff[-1] - 0.25) > 1.0
     k = int(np.argmax(g))

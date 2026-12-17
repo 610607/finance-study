@@ -62,7 +62,7 @@ REUSED = {"minsky_facts": ("data/fetch/minsky63.py", ("tw_solvent", "tw_real", "
                                                       "bf_dominance"))}
 MONTHS = {"January": 1, "February": 2, "March": 3, "April": 4, "May": 5, "June": 6, "July": 7, "August": 8,
           "September": 9, "October": 10, "November": 11, "December": 12}
-WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "Three": 3}
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "Three": 3, "Two": 2}
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -285,7 +285,8 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'ck25_5tr': [('nearly $|5', 'num')],
     'pw_four': [('under |four', 'word')],
     'sc_no': [('January |21', 'num'), (', |2026', 'num'), ('June |29', 'num'), (', |2026', 'num')],
-    'sc_three': [('|Three', 'word')],
+    'sco_2days': [('|Two', 'word')],
+    'sco_3days': [('|Three', 'word')],
     'f9_raise': [('by |1/4', 'frac'), ('to |4', 'num'), ('to |4-1/4', 'mixed')],
 }
 # the rows that read every figure they print
@@ -295,8 +296,8 @@ ALL = ('gp_trend', 'gp_epg', 'gp_ct', 'gp_basic', 'gp_tab41', 'gp_tab41b', 'gp_t
        'lp_swmon', 'lp_reg3', 'sims_20', 'sims_brazil', 'sims_80s', 'sims_4', 'co_japanq', 'co_japan', 'co_lerner1943',
        'co_dawned', 'co_sims94', 'co_w95', 'ck24_date', 'ck25_date', 'ck25_surge', 'ck25_standard', 'ck25_3tr',
        'ck25_summer', 'ck25_rates', 'ck25_2008', 'ck25_2023', 'boj_date', 'boj_075', 'pw_date', 'f15_date', 'f22_date',
-       'f22_nom', 'f22_conf', 'f22_term', 'f9_date', 'f9_vote', 'cook_office', 'cook_reappt', 'sc_111', 'sc_fhfa',
-       'sc_14', 'sc_thomas', 'sc_alito', 'sch_head', 'sch_pc', 'sch_boe', 'sch_imf', 'sch_imfus', 'sch_hedge',
+       'f22_nom', 'f22_conf', 'f22_term', 'f9_date', 'f9_vote', 'cook_office', 'cook_reappt', 'sc_111', 'sco_14',
+       'sco_week', 'sco_pulte', 'sco_30', 'scb_roberts', 'scb_thomas', 'gp_nics', 'sch_head', 'sch_pc', 'sch_boe', 'sch_imf', 'sch_imfus', 'sch_hedge',
        'sch_5pct', 'sch_cochrane', 'kw_chancellor', 'kw_mp', 'hu_chancellor', 'tr_pm', 'tr_norfolk', 'loc_truss',
        'loc_kwarteng', 'loc_hunt', 'loc_trump', 'loc_warsh', 'loc_kwarteng_book', 'loc_hunt_born', 'loc_hunt_src',
        'loc_trump_pres', 'loc_warsh_hearing', 'loc_cook_hearing')
@@ -321,7 +322,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 96
+N_QUOTED = 100
 # printed page = PDF page + offset
 OFFSETS = {"ukgp22_75": -2, "leeper91_75": 128, "sims16_75": 312, "buiter01_75": 3, "cochrane24_75": 0,
            "cochrane25_75": 0, "scotus26_75": 526}
@@ -329,10 +330,12 @@ OFFSETS = {"ukgp22_75": -2, "leeper91_75": 128, "sims16_75": 312, "buiter01_75":
 COCHRANE_PAGES = {91: 251, 92: 252, 185: 509, 186: 510, 187: 511, 192: 516, 193: 517, 196: 520, 197: 521}
 WEB = ("boe220928_75", "boelegal_75", "boeqb23_75", "hunt221017_75", "hmt221017_75", "truss221020_75", "ukkwarteng_75",
        "ukhunt_75", "uktruss_75", "boj251219_75", "powell260111_75", "fed260515_75", "fed260522_75", "fed261209_75",
-       "fedcook_75", "schnabel260507_75")
+       "fedcook_75", "schnabel260507_75", "scbio_75")
 RECORDS = ("loc_truss75", "loc_kwarteng75", "loc_hunt75", "loc_trump75", "loc_warsh75", "loc_cook75", "loc_schnabel75")
 # the pages printed before the offset holds: the Growth Plan's cover and title page; Buiter's abstract
 SPECIAL = {("ukgp22_75", 1): -1, ("ukgp22_75", 2): 0, ("buiter01_75", 3): 5}
+# the unnumbered pages: the Reporter's Note at the end of the Supreme Court's print
+UNNUMBERED = {("scotus26_75", 79)}
 
 
 def check_readings(df: pd.DataFrame) -> None:
@@ -369,6 +372,10 @@ def check_readings(df: pd.DataFrame) -> None:
             assert r.juan == "authority record" and fmt == "json", (r.id, r.juan)
             continue
         assert fmt == "pdf", r.id
+        u = re.fullmatch(r"unnumbered \(PDF p\. (\d+)\)", r.juan)
+        if u:
+            assert (r.file, int(u.group(1))) in UNNUMBERED, (r.id, r.juan)
+            continue
         g = re.fullmatch(r"p\. (-?\d+) \(PDF p\. (\d+)\)", r.juan)
         assert g, (r.id, r.juan)
         printed, pdf = int(g.group(1)), int(g.group(2))
@@ -400,6 +407,7 @@ def check_readings(df: pd.DataFrame) -> None:
                        ("scotus26_75", "609 U.S. 528 (2026), preliminary print of Volume 609 U.S. Part 2"),
                        ("scotus26_75", "the text layer drops the ligature 'fi'"),
                        ("schnabel260507_75", "'The quiet erosion of central bank independence'"),
+                       ("scbio_75", "'Current Members', the biographies of the Justices"),
                        ("loc_truss75", "'Truss, Liz, 1975-' (no2024042680)"),
                        ("loc_kwarteng75", "without dates in the heading; a source note gives 'b. 1975 in London'"),
                        ("loc_hunt75", "'Hunt, Jeremy, 1966-' (nb99132793)"),
@@ -642,9 +650,8 @@ def guide(F, Y, Q):
 
 def opening(F, Y, Q):
     y22 = F["qb_19"][3]
-    said("2022 年 9 月 22 日是星期四（本书的核对）", y22, month("qb_mpc", "September"), F["qb_mpc"][0])
-    assert dt.date(2022, 9, 22).weekday() == 3
-    said("货币政策委员会把银行利率提高到 2.25\\%", F["qb_mpc"][1])
+    said("2022 年 9 月 22 日，英格兰银行的货币政策委员会把银行利率提高到 2.25\\%", y22, month("qb_mpc", "September"),
+         F["qb_mpc"][0], F["qb_mpc"][1])
     has("qb_mpc", "confirms the start of Asset Purchase Facility (APF) active gilt sales")
     say("\\chref{ch:consensus}讲过，英国的利率由这个委员会投票决定", "\\chref{ch:zlb}讲过的量化宽松")
     said("第二天是 9 月 23 日，财政大臣宣布了政府的《增长计划》", month("qb_fiscal", "September"), F["qb_fiscal"][0])
@@ -654,8 +661,8 @@ def opening(F, Y, Q):
     assert F["tr_pm"][0] == F["kw_chancellor"][0] == 6 and month("tr_pm", "September") == 9
     has("kw_chancellor", "Chancellor of the Exchequer"), has("tr_pm", "Prime Minister")
     said("目标是 2.5\\% 的趋势增长率", F["gp_trend"][1])
-    said("欧元区消费物价里的能源 2022 年 3 月同比涨了 44.1\\%",
-         *told("ch74_inflation21", "其中的能源 2022 年 3 月同比涨了 44.1\\%"))
+    said("\\chref{ch:inflation21}讲过，2022 年欧元区的能源价格涨得很猛",
+         *told("ch74_inflation21", "其中的能源 2022 年 3 月同比涨了 44.1\\%")[:1])
     has("gp_cap", "a cap on the unit rate of electricity")
     said("从 2022 年 10 月起的两年里，平均每户每年的能源账单不超过 2,500 英镑", F["gp_epg"][1], month("gp_epg", "October"),
          F["gp_epg"][0])
@@ -664,12 +671,19 @@ def opening(F, Y, Q):
     assert "Table 4.1, £ million, 2022-23" in _row_note("gp_tab41") and "Table 4.1" in _row_note("gp_tab41b")
     said("另一项给企业的为期六个月的能源账单补贴，还要 290 亿英镑", -F["gp_tab41b"][0] / 100)
     has("gp_ebrs", "support for businesses for a six month period")
-    said("计划取消了健康与社会保障税，也取消了原定明年的公司税加税，税率留在 19\\%", F["gp_ct"][0])
+    say("国民保险缴费是英国按工资征收的社会保险税（本书的解读）")
+    n_ = F["gp_nics"]
+    said("计划把它的费率从 11 月起降 1.25 个百分点", month("gp_nics", "November"), n_[0])
+    said("原定 2023 年 4 月开征的健康与社会保障税，也取消了", n_[1], month("gp_nics", "April"))
+    has("gp_nics", "cancelling the Health and Social Care Levy")
+    said("原定明年的公司税加税同样取消，税率留在 19\\%", F["gp_ct"][0])
     has("gp_ct", "Health and Social Care Levy", "next year’s planned rise in Corporation Tax")
     said("所得税的基本税率原定 2024 年 4 月降到 19\\%，现在提前到 2023 年 4 月", F["gp_2024"][1], month("gp_2024", "April"),
          F["gp_2024"][0], F["gp_basic"][0], month("gp_basic", "April"))
     has("gp_basic", "abolishes the additional rate of income tax completely")
     has("gp_provisional", "Table 4.2 sets out provisional costings")
+    say("财政部在计划里注明，这是初步的估算")
+    assert "HM Treasury" in block()[1]["ukgp2022"]                     # the Treasury's plan, presented by the Chancellor
     said("按表 4.2，计划里的全部税收决定，到 2026—27 财政年度每年要少收 448 亿英镑", 4.2, 2026, 27, -F["gp_tab42"][4] / 100)
     assert "2022-23 to 2026-27" in _row_note("gp_tab42")
     has("gp_obr", "before the end of the calendar year"), has("gp_nextobr", "next Office for Budget Responsibility (OBR) forecast")
@@ -703,6 +717,8 @@ def world(F, Y, Q):
     said("2025 年美国的政府债务是 GDP 的 124.8\\%，日本是 205.7\\%", 2025, am("USA", 2025, "debt"), am("JPN", 2025, "debt"))
     said("英国是 102.0\\%，意大利是 136.7\\%，法国是 115.7\\%", am("GBR", 2025, "debt"), am("ITA", 2025, "debt"),
          am("FRA", 2025, "debt"))
+    said("这些 2025 年的数是欧盟委员会预测时的估计，以后还会修订", 2025)
+    assert "the values of 2025 are the Commission's estimates of its autumn forecast" in _data_ameco()[1]["notes"]
     said("2007 年，美国只有 63.8\\%，英国只有 43.1\\%", 2007, am("USA", 2007, "debt"), am("GBR", 2007, "debt"))
     gb, us = am("GBR", 2025, "debt") / am("GBR", 2007, "debt"), am("USA", 2025, "debt") / am("USA", 2007, "debt")
     assert gb > 2 and 1.9 < us < 2
@@ -719,10 +735,12 @@ def world(F, Y, Q):
     said("2025 年美国的基本赤字是 GDP 的 2.4\\%，英国是 2.0\\%", 2025, -am("USA", 2025, "primary"),
          -am("GBR", 2025, "primary"))
     assert am("USA", 2025, "primary") < 0 and am("GBR", 2025, "primary") < 0 < am("ITA", 2025, "primary")
-    said("意大利的利息负担重，2025 年反而有 0.8\\% 的基本盈余", 2025, am("ITA", 2025, "primary"))
-    assert all(am("ITA", 2025, "interest") > am(c, 2025, "interest") for c in ("GBR", "FRA", "DEU"))
-    said("施纳贝尔（Isabel Schnabel，生卒年未详）2026 年 5 月 7 日在伦敦讲过这件事", F["sch_head"][1],
-         month("sch_head", "May"), F["sch_head"][0])
+    said("意大利的债务率比美国与英国都高，2025 年反而有 0.8\\% 的基本盈余", 2025, am("ITA", 2025, "primary"))
+    assert all(am("ITA", 2025, "debt") > am(c, 2025, "debt") for c in ("USA", "GBR"))
+    # Italy's interest (3.85% of GDP in 2025) is below the United States' (4.77%): "利息负担重" would mislead
+    assert am("ITA", 2025, "interest") < am("USA", 2025, "interest")
+    say("施纳贝尔（Isabel Schnabel，生卒年未详）是欧洲央行执行委员会的委员", "执行委员会管欧洲央行的日常业务（本书的解读）")
+    said("2026 年 5 月 7 日，她在伦敦谈高债务下央行的独立", F["sch_head"][1], month("sch_head", "May"), F["sch_head"][0])
     has("sch_head", "Member of the Executive Board of the ECB", "Lecture London")
     has("sch_risk", "Central bank independence is at risk"), has("sch_powell", "final press conference", "“legal attacks”")
     said("这是美联储主席鲍威尔（Jerome H. Powell，1953 年生）4 月 29 日在最后一次记者会上传达的关键信息",
@@ -730,7 +748,8 @@ def world(F, Y, Q):
     assert F["sch_pc"][0] == 2026
     said("美国的政府债务到 2031 年将升到 GDP 的 142\\%，2025 年是 124\\%", F["sch_imf"][1], F["sch_imfus"][0],
          F["sch_imf"][3], F["sch_imfus"][1])
-    has("sch_imfus", "over the same period"), has("sch_fd", "giving rise to fiscal dominance")
+    has("sch_imfus", "over the same period"), has("sch_fd", "giving rise to fiscal dominance", "monetise government debt")
+    say("货币化，就是央行造出新的钱，买下政府的债（本书的解读）")
     said("有些经济体要在七年里稳住债务，基本余额要调整多达 GDP 的 5\\%", F["sch_5pct"][0])
     has("sch_5pct", "over the next seven years"), has("sch_rarely", "rarely materialised")
     has("sch_term", "higher policy rates could threaten fiscal sustainability")
@@ -778,16 +797,24 @@ def leeper(F, Y, Q):
 def ftpl(F, Y, Q):
     has("lp_pinned", "pinned down by the government’s budget constraint")
     has("ck25_ftpl", "the price level adjusts so that the real value of nominal debt equals the present value")
-    said("是 Woodford 1995 年的论文第一个用了这个名字", F["co_w95"][0])
+    said("Cochrane 说，Sims 1994 年写出了一个完整的非线性模型；Woodford 1995 年说明，货币供给被动时，财政理论也能给出确定的物价水平",
+         F["co_sims94"][0], F["co_w95"][0])
+    has("co_sims94", "full nonlinear model"), has("co_w95", "determinate price level with a passive money supply policy")
+    said("他还说，在他找到的文献里，是 Woodford 1995 年的论文第一个用了这个名字", F["co_w95"][0])
     has("co_woodford", "first uses the term “fiscal theory of the price level” that I have found")
     has("ck25_stock", "drive down the stock price"), has("ck25_inflated", "inflated back")
-    say("它就是\\chref{ch:budget}的式~\\eqref{eq:budget-dynamics}里的第三个式子，那里的分母是 GDP，这里是物价（本书的解读）")
+    say("形式上，它就是\\chref{ch:budget}的式~\\eqref{eq:budget-dynamics}里的第三个式子，那里的分母是 GDP，这里是物价（本书的解读）")
+    # Chapter 50 calls that equation the intertemporal budget constraint, which Cochrane disputes: only the form is said
+    assert "第三个式子是\\textbf{跨期预算约束}" in chapter("ch50_budget")
     assert "b_t=\\sum_{j=0}^{\\infty}\\Bigl(\\frac{1+g}{1+r}\\Bigr)^{j+1}s_{t+j}\\quad(r>g) .\\label{eq:budget-dynamics}" \
         in chapter("ch50_budget")
     has("co_valuation", "a valuation equation, an equilibrium condition"), has("co_equiv", "new-Keynesian and monetarist")
     said("通胀会降低一张 20 美元钞票的价值，也会降低一张到期的 10,000 美元国库券的价值", *F["sims_20"])
     has("sims_joint", "jointly determine the price level")
+    say("Sims 说，按这个理论，利率政策")                                  # 'It implies': the fiscal theory
     has("ck25_soak", "soaking up money with taxes"), has("ck25_decades", "can take decades")
+    say("以对付通胀；也可以卖国债，把钱吸收回来")
+    has("ck25_bonds", "soaking up money with bond sales")
     has("co_short", "met by immediate inflation"), has("co_insure", "All insurance risks moral hazard")
     said("利率怎样进来？Cochrane 2025 年说", F["ck25_date"][1])
     said("为对付通胀，实际利率每提高 1 个百分点，利息成本就增加 1\\%", 1, F["ck25_rates"][0])
@@ -798,6 +825,10 @@ def ftpl(F, Y, Q):
     has("ck25_offset", "offsetting any good that higher interest rates do on inflation")
     said("他引 Loyo 2000 年的研究说，巴西在 1980 年代，加息反而推高了通胀", F["sims_brazil"][0], F["sims_80s"][0])
     has("sims_brazil", "interest rate increases increased inflation"), has("sims_dysfunctional", "dysfunctional")
+    say("债务扩张没有让人预期将来会紧缩财政，于是推高了需求，也推高了通胀",
+        "他在注里补充说，加息短期内会压低通胀，长期却让它更高；这还假定预算失灵，基本盈余不随利率变动")
+    has("sims_demand", "increased demand, and thereby inflation"), has("sims_fn_short", "higher in the long run")
+    has("sims_fn_assume", "primary surplus invariant to interest rate changes")
     has("sims_legis", "legislatures are likely to question or modify")
 
 
@@ -821,6 +852,7 @@ def history(F, Y, Q):
          *told("ch66_zlb", "1951 年美联储与财政部达成协议以前"),
          *told("ch66_zlb", "那时美联储把长期国债收益率的上限定在 2.5\\%，维持了将近十年"))
     say("萨金特讲的德国，政府不再向中央银行追加借款、预算转为平衡与通胀停止，是同时发生的")
+    say("按 Leeper 的分法，那是从区域 II 回到区域 I（本书的解读）")
     said("Cannan 1919 年认为", *told("ch19_bullion", "1919 年，经济学家 Cannan"))
     has("sims_short", "to require the central bank to purchase the debt")
     has("sims_aimed", "aimed at, and conditioned on, generating inflation")
@@ -842,14 +874,19 @@ def mmt(F, Y, Q):
          Y["tw_solvent"])
     has("tw_real", "at full employment, increasing spending can only raise prices")
     has("tw_consol", "theoretical simplification"), has("tw_zero", "permanently zero or near-zero overnight interest rate")
-    has("co_chicken", "conceptually useful fable"), has("co_coord", "coordinated fiscal and monetary policy")
-    has("ck25_forward", "raise inflation unless fiscal policy can tighten")
+    has("co_chicken", "conceptually useful fable", "unrealistic description of policy formation")
+    has("co_coord", "coordinated fiscal and monetary policy")
+    say("两家比谁先让步的博弈是个概念上有用的寓言，却不是政策的实际写照")
+    has("ck25_forward", "higher interest rates will raise debt costs, and raise inflation unless fiscal policy can tighten")
+    say("加息会抬高债务的成本，财政若不能收紧，还会抬高通胀")
 
 
 def uk(F, Y, Q):
     say("为什么卖国债的人这样急？Alexander 等人说，")
     has("qb_ldiname", "forced selling of gilts by liability-driven investment (LDI) funds led to fire-sale dynamics")
     has("qb_ldi", "invested in by many UK pension funds"), has("qb_nav", "levered"), has("qb_loop", "adverse feedback loop")
+    say("有些养老金事先答应了将来付多少，负债驱动投资就是它们用的一种投资办法")
+    has("qb_ldidef", "defined benefit (DB) pension funds", "moves more in line with the value of their liabilities")
     g = gilts()
     said("\\fig{fd_gilt}{英国国债的平价收益率，2022 年 9 月 1 日至 12 月 30 日", 2022, 9, 1, 12, 30)
     assert g.index[0] == "2022-09-01" and g.index[-1] == "2022-12-30"
@@ -885,19 +922,28 @@ def uk(F, Y, Q):
     has("hunt_6bn", "markets are asking serious questions", "permanent, discretionary increase in borrowing")
     said("公司税从 2023 年 4 月起照原计划升到 25\\%", F["hmt_25"][1], month("hmt_25", "April"), F["hmt_25"][0])
     said("他宣布的措施每年约增收 320 亿英镑", 10 * F["hunt_32"][0])
-    has("hunt_funds", "funds our promises and pays our debts"), has("hunt_obr", "lack of an OBR forecast")
+    has("hunt_funds", "funds our promises and pays our debts"), has("hunt_obr", "lack of an OBR forecast", "mini-budget")
+    say("这是一个为自己的承诺出钱、偿还自己债务的国家", "他承认，小预算（即《增长计划》）没有配上预算责任办公室的预测",
+        "他也说，世界各地还有通胀与利率的压力", "财政随后让了步")
+    has("hunt_pressures", "inflationary and interest pressures around the world")
+    assert "财政先让了步" not in tex_text()                              # the Bank bought on 28 September, before
     has("hunt_markets", "more, more quickly")
     said("10 月 20 日，特拉斯说", month("truss_date", "October"), F["truss_date"][0])
     has("truss_resign", "resigning as Leader of the Conservative Party")
     said("施纳贝尔说，英格兰银行 2022 年 9 月的干预", F["sch_boe"][0], month("sch_boe", "September"))
     has("sch_boe", "without compromising its monetary policy stance")
+    say("可是，英格兰银行那次买国债，也是国债市场的失灵逼出来的（本书的解读）")
 
 
 def now(F, Y, Q):
     said("\\begin{case}{日本 · 2025—2026 · 利率回来了}", 2025, 2026)
     said("2025 年 12 月 19 日，日本银行的政策委员会一致决定，引导无担保隔夜拆借利率维持在 0.75\\% 左右", F["boj_date"][1],
          month("boj_date", "December"), F["boj_date"][0], F["boj_075"][0])
-    has("boj_unan", "by a unanimous vote"), has("boj_mof", "State Minister of Finance")
+    has("boj_unan", "by a unanimous vote")
+    assert "副大臣" not in tex_text()
+    jp0 = rate("JP")
+    assert jp0["2025-11"] == 0.5 and jp0["2025-12"] > jp0["2025-11"]
+    said("按国际清算银行的数据，此前的政策利率是 0.5\\%，这次是加息（本书的核对）", jp0["2025-11"])
     has("boj_real", "significantly negative"), has("boj_continue", "will continue to raise the policy interest rate")
     jp = rate("JP")
     assert jp["2025-12"] == F["boj_075"][0] and jp["2026-05"] == 0.75 and jp["2026-08"] == 1.0
@@ -918,16 +964,24 @@ def now(F, Y, Q):
          F["co_japan"][2])
     has("co_noproof", "None of this is proof"), has("co_notight", "or even a positive correlation")
     has("co_news", "important news about future surpluses and deficits"), has("co_fails", "rejects those theories equally")
+    say("他先说，日本的实际利率低")
+    has("co_lowreal", "Japan has low real rates")
+    said("AMECO 记的日本 2021 年是 222.6\\%，两个数来源不同，不能直接比（本书的核对）", 2021, am("JPN", 2021, "debt"))
+    assert abs(am("JPN", 2021, "debt") - F["co_japan"][1]) > 30           # 264% is not AMECO's figure
     said("按市值，日本银行持有的国债占全部国债的比例最高是 53.9\\%，2026 年 6 月末是 46.7\\%",
          *told("ch63_minsky", "最高是 2023 年 9 月末的 53.9\\%")[-1:], *told("ch63_minsky", "2026 年 6 月末是 46.7\\%"))
     assert "按市值只占 9.4" in chapter("ch63_minsky")                  # Chapter 63's shares are at market value
     say("\\chref{ch:abenomics}讲过，日本银行能不能在政府需要低利率的时候继续加息、减少买入，至今没有定论。")
+    say("\\chref{ch:stagnation}讲过日本的十年期收益率与名义增长：")
     said("名义增长比利率高出的那一截，2025 年还有 3.07 个百分点",
          *told("ch70_stagnation", "名义增长比利率高出的那一截，2025 年还有 3.07 个百分点"))
     # the United States
     said("2026 年 1 月 11 日，鲍威尔发表了一份声明", F["pw_date"][1], month("pw_date", "January"), F["pw_date"][0])
     said("威胁就他去年 6 月在参议院银行委员会的证词提出刑事起诉", month("pw_subp", "June"))
     has("pw_subp", "last June", "grand jury subpoenas"), has("pw_pretext", "pretexts")
+    say("这次威胁不是为了那次证词，也不是为了美联储办公楼的翻修，那些是借口",
+        "大陪审团是美国联邦刑事程序里调查案件、决定是否起诉的一群公民（本书的解读）")
+    has("pw_testimony", "my testimony last June", "renovation of the Federal Reserve buildings")
     has("pw_conseq", "rather than following the preferences of the President")
     has("pw_evidence", "political pressure or intimidation")
     assert F["pw_four"][0] == 4
@@ -938,23 +992,37 @@ def now(F, Y, Q):
     r = F["cook_reappt"]
     said("2023 年 9 月 8 日，她获得连任，新的任期到 2038 年 1 月 31 日", r[1], month("cook_reappt", "September"), r[0], r[5],
          month("cook_reappt", "January"), r[4])
-    said("理事的任期是交错的 14 年，只能因故免职", F["sc_14"][0])
-    said("2025 年 8 月 20 日，联邦住房金融局的局长在社交媒体上发了一封信，指控库克有按揭欺诈", F["sc_fhfa"][1],
-         month("sc_fhfa", "August"), F["sc_fhfa"][0])
-    said("总统特朗普（Donald Trump，1946 年生）随即在社交媒体上要她辞职", F["loc_trump"][0])
-    has("sc_posted", "“Cook must resign, now!!!”"), has("sc_reporters", "he later told reporters")
-    assert F["sc_three"][0] == 3
-    say("又过了三天，他声称因故解除她的职务", "（据判决书前的提要的转述）")
-    has("sc_declined", "declined to stay the injunction"), has("sc_held", "application is denied")
+    # the facts of the case from the opinion of the Court (part I), not from the syllabus
+    said("按最高法院的判决意见，理事的任期是交错的 14 年，只能因故免职", F["sco_14"][0])
+    has("sco_cause", "may be removed only “for cause.”")
+    said("按判决意见的叙述，2025 年 8 月 20 日，联邦住房金融局的局长在社交媒体上发了一封信，指控库克有按揭欺诈",
+         F["sco_week"][0], month("sco_pulte", "August"), F["sco_pulte"][0])
+    has("sco_fraud", "mortgage fraud")
+    said("不到 30 分钟，总统特朗普（Donald Trump，1946 年生）在社交媒体上要她辞职", F["sco_30"][0], F["loc_trump"][0])
+    has("sco_30", "Less than", "minutes later", "“Cook must resign, now!!!”")
+    assert F["sco_2days"][0] == 2 and F["sco_3days"][0] == 3
+    say("两天后，他对记者说，她不辞职就免她的职", "又过了三天，他声称因故解除她的职务")
+    assert "随即" not in tex_text() and "据判决书前的提要的转述" not in tex_text()
+    has("sco_injunction", "preliminary injunction to prevent her removal")
+    has("sco_declined", "declined to stay the injunction"), has("sco_applied", "applied for a stay in this Court")
+    has("sco_denied", "The application for a stay is denied")
     said("2026 年 6 月 29 日，最高法院驳回了这项申请", F["sc_no"][3], month("sc_no", "June"), F["sc_no"][2])
     has("sc_roberts", "Roberts, C. J., delivered the opinion of the Court, in which Sotomayor, Kagan, Kavanaugh, and "
                       "Jackson, JJ., joined")
-    has("sc_alito", "in which Gorsuch, J., joined"), has("sc_barrett", "Justice Barrett, dissenting")
-    say("另有四位大法官加入；四位大法官反对，写了三份反对意见（本书的计算）")
+    has("sco_roberts", "Chief Justice Roberts delivered the opinion of the")
+    has("sco_thomas", "Justice Thomas, dissenting"), has("sco_alito", "with whom Justice Gorsuch joins, dissenting")
+    has("sc_barrett", "Justice Barrett, dissenting")
+    said("多数意见由首席大法官罗伯茨（John G. Roberts Jr.，1955 年生）执笔", F["scb_roberts"][1])
+    has("scb_roberts", "John G. Roberts, Jr., Chief Justice of the United States")
+    say("按判决书前的提要，另有四位大法官加入", "反对的有四位大法官，写了三份反对意见（本书的计算）",
+        "美国的争论集中在央行的独立上（本书的概括）", "罗伯茨写道，")
+    said("大法官托马斯（Clarence Thomas，1948 年生）在反对意见里写道，法院的判决是错的", F["scb_thomas"][1])
+    has("scb_thomas", "Clarence Thomas, Associate Justice"), has("sc_fraud", "Apparent mortgage fraud was a “cause”")
     said("这是美联储 111 年的历史上第一次有总统想免去一位理事", F["sc_111"][0])
     has("sc_transform", "into at-will employment"), has("sc_tradition", "protected from political interference")
     has("sc_narrow", "narrow grounds"), has("sc_failed", "procedural protections")
     has("sc_appear", "the appearance of independence"), has("sc_incorrect", "incorrect")
+    say("他认为，表面上的按揭欺诈就是免职的因由")
     said("2026 年 3 月 4 日，特朗普提名沃什（Kevin M. Warsh，1970 年生）接替鲍威尔", F["f22_nom"][1],
          month("f22_nom", "March"), F["f22_nom"][0], F["loc_warsh"][0])
     said("5 月 12 日与 13 日，参议院先后确认他为理事与主席", month("f22_conf", "May"), F["f22_conf"][0], F["f22_conf"][1])
@@ -981,7 +1049,7 @@ def now(F, Y, Q):
     said("十年期国债收益率 2026 年 11 月平均是 4.97\\%", 2026, 11, h15().loc["2026-11", "gs10"])
     said("每个营业日，2024 年 1 月 4 日至 2026 年 11 月 30 日", 2024, 1, 4, 2026, 11, 30)
     said("月末，2019 年 1 月至 2026 年 11 月", 2019, 1, 2026, 11)
-    said("日本财务省（jgbcme\\_all.csv，2026 年 12 月 17 日下载）、联邦储备委员会 H.15（第 70 章的快照）与国际清算银行（WS\\_CBPOL，第 74 章的快照）",
+    said("日本财务省（jgbcme\\_all.csv，2026 年 12 月 17 日下载）。美国：联邦储备委员会 H.15（第 70 章的快照）与国际清算银行（WS\\_CBPOL，第 74 章的快照）",
          2026, 12, 17, 15, 70, 74)
 
 
@@ -993,6 +1061,9 @@ def debate(F, Y, Q):
     has("bu_emperor", "emperor wears no clothes"), has("bu_return", "time to return")
     has("co_buiter", "“fatally flawed”", "“fallacy”"), has("co_settled", "they are settled")
     has("bu_mimic", "can, sometimes, mimic"), has("bu_maturity", "the longer the maturity")
+    has("bu_anomalies", "anomalies abound"), has("bu_tax", "unanticipated inflation tax")
+    say("他在正文的最后一段写道，财政价格理论这位皇帝没有穿衣服", "他紧接着说，即便如此，反常之处也比比皆是",
+        "他把这叫作未预期的通胀税", "Cochrane 坚持估值方程是均衡的条件")
     has("co_controversy", "understandable"), has("co_subtle", "subtle"), has("co_closer", "real debt and no default")
     said("他自己 1998 年也用过跨期预算约束这个词，后来才想明白这个分别", F["co_dawned"][0])
     said("\\subsubsection{2022 年以后通胀为什么降下来}", 2022)
@@ -1004,13 +1075,19 @@ def debate(F, Y, Q):
     said("2022 年夏天，人们看清新的数万亿美元支出法案通不过", F["ck25_summer"][0])
     said("他 2024 年说，一次大的、一次性的财政冲击抬高了物价水平", F["ck24_date"][1])
     has("ck24_abs", "A large one-time fiscal shock"), has("ck24_fed", "smoothed but cannot eliminate")
+    has("ck24_onetime", "is questionable"), has("ck25_notall", "Not all of that spending was inappropriate")
+    say("他也说，这次冲击是不是一次性的，还有疑问", "美联储把其中约 3 万亿美元货币化了；这些支出也并非都不应该")
     has("sch_question", "the courage to tighten"), has("sch_verdict", "acted decisively")
     has("sch_anchored", "compressing the sacrifice ratio"), has("sch_soft", "soft landing")
+    has("sch_many", "In many countries")
+    say("在许多国家，长期的通胀预期大体稳住了", "\\chref{ch:naturalrate}讲过的牺牲率也压缩了",
+        "软着陆，是说压下通胀而没有引来一场深的衰退（本书的解读）")
     has("sch_testament", "a testament to monetary dominance")
     said("Cochrane 在 2025 年的论文摘要里已经说", F["ck25_date"][1])
     assert re.fullmatch(r"p\. 1 \(PDF p\. 1\)", _juan("ck25_earlier"))
     has("ck25_earlier", "could have brought inflation down earlier, but could not have stopped it")
-    said("施纳贝尔在讲话的一条脚注里也已经说到财政价格理论，引的是 Cochrane 2023 年的书", F["sch_cochrane"][0])
+    said("施纳贝尔在讲话的一条脚注里也已经说到财政价格理论，引了 Cochrane 2023 年的书", F["sch_cochrane"][0])
+    say("她在正文里说，财政规则必须执行")                                   # sch_rules is not in the footnote
     has("sch_ftpl1", "credibly assured"), has("sch_ftpl2", "driven by fiscal expectations"), has("sch_rules", "suspended")
 
 
@@ -1063,6 +1140,8 @@ def legacy(F, Y, Q):
     said("美国的十年期 2026 年 10 月平均超过了 5\\%，美联储 12 月又加了息", 2026, 10, 5, 12)
     assert h15().loc["2026-10", "gs10"] > 5
     has("sch_notech", "not a technocratic preference"), has("sims_limits", "without appropriate fiscal support")
+    has("sims_large", "large, or unexpected, threats to independence may well emerge")
+    say("财政需要作出的反应很大或出乎意料时，央行的独立很可能受到威胁；这时央行要讲清楚")
     say("约束在哪里，是\\chref{ch:hierarchy}的题目")
 
 
@@ -1150,7 +1229,8 @@ def figures_data() -> None:
 EVENTS = [(GUIDE, "ch74_inflation21", GUIDE),
           ("\\chref{ch:consensus}讲过，英国的利率由这个委员会投票决定", "ch55_consensus", "货币政策委员会"),
           ("\\chref{ch:zlb}讲过的量化宽松", "ch66_zlb", "\\textbf{量化宽松}"),
-          ("欧元区消费物价里的能源 2022 年 3 月同比涨了 44.1\\%", "ch74_inflation21", "其中的能源 2022 年 3 月同比涨了 44.1\\%"),
+          ("\\chref{ch:inflation21}讲过，2022 年欧元区的能源价格涨得很猛", "ch74_inflation21",
+           "其中的能源 2022 年 3 月同比涨了 44.1\\%"),
           ("\\chref{ch:budget}讲过，基本盈余是税收减去不含利息的支出", "ch50_budget",
            "\\textbf{基本盈余}（primary surplus）是税收减去不含利息的支出"),
           ("鲍威尔（Jerome H. Powell，1953 年生）", "ch63_minsky", "鲍威尔（Jerome H. Powell，1953 年生）"),
@@ -1190,6 +1270,7 @@ EVENTS = [(GUIDE, "ch74_inflation21", GUIDE),
           ("名义增长比利率高出的那一截，2025 年还有 3.07 个百分点", "ch70_stagnation",
            "名义增长比利率高出的那一截，2025 年还有 3.07 个百分点"),
           ("\\chref{ch:abenomics}讲过的收益率曲线控制", "ch67_abenomics", "\\chapter{安倍经济学与收益率曲线控制}"),
+          ("\\chref{ch:naturalrate}讲过的牺牲率", "ch44_naturalrate", "\\textbf{牺牲率}（sacrifice ratio）"),
           (NEXT, "ch76_hierarchy", "\\guidequestion{" + NEXT + "}")]
 # the chapters this chapter names, with their files
 LATER = {"ch:budget": "ch50_budget", "ch:minsky": "ch63_minsky", "ch:abenomics": "ch67_abenomics",
@@ -1199,7 +1280,7 @@ LATER = {"ch:budget": "ch50_budget", "ch:minsky": "ch63_minsky", "ch:abenomics":
          "ch:weimar": "ch26_weimar", "ch:alternatives": "ch30_alternatives", "ch:warfinance": "ch34_warfinance",
          "ch:hyperinflation": "ch52_hyperinflation", "ch:bullion": "ch19_bullion", "ch:credibility": "ch49_credibility",
          "ch:money": "ch04_money", "ch:eurocrisis": "ch69_eurocrisis", "ch:stagnation": "ch70_stagnation",
-         "ch:hierarchy": "ch76_hierarchy"}
+         "ch:hierarchy": "ch76_hierarchy", "ch:naturalrate": "ch44_naturalrate"}
 # the chapters that point here
 POINTERS = ("ch01_intro", "ch04_money", "ch07_greekroman", "ch11_medieval", "ch12_songming", "ch13_silver",
             "ch16_mercantilism", "ch17_tokugawa", "ch19_bullion", "ch26_weimar", "ch30_alternatives", "ch34_warfinance",
@@ -1211,7 +1292,8 @@ PERSONS = (("克沃滕", "克沃滕（Kwasi Kwarteng，1975 年生）"), ("特�
            ("劳（John", "劳（John Law, 1671—1729）"), ("高桥是清", "高桥是清（1854—1936）"),
            ("勒纳", "勒纳（Abba P. Lerner, 1903—1982）"), ("亨特", "亨特（Jeremy Hunt，1966 年生）"),
            ("库克", "库克（Lisa D. Cook，生卒年未详）"), ("特朗普", "特朗普（Donald Trump，1946 年生）"),
-           ("沃什", "沃什（Kevin M. Warsh，1970 年生）"))
+           ("沃什", "沃什（Kevin M. Warsh，1970 年生）"), ("罗伯茨", "罗伯茨（John G. Roberts Jr.，1955 年生）"),
+           ("托马斯", "托马斯（Clarence Thomas，1948 年生）"))
 # the persons of other chapters, in their forms there
 OTHER_LIVES = (("高桥是清（1854—1936）", "ch30_alternatives"),)
 
@@ -1256,7 +1338,7 @@ ITEM_OF = {"ukgp22_75": "ukgp2022", "boe220928_75": "boe2022gilt", "boelegal_75"
            "fed260522_75": "fed2026", "fed261209_75": "fed2026", "fedcook_75": "fed2026", "scotus26_75": "trumpcook2026",
            "schnabel260507_75": "schnabel2026", "loc_truss75": "loc75", "loc_kwarteng75": "loc75",
            "loc_hunt75": "loc75", "loc_trump75": "loc75", "loc_warsh75": "loc75", "loc_cook75": "loc75",
-           "loc_schnabel75": "loc75"}
+           "loc_schnabel75": "loc75", "scbio_75": "scotusbio2026"}
 DATA_ITEMS = {"boe2026gilt", "mof2026jgb"}
 OWN = set(ITEM_OF.values()) | DATA_ITEMS
 # the works of other chapters' blocks this chapter cites
@@ -1278,10 +1360,10 @@ def runs(ps, fmt=str) -> str:
 
 
 def pages(src: str, which: int) -> list[int]:
-    """The printed (which=1) or PDF (which=2) pages of the rows of a PDF."""
+    """The printed (which=1) or PDF (which=2) pages of the rows of a PDF (not its unnumbered pages)."""
     ps = []
     for r in _own().itertuples():
-        if r.file == src:
+        if r.file == src and not r.juan.startswith("unnumbered"):
             m_ = re.fullmatch(r"p\. (-?\d+) \(PDF p\. (\d+)\)", r.juan)
             ps.append(int(m_.group(which)))
     return ps
@@ -1301,8 +1383,10 @@ def page_list(src: str) -> str:
              ("buiter01_75", 3): "摘要（第 5 页，PDF 第 3 页）"}
     head = "、".join(names[(src, p)] for p in special) + ("与" if special else "")
     rest = [p for p in pdf if (src, p) not in SPECIAL]
+    tail = "".join(f"，与末尾不编页码的编者说明（PDF 第 {p} 页）" for s_, p in sorted(UNNUMBERED)
+                   if s_ == src and (_own()["juan"] == f"unnumbered (PDF p. {p})").any())
     return (f"{head}第 {runs([p + off for p in rest])} 页（PDF 第 {runs(rest)} 页；"
-            f"印刷页码 = PDF 页码 {'+' if off >= 0 else '−'} {abs(off)}）")
+            f"印刷页码 = PDF 页码 {'+' if off >= 0 else '−'} {abs(off)}）{tail}")
 
 
 @lru_cache(maxsize=None)
@@ -1338,13 +1422,16 @@ def witnesses(F, Q):
                   "Leeper's first footnote, the dedication, permissions and acknowledgements of Cochrane's manuscript",
                   "the acknowledgements and contact block of Buiter's working paper",
                   "the social-media handle on the GOV.UK page of Elizabeth Truss",
-                  "the notice of the Supreme Court's preliminary print are left out"):
+                  "the notice of the Supreme Court's preliminary print and the family details of the Court's page of its "
+                  "members are left out"):
         assert words in lic, words
     assert "@" not in str(m)
     for words in ("each PDF quotation was found on the one PDF page its juan column gives",
                   "the rules (2.6) and (2.7) on p. 134 and the roots and the four regions on p. 138 were read from the "
                   "page images", "the chapter attributes to the Court only words of its opinion",
-                  "The IMF's projections are quoted as Schnabel gives them"):
+                  "The IMF's projections are quoted as Schnabel gives them",
+                  "The facts of the case (the letter of 20 August 2025, the President's posts and words, the removal, "
+                  "the injunction and the stay) are quoted from the opinion of the Court, part I-B"):
         assert words in m["notes"], words
     text, items, allitems = block()
     assert FETCH in unescape(text)
@@ -1387,7 +1474,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 75")
 
 
-MARKERS = {"本书的解读": 19, "本书的计算": 16, "本书的概括": 16, "本书的设定": 2, "本书的核对": 6, "本书的推导": 2}
+MARKERS = {"本书的解读": 24, "本书的计算": 16, "本书的概括": 16, "本书的设定": 2, "本书的核对": 7, "本书的推导": 2}
 KEY_TERMS = (("主动的政策", "active policy"), ("被动的政策", "passive policy"),
              ("财政价格理论", "fiscal theory of the price level"), ("估值方程", "valuation equation"),
              ("负债驱动投资", "liability-driven investment，LDI"))
@@ -1475,7 +1562,8 @@ def counts() -> None:
         bold = f"\\textbf{{{term}}}（{en}）"
         assert t.count(bold) == 1, bold
         assert body.index(term) == body.index(bold) + len("\\textbf{"), term
-    for words in ("紫色", "琥珀色虚线", "浅紫色细线", "蓝色", "灰色点线"):
+    assert "蓝色" not in t                                     # the second series is amber, dashed
+    for words in ("紫色", "琥珀色虚线", "浅紫色细线", "灰色点线"):
         assert words in t, words
     k = t.index("\\fig{fd_yields}")
     cap = t[k:t.index("{fig:fd_yields}", k)]

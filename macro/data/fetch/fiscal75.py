@@ -12,7 +12,8 @@ Four snapshots:
                    WP 141, 2001); Cochrane's book (the website manuscript), his comment of 29 January 2024 and his paper
                    of 5 September 2025; the Bank of Japan's statement of 19 December 2025; Jerome Powell's statement of
                    11 January 2026; the Federal Reserve's releases of 15 and 22 May and 9 December 2026 and its biography
-                   of Lisa D. Cook; Trump v. Cook, 609 U.S. 528 (2026), the preliminary print; Isabel Schnabel's Goodhart
+                   of Lisa D. Cook; Trump v. Cook, 609 U.S. 528 (2026), the preliminary print, and the Court's page of
+                   its members (Roberts and Thomas); Isabel Schnabel's Goodhart
                    Lecture of 7 May 2026; the GOV.UK pages of Kwasi Kwarteng, Jeremy Hunt and Elizabeth Truss; seven
                    records of the Library of Congress
   fiscal75_gilts   the Bank of England Database: the daily 10-year and 20-year nominal par yields of British government

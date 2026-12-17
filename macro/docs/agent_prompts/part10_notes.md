@@ -91,9 +91,11 @@ Notes for the later chapters:
 
 - A signed article in an institution's bulletin (the Bank of England's Quarterly Bulletin of 2023, five authors) is the
   authors': give its readings to them and cite its facts plainly; quote the byline in a row.
-- A court's syllabus is the Reporter's, not the Court's: use it for facts with 据判决书前的提要的转述, and give the Court
-  only words of the opinion. The order of events in the syllabus (the post, the remark to reporters, then “three days
-  later”) must be kept.
+- A court's syllabus is the Reporter's, not the Court's: take the facts from the opinion's own statement of the case
+  (Trump v. Cook, part I-B, gives the intervals more exactly: less than 30 minutes, two days, three days after that),
+  and use the syllabus only for what the opinion does not say (who joined the majority), marked 按判决书前的提要. Quote
+  the Reporter's Note on the syllabus's status. Name the Justices, with birth years from the Court's page of its
+  members (supremecourt.gov/about/biographies.aspx).
 - A statement over a period of years needs its interval: Japan's interest was the lowest of the three only from 2005
   (in 2000–2004 Britain paid less); the caption says “2005 年以后” and the check asserts both sides of the boundary.
 - When the same daily series is in an older snapshot (`mof_jgb_curves`), check that the days both copies hold agree
@@ -102,3 +104,7 @@ Notes for the later chapters:
   semicolon rule: write “与”.
 - Rows for persons: match a Library of Congress record by full name and one more fact (Kwarteng's book and seat,
   Hunt's guide and birth date, Warsh's and Cook's nomination hearings) and say so in the 史料说明.
+- Chapter 75's review: a comparison of two countries needs the number behind the adjective (Italy's interest “重” was
+  lower than the US's); keep a source's next sentence when it qualifies the one quoted (Buiter's “Even then, anomalies
+  abound”, Cochrane's “Not all of that spending was inappropriate”, Sims's footnote on the long run); a footnote is
+  said to be a footnote; explain every institution at first use (国民保险缴费, 大陪审团, the ECB's Executive Board).
