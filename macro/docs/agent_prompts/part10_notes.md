@@ -136,3 +136,23 @@ Notes for the later chapters:
 - A word such as "初步" needs the source's own label; a table of an earlier quarter's revisions is not that label.
 - Colours follow STYLE §7 by meaning, not by the chapter before: currencies MONEY, external holdings EXTERNAL. AMBER is
   too close to EXTERNAL to stand beside it, so an EXTERNAL panel has one series.
+
+## Chapter 77 (数字货币：加密资产、稳定币与央行数字货币)
+
+- Check what a source is before citing it by its publisher: the CBN's PDF on the eNaira is Adedipe's signed article
+  in the Economic and Financial Review (vol. 60, no. 4, December 2022), not a research department's paper; its
+  readings are his, its pages the journal's (PDF page + 170).
+- A bulletin or paper may have printed page numbers that differ from the PDF's (BIS Bulletin 69: cover and editor's
+  page unnumbered, then PDF page − 2): open the PDF and look before setting the offset.
+- A statement signed by several officials (the joint statement of 12 March 2023) names all of them in the text, with
+  dates; a new person (Gruenberg) is matched to a Library of Congress record by full name and one more fact (the FDIC
+  nomination), and only the heading year is used.
+- A law served only in its current, amended text (the Ley Bitcoin after Decreto 199 of 2025): do not list the amended
+  articles from memory; say in the 史料说明 that the 2021 wording was not obtained and tell the 2021 intent after the
+  regulation of that year.
+- Market values the Fed's charts take from a private data source (DeFiLlama): use only the numbers the reports print,
+  drawn as written (approximations and lower bounds), and say so in the caption and the 史料说明.
+- A two-column Chinese PDF (the PBoC's Financial Stability Report 2026) is read one column at a time
+  (`columns` in `verify_web_quotes.py`); pdftotext otherwise reads across the gutter.
+- Spanish legal texts write numbers in words (veintisiete, noventa): the check maps the words it needs and asserts
+  them like digits.

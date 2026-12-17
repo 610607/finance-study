@@ -1,0 +1,277 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+svb_week,美国,2023,,6;2023,,,fsr2305_77,p. 34 (PDF p. 42),"The banking system came under severe stress late in the week of March 6, 2023","Box 3.1, 'The Bank Stresses since March 2023'"
+svb_silvergate,美国,2023,,11;2022,,,fsr2305_77,p. 34 (PDF p. 42),"Silvergate Bank, an institution supervised by the Federal Reserve with $11 billion in assets at the end of 2022, announced its intention to voluntarily wind down its operations","'On Wednesday, March 8, ...'"
+svb_wed8,美国,2023,,8,,,fsr2305_77,p. 34 (PDF p. 42),"On Wednesday, March 8",the same sentence
+svb_209,美国,2023,,209;2022;21,,,fsr2305_77,p. 34 (PDF p. 42),"SVB, an institution supervised by the Federal Reserve with $209 billion in assets at the end of 2022, announced it had sold $21 billion from its AFS securities portfolio","'On that Wednesday afternoon, ...'"
+svb_42,美国,2023,,42;9,,,fsr2305_77,p. 34 (PDF p. 42),"totaling $42 billion in a single business day on Thursday, March 9","'unprecedented deposit withdrawals from customers, ...'"
+svb_100,美国,2023,,10;100,,,fsr2305_77,p. 34 (PDF p. 42),"the bank informed regulators on the morning of Friday, March 10, that $100 billion in deposit withdrawals were scheduled or expected for that day",the next sentence
+svb_insolvent,美国,2023,,,,,fsr2305_77,p. 34 (PDF p. 42),"declared SVB insolvent, took possession of the bank, and appointed the FDIC as receiver",'the Department of Financial Protection and Innovation of the State of California ...'
+st_def,美国,2023,,,,,fsr2305_77,p. 55 (PDF p. 63),which are digital assets designed to maintain a stable value relative to a national currency or another reference asset,"'The total market capitalization of stablecoins, ...'"
+st_130_23,美国,2023,,21;2022;130,,,fsr2305_77,p. 55 (PDF p. 63),has fallen 21 percent since the beginning of 2022 to $130 billion,the same sentence
+usdc_31,美国,2023,,31;3.3,,,fsr2305_77,p. 55 (PDF p. 63),"Circle Internet Financial, which operates the $31 billion stablecoin USD Coin (USDC), disclosed that it had $3.3 billion in dollar reserves held at SVB","'On March 10, 2023, amid reports of large outflows of uninsured deposits at SVB, ...'"
+usdc_mar10,美国,2023,,10;2023,,,fsr2305_77,p. 55 (PDF p. 63),"On March 10, 2023, amid reports of large outflows of uninsured deposits at SVB",the same sentence
+usdc_87,美国,2023,,1;87,,,fsr2305_77,p. 55 (PDF p. 63),This disclosure triggered large redemptions of USDC and caused it to drop temporarily below its target $1 value to as low as 87 cents,the next sentence
+usdc_stab,美国,2023,,1,,,fsr2305_77,p. 55 (PDF p. 63),"Following news of the government interventions assuring depositors of the safety of uninsured deposits at SVB and Signature Bank, USDC's price stabilized near $1",the next sentence
+js_date,美国,2023,,12;2023,,,js230312_77,web page,"March 12, 2023",the date of the release
+js_who,美国,2023,,,,,js230312_77,web page,"The following statement was released by Secretary of the Treasury Janet L. Yellen, Federal Reserve Board Chair Jerome H. Powell, and FDIC Chairman Martin J. Gruenberg",the first line
+js_svb,美国,2023,,,,,js230312_77,web page,"Secretary Yellen approved actions enabling the FDIC to complete its resolution of Silicon Valley Bank, Santa Clara, California, in a manner that fully protects all depositors.","'After receiving a recommendation from the boards of the FDIC and the Federal Reserve, and consulting with the President, ...'"
+js_access,美国,2023,,13,,,js230312_77,web page,"Depositors will have access to all of their money starting Monday, March 13.",the next sentence
+js_taxpayer,美国,2023,,,,,js230312_77,web page,No losses associated with the resolution of Silicon Valley Bank will be borne by the taxpayer.,the next sentence
+js_signature,美国,2023,,,,,js230312_77,web page,"We are also announcing a similar systemic risk exception for Signature Bank, New York, New York, which was closed today by its state chartering authority.",the next paragraph
+js_share,美国,2023,,,,,js230312_77,web page,Shareholders and certain unsecured debtholders will not be protected.,the next paragraph
+js_special,美国,2023,,,,,js230312_77,web page,"Any losses to the Deposit Insurance Fund to support uninsured depositors will be recovered by a special assessment on banks, as required by law.",the same paragraph
+js_funding,美国,2023,,,,,js230312_77,web page,the Federal Reserve Board on Sunday announced it will make available additional funding to eligible depository institutions,"'Finally, ...'"
+st_2111,美国,2021,,130;2021,,,fsr2111_77,p. 48 (PDF p. 54),stood at around $130 billion as of October 2021,'The value of stablecoins outstanding has grown about fivefold over the past 12 months and ...'
+st_2111five,美国,2021,,12,,,fsr2111_77,p. 48 (PDF p. 54),has grown about fivefold over the past 12 months,the same sentence
+st_2205,美国,2022,,180;2022,,,fsr2205_77,p. 42 (PDF p. 54),grew rapidly over the past year to more than $180 billion in March 2022,'The aggregate value of stablecoins ... '
+st_2205top3,美国,2022,,80,,,fsr2205_77,p. 42 (PDF p. 54),"the three largest stablecoin issuers—Tether, USD Coin, and Binance USD—constituting more than 80 percent of the total market value",the next sentence
+st_2205mmf,美国,2022,,,,,fsr2205_77,p. 42 (PDF p. 54),"Stablecoins typically aim to be convertible, at par, to dollars, but they are backed by assets that may lose value or become illiquid during stress; hence, they face redemption risks similar to those of prime and tax-exempt MMFs.",the next paragraph
+st_2211,美国,2022,,7;143,,,fsr2211_77,p. 44 (PDF p. 54),has fallen 7 percent to $143 billion since the previous Financial Stability Report,'The market capitalization of stablecoins ...'
+terra_18,美国,2022,,18;2022,,,fsr2211_77,p. 45 (PDF p. 55),TerraUSD was a stablecoin with market capitalization of about $18 billion before its collapse in May 2022,box 'Digital Assets and Financial Stability'
+terra_lacked,美国,2022,,,,,fsr2211_77,p. 45 (PDF p. 55),TerraUSD largely lacked assets to back its value,the next sentence
+terra_run,美国,2022,,,,,fsr2211_77,p. 45 (PDF p. 55),concerns about the stability of TerraUSD precipitated a run and a complete collapse within days,the next sentence
+st_2310,美国,2023,,21;2022;130,,,fsr2310_77,p. 41 (PDF p. 49),fell 21 percent since the beginning of 2022 to $130 billion,"'The total market capitalization of stablecoins, ...'"
+st_2404,美国,2024,,150,,,fsr2404_77,p. 41 (PDF p. 49),The total market capitalization of stablecoins grew to around $150 billion,'Stablecoins remained vulnerable to runs'
+st_2411,美国,2024,,170;2022,,,fsr2411_77,p. 41 (PDF p. 49),"The total market capitalization of stablecoins was more than $170 billion by the beginning of November, just a notch below the record high observed in April 2022 before Terra's collapse",'Stablecoins grew substantially and remained vulnerable to runs'
+st_2504,美国,2025,,235;2022,,,fsr2504_77,p. 42 (PDF p. 50),"By early April, the total market capitalization of stablecoins reached approximately $235 billion, above the previous high observed in April 2022 before Terra's collapse",'Stablecoins continued to grow and remained vulnerable to runs'
+st_2511,美国,2025,,,,,fsr2511_77,p. 43 (PDF p. 51),"In mid-October, the total market capitalization of stablecoins reached an all-time high around",the sentence goes on over the page: '$300 billion (figure 4.5)'
+st_2511b,美国,2025,,300;4.5,,,fsr2511_77,p. 44 (PDF p. 52),$300 billion (figure 4.5),the end of st_2511's sentence
+st_2511g,美国,2025,,70;12,,,fsr2511_77,p. 43 (PDF p. 51),have grown more than 70 percent in the past 12 months,the sentence before st_2511
+st_2511genius,美国,2025,,18;2025,,,fsr2511_77,p. 44 (PDF p. 52),"On July 18, 2025, the Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act) was signed into law.",after st_2511b
+st_2511rules,美国,2025,,,,,fsr2511_77,p. 44 (PDF p. 52),"requirements that federal regulators issue rules regarding reserve requirements and redemptions, which will help mitigate run risks and likely encourage further growth of this asset class",'Among its provisions are ...'
+st_2511backing,美国,2025,,,,,fsr2511_77,p. 43 (PDF p. 51),some stablecoin reserve assets also include loans and other digital assets,"footnote 13: 'Stablecoins are typically backed by a pool of “reserve” assets that include Treasury bills and other short-term instruments, but ...'"
+st_2605,美国,2026,,320,,,fsr2605_77,p. 38 (PDF p. 46),"the level is currently $320 billion, concentrated among the","'... and the level is currently $320 billion, concentrated among the two largest issuers'"
+st_2605crypto,美国,2026,,,,,fsr2605_77,p. 38 (PDF p. 46),a pattern consistent with the fact that stablecoins are mostly used to facilitate crypto-trading activities,the same sentence
+st_2611,美国,2026,,310,,,fsr2611_77,p. 43 (PDF p. 51),remained relatively flat at around $310 billion over the past year amid lower crypto-asset prices,'Stablecoin assets plateaued'
+st_2611two,美国,2026,,,,,fsr2611_77,p. 43 (PDF p. 51),The market continues to be concentrated among the two largest issuers,the next sentence
+st_2611_99,美国,2026,,99,,,fsr2611_77,p. 39 (PDF p. 47),Approximately 99 percent of the market capitalization of stablecoins is denominated in U.S. dollars.,footnote 11
+st_2611eff,美国,2026,,18;2027,,,fsr2611_77,p. 43 (PDF p. 51),"will become effective on January 18, 2027","'The GENIUS Act (...), which ...'"
+st_2611occ,美国,2026,,,,,fsr2611_77,p. 43 (PDF p. 51),"The Office of the Comptroller of the Currency has finalized its rules to implement the act, and other federal agencies have proposed rules to implement the legislation.",the same paragraph
+st_2611src,美国,2026,,,,,fsr2611_77,p. 43 (PDF p. 51),"Source: Llama Corp, DeFiLlama.",the source line of figure 4.5
+b18_roles,国际,2018,,,,,aer18_77,web page,Money has three fundamental and complementary roles.,'Putting the rise of cryptocurrencies into perspective'
+b18_unit,国际,2018,,,,,aer18_77,web page,a unit of account - a yardstick that eases comparison of prices across the things we buy,the first role
+b18_medium,国际,2018,,,,,aer18_77,web page,"a medium of exchange: a seller accepts it as a means of payment, in the expectation that somebody else will do the same",the second role
+b18_store,国际,2018,,,,,aer18_77,web page,"a store of value, enabling users to transfer purchasing power over time",the third role
+b18_trust,国际,2018,,,,,aer18_77,web page,the essence of good money has always been trust in the stability of its value,the introduction
+b18_nakamoto,国际,2018,,,,,aer18_77,web page,a white paper by an anonymous programmer (or group of programmers) under the pseudonym Satoshi Nakamoto,'The concept of permissionless cryptocurrencies was laid out for the case of Bitcoin in ...'
+b18_21m,国际,2018,,21,,,aer18_77,web page,"in the case of Bitcoin, it states that no more than 21 million bitcoins can exist","'The protocol determines the supply of the asset in order to counter debasement - for example, ...'"
+b18_swiss,国际,2018,,,,,aer18_77,web page,the total electricity use of bitcoin mining equalled that of mid-sized economies such as Switzerland,"'At the time of writing, ...'"
+b18_disaster,国际,2018,,,,,aer18_77,web page,the quest for decentralised trust has quickly become an environmental disaster,"'Put in the simplest terms, ...'"
+b18_170,国际,2018,,50;170,,,aer18_77,web page,the Bitcoin blockchain was growing at around 50 GB per year and stood at roughly 170 GB,"'For example, at the time of writing, ...'"
+b18_fees,国际,2018,,,,,aer18_77,web page,"With capacity capped, fees soar whenever transaction demand reaches the capacity limit",the congestion of the ledger
+b18_queue,国际,2018,,,,,aer18_77,web page,transactions have at times remained in a queue for several hours,the same paragraph
+b18_more,国际,2018,,,,,aer18_77,web page,"Thus, the more people use a cryptocurrency, the more cumbersome payments become.",the same paragraph
+b18_elastic,国际,2018,,,,,aer18_77,web page,This prevents it from being supplied elastically.,'... the supply of a cryptocurrency is determined by a protocol.'
+b18_volatile,国际,2018,,,,,aer18_77,web page,This means that cryptocurrencies' valuations are extremely volatile,the same paragraph
+b18_dai,国际,2018,,0.72;2017,,,aer18_77,web page,it reached a low of $0.72 just a few weeks after its launch in late 2017,"Dai: 'While engineered to be fixed to the US dollar at a rate of one to one, ...'"
+b18_daiusd,国际,2018,,,,,aer18_77,web page,While engineered to be fixed to the US dollar at a rate of one to one,the same sentence
+b18_fragile,国际,2018,,,,,aer18_77,web page,Trust can evaporate at any time because of the fragility of the decentralised consensus through which transactions are recorded.,the introduction
+b18_substitute,国际,2018,,,,,aer18_77,web page,"Overall, the decentralised technology of cryptocurrencies, however sophisticated, is a poor substitute for the solid institutional backing of money.",the introduction
+b18_promise,国际,2018,,,,,aer18_77,web page,"That said, the underlying technology could have promise in other applications, such as the simplification of administrative processes in the settlement of financial transactions.",the next paragraph
+b18_tested,国际,2018,,,,,aer18_77,web page,"Still, this remains to be tested.",the next sentence
+b18_nak2009,国际,2018,,2009;8,,,aer18_77,web page,"Nakamoto (2009), p 8","footnote 21; the list of references gives 'Nakamoto, S (2009): ""Bitcoin: a peer-to-peer electronic cash system"", white paper'"
+nak_abs,比特币,2008,the paper prints no date; the BIS cites it as Nakamoto (2008) in its Annual Economic Report 2025 (row b25_nak2008) and as Nakamoto (2009) in its report of 2018 (row b18_nak2009),,,,nak_77,p. 1 (PDF p. 1),A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution.,abstract
+nak_ttp,比特币,2008,,,,,nak_77,p. 1 (PDF p. 1),the main benefits are lost if a trusted third party is still required to prevent double-spending,abstract
+nak_need,比特币,2008,,,,,nak_77,p. 1 (PDF p. 1),What is needed is an electronic payment system based on cryptographic proof instead of trust,1. Introduction
+nak_secure,比特币,2008,,,,,nak_77,p. 1 (PDF p. 1),The system is secure as long as honest nodes collectively control more CPU power than any cooperating group of attacker nodes.,1. Introduction
+nak_noauth,比特币,2008,,,,,nak_77,p. 4 (PDF p. 4),since there is no central authority to issue them,6. Incentive
+nak_gold,比特币,2008,,,,,nak_77,p. 4 (PDF p. 4),The steady addition of a constant of amount of new coins is analogous to gold miners expending resources to add gold to circulation.,6. Incentive ('a constant of amount' as printed)
+nak_cpu,比特币,2008,,,,,nak_77,p. 4 (PDF p. 4),"In our case, it is CPU time and electricity that is expended.",the next sentence
+nak_inflation,比特币,2008,,,,,nak_77,p. 4 (PDF p. 4),"Once a predetermined number of coins have entered circulation, the incentive can transition entirely to transaction fees and be completely inflation free.",6. Incentive
+nak_privacy,比特币,2008,,,,,nak_77,p. 6 (PDF p. 6),"The public can see that someone is sending an amount to someone else, but without information linking the transaction to anyone.",10. Privacy
+b22_flaws,国际,2022,,,,,aer22_77,web page,"Structural flaws make the crypto universe unsuitable as the basis for a monetary system: it lacks a stable nominal anchor, while limits to its scalability result in fragmentation.",the key takeaways
+b22_2009,国际,2022,,2009,,,aer22_77,web page,Since the advent of Bitcoin in 2009,the crypto section
+b22_piggy,国际,2022,,,,,aer22_77,web page,the pervasive need in the crypto sector to piggyback on the credibility provided by the unit of account issued by the central bank,"'The prevalence of stablecoins, ... indicates ...'"
+b22_peg,国际,2022,,,,,aer22_77,web page,Stablecoins resemble the way that a currency peg is a nominal anchor for the value of a national currency against that of an international currency,the same paragraph
+b22_without,国际,2022,,,,,aer22_77,web page,"but without the institutional arrangements, instruments, commitments and credibility of the central bank operating the peg",the same sentence
+b22_primary,国际,2022,,,,,aer22_77,web page,Providing the unit of account for the economy is the primary role of the central bank.,the same paragraph
+b22_lessstable,国际,2022,,,,,aer22_77,web page,That stablecoins are often less stable than their issuers claim,the same paragraph
+b22_types,国际,2022,,,,,aer22_77,web page,The two main types of stablecoin are asset-backed and algorithmic.,'Stablecoins in search of a nominal anchor'
+b22_assetbacked,国际,2022,,,,,aer22_77,web page,"Asset-backed stablecoins, such as Tether, USD Coin and Binance USD, are typically managed by a centralised intermediary who invests the underlying collateral and coordinates the coins' redemption and creation.",the same paragraph
+b22_assets,国际,2022,,,,,aer22_77,web page,"Assets can be held in government bonds, short-term corporate debt or bank deposits, or in other cryptocurrencies.",the same paragraph
+b22_algo,国际,2022,,,,,aer22_77,web page,"algorithmic stablecoins, such as TerraUSD before its implosion, rely on complex algorithms that automatically rebalance supply to maintain their value relative to the target currency or asset",the same paragraph
+b22_cents,国际,2022,,2022;1,,,aer22_77,web page,"In May 2022, TerraUSD entered a death spiral, as its value dropped from $1 to just a few cents over the course of a few days","'Despite their name, stablecoins - in particular, algorithmic ones - are less stable than their issuers claim.'"
+b22_187,国际,2022,,18.7,,,aer22_77,web page,"it was the third largest stablecoin, with a peak market capitalisation of $18.7 billion","Box A, 'The collapse of the TerraUSD stablecoin'"
+b22_luna,国际,2022,,,,,aer22_77,web page,"it maintained value by adjusting supply in an automated arbitrage trading strategy with another cryptocurrency, Luna, on the Terra blockchain",Box A
+b22_intrinsic,国际,2022,,,,,aer22_77,web page,"As Luna had no intrinsic value, its valuation stemmed primarily from the influx of speculative users into the Terra ecosystem.",Box A
+b22_anchor,国际,2022,,20,,,aer22_77,web page,"To attract new users, the associated lending protocol Anchor offered a deposit rate of around 20% on UST","Box A: 'To attract new users, ...'"
+b22_tether,国际,2022,,0.95,,,aer22_77,web page,"The UST/Luna implosion spilled over to the largest stablecoin, Tether, which dropped to a value of $0.95 before recovering.",Box A
+b22_outflow,国际,2022,,10,,,aer22_77,web page,It saw outflows of over $10 billion in the subsequent weeks,the next sentence
+b22_reserves,国际,2022,,,,,aer22_77,web page,The de-pegging has been linked to Tether's unwillingness to provide details about its reserve portfolio,the next sentence
+b22_usdc,国际,2022,,,,,aer22_77,web page,"the inflows experienced by the regulated stablecoin USDC (with better documented reserves), with funds probably coming from Tether",'This argument is supported by ...'
+b25_tests,国际,2025,,,,,aer25_77,web page,"Stablecoins offer some promise on tokenisation but fall short of requirements to be the mainstay of the monetary system when set against the three key tests of singleness, elasticity and integrity.",the key takeaways
+b25_single,国际,2025,,,,,aer25_77,web page,where money can be issued by different banks and accepted by all without hesitation,"'Common knowledge of the value of money has a shorthand - the ""singleness of money"" - ...'"
+b25_par,国际,2025,,,,,aer25_77,web page,It does this because it is settled at par against a common safe asset (central bank reserves) provided by the central bank,the next sentence
+b25_elastic,国际,2025,,,,,aer25_77,web page,"One is elasticity, referring to money being provided flexibly to meet the need for large-value payments in the economy",the next paragraph
+b25_integrity,国际,2025,,,,,aer25_77,web page,The other is the system's integrity against financial crime and other illicit activity.,the same paragraph
+b25_attrs,国际,2025,,,,,aer25_77,web page,they exhibit some attributes of money,"'As a transaction medium in the crypto ecosystem, and due in part to their backing mechanism, ...'"
+b25_ramps,国际,2025,,,,,aer25_77,web page,as a cross-border payment instrument for residents in emerging market economies lacking access to the dollar,the next sentence
+b25_tagged,国际,2025,,19,,,aer25_77,web page,"Stablecoin holdings are tagged with the name of the issuer, much like private banknotes circulating in the 19th century Free Banking era in the United States.",'Stablecoins also fare poorly on singleness and elasticity.'
+b25_rates,国际,2025,,,,,aer25_77,web page,"stablecoins often trade at varying exchange rates, undermining singleness",the next sentence
+b25_cia,国际,2025,,,,,aer25_77,web page,"any additional issuance requires full upfront payment by holders, which undermines elasticity by imposing a cash-in-advance constraint",the same paragraph
+b25_red,国际,2025,,,,,aer25_77,web page,"red dollars might trade at a discount or premium to blue or white dollars, depending on the relative creditworthiness of their issuers",'Stablecoins and the singleness of money'
+b25_nosettle,国际,2025,,,,,aer25_77,web page,"Moreover, in the background, there is no settlement on the central bank balance sheet.","the same paragraph, before 'Therefore, singleness cannot be guaranteed: ...'"
+b25_illicit,国际,2025,,,,,aer25_77,web page,stablecoins have been the go-to choice for illicit use to bypass integrity safeguards,the integrity test
+b25_subsidiary,国际,2025,,,,,aer25_77,web page,their poor performance on the three tests suggests they may at best serve a subsidiary role,"'While stablecoins' future role remains uncertain, ...'"
+b25_uncertain,国际,2025,,,,,aer25_77,web page,While stablecoins' future role remains uncertain,the same sentence
+b25_99,国际,2025,,99,,,aer25_77,web page,"Over 99% of stablecoins are US dollar-denominated, with a growing cross-border presence","'First, jurisdictions may face challenges to their monetary sovereignty.'"
+b25_stealth,国际,2025,,,,,aer25_77,web page,"Stablecoins could thus enable stealth dollarisation, with users relying on the dollar for transactions and financial contracts.",the same paragraph
+b25_understand,国际,2025,,,,,aer25_77,web page,"Of course, in economies that suffer from unstable monetary conditions, this is understandable from a user perspective.",the next sentence
+b25_regulation,国际,2025,,,,,aer25_77,web page,"adequate regulation can only go so far in addressing some important structural flaws that are likely to persist, such as the limitations placed by cash-in-advance constraints","'However, ...'"
+b25_firstbtc,国际,2025,,2009,,,aer25_77,web page,marked by the mining of the first bitcoin in 2009,"'The advent of cryptoassets, ...'"
+b25_almost20,国际,2025,,20,,,aer25_77,web page,"However, almost 20 years later, it is clear that it is not a currency in any meaningful sense.",'Bitcoin was conceived as a peer-to-peer payment system operating independently of central banks and trusted intermediaries.'
+b25_notcurrency,国际,2025,,,,,aer25_77,web page,it is clear that it is not a currency in any meaningful sense,the same paragraph
+b25_notused,国际,2025,,,,,aer25_77,web page,Unbacked cryptoassets are not widely used for payments nor do they serve as a unit of account.,the next sentence
+b25_spec,国际,2025,,,,,aer25_77,web page,"They are better understood as speculative assets, characterised by large price swings that attract investors in search of yield",the next sentence
+b25_nak2008,国际,2025,,2008,,,aer25_77,web page,"For the seminal work on decentralised trust, see Nakamoto (2008).",footnote 12
+bb_date,国际,2023,,20;2023,,,bb69_77,unnumbered (PDF p. 1),20 February 2023,the cover
+bb_250,国际,2023,,2015;2021;250;69000,,,bb69_77,p. 2 (PDF p. 4),"Between August 2015 and its peak in November 2021, the price of bitcoin rose from $250 to $69,000.",1. Crypto trading during the market turmoil
+bb_75,国际,2023,,2022;75,,,bb69_77,p. 2 (PDF p. 4),"Over the course of 2022, however, the price of many crypto coins, including bitcoin and ether, fell by around 75%",the same section
+bb_ftx,国际,2023,,2022,,,bb69_77,p. 2 (PDF p. 4),in November 2022 the crypto platform FTX collapsed following a run sparked by concerns about its liquidity and solvency,"'Second, ...'"
+bb_retail,国际,2023,,,,,bb69_77,p. 1 (PDF p. 3),with large and sophisticated investors selling and smaller retail investors buying,"key takeaways: 'in the wake of the Terra/Luna collapse and the FTX bankruptcy, crypto trading activity increased markedly, ...'"
+bb_assume,国际,2023,,100,,,bb69_77,p. 4 (PDF p. 6),we assume that each new user bought $100 of bitcoin in the month of the first app download and in each subsequent month,the simulation
+bb_majority,国际,2023,,,,,bb69_77,p. 4 (PDF p. 6),"In nearly all economies in our sample, a majority of investors probably lost money on their bitcoin investment",the next paragraph
+bb_431,国际,2023,,431;2022;900,,,bb69_77,p. 4 (PDF p. 6),"The median investor would have lost $431 by December 2022, corresponding to almost half of their total $900 in funds invested since downloading the app.",the next sentence
+bb_excerpts,国际,2023,,,,,bb69_77,unnumbered (PDF p. 2),Brief excerpts may be reproduced or translated provided the source is stated.,the colophon: '© Bank for International Settlements 2023. All rights reserved.'
+bp_93,国际,2025,,93;91;85,,,bp159_77,p. 1 (PDF p. 3),"Of the 93 central banks surveyed, 91% (85) were exploring either a retail CBDC, a wholesale CBDC or both.",the executive summary
+bp_94,国际,2025,,2023;94,,,bp159_77,p. 3 (PDF p. 5),this is slightly lower than in 2023 (94%),"'At the end of 2024, 85 of respondent central banks were engaged in some form of CBDC work. ... While ...'"
+bp_three,国际,2025,,,,,bp159_77,p. 4 (PDF p. 6),"currently three central banks have launched a live retail CBDC (in The Bahamas, Jamaica and Nigeria)","'Overall, ...'"
+bp_nonew,国际,2025,,2024,,,bp159_77,p. 4 (PDF p. 6),Although no new retail CBDCs were launched in 2024,the next sentence
+g_pay,美国,2025,,,,,genius_77,139 Stat. 421 (PDF p. 3),"that is, or is designed to be, used as a means of payment or settlement","sec. 2(22), 'payment stablecoin' (A)(i)"
+g_redeem,美国,2025,,,,,genius_77,139 Stat. 421 (PDF p. 3),"is obligated to convert, redeem, or repurchase for a fixed amount of monetary value",(A)(ii)(I)
+g_stable,美国,2025,,,,,genius_77,139 Stat. 421 (PDF p. 3),a stable value relative to the value of a fixed amount of monetary value,(A)(ii)(II)
+g_reserves,美国,2025,,1;1,,,genius_77,139 Stat. 425 (PDF p. 7),maintain identifiable reserves backing the outstanding payment stablecoins of the permitted payment stablecoin issuer on an at least 1 to 1 basis,sec. 4(a)(1)(A)
+g_coins,美国,2025,,,,,genius_77,139 Stat. 425 (PDF p. 7),United States coins and currency (including Federal Reserve notes) or money standing to the credit of an account with a Federal Reserve Bank,(i)
+g_demand,美国,2025,,,,,genius_77,139 Stat. 425 (PDF p. 7),funds held as demand deposits (or other deposits that may be withdrawn upon request at any time) or insured shares at an insured depository institution,(ii)
+g_93,美国,2025,,93,,,genius_77,139 Stat. 425 (PDF p. 7),with a remaining maturity of 93 days or less,"(iii) Treasury bills, notes, or bonds (I)"
+g_repo,美国,2025,,,,,genius_77,139 Stat. 425 (PDF p. 7),money received under repurchase agreements,(iv)
+g_monthly,美国,2025,,,,,genius_77,139 Stat. 426 (PDF p. 8),publish the monthly composition of the issuer's reserves on the website of the issuer,sec. 4(a)(1)(C)
+g_interest,美国,2025,,,,,genius_77,139 Stat. 432 (PDF p. 14),"shall pay the holder of any payment stablecoin any form of interest or yield (whether in cash, tokens, or other consideration) solely in connection with the holding, use, or retention of such payment stablecoin","sec. 4(a)(11), 'Prohibition on interest.—No permitted payment stablecoin issuer or foreign payment stablecoin issuer ...'"
+g_nofaith,美国,2025,,,,,genius_77,139 Stat. 437 (PDF p. 19),"Payment stablecoins shall not be backed by the full faith and credit of the United States, guaranteed by the United States Government, subject to deposit insurance by the Federal Deposit Insurance Corporation, or subject to share insurance by the National Credit Union Administration.",sec. 4(e)(1)
+g_priority,美国,2025,,,,,genius_77,139 Stat. 457 (PDF p. 39),the claim of a person holding payment stablecoins issued by the permitted payment stablecoin issuer shall have priority,"sec. 11(a)(1), insolvency"
+g_18m,美国,2025,,18,,,genius_77,139 Stat. 466 (PDF p. 48),the date that is 18 months after the date of enactment of this Act,"sec. 20, effective date: 'the earlier of (1) ...'"
+g_120,美国,2025,,120,,,genius_77,139 Stat. 466 (PDF p. 48),the date that is 120 days after the date on which the primary Federal payment stablecoin regulators issue any final regulations implementing this Act,(2)
+g_earlier,美国,2025,,,,,genius_77,139 Stat. 466 (PDF p. 48),"This Act, and the amendments made by this Act, shall take effect on the earlier of","sec. 20, effective date"
+g_approved,美国,2025,,18;2025,,,genius_77,139 Stat. 466 (PDF p. 48),"Approved July 18, 2025.",the end of the act
+eo_date,美国,2025,,14178;23;2025,,,eo14178_77,p. 8647 (PDF p. 1),"Executive Order 14178 of January 23, 2025",the heading
+eo_dollar,美国,2025,,,,,eo14178_77,p. 8647 (PDF p. 1),"promoting and protecting the sovereignty of the United States dollar, including through actions to promote the development and growth of lawful and legitimate dollar-backed stablecoins worldwide","sec. 1, policy (ii)"
+eo_cbdc,美国,2025,,,,,eo14178_77,p. 8647 (PDF p. 1),"taking measures to protect Americans from the risks of Central Bank Digital Currencies (CBDCs), which threaten the stability of the financial system, individual privacy, and the sovereignty of the United States","sec. 1, policy (v)"
+eo_ban,美国,2025,,,,,eo14178_77,p. 8647 (PDF p. 1),"including by prohibiting the establishment, issuance, circulation, and use of a CBDC within the jurisdiction of the United States",the same clause
+eo_def,美国,2025,,,,,eo14178_77,p. 8648 (PDF p. 2),"means a form of digital money or monetary value, denominated in the national unit of account, that is a direct liability of the central bank","sec. 2(c), 'Central Bank Digital Currency'"
+eo_revoke,美国,2025,,14067;9;2022,,,eo14178_77,p. 8648 (PDF p. 2),"Executive Order 14067 of March 9, 2022 (Ensuring Responsible Development of Digital Assets) is hereby revoked.",sec. 3(a)
+eo_agencies,美国,2025,,,,,eo14178_77,p. 8649 (PDF p. 3),"Except to the extent required by law, agencies are hereby prohibited from undertaking any action to establish, issue, or promote CBDCs within the jurisdiction of the United States or abroad","sec. 5(a): 'Except to the extent required by law, ...'"
+eo_fr,美国,2025,,90;20;31;2025,,,eo14178_77,p. 8648 (PDF p. 2),"Federal Register / Vol. 90, No. 20 / Friday, January 31, 2025",the running head
+sb197_date,美国,2025,,18;2025,,,sb0197_77,web page,"July 18, 2025",the date of the release
+sb197_rev,美国,2025,,,,,sb0197_77,web page,Stablecoins represent a revolution in digital finance,'... said Treasury Secretary Scott Bessent.'
+sb197_buttress,美国,2025,,,,,sb0197_77,web page,"This groundbreaking technology will buttress the dollar's status as the global reserve currency, expand access to the dollar economy for billions across the globe, and lead to a surge in demand for US Treasuries, which back stablecoins.",the statement
+sb197_trillion,美国,2025,,,,,sb0197_77,web page,regulatory clarity it needs to grow into a multitrillion-dollar industry,'The GENIUS Act provides the fast-growing stablecoin market with the ...'
+sb314_date,美国,2025,,12;2025,,,sb0314_77,web page,"November 12, 2025",the date of the remarks
+sb314_monitor,美国,2025,,,,,sb0314_77,web page,"we are closely monitoring growth in money market funds and the stablecoin market, which are both large investors in Treasury bills","'For example, ...'"
+sb314_mmf,美国,2025,,7.5;1,,,sb0314_77,web page,"Money market funds are now valued at about $7.5 trillion, having grown by nearly $1 trillion in the last year alone.",the next sentence
+sb314_300,美国,2025,,300,,,sb0314_77,web page,"The stablecoin market, meanwhile, is valued around $300 billion and could grow tenfold by the end of the decade thanks to the innovation made possible by the GENIUS Act.",the next sentence
+sb314_bills,美国,2025,,,,,sb0314_77,web page,"As money market funds and stablecoins grow, so too will the demand for Treasury bills.",the next sentence
+bes_bio,美国,2025,,79,,,bessentbio_77,web page,Scott K. H. Bessent is the 79th Secretary of the Treasury of the United States.,the first sentence of the page (no date of birth on it)
+lane_title,欧元区,2025,,,,,lane_77,web page,"Keynote speech by Philip R. Lane, Member of the Executive Board of the ECB",the heading
+lane_date,欧元区,2025,,20;2025,,,lane_77,web page,"Cork, 20 March 2025",the place and date
+lane_three,欧元区,2025,,,,,lane_77,web page,"(i) it serves as a unit of account, (ii) it provides a medium of exchange, and (iii) it is a store of value",'Let me begin by recalling the three main characteristics of money: ...'
+lane_coord,欧元区,2025,,,,,lane_77,web page,The unit of account property solves a basic coordination problem in any economy,the next paragraph
+lane_bread,欧元区,2025,,2,,,lane_77,web page,"a loaf of bread is priced at, say, €2",the same sentence
+lane_apples,欧元区,2025,,10,,,lane_77,web page,a loaf of bread is priced at 10 apples,the same sentence
+lane_cash,欧元区,2025,,,,,lane_77,web page,the direct access of the general public to outside money in the form of banknotes has underpinned the stability of the unit of account,"'Furthermore, ...'"
+lane_inside,欧元区,2025,,,,,lane_77,web page,the traditional ability of customers to convert bank deposits into banknotes has played a foundational role in ensuring that the value of inside money is anchored by the value of outside money,the same paragraph
+lane_bitcoin,欧元区,2025,,,,,lane_77,web page,crypto-assets such as bitcoin are not well suited to performing the medium of exchange function due to high price volatility and an incapacity to process high volumes of transactions at speed,"'By contrast, ...'"
+lane_relevance,欧元区,2025,,,,,lane_77,web page,Of particular relevance as a medium of exchange are stablecoins.,the same paragraph
+lane_narrow,欧元区,2025,,,,,lane_77,web page,a stablecoin provider would resemble a so-called narrow bank that only holds high quality liquid assets and promises to maintain a stable value of its liabilities,"'In a sense, ...'"
+lane_tail,欧元区,2025,,,,,lane_77,web page,"While the likelihood of this scenario is hard to quantify, a full risk assessment warrants inspection of even tail-type scenarios.",the scenario of digital dollarisation
+lane_dollarisation,欧元区,2025,,,,,lane_77,web page,A growing prevalence of digital dollarisation would undermine monetary sovereignty by compromising the ability to control the unit of account within its jurisdiction.,the next sentence
+lane_limit,欧元区,2025,,,,,lane_77,web page,"The digital euro is also an effective tool to limit the dominance of foreign digital currencies, including the monetary sovereignty risks created by widely-adopted foreign-currency stablecoins.",the benefits of the digital euro
+ecb_repro,欧元区,2025,,,,,lane_77,web page,Reproduction is permitted provided that the source is acknowledged.,the foot of the page (the same line on the ECB's other pages)
+lanecv_born,欧元区,1969,,27;1969,,,lanecv_77,web page,27 August 1969,date of birth
+lanecv_tcd,欧元区,1969,,,,,lanecv_77,web page,"Whately Professor of Political Economy, Trinity College Dublin",career
+dep_period,欧元区,2026,,1;2025;31;2026,,,depro_77,web page,This report covers work carried out within the digital euro project from 1 November 2025 to 31 October 2026.,1 Introduction
+dep_trilogue,欧元区,2026,,,,,depro_77,web page,"The Council of the European Union and the European Parliament adopted their respective positions, leading to the start of trilogue negotiations in July.",1 Introduction
+dep_cards,欧元区,2026,,45;44,,,depro_77,web page,"for the first time, cards were used more often than cash for payments at the point of sale (POS), accounting for 45% of POS transactions compared with 44% where cash was used","'According to the latest study on the payment attitudes of consumers in the euro area (SPACE), ...'"
+dep_only,欧元区,2026,,,,,depro_77,web page,The ECB's Governing Council will only consider a decision on digital euro issuance once the corresponding Regulation has been adopted by European co-legislators.,the end of the introduction
+dep_h2,欧元区,2026,,2027,,,depro_77,web page,Scheduled to launch in the second half of 2027,2 Preparing for the digital euro pilot
+dep_12m,欧元区,2026,,12,,,depro_77,web page,Running over a period of 12 months,the same paragraph
+dep_36,欧元区,2026,,50;36,,,depro_77,web page,the Eurosystem received more than 50 applications and selected 36 PSPs from across the euro area,"'Following the ECB's call for expression of interest launched in March 2026, ...'"
+faq_interest,欧元区,2026,,,,,defaq_77,web page,"As with the cash in your wallet, no interest would be paid on digital euro holdings in your digital euro account.",the FAQ
+faq_cash,欧元区,2026,,,,,defaq_77,web page,"The digital euro would be a digital form of cash, giving consumers access to central bank money in digital form, complementing banknotes and coins.",the FAQ
+faq_liab,欧元区,2026,,,,,defaq_77,web page,As direct liabilities of the Eurosystem,"'..., it is important that the digital euro in people's accounts are safe to maintain trust, both in the euro and in the Eurosystem'"
+faq_eurosystem,欧元区,2026,,,,,defaq_77,web page,"issued and guaranteed by the Eurosystem, which comprises the European Central Bank and the national central banks of the euro area","Q27: 'The digital euro would be central bank money, ...'"
+faq_link,欧元区,2026,,,,,defaq_77,web page,Linking their digital euro account to a bank account would allow users to make or receive payments above the holding limit and cover any shortfall or excess instantly,"the FAQ, the next sentence"
+faq_limited,欧元区,2026,,,,,defaq_77,web page,Users would only be able to hold a limited amount of digital euro in their account.,the FAQ: 'The ECB has made the following design choices to minimise any potential risks ...'
+faq_daytoday,欧元区,2026,,,,,defaq_77,web page,This analysis confirmed that using the digital euro for day-to-day payments would not harm financial stability.,"'The ECB conducted a technical analysis to estimate the potential effects of various hypothetical holding limits, ...'"
+faq_3000,欧元区,2026,,3000,,,defaq_77,web page,"based on the different hypothetical holding limits of up to €3,000 per person that the co-legislators asked to be tested",the next sentence
+ann_request,欧元区,2025,,3000,,,deannex_77,p. 1 (PDF p. 1),"of hypothetical holding limits – up to €3,000 per individual – and aimed to quantify",the first paragraph: the co-legislators' request
+ann_unlikely,欧元区,2025,,,,,deannex_77,p. 5 (PDF p. 5),"The flight-to-safety scenario represents a hypothetical and highly unlikely scenario in which, in crisis times, every individual in the euro area would hold the maximum amount of digital euro possible.",section 2
+ann_never,欧元区,2025,,25,,,deannex_77,p. 5 (PDF p. 5),Such a scenario has never occurred in the 25 years of the euro,the same paragraph
+ann_fts,欧元区,2025,,156;500;0.5;1.8;699;3000;2.2;8.2,,,deannex_77,p. 6 (PDF p. 6),"the estimated aggregate deposit outflow increases from €156 billion with a €500 holding limit (0.5% of total banking sector assets or 1.8% of total retail sight deposits) to €699 billion with a €3,000 holding limit (2.2% of total banking sector assets or 8.2% of total retail sight deposits)","'Under the flight-to-safety scenario, ...'"
+ann_cyprus,欧元区,2025,,20.9;2013;25.9;2015,,,deannex_77,p. 6 (PDF p. 6),"an outflow of 20.9% of retail deposits during the banking crisis in Cyprus in 2013, an outflow of 25.9% of retail deposits during the Greek debt crisis in 2015",footnote 8: 'These aggregate deposit outflows can be compared with ...'
+wp_date,中国,2021,,2021;7,,,ecnywp_77,unnumbered (PDF p. 1),2021年7月,the cover
+wp_2014,中国,2021,,2014,,,ecnywp_77,p. 1 (PDF p. 2),2014年，成立法定数字货币研究小组,前言
+wp_2016,中国,2021,,2016,,,ecnywp_77,p. 1 (PDF p. 2),2016年，成立数字货币研究所,前言
+wp_2017,中国,2021,,2017,,,ecnywp_77,p. 1 (PDF p. 2),2017年末，经国务院批准，人民银行开始组织商业机构,前言
+wp_def,中国,2021,,,,,ecnywp_77,p. 4 (PDF p. 5),具备货币的价值尺度、交易媒介、价值贮藏等基本功能,二（一）：'第一，数字人民币是央行发行的法定货币。一是数字人民币 ...'
+wp_liab,中国,2021,,,,,ecnywp_77,p. 4 (PDF p. 5),三是数字人民币是央行对公众的负债,the same
+wp_twotier,中国,2021,,,,,ecnywp_77,p. 4 (PDF p. 5),数字人民币采取中心化管理、双层运营,'第二，...'
+wp_m0,中国,2021,,,,,ecnywp_77,p. 5 (PDF p. 6),数字人民币主要定位于现金类支付凭证（M0）,'第三，...'
+wp_unit,中国,2021,,,,,ecnywp_77,p. 6 (PDF p. 7),通过现金的数字化来保障数字经济条件下记账单位的统一性,the objectives
+wp_nointerest,中国,2021,,,,,ecnywp_77,p. 9 (PDF p. 10),不对其计付利息,'2.不计付利息。数字人民币定位于 M0，与同属 M0 范畴的实物人民币一致，...'
+wp_compete,中国,2021,,,,,ecnywp_77,p. 16 (PDF p. 17),不计付利息，以降低与银行存款的竞争,'数字人民币坚持 M0 定位，...'
+wp_friction,中国,2021,,,,,ecnywp_77,p. 16 (PDF p. 17),人民银行也适当设置制度摩擦，防范银行挤兑快速蔓延,the same paragraph
+wp_limits,中国,2021,,,,,ecnywp_77,p. 17 (PDF p. 18),提出数字人民币钱包分级分类设计，分别设置交易金额和钱包余额上限,the same paragraph
+pf_leap,中国,2026,,1.0;2.0,,,pbcfsr26_77,p. 81 (PDF p. 89),实现数字人民币由现金型1.0版向存款货币型2.0版的制度性跃升,"专题四, the opening paragraph"
+pf_195,中国,2026,,2025;19.5;35.7,,,pbcfsr26_77,p. 82 (PDF p. 90),截至2025年末，试点地区数字人民币累计交易金额达19.5万亿元，交易笔数为35.7亿笔,专题四 一
+pf_wallets,中国,2026,,2.3;1908,,,pbcfsr26_77,p. 82 (PDF p. 90),通过数字人民币APP开立个人钱包2.3亿个，数字人民币单位钱包已开立约1908万个,the same paragraph
+pf_20,中国,2026,,2026;3;8;20,,,pbcfsr26_77,p. 82 (PDF p. 90),2026年3月和8月，中国人民银行分两批共计新增20家银行类运营机构,the same paragraph
+pf_30,中国,2026,,30,,,pbcfsr26_77,p. 82 (PDF p. 90),本次扩容后，运营机构增至30家,the same paragraph
+pf_mbridge,中国,2026,,2025;5000,,,pbcfsr26_77,p. 82 (PDF p. 90),截至2025年末，货币桥累计处理跨境支付业务折合人民币约5000亿元,专题四 二
+pf_avoid,中国,2026,,,,,pbcfsr26_77,p. 83 (PDF p. 91),旨在于宏观层面避免对商业银行货币派生能力产生影响,专题四 三
+pf_action,中国,2026,,2025;7,,,pbcfsr26_77,p. 83 (PDF p. 91),中国人民银行于2025年7月出台了《关于进一步加强数字人民币管理服务体系和相关金融基础设施建设的行动方案》,专题四 三
+pf_2026,中国,2026,,2026,,,pbcfsr26_77,p. 83 (PDF p. 91),自2026年起将银行类运营机构客户持有的数字人民币由央行直接负债调整为商业银行直接负债,the same paragraph
+pf_reserve,中国,2026,,,,,pbcfsr26_77,p. 83 (PDF p. 91),纳入存款准备金制度框架管理，相应地，银行类运营机构为客户实名钱包余额计息，遵守存款利率定价自律约定,the same sentence
+pf_central,中国,2026,,,,,pbcfsr26_77,p. 83 (PDF p. 91),仍属于央行直接负债，用于跨机构资金结算,'商业银行在央行端数字人民币系统以及货币桥、CBETS上的数字人民币 ...'
+pf_same,中国,2026,,,,,pbcfsr26_77,p. 83 (PDF p. 91),在资产负债关系、内部账务、准备金和存款保险机制方面纳入同一框架管理,'计量框架调整后，一方面，对商业银行来说，数字人民币存款货币与一般存款仅是技术形态不同，...'
+pf_tech,中国,2026,,,,,pbcfsr26_77,p. 83 (PDF p. 91),数字人民币存款货币与一般存款仅是技术形态不同,'计量框架调整后，一方面，对商业银行来说，...'
+pf_store,中国,2026,,,,,pbcfsr26_77,p. 83 (PDF p. 91),数字人民币也就从价值尺度、交换媒介拓展为具有一定的价值储藏功能,'另一方面，数字现金演进为存款型法定数字货币，...'
+sv_57,萨尔瓦多,2021,,57,,,svlaw_77,unnumbered (PDF p. 1),DECRETO N° 57,the heading
+sv_dollar,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 1),se adoptó el dólar de los Estados Unidos de América como moneda de curso legal,considerando II
+sv_201,萨尔瓦多,2021,,201;30;2000,,,svlaw_77,unnumbered (PDF p. 1),"Decreto Legislativo n.° 201, del 30 de noviembre del año 2000",considerando II
+sv_70,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 1),Que aproximadamente el setenta por ciento de la población no cuenta con acceso a servicios financieros tradicionales.,considerando III ('setenta': seventy)
+sv_free,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 1),autorizar la circulación de una moneda digital cuyo valor obedezca exclusivamente a criterios de libre mercado,considerando V
+sv_art1,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 1),con aceptación voluntaria por las personas naturales o jurídicas con total participación privada únicamente,"Art. 1, as reformed by Decreto 199 of 2025 (the mark '(1)')"
+sv_curso,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 1),"La presente Ley tiene como objeto la regulación del Bitcoin como curso legal, definido por su poder liberatorio ilimitado","Art. 1, as reformed by Decreto 199 of 2025: the beginning of the sentence of sv_art1"
+sv_art2,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 1),"El tipo de cambio entre el bitcoin y el dólar de los Estados Unidos de América en adelante dólar, será establecido libremente por el mercado.",Art. 2
+sv_art6,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 2),"Para fines contables, se utilizará el dólar como moneda de referencia.",Art. 6
+sv_art7,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 2),"Únicamente las personas naturales, o jurídicas con total participación privada, podrán aceptar Bitcoin","Art. 7, as reformed"
+sv_art12,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 2),"Las obligaciones monetarias del Estado, domésticas y externas, deberán ser pagadas en las monedas que fueron contraídas.","Art. 12, as reformed"
+sv_dado,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 3),"San Salvador, a los ocho días del mes de junio",'DADO EN EL SALÓN AZUL DEL PALACIO LEGISLATIVO: ... del año dos mil veintiuno' (8 June 2021)
+sv_signed,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 3),NAYIB ARMANDO BUKELE ORTEZ,"'CASA PRESIDENCIAL: San Salvador, a los nueve días del mes de junio de dos mil veintiuno. PUBLÍQUESE, ...', 'PRESIDENTE DE LA REPÚBLICA'"
+sv_pres,萨尔瓦多,2021,,,,,svlaw_77,unnumbered (PDF p. 3),"PUBLÍQUESE, NAYIB ARMANDO BUKELE ORTEZ, PRESIDENTE DE LA REPÚBLICA.","the promulgation: 'CASA PRESIDENCIAL: San Salvador, a los nueve días del mes de junio de dos mil veintiuno.'"
+sv_reform,萨尔瓦多,2021,,199;29;2025;21;446,,,svlaw_77,unnumbered (PDF p. 3),"Decreto Legislativo No. 199 de fecha 29 de enero de 2025, publicado en el Diario Oficial No. 21, Tomo 446",REFORMAS (1)
+r27_orig,萨尔瓦多,2021,,,,,sv27_77,unnumbered (PDF p. 1),"sin restricciones, con poder liberador, ilimitado en cualquier transacción y a cualquier título que las personas naturales o jurídicas públicas o privadas requieran llevar a cabo",considerando II of the Reglamento: the object of the Ley Bitcoin of 2021
+r27_state,萨尔瓦多,2021,,,,,sv27_77,unnumbered (PDF p. 3),"En el caso de las billeteras digitales para bitcoin ofrecidas por el Estado, para garantizar la inclusión financiera de la población",Art. 7
+r27_nofee,萨尔瓦多,2021,,,,,sv27_77,unnumbered (PDF p. 3),de tal modo que no generen comisión para el usuario final de dichas billeteras,Art. 7
+r27_vigor,萨尔瓦多,2021,,,,,sv27_77,unnumbered (PDF p. 3),El presente Decreto entrará en vigencia el día ocho de septiembre de dos mil veintiuno,Art. 8 (8 September 2021)
+r27_date,萨尔瓦多,2021,,,,,sv27_77,unnumbered (PDF p. 3),"San Salvador, a los veintisiete días del mes de agosto de dos mil veintiuno","'DADO EN CASA PRESIDENCIAL: ...' (27 August 2021), signed by the President and the Minister of Economy"
+f137_150,萨尔瓦多,2021,,150000000.00,,,sv137_77,unnumbered (PDF p. 3),"CIENTO CINCUENTA MILLONES DE DÓLARES DE LOS ESTADOS UNIDOS DE AMÉRICA (US$150,000,000.00)",the trust's patrimony: 'hasta por el valor de ...'
+f137_conv,萨尔瓦多,2021,,,,,sv137_77,unnumbered (PDF p. 1),la convertibilidad automática e instantánea del Bitcoin a dólar,considerando
+f137_dado,萨尔瓦多,2021,,,,,sv137_77,unnumbered (PDF p. 7),a los treinta y un días del mes de agosto de dos mil veintiuno,the date of the decree (31 August 2021)
+d199_obj,萨尔瓦多,2025,,,,,svref_77,web page,con el objetivo de impulsar el crecimiento económico del país y acrecentar la riqueza nacional en beneficio del mayor número de habitantes,"considerando III, on the Ley Bitcoin of 2021"
+d199_need,萨尔瓦多,2025,,,,,svref_77,web page,"existe la necesidad de reformar la ley, con el fin de asegurar su mejor aplicabilidad, de cara a las necesidades de la población, garantizando su eficacia y permanencia como curso legal",considerando IV
+d199_derog,萨尔瓦多,2025,,4;8;9,,,svref_77,web page,"Deróguense los artículos 4, 8 y 9 de",Art. 7 of the reform
+bcr22_total,萨尔瓦多,2022,,2022;6981.7,,,bcr2211_77,web page,"Las remesas familiares recibidas por nuestro país entre enero y noviembre de 2022 acumularon US$6,981.7 millones",the first sentence
+bcr22_crypto,萨尔瓦多,2022,,116.4;1.7,,,bcr2211_77,web page,"se recibieron US$116.4 millones a través de billeteras digitales de criptomonedas, con una participación de 1.7%",the same release
+bcr22_cash,萨尔瓦多,2022,,119.6;1.7,,,bcr2211_77,web page,"Las remesas en efectivo ascendieron a US$119.6 millones, representando el 1.7% del total",the same sentence
+bcr23_total,萨尔瓦多,2024,,8181.8,,,bcr2312_77,web page,"Los ingresos por remesas familiares a El Salvador alcanzaron una cifra histórica de US$8,181.8 millones",the first sentence (2023)
+bcr23_crypto,萨尔瓦多,2024,,82.9,,,bcr2312_77,web page,las billeteras digitales de criptomonedas registraron US$82.9 millones,the same release
+loc_gruen,美国,1953,,1953,,,loc_gruenberg77,authority record,"Gruenberg, Martin James, 1953-",the heading of the authority record
+loc_gruen_fdic,美国,1953,,,,,loc_gruenberg77,authority record,"Martin J. Gruenberg, of Maryland, to be a member and vice chairman of the Federal Deposit Insurance Corporation",a source note of the record (a Senate hearing's title page); the full name and the FDIC match the joint statement of 12 March 2023
+loc_bukele,萨尔瓦多,1981,,1981,,,loc_bukele77,authority record,"Bukele Ortez, Nayib Armando, 1981-",the heading of the record
+loc_bukele_pres,萨尔瓦多,1981,,43;2019,,,loc_bukele77,authority record,a Salvadoran politician who has served as the 43rd president of El Salvador since 2019,"a source note of the record (its source: 'Wikipedia, November 23, 2026')"
+en_launch,尼日利亚,2022,,2021,,,cbnenaira_77,p. 172 (PDF p. 2),"The eNaira was launched in October 2021 as a central bank digital currency, serving as a unit of account, store of value and medium of exchange.",II
+en_nov22,尼日利亚,2022,,2022,,,cbnenaira_77,p. 177 (PDF p. 7),"Despite the seeming slow adoption of the eNaira, the following facts and observations as at November 2022 are quite encouraging",the list that follows
+en_cashbased,尼日利亚,2022,,,,,cbnenaira_77,p. 177 (PDF p. 7),against the background of a Nigerian economy where most transactions are cash-based,the same sentence
+en_927,尼日利亚,2022,,927000;317560,,,cbnenaira_77,p. 177 (PDF p. 7),"There had been over 927,000 application downloads and 317,560 activated wallets.",the list
+en_700,尼日利亚,2022,,700000;8.00,,,cbnenaira_77,p. 177 (PDF p. 7),"Over 700,000 transactions valued at over N8.00 billion using the platform.",the list ('N': naira)

@@ -20,7 +20,8 @@ source entry says which page was read). An entry may add "user_agent" for a host
 one, and "charmap" for a PDF whose fonts put characters in Unicode's private use area: an object that maps each
 such character to the one printed, applied to the extracted text before it is normalized. A web page that is not
 in UTF-8 names its "encoding" (China's Ministry of Finance's mobile site serves GB2312, read as gb18030, its
-superset). Each document is downloaded once into $WEB_CACHE (default ~/.cache/finance-study/web) and its SHA-256 is compared with the one recorded
+superset). A PDF set in two columns names its "columns", [page width, page height] in points: each half of every
+page is also read on its own (the People's Bank of China's Financial Stability Report). Each document is downloaded once into $WEB_CACHE (default ~/.cache/finance-study/web) and its SHA-256 is compared with the one recorded
 when the chapter was written; a different hash is reported (the site may have changed the file)
 but the quotations are still searched. Text and quotation are compared after normalizing
 whitespace (a space next to a Chinese character is dropped), line-end hyphenation, typographic quotes
@@ -89,12 +90,24 @@ def strings_in(obj) -> list[str]:
     return []
 
 
-def text_of(path: Path, fmt: str, encoding: str = "utf-8") -> str:
+def column_opts(columns: list[int] | None) -> list[list[str]]:
+    """pdftotext options: the whole page, the page as laid out, and, for a source whose pages are set in two columns
+    ("columns": [page width, page height] in points), each half of the page on its own (pdftotext reads the two
+    columns of a Chinese page line by line across the gutter otherwise)."""
+    opts: list[list[str]] = [[], ["-layout"]]
+    if columns:
+        w, h = columns
+        opts += [["-x", "0", "-y", "0", "-W", str(w // 2), "-H", str(h)],
+                 ["-x", str(w // 2), "-y", "0", "-W", str(w - w // 2), "-H", str(h)]]
+    return opts
+
+
+def text_of(path: Path, fmt: str, encoding: str = "utf-8", columns: list[int] | None = None) -> str:
     if fmt == "pdf":
         # pdftotext's reading order joins words hyphenated at line ends (and also ranges such as
         # "5-" + "12%"); -layout keeps the lines as printed. Search both.
         runs = [subprocess.run(["pdftotext", "-enc", "UTF-8", *opt, str(path), "-"], capture_output=True, text=True,
-                               check=True).stdout for opt in ([], ["-layout"])]
+                               check=True).stdout for opt in column_opts(columns)]
         return "\n\f\n".join(runs)
     raw = path.read_text(encoding=encoding, errors="replace")
     if fmt == "html":
@@ -161,7 +174,8 @@ def main(paths: list[Path], offline: bool) -> None:
                     path, msg = fetch(key, src, offline)
                     if msg:
                         notes.append(f"{snap.name}:{key}: {msg}")
-                    texts[key] = (normalize(remap(text_of(path, src["format"], src.get("encoding", "utf-8")), src))
+                    texts[key] = (normalize(remap(text_of(path, src["format"], src.get("encoding", "utf-8"),
+                                                          src.get("columns")), src))
                                   if path else None)
                 if texts[key] is None:
                     skipped += 1
