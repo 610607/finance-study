@@ -34,7 +34,7 @@ omt_smpend,欧元区,2012,,,,,omt12_69,web page,the Securities Markets Programme
 pc_date,欧元区,2012,,6;2012,,,pc120906_69,web page,"Vice-President of the ECB,Frankfurt am Main, 6 September 2012",the head of the page (the comma and the place run together in the page's text)
 pc_dissent,欧元区,2012,,1,,,pc120906_69,web page,"Well, it was not unanimous. There was one dissenting view.",Draghi's answer to the first question
 pc_unfounded,欧元区,2012,,,,,pc120906_69,web page,unfounded fears on the part of investors of the reversibility of the euro,the introductory statement
-pc_backstop,欧元区,2012,,,,,pc120906_69,web page,we will have a fully effective backstop to avoid destructive scenarios with potentially severe challenges for price stability in the euro area,the introductory statement
+pc_backstop,欧元区,2012,,,,,pc120906_69,web page,"Hence, under appropriate conditions, we will have a fully effective backstop to avoid destructive scenarios with potentially severe challenges for price stability in the euro area",the introductory statement
 pc_seniority,欧元区,2012,,,,,pc120906_69,web page,"With regard to seniority, the statement on outright monetary purchases does not apply to the SMP holdings.",Draghi's answer
 sh_title,欧元区,2012,,,,,sham12_69,p. 157 (PDF p. 1),The Euro's Three Crises,the title
 sh_three,欧元区,2012,,,,,sham12_69,p. 157 (PDF p. 1),There is a banking crisis: banks are undercapitalized and have faced liquidity problems. There is a sovereign debt crisis: a number of countries have faced rising bond yields and challenges funding themselves.,the abstract
@@ -53,9 +53,12 @@ sh_holdgreek,希腊,2012,,25,,,sham12_69,p. 188 (PDF p. 32),Greek commercial ban
 sh_holdspain,西班牙,2012,,20;10,,,sham12_69,p. 188 (PDF p. 32),Spanish banks hold local sovereign debt equivalent to roughly 20 percent of Spain's GDP; the comparable figures for Italian and Portuguese banks are closer to 10 percent,section II.B
 sh_frde,欧元区,2012,,5,,,sham12_69,p. 188 (PDF p. 32),banks in France and Germany hold roughly the equivalent of 5 percent of their respective countries' GDP in the sovereign debt of the GIIPS countries,section II.B
 sh_wipe,欧元区,2012,,,,,sham12_69,p. 188 (PDF p. 32),"If the value of just some of these assets were set to zero, it would effectively wipe out the capital of these banks, making them insolvent.",section II.B
+sh_tier,欧元区,2012,,,,,sham12_69,p. 188 (PDF p. 32),"bank holdings of Belgian, Italian, and Spanish debt summed to well over 100 percent of core tier 1 bank capital in each of those three countries","section II.B, the OECD's calculation"
+sh_markdown,欧元区,2012,,,,,sham12_69,p. 188 (PDF p. 32),the threat of a significant markdown helps explain why,section II.B
 sh_acharya,欧元区,2012,,,,,sham12_69,p. 188 (PDF p. 32),increased risk of sovereign default is directly translated in the market into increased risk of bank default,"section II.B, summarizing Acharya, Drechsler and Schnabl (2011)"
 sh_solvnational,欧元区,2012,,,,,sham12_69,p. 190 (PDF p. 34),bank solvency concerns have been treated as a national matter,section II.C
 sh_41,欧元区,2012,,6;13;14;41,,,sham12_69,p. 191 (PDF p. 35),"roughly 6 percent of GDP in countries such as Greece and Belgium, 13 to 14 percent in the Netherlands and Germany, and as high as 41 percent in Ireland","section II.C, the IMF's estimate of direct support by mid-2011"
+sh_imf,欧元区,2011,,,,,sham12_69,p. 191 (PDF p. 35),The IMF (2011a) estimates that total direct support to the financial sector by mid-2011 (not including liability guarantees,section II.C
 sh_anglo,爱尔兰,2012,,25,,,sham12_69,p. 191 (PDF p. 35),The bailout of Anglo Irish Bank alone has cost the Irish government roughly €25 billion.,section II.C
 sh_ireland85,爱尔兰,2012,,85;2010,,,sham12_69,p. 191 (PDF p. 35),the European Union provided a loan of €85 billion in the fall of 2010,section II.C
 sh_responsible,爱尔兰,2012,,,,,sham12_69,p. 191 (PDF p. 35),"Despite the loan, Ireland remains directly responsible for paying for the bank bailout.",section II.C
@@ -96,12 +99,12 @@ la_suddenstop,欧元区,2013,,,,,ecp497_69,p. 3 (PDF p. 6),"A country running a 
 la_recession,欧元区,2013,,,,,ecp497_69,p. 3 (PDF p. 6),"such a sudden stop will typically be associated with a sharp recession, plunges in domestic asset prices and financial distress",section 1
 la_minor,欧元区,2013,,,,,ecp497_69,p. 12 (PDF p. 15),"Since there was only minor movement in real exchange rates, there was little by way of expenditure switching such that the net outcome was severe output declines in the high-deficit countries.",section 3
 la_exit,欧元区,2013,,,,,ecp497_69,p. 12 (PDF p. 15),Large official gross flows also allowed private-sector foreign investors in creditor countries to exit from positions in the high-deficit countries by declining to rollover expiring claims.,section 3
-la_rigid,欧元区,2013,,,,,ecp497_69,p. 22 (PDF p. 25),wage/price rigidities are sufficiently strong that current account deficits cannot be quickly closed in the absence of flexible exchange rates without deep declines in domestic demand and sharp increases in unemployment,the conclusions
+la_rigid,欧元区,2013,,,,,ecp497_69,p. 22 (PDF p. 25),the crisis has also reinforced the body of evidence that wage/price rigidities are sufficiently strong that current account deficits cannot be quickly closed in the absence of flexible exchange rates without deep declines in domestic demand and sharp increases in unemployment,the conclusions
 gst_title,希腊,2010,,,,,esgr10_69,PDF p. 1,REPORT ON GREEK GOVERNMENT DEFICIT AND DEBT STATISTICS,the title page
 gst_date,希腊,2010,,2010,,,esgr10_69,PDF p. 1,"Brussels, 8.1.2010 COM(2010) 1 final",the title page
 gst_revision,希腊,2009,,21;2008;5;2009;7.7,,,esgr10_69,PDF p. 3,"In the 21 October notification, the Greek government deficit for 2008 was revised from 5.0% of GDP (the ratio reported by Greece, and published and validated by Eurostat in April 2009) to 7.7% of GDP.",the introduction
 gst_2009,希腊,2009,,2009;3.7;12.5,,,esgr10_69,PDF p. 3,the Greek authorities also revised the planned deficit ratio for 2009 from 3.7% of GDP (the figure reported in spring) to 12.5% of GDP,the introduction
-gst_rare,希腊,2010,,,,,esgr10_69,PDF p. 3,Revisions of this magnitude in the estimated past government deficit ratios have been extremely rare,the introduction
+gst_rare,希腊,2010,,,,,esgr10_69,PDF p. 3,"Revisions of this magnitude in the estimated past government deficit ratios have been extremely rare in other EU Member States, but have taken place for Greece on several occasions",the introduction
 gst_quality,希腊,2010,,,,,esgr10_69,PDF p. 3,revisions are an illustration of the lack of quality of the Greek fiscal statistics,the introduction
 gst_twice,希腊,2009,,2;21,,,esgr10_69,PDF p. 6,the Greek authorities reported twice in October: on 2 October and 21 October,section 2
 ie_guarantee,爱尔兰,2008,,2;2008,,,ec76_69,PDF p. 15,Government offered a complete two-year guarantee on banks' liabilities in September 2008.,"section III, early policy actions"
@@ -116,6 +119,7 @@ ie_vicious,爱尔兰,2010,,2010,,,ec76_69,PDF p. 8,By the autumn of 2010 the los
 ie_outflows,爱尔兰,2010,,,,,ec76_69,PDF p. 8,Deposit outflows from the banking sector accelerated and the cost of government borrowing reached unsustainable highs.,the executive summary
 ie_request,爱尔兰,2010,,21;2010;85,,,ec76_69,PDF p. 8,"These challenges led the Irish authorities to request external help on 21 November 2010. A programme of €85bn financial assistance was agreed at staff level with the European Commission and the IMF, in liaison with the ECB",the executive summary
 ie_15,爱尔兰,2011,,15;9;2014,,,ec76_69,PDF p. 8,Fiscal consolidation of €15bn (9% of GDP) by 2014,the executive summary
+ie_split,爱尔兰,2011,,45;22.5;17.5,,,ec76_69,PDF p. 42,"The programme will be financed through contributions from the EU (€45 bn), the IMF (€22.5 bn) and the use of Irish financial buffers (€17.5 bn).",paragraph 65
 pt_lowgrowth,葡萄牙,2011,,,,,ec79_69,PDF p. 6,suffered from low GDP and productivity growth for more than a decade before the outbreak of the recent crisis,the executive summary
 pt_ulc,葡萄牙,2011,,,,,ec79_69,PDF p. 6,with competitiveness being undermined by rising unit labour costs and deep-rooted structural problems,the executive summary
 pt_ca,葡萄牙,2011,,,,,ec79_69,PDF p. 6,"As a consequence of persistent current account deficits, Portugal has accumulated a high external debt",the executive summary
@@ -153,7 +157,9 @@ cj_notactivated,欧元区,2015,,2,,,cjeu15_69,PDF p. 1,"More than two years afte
 cj_monetary,欧元区,2015,,,,,cjeu15_69,PDF p. 2,falls within monetary policy and therefore within the powers of the ESCB,the powers of the ESCB
 cj_indirect,欧元区,2015,,,,,cjeu15_69,PDF p. 2,A monetary policy measure cannot be treated as equivalent to an economic policy measure merely because it is likely to have indirect effects on the stability of the euro area.,the powers of the ESCB
 cj_secondary,欧元区,2015,,,,,cjeu15_69,PDF p. 3,the purchase of government bonds on secondary markets must not have an effect equivalent to that of a direct purchase of such bonds on the primary market,the prohibition of monetary financing
-cj_period,欧元区,2015,,,,,cjeu15_69,PDF p. 3,a minimum period is observed between the issue of a security on the primary market and its purchase on the secondary market,"the prohibition of monetary financing, the ECB's safeguards"
+cj_period,欧元区,2015,,,,,cjeu15_69,PDF p. 3,has also explained that the ESCB intends to ensure that a minimum period is observed between the issue of a security on the primary market and its purchase on the secondary market,"the prohibition of monetary financing, the ECB's safeguards"
+cj_safeguards,欧元区,2015,,,,,cjeu15_69,PDF p. 4,"ensure that implementation of the OMT programme will not, in practice, have an effect equivalent to that of a direct purchase of government bonds","the prohibition of monetary financing, the Court's view of the safeguards"
+cj_note,欧元区,2015,,,,,cjeu15_69,PDF p. 4,"A reference for a preliminary ruling allows the courts and tribunals of the Member States, in disputes which have been brought before them, to refer questions to the Court of Justice about the interpretation of European Union law or the validity of a European Union act.",the note at the end of the press release
 cj_art,欧元区,2015,,119;123,,,cjeu15_69,PDF p. 2,"Articles 119 TFEU, 123(1) TFEU and 127(1) and (2) TFEU",footnote 5
 b14_date,欧元区,2014,,9;2014;7;2014,,,bverfg14_69,web page,"No. 9/2014 , Date: of 7 February 2014",the head of the press release
 b14_referred,欧元区,2014,,6;2012,,,bverfg14_69,web page,"The Senate has separated the matters that relate to the OMT Decision of the Governing Council of the European Central Bank of 6 September 2012, stayed these proceedings and referred several questions to the Court of Justice of the European Union for a preliminary ruling.",the summary
@@ -190,9 +196,11 @@ rs_austerity,欧元区,2012,,,,,sham12_69,p. 214 (PDF p. 58),"Fiscal austerity w
 rs_ulc,欧元区,2012,,9;3;34,,,sham12_69,p. 215 (PDF p. 59),"In those 9 years, unit labor costs fell by almost 3 percent in Germany, while increasing by almost 34 percent in Spain.",Reis's comment (1999 to 2008)
 rs_allalong,欧元区,2012,,,,,sham12_69,p. 215 (PDF p. 59),the faster relative increase in real unit labor costs in the crisis countries is there all along,"Reis's comment (his figure 1, back to 1990)"
 rs_why,欧元区,2012,,2;2008,,,sham12_69,p. 215 (PDF p. 59),"Why, then, did this gap, which is at least two decades old, lead to a deep crisis only after 2008?",Reis's comment
+rs_endemic,欧元区,2012,,,,,sham12_69,p. 215 (PDF p. 59),gaps in competitiveness between regions are an endemic and worrisome feature of the European Union. But it is less obvious that these gaps caused or even played a significant role in the crisis,Reis's comment
 rs_20bp,欧元区,2012,,20,,,sham12_69,p. 216 (PDF p. 60),interest rates across European countries all eventually came within less than 20 basis points of each other,Reis's comment
 rs_north,欧元区,2012,,2008,,,sham12_69,p. 216 (PDF p. 60),Capital flowed steadily from north to south until in 2008 a world financial crisis led to a worldwide increase in risk premiums.,Reis's comment
 rs_suddenstop,欧元区,2012,,,,,sham12_69,p. 216 (PDF p. 60),"Greece, Ireland, Portugal, and Spain, the recipients of these large inflows of capital in the years before, were now hit with a sudden stop.",Reis's comment
+sh_euronomics,欧元区,2011,,,,,sham12_69,p. 161 (PDF p. 5),"composed of academics from various euro-area nations, has dubbed the connection between banks and sovereigns the","section I (the Euro-nomics group, 2011)"
 rs_loop,欧元区,2012,,,,,sham12_69,p. 218 (PDF p. 62),The diabolical loop between banks and sovereigns then took over,Reis's comment
 rs_reflection,欧元区,2012,,2008,,,sham12_69,p. 218 (PDF p. 62),"the widening current account deficits in the periphery countries before 2008 are a reflection, not of lack of competitiveness, but of the direction of capital flows",Reis's comment
 rs_nontradables,欧元区,2012,,,,,sham12_69,p. 218 (PDF p. 62),"it found its way to the nontradables sector (construction in Ireland and Spain comes to mind), pushing up prices and wages in that sector",Reis's comment
@@ -204,7 +212,7 @@ ry_portugal,欧元区,2012,,,,,sham12_69,p. 221 (PDF p. 65),(The case of Portuga
 ry_frde,欧元区,2012,,,,,sham12_69,p. 221 (PDF p. 65),France and Germany tended to have fiscal deficits larger than those of Spain and Ireland,Rey's comment (1999 to 2007)
 ry_breach,欧元区,2012,,3;1997,,,sham12_69,p. 221 (PDF p. 65),repeatedly breaching the 3 percent maximum set out in the 1997 Stability and Growth Pact,Rey's comment
 ry_selfdefeating,欧元区,2012,,,,,sham12_69,p. 221 (PDF p. 65),the austerity policies put in place to deal with the crisis are self-defeating,Rey's comment
-gd_solvable,欧元区,2012,,2;3,,,sham12_69,p. 227 (PDF p. 71),"two of the three problems that Shambaugh had identified were, in principle, relatively easily solvable, but not the third",the general discussion (Blanchard)
+gd_solvable,欧元区,2012,,2;3,,,sham12_69,p. 227 (PDF p. 71),"over the longer run of five to ten years, two of the three problems that Shambaugh had identified were, in principle, relatively easily solvable, but not the third",the general discussion (Blanchard)
 gd_trend,欧元区,2012,,,,,sham12_69,p. 227 (PDF p. 71),he perceived it as having both trend and cyclical components,the general discussion (Blanchard)
 gd_quicksand,欧元区,2012,,,,,sham12_69,p. 229 (PDF p. 73),those good fiscal results had largely been built on quicksand: much of the revenue in the boom years had come from the housing sector,the general discussion (Baily)
 gd_bailyresp,欧元区,2012,,,,,sham12_69,p. 229 (PDF p. 73),"Finally, responding to Feldstein, Baily suggested",the general discussion
@@ -237,6 +245,7 @@ sh_signaled,欧元区,2012,,,,,sham12_69,p. 171 (PDF p. 15),The precrisis curren
 sh_expost,欧元区,2012,,,,,sham12_69,p. 171 (PDF p. 15),"Even if one assumes that those imbalances were primarily a reflection of capital flows, not of a lack of competitiveness ex ante, the capital inflows helped increase prices, which made the recipient countries less competitive ex post.",
 sh_dooms,欧元区,2012,,,,,sham12_69,p. 161 (PDF p. 5),The lack of the usual tools for adjustment at the national level dooms to failure any solution that ignores the growth and competitiveness problem.,
 sh_decade,希腊,2012,,5;3,,,sham12_69,p. 184 (PDF p. 28),For Greece to regain its lost competitiveness at a rate of 5 percent every 3 years would thus require roughly a decade of internal devaluation.,
+sh_p182,国际,2012,,3;3,,,sham12_69,p. 182 (PDF p. 26),no single year in Japan's deflation reaches a 3 percent real depreciation; the three 1-year episodes are in Hong Kong (twice) and Ireland,"section III, Table 1's internal devaluations after 1990"
 sh_uscost,美国,2012,,,,,sham12_69,p. 191 (PDF p. 35),"stands in contrast to policy in the United States, where the specific state location is not the determinant of who bears costs",
 sh_usreg,美国,2012,,,,,sham12_69,p. 191 (PDF p. 35),most bank regulation take place at the national level (which in the United States is also the currency union level),
 fv_economic,欧元区,2015,,,,,five15_69,PDF p. 4,"first, towards a genuine Economic Union that ensures each economy has the structural features to prosper within the Monetary Union",section 1

@@ -127,7 +127,7 @@ def euro_balances():
     for i in range(len(k)):
         for xx, v, colour in ((k[i] - 0.19, gov[i], ACCENT), (k[i] + 0.19, rest[i], AMBER)):
             off = 0.35 if v >= 0 else -0.35
-            _text(a1, xx, v + off, _num(v, ".2f" if abs(v) < 0.1 else ".1f"), colour, ha="center",
+            _text(a1, xx, v + off, _num(round(v, 1) + 0.0), colour, ha="center",          # no "−0.0"
                   va="bottom" if v >= 0 else "top", size=7.4)
     _text(a1, -0.45, 8.0, T("蓝色：政府", "blue: government"), ACCENT, size=7.8)
     _text(a1, -0.45, 6.0, T("琥珀色：其余部门", "amber: the rest"), AMBER, size=7.8)
@@ -137,8 +137,8 @@ def euro_balances():
     a1.set_ylim(-14.5, 9.5)
     a1.set_ylabel(T("占 GDP 的 %", "% of GDP"))
     i_es, i_gr = c["countries"].index("ESP"), c["countries"].index("GRC")
-    _title(a1, T("(a) 2007 年西班牙向外借钱的是私人部门，希腊的政府占约一半",
-                 "(a) In 2007 Spain's borrowing abroad was private; Greece's government took about half"))
+    _title(a1, T("(a) 2007 年西班牙向外借钱的是其余部门，希腊的政府占约一半",
+                 "(a) In 2007 Spain's borrowing abroad was by the rest; Greece's government took about half"))
     assert gov[i_es] > 0 and rest[i_es] < c["ca"][i_es] < 0 and 0.45 < gov[i_gr] / c["ca"][i_gr] < 0.5
     assert rest.min() - 1.6 > -14.5 and max(gov.max(), rest.max()) + 1.6 < 9.5
     # the two labels of the colours sit above Greece's and Portugal's bars (all below zero) and above Spain's

@@ -478,3 +478,10 @@ Notes for the later chapters:
 - The courts' press releases are used for the OMT litigation (eur-lex and the judgments' full texts were not used);
   never copy the courts' addresses, telephones or press contacts.
 - AMECO writes “NA” where it has no value (Japan's net lending of 2025 in this vintage): write an empty cell.
+- AMECO's UBLA (net lending of the total economy) is the current account plus the capital account. Greece's capital
+  account was about 2.2% of GDP in 2007, so the example adds it: the government's share of the nation's net borrowing
+  is about 0.56 against 0.48 of the current account. Say “一半上下”, not “约一半”, where both are meant.
+- Lessons of the review: “diabolical loop” was named by the Euro-nomics group (Shambaugh p. 161), Reis used it; the
+  real depreciation in Shambaugh is a fall of the home currency's real value (a rise of q = eP^f/P); “primary law” is
+  the EU treaties; the minimum period between issue and purchase is the ECB's explanation, the conclusion the Court's;
+  give an order's own date, not its press release's; keep qualifiers such as “by mid-2011, not including guarantees”.

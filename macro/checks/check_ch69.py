@@ -168,7 +168,7 @@ def yld(geo: str, month: str) -> float:
 def ameco() -> pd.DataFrame:
     df, m = load_snapshot(AMECO)
     assert 69 in m["used_in"] and m["fetch"] == FETCH and "@" not in str(m)
-    assert list(df.columns) == ["country", "year", "ca", "gov", "debt", "unemployment"]
+    assert list(df.columns) == ["country", "year", "ca", "gov", "debt", "unemployment", "nation"]
     assert "its files dated 24 November 2026" in m["documents"]["ameco_50"]["version"]
     assert "(row am_license of budget_facts)" in m["license"]
     assert tuple(df["country"].unique()) == COUNTRIES
@@ -338,9 +338,10 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'g2_21feb': [('On |21', 'num'), ('February |2012', 'num')],
     'mt_maturity': [('around |10', 'num')],
     'mt_greece': [('July |2015', 'num')],
+    'sh_p182': [('reaches a |3', 'num'), ('the |three', 'card')],
 }
 # the rows that read every figure they print
-ALL = ('sh_41', 'sh_t1after', 'sh_t1all', 'gst_revision', 'gst_2009', 'pt_10', 'pt_request', 'es_roe')
+ALL = ('sh_41', 'sh_t1after', 'sh_t1all', 'gst_revision', 'gst_2009', 'pt_10', 'pt_request', 'es_roe', 'ie_split')
 
 
 def read_rule(rid: str, text: str) -> list[float]:
@@ -362,7 +363,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 96
+N_QUOTED = 98
 # printed page = PDF page + offset; the other PDFs print no page number (or not the PDF's)
 OFFSETS = {"sham12_69": 156, "ecp497_69": -3}
 UNNUMBERED = ("esgr10_69", "ec76_69", "ec79_69", "ec94_69", "ec118_69", "cjeu15_69", "five15_69")
@@ -533,7 +534,7 @@ def coverage() -> None:
     print(f"ok all {len(runs_)} numbers of the text are read by said() ({len(set(COVERED))} phrases)")
 
 
-N_CHAINS = 11
+N_CHAINS = 13
 
 
 def arithmetic() -> None:
@@ -597,6 +598,17 @@ def example_sectors(F) -> None:
     said("（2）西班牙政府有盈余，向外国借钱的全是私人部门；希腊的逆差里，政府约占一半，$6.81/14.29\\approx0.48$（本书的计算）", 2,
          gov["GRC"], ca["GRC"], share)
     assert 0.45 < gov["GRC"] / ca["GRC"] < 0.5
+    nat = am("GRC", 2007, "nation")                     # AMECO's UBLA: the current account plus the capital account
+    say("AMECO 还给出整个经济的净借出，即经常账户加上资本账户（本书的解读）")
+    said("希腊 2007 年是$-12.11\\%$", 2007, nat)
+    kap = nat - ca["GRC"]
+    assert 2.1 < kap < 2.3
+    said("资本账户的顺差约为 GDP 的 2.2\\%（本书的计算）", kap)
+    said("算上资本账户，私人部门净借入$12.11-6.81=5.30$（本书的计算）", -nat, -gov["GRC"],
+         round(-nat, 2) - round(-gov["GRC"], 2))
+    assert abs((gov["GRC"] - nat) - 5.30) < 0.01
+    said("政府的份额是$6.81/12.11\\approx0.56$，仍是一半上下（本书的计算）", gov["GRC"], nat, gov["GRC"] / nat)
+    assert 0.5 < gov["GRC"] / nat < 0.6
     said("（3）$6.62-0.15=6.47$，德国的私人部门净借出 GDP 的约 6.5\\%，钱借给了外国（本书的计算）", 3, ca["DEU"], gov["DEU"],
          de, m["private"]["DEU"])
     print(f"ok the sector balances of 2007: Spain's private sector {m['private']['ESP']:.2f}, Greece's "
@@ -611,7 +623,8 @@ def example_debt(F) -> None:
     said("债务率不变时，基本盈余$s$要等于$\\frac{r-g}{1+g}\\,b$", 1)
     told("ch50_budget", "s^{*}=\\frac{r-g}{1+g}\\,b")
     said("设债务率$b=1.2$，名义增长率$g=2\\%$（本书的设定）", B, 100 * G)
-    said("（1）利率$r=4\\%$时，所需的$s$是多少？（2）利率升到 7\\% 呢？（3）利率 7\\%、基本预算平衡时，债务率一年上升多少？", 1, 4, 2,
+    said("Shambaugh 用的是它的近似式，右边不除以$1+g$（本书的解读）", 1)      # his (1): ΔD = (R - g) D + primary
+    said("（1）名义利率$r=4\\%$时，所需的$s$是多少？（2）利率升到 7\\% 呢？（3）利率 7\\%、基本预算平衡时，债务率一年上升多少？", 1, 4, 2,
          7, 3, 7)
     s4, s7 = surplus(0.04, G, B), surplus(0.07, G, B)
     said("（1）$s=0.02\\times1.2/1.02\\approx0.0235$，即 GDP 的 2.35\\%（本书的计算）", 1, 0.04 - G, B, 1 + G, s4, 100 * s4)
@@ -640,6 +653,8 @@ def example_psi(F) -> None:
     said("（2）$1970\\times0.535\\approx1054$，约 1,054 亿欧元（本书的计算）", 2, 10 * total, haircut / 100, cut, cut)
     said("（3）由欧元区成员国通过欧洲金融稳定基金的贷款出资，最多 300 亿欧元", 3, 10 * F["g2_30bn"][0])
     has("g2_30bn", "contribute up to EUR 30 billion via an EFSF loan")
+    # the notes are lent to Greece by the EFSF: Greece owes its private creditors 100 - 31.5 less, in all 53.5 less
+    said("希腊欠私人的债每 100 少了 68.5，欠的总额只少了 53.5（本书的计算）", 100, 100 - new, 100 - new - notes)
     print(f"ok the haircut: 100 - {new} - {notes} = {haircut}; on EUR {10 * total:.0f} hundred million, {cut:.0f}")
 
 
@@ -683,6 +698,9 @@ def world(F, Y, Q):
     has("sh_title", "The Euro's Three Crises"), has("sh_converged", "no euro-area country would default")
     said("各国利率最后彼此相差不到 20 个基点，即 0.2 个百分点", F["rs_20bp"][0], F["rs_20bp"][0] / 100)
     said("2007 年 1 月，希腊十年期国债的收益率是 4.28\\%，德国是 4.02\\%", 2007, 1, yld("el", "2007-01"), yld("de", "2007-01"))
+    gap = yld("el", "2007-01") - yld("de", "2007-01")                              # 只差约四分之一个百分点
+    assert abs(gap - 0.25) < 0.02 and gap > F["rs_20bp"][0] / 100, gap          # a little over Reis's 20 bp
+    say("德国是 4.02\\%，只差约四分之一个百分点\\cite{eurostat69}（本书的计算）")
     has("rs_euro", "removed exchange rate risk")
     said("直到 2008 年的世界金融危机让各地的风险溢价上升", F["rs_north"][0])
     words = "他们说，2004 年起德国的顺差大增，抵消它的是意大利、希腊，尤其是西班牙等成员国扩大的逆差"
@@ -712,7 +730,7 @@ def five(F, Y, Q):
     said("21 日的报告把 2008 年的赤字从 GDP 的 5.0\\% 改成了 7.7\\%", rv[0], rv[1], rv[2], rv[4])
     said("2009 年的计划赤字从 3.7\\% 改成了 12.5\\%", *p9)
     has("gst_date", "8.1.2010")
-    said("欧盟委员会 2010 年 1 月说，这样大的修订极为罕见", F["gst_date"][0], 1)
+    said("欧盟委员会 2010 年 1 月说，这样大的修订在其他成员国极为罕见", F["gst_date"][0], 1)
     has("gst_rare", "extremely rare"), has("gst_quality", "lack of quality")
     said("\\chref{ch:euro}讲过，条约给政府赤字定的参考值是 GDP 的 3\\%", *told("ch60_euro", "政府赤字的参考值是 GDP 的 3\\%"))
     t68 = told("ch68_multipliers", "2010 年 5 月 2 日，希腊与欧盟委员会、欧洲央行和国际货币基金组织宣布，就一个三年的经济与金融政策方案达成协议")
@@ -740,6 +758,10 @@ def five(F, Y, Q):
     rq = F["ie_request"]
     said("11 月 21 日，爱尔兰当局请求外部援助", 11, rq[0])
     said("欧盟委员会与国际货币基金组织同它在职员层面商定了 850 亿欧元的援助", 10 * rq[2])
+    sp = F["ie_split"]
+    assert sum(sp) == rq[2]                                                          # 45 + 22.5 + 17.5 = 85
+    said("钱来自欧盟 450 亿欧元、国际货币基金组织 225 亿欧元，爱尔兰自己的金融缓冲出 175 亿欧元", *[10 * x for x in sp])
+    has("ie_split", "Irish financial buffers")
     i15 = F["ie_15"]
     said("方案要求到 2014 年整顿财政 150 亿欧元，即 GDP 的 9\\%", i15[2], 10 * i15[0], i15[1])
     said("担保是在 2008 年 9 月给出的", gu[1], 9)
@@ -782,17 +804,25 @@ def loop(F, Y, Q):
     said("西班牙的银行持有本国国债约相当于 GDP 的 20\\%，意大利与葡萄牙的银行接近 10\\%", *F["sh_holdspain"])
     said("约相当于本国 GDP 的 5\\%", F["sh_frde"][0])
     has("sh_frde", "banks in France and Germany", "GIIPS"), has("sh_wipe", "wipe out the capital")
+    has("sh_tier", "core tier 1 bank capital"), has("sh_markdown", "significant markdown")
+    say("他说，持有的国债超过自身资本的银行，只要其中一部分归零，资本就会被抹掉")
+    say("国债的价值不大可能跌到零，可大幅减值的威胁，有助于解释欧元区的银行当时为什么融资困难")
     has("sh_acharya", "directly translated")
     s41 = F["sh_41"]
-    said("对银行的支持，在希腊与比利时约是 GDP 的 6\\%，在荷兰与德国是 13\\%—14\\%", *s41[:3])
-    said("在爱尔兰，它高达 41\\%", s41[3])
+    said("政府对金融部门的直接支持，在希腊与比利时约是 GDP 的 6\\%，在荷兰与德国是 13\\%—14\\%", *s41[:3])
+    has("sh_imf", "by mid-2011", "not including liability guarantees")
+    say("他引国际货币基金组织的估计说，不算负债担保")
+    said("这些是到 2011 年年中的数，爱尔兰高达 41\\%", 2011, s41[3])
     said("光是救盎格鲁爱尔兰银行，就花了爱尔兰政府约 250 亿欧元", 10 * F["sh_anglo"][0])
     said("他引 Mody 与 Sandri 2012 年的研究说", F["sh_loop"][0])
     has("rs_loop", "took over"), has("gd_mishkin", "misbehaves badly enough")
+    has("sh_euronomics", "composed of academics from various euro-area nations", "has dubbed")
+    say("Shambaugh 说，这个名字是 Euro-nomics 小组起的，小组由欧元区各国的学者组成")
     # the compare box
     said("华盛顿互惠银行倒闭时存款近 2,000 亿美元", 10 * F["sh_wamu"][0])
     has("sh_fdic", "JP Morgan Chase", "avoid any fiscal cost")
-    said("盎格鲁爱尔兰银行花了爱尔兰政府约 250 亿欧元；欧盟 2010 年秋借给爱尔兰 850 亿欧元", 10 * F["sh_anglo"][0],
+    # Shambaugh: "the European Union provided a loan of €85 billion"; the €85bn programme was EU, IMF and Ireland's own
+    said("盎格鲁爱尔兰银行花了爱尔兰政府约 250 亿欧元；2010 年秋有了 850 亿欧元的援助方案", 10 * F["sh_anglo"][0],
          F["sh_ireland85"][1], 10 * F["sh_ireland85"][0])
     has("sh_ireland85", "in the fall of 2010"), has("sh_responsible", "directly responsible")
     has("sh_fed", "California or Illinois"), has("sh_riskfree", "lacks a common risk-free bond")
@@ -825,7 +855,8 @@ def ecb(F, Y, Q):
     has("sh_impunity", "borrow with impunity"), has("sh_noauthority", "has no such authority")
     has("dr_premia", "the risk of convertibility"), has("dr_remit", "come into our mandate")
     it = F["sh_intrade"]
-    said("至少一个欧元区国家 2013 年底前离开欧元区的概率约 40\\%，2011 年 11 月一度超过 65\\%", it[1], it[2], it[4], 11, it[3])
+    said("到他写论文时，至少一个欧元区国家 2013 年底前离开欧元区的概率约 40\\%", it[1], it[2])   # March 2012 (the note)
+    said("这个概率 2011 年 11 月一度超过 65\\%", it[4], 11, it[3])
     has("sh_intrade", "by the end of 2013")
     o = F["omt_announced"]
     said("2012 年 9 月 6 日，管理委员会公布了直接货币交易的技术细节，这个计划 8 月 2 日已经宣布", o[1], 9, o[0], 8, o[2])
@@ -835,7 +866,7 @@ def ecb(F, Y, Q):
     has("omt_paripassu", "pari passu"), has("omt_sterilised", "fully sterilised"), has("omt_smpend", "herewith terminated")
     pc = F["pc_date"]
     assert pc[0] == o[0] and pc[1] == o[1]                                          # 当天的记者会
-    has("pc_dissent", "one dissenting view"), has("pc_backstop", "fully effective backstop")
+    has("pc_dissent", "one dissenting view"), has("pc_backstop", "fully effective backstop", "severe challenges for price stability")
     said("{两个购债计划：证券市场计划与直接货币交易}{证券市场计划（2010）}{直接货币交易（2012）}", h[1], o[1])
     has("omt_weekly", "on a weekly basis"), has("smp_edp", "excessive deficit procedures")
     has("omt_imf", "The involvement of the IMF"), has("pc_seniority", "does not apply to the SMP holdings")
@@ -853,12 +884,12 @@ def adjust(F, Y, Q):
     has("la_minor", "only minor movement in real exchange rates"), has("la_exit", "declining to rollover")
     has("sh_intdevdef", "without a change in the nominal exchange rate")
     d = F["sh_intdef"]
-    said("Shambaugh 把一年里实际汇率下降至少 3\\%、名义汇率没有类似变动的情形算作一次", d[0])
+    said("Shambaugh 把一年里本币实际贬值至少 3\\%、名义汇率没有类似变动的情形算作一次", d[0])
     assert d[1] == 1                                                               # 一年里
     said("他用 26 个主要是发达国家的数据，上溯到 1964 年", *F["sh_26"])
     t1a, t1 = F["sh_t1all"], F["sh_t1after"]
     assert t1a[0] == F["sh_26"][1] and F["sh_25"][0] == 25 and F["sh_25"][1] == 1
-    said("一年期的内部贬值有 25 次，同期所有的贬值有 255 次", F["sh_25"][0], t1a[1])
+    said("一年期的内部贬值有 25 次，同期所有的实际贬值有 255 次", F["sh_25"][0], t1a[1])
     has("sh_t1all", "All devaluations, since 1964"), has("sh_t1after", "Internal devaluations only, after 1990")
     said("1990 年以后，一年期的内部贬值只有 3 次", t1[0], t1[1])
     has("sh_rare", "slow and painful route")
@@ -866,6 +897,10 @@ def adjust(F, Y, Q):
     say("他说，在普遍低通胀的时代，内部贬值很少见")
     said("1990 年以后的例子里，有 1990 年代末到 2000 年代初的日本", t1[0], j[0], j[1])
     has("sh_japan", "late 1990s and early 2000s"), has("sh_ireland", "wages and prices have fallen")
+    p182 = F["sh_p182"]
+    assert p182 == [d[0], t1[1]]                         # the 3% of the definition; Table 1's three episodes
+    has("sh_p182", "Hong Kong (twice) and Ireland")
+    said("一年期的那 3 次是香港两次、爱尔兰一次，日本的通缩里没有哪一年的实际贬值达到 3\\%", p182[1], p182[0])
     dc = F["sh_decade"]
     said("他估算，希腊若每 3 年恢复 5\\% 的竞争力，要内部贬值大约十年", dc[1], dc[0])
     has("sh_decade", "roughly a decade")
@@ -875,7 +910,7 @@ def adjust(F, Y, Q):
     said("葡萄牙从 9.5\\% 升到 17.2\\%，爱尔兰 2012 年是 15.5\\%", u("PRT", 2007), u("PRT", 2013), 2012, u("IRL", 2012))
     said("到 2013 年，西班牙的经常账户已有 GDP 的 2.1\\% 的顺差，爱尔兰 2.4\\%，葡萄牙 0.8\\%", 2013, am("ESP", 2013, "ca"),
          am("IRL", 2013, "ca"), am("PRT", 2013, "ca"))
-    has("la_rigid", "sharp increases in unemployment")
+    has("la_rigid", "sufficiently strong", "sharp increases in unemployment")
     say("紧缩加重了收缩吗？\\chref{ch:multipliers}讲过这场争论。")
     told("ch68_multipliers", "\\guidequestion{衰退时削减赤字，债务率会下降还是上升？}")
     has("ry_selfdefeating", "self-defeating"), has("rs_austerity", "a moderate amount of it is probably part")
@@ -965,24 +1000,34 @@ def debate(F, Y, Q):
     has("pc_unfounded", "unfounded fears"), has("b14_spreads", "According to the European Central Bank",
                                                  "according to the Bundesbank")
     d = F["b14_date"]
-    said("2014 年 2 月 7 日，它说，有重要的理由认为", d[3], 2, d[2])
+    said("它在 2014 年 2 月 7 日公布的裁定里说，有重要的理由认为", d[3], 2, d[2])
     has("b14_reasons", "important reasons to assume"), has("b14_neutralise", "neutralise spreads")
     has("b14_unlimited", "up to an unlimited amount")
     v = F["b14_votes"]
     said("法院以 6 票对 2 票，把问题提交欧盟法院预先裁决", *v)
-    has("b14_referred", "referred several questions"), has("b14_restrictive", "interpreted restrictively")
+    has("b14_referred", "referred several questions")
+    has("cj_note", "A reference for a preliminary ruling", "the interpretation of European Union law",
+        "the validity of a European Union act")
+    say("预先裁决，指成员国法院就欧盟法的解释或欧盟机构的行为是否有效请欧盟法院作答")
+    has("b14_restrictive", "interpreted restrictively", "conformity with primary law could be achieved")   # EU primary law
     c = F["cj_date"]
     said("2015 年 6 月 16 日，欧盟法院裁定，计划与欧盟法相容", c[1], 6, c[0])
     has("cj_head", "is compatible with EU law"), has("cj_monetary", "falls within monetary policy")
     has("cj_indirect", "indirect effects"), has("cj_indirectly", "only indirectly, from market operators")
-    has("cj_secondary", "effect equivalent"), has("cj_period", "a minimum period")
+    has("cj_secondary", "effect equivalent"), has("cj_period", "a minimum period", "the ESCB intends")
+    has("cj_safeguards", "will not, in practice, have an effect equivalent")
+    say("欧洲中央银行体系由欧洲央行与欧盟各国的中央银行组成（本书的解读）")
+    say("欧洲央行在法院上解释，欧洲中央银行体系打算在国债发行与买入之间留出一段最短的时间")
+    say("法院认为，这类保障让计划实际上不会产生那样的效果")
     b = F["b16_date"]
     said("2016 年 6 月 21 日，德国联邦宪法法院驳回了针对计划的宪法诉愿", b[3], 6, b[2])
     has("b16_head", "unsuccessful"), has("b16_objections", "serious objections")
     has("b16_accepts", "without questioning"), has("b16_monetary", "to the largest extent monetary")
     has("sh_signaled", "likely signaled"), has("sh_dooms", "dooms to failure")
-    said("讨论纪要里，布兰查德（Olivier Blanchard，1948 年生）说，三个问题里两个原则上都较容易解决", F["loc_blanchard"][0])
+    said("讨论纪要里，布兰查德（Olivier Blanchard，1948 年生）说，往后看五到十年，三个问题里两个原则上都较容易解决",
+         F["loc_blanchard"][0])
     assert F["gd_solvable"] == [2, 3]
+    has("gd_solvable", "over the longer run of five to ten years")
     has("gd_blanchard", "more worrisome"), has("gd_trend", "trend and cyclical components")
     has("rs_adds", "adds a competitiveness crisis"), has("rs_doubts", "raise some doubts")
     has("rs_consequence", "a consequence, not a cause"), has("rs_reflection", "the direction of capital flows")
@@ -991,11 +1036,14 @@ def debate(F, Y, Q):
     u = F["rs_ulc"]
     assert 2008 - 1999 == u[0]
     has("rs_ulc", "fell by almost 3 percent in Germany")
-    said("Reis 说，1999—2008 年这 9 年里，德国的单位劳动成本下降近 3\\%，西班牙上升近 34\\%", 1999, 2008, *u)
+    said("Reis 说，竞争力论通常的依据是，1999—2008 年这 9 年里，德国的单位劳动成本下降近 3\\%，西班牙上升近 34\\%", 1999, 2008, *u)
     said("可往前再看 10 年，危机国家的实际单位劳动成本一直涨得更快", F["rs_10"][0])
     has("rs_allalong", "there all along")
     said("为什么到 2008 年以后才引发深重的危机", F["rs_why"][1])
     has("rs_why", "at least two decades old"), has("gd_friedman", "long before the launch of the euro")
+    has("rs_endemic", "an endemic and worrisome feature", "less obvious", "or even played a significant role")
+    say("他承认，地区之间的竞争力差距是欧盟一个长久而令人担忧的特点",
+        "没那么清楚的，是这些差距有没有引发这次危机，甚至有没有起重要的作用")
     has("sh_expost", "less competitive ex post"), has("gd_growth", "agreeing with Blanchard")
 
 
@@ -1014,6 +1062,7 @@ def sources_box(F, Y, Q):
     has("mt_greece", "owing to market closure")
     said("Lane 2012 年在《经济展望杂志》上的文章，列在他 2013 年论文的参考文献里", F["la_jep"][0], Y["la_title"])
     has("la_jep", "Journal of Economic Perspectives")
+    said("五位主席给最后阶段定的期限 2025 年已经过去", F["fv_final"][0])
     said("他的看法按 2013 年的论文引用", Y["la_title"])
 
 
@@ -1034,7 +1083,7 @@ def legacy(F, Y, Q):
 
 
 def takeaways(F, Y, Q):
-    said("2007 年西班牙的逆差全在私人部门，希腊的约一半在政府", 2007)
+    said("2007 年西班牙的逆差全在私人部门，希腊的一半上下在政府", 2007)
     said("希腊 2012 年的债券交换名义减记 53.5\\%", Y["g2_206"], F["g2_haircut"][0])
 
 
@@ -1294,7 +1343,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 69")
 
 
-MARKERS = {"本书的解读": 29, "本书的计算": 13, "本书的推导": 0, "本书的概括": 6, "本书的设定": 2, "本书的核对": 1}
+MARKERS = {"本书的解读": 39, "本书的计算": 18, "本书的推导": 0, "本书的概括": 6, "本书的设定": 2, "本书的核对": 1}
 KEY_TERMS = (("骤停", "sudden stop"), ("厄运循环", "diabolical loop"), ("证券市场计划", "Securities Markets Programme"),
              ("长期再融资操作", "long-term refinancing operation"), ("直接货币交易", "Outright Monetary Transactions"),
              ("内部贬值", "internal devaluation"), ("私人部门参与", "private sector involvement，PSI"),

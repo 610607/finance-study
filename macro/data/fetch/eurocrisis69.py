@@ -18,8 +18,10 @@ Three snapshots:
                      Portugal, Spain, Italy and Germany, January 2007 to November 2026 (an empty cell where Eurostat
                      has no value)
   eurocrisis_ameco   AMECO's current account (UBCA), general government net lending (UBLG) and gross debt (UDGG), all
-                     per cent of GDP, and the unemployment rate (ZUTN): Greece, Ireland, Portugal, Spain, Italy,
-                     Germany and Japan, 2000-2025, from the archive Chapter 50 read (an empty cell where AMECO has NA)
+                     per cent of GDP, the unemployment rate (ZUTN) and the net lending of the total economy (UBLA, per
+                     cent of GDP: the current account plus the capital account): Greece, Ireland, Portugal, Spain,
+                     Italy, Germany and Japan, 2000-2025, from the archive Chapter 50 read (an empty cell where AMECO
+                     has NA)
 
 The .json of eurocrisis_facts lists every document with a URL and the SHA-256 of the copy read; the data snapshots
 list theirs under "documents". This script fetches each into the cache with verify_web_quotes.fetch (documents only).
@@ -65,6 +67,8 @@ SERIES = {
              "procedure (based on ESA 2010)", "(Percentage of GDP at current prices (excessive deficit procedure))"),
     "unemployment": ("AMECO1.TXT", "1.0.0.0.ZUTN", "Unemployment rate: total :- Member States: definition EUROSTAT",
                      "(Percentage of active population)"),
+    "nation": ("AMECO10.TXT", "1.0.310.0.UBLA", "Net lending (+) or net borrowing (-): total economy",
+               "(Percentage of gross domestic product at current prices)"),
 }
 COUNTRIES = {"GRC": "Greece", "IRL": "Ireland", "PRT": "Portugal", "ESP": "Spain", "ITA": "Italy", "DEU": "Germany",
              "JPN": "Japan"}
