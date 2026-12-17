@@ -1,0 +1,163 @@
+{
+  "title": "The zero lower bound, quantitative easing and forward guidance: quotations of the FOMC's statements of 16 December 2008, 18 March 2009, 3 November 2010, 9 August 2011, 13 September 2012 and 12 December 2012, Bernanke's speeches of 21 November 2002 and 31 August 2012, Eggertsson and Woodford (2003), Krishnamurthy and Vissing-Jorgensen (2011), Campbell, Evans, Fisher and Justiniano (2012), Del Negro, Giannoni and Patterson (2012, revised 2015), Gagnon, Raskin, Remache and Sack (2011), the Bank of Japan's release of 9 March 2006, Ugai (2006), Bech and Malkhozov (2016), Joyce, Tong and Woods (2011), the ECB's press release of 5 June 2014, the Swiss National Bank's press release of 15 January 2015, and the FOMC's Statement on Longer-Run Goals and Monetary Policy Strategy as amended in August 2020 and August 2025",
+  "source": "federalreserve.gov (the FOMC's statements, the press release of 27 August 2020, the 2025 statement on longer-run goals, Bernanke's speeches); brookings.edu (the three Brookings Papers with their comments and general discussions); newyorkfed.org (Staff Report 574, the Economic Policy Review); boj.or.jp (the release of 9 March 2006, Working Paper 06-E-10); bis.org (the BIS Quarterly Review of March 2016); bankofengland.co.uk (the Quarterly Bulletin 2011 Q3); ecb.europa.eu (the press release of 5 June 2014); snb.ch (the press release of 15 January 2015)",
+  "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20081216b.htm",
+  "series": "id, dynasty (the country: 美国, 日本, 英国, 欧元区, 瑞士, or 国际 for findings across countries), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch66.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page, or the PDF page where the document prints no page number; 'web page' for the HTML pages), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "The FOMC's statements, the Board's press release of 27 August 2020, the 2025 statement on longer-run goals and Bernanke's speeches are works of the United States government, in the public domain (17 U.S.C. § 105); the Board's website: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The Bank of Japan's release and working paper: the Bank's terms allow its material to be copied with the Bank credited as the source (row bjcr of alternatives_facts). The ECB's press release: the ECB's terms: 'users of this website may make free use of the information obtained directly from it subject to the following conditions: When such information is distributed or reproduced, it must appear accurately and the ECB must be cited as the source.' (row ecb_terms of monetarism_facts). The BIS Quarterly Review: the original content can be found at https://www.bis.org, and the translations in the book are not official BIS translations. The Brookings Papers (Brookings Institution), the Federal Reserve Bank of New York's Staff Report and Economic Policy Review, the Bank of England's Quarterly Bulletin and the Swiss National Bank's press release: short phrases in Chinese translation, the pages cited. No figure, chart or table of any source is reproduced: the chapter's figures are drawn from the book's own calculation of Eggertsson and Woodford's model and from the BIS's policy rates and central bank total assets (snapshot zlb_policy). No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the e-mail lines of Bech and Malkhozov and of Del Negro, Giannoni and Patterson, Ugai's e-mail line with the Bank of Japan's address and permission note, Gagnon et al.'s correspondence line and thanks, Eggertsson and Woodford's thanks, the SNB release's contact block and the ECB release's media contact lines are left out.",
+  "used_in": [
+    66
+  ],
+  "fetch": "data/fetch/zlb66.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 66 (references_zh.tex): fomc2008, fomc2009, fomc2010, fomc2011, fomc2012sep, fomc2012dec, bernanke2002d, bernanke2012, ew2003, krishnamurthy2011, campbell2012, delnegro2015, gagnon2011, boj2006, ugai2006, bech2016, joyce2011, ecb2014, snb2015, fomc2020, fomc2025.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. The three Brookings Papers carry their comments and general discussions in the same PDF: the rows of the general discussions (kv_gagnon, kv_agree, kv_habitat, kv_distinction, ce_discussion, ce_romer, ce_plain, ce_kohn, ce_reasons) quote the journal's summary of what each participant said, not the words spoken; the rows of Benjamin M. Friedman's comment on Eggertsson and Woodford (ew_comment, ew_friedman, ew_mechanisms) quote his written comment. Del Negro, Giannoni and Patterson's paper is read in its revision of December 2015 (row dg_revised). Readings of the numbers (checks/check_ch66.py): the figures its rules name, in order (a row without rules reads none); English cardinals as numbers; '1/4' as a ratio.",
+  "sources": {
+    "fomc0812_66": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20081216b.htm",
+      "format": "html",
+      "sha256": "4f2b7339f27a4d7c2edfa2048ad3232f326d427097ebd8f0f08b74a01628bbb0",
+      "version": "Federal Open Market Committee, statement of 16 December 2008: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "fomc0903_66": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20090318a.htm",
+      "format": "html",
+      "sha256": "b705921cfeb24ab392b85bcd2803e9c13f5ba52f80e61687c09fa869d0e1c92f",
+      "version": "Federal Open Market Committee, statement of 18 March 2009: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "fomc1011_66": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20101103a.htm",
+      "format": "html",
+      "sha256": "707d14214b65d142cef1197de273ee28892c30087b4fcffffd77577bd4bb835b",
+      "version": "Federal Open Market Committee, statement of 3 November 2010: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "fomc1108_66": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20110809a.htm",
+      "format": "html",
+      "sha256": "ea278ea9d19e47e5113ce9849a6477c24800a79835722d73f27d7b9d91cb57ac",
+      "version": "Federal Open Market Committee, statement of 9 August 2011: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "fomc1209_66": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20120913a.htm",
+      "format": "html",
+      "sha256": "a78074f06195459b8b9e98cd2a1deed74ab834941bf3b0dde69f5d276cd4ee63",
+      "version": "Federal Open Market Committee, statement of 13 September 2012: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "fomc1212_66": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20121212a.htm",
+      "format": "html",
+      "sha256": "0bcce6e743cc73bfa652bf6ae2529aee2741f2e48c262485b7d6889d36ce422e",
+      "version": "Federal Open Market Committee, statement of 12 December 2012: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "bern02_66": {
+      "url": "https://www.federalreserve.gov/boarddocs/speeches/2002/20021121/default.htm",
+      "format": "html",
+      "sha256": "4ff6811313c40d0de8249579b7f3772637214e3ff39a012b335e701efbc3a643",
+      "version": "Ben S. Bernanke, 'Deflation: Making Sure \"It\" Doesn't Happen Here', remarks before the National Economists Club, Washington, D.C., 21 November 2002: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "bern12_66": {
+      "url": "https://www.federalreserve.gov/newsevents/speech/bernanke20120831a.htm",
+      "format": "html",
+      "sha256": "9304450193c4bf1be2ac2c0f16a4d8714348f083398106983e5efad31c7bad63",
+      "version": "Ben S. Bernanke, 'Monetary Policy since the Onset of the Crisis', at the Federal Reserve Bank of Kansas City Economic Symposium, Jackson Hole, Wyoming, 31 August 2012: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "ew03_66": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2003/01/2003a_bpea_eggertsson.pdf",
+      "format": "pdf",
+      "sha256": "ac15782ef986ebfdcffd3e96f62c838797a47454eeb09a4eac2bf8e880f04211",
+      "version": "Gauti B. Eggertsson and Michael Woodford, 'The Zero Bound on Interest Rates and Optimal Monetary Policy', Brookings Papers on Economic Activity 2003(1), pp. 139-233, with the comments of Benjamin M. Friedman and Michael Mussa and the general discussion (printed page = PDF page + 138), the PDF on the Brookings Institution's website; the authors' thanks are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "kvj11_66": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2016/07/2011b_bpea_krishnamurthy.pdf",
+      "format": "pdf",
+      "sha256": "cb51ba6cfee807ebc3bc3c2cac00b04b89496ba49311a84696941c2c5a38c29a",
+      "version": "Arvind Krishnamurthy and Annette Vissing-Jorgensen, 'The Effects of Quantitative Easing on Interest Rates: Channels and Implications for Policy', Brookings Papers on Economic Activity, Fall 2011, pp. 215-287, with the comments and the general discussion (printed page = PDF page + 214), the PDF on the Brookings Institution's website",
+      "retrieved": "2026-12-17"
+    },
+    "cefj12_66": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2012/03/2012a_Evans.pdf",
+      "format": "pdf",
+      "sha256": "a3028b78f141c10b29ffbc94a5899f066d049922b2dc1c630d834a07ba55bd57",
+      "version": "Jeffrey R. Campbell, Charles L. Evans, Jonas D. M. Fisher and Alejandro Justiniano, 'Macroeconomic Effects of Federal Reserve Forward Guidance', Brookings Papers on Economic Activity, Spring 2012, pp. 1-80, with the comments and the general discussion (printed page = PDF page), the PDF on the Brookings Institution's website",
+      "retrieved": "2026-12-17"
+    },
+    "dgp12_66": {
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr574.pdf",
+      "format": "pdf",
+      "sha256": "f6241aef560736653aefe19d24ceffcdb728b18d2923b36f8cc066d54cccb9d7",
+      "version": "Marco Del Negro, Marc Giannoni and Christina Patterson, 'The Forward Guidance Puzzle', Federal Reserve Bank of New York Staff Reports no. 574, October 2012, revised December 2015, the PDF on the Federal Reserve Bank of New York's website; the authors' e-mail lines are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "grrs11_66": {
+      "url": "https://www.newyorkfed.org/medialibrary/media/research/epr/11v17n1/1105gagn.pdf",
+      "format": "pdf",
+      "sha256": "e6ca810012ec8ab73ffb1a6eabbb291a732efb897130fdaf4b9fe89204d533a0",
+      "version": "Joseph Gagnon, Matthew Raskin, Julie Remache and Brian Sack, 'Large-Scale Asset Purchases by the Federal Reserve: Did They Work?', FRBNY Economic Policy Review 17(1), May 2011, pp. 41-59 (printed page = PDF page + 40), the PDF on the Federal Reserve Bank of New York's website; the authors' correspondence line and thanks are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "boj06_66": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2006/k060309.htm",
+      "format": "html",
+      "sha256": "ddf19d149de833e92ae11a832f7f1a4ce00790247ac1c9b36b66253c4dc513a4",
+      "version": "Bank of Japan, 'Change in the Guideline for Money Market Operations', release of 9 March 2006, with its attachment, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17"
+    },
+    "ugai06_66": {
+      "url": "https://www.boj.or.jp/en/research/wps_rev/wps_2006/data/wp06e10.pdf",
+      "format": "pdf",
+      "sha256": "324dd7f7d75df4473ad343f5f113b692a2480ee468d988ea8d147466be6774fb",
+      "version": "Hiroshi Ugai, 'Effects of the Quantitative Easing Policy: A Survey of Empirical Analyses', Bank of Japan Working Paper Series No. 06-E-10, July 2006, the PDF on the Bank of Japan's website; the author's e-mail line, the Bank's address and the permission note of the cover are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "bm16_66": {
+      "url": "https://www.bis.org/publications/how-have-central-banks-implemented-negative-policy-rates_0.pdf",
+      "format": "pdf",
+      "sha256": "2ca56a81f0414ce92e17370c89c3e864d05eac5670a4d3255e8adbcbee8e0ff8",
+      "version": "Morten Bech and Aytek Malkhozov, 'How have central banks implemented negative policy rates?', BIS Quarterly Review, March 2016, pp. 31-44 (printed page = PDF page + 30), the PDF on the BIS website (the address https://www.bis.org/publ/qtrpdf/r_qt1603e.pdf gives a landing page that links to it); the authors' e-mail lines are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "jtw11_66": {
+      "url": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2011/the-uks-quantitative-easing-policy-design-operation-and-impact.pdf",
+      "format": "pdf",
+      "sha256": "643dca5e1cd275ea8818f37b28a10b5bab0d36b852573c3254ebf85a14726907",
+      "version": "Michael Joyce, Matthew Tong and Robert Woods, 'The United Kingdom's quantitative easing policy: design, operation and impact', Bank of England Quarterly Bulletin 2011 Q3, pp. 200-212 (printed page = PDF page + 199), the PDF on the Bank of England's website",
+      "retrieved": "2026-12-17"
+    },
+    "ecb14_66": {
+      "url": "https://www.ecb.europa.eu/press/pr/date/2014/html/pr140605_3.en.html",
+      "format": "html",
+      "sha256": "bd02d02c843121f4b65eaf8b10b192b4a3c2dc1192b72f50fe39fd411828c1e1",
+      "version": "European Central Bank, 'Deposit facility interest rate cut effective as of 11 June 2014', press release of 5 June 2014, the page of the ECB's website, read as text (tags removed); the media contact lines are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "snb15_66": {
+      "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/communication/press-releases/2015/pre_20150115/publications0_en/pre_20150115.en.pdf",
+      "format": "pdf",
+      "sha256": "c332bf87af84a1ae13484fd49d9fccfa2d26de89d13dc85b1aa7275e9a208a11",
+      "version": "Swiss National Bank, 'Swiss National Bank discontinues minimum exchange rate and lowers interest rate to -0.75%', press release, Zurich, 15 January 2015, the PDF on the SNB's website; the communications contact block (post box, telephone, e-mail) is not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "lrg20_66": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200827a.htm",
+      "format": "html",
+      "sha256": "c358a6e8e647774738be49ab6c0656e2a8dde3df974ee77cb5524a339da15682",
+      "version": "Board of Governors of the Federal Reserve System, press release of 27 August 2020, 'Federal Open Market Committee announces approval of updates to its Statement on Longer-Run Goals and Monetary Policy Strategy': the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "lrg25_66": {
+      "url": "https://www.federalreserve.gov/monetarypolicy/monetary-policy-strategy-tools-and-communications-statement-on-longer-run-goals-monetary-policy-strategy-2025.htm",
+      "format": "html",
+      "sha256": "9000a11016dff6808fc720d625df6493ed42dc50d98c44296f1f6c63b6a3cbde",
+      "version": "Federal Open Market Committee, '2025 Statement on Longer-Run Goals and Monetary Policy Strategy' (adopted effective 24 January 2012, as amended effective 22 August 2025): the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    }
+  }
+}
