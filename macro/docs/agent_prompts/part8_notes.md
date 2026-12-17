@@ -307,3 +307,23 @@ Notes for the later chapters:
   rather than rounded. Say the first two in the 史料说明.
 - A simulated stock that the accounts tie to another (debt and wealth) should be tied in the code too: carried as two
   states, a rounding error grows when the real rate exceeds the growth rate.
+
+## 第 64 章 `ch:gfc` 2008 年金融危机 (`zh/ch64_gfc.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch64_research.md`. The Financial Crisis Inquiry Report
+(2011) for the events; Gorton (2008) and Gorton and Metrick (2009) for the run on repo; Bernanke's speeches and
+testimony of 2008–2010 and the Board's press releases for the response; the SCAP (2009); Iceland's Special Investigation
+Commission (2010) for the case; Taylor (2007) against Bernanke (2010) on low rates, Bernanke against the commission on
+Lehman. Data from the Board's data download program (commercial paper, H.15, H.4.1), Shiller and the BEA. Hands
+Chapter 65 its question, and names Chapters 66 and 76.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 65 (the question; frictions in the mainstream
+models), Ch 66 (large purchases of long-term securities), Ch 76 (the hierarchy of money).
+
+Notes for the later chapters:
+- Some PDFs (the inquiry report) put digits and signs in Unicode's private use area: give the source a `charmap` in the
+  snapshot (private-use characters only) and let verify_web_quotes.py's `remap` map them back before comparing.
+- The Board's data download program gives whole releases as zips of SDMX-style XML; H.4.1 and commercial paper are in
+  millions; an ended line is −999999 (H.4.1) and a missing day −9999 (H.15). Leave them empty and say so in the notes.
+- When the book groups the lines of a balance sheet, name the groups in the snapshot's notes and the caption, compute
+  'other' as the total less the groups, and assert it is not negative.

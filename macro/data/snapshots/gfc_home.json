@@ -1,0 +1,24 @@
+{
+ "title": "Shiller's real home price index of the United States, monthly, 1990-2012",
+ "source": "Robert J. Shiller, 'US Home Prices 1890-Present' (Fig3-1.xls, the data of Figure 3.1 of Irrational Exuberance, 3rd edition, 2015, as updated by him), his data page at Yale",
+ "url": "http://www.econ.yale.edu/~shiller/data/Fig3-1.xls",
+ "series": "year; month; index: his real home price index, 1890 = 100 (column B of the sheet Data). Values are the workbook's cells to ten significant figures.",
+ "retrieved": "2026-12-15",
+ "license": "Shiller's workbooks carry no terms of use; ie_data.xls has a sheet 'Disclaimer' (the data and the CAPE ratio were 'developed by Robert J. Shiller using various public sources', with no guarantee of accuracy), and his page (row sh_data of moderation_facts) offers the data for download. The book keeps only the columns and years it uses (1990-2012 here), cites him (bibitem shiller62) and does not reproduce his figures; the charts of the chapter are its own.",
+ "used_in": [
+  64
+ ],
+ "fetch": "data/fetch/gfc64.py",
+ "citation": "shiller62",
+ "notes": "The same copy of the workbook as moderation_home (Chapter 62). The workbook dates month m of year y as y + (m - 0.5)/12; data/fetch/gfc64.py checks this and that every month of 1990-2012 is there. checks/check_ch64.py finds the peak, the fall to February 2012 and the earlier month of the same level.",
+ "documents": {
+  "shillerhp_62": {
+   "url": "http://www.econ.yale.edu/~shiller/data/Fig3-1.xls",
+   "format": "xls",
+   "sha256": "d664da26a5abefb3071b6f9e46a7e2bffde05b3c4deb748481d00b0f8a1b3c17",
+   "version": "Shiller's workbook Fig3-1.xls (sheet Data), the copy of 2026-12-15 (data to 2023-01); the same copy as shillerhp_62 of moderation_home",
+   "retrieved": "2026-12-15",
+   "user_agent": "curl/8"
+  }
+ }
+}

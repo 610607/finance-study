@@ -1,0 +1,48 @@
+{
+ "title": "The Federal Reserve's assets, Wednesday levels, 2007-2010, for its balance sheet in the crisis in Chapter 64",
+ "source": "Board of Governors of the Federal Reserve System, Data Download Program, release H.4.1, Factors Affecting Reserve Balances (the whole release as one zip of SDMX-style XML, H41_data.xml)",
+ "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip",
+ "series": "date (the Wednesday); then the Wednesday levels, millions of dollars, as the XML prints them, empty where a line had ended: total (RESPPMA_N.WW, total assets less eliminations from consolidation); treasury, agency, mbs (securities held outright: U.S. Treasury securities, federal agency debt, mortgage-backed securities); taf (term auction credit); primary, secondary, seasonal (loans: primary, secondary and seasonal credit); pdcf (primary dealer and other broker-dealer credit); amlf (the Asset-Backed Commercial Paper Money Market Mutual Fund Liquidity Facility); cpff (net portfolio holdings of Commercial Paper Funding Facility LLC); mmiff (LLCs funded through the Money Market Investor Funding Facility); talf (loans of the Term Asset-Backed Securities Loan Facility); talf_llc (net portfolio holdings of TALF LLC); ml1, ml2, ml3 (net portfolio holdings of Maiden Lane LLC, Maiden Lane II LLC and Maiden Lane III LLC); aig (credit extended to American International Group, net); aia_alico (preferred interests in AIA Aurora LLC and ALICO Holdings LLC); swaps (central bank liquidity swaps); repo (repurchase agreements); other_credit (other credit extensions)",
+ "retrieved": "2026-12-17",
+ "license": "Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites it and says which statements are its own calculation.",
+ "used_in": [
+  64
+ ],
+ "fetch": "data/fetch/gfc64.py",
+ "citation": "frbh412026",
+ "notes": "The book's seven groups (checks/check_ch64.py and figsrc/fig_ch64.py): Treasuries (treasury); agency debt and mortgage-backed securities (agency + mbs); lending to depository institutions (taf + primary + secondary + seasonal); facilities for markets (pdcf + amlf + cpff + mmiff + talf + talf_llc); rescues (ml1 + ml2 + ml3 + aig + aia_alico); swaps with foreign central banks (swaps); other (total less the six groups: repurchase agreements, other credit extensions, gold, coin, premiums, bank premises and the rest). The grouping is the book's own. data/fetch/gfc64.py checks that each line keeps its short description (see 'definitions'; the Board marks ended lines 'Discontinued') and that every observation was read; the release's code for an ended line (-999999) is left empty. Chapter 4 gives the total assets of 3 September and 31 December 2008 from another copy of the same release.",
+ "definitions": {
+  "RESPPMA_N.WW": "Assets: Total Assets: Total assets (Less eliminations from consolidation): Wednesday level",
+  "RESPPALGUO_N.WW": "Assets: Securities Held Outright: U.S. Treasury securities: Wednesday level",
+  "RESPPALGAO_N.WW": "Assets: Securities Held Outright: Federal agency debt securities: Wednesday level",
+  "RESPPALGASMO_N.WW": "Assets: Securities Held Outright: Mortgage-backed securities: Wednesday level",
+  "RESPPALT_N.WW": "Discontinued: Assets: Liquidity and Credit Facilities: Term auction credit: Wednesday level",
+  "RESPPALDP_N.WW": "Assets: Liquidity and Credit Facilities: Loans: Primary credit: Wednesday level",
+  "RESPPALDQ_N.WW": "Assets: Liquidity and Credit Facilities: Loans: Secondary credit: Wednesday level",
+  "RESPPALDS_N.WW": "Assets: Liquidity and Credit Facilities: Loans: Seasonal credit: Wednesday level",
+  "H0.RESPPALDD_N.WW": "Discontinued: Assets: Liquidity and Credit Facilities: Loans: Primary dealer and other broker-dealer credit (Through 2010-02-03): Wednesday level",
+  "H0.RESPPALDF_N.WW": "Discontinued: Assets: Liquidity and Credit Facilities: Loans: Asset-Backed Commercial Paper Money Market Mutual Fund Liquidity Facility (Through 2010-02-03): Wednesday level",
+  "H0.RESPPAACH_N.WW": "Discontinued: Assets: Liquidity and Credit Facilities: Net portfolio holdings of Commercial Paper Funding Facility LLC: Wednesday level",
+  "H0.RESPPAAMMIH_N.WW": "Discontinued: Assets: Liquidity and Credit Facilities: Net portfolio holdings of LLCs funded through the Money Market Investor Funding Facility: Wednesday level",
+  "H0.RESPPALDT_N.WW": "Discontinued: Assets: Liquidity and Credit Facilities: Loans: Term Asset-Backed Securities Loan Facility: Wednesday level",
+  "H0.RESPPAATALH_N.WW": "Discontinued: Assets: Net Portfolio Holdings of TALF LLC: Net portfolio holdings of TALF LLC: Wednesday level",
+  "RESPPAAML1H_N.WW": "Discontinued: Assets: Net Portfolio Holdings of Maiden Lane LLCs: Net portfolio holdings of Maiden Lane LLC: Wednesday level",
+  "RESPPAAML2H_N.WW": "Discontinued: Assets: Net Portfolio Holdings of Maiden Lane LLCs: Net portfolio holdings of Maiden Lane II LLC: Wednesday level",
+  "RESPPAAML3H_N.WW": "Discontinued: Assets: Net Portfolio Holdings of Maiden Lane LLCs: Net portfolio holdings of Maiden Lane III LLC: Wednesday level",
+  "H0.RESPPALDG_N.WW": "Discontinued: Assets: Liquidity and Credit Facilities: Loans: Credit extended to American International Group, Inc., Net: Wednesday level",
+  "H0.RESPPAAAAAI_N.WW": "Discontinued: Assets: Preferred Interests: Preferred interests in AIA Aurora LLC and ALICO Holdings LLC: Wednesday level",
+  "RESH4SCS_N.WW": "Assets: Central Bank Liquidity Swaps: Central bank liquidity swaps: Wednesday level",
+  "RESPPALGTR_N.WW": "Assets: Other: Repurchase agreements: Wednesday level",
+  "RESPPALDC_N.WW": "Assets: Liquidity and Credit Facilities: Loans: Other credit extensions: Wednesday level"
+ },
+ "documents": {
+  "h41_64": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip",
+   "format": "zip",
+   "sha256": "0d58de73c7b49f09fd579f9dc37ba98a450ef740f9e9cd8c195e349ce3608510",
+   "version": "H.4.1, the Board's data download of the whole release, one zip of SDMX-style XML, retrieved 2026-12-17 (the file of the release current that day)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8"
+  }
+ }
+}

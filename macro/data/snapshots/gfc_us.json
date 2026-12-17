@@ -1,0 +1,32 @@
+{
+ "title": "US quarterly real GDP, 2005Q1-2011Q4, for the recession of 2008-2009 in Chapter 64",
+ "source": "U.S. Bureau of Economic Analysis, National Income and Product Accounts (tables 1.1.6 and 1.1.9), the bulk files of the NIPA release",
+ "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+ "series": "date (the first day of the quarter); A191RX: real gross domestic product, millions of chained 2017 dollars, seasonally adjusted annual rate (table 1.1.6, line 1)",
+ "retrieved": "2026-12-14",
+ "license": "BEA: public domain, 'Unless stated otherwise, the information posted on the BEA web site is in the public domain and may be used or reproduced without specific permission.' with the credit line 'Source: U.S. Bureau of Economic Analysis' (row bea_pd of rbc_facts). The book cites it (bibitem bea53) and says which statements are its own calculation.",
+ "used_in": [
+  64
+ ],
+ "fetch": "data/fetch/gfc64.py",
+ "citation": "bea53",
+ "notes": "The same copies of NipaDataQ.txt and SeriesRegister.txt as moderation_us (Chapter 62); the values are copied without the thousands separators. checks/check_ch64.py finds the peak and the trough, the fall between them, the quarter in which the peak was regained, and the average annual pace of the fall in 2008Q4 and 2009Q1, 100[(X_2009Q1 / X_2008Q3)^2 - 1]. Bernanke (2009) said 'nearly 6 percent' from the data of his time (row bs09_gdp6 of gfc_facts).",
+ "documents": {
+  "beaq_62": {
+   "url": "https://apps.bea.gov/national/Release/TXT/NipaDataQ.txt",
+   "format": "csv",
+   "sha256": "56e46669144568702da248a9eb8894d889c1b00c81ce351fb05739351baf63dd",
+   "version": "the BEA's bulk file of quarterly NIPA values (NipaDataQ.txt); the same copy as beaq_56 of endogenous_bea; the same copy as beaq_62 of moderation_us",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  },
+  "bearg_62": {
+   "url": "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",
+   "format": "csv",
+   "sha256": "ca115f99e36952117ab91fdecc1b1a602296d6d70ee05ab5efec0a76d093c0d0",
+   "version": "the BEA's register of the NIPA series (SeriesRegister.txt); the same copy as bearg_56 of endogenous_bea; the same copy as bearg_62 of moderation_us",
+   "retrieved": "2026-12-14",
+   "user_agent": "curl/8"
+  }
+ }
+}

@@ -17,7 +17,8 @@ same for the other rows of a quotation snapshot (columns id, value, numeral, fil
 `format` is pdf (text extracted with pdftotext), html (tags removed), json (all string values),
 txt, or image (a scanned page read by eye: such rows are counted but not checked here, and the
 source entry says which page was read). An entry may add "user_agent" for a host that refuses the default
-one. Each document is downloaded once into
+one, and "charmap" for a PDF whose fonts put characters in Unicode's private use area: an object that maps each
+such character to the one printed, applied to the extracted text before it is normalized. Each document is downloaded once into
 $WEB_CACHE (default ~/.cache/finance-study/web) and its SHA-256 is compared with the one recorded
 when the chapter was written; a different hash is reported (the site may have changed the file)
 but the quotations are still searched. Text and quotation are compared after normalizing
@@ -49,6 +50,15 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) finance-study quotation check"
 # A space next to a Chinese character is dropped: pdftotext turns the line ends of a Chinese text into spaces,
 # and Chinese writing has none of its own (applied to text and quotation alike, so no match is lost).
 CJK_GAP = re.compile(r"(?<=[\u3000-\u303f\u3400-\u9fff]) | (?=[\u3000-\u303f\u3400-\u9fff])")
+
+
+def remap(text: str, src: dict) -> str:
+    """The text with the source's "charmap" applied (characters the PDF's fonts put in the private use area)."""
+    m = src.get("charmap")
+    if not m:
+        return text
+    assert all(len(k) == 1 and 0xE000 <= ord(k) <= 0xF8FF for k in m), "charmap maps private-use characters only"
+    return text.translate(str.maketrans(m))
 
 
 def normalize(s: str) -> str:
@@ -144,7 +154,7 @@ def main(paths: list[Path], offline: bool) -> None:
                     path, msg = fetch(key, src, offline)
                     if msg:
                         notes.append(f"{snap.name}:{key}: {msg}")
-                    texts[key] = normalize(text_of(path, src["format"])) if path else None
+                    texts[key] = normalize(remap(text_of(path, src["format"]), src)) if path else None
                 if texts[key] is None:
                     skipped += 1
                     continue
