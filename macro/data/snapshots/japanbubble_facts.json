@@ -8,7 +8,8 @@
   "used_in": [
     58,
     59,
-    64
+    64,
+    66
   ],
   "fetch": "data/fetch/japanbubble58.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 58 (references_zh.tex): plaza1985, louvre1987, okina2001, nakaso2001, chk2008, koo2011, krugman1998, bernanke2003, backstrom1997, fsa2002, fsa2006 (the FSA's terms of use, rows fsa_pdl and fsa_cite), bojdata58 (the Bank of Japan's terms and the notice on its API, rows boj_copy and boj_api), nomura58, loc58.",

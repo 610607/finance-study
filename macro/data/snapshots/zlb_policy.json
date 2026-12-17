@@ -1,0 +1,86 @@
+{
+ "title": "Central bank policy rates (monthly, end of period) and central bank total assets as a percentage of GDP (quarterly) of the United States, the euro area, Japan, the United Kingdom and Switzerland, from 2006 (BIS)",
+ "source": "Bank for International Settlements, BIS Data Portal (datasets WS_CBPOL, central bank policy rates, and WS_CBTA, central bank total assets)",
+ "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US?format=csv",
+ "series": "series (rate: the central bank policy rate, per cent per annum, end of month, WS_CBPOL; assets: central bank total assets, percentage of GDP, quarterly, the BIS-spliced series adjusted for breaks, WS_CBTA), country (US United States, XM euro area, JP Japan, GB United Kingdom, CH Switzerland), period (YYYY-MM for the rates, YYYY-Qn for the assets), value (as the responses print it); every period from January 2006 (the rates) and 2006-Q1 (the assets) that the responses carry, to November 2026 (the rates) and 2026-Q3 (the assets of the United States, Japan and the United Kingdom) or 2026-Q2 (the euro area and Switzerland)",
+ "retrieved": "2026-12-17",
+ "license": "BIS Data Portal terms (https://data.bis.org/help/legal): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation'. The Chinese labels in the book are not an official BIS translation; the caption of fig:zlb_policy says so.",
+ "citation": "Source: BIS, central bank policy rates (WS_CBPOL) and central bank total assets (WS_CBTA). Bibliography item bis2026cb of Chapter 66.",
+ "used_in": [
+  66
+ ],
+ "fetch": "data/fetch/zlb66.py",
+ "documents": {
+  "bispol_us_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US?format=csv",
+   "format": "csv",
+   "sha256": "5e197f35ba30448c66d54c49a0a67472d51d9aaac6bc2e8968a6deead50234d7",
+   "version": "BIS Data Portal, dataset WS_CBPOL (central bank policy rates), key M.US: United States, monthly, end of period, per cent per annum, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bista_us_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBTA/1.0/Q.US.B.XDF_R_B1GQ._Z.B?format=csv",
+   "format": "csv",
+   "sha256": "900387f9025240ab102c5ccc79912f009d4e42044c8232e5173f21c87b87ebb5",
+   "version": "BIS Data Portal, dataset WS_CBTA (central bank total assets), key Q.US.B.XDF_R_B1GQ._Z.B: United States, quarterly, total assets, BIS-spliced, percentage of GDP, adjusted for breaks, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bispol_xm_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.XM?format=csv",
+   "format": "csv",
+   "sha256": "e2b9dd1327ce46751912a91c48cbc32c91232397fad3e15bbf0a5120055a651c",
+   "version": "BIS Data Portal, dataset WS_CBPOL (central bank policy rates), key M.XM: Euro area, monthly, end of period, per cent per annum, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bista_xm_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBTA/1.0/Q.XM.B.XDF_R_B1GQ._Z.B?format=csv",
+   "format": "csv",
+   "sha256": "bef9222f4ce5670eeb1323f9e3fd2866579371d36ae957c4d64da3333f9c9ef1",
+   "version": "BIS Data Portal, dataset WS_CBTA (central bank total assets), key Q.XM.B.XDF_R_B1GQ._Z.B: Euro area, quarterly, total assets, BIS-spliced, percentage of GDP, adjusted for breaks, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bispol_jp_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.JP?format=csv",
+   "format": "csv",
+   "sha256": "412f90acc937a00c1ff17d80f75e67c6471b340804759a5dbbe49fc094ff622b",
+   "version": "BIS Data Portal, dataset WS_CBPOL (central bank policy rates), key M.JP: Japan, monthly, end of period, per cent per annum, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bista_jp_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBTA/1.0/Q.JP.B.XDF_R_B1GQ._Z.B?format=csv",
+   "format": "csv",
+   "sha256": "a53a2db4dbec7b673105efaa774fd2247fb7c4886a3526b02294d0191f0faee3",
+   "version": "BIS Data Portal, dataset WS_CBTA (central bank total assets), key Q.JP.B.XDF_R_B1GQ._Z.B: Japan, quarterly, total assets, BIS-spliced, percentage of GDP, adjusted for breaks, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bispol_gb_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.GB?format=csv",
+   "format": "csv",
+   "sha256": "c57529706ba74e65dfc301f6d236ebd231b93e1241fa708483320ef104f03022",
+   "version": "BIS Data Portal, dataset WS_CBPOL (central bank policy rates), key M.GB: United Kingdom, monthly, end of period, per cent per annum, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bista_gb_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBTA/1.0/Q.GB.B.XDF_R_B1GQ._Z.B?format=csv",
+   "format": "csv",
+   "sha256": "20a5197009bcda9febabf2ff30490bb0e7daa67f8f4ab3638527ac887242987f",
+   "version": "BIS Data Portal, dataset WS_CBTA (central bank total assets), key Q.GB.B.XDF_R_B1GQ._Z.B: United Kingdom, quarterly, total assets, BIS-spliced, percentage of GDP, adjusted for breaks, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bispol_ch_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.CH?format=csv",
+   "format": "csv",
+   "sha256": "0ff2f959d542b52f7f2b663d5d800c861bd803a7510844d0ec6899977e3b9f23",
+   "version": "BIS Data Portal, dataset WS_CBPOL (central bank policy rates), key M.CH: Switzerland, monthly, end of period, per cent per annum, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  },
+  "bista_ch_66": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBTA/1.0/Q.CH.B.XDF_R_B1GQ._Z.B?format=csv",
+   "format": "csv",
+   "sha256": "2f50696d110b13eb3d64074767824f06d172cc76ed9344307f7bd30ea490a1e4",
+   "version": "BIS Data Portal, dataset WS_CBTA (central bank total assets), key Q.CH.B.XDF_R_B1GQ._Z.B: Switzerland, quarterly, total assets, BIS-spliced, percentage of GDP, adjusted for breaks, the SDMX API v2 response in CSV",
+   "retrieved": "2026-12-17"
+  }
+ },
+ "notes": "The BIS's definitions of the policy rates (the responses' COMPILATION column; data/fetch/zlb66.py checks these words): the United States 'From 19 Dec 1985 onwards: mid-point of the Federal Reserve target rate'; the euro area 'From 18 Sep 2024 onwards: official central bank steering rate is the deposit facility rate' and 'from 15 Oct 2008 to 17 Sep 2024: official central bank liquidity providing, main refinancing operations, fixed rate'; Japan, the Bank of Japan's guideline for the overnight call rate, and 'from 4 Apr 2013 to 20 Sep 2016: no policy rate'; the United Kingdom 'From 3 Aug 2006 onwards: official bank rate'; Switzerland 'From 1 Jan 2000 to 12 June 2019 mid-point of the SNB target range' and 'From 13 June 2019 onwards SNB Policy rate'. The response for Japan carries no month for January and February 2006 (before the Bank's release of 9 March 2006, row bj06_target of zlb_facts) and none from May 2013 to August 2016: the snapshot has no row for those months. The assets are the BIS-spliced series adjusted for breaks (TRANSFORMATION B); for the United Kingdom the BIS's unadjusted series (titled 'long GDP') differs from the adjusted one from 2006-Q1 to 2013-Q2 (2006-Q4: 5.8 against 5.6); for the other four the two are equal from 2006. All observations from 2006 have the status A (normal value)."
+}

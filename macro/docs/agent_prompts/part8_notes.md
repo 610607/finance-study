@@ -353,3 +353,28 @@ Notes for the later chapters:
   caption and the bibliography item.
 - The BIS's one-sided trend is reproduced by running statsmodels' `hpfilter` (λ = 400,000) on the data up to each
   quarter, to its four decimals; the two-sided filter on the whole sample shows the end-point problem.
+
+## 第 66 章 `ch:zlb` 零利率下限、量化宽松与前瞻指引 (`zh/ch66_zlb.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch66_research.md`. The FOMC's statements of 2008–2012 and
+its longer-run statements of 2020 and 2025, Bernanke (2002, 2012) for the zero bound and QE, Eggertsson and Woodford
+(2003) for the model, Krugman (1998) through Chapter 58's snapshot, Gagnon et al. (2011) and Krishnamurthy and
+Vissing-Jorgensen (2011) on QE's channels, Campbell et al. (2012) and Del Negro, Giannoni and Patterson (2015) on
+forward guidance, Joyce, Tong and Woods (2011) for the Bank of England, the ECB (2014), the SNB (2015) and Bech and
+Malkhozov (2016) on negative rates, the Bank of Japan (2006) and Ugai (2006) for Japan's QE of 2001–2006 (the case).
+Data: the BIS's policy rates and central bank total assets (five central banks). Answers Chapter 65's question and
+hands Chapter 67 its own (how the Bank of Japan capped the long rate, and why exit is hard).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 67 (the question; Japan's negative rate),
+68 (multipliers at zero), 70 (a natural rate low for long), 73 (the pandemic purchases), 74 (inflation after 2020's
+averaging), 75 (whether purchases finance the treasury).
+
+Notes for the later chapters:
+- The BIS's policy rates (`WS_CBPOL/1.0/M.<cc>?format=csv`) and central bank total assets
+  (`WS_CBTA/1.0/Q.<cc>.B.XDF_R_B1GQ._Z.B?format=csv`, adjusted for breaks) answer the SDMX API v2 as CSV; quote each
+  country's COMPILATION field in the snapshot's notes. The Fed's rate is the mid-point of its target range (0.125 at
+  zero); the euro area's is the main refinancing rate to 17 September 2024 and the deposit facility rate after; the
+  Bank of Japan has no policy rate from 4 April 2013 to 20 September 2016 (42 months missing): leave them empty in
+  figures and say so in the caption.
+- The Brookings Papers' PDFs carry the comments and general discussions: the discussions are the journal's summaries,
+  not words spoken; say so when quoting them.
