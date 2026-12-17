@@ -1,0 +1,24 @@
+{
+ "title": "Customs duties: gross receipts, refunds and net receipts of the U.S. Treasury, monthly, October 2016 to November 2026, for Chapter 78",
+ "source": "U.S. Department of the Treasury, Bureau of the Fiscal Service, Monthly Treasury Statement, table 4 (Receipts of the United States Government), the line Customs Duties, through the Fiscal Data API",
+ "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_4?filter=classification_desc:eq:Customs%20Duties,record_date:gte:2016-10-01&fields=record_date,classification_desc,current_month_gross_rcpt_amt,current_month_refund_amt,current_month_net_rcpt_amt,src_line_nbr&page%5Bsize%5D=300&sort=record_date",
+ "series": "month (the month of the statement, from its record_date); gross (current_month_gross_rcpt_amt), refund (current_month_refund_amt) and net (current_month_net_rcpt_amt), dollars, as the API prints them",
+ "retrieved": "2026-12-17",
+ "license": "U.S. Department of the Treasury: a work of the United States government, in the public domain. The book cites it and says which statements are its own calculation.",
+ "used_in": [
+  78
+ ],
+ "fetch": "data/fetch/fragmentation78.py",
+ "citation": "mts78",
+ "notes": "The receipts are the duties the Treasury collected in the month, not the duties on the goods entered in the month. The book divides the gross receipts by the Census Bureau's imports of the same month (fragmentation78_trade), as Barr describes his measure (tariff collections relative to imports, row br_effective of fragmentation78_facts): its own calculation. Refunds are reported separately and the net is gross less refunds (checked by data/fetch/fragmentation78.py).",
+ "documents": {
+  "mts_customs78": {
+   "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_4?filter=classification_desc:eq:Customs%20Duties,record_date:gte:2016-10-01&fields=record_date,classification_desc,current_month_gross_rcpt_amt,current_month_refund_amt,current_month_net_rcpt_amt,src_line_nbr&page%5Bsize%5D=300&sort=record_date",
+   "format": "json",
+   "sha256": "3a865ba84c3e5c6247c9ca0bf94af6623d9d031e0d69e733a63bcc90d0f2d013",
+   "version": "Fiscal Data API, Monthly Treasury Statement table 4, the line Customs Duties from October 2016, 122 records (October 2016 to November 2026), retrieved 2026-12-17",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

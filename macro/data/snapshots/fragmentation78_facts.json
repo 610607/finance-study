@@ -1,0 +1,176 @@
+{
+ "title": "Tariffs and fragmentation: quotations of Executive Orders 14257 (2 April 2025) and 14266 (9 April 2025) and Proclamation 11012 (20 February 2026); the Supreme Court's opinion in Learning Resources, Inc. v. Trump (20 February 2026); the speeches of Powell (22 August 2025), Waller (17 July 2025) and Barr (9 October 2025) and the Board's biographies of Waller and Barr; Nelson's FEDS paper 2025-037; Amiti, Redding and Weinstein (CEP Discussion Paper 1603, 2019); Gopinath and Neiman (BFI Working Paper 2025-151); Alfaro and Chor (Jackson Hole, 2023); the WTO's World Trade Report 2023 (section A); the Council of Economic Advisers' note of July 2025; Lagarde's speech of 30 September 2025; the statistical communique of China's National Bureau of Statistics for 2025; the Library of Congress's records of Christopher Waller, Brett Kavanaugh and Michael S. Barr",
+ "source": "www.govinfo.gov; www.supremecourt.gov; www.federalreserve.gov; researchonline.lse.ac.uk; bfi.uchicago.edu; www.kansascityfed.org; www.wto.org; www.whitehouse.gov; www.ecb.europa.eu; www.stats.gov.cn; id.loc.gov",
+ "url": "https://www.govinfo.gov/content/pkg/FR-2025-04-07/pdf/2025-06063.pdf",
+ "series": "id, dynasty (美国, 国际, 欧元区 or 中国), year (of the document, or of the fact it states; of birth for an authority record), year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch78.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs: 'p. N (PDF p. M)', 'Syllabus, p. N (PDF p. M)' and the like for the Supreme Court's opinion, whose parts are each paged from 1, 'unnumbered (PDF p. N)' for an unnumbered page; 'web page' for the pages; 'authority record' for the records), quote (verbatim from the text of the page, the text layer of the PDF or the record), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-17",
+ "license": "Official publications quoted in short passages with the source stated, for criticism and teaching: the United States' (the executive orders and the proclamation in the Federal Register, the Supreme Court's slip opinion, the Council of Economic Advisers' note, the Federal Reserve Board's speeches, biographies and discussion paper, in the public domain; Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts)); the ECB's speech ('Reproduction is permitted provided that the source is acknowledged', row ecb_repro of digitalmoney77_facts); the WTO's report (short quotations with the source stated); the statistical communique of China's National Bureau of Statistics (at most a few words quoted, the rest paraphrased, with the source stated). Papers in copyright, read in the copies their authors' institutions host: Amiti, Redding and Weinstein's discussion paper ('All rights reserved. No part of this publication may be reproduced ... without the prior permission in writing of the publisher', its second page): paraphrased only, never quoted in the book, with the pages cited; Gopinath and Neiman's working paper and Alfaro and Chor's symposium paper: short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. The copies read are not committed. No figure, chart or table of any source is reproduced: figures fig:fr_tariff and fig:fr_shares of the book draw the data snapshots fragmentation78_trade, fragmentation78_customs and fragmentation78_dollar. No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact or acknowledgement line: the authors' e-mail addresses on the title pages of Gopinath and Neiman's and of Nelson's papers, the acknowledgements and affiliations on the title page of Amiti, Redding and Weinstein's paper, the printing marks of the GPO's PDFs (the operator lines and the 'VerDate' and 'Jkt' lines of the Federal Register) and the media contacts of the Federal Reserve's and the ECB's pages are left out. The Library of Congress's authority records are facts of the records; of Kavanaugh's record only the year of birth in its heading and its note on the Supreme Court are used.",
+ "used_in": [
+  78
+ ],
+ "fetch": "data/fetch/fragmentation78.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 78 (references_zh.tex): eo14257, eo14266, procl11012, scotus2026, powell2025jh, waller2025, barr2025, frbbio78 (the two biographies), nelson2025, arw2019, gn2025, alfaro2023, wto2023, cea2025, lagarde2025, nbs2026, loc78.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized, words hyphenated at a line end joined, the line breaks inside Chinese text removed), and each PDF quotation was found on the one PDF page its juan column gives. Printed pages: the Federal Register, PDF page + 15040 (Executive Order 14257), + 15624 (Executive Order 14266) and + 9338 (Proclamation 11012); Nelson's paper and Amiti, Redding and Weinstein's, two pages unnumbered, then PDF page - 2; Gopinath and Neiman's, Alfaro and Chor's and the Council of Economic Advisers' papers, the first page unnumbered, then PDF page - 1; the WTO's section A, PDF page + 15; the Supreme Court's slip opinion, each part (the syllabus, the opinion of the Court, the concurrences and the dissents) paged from 1, so the rows give the part, its page and the PDF page. Gopinath and Neiman's PDF prints 'trade-weighted' hyphenated at a line end, which the text layer joins as 'tradeweighted': the row quotes the joined word. The National Bureau of Statistics prints its table of exports by market with the value in hundred million yuan, the growth in percent and the share in percent; checks/check_ch78.py reads the rows so. The Library of Congress's record of Waller has his name and his year of birth in its heading; a source note quotes the St. Louis Fed and the University of Notre Dame, which match the Board's biography of Waller. The record of Barr has no dates; a source note names the University of Michigan Law School, which matches the Board's biography of Barr: the book writes 生卒年未详. The record of Kavanaugh has his name and his year of birth in its heading and a note on his appointment to the Supreme Court; its other personal details are left out. Readings of the numbers (checks/check_ch78.py): every figure a quotation prints, in order, unless READINGS names its figures; dates count as figures.",
+ "sources": {
+  "eo14257_78": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-04-07/pdf/2025-06063.pdf",
+   "format": "pdf",
+   "sha256": "3a4df0606c889ae072c030c8ca698adb1d373506d2e53881546874efad9fa2ca",
+   "version": "Executive Order 14257 of April 2, 2025, 'Regulating Imports With a Reciprocal Tariff To Rectify Trade Practices That Contribute to Large and Persistent Annual United States Goods Trade Deficits', Federal Register vol. 90, no. 65, April 7, 2025, pp. 15041 ff. (PDF; printed page = PDF page + 15040; the annexes follow)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "eo14266_78": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-04-15/pdf/2025-06462.pdf",
+   "format": "pdf",
+   "sha256": "7169c0ba11ef986ff63c2618e2a65aeb1e6b54a12438643b6ed9161f44585ccd",
+   "version": "Executive Order 14266 of April 9, 2025, 'Modifying Reciprocal Tariff Rates To Reflect Trading Partner Retaliation and Alignment', Federal Register vol. 90, no. 71, April 15, 2025, pp. 15625-15628 (PDF; printed page = PDF page + 15624)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "p11012_78": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-02-25/pdf/2026-03824.pdf",
+   "format": "pdf",
+   "sha256": "1ad226167d7f1b92feac3a2b1adc54bb332093f46e37c248eb714d9340b63cb9",
+   "version": "Proclamation 11012 of February 20, 2026, 'Imposing a Temporary Import Surcharge To Address Fundamental International Payments Problems', Federal Register vol. 91, no. 37, February 25, 2026, pp. 9339 ff. (PDF; printed page = PDF page + 9338; the annexes follow)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "scotus_78": {
+   "url": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf",
+   "format": "pdf",
+   "sha256": "6412456ead56a0b5b6f2e702f7da52365c3750d0a93a30ed45b04c538d60b13f",
+   "version": "Supreme Court of the United States, Learning Resources, Inc. v. Trump, No. 24-1287 (together with No. 25-250, Trump v. V.O.S. Selections, Inc.), argued November 5, 2025, decided February 20, 2026, slip opinion (PDF; the syllabus, the opinions and the dissents are each paged from 1, so the rows give the part and its page beside the PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "powell_78": {
+   "url": "https://www.federalreserve.gov/newsevents/speech/powell20250822a.htm",
+   "format": "html",
+   "sha256": "7b957b0cc0bc58397ee12d3d68818d1651b59cb5974d7e8258f3fb6c7f3ec0e9",
+   "version": "Jerome H. Powell, 'Monetary Policy and the Fed's Framework Review', speech at the Federal Reserve Bank of Kansas City's Economic Symposium, Jackson Hole, Wyoming, August 22, 2025 (Board of Governors' web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "waller_78": {
+   "url": "https://www.federalreserve.gov/newsevents/speech/waller20250717a.htm",
+   "format": "html",
+   "sha256": "083fde280c2de70a45999a7ac21d238d1fa91cc256ef804f1ea30fa196351e18",
+   "version": "Christopher J. Waller, 'The Case for Cutting Now', speech at the Money Marketeers of New York University, July 17, 2025 (Board of Governors' web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "barr_78": {
+   "url": "https://www.federalreserve.gov/newsevents/speech/barr20251009a.htm",
+   "format": "html",
+   "sha256": "a5853406106e00c9f208d4d12b9b0478f3afd50788bdb59a0603eabab31ef634",
+   "version": "Michael S. Barr, 'The Economic Outlook and Monetary Policy', speech at the Economic Club of Minnesota, October 9, 2025 (Board of Governors' web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "wallerbio_78": {
+   "url": "https://www.federalreserve.gov/aboutthefed/bios/board/waller.htm",
+   "format": "html",
+   "sha256": "9fc96d7c9acd4a2b6404a766b571db37558a2e49c3b1f0b715f1cf4984c98314",
+   "version": "Board of Governors of the Federal Reserve System, biography of Christopher J. Waller (web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "barrbio_78": {
+   "url": "https://www.federalreserve.gov/aboutthefed/bios/board/barr.htm",
+   "format": "html",
+   "sha256": "dbfd92e6fe14b293859084c2470893d8fb636fe59c9fb1847aaafcd467c15ad9",
+   "version": "Board of Governors of the Federal Reserve System, biography of Michael S. Barr (web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nelson_78": {
+   "url": "https://www.federalreserve.gov/econres/feds/files/2025037pap.pdf",
+   "format": "pdf",
+   "sha256": "6a4f91d8bc4a579bfc4916a6b0794f612c69298cebfc8979116a2a2a80e7b142",
+   "version": "Edward Nelson, 'A Look Back at \"Look Through\"', Finance and Economics Discussion Series 2025-037, Board of Governors of the Federal Reserve System, May 2025 (PDF; two pages unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "arw_78": {
+   "url": "https://researchonline.lse.ac.uk/id/eprint/102619/1/dp1603.pdf",
+   "format": "pdf",
+   "sha256": "d2a331c10cc30d6d0f75ec985af0a422dfc6600a87c736b354e5caef4c1e62a3",
+   "version": "Mary Amiti, Stephen J. Redding and David Weinstein, 'The Impact of the 2018 Trade War on U.S. Prices and Welfare', CEP Discussion Paper No 1603, Centre for Economic Performance, London School of Economics, March 2019 (PDF in LSE Research Online; two pages unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "gn_78": {
+   "url": "https://bfi.uchicago.edu/wp-content/uploads/2025/12/BFI_WP_2025-151.pdf",
+   "format": "pdf",
+   "sha256": "8ddb279ecee77f58d542ca7631de10f469e16bc481b4226a631e94aa94191368",
+   "version": "Gita Gopinath and Brent Neiman, 'The Incidence of Tariffs: Rates and Reality', Becker Friedman Institute Working Paper 2025-151, University of Chicago, December 2025 (PDF; the cover unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ac_78": {
+   "url": "https://www.kansascityfed.org/Jackson%20Hole/documents/9747/JH_Paper_Alfaro.pdf",
+   "format": "pdf",
+   "sha256": "303399ebbe83d9cd00d4d84502165ad05b564a7bb8afe44b42d07ef5ae97fff2",
+   "version": "Laura Alfaro and Davin Chor, 'Global Supply Chains: The Looming \"Great Reallocation\"', paper prepared for the Jackson Hole Symposium of the Federal Reserve Bank of Kansas City, 24-26 August 2023, draft of 12 August 2023 (PDF; the title page unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "wto_78": {
+   "url": "https://www.wto.org/english/res_e/booksp_e/wtr23_e/wtr23_ch1_e.pdf",
+   "format": "pdf",
+   "sha256": "18edcb50be52e2b45cf60625b96e81ca60dce28b041bd32c17caeb0312288080",
+   "version": "World Trade Organization, World Trade Report 2023: Re-globalization for a secure, inclusive and sustainable future, section A, Introduction (PDF of the section; printed page = PDF page + 15)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cea_78": {
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2025/08/Import-Contribution-to-PCE-Inflation.pdf",
+   "format": "pdf",
+   "sha256": "5b944baa194aedc04a8653c460fb6c50351c8cb88d7bbb1fc8672be7e8bd015b",
+   "version": "The Council of Economic Advisers, 'Imported Goods Have Been Getting Cheaper Relative to Domestically Produced Goods', July 2025 (PDF; the cover unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "lagarde_78": {
+   "url": "https://www.ecb.europa.eu/press/key/date/2025/html/ecb.sp250930~c973459788.en.html",
+   "format": "html",
+   "sha256": "d996531917aacbc4f1fa93daa1f0ff73fa3ec8b5af6556245b1cf79824131414",
+   "version": "Christine Lagarde, 'Trade wars and central banks: lessons from 2025', keynote speech at the Bank of Finland's 4th International Monetary Policy Conference, Helsinki, 30 September 2025 (ECB web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cnstat_78": {
+   "url": "https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html",
+   "format": "html",
+   "sha256": "38686120cd89155f7614f959d12252b386ada9cda282edd1777616afab0bfcc6",
+   "version": "国家统计局，《中华人民共和国 2025 年国民经济和社会发展统计公报》，2026 年 2 月 28 日（网页）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_waller78": {
+   "url": "https://id.loc.gov/authorities/names/n92058852.madsrdf.json",
+   "format": "json",
+   "sha256": "8976bc54b5fdf77be38a2d5ac05ad226df96622bf0a02e2d5489a12ea6b1895c",
+   "version": "Library of Congress Name Authority File, 'Waller, Christopher, 1959-' (n92058852)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_kavanaugh78": {
+   "url": "https://id.loc.gov/authorities/names/no2006002148.madsrdf.json",
+   "format": "json",
+   "sha256": "ea8c7a3d00cf2ce503c682a50561439c495e07952be067daae68eca84c78fdd4",
+   "version": "Library of Congress Name Authority File, 'Kavanaugh, Brett, 1965-' (no2006002148)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_barr78": {
+   "url": "https://id.loc.gov/authorities/names/n2007048686.madsrdf.json",
+   "format": "json",
+   "sha256": "88cbb8ca7b10809899e1fddaf3c6f10d4dbf6f49475635e8ce048f5f82457b78",
+   "version": "Library of Congress Name Authority File, 'Barr, Michael S.' (n2007048686)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

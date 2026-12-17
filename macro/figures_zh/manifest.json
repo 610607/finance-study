@@ -80,6 +80,8 @@
     "floating_paths",
     "floating_rates",
     "floating_volatility",
+    "fr_shares",
+    "fr_tariff",
     "frictions_basel",
     "frictions_gap",
     "frictions_loop",

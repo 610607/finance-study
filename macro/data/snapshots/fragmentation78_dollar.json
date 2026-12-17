@@ -1,0 +1,24 @@
+{
+ "title": "The nominal broad dollar index, monthly, January 2016 to November 2026, for Chapter 78",
+ "source": "Board of Governors of the Federal Reserve System, Data Download Program, release H.10/G.5, Foreign Exchange Rates: the nominal dollar indexes, monthly averages",
+ "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=847be2166a425bda9b4d92465f797544&lastobs=132&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package",
+ "series": "month; broad (JRXWTFB_N.M, Broad Dollar Index -- Nominal, Monthly), as the CSV prints it",
+ "retrieved": "2026-12-17",
+ "license": "Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites it and says which statements are its own calculation.",
+ "used_in": [
+  78
+ ],
+ "fetch": "data/fetch/fragmentation78.py",
+ "citation": "frbg578",
+ "notes": "The file has the last 132 monthly observations of the three nominal indexes (December 2015 to November 2026); the snapshot keeps the broad index from January 2016. A higher index is a stronger dollar against the currencies of the index.",
+ "documents": {
+  "g5_dollar78": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H10&series=847be2166a425bda9b4d92465f797544&lastobs=132&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package",
+   "format": "csv",
+   "sha256": "033e504ef914085a85e5bb2e2538e085cd6b977525e2828554aed71f57fe8c6a",
+   "version": "G.5 monthly nominal dollar indexes (broad, major currencies, other important trading partners), the last 132 observations, CSV, retrieved 2026-12-17",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
