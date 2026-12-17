@@ -311,6 +311,11 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'df_unemp': [('of |10', 'num')],
     'df_upd': [('July |2', 'num'), (', |2026', 'num')],
     'loc_trichet_b': [('France, |1942', 'num')],
+    'ia_amplify': [('Gertler (|1989', 'num'), ('Moore (|1997', 'num')],
+    'gh_adjust': [('current |2', 'num'), ('to |4.5', 'num')],
+    'sv_endog': [('criticism (|2', 'num'), ('footnote |2', 'num')],
+    'sv_optimal': [('criticism (|3', 'num')],
+    'sv_offmark': [('Settlements (|2016', 'num')],
 }
 
 
@@ -330,7 +335,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 74
+N_QUOTED = 79
 # printed page = PDF page + offset
 OFFSETS = {"gk10_65": 0, "iac05_65": 738, "b187_65": -6, "bis16_65": 62, "bor03_65": -4, "cmr10_65": -1,
            "dt14_65": 54, "em11_65": -2, "jops15_65": -3, "sau09_65": 8, "sv16_65": -3}
@@ -409,12 +414,14 @@ TRANSLATIONS = {
     "风险冲击": ("cm_risk",),
     "损失": ("df_708",),
     "贷款": ("df_upd",),
+    "足够小": ("ia_small",),
 }
 # the words of the source each rendering renders, in the quotation
 KEYWORDS = {
     "b7_accel": ["\"financial accelerator.\""],
     "ia_bgg": ["\"financial accelerator\""],
     "b7_frictions": ["\"frictions\""],
+    "ia_small": ["\"small enough\""],
     "b7_infocap": ["\"informational capital.\""],
     "gk_veil": ["a veil"],
     "gk_divert": ["\"divertable\""],
@@ -610,7 +617,8 @@ def example_collateral(F):
     said("设借款人原有资产 100，价格是 1，负债是 80", K0, Q0, M0 * Q0 * K0)
     said("抵押率$m=0.8$，约束正好用足，净值是 20", M0, c["N0"])
     said("资产价格意外跌到 0.98，净值降到 18，他只能持有 91.8 的资产，要卖掉 8.2", QBAR, c["N1"], c["K1"], c["S1"])
-    said("若许多借款人一起卖，每卖出 1 单位资产，价格再跌 0.001", 1, GAMMA)
+    said("大家合起来每卖出 1 单位资产，价格再跌 0.001", 1, GAMMA)
+    say("把这位借款人看作全体借款人的代表", "卖资产的钱全部用来还债，买卖都按最后的价格成交，而且只看这一期（本书的设定）")
     assert abs(excess(c["Q"], M0)) < 1e-12 and c["N"] > 0
     said("是 0.966，比原来跌了 3.4\\%", c["Q"], c["pfall"])
     said("净值降到 16.6，少了 17\\%，一共卖掉 14.1 的资产", c["N"], c["nfall"], c["S"])
@@ -624,6 +632,9 @@ def example_collateral(F):
     assert abs(th - (QBAR - GAMMA * K0)) < 1e-5            # at the threshold everything is sold
     assert solve(0.875) is not None and solve(0.885) is None and solve(0.9) is None
     said("抵押率超过 0.88 左右，就找不到净值为正的解", th)
+    # at the threshold everything is sold: the price falls by GAMMA * K0 more, to QBAR - GAMMA * K0, which equals m
+    assert abs(collateral(th - 1e-7)["S"] - K0) < 1e-2 and abs(collateral(th - 1e-7)["N"]) < 1e-3
+    said("门槛处资产全部卖光，价格再跌 0.1，到 0.88，正好等于抵押率，净值为零", GAMMA * K0, QBAR - GAMMA * K0)
     # the stronger the amplification, the higher the ratio
     falls = [collateral(m)["pfall"] for m in np.arange(0.3, 0.876, 0.025)]
     assert all(b > a for a, b in zip(falls, falls[1:]))
@@ -666,7 +677,7 @@ def example_ccyb(F):
     said("西班牙的缺口 1999 年第二季度就超过了 10，直到 2011 年第一季度才回到 10 以下", int(f[:4]), high,
          int(back[:4]), high)
     th, = told("ch62_moderation", "信贷缺口的门槛取 4 个百分点左右")
-    said("\\chref{ch:moderation}的 4 个百分点的门槛，对应的参考缓冲是 0.625\\%", th, buffer(th))
+    said("\\chref{ch:moderation}的 4 个百分点的门槛，代入式~\\eqref{eq:frictions-ccyb}，对应的参考缓冲是 0.625\\%", th, buffer(th))
     # the self-check: a gap of 8
     said("缺口是 8 个百分点时", 8)
     said("$2.5\\times(8-2)/8=1.875$，约 1.88\\%", top, 8, low, high - low, buffer(8), buffer(8))
@@ -730,6 +741,11 @@ def world(F, Y, Q):
 
 def collateral_text(F, Y, Q):
     said("照 Kiyotaki 与 Moore（1997）的做法", F["ia_km"][0])
+    said("Iacoviello 说，Bernanke 与 Gertler（1989）以后，不少动态模型里，企业一方的融资摩擦可能放大或延续冲击带来的产出波动", F["ia_amplify"][0])
+    said("Kiyotaki 与 Moore（1997）的实际模型就是一例", F["ia_amplify"][1])
+    has("ia_amplify", "may amplify or propagate", "the real models of")
+    say("他在文中假定不确定性“足够小”，排除了这种情形，并在附录里用非线性模拟支持这个假定")
+    has("ia_small", "rule out this possibility", "nonlinear simulations")
     has("ia_repossess", "proportional transaction cost"), has("ia_bound", "is bound by")
     has("ia_mechanism", "increases the borrowing capacity")
     said("他把企业贷款的抵押率取为 89\\%，住房贷款取为 55\\%", *F["ia_ltv"])
@@ -759,6 +775,7 @@ def banks(F, Y, Q):
     has("gk_constrained", "constrained by aggregate bank capital")
     lev = F["gk_crude"][0]
     said("信贷利差平均每年 100 个基点，整个经济的杠杆率是 4", F["gk_targets"][0], lev)
+    said("100 个基点是 1 个百分点", F["gk_targets"][0], F["gk_targets"][0] / 100)
     has("gk_targets", "basis points per year")
     said("他们说，4 是对差别很大的各部门的粗略平均", lev)
     said("住房融资多经过杠杆率 20（商业银行）到 30（投资银行）的机构", *F["gk_20_30"])
@@ -795,7 +812,11 @@ def tools(F, Y, Q):
     said("2010 年 9 月 12 日，这个理事会宣布了更高的全球最低资本标准", y, 9, d)
     has("gh_day", "12 September 2010")
     said("普通股权益的最低要求，从当时的 2\\% 提高到 4.5\\%", *F["gh_ce"])
-    said("一级资本的要求，从 4\\% 提高到 6\\%", *F["gh_tier1"])
+    said("旧的 2\\% 是作监管调整以前的数，新的 4.5\\% 是作了更严的调整以后的数", *F["gh_adjust"])
+    assert F["gh_adjust"] == F["gh_ce"]
+    has("gh_adjust", "before the application of regulatory adjustments", "after the application of stricter")
+    said("一级资本包括普通股权益和其他按更严标准合格的工具，它的要求从 4\\% 提高到 6\\%", *F["gh_tier1"])
+    has("gh_tier1", "includes common equity and other qualifying financial instruments based on stricter criteria")
     buf, total = F["gh_buffer"]
     said("银行还要另外持有 2.5\\% 的资本留存缓冲，用来承受将来的压力，普通股权益的要求合计 7\\%", buf, total)
     assert F["gh_ce"][1] + buf == total
@@ -803,7 +824,8 @@ def tools(F, Y, Q):
     has("gh_draw", "draw on the buffer"), has("gh_collective", "collective action problem")
     said("另有一个 0\\%—2.5\\% 的逆周期缓冲", *F["gh_ccyb"])
     has("gh_ccyb", "excess aggregate credit growth")
-    said("理事会还同意试行 3\\% 的一级资本杠杆率", F["gh_leverage"][0])
+    said("理事会 7 月已同意试行 3\\% 的一级资本杠杆率", 7, F["gh_leverage"][0])
+    has("gh_leverage", "In July")
     has("gh_leverage", "non-risk-based", "backstop")
     g = F["gh_2019"]
     said("留存缓冲要到 2019 年 1 月 1 日才全部生效", g[4], 1, g[3])
@@ -840,7 +862,8 @@ def stress(F, Y, Q):
     has("df_scenario", "severe global recession", "commercial real estate prices")
     said("失业率最高到 10\\%", F["df_unemp"][0])
     loss, pp = F["df_708"]
-    said("银行承受了 7,080 多亿美元的损失，资本总共只降了 1.6 个百分点", 10 * loss, pp)
+    said("银行承受了 7,080 多亿美元的损失，资本比率合计只降了 1.6 个百分点", 10 * loss, pp)
+    has("df_708", "capital declined only 1.6 percentage points in aggregate")
     has("df_708", "more than $708 billion")
     has("df_noimpact", "will not impact large bank capital requirements")
     said("现行的要求保持到 2027 年", F["df_2027"][0])
@@ -859,7 +882,7 @@ def case(F, Y, Q):
     said("2000 年 7 月，西班牙银行推出了新的拨备制度", F["sa_supervisor"][0], 7)
     has("sa_supervisor", "in July 2000")
     G = gap_measures()
-    said("按国际清算银行的数据，2000 年第二季度西班牙的信贷缺口已是 23.9 个百分点", 2000, G["es"][q(2000, 2)])
+    said("按国际清算银行现在的数据，2000 年第二季度西班牙的信贷缺口已是 23.9 个百分点", 2000, G["es"][q(2000, 2)])
     has("sa_four", "four components"), has("sa_alpha", "the product of a certain parameter")
     has("sa_beta", "specific net provisions"), has("sa_expansion", "During expansion periods")
     has("sa_recession", "during recessions")
@@ -868,7 +891,7 @@ def case(F, Y, Q):
     has("sa_twice", "twice that figure")
     said("一般拨备平均约占银行净营业收入的 15\\%", F["sa_15"][0])
     said("2007 年底，拨备合计是总资产的 1.33\\%", *F["sa_133"])
-    said("这相当于在核心资本之外又多了 27.1\\% 的缓冲", F["sa_271"][0])
+    said("这笔拨备相当于核心资本的 27.1\\%", F["sa_271"][0])
     has("sa_271", "of core capital")
     yv = int(re.search(r"November (\d{4})", version("sau09_65")).group(1))
     said("2009 年 11 月 Saurina 发表这篇文章时，西班牙经济正走向 60 多年来最深的衰退", yv, 11, F["sa_60"][0])
@@ -886,7 +909,8 @@ def case(F, Y, Q):
     has("ji_good", "three quarters after there is no discernible contraction")
     has("ji_substitute", "substitute credit"), has("ji_bad", "cannot substitute")
     one, credit, _, emp, _ = F["ji_10pp"]
-    said("往来银行的一般拨备比率若高 1 个百分点，企业的信贷增长就高 10 个百分点，就业增长高 2.7 个百分点",
+    has("ji_substitute", "suggesting that", "less affected banks and/or other financiers")
+    said("往来银行的一般拨备比率高 1 个百分点，对应企业的信贷增长高 10 个百分点，就业增长高 2.7 个百分点",
          one, credit, emp)
     said("{西班牙的动态拨备（2000）}{巴塞尔的逆周期缓冲（2010）}", F["sa_supervisor"][0], F["cc_date"][0])
 
@@ -909,7 +933,13 @@ def policy(F, Y, Q):
     has("ye_limits", "significant limitations"), has("ye_blunt", "a very blunt tool")
     has("ye_unemp", "large increases in unemployment"), has("ye_primary", "the primary tool")
     said("加拿大银行把政策利率保持在 1\\% 或更低，按揭贷款的限制却在 2009—2012 年逐年收紧", *F["ye_canada"])
-    has("ye_canada", "Bank of Canada", "in each of the years")
+    has("ye_canada", "Bank of Canada", "in each of the years", "with inflation below target and output growth quite subdued")
+    # “有几个国家同样认为”: the row is the conclusion Yellen reports for other countries, not her own sentence
+    assert _own().set_index("id").at["ye_primary", "note"] == "other countries"
+    say("她说，有几个国家同样认为，宏观审慎政策应当是追求金融稳定的主要工具")
+    # Yellen does not name Stein: the likeness of the metaphor is the book's reading
+    has("ye_cracks", "\"get in the cracks\""), has("st_cracks", "it gets in all of the cracks")
+    say("这个比喻与 Stein 的相同（本书的解读）")
     has("ye_caps", "loan-to-value and debt-to-income caps")
     has("ye_outside", "outside sectors subject to regulation")
     has("ye_cracks", "\"get in the cracks\"")
@@ -932,9 +962,14 @@ def debate(F, Y, Q):
     has("bi_assume", "does not affect the cost of crises"), has("bi_permanent", "permanent output losses")
     has("bi_alltime", "all the time"), has("bi_howmuch", "less about whether to lean than about how much")
     has("bi_early", "lean early and systematically")
-    said("Svensson 说，他的文章 2016 年 1 月散发以后，国际清算银行的年报在一个专栏里批评了它", F["sv_box"][0], 1)
+    said("Svensson 说，他的文章 2016 年 1 月散发以后，国际清算银行在年报的那个专栏里批评了它", F["sv_box"][0], 1)
     has("sv_box", "first distributed in January 2016", "Box IV.B")
     has("sv_oneoff", "a one-off policy-rate increase")
+    has("sv_optimal", "also examines optimal policy", "a small amount of leaning with the wind, not against")
+    has("sv_endog", "not at all disregarded", "too small to affect the results")
+    has("sv_offmark", "apparently off the mark"), has("sv_debt", "associated with lower real debt growth")
+    say("他回答说，文章其实也算了最优政策；按所用的经验估计，最优政策是略微顺风而行，而不是逆风")
+    say("他的总结是，这些批评看来没有说中要害")
     has("bi_oneoff", "one-off policy tightening", "even negative")
     said("专栏引的 Filardo 与 Rungcharoenkitkul（2016）给出了逆风而行的定量理由", F["sv_fr"][0])
     has("sv_loss", "a different loss fu"), has("sv_realistic", "more realistic")
@@ -945,9 +980,9 @@ def debate(F, Y, Q):
     has("em_robust", "robust to the inaccuracies"), has("em_criteria", "does not meet these criteria")
     G = gap_measures()
     two_us, two_es = two_sided("US"), two_sided("ES")
-    said("美国 2006 年第四季度的缺口是 12.5，实时的是 10.1", 2006, two_us[q(2006, 4)], G["us"][q(2006, 4)])
+    said("美国 2006 年第四季度的缺口是 12.5，单边滤波的是 10.1", 2006, two_us[q(2006, 4)], G["us"][q(2006, 4)])
     assert two_us[q(2006, 4)] > G["us"][q(2006, 4)]
-    said("西班牙 2000 年第二季度实时的缺口是 23.9，按全部样本却是$-17.8$", 2000, G["es"][q(2000, 2)],
+    said("西班牙 2000 年第二季度单边滤波的缺口是 23.9，按全部样本却是$-17.8$", 2000, G["es"][q(2000, 2)],
          two_es[q(2000, 2)])
     assert two_es[q(2000, 2)] < 0 < G["es"][q(2000, 2)]
     said("国际清算银行的 Drehmann 与 Tsatsaronis 2014 年回应说", F["dt_date"][0])
@@ -961,6 +996,10 @@ def debate(F, Y, Q):
     assert four == 4
     said("危机大约 20—25 年一次", a, b)
     has("em_discretion", "determining the state of the economy in real time")
+    # Edge and Meisenzahl wrote in 2011, before Drehmann and Tsatsaronis: their note is not a reply to them
+    assert "note 17" in _own().set_index("id").at["em_discretion", "note"]
+    said("Edge 与 Meisenzahl 2011 年在一条注释里也谈到了判断", F["em_date"][0])
+    assert F["em_date"][0] < F["dt_date"][0]
 
 
 def sources_box(F, Y, Q):
@@ -990,7 +1029,8 @@ def sources_box(F, Y, Q):
 
 def legacy(F, Y, Q):
     y = int(re.search(r"May (\d{4})", version("cmr10_65")).group(1))
-    said("2010 年 5 月，欧洲中央银行的一篇工作论文在一个标准的货币 DSGE 模型里加上了银行部门与金融市场", y, 5)
+    said("2010 年 5 月，Christiano、Motto 与 Rostagno 在欧洲中央银行的一篇工作论文里", y, 5)
+    say("给一个标准的货币 DSGE 模型加上了银行部门与金融市场")
     has("cm_augment", "We augment a standard monetary DSGE model to include a banking sector")
     has("cm_prime", "are prime determinants of economic"), has("cm_triggers", "critical triggers and propagators")
     has("tr_dsge", "We do not need to throw out our DSGE and asset-pricing models")
@@ -1020,8 +1060,8 @@ def headings(F, Y, Q):
 
 def captions(F, Y, Q):
     said("资产价格先意外下跌 2\\%，此后每卖出 1 单位资产，价格再跌 0.001", 100 * (1 - QBAR / Q0), 1, GAMMA)
-    said("竖线标出 0.8", M0)
-    said("抵押率高于约 0.88 时，没有净值为正的解", threshold())
+    said("竖的点线标出 0.8", M0)
+    said("竖的实线标出约 0.88，抵押率高于它时，没有净值为正的解", threshold())
     d, y = F["gh_day"]
     said("\\fig{frictions_basel}{2010 年 9 月宣布的资本要求", y, 9)
     said("左：此前的最低要求，普通股权益 2\\%，一级资本 4\\%", F["gh_ce"][0], F["gh_tier1"][0])
@@ -1029,6 +1069,9 @@ def captions(F, Y, Q):
     at1 = F["gh_tier1"][1] - F["gh_ce"][1]
     said("右：新标准，普通股权益 4.5\\%，其他一级资本 1.5\\%，资本留存缓冲 2.5\\%", F["gh_ce"][1], at1, F["gh_buffer"][0])
     said("逆周期缓冲 0\\%—2.5\\%（斜线，视各国的情况而定）", *F["gh_ccyb"])
+    b = basel_panel()
+    said("右栏顶上的 11\\% 是这四层之和（本书的计算），不含一级资本以外的资本", sum(b["new"].values()))
+    assert sum(b["new"].values()) == b["tier1"][1] + F["gh_buffer"][0] + F["gh_ccyb"][1]
     said("理事会 2010 年 9 月 12 日的新闻稿", y, 9, d)
     p = gap_panel()
     assert p["start"] == 1990 and p["end"] == 2026
@@ -1106,6 +1149,11 @@ EVENTS = [("\\chref{ch:gfc}讲过，2007 年 8 月 9 日，法国巴黎银行暂
           ("\\chref{ch:gfc}讲过，2008 年 3 月起，美联储放款的对象越出了商业银行", "ch64_gfc",
            "2008 年 3 月起，美联储放款的对象越出了商业银行"),
           ("\\chref{ch:rbc}讲过 HP 滤波，它由计算趋势的程序来定义趋势", "ch53_rbc", "由计算趋势的程序来定义趋势"),
+          ("它找的趋势既要贴近数据，斜率又不能变得太快；平滑参数越大，趋势越平直（本书的解读）", "ch53_rbc",
+           "$\\sum_t (x_t-T_t)^2+\\lambda\\sum_t\\bigl[(T_{t+1}-T_t)-(T_t-T_{t-1})\\bigr]^2$ 最小"),
+          ("\\chref{ch:rbc}讲过的实际经济周期模型就是一种", "ch53_rbc", "\\chapter{实际经济周期}"),
+          ("\\chref{ch:rbc}讲过的 Rebelo 也提到后者", "ch53_rbc",
+           "Bernanke、Gertler 与 Gilchrist 等人强调信贷摩擦怎样影响经济对冲击的反应"),
           ("\\chref{ch:moderation}讲过，Borio 与 Lowe 的信贷缺口，趋势也只用当年为止的数据估计", "ch62_moderation",
            "趋势只用当年为止的数据估计"),
           ("\\chref{ch:moderation}的 4 个百分点的门槛", "ch62_moderation", "信贷缺口的门槛取 4 个百分点左右"),
@@ -1276,7 +1324,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 65")
 
 
-MARKERS = {"本书的解读": 29, "本书的计算": 21, "本书的推导": 2, "本书的概括": 11, "本书的设定": 5, "本书的核对": 1}
+MARKERS = {"本书的解读": 40, "本书的计算": 21, "本书的推导": 3, "本书的概括": 11, "本书的设定": 6, "本书的核对": 1}
 
 
 def counts() -> None:

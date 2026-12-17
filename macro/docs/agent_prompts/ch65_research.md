@@ -57,7 +57,7 @@ of other snapshots reused: depressionus_facts (loc_bernanke), newkeynesian_facts
   Jiménez et al. (2015). Saurina's 5.78% of bank capital was dropped from the text: his 27.1% is of core capital, and
   1.33/5.78 would give 23%, which a reader would take for an inconsistency.
 - **The two debates** each give both sides' replies in their own sources' words: Svensson (2016) against the BIS
-  (2016) on leaning against the wind (Svensson's own account of the BIS box, the BIS's own one-off finding and its
+  (2016) on leaning against the wind (Svensson's own account of the BIS box, the studies the BIS cites on a one-off tightening and its
   admission that its analysis is partial); Edge and Meisenzahl (2011) against Drehmann and Tsatsaronis (2014) on the
   credit gap (DT's reasons for λ; EM's point that a rule with macro conditions still leaves wide discretion). No reply
   is made up by the book.
