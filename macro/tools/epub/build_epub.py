@@ -459,6 +459,10 @@ def bibliography(conv: Converter) -> str:
     entries = re.split(r"\\bibitem\{([^}]+)\}", s)[1:]
     out = ["\\part*{参考文献}\\label{bibliography}\n\\begin{bibliography}"]
     for key, body in zip(entries[::2], entries[1::2]):
+        # an unescaped % (say in a URL) starts a comment here and leaves a brace open, after which pandoc
+        # silently drops the whole bibliography; write \% instead, as the other URLs do
+        if body.count("{") != body.count("}"):
+            raise RuntimeError(f"Unbalanced braces in \\bibitem{{{key}}} after comments are stripped (unescaped %?)")
         out.append(f"\\hypertarget{{bib-{sanitize(key)}}}{{[{conv.n.bib.get(key, '??')}]}}\\ {body.strip()}\n")
     out.append("\\end{bibliography}")
     return conv.refs("\n".join(out))
