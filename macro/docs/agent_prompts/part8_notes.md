@@ -416,3 +416,36 @@ Notes for the later chapters:
   first use (the Policy Board, current accounts, the consumption tax and fiscal year, underlying inflation). In the
   editor's round, every added reason got its own row (`n16_sato`, `hw_yencpi`, `bc_credible`, `bc_modest`,
   `hw15_vary`); for the later chapters, quote the condition with the claim when a source states both.
+
+## 第 68 章 `ch:multipliers` 财政乘数与紧缩之争 (`zh/ch68_multipliers.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch68_research.md`. Christiano, Eichenbaum and Rebelo
+(December 2010, Rebelo's page), Reinhart and Rogoff (AER P&P 2010, their errata of May 2013 and their page of
+responses of April 2013), Herndon, Ash and Pollin (PERI WP322, with Ash and Pollin's technical critique and their
+published data), DeLong and Summers (BPEA Spring 2012, with the comments and the general discussion), Boussard, de
+Castro and Salto (Economic Papers 460), the Commission's programme for Greece (Occasional Paper 61), Alesina and
+Ardagna (2010), Jordà and Taylor (FRBSF WP 2013-25), Romer and Romer (AER 2010), the Economic Report of the President
+2014 (chapter 3), the OBR's forecast evaluation reports of 2012, 2013, 2017 and 2026. Data: Herndon, Ash and Pollin's
+post-war data (RR-processed.dta, read with pandas; their R code is not run) and Greece on Chapter 50's AMECO archive.
+Answers Chapter 67's question and hands Chapter 69 its own (how a country without its own currency handles a crisis).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 69 (the question; Greece, Ireland and Portugal
+without their own rates; how the crisis spread and the sovereign–bank loop; Greece's programme and its outcome), 73
+(the pandemic's direct transfers). Independently reviewed (offline), then the editor's round; the 2012 exchange of
+Greek bonds, which explains the dip of the debt ratio in 2012, is left to Chapter 69.
+
+Notes for the later chapters:
+- Christiano, Eichenbaum and Rebelo's PDF puts Greek letters, the minus sign and the ff/ffi ligatures in the
+  private-use area, and one code point (U+F014) is κ in one font and ≤ in another: map it by the page image, not by
+  a table, and say so in the 史料说明.
+- Herndon, Ash and Pollin's archive holds RR-processed.dta (1,175 country-years with both debt and growth); group
+  with `pd.cut(..., [0, 30, 60, 90, inf], right=True)`. Reinhart and Rogoff's way is: drop Australia, Austria,
+  Belgium, Canada and Denmark (the spreadsheet), drop the early years of Australia, Canada (1946–1950) and New Zealand
+  (1946–1949), then average the country means; with New Zealand's mean transcribed as −7.9 it gives −0.06.
+- The Commission's programme tables (Occasional Paper 61) give Greece's GDP growth and debt path to 2014; AMECO's
+  series for the outcome are AMECO6 OVGD (real GDP), AMECO18 UDGG (gross debt) and AMECO1 ZUTN (unemployment). The
+  lowest real GDP before the pandemic is 2013; 2020 is lower.
+- Blanchard and Leigh (2013) and the IMF's reports were not obtained (imf.org refused); the chapter cites them as the
+  OBR reports them, and says so. NBER was not tried.
+- Pages with e-mail addresses or thanks (HAP p. 1, Romer and Romer p. 1, the OBR's contact lines, the Commission's
+  authors' lines, Jordà and Taylor p. 1, Reinhart and Rogoff's footnote) are not quoted; rows assert no '@'.

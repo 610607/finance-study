@@ -1,0 +1,23 @@
+{
+ "title": "Reinhart and Rogoff's postwar country-years (1946-2009): public debt/GDP and real GDP growth of 20 advanced economies, as Herndon, Ash and Pollin published them (Chapter 68)",
+ "source": "Thomas Herndon, Michael Ash and Robert Pollin, the data and R code of 'Does High Public Debt Consistently Stifle Economic Growth?' (PERI, 17 May 2013): the archive WP322HAP-RR-GITD-code-2013-05-17.zip, its file RR-processed.dta (built by their RR.R from Reinhart and Rogoff's working spreadsheet RR.xls)",
+ "url": "https://peri.umass.edu/images/WP322HAP-RR-GITD-code-2013-05-17.zip",
+ "series": "country (Reinhart and Rogoff's spelling), year, debtgdp (central government debt, per cent of GDP, as RR.R computes it), drgdp (real GDP growth, per cent, as RR.R computes it); repr of the float",
+ "retrieved": "2026-12-17",
+ "license": "The first three lines of RR.R: '## This code and the related data are open-source under the BSD 2-clause license. / ## See http://www.tldrlegal.com/l/BSD2 for details / ## Michael Ash, Thomas Herndon, and Robert Pollin April-May 2013'. The book redistributes four columns of the processed data with this notice and credits the authors and Reinhart and Rogoff's spreadsheet; the code is not redistributed and was not run.",
+ "used_in": [
+  68
+ ],
+ "fetch": "data/fetch/multipliers68.py",
+ "citation": "Herndon, Ash and Pollin, the data and code (bibitem hap2013code of Chapter 68); Reinhart and Rogoff (2010) (reinhart2010)",
+ "notes": "data/fetch/multipliers68.py reads RR-processed.dta with pandas and keeps the rows with both debtgdp and dRGDP (1,175 of 1,275: Italy before 1951 is already left out by RR.R, as in Reinhart and Rogoff's paper). Its categories follow RR.R: R's cut with breaks 0, 30, 60, 90 and infinity, closed on the right, so 'above 90' is debt/GDP above 90 per cent. checks/check_ch68.py recomputes Herndon, Ash and Pollin's Table 3 from these rows: the mean of all country-years by category, and the mean of country means after leaving out Australia, Austria, Belgium, Canada and Denmark (the spreadsheet error) and the early years of Australia, Canada (before 1951) and New Zealand (before 1950), as RR.R does.",
+ "documents": {
+  "hapdata_68": {
+   "url": "https://peri.umass.edu/images/WP322HAP-RR-GITD-code-2013-05-17.zip",
+   "format": "zip",
+   "sha256": "93900259e271c96f654bb61a2808f7eeb12320103a3fb092ee239859ee23d95c",
+   "version": "the archive of the data and R code (632,057 bytes; RR-processed.dta dated 17 May 2013)",
+   "retrieved": "2026-12-17"
+  }
+ }
+}
