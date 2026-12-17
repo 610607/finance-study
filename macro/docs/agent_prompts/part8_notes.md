@@ -522,3 +522,36 @@ Notes for the later chapters:
   (Krishnamurthy: more fiscal space with high convenience yields, but too much debt is no longer safe) goes on both
   sides. Blanchard prefers his tax-adjusted Figure 6, whose low average rate largely reflects the non-neutrality of
   taxation to inflation in the 1970s and 1980s.
+
+## 第 71 章 `ch:heterogeneity` 异质性与不平等 (`zh/ch71_heterogeneity.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch71_research.md`. Kuznets's presidential address (AER 1955,
+the JSTOR scan on Piketty's PSE page), Piketty's AER and JEP articles of 2015 and the workbook of Chapter 9 of the
+technical appendix (table S9.4), Kaplan–Moll–Violante (AER 2018), Kaplan–Violante (JEP 2018), Kaplan–Violante–Weidner
+(BPEA 2014), Debortoli–Galí (UPF working paper, 2024), Auclert (2018 version; AER 2019 by Crossref), Rognlie (BPEA
+2015), Acemoglu–Robinson (JEP 2015), Piketty–Yang–Zucman (WID working paper 2017; AER 2019 by Crossref) and Bernanke's
+Brookings post of 1 June 2015. Software: sequence-jacobian 1.0.0 (MIT), its one-asset HANK solved by the check script.
+Answers Chapter 70's question and hands Chapter 72 its own (how an economy manages the exchange rate, capital flows and
+the interest rate at once).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 72 (real estate and local finance, from the China
+case box; the question), 73 (transfers to households in 2020).
+
+Notes for the later chapters:
+- `verify_web_quotes.normalize()` now removes U+200B (the AER's PDFs put zero-width spaces around mathematics), with the
+  soft hyphen and the direction marks; it can only let more quotations be found (the fetch scripts of Chapters 63–70
+  still pass offline).
+- sequence-jacobian: the package's own `examples/hank.py` is imported, its calibration read from the module source with
+  `ast.literal_eval` (inspect.getsource fails on a SimpleBlock), and the module's rules (`Tax = r * B`, the Taylor rule,
+  `tax_rule, div_rule = e_grid, e_grid`) checked as strings. Its default grid (2 skill points, 10 asset points) is too
+  coarse: 30.8% of households at zero assets and a first-year direct effect of about zero. Ch 71 uses 7 and 500 and
+  says so (本书的设定). The rule's rate is paid the next quarter, so the impact fall of the real rate comes from surprise
+  inflation. Pins: `sequence-jacobian==1.0.0`, `numba==0.68.1`.
+- Kaplan–Moll–Violante's text layer garbles typeset mathematics (“e −η”, “Λof”); rows keep the text layer's reading.
+  Debortoli–Galí's fonts draw ligatures as other characters (charmap in `sources`). Kuznets 1955 is a scan: OCR check;
+  a plate on PDF pages 2–3.
+- KMV's shares are over the first year; eq. (8)'s RANK/TANK shares are at impact. Say which, in the text and in the
+  figure.
+- `said()` slack and None: as in Ch 70, approximate numbers are None with their own assertion.
+- Not to copy: KMV's, D–G's, Auclert's and PYZ's e-mails, addresses and thanks; Piketty's AER footnote address and his
+  JEP e-mail line; the package's setup.cfg e-mail; Acemoglu–Robinson's affiliations and notes.

@@ -1,0 +1,24 @@
+{
+ "title": "The share of the top decile in total income, decennial averages, 1900-2010: the United States, the United Kingdom, Germany, France and Europe without Sweden (table S9.4 of Piketty's Capital in the Twenty-First Century; Chapter 71)",
+ "source": "Thomas Piketty, Capital in the Twenty-First Century (2014), the technical appendix: the workbook of Chapter 9 (Chapter9TablesFigures.xlsx), sheet 'TS9.4', 'Table S9.4. Share of the top income in the total income: Europe and the USA 1900-2010', on the author's page at the Paris School of Economics",
+ "url": "http://piketty.pse.ens.fr/files/capital21c/en/xls/Chapter9TablesFigures.xlsx",
+ "series": "year: the rows 1900, 1910, ..., 2010 of the sheet, under the header '(decennial average)'; us, uk, de, fr: the columns 'U.S.', 'U.K.', 'Germany' and 'France'; europe: the column 'Europe (without Suède)'; the share of the top 10 per cent in total income as a fraction (0.405 is 40.5 per cent), repr of the float as the workbook stores it",
+ "retrieved": "2026-12-17",
+ "license": "No licence is stated in the workbook or on the page of the technical appendix; the author publishes the series for research use with the book. A subset (five columns at twelve decennial rows of one sheet) is stored here for teaching, with attribution (bibitem piketty2014data); the chapter's figure is drawn by the book from these numbers and does not reproduce the book's figures.",
+ "used_in": [
+  71
+ ],
+ "fetch": "data/fetch/heterogeneity71.py",
+ "citation": "piketty2014data",
+ "notes": "data/fetch/heterogeneity71.py checks the title, the note '(decennial average)' and the header row of the sheet, that the year column runs 1900, 1901, ... without a gap, and that the five columns have a value at each decade and none in between, before it reads the numbers. The workbook does not say which years each decennial average covers: the chapter names the rows by the years the workbook prints (1900, 1910, ...). The annual Europe columns (B and C), Sweden and Europe with Sweden are not read. The note under the table begins 'Top income shares series based upon WTID series; missing values interpolated using moving averages' (the script checks these words; the rest of the note is not read): the chapter says so.",
+ "documents": {
+  "piketty9_71": {
+   "url": "http://piketty.pse.ens.fr/files/capital21c/en/xls/Chapter9TablesFigures.xlsx",
+   "format": "xlsx",
+   "sha256": "1782591b85493f09131c58398eb689fd471550f9bff0a2e1cc3d4fc3a5e0ab71",
+   "version": "Chapter9TablesFigures.xlsx, the workbook of Chapter 9 in the technical appendix of Capital in the Twenty-First Century (English edition) on piketty.pse.ens.fr; sheet 'TS9.4'",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

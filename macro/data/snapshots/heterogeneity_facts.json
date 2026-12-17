@@ -1,0 +1,142 @@
+{
+  "title": "Heterogeneity and inequality: quotations of Simon Kuznets's presidential address of 29 December 1954 ('Economic Growth and Income Inequality', The American Economic Review, March 1955); Thomas Piketty, 'About Capital in the Twenty-First Century' (AER Papers and Proceedings, May 2015) and 'Putting Distribution Back at the Center of Economics' (Journal of Economic Perspectives, Winter 2015); Daron Acemoglu and James A. Robinson, 'The Rise and Decline of General Laws of Capitalism' (JEP, Winter 2015); Matthew Rognlie, 'Deciphering the Fall and Rise in the Net Capital Share' (Brookings Papers on Economic Activity, Spring 2015); Greg Kaplan, Benjamin Moll and Giovanni L. Violante, 'Monetary Policy According to HANK' (AER, March 2018); Greg Kaplan and Giovanni L. Violante, 'Microeconomic Heterogeneity and Macroeconomic Shocks' (JEP, Summer 2018); Greg Kaplan, Giovanni L. Violante and Justin Weidner, 'The Wealthy Hand-to-Mouth' (BPEA, Spring 2014); Davide Debortoli and Jordi Galí, 'Heterogeneity and Aggregate Fluctuations: Insights from TANK Models' (UPF Working Paper 1882, March 2024); Adrien Auclert, 'Monetary Policy and the Redistribution Channel' (December 2018; AER, June 2019); Thomas Piketty, Li Yang and Gabriel Zucman, 'Capital Accumulation, Private Property and Rising Inequality in China, 1978-2015' (WIL Working Paper 2017/6; AER, July 2019); Ben S. Bernanke, 'Monetary policy and inequality' (Brookings, 1 June 2015); the Library of Congress's record of Piketty; the Crossref records of Auclert (2019) and Piketty, Yang and Zucman (2019)",
+  "source": "piketty.pse.ens.fr (Kuznets 1955, the JSTOR copy Piketty posts; Piketty 2015 AER and JEP); benjaminmoll.com (Kaplan, Moll and Violante); gregkaplan.uchicago.edu (Kaplan and Violante); brookings.edu (Kaplan, Violante and Weidner; Rognlie; Bernanke's post); econ-papers.upf.edu (Debortoli and Galí); voices.uchicago.edu (Acemoglu and Robinson); halshs.archives-ouvertes.fr (Piketty, Yang and Zucman); web.stanford.edu (Auclert); id.loc.gov; api.crossref.org",
+  "url": "http://piketty.pse.ens.fr/files/Kuznets1955.pdf",
+  "series": "id, dynasty (the country or group: 美国, 英国, 德国, 法国, 中国, 欧洲, 国际), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch71.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page where the printed page is known, the PDF page for the other PDFs; 'web page' for Bernanke's post; 'authority record' and 'Crossref record' for the records), quote (verbatim from the text of the page, the text layer of the PDF or the record; for Kuznets (1955), a scan without a text layer, typed from the page images), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "Articles in copyright, read to verify in copies their authors or institutions host (the address, the date and the SHA-256 of each copy are recorded in 'sources'; the copies are not committed; the journals are cited): Kuznets (1955, The American Economic Review), the JSTOR copy on Thomas Piketty's page at the Paris School of Economics, as Chapter 40 read Harrod (1939) and Solow (1956) there; Piketty (2015, AER and JEP), Kaplan, Moll and Violante (2018, AER), Kaplan and Violante (2018, JEP), Acemoglu and Robinson (2015, JEP), the copies on the authors' pages; Kaplan, Violante and Weidner (2014) and Rognlie (2015), the Brookings Papers on the Brookings Institution's website; Debortoli and Galí (2024), Auclert (2018) and Piketty, Yang and Zucman (2017), working papers on the servers of their universities and of HAL. Bernanke's post: the Brookings Institution's page. Short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. No figure, chart or table of any source is reproduced: the chapter's figures are drawn from the workbook of Piketty's Chapter 9 (snapshot heterogeneity_top10) and from the book's own computations. No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: Piketty's address and e-mail line, the authors' addresses, e-mails and thanks in Kaplan, Moll and Violante, Debortoli and Galí, Auclert and Piketty, Yang and Zucman, and Acemoglu and Robinson's affiliations and notes are left out. The Library of Congress's authority records and the Crossref records are facts of the records.",
+  "used_in": [
+    71
+  ],
+  "fetch": "data/fetch/heterogeneity71.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 71 (references_zh.tex): kuznets1955, piketty2015aer, piketty2015jep, ar2015, rognlie2015, kmv2018, kv2018, kvw2014, dg2024, auclert2019, pyz2017, bernanke2015c, loc71.",
+  "notes": "Every quotation of a document with a text layer is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML page; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Debortoli and Galí's fonts draw ff, fi, fl and ffi as other characters, mapped back by the charmap of 'sources'. Kuznets (1955) is a scan without a text layer: its quotations are typed from the page images as printed (13½ as printed) and found in the OCR text of their page (pdftoppm -r 300 -gray, tesseract -l eng) once spaces and hyphens are removed, or, where the OCR misreads a character, by their words of three or more letters in order. Kaplan, Moll and Violante's text layer garbles typeset mathematics: rows kmv_eta, kmv_savers and kmv_scaled keep the text layer's reading ('e −η', 'Λof'). Readings of the numbers (checks/check_ch71.py): the figures its rules name, in order (a row without rules reads every figure it prints; a row with an empty list reads none); English cardinals as numbers; '13½' as 13.5.",
+  "sources": {
+    "kuz55_71": {
+      "url": "http://piketty.pse.ens.fr/files/Kuznets1955.pdf",
+      "format": "image",
+      "sha256": "532d1ac45f1959b2f9ef262cb549e29241057c02d863b552b19c7ebf3f6f0c81",
+      "version": "Simon Kuznets, 'Economic Growth and Income Inequality', The American Economic Review 45 (1), March 1955, pp. 1-28 (presidential address delivered at the Sixty-seventh Annual Meeting of the American Economic Association, Detroit, 29 December 1954): the JSTOR copy that Thomas Piketty posts on his page at the Paris School of Economics (piketty.pse.ens.fr), read to verify, not committed; a scan without a text layer (30 pages; PDF pages 2 and 3 are a photograph of the author and its caption), its quotations typed from the page images and found in the OCR text of their page (pdftoppm -r 300 -gray, tesseract -l eng); printed page = PDF page - 2 from PDF page 4, PDF page 1 is p. 1",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "pk15aer_71": {
+      "url": "http://piketty.pse.ens.fr/files/Piketty2015AER.pdf",
+      "format": "pdf",
+      "sha256": "7015876fc724b62d3d7901464e4ee4a10814054d8afa54ffdce2c414408df98c",
+      "version": "Thomas Piketty, 'About Capital in the Twenty-First Century', The American Economic Review 105 (5), May 2015 (Papers and Proceedings), pp. 48-53, the PDF on the author's page at the Paris School of Economics (printed page = PDF page + 47); the author's footnote with his address is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "pk15jep_71": {
+      "url": "http://piketty.pse.ens.fr/files/Piketty2015JEP.pdf",
+      "format": "pdf",
+      "sha256": "bd7e43d7a8dd2cafb1e21083817eee941757dc4612993bed33b8c8b1f18cae6f",
+      "version": "Thomas Piketty, 'Putting Distribution Back at the Center of Economics: Reflections on Capital in the Twenty-First Century', Journal of Economic Perspectives 29 (1), Winter 2015, pp. 67-88, the PDF on the author's page at the Paris School of Economics (printed page = PDF page + 66); the author's contact line is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "kmv18_71": {
+      "url": "https://benjaminmoll.com/wp-content/uploads/2019/07/HANK.pdf",
+      "format": "pdf",
+      "sha256": "ad62f402e53b70850aa526caac2f43e66a3459db327f77abf72a1250602913cc",
+      "version": "Greg Kaplan, Benjamin Moll and Giovanni L. Violante, 'Monetary Policy According to HANK', The American Economic Review 108 (3), March 2018, pp. 697-743, the published article on Moll's website (printed page = PDF page + 696); the authors' addresses, e-mails and thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "kv18_71": {
+      "url": "https://gregkaplan.uchicago.edu/s/kaplan_violante_JEP_2018.pdf",
+      "format": "pdf",
+      "sha256": "cab32c4a31421ead1d3a3d06fae9a4dc353b64aada55775dd181fd8846f3a298",
+      "version": "Greg Kaplan and Giovanni L. Violante, 'Microeconomic Heterogeneity and Macroeconomic Shocks', Journal of Economic Perspectives 32 (3), Summer 2018, pp. 167-194, the PDF on Kaplan's website (printed page = PDF page + 166); the authors' contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "kvw14_71": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2016/07/2014a_Kaplan.pdf",
+      "format": "pdf",
+      "sha256": "3764c7964b7e699999a1b6c1565794e56563db3268f01d3fc5952b525428880b",
+      "version": "Greg Kaplan, Giovanni L. Violante and Justin Weidner, 'The Wealthy Hand-to-Mouth', Brookings Papers on Economic Activity, Spring 2014, pp. 77-153, with the comments and the general discussion, the PDF on the Brookings Institution's website (printed page = PDF page + 76)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "dg24_71": {
+      "url": "https://econ-papers.upf.edu/papers/1882.pdf",
+      "format": "pdf",
+      "sha256": "d1f0fe8ba7820370a5e25f216fdf1353976891497a005209663d3a597406d7e3",
+      "version": "Davide Debortoli and Jordi Galí, 'Heterogeneity and Aggregate Fluctuations: Insights from TANK Models', Universitat Pompeu Fabra, Economics Working Paper Series, Working Paper No. 1882, March 2024 (PDF pages); the fonts draw the ligatures ff, fi, fl and ffi as other characters, mapped back (charmap); the authors' e-mails and thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0",
+      "charmap": {
+        "¢": "ffi",
+        "¤": "ff",
+        "‡": "fl",
+        "…": "fi"
+      }
+    },
+    "rog15_71": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2016/07/2015a_rognlie.pdf",
+      "format": "pdf",
+      "sha256": "168982b6ca0520a6aea6626eaea1f93292a02a78056e53da288a73caa3a27e91",
+      "version": "Matthew Rognlie, 'Deciphering the Fall and Rise in the Net Capital Share: Accumulation or Scarcity?', Brookings Papers on Economic Activity, Spring 2015, pp. 1-69, with the comments and the general discussion, the PDF on the Brookings Institution's website (printed page = PDF page + 0)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ar15_71": {
+      "url": "https://voices.uchicago.edu/jamesrobinson/files/2018/06/laws_of_capitalism-16dwyvf.pdf",
+      "format": "pdf",
+      "sha256": "8bb33375a1381690686528eb64f17d94b41f57f7aa0a498f072adf1dcef49dc6",
+      "version": "Daron Acemoglu and James A. Robinson, 'The Rise and Decline of General Laws of Capitalism', Journal of Economic Perspectives 29 (1), Winter 2015, pp. 3-28, the PDF on Robinson's page at the University of Chicago (printed page = PDF page + 2); the authors' affiliations and notes are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "pyz17_71": {
+      "url": "https://halshs.archives-ouvertes.fr/halshs-02659047v1/file/2017-06_.pdf",
+      "format": "pdf",
+      "sha256": "173946ddf5578c98a75502ac2f86e7d73251db4c7a8f17967c58f044867d4d74",
+      "version": "Thomas Piketty, Li Yang and Gabriel Zucman, 'Capital Accumulation, Private Property and Rising Inequality in China, 1978-2015', World Inequality Lab Working Paper 2017/6, the copy deposited in HAL (halshs-02659047, PDF pages); the authors' e-mails and thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "auc19_71": {
+      "url": "https://web.stanford.edu/~aauclert/mp_redistribution.pdf",
+      "format": "pdf",
+      "sha256": "a44d9b1deeb7ed98485ec8cd25a2d2bfd07b24d7f71a2de1ac5ddfd455de3832",
+      "version": "Adrien Auclert, 'Monetary Policy and the Redistribution Channel', December 2018, the version on the author's page at Stanford University (PDF pages); the thanks and the author's e-mail are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bern15c_71": {
+      "url": "https://www.brookings.edu/articles/monetary-policy-and-inequality/",
+      "format": "html",
+      "sha256": "0ea13f30efa3c562d58cf19072af13d7943a44503106cf9c3cd54a76d17cd291",
+      "version": "Ben S. Bernanke, 'Monetary policy and inequality', Brookings Institution, Ben Bernanke's Blog, 1 June 2015, the page read as text (tags removed), December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "loc_piketty71": {
+      "url": "https://id.loc.gov/authorities/names/n96050653.madsrdf.json",
+      "format": "json",
+      "sha256": "f96f1a6d10c0f88acb63ed24f7b0c5357d1a1177f4f433047f603354ab0962b0",
+      "version": "Library of Congress Name Authority File, record n96050653 (MADS/RDF JSON)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "xref_auclert71": {
+      "url": "https://api.crossref.org/works/10.1257/aer.20160137",
+      "format": "json",
+      "sha256": "4e5b37d9c4a207b4ca0343cceafafe93f465682bed373210c9610fe36ddcb51c",
+      "version": "Crossref, the record of DOI 10.1257/aer.20160137 (JSON)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "xref_pyz71": {
+      "url": "https://api.crossref.org/works/10.1257/aer.20170973",
+      "format": "json",
+      "sha256": "8a67e2672a94e553778e3e87a11355be4140ff9e7801f7ad86af95ef1e4bc09b",
+      "version": "Crossref, the record of DOI 10.1257/aer.20170973 (JSON)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    }
+  }
+}

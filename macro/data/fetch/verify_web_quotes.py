@@ -70,8 +70,9 @@ def normalize(s: str) -> str:
     s = unicodedata.normalize("NFKC", s)
     s = re.sub(r"([a-z])-[ \t]*\n\s*([a-z])", r"\1\2", s)   # a word hyphenated at a line end
     s = re.sub(r"(\d)-[ \t]*\n\s*(\d)", r"\1-\2", s)        # a range such as 5-12 broken after the dash
+    # soft hyphen, the direction marks, and the zero-width space the AER's PDFs put around mathematics: removed
     for a, b in [("‘", "'"), ("’", "'"), ("“", '"'), ("”", '"'), ("–", "-"), ("—", "-"),
-                 ("­", ""), ("‎", ""), ("‏", "")]:
+                 ("­", ""), ("‎", ""), ("‏", ""), ("\u200b", "")]:
         s = s.replace(a, b)
     s = re.sub(r"\s+", " ", s).strip()
     return CJK_GAP.sub("", s)                                # a line break inside Chinese text

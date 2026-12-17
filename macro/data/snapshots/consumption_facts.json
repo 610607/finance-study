@@ -8,7 +8,8 @@
   "used_in": [
     39,
     57,
-    68
+    68,
+    71
   ],
   "fetch": "data/fetch/consumption39.py",
   "citation": "the works listed in the bibliography block of Chapter 39 (references_zh.tex)",
