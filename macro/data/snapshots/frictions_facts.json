@@ -1,0 +1,147 @@
+{
+  "title": "Financial frictions and macroprudential policy: quotations of Bernanke (2007), Gertler and Kiyotaki (2010), Iacoviello (2005), Trichet (2010), Christiano, Motto and Rostagno (2010), the press release of the Basel Committee's Group of Governors and Heads of Supervision (12 September 2010), the Basel Committee's guidance on the countercyclical capital buffer (December 2010), Borio (2003), Stein (2013), Yellen (2014), Svensson (2016), the BIS Annual Report of 2016 (chapter IV), Edge and Meisenzahl (2011), Drehmann and Tsatsaronis (2014), Saurina (2009), Jiménez, Ongena, Peydró and Saurina (2015), the Federal Reserve Board's press release on the stress test of 2026, and the Library of Congress's authority record of Trichet",
+  "source": "federalreserve.gov (Bernanke's, Stein's and Yellen's speeches, the stress-test release of 2026, FEDS 2011-37); frbsf.org (Gertler and Kiyotaki); matteoiacoviello.com (the author's copy of his AER article); ecb.europa.eu (Trichet's address, ECB Working Paper 1192); bis.org (the GHOS release, the guidance of December 2010, BIS Working Paper 128, the Annual Report 2016, the Quarterly Review of March 2014); norges-bank.no (Svensson's draft); bde.es (Estabilidad Financiera no. 17); econ-papers.upf.edu (UPF Economics Working Paper 1315); id.loc.gov (authority records)",
+  "url": "https://www.federalreserve.gov/newsevents/speech/bernanke20070615a.htm",
+  "series": "id, dynasty (the country: 美国, 欧元区, 西班牙, or 国际 for the Basel Committee, the BIS and general findings), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch65.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page, or the PDF page where the document prints no page number; 'web page' for the HTML pages; 'authority record' for the Library of Congress's record), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "Bernanke's, Stein's and Yellen's speeches, the Federal Reserve Board's press release and Edge and Meisenzahl's FEDS paper are works of the United States government, in the public domain (17 U.S.C. § 105); the Board's website: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). Trichet's address on the ECB's website: 'Reproduction is permitted provided that the source is acknowledged.' The BIS and Basel Committee documents, the ECB working paper, the articles of Gertler and Kiyotaki, Iacoviello, Svensson, Saurina and Jiménez et al.: short phrases in Chinese translation, the pages cited. No figure, chart or table of any source is reproduced: Borio's Table 1 is quoted as text in a compare box of the book's own; the chapter's figures are drawn from the book's examples, the numbers of the GHOS release and the BIS's credit-to-GDP gaps (snapshot frictions_gap). The authority record of the Library of Congress (rows loc_*) is public data. No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: Drehmann and Tsatsaronis's e-mail line, the authors' footnotes of Iacoviello, Edge and Meisenzahl, Saurina and Jiménez et al., the BCBS guidance's orders lines and the stress-test release's media-inquiries line are left out.",
+  "used_in": [
+    65
+  ],
+  "fetch": "data/fetch/frictions65.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 65 (references_zh.tex): bernanke2007, gertler2010, iacoviello2005, trichet2010, cmr2010, bcbs2010, bcbs2010ccyb, borio2003, stein2013, yellen2014, svensson2016, bis2016, edge2011, drehmann2014, saurina2009, jimenez2015, frb2026, loc65.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; strings of the JSON record; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Gertler and Kiyotaki's TeX fonts put the ligatures fi, fl and ff on other code points: the source's 'charmap' maps them back (verify_web_quotes.py and data/fetch/frictions65.py both apply it); a quotation broken by a page number is cut before it (gk_disruption, gk_targets). Christiano, Motto and Rostagno's text layer drops the ligatures fi and fl, and Saurina's drops the Greek letters of his parameters; no quotation spans either. Iacoviello's references put a running head inside the entries for Kiyotaki and Moore (1997) and for Bernanke, Gertler and Gilchrist (1999): each is split into two rows (ia_ref_km_a/b, ia_ref_bgg_a/b); the chapter reads the two works only through Iacoviello, Gertler and Kiyotaki and Bernanke. Gertler and Kiyotaki print 'At is peaks' (row gk_ten). The stress-test release was updated on 2 July 2026 to remove the word 'loan' before 'losses' (row df_upd); the rows quote the updated text. Readings of the numbers (checks/check_ch65.py): the figures its rules name, in order (a row without rules reads none); English cardinals as numbers; '−0.97' with its sign.",
+  "sources": {
+    "bern07_65": {
+      "url": "https://www.federalreserve.gov/newsevents/speech/bernanke20070615a.htm",
+      "format": "html",
+      "sha256": "972c6d67205ba851741a900bfc624db78404a4fc8407b3d562f904f31e872792",
+      "version": "Ben S. Bernanke, 'The Financial Accelerator and the Credit Channel', at the Credit Channel of Monetary Policy in the Twenty-first Century Conference, Federal Reserve Bank of Atlanta, Atlanta, Georgia, 15 June 2007: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "gk10_65": {
+      "url": "https://www.frbsf.org/wp-content/uploads/gertler_kiyotaki.pdf",
+      "format": "pdf",
+      "sha256": "ae010d87dfd8b20222f73795de5bc882bfefe071cd3708b8a8fd14770107c61b",
+      "version": "Mark Gertler and Nobuhiro Kiyotaki, 'Financial Intermediation and Credit Policy in Business Cycle Analysis', October 2009, this version February 2010, prepared for the Handbook of Monetary Economics, 49 PDF pages (printed page = PDF page), the PDF on the website of the Federal Reserve Bank of San Francisco; its TeX fonts put the ligatures fi, fl and ff on other code points, which the builder maps back ('charmap') before it compares",
+      "retrieved": "2026-12-17",
+      "charmap": {
+        "¤": "ff",
+        "‡": "fl",
+        "…": "fi"
+      }
+    },
+    "iac05_65": {
+      "url": "https://www.matteoiacoviello.com/research_files/AER_2005.pdf",
+      "format": "pdf",
+      "sha256": "f1618028f76a21832c410780728b1aad79ba9202c0ceaeb5c604f2380d6bbec6",
+      "version": "Matteo Iacoviello, 'House Prices, Borrowing Constraints, and Monetary Policy in the Business Cycle', American Economic Review 95(3), June 2005, pp. 739-764 (printed page = PDF page + 738), the PDF on the author's website; the author's footnote with his address and thanks is not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "tri10_65": {
+      "url": "https://www.ecb.europa.eu/press/key/date/2010/html/sp101118.en.html",
+      "format": "html",
+      "sha256": "72eddb1bb6c9cb82edf63cec236276d562f5eaacd4af0892a6bf976e510767d2",
+      "version": "Jean-Claude Trichet, 'Reflections on the nature of monetary policy non-standard measures and finance theory', opening address at the ECB Central Banking Conference, Frankfurt, 18 November 2010, the page of the European Central Bank's website, read as text (tags removed)",
+      "retrieved": "2026-12-17"
+    },
+    "cmr10_65": {
+      "url": "https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp1192.pdf",
+      "format": "pdf",
+      "sha256": "ea732d591c03b1150a201fceae6decbdd339d4667a7d4da9c9da34680ca1c43e",
+      "version": "Lawrence Christiano, Roberto Motto and Massimo Rostagno, 'Financial Factors in Economic Fluctuations', ECB Working Paper Series No 1192, May 2010, 133 PDF pages, the PDF on the European Central Bank's website; its text layer drops the ligatures fi and fl, which no quotation spans",
+      "retrieved": "2026-12-17"
+    },
+    "ghos10_65": {
+      "url": "https://www.bis.org/media-releases/20100912-group-governors-and-heads-supervision-announces-higher-global-minimum-capital-standards",
+      "format": "html",
+      "sha256": "b389c4659682add31708fd7b32689933f3c6437dd6fec46033aa1c4799f033c2",
+      "version": "Basel Committee on Banking Supervision, 'Group of Governors and Heads of Supervision announces higher global minimum capital standards', press release of 12 September 2010, the page of the BIS website, read as text (tags removed); its annexes are not used",
+      "retrieved": "2026-12-17"
+    },
+    "b187_65": {
+      "url": "https://www.bis.org/publications/201012-guidelines-guidance-national-authorities-operating-countercyclical-capital-buffer.pdf",
+      "format": "pdf",
+      "sha256": "b1cf14361919ad8d1042f416c051118a6bd4b0c5470be80113738a33cc57e623",
+      "version": "Basel Committee on Banking Supervision, Guidance for national authorities operating the countercyclical capital buffer, December 2010, 32 PDF pages, the PDF on the BIS website; the orders and contact lines of the cover's verso are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "bor03_65": {
+      "url": "https://www.bis.org/publications/working-paper-128-towards-macroprudential-framework-financial-supervision-and-regulation.pdf",
+      "format": "pdf",
+      "sha256": "547f6931323b41e56a2586e303981fc92211a9524d8476e70ed19ac99c034622",
+      "version": "Claudio Borio, 'Towards a macroprudential framework for financial supervision and regulation?', BIS Working Papers No 128, February 2003, 26 PDF pages, the PDF on the BIS website",
+      "retrieved": "2026-12-17"
+    },
+    "stein13_65": {
+      "url": "https://www.federalreserve.gov/newsevents/speech/stein20130207a.htm",
+      "format": "html",
+      "sha256": "ebecd9d957fec1836474afd0720fd2847b2540a1750e17043424d0e4bf69b696",
+      "version": "Jeremy C. Stein, 'Overheating in Credit Markets: Origins, Measurement, and Policy Responses', at the research symposium of the Federal Reserve Bank of St. Louis, St. Louis, Missouri, 7 February 2013: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "yel14_65": {
+      "url": "https://www.federalreserve.gov/newsevents/speech/yellen20140702a.htm",
+      "format": "html",
+      "sha256": "8760b5609809a1747f8882893fa2dc3465276d723ebfd3477bd08fa74e0d6292",
+      "version": "Janet L. Yellen, 'Monetary Policy and Financial Stability', at the 2014 Michel Camdessus Central Banking Lecture, International Monetary Fund, Washington, D.C., 2 July 2014: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "sv16_65": {
+      "url": "https://www.norges-bank.no/contentassets/3e9e16ea85e443598bb801484a01b42e/svensson.pdf",
+      "format": "pdf",
+      "sha256": "20f63e9f111792bd2f06109483afed0a903d20b9466921a4c30f8b72ebc8fe95",
+      "version": "Lars E.O. Svensson, 'Cost-Benefit Analysis of Leaning Against the Wind: Are Costs Larger Also with Less Effective Macroprudential Policy?', first draft June 2015, this draft 6 September 2016, 85 PDF pages, the PDF on Norges Bank's website",
+      "retrieved": "2026-12-17"
+    },
+    "bis16_65": {
+      "url": "https://www.bis.org/publ/arpdf/ar2016e4.pdf",
+      "format": "pdf",
+      "sha256": "a6c9173cf8bb762c3e73cd1270f9d02f34149e6296039bedf242169886b288a0",
+      "version": "Bank for International Settlements, 86th Annual Report (2016), chapter IV, 'Monetary policy: more accommodation, less room', the PDF of the chapter on the BIS website (the address redirects to https://www.bis.org/publications/iv-10.pdf)",
+      "retrieved": "2026-12-17"
+    },
+    "em11_65": {
+      "url": "https://www.federalreserve.gov/pubs/feds/2011/201137/201137pap.pdf",
+      "format": "pdf",
+      "sha256": "57ed94d73c9fe9792192bca8849ef324614164d35817e895ef328209d0b2bd38",
+      "version": "Rochelle M. Edge and Ralf R. Meisenzahl, 'The unreliability of credit-to-GDP ratio gaps in real-time: Implications for countercyclical capital buffers', Finance and Economics Discussion Series 2011-37, Federal Reserve Board, 21 August 2011, the PDF on the Board's website; the authors' footnote with addresses and thanks is not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "dt14_65": {
+      "url": "https://www.bis.org/publications/credit-gdp-gap-and-countercyclical-capital-buffers-questions-and-answers_0.pdf",
+      "format": "pdf",
+      "sha256": "70a9dcbb0e7858bad62ec353146ebd1a600cc3e50bbffeb571e9116610f05fbe",
+      "version": "Mathias Drehmann and Kostas Tsatsaronis, 'The credit-to-GDP gap and countercyclical capital buffers: questions and answers', BIS Quarterly Review, March 2014, pp. 55-73, the PDF on the BIS website; the authors' e-mail line under the title is not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "sau09_65": {
+      "url": "https://www.bde.es/f/webbde/Secciones/Publicaciones/InformesBoletinesRevistas/RevistaEstabilidadFinanciera/09/Noviembre/ief0117.pdf",
+      "format": "pdf",
+      "sha256": "399715487a5b993c873ec0c798b6ffd0f6857b9ca0c3d3031fbf65e0841b677e",
+      "version": "Jesús Saurina, 'Loan loss provisions in Spain. A working macroprudential tool', Estabilidad Financiera (Banco de España) no. 17, November 2009, the PDF on the Banco de España's website; its text layer drops the Greek letters of the parameters; the author's footnote with his position and thanks is not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "jops15_65": {
+      "url": "https://econ-papers.upf.edu/papers/1315.pdf",
+      "format": "pdf",
+      "sha256": "9563d7777dfd0b2b4ec1e498100c934bcb99e916e309a8ac4f31b8e823bfc370",
+      "version": "Gabriel Jiménez, Steven Ongena, José-Luis Peydró and Jesús Saurina, 'Macroprudential Policy, Countercyclical Bank Capital Buffers and Credit Supply: Evidence from the Spanish Dynamic Provisioning Experiments', Universitat Pompeu Fabra Economics Working Paper 1315, updated version August 2015 (June 2012), 56 PDF pages, the PDF on the university's website; the authors' addresses, telephone numbers and acknowledgement footnote on the cover are not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "dfast26_65": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20260624a.htm",
+      "format": "html",
+      "sha256": "0ba95d4dabe10032cb6f3d0820e06c6f6536032626f887d1f8dc86572839e69a",
+      "version": "Board of Governors of the Federal Reserve System, press release of 24 June 2026 (updated 2 July 2026), 'Federal Reserve Board's annual bank stress test confirms that large banks are well positioned to weather a severe recession...': the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government; the media-inquiries line is not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "loc_trichet65": {
+      "url": "https://id.loc.gov/authorities/names/no00101112.madsrdf.json",
+      "format": "json",
+      "sha256": "3069adf7b48cd2069ded54c514532d1063456d4c355652667944675d624806a5",
+      "version": "Library of Congress Name Authority File, record no00101112 (MADS/RDF JSON)",
+      "retrieved": "2026-12-17"
+    }
+  }
+}

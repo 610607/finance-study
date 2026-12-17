@@ -327,3 +327,29 @@ Notes for the later chapters:
   millions; an ended line is −999999 (H.4.1) and a missing day −9999 (H.15). Leave them empty and say so in the notes.
 - When the book groups the lines of a balance sheet, name the groups in the snapshot's notes and the caption, compute
   'other' as the total less the groups, and assert it is not negative.
+
+## 第 65 章 `ch:frictions` 金融摩擦与宏观审慎 (`zh/ch65_frictions.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch65_research.md`. Bernanke (2007) for the financial
+accelerator, Iacoviello (2005) and Gertler and Kiyotaki (2010) for frictions in the models (Kiyotaki–Moore 1997 and
+Bernanke–Gertler–Gilchrist 1999 not obtained, described through them), Christiano, Motto and Rostagno (2010) and
+Trichet (2010) for a central bank's view, the GHOS release and BCBS (2010) for Basel III and the countercyclical
+buffer, Borio (2003) for the macroprudential view, Stein (2013), Yellen (2014), Svensson (2016) and the BIS (2016) on
+leaning against the wind, Edge and Meisenzahl (2011) and Drehmann and Tsatsaronis (2014) on the credit gap, Saurina
+(2009) and Jiménez et al. (2015) for Spain's dynamic provisioning (the case), the Board's 2026 stress-test release.
+Data: the BIS's credit-to-GDP gaps (Spain, the United States). Answers Chapter 64's question and hands Chapter 66 its
+own (what a central bank can do once rates reach zero).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 66 (the question; credit policy as a tool beyond
+the policy rate).
+
+Notes for the later chapters:
+- TeX fonts can draw the ligatures fi, fl and ff on ordinary code points (Gertler–Kiyotaki: U+2026, U+2021, U+00A4).
+  verify_web_quotes.py's `remap` accepts a charmap entry for a non-private-use character only when it maps to a
+  ligature; say the mapping in the snapshot's notes.
+- The BIS's data portal answers the SDMX API v2 with CSV (`stats.bis.org/api/v2/data/dataflow/BIS/WS_CREDIT_GAP/1.0/
+  Q.<country>.P.A.<A|B|C>?format=csv`); assert the key columns and that gap = ratio − trend. Its terms allow
+  reproduction with the BIS named and ask a translation to say it is not an official BIS translation: say so in the
+  caption and the bibliography item.
+- The BIS's one-sided trend is reproduced by running statsmodels' `hpfilter` (λ = 400,000) on the data up to each
+  quarter, to its four decimals; the two-sided filter on the whole sample shows the end-point problem.
