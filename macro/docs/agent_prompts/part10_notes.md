@@ -63,3 +63,26 @@ Notes for the later chapters:
   not run it. www.resmigazete.gov.tr (Turkey's Official Gazette) timed out: not retried, so the dismissals of the
   CBRT's governors are not dated from it.
 
+
+## Chapter 74 (2021—2023 年通胀)
+
+- The BEA revises PCE: Powell's 4.2% and 3.6% of August 2021 are 4.4% and 3.8% in today's data. Quote what the
+  speaker said, compute today's number separately and say so in the 史料说明.
+- The BIS gives the US policy rate as the midpoint of the target range (0.125 at the floor) and the euro area as the
+  main refinancing rate spliced to the deposit facility rate from 18 September 2024. Brazil's Selic is at 13.75% again
+  from September 2026: restrict a run of equal values to the period the text names.
+- A count of months between two hikes: March 2022 to July 2023 is 16 months (the difference of the months), as Powell
+  says; do not add one.
+- A correlation by lag (PPI against HICP) is a correlation: the text says what it does not show.
+- When a source prints rounded or truncated values of a model the book reruns (BB's 0.06 and 0.34 against 0.069 and
+  0.342), print the book's values and say how they differ in the 史料说明.
+- `check_ch74.py`'s `counts()` cuts the caption of a figure from `\fig{name}` to the next `{fig:name}` after it: a
+  `\figref{fig:name}` earlier in the text must not end the slice.
+- Rows collected but not used are dropped from the snapshot before the review (17 dropped this time), unless a check
+  names them; the pages each bibliography item lists follow the rows that remain (`page_list()`).
+- Review: compare what a source compares (BE's “factor of ten” is against the constant-slope fit, not the slope below
+  the threshold); keep a source's horizon and hedges (“at the relevant horizon”, “closer to”, “at least for the short
+  run”); a peak a paper computes from quarterly averages is not the monthly peak.
+- Before writing 生卒年未详, look at the records already downloaded: Erkan's LoC record (1979) was in the cache. Match a
+  record to the person by full name and one more fact (here her doctorate), and say so in the 史料说明.
+- A clause the reviewer adds from a source needs its row extended in the same round, so `has()` can see it.

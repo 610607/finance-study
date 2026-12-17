@@ -1,0 +1,267 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+bcb_mtg,巴西,2021,,237;16;17;2021,,,bcb2103_74,p. 8 (PDF p. 2),"237th Meeting of the Monetary Policy Committee (Copom), held on March 16-17, 2021",executive summary
+bcb_hike,巴西,2021,,0.75;2.75,,,bcb2103_74,p. 8 (PDF p. 2),the Copom unanimously decided to increase the Selic rate by 0.75 percentage point (p.p.) to 2.75% p.a.,the decision
+bcb_commod,巴西,2021,,,,,bcb2103_74,p. 7 (PDF p. 1),"Consumer inflation was higher than expected in the quarter ended in February, mainly explained by the increase in commodity prices in local currency, especially through its effects on fuel prices.",executive summary
+bcb_focus,巴西,2021,,2021;2022;2023;4.6;3.5;3.25,,,bcb2103_74,p. 8 (PDF p. 2),"Inflation expectations for 2021, 2022, and 2023 collected by the Focus survey are around 4.6%, 3.5%, and 3.25%, respectively.",the Focus survey of the central bank
+bcb_ceased,巴西,2021,,,,,bcb2103_74,p. 9 (PDF p. 3),the current conditions ceased to prescribe an extraordinary stimulus,the Copom's reasons
+bcb_gdp,巴西,2021,,,,,bcb2103_74,p. 9 (PDF p. 3),inflation expectations rose above target at the relevant horizon for monetary policy,the Copom's reasons
+bcb_upper,巴西,2021,,2021,,,bcb2103_74,p. 9 (PDF p. 3),inflation projections increased to levels close to the upper bound of the target for 2021,the Copom's reasons
+bcb_partial,巴西,2021,,,,,bcb2103_74,p. 9 (PDF p. 3),process of partial normalization by reducing the extraordinary degree of monetary stimulus,the Copom's decision
+bcb_swift,巴西,2021,,2021,,,bcb2103_74,p. 9 (PDF p. 3),a swifter adjustment has the benefit of reducing the probability of not meeting the inflation target in 2021,the Copom's reasons
+bcb_next,巴西,2021,,,,,bcb2103_74,p. 9 (PDF p. 3),"unless there is a significant change in inflation projections or in the balance of risks, the Committee foresees the continuation of the partial normalization process with another adjustment, of the same magnitude",guidance for the next meeting
+sep3_date,美国,2021,,,,,sep2103_74,p. 1 (PDF p. 1),"For release at 2:00 p.m., EDT, March 17, 2021",the page head
+sep3_pce,美国,2021,,2.4;2.0;2.1;2.0;2.2;2.4;1.8;2.1;2.0;2.2;2.0;2.1;2.6;1.8;2.3;1.9;2.3;2.0,,,sep2103_74,p. 2 (PDF p. 2),PCE inflation 2.4 2.0 2.1 2.0 2.2–2.4 1.8–2.1 2.0–2.2 2.0 2.1–2.6 1.8–2.3 1.9–2.3 2.0,"Table 1: median 2021, 2022, 2023, longer run; central tendency; range"
+sep3_ff,美国,2021,,0.1;0.1;0.1;2.5,,,sep2103_74,p. 2 (PDF p. 2),Federal funds rate 0.1 0.1 0.1 2.5,"Table 1, the median of the projected appropriate policy path, 2021, 2022, 2023, longer run"
+sep3_u,美国,2021,,4.5;3.9;3.5;4.0,,,sep2103_74,p. 2 (PDF p. 2),Unemployment rate 4.5 3.9 3.5 4.0,"Table 1, median"
+sep_q4,美国,2021,,,,,sep2103_74,p. 2 (PDF p. 2),percent changes from the fourth quarter of the previous year to the fourth quarter of the year indicated,the note to Table 1
+sep_end,美国,2021,,,,,sep2103_74,p. 2 (PDF p. 2),at the end of the specified calendar year or over the longer run,the note to Table 1
+sep12_date,美国,2021,,,,,sep2112_74,p. 1 (PDF p. 1),"For release at 2:00 p.m., EST, December 15, 2021",the page head
+sep12_pce,美国,2021,,5.3;2.6;2.3;2.1;2.0;5.3;5.4;2.2;3.0;2.1;2.5;2.0;2.2;2.0;5.3;5.5;2.0;3.2;2.0;2.5;2.0;2.2;2.0,,,sep2112_74,p. 2 (PDF p. 2),PCE inflation 5.3 2.6 2.3 2.1 2.0 5.3–5.4 2.2–3.0 2.1–2.5 2.0–2.2 2.0 5.3–5.5 2.0–3.2 2.0–2.5 2.0–2.2 2.0,"Table 1: median 2021-2024, longer run; central tendency; range"
+sep12_ff,美国,2021,,0.1;0.9;1.6;2.1;2.5;0.1;0.6;0.9;1.4;1.9;1.9;2.9;2.3;2.5;0.1;0.4;1.1,,,sep2112_74,p. 2 (PDF p. 2),Federal funds rate 0.1 0.9 1.6 2.1 2.5 0.1 0.6–0.9 1.4–1.9 1.9–2.9 2.3–2.5 0.1 0.4–1.1,"Table 1, the policy path: median 2021-2024 and longer run, central tendency, the range for 2021 and 2022"
+sep12_u,美国,2021,,4.3;3.5;3.5;3.5;4.0,,,sep2112_74,p. 2 (PDF p. 2),Unemployment rate 4.3 3.5 3.5 3.5 4.0,"Table 1, median"
+f20_guid,美国,2020,,2;2,,,fed200916_74,web page,expects it will be appropriate to maintain this target range until labor market conditions have reached levels consistent with the Committee's assessments of maximum employment and inflation has risen to 2 percent and is on track to moderately exceed 2 percent for some time,"September 16, 2020: the forward guidance"
+f20_date,美国,2020,,16;2020,,,fed200916_74,web page,"September 16, 2020 Federal Reserve issues FOMC statement",the release
+f20_kaplan,美国,2020,,,,,fed200916_74,web page,prefers that the Committee retain greater policy rate flexibility beyond that point,the dissent of Robert S. Kaplan
+f20_kashkari,美国,2020,,2,,,fed200916_74,web page,until core inflation has reached 2 percent on a sustained basis,the dissent of Neel Kashkari
+f21a_trans,美国,2021,,,,,fed210428_74,web page,"Inflation has risen, largely reflecting transitory factors.","April 28, 2021"
+f21n_trans,美国,2021,,,,,fed211103_74,web page,"Inflation is elevated, largely reflecting factors that are expected to be transitory.","November 3, 2021"
+f21n_taper,美国,2021,,10;5,,,fed211103_74,web page,the Committee decided to begin reducing the monthly pace of its net asset purchases by $10 billion for Treasury securities and $5 billion for agency mortgage-backed securities,"November 3, 2021"
+f21n_date,美国,2021,,3;2021,,,fed211103_74,web page,"November 03, 2021 Federal Reserve issues FOMC statement",the release
+f21d_imb,美国,2021,,,,,fed211215_74,web page,Supply and demand imbalances related to the pandemic and the reopening of the economy have continued to contribute to elevated levels of inflation.,"December 15, 2021"
+f21d_exceed,美国,2021,,2,,,fed211215_74,web page,"With inflation having exceeded 2 percent for some time, the Committee expects it will be appropriate to maintain this target range until labor market conditions have reached levels consistent with the Committee's assessments of maximum employment.","December 15, 2021: the guidance with one test left"
+f21d_taper,美国,2021,,20;10,,,fed211215_74,web page,reduce the monthly pace of its net asset purchases by $20 billion for Treasury securities and $10 billion for agency mortgage-backed securities,"December 15, 2021"
+f22_raise,美国,2022,,1;4;1;2,,,fed220316_74,web page,the Committee decided to raise the target range for the federal funds rate to 1/4 to 1/2 percent,"March 16, 2022"
+f22_ukraine,美国,2022,,,,,fed220316_74,web page,The invasion of Ukraine by Russia is causing tremendous human and economic hardship.,"March 16, 2022"
+f22_elev,美国,2022,,,,,fed220316_74,web page,"Inflation remains elevated, reflecting supply and demand imbalances related to the pandemic, higher energy prices, and broader price pressures.","March 16, 2022"
+f22_bullard,美国,2022,,0.5;1;2;3;4,,,fed220316_74,web page,preferred at this meeting to raise the target range for the federal funds rate by 0.5 percentage point to 1/2 to 3/4 percent,the dissent of James Bullard
+jh21_title,美国,2021,,27;2021,,,jh21_74,web page,"August 27, 2021 Monetary Policy in the Time of COVID",the page head
+jh21_42,美国,2021,,12;4.2;3.6;2,,,jh21_74,web page,"Over the 12 months through July, measures of headline and core personal consumption expenditures inflation have run at 4.2 percent and 3.6 percent, respectively—well above our 2 percent longer-run objective",The Path Ahead: Inflation
+jh21_temp,美国,2021,,,,,jh21_74,web page,these elevated readings are likely to prove temporary,the same paragraph
+jh21_h1,美国,2021,,,,,jh21_74,web page,1. The absence so far of broad-based inflation pressures,the first of five headings
+jh21_h2,美国,2021,,,,,jh21_74,web page,2. Moderating inflation in higher-inflation items,heading
+jh21_h3,美国,2021,,,,,jh21_74,web page,3. Wages We also assess whether wage increases are consistent with 2 percent inflation over time.,heading and first sentence
+jh21_h4,美国,2021,,,,,jh21_74,web page,4. Longer-term inflation expectations,heading
+jh21_h5,美国,2021,,,,,jh21_74,web page,5. The prevalence of global disinflationary forces over the past quarter century,heading
+jh21_dur1,美国,2021,,1;12,,,jh21_74,web page,Durable goods alone contributed about 1 percentage point to the latest 12‑month measures of headline and core inflation.,under heading 1
+jh21_08,美国,2021,,0.8,,,jh21_74,web page,"Energy prices, which rebounded with the strong recovery, added another 0.8 percentage point to headline inflation",under heading 1
+jh21_19,美国,2021,,25;1.9,,,jh21_74,web page,"Over the 25 years preceding the pandemic, durables prices actually declined, with inflation averaging negative 1.9 percent per year",under heading 2
+jh21_little,美国,2021,,,,,jh21_74,web page,Today we see little evidence of wage increases that might threaten excessive inflation,under heading 3
+jh21_look,美国,2021,,,,,jh21_74,web page,"Policymakers and analysts generally believe that, as long as longer-term inflation expectations remain anchored, policy can and should look through temporary swings in inflation",under heading 4
+jh21_1950s,美国,2021,,1950,,,jh21_74,web page,The early days of stabilization policy in the 1950s taught monetary policymakers not to attempt to offset what are likely to be temporary fluctuations in inflation.,Implications for Monetary Policy
+jh21_lag,美国,2021,,,,,jh21_74,web page,"If a central bank tightens policy in response to factors that turn out to be temporary, the main policy effects are likely to arrive after the need has passed.",the same section
+jh21_hist,美国,2021,,,,,jh21_74,web page,"History also teaches, however, that central banks cannot take for granted that inflation due to transitory factors will fade.",the same section
+jh21_70s1,美国,2021,,1970,,,jh21_74,web page,"The 1970s saw two periods in which there were large increases in energy and food prices, raising headline inflation for a time.",the same section
+jh21_symp,美国,2021,,,,,jh21_74,web page,"economic policy symposium sponsored by the Federal Reserve Bank of Kansas City, Jackson Hole, Wyoming",the page head
+jh21_70s,美国,2021,,,,,jh21_74,web page,"But when the direct effects on headline inflation eased, core inflation continued to run persistently higher than before.","the same section, on the 1970s"
+pc_like,美国,2021,,2,,,pc2112_74,p. 3 (PDF p. 3),"Like most forecasters, we continue to expect inflation to decline to levels closer to our 2 percent longer-run goal by the end of next year.",the opening statement
+pc_53,美国,2021,,5.3;2.6,,,pc2112_74,p. 3 (PDF p. 3),The median inflation projection of FOMC participants falls from 5.3 percent this year to 2.6 percent next year,the opening statement
+pc_09,美国,2021,,0.9;2022,,,pc2112_74,p. 3 (PDF p. 3),The median projection for the appropriate level of the federal funds rate is 0.9 percent at the end of 2022,the opening statement
+pc_widely,美国,2021,,,,,pc2112_74,p. 12 (PDF p. 12),"it was very, very widely held in the forecasting community—that this would be temporary",answering Jeanna Smialek
+pc_labor,美国,2021,,,,,pc2112_74,p. 12 (PDF p. 12),we didn’t see much in the way of progress on labor supply or on other supply-side issues,the same answer
+pc_labday,美国,2021,,,,,pc2112_74,p. 12 (PDF p. 12),"after Labor Day, we started to see—it started to become clear that this was both larger in its effect on inflation and more persistent",the same answer
+pc_taper,美国,2021,,,,,pc2112_74,p. 12 (PDF p. 12),We moved the taper forward and we—and it’s a much faster taper than had been planned.,the same answer
+ecb_date,欧元区,2021,,16;2021,,,ecb211216_74,web page,"Christine Lagarde, President of the ECB, Luis de Guindos, Vice-President of the ECB Frankfurt am Main, 16 December 2021",the page head
+ecb_49,欧元区,2021,,4.9,,,ecb211216_74,web page,Inflation increased further to 4.9 per cent in November.,the statement
+ecb_energy,欧元区,2021,,,,,ecb211216_74,web page,"The upswing in inflation primarily reflects a sharp rise in prices for fuel, gas and electricity.",the statement
+ecb_ease,欧元区,2021,,2022,,,ecb211216_74,web page,"Inflation will remain above our target for most of 2022, but is likely to ease in the course of next year.",the conclusion of the statement
+ecb_unlikely,欧元区,2021,,2022,,,ecb211216_74,web page,"under the present circumstances, as I have said before, it is very unlikely that we will raise interest rates in the year 2022",Lagarde answering a question
+ecb22_50,欧元区,2022,,50,,,ecb220721_74,web page,The Governing Council decided to raise the three key ECB interest rates by 50 basis points and approved the Transmission Protection Instrument (TPI).,21 July 2022
+ecb22_larger,欧元区,2022,,,,,ecb220721_74,web page,it is appropriate to take a larger first step on its policy rate normalisation path than signalled at its previous meeting,21 July 2022
+ecb22_rates,欧元区,2022,,0.50;0.75;0.00;27;2022,,,ecb220721_74,web page,"will be increased to 0.50%, 0.75% and 0.00% respectively, with effect from 27 July 2022","the main refinancing operations, the marginal lending facility and the deposit facility"
+ecb25_title,欧元区,2025,,30;2025,,,ecb250630_74,web page,ECB’s Governing Council updates its monetary policy strategy 30 June 2025,the release
+ecb25_sym,欧元区,2025,,2,,,ecb250630_74,web page,Governing Council confirms symmetric 2% inflation target over the medium term,the first point
+ecb25_uncertain,欧元区,2025,,,,,ecb250630_74,web page,Structural shifts such as geopolitical and economic fragmentation and increasing use of artificial intelligence make the inflation environment more uncertain,the summary at the head of the release
+ecb25_forceful,欧元区,2025,,,,,ecb250630_74,web page,"appropriately forceful or persistent monetary policy action in response to large, sustained deviations of inflation from the target in either direction is important",the text
+ecb25_deanchor,欧元区,2025,,,,,ecb250630_74,web page,This will help to avoid inflation expectations becoming de-anchored and inflation deviations from the target becoming entrenched.,the text
+ecb25_fragment,欧元区,2025,,,,,ecb250630_74,web page,"ongoing structural shifts, such as geopolitical and economic fragmentation, increasing use of artificial intelligence, demographic change and the threat to environmental sustainability",the text
+ecb25_2030,欧元区,2025,,2030,,,ecb250630_74,web page,with the next assessment expected in 2030,the text
+ecb25_reviews,欧元区,2025,,2025;2003;2021,,,ecb250630_74,web page,"Prior to the 2025 strategy assessment, the Governing Council concluded strategy reviews in 2003 and 2021.",Notes
+tr13_date,土耳其,2021,,2021;13;18;2021,,,tcmb2113_74,web page,No: 2021-13 18 March 2021 Press Release on Interest Rates,the release
+tr13_agbal,土耳其,2021,,,,,tcmb2113_74,web page,Participating Committee Members Naci Ağbal (Governor),the members
+tr13_hike,土耳其,2021,,17;19,,,tcmb2113_74,web page,The Monetary Policy Committee (MPC) has decided to increase the policy rate (one-week repo auction rate) from 17 percent to 19 percent.,the decision
+tr13_front,土耳其,2021,,,,,tcmb2113_74,web page,the MPC has decided to implement a front-loaded and strong additional monetary tightening,the reasons
+tr16_date,土耳其,2021,,2021;16;15;2021,,,tcmb2116_74,web page,No: 2021-16 15 April 2021 Press Release on Interest Rates,the release
+tr16_kav,土耳其,2021,,,,,tcmb2116_74,web page,Participating Committee Members Şahap Kavcıoğlu (Governor),the members
+tr16_hold,土耳其,2021,,19,,,tcmb2116_74,web page,has decided to keep the policy rate (one-week repo auction rate) constant at 19 percent,the decision
+tr59_date,土耳其,2021,,2021;59;16;2021,,,tcmb2159_74,web page,No: 2021-59 16 December 2021 Press Release on Interest Rates,the release
+tr59_cut,土耳其,2021,,15;14,,,tcmb2159_74,web page,has decided to reduce the policy rate (one-week repo auction rate) from 15 percent to 14 percent,the decision
+tr59_room,土耳其,2021,,,,,tcmb2159_74,web page,The Committee decided to complete the use of the limited room implied by transitory effects of supply-side factors and other factors beyond monetary policy’s control on price increases,the reasons
+tr59_drivers,土耳其,2021,,,,,tcmb2159_74,web page,Increase in inflation in November has been driven by developments in exchange rates and supply side factors,the reasons
+tr23_date,土耳其,2023,,2023;22;22;2023,,,tcmb2322_74,web page,No: 2023-22 22 June 2023 Press Release on Interest Rates,the release
+tr23_hike,土耳其,2023,,8.5;15,,,tcmb2322_74,web page,has decided to increase the policy rate (the one-week repo auction rate) from 8.5 percent to 15 percent,the decision
+tr23_begin,土耳其,2023,,,,,tcmb2322_74,web page,The Committee decided to begin the monetary tightening process in order to establish the disinflation course as soon as possible,the reasons
+tr23_5,土耳其,2023,,5,,,tcmb2322_74,web page,to reach the 5 percent inflation target in the medium term,the reasons
+trgov_list,土耳其,2023,,2020;2021;2021;2023;2023;2024;2024,,,tcmbgov_74,web page,"Naci Ağbal (2020-2021) Prof. Şahap Kavcıoğlu (2021-2023) Hafize Gaye Erkan, Ph.D. (2023-2024) Fatih Karahan, Ph.D. (2024-...)",the list of governors
+nbs_ppi,中国,2021,,2021;10;13.5;2.5;17.1,,,nbsppi_74,web page,2021 年 10 月份，全国工业生产者出厂价格同比上涨 13.5% ，环比上涨 2.5% ；工业生产者购进价格同比上涨 17.1%,the release
+nbs_means,中国,2021,,17.9;13.36,,,nbsppi_74,web page,生产资料价格上涨 17.9% ，影响工业生产者出厂价格总水平上涨约 13.36 个百分点,the release
+nbs_cons,中国,2021,,0.6;0.15,,,nbsppi_74,web page,生活资料价格上涨 0.6% ，影响工业生产者出厂价格总水平上涨约 0.15 个百分点,the release
+nbs_fuel,中国,2021,,40.7,,,nbsppi_74,web page,燃料动力类价格上涨 40.7%,purchase prices
+nbs_coal,中国,2021,,20.1;103.7;38.3,,,nbsppi_74,web page,煤炭开采和洗选业 20.1 103.7 38.3,"the table: month on month, year on year, January-October"
+nbs_ppidef,中国,2021,,,,,nbsppi_74,web page,工业生产者出厂价格指数反映工业企业产品第一次出售时的出厂价格的变化趋势和变动幅度,附注 1
+nbs_cpi,中国,2021,,2021;10;1.5,,,nbscpi_74,web page,2021 年 10 月份，全国居民消费价格同比上涨 1.5%,the release
+nbs_pork,中国,2021,,44.0;0.98,,,nbscpi_74,web page,其中猪肉价格下降 44.0% ，影响 CPI 下降约 0.98 个百分点,the release
+nbs_fuelcpi,中国,2021,,4.7;31.4;14.8,,,nbscpi_74,web page,交通工具用燃料 4.7 31.4 14.8,"the table: month on month, year on year, January-October"
+jd_name,中国,2021,,2021;10;2021;11;10;09;30,,,nbsjd_74,web page,国家统计局城市司高级统计师董莉娟解读2021年10月份CPI和PPI数据 2021/11/10 09:30,the page head
+jd_ppi,中国,2021,,,,,nbsjd_74,web page,受国际输入性因素叠加国内主要能源和原材料供应偏紧影响， PPI 涨幅有所扩大,the interpretation
+jd_8,中国,2021,,8;11.38,,,nbsjd_74,web page,上述 8 个行业合计影响 PPI 上涨约 11.38 个百分点，超过总涨幅的八成,the interpretation
+jd_core,中国,2021,,1.3,,,nbsjd_74,web page,扣除食品和能源价格的核心 CPI 同比上涨 1.3%,the interpretation
+jd_coal,中国,2021,,103.7;28.8,,,nbsjd_74,web page,煤炭开采和洗选业价格上涨 103.7% ，涨幅扩大 28.8 个百分点,the interpretation
+bb_title,美国,2023,,86,,,bb23_74,abstract (PDF p. 1),Hutchins Center Working Paper # 86,the title page
+bb_q,美国,2023,,,,,bb23_74,abstract (PDF p. 1),What Caused the U.S. Pandemic-Era Inflation?,the title
+bb_given,美国,2023,,2021,,,bb23_74,abstract (PDF p. 1),"contrary to early concerns that inflation would be spurred by overheated labor markets, most of the inflation surge that began in 2021 was the result of shocks to prices given wages",the abstract
+bb_shocks,美国,2023,,,,,bb23_74,abstract (PDF p. 1),"These shocks included sharp increases in commodity prices, reflecting strong aggregate demand, and sectoral price spikes, resulting from changes in the level and sectoral composition of demand together with constraints on sectoral supply.",the abstract
+bb_persist,美国,2023,,,,,bb23_74,abstract (PDF p. 1),the effects of overheated labor markets on nominal wage growth and inflation are more persistent than the effects of product-market shocks,the abstract
+bb_failed,美国,2023,,2021,,,bb23_74,p. 1 (PDF p. 2),"Central bankers and most outside economists failed to predict the sharp rise in inflation that began in 2021, and policymakers, both in the United States and in other advanced economies, were accordingly slow to react",Introduction
+bb_delay,美国,2023,,,,,bb23_74,p. 1 (PDF p. 2),Action was further delayed by the view that the inflation burst would be temporary.,Introduction
+bb_flat,美国,2023,,,,,bb23_74,p. 1 (PDF p. 2),"many studies had concluded that the Phillips curve is quite flat (that is, inflation is relatively insensitive to labor market tightness)","Introduction, the inflation optimists"
+bb_steepen,美国,2023,,,,,bb23_74,p. 1 (PDF p. 2),An extremely low unemployment rate might in turn cause the Phillips curve to steepen.,"Introduction, the critics"
+bb_45,美国,2023,,4.5,,,bb23_74,p. 1 (PDF p. 2),"Overall, as a share of GDP, the headline costs of these three covid-era fiscal packages were about 4-1/2 times the size of the American Recovery and Reinvestment Act (ARRA)",Introduction
+bb_arra,美国,2023,,2008,,,bb23_74,p. 1 (PDF p. 2),enacted in response to the 2008 financial crisis and the ensuing recession,"Introduction, on the ARRA"
+bb_june,美国,2023,,2023,,,bb23_74,p. 3 (PDF p. 4),as of this writing (June 2023),literature review
+bb_critics,美国,2023,,,,,bb23_74,p. 2 (PDF p. 3),"The critics’ forecasts of higher inflation would prove to be correct—indeed, even too optimistic—but, in substantial part, the sources of the inflation, at least in its early stages, would prove to be different from those they warned about.",Introduction
+bb_goods,美国,2023,,,,,bb23_74,p. 2 (PDF p. 3),"both the Fed and its critics underestimated the inflationary potential of developments in goods markets, that is, from increases in prices given wages",Introduction
+bb_linear,美国,2023,,,,,bb23_74,p. 3 (PDF p. 4),"we find that a linear relation between labor market tightness and wages, estimated on pre-covid data, fits the covid-era data reasonably well and is adequate to explain the recent behavior of wages","literature review, against Cecchetti et al. (see also Benigno and Eggertsson 2023)"
+bb_nonlin,美国,2023,,2023;2022,,,bb23_74,p. 3 (PDF p. 4),"They argue that nonlinearities in the Phillips curve are important for explaining inflation (see also Benigno and Eggertsson 2023, Gagnon and Sarsenbayev 2022).",literature review: Cecchetti et al.
+bb_four,美国,2023,,,,,bb23_74,p. 4 (PDF p. 5),"Our model reduces to four equations, which jointly determine nominal wages, prices, and short-run and long-run inflation expectations.",section 2
+bb_eq1,美国,2023,,,,,bb23_74,p. 4 (PDF p. 5),"the nominal wage w in each quarter depends on the expected price for that quarter 𝑝𝑒 , an aspiration real wage 𝜔 𝐴 (see below), and an indicator of the tightness of the labor market 𝑥",the wage equation
+bb_logs,美国,2023,,,,,bb23_74,p. 4 (PDF p. 5),"Wages, prices, and expected prices are in log-levels, so differences should be interpreted as growth rates.",the wage equation
+bb_eq3,美国,2023,,3;-1;-1;-1;-1;-1,,,bb23_74,p. 5 (PDF p. 6),(Eq 3) 𝑤 − 𝑤(−1) = (𝑝𝑒 − 𝑝(−1)) + 𝛼(𝑝(−1) − 𝑝𝑒 (−1)) + 𝛽(𝑥 − 𝛼𝑥(−1)) + 𝑧𝑤,the wage equation with the aspiration wage substituted out
+bb_catch,美国,2023,,,,,bb23_74,p. 5 (PDF p. 6),"The existence of a catch-up term implies that, in their bargaining with employers, workers seek to be compensated for last period’s unexpected inflation.",the catch-up term
+bb_alpha0,美国,2023,,,,,bb23_74,p. 5 (PDF p. 6),a standard expectations-augmented wage Phillips curve,the case alpha = 0
+bb_eq4,美国,2023,,4;-1;-1;-1,,,bb23_74,p. 5 (PDF p. 6),(Eq 4) 𝑝 − 𝑝(−1) = (𝑤 − 𝑤(−1)) + (𝑧𝑝 − 𝑧𝑝 (−1)),the price equation
+bb_zp,美国,2023,,,,,bb23_74,p. 5 (PDF p. 6),"a shock term 𝑧𝑝 that captures the relative costs of nonlabor inputs, variations in markups, and other factors affecting price-setting",the price equation
+bb_eq5,美国,2023,,5;-1;1;-1;-2,,,bb23_74,p. 6 (PDF p. 7),(Eq 5) 𝑝𝑒 − 𝑝(−1) = 𝛿𝜋 ∗ + (1 − 𝛿)(𝑝(−1) − 𝑝(−2)),short-run expectations
+bb_eq6,美国,2023,,6;-1;1;-1;-2,,,bb23_74,p. 6 (PDF p. 7),(Eq 6) 𝜋 ∗ = 𝛾𝜋 ∗ (−1) + (1 − 𝛾)(𝑝(−1) − 𝑝(−2)),long-run expectations
+bb_anchor,美国,2023,,1,,,bb23_74,p. 6 (PDF p. 7),"If both 𝛿 and 𝛾 are close to 1, expectations are well anchored.",the expectations equations
+bb_history,美国,2023,,,,,bb23_74,p. 6 (PDF p. 7),the value of 𝜋 ∗ at any point in time is determined by the history of inflation,the expectations equations
+bb_deanchor,美国,2023,,,,,bb23_74,p. 6 (PDF p. 7),One can think of the “de-anchoring” that pessimists worried about at the start of the inflation episode as decreases in either 𝛿 or 𝛾.,the expectations equations
+bb_perm,美国,2023,,1,,,bb23_74,p. 6 (PDF p. 7),we simulate the full model under the assumption that the price shock 𝑧𝑝 rises permanently by one unit in period 1,Figure 1
+bb_weak,美国,2023,,0.2;0.9;0.95,,,bb23_74,p. 6 (PDF p. 7),"(𝛼 = 0.2, 𝛿 = 0.9, 𝛾 = 0.95)","the first case, weak feedback"
+bb_006,美国,2023,,0.06,,,bb23_74,p. 6 (PDF p. 7),"inflation ends up permanently slightly higher, by 0.06 percent in this example",the first case
+bb_look,美国,2023,,,,,bb23_74,p. 6 (PDF p. 7),the conventional wisdom that monetary policymakers can “look through” temporary supply shocks is justified,the first case
+bb_strong,美国,2023,,0.6;0.7;0.9,,,bb23_74,p. 6 (PDF p. 7),"(say, 𝛼 = 0.6, 𝛿 = 0.7, 𝛾 = 0.9)","the second case, strong feedback"
+bb_beta,美国,2023,,,,,bb23_74,p. 6 (PDF p. 7),We do not need to assign a value to 𝛽 as doing so would not affect these simulations.,footnote 4
+bb_034,美国,2023,,0.34,,,bb23_74,p. 7 (PDF p. 8),"the simulated long-run effect on inflation of a temporary inflation shock, 0.34 percent, is no longer negligible",the second case
+bb_spiral,美国,2023,,,,,bb23_74,p. 7 (PDF p. 8),A stronger catch-up effect implies that a “price-wage spiral” is operating,the second case
+bb_tight,美国,2023,,,,,bb23_74,p. 8 (PDF p. 9),"If, on the other hand, the economy experiences sustained overheating in the labor market, it will see a slow but steady increase in inflation",conclusions of Figures 1 and 2
+bb_both,美国,2023,,,,,bb23_74,p. 8 (PDF p. 9),"If the two types of shocks hit the economy simultaneously, the shock to prices will dominate inflation initially.",conclusions of Figures 1 and 2
+bb_1990,美国,2023,,1990;1,,,bb23_74,p. 8 (PDF p. 9),we begin our estimation in 1990Q1,section 3
+bb_2019,美国,2023,,2019;4;2020;1;2023;1,,,bb23_74,p. 8 (PDF p. 9),"we end the sample in 2019Q4, thus excluding the covid period (2020Q1-2023Q1), with one exception: In order to include meaningful variation in the effects of sectoral shortages, we estimate the baseline price equation over the full sample, including the covid period.",section 3
+bb_eci,美国,2023,,,,,bb23_74,p. 9 (PDF p. 10),"as measure by the rate of change in the Employment Cost Index (ECI), BLS","Table 1, the wage variable (sic 'as measure')"
+bb_vu1,美国,2023,,1.0;2021;1.9,,,bb23_74,p. 11 (PDF p. 12),"That ratio rose from less than 1.0 in April 2021 (that is, less than one open job per unemployed worker) to a historically high level of about 1.9 (nearly two job openings per unemployed worker) a year later.",section 3
+bb_energy,美国,2023,,,,,bb23_74,p. 25 (PDF p. 26),"First, the contributions of food and (especially) energy price shocks to the pandemic-era inflation were large.",conclusions of Figure 12
+bb_energy3,美国,2023,,,,,bb23_74,p. 25 (PDF p. 26),Energy price shocks in particular account for much of the,conclusions of Figure 12; the sentence continues on the next page (row bb_energy2)
+bb_energy2,美国,2023,,2021;2022;2022,,,bb23_74,p. 26 (PDF p. 27),"rise of overall inflation in late 2021 and the first half of 2022, and the for the decline in inflation in the second half of 2022",conclusions of Figure 12 (sic 'and the for')
+bb_short,美国,2023,,2021;2,,,bb23_74,p. 26 (PDF p. 27),"Second, sectoral shortages were the dominant source of inflation in 2021Q2",conclusions of Figure 12
+bb_small,美国,2023,,2020;2021,,,bb23_74,p. 26 (PDF p. 27),"the contribution to inflation of tight labor-market conditions—the leading concern of many early critics of U.S. monetary and fiscal policies—was quite small early on, and indeed was negative in 2020 and early 2021",conclusions of Figure 12
+bb_assert,美国,2023,,,,,bb23_74,p. 26 (PDF p. 27),"with the high vacancyto-unemployment ratio becoming an increasingly important, though by no means dominant, source of inflation",conclusions of Figure 12
+bb_initial,美国,2023,,2;2023,,,bb23_74,p. 25 (PDF p. 26),"absent the pandemic-era shocks considered here, inflation would have likely remained stable at around 2 percent or a bit higher into 2023",Figure 12: initial conditions
+bb_under,美国,2023,,,,,bb23_74,p. 27 (PDF p. 28),"least for the short run, policymakers were initially more right than wrong in arguing that tight labor markets would not generate high inflation, although in focusing on unemployment rates and total employment rather than the vacancy-to-unemployment ratio they did underestimate labor market tightness",the same paragraph; the sentence begins with 'At' at the foot of p. 26 (PDF p. 27)
+bb_vind,美国,2023,,,,,bb23_74,p. 27 (PDF p. 28),"Over the longer run, then, the critics who worried about an overheated economy leading to inflation may be able to claim some vindication",the same paragraph
+bb_12,美国,2023,,1.2;2019;4,,,bb23_74,p. 27 (PDF p. 28),"we assume that 𝑣/𝑢∗ equals 1.2, its value in 2019Q4",projections
+bb_demand,美国,2023,,,,,bb23_74,p. 29 (PDF p. 30),"Ultimately, as many have recognized, the inflation largely reflected strong aggregate demand, the product of easy fiscal and monetary policies, excess savings accumulated during the pandemic, and the reopening of locked-down economies.",4. Conclusion
+bb_excess,美国,2023,,,,,bb23_74,p. 29 (PDF p. 30),Excessive aggregate demand set off the inflation but did so primarily by raising prices given wages,4. Conclusion
+bb_nospiral,美国,2023,,,,,bb23_74,p. 29 (PDF p. 30),inflation expectations did not de-anchor and there was little evidence of a wage-price spiral,4. Conclusion
+bb_minority,美国,2023,,2023,,,bb23_74,p. 30 (PDF p. 31),"as of early 2023, tight labor market conditions still accounted for a minority share of excess inflation",4. Conclusion
+bb_grow,美国,2023,,,,,bb23_74,p. 30 (PDF p. 31),"if current labor market conditions persist, that share is likely to grow and will not subside on its own",4. Conclusion
+be_title,美国,2025,,2020,,,be25_74,abstract (PDF p. 1),It’s Baaack: The Surge in Inflation in the 2020s and the Return of the Non-Linear Phillips Curve,the title
+be_date,美国,2025,,29;2025,,,be25_74,abstract (PDF p. 1),"October 29, 2025",the date
+be_kink,美国,2025,,,,,be25_74,abstract (PDF p. 1),"When tightness exceeds this threshold, the Phillips-curve slope and the pass-through of supply shocks rise sharply",the abstract
+be_unity,美国,2025,,1960;2024,,,be25_74,abstract (PDF p. 1),"Using U.S. quarterly data from 1960 to 2024, we estimate the inverse-L Phillips curve implied by the model and identify the threshold empirically near unity.",the abstract
+be_muted,美国,2025,,,,,be25_74,abstract (PDF p. 1),"Above this point, labor-market tightness and supply disturbances exert strong, statistically significant effects on inflation, while below it their impact is muted.",the abstract
+be_under,美国,2025,,,,,be25_74,abstract (PDF p. 1),The results help explain why policymakers and forecasters underestimated the magnitude of the recent inflation surge.,the abstract
+be_six,美国,2025,,,,,be25_74,abstract (PDF p. 1),"all six U.S. inflation surges since the establishment of the Federal Reserve (five via labor shortage, one via expectations)",the abstract
+be_beveridge,美国,2025,,1941;1,,,be25_74,p. 2 (PDF p. 3),Beveridge (1941) defines v/u = 1 as the point of labor market balance—when the number of unemployed workers equals the number of vacant jobs.,Introduction
+be_threshold,美国,2025,,,,,be25_74,p. 2 (PDF p. 3),We refer to the inflection point as the Beveridge threshold.,Introduction
+be_tab1_2020s,美国,2025,,2020;2021;2023;26;6.4;8.3;1.66;1.91,,,be25_74,p. 7 (PDF p. 8),2020s Surge Apr 2021 May 2023 26 6.4 8.3 1.66 1.91,"Table 1: start, end, duration in months, mean and peak inflation, mean and peak theta"
+be_tab1_70s,美国,2025,,1970;1973;1982;117;8.5;13.5;0.60;0.99,,,be25_74,p. 7 (PDF p. 8),1970s Great Inflation Mar 1973 Nov 1982 117 8.5 13.5 0.60 0.99,Table 1
+be_tab1_60s,美国,2025,,1960;1968;1971;40;5.1;5.9;1.03;1.51,,,be25_74,p. 7 (PDF p. 8),Late 1960s Surge Jun 1968 Sep 1971 40 5.1 5.9 1.03 1.51,Table 1
+be_tab1_def,美国,2025,,4;12;5,,,be25_74,p. 7 (PDF p. 8),Inflation surges are identified as contiguous periods with year-over-year CPI inflation exceeding 4% for at least 12 months and averaging at least 5%.,the notes to Table 1
+be_70sexp,美国,2025,,,,,be25_74,p. 7 (PDF p. 8),consistent with the idea that the Great Inflation of the 1970’s was due to unanchored inflation expectations rather than labor market tightness,on Table 1
+be_eclipsed,美国,2025,,,,,be25_74,p. 7 (PDF p. 8),"the 2020s period of labor market shortage, both in average and peak values, is only eclipsed by the two World Wars",on Table 1
+be_bb,美国,2025,,2024,,,be25_74,p. 4 (PDF p. 5),"Bernanke and Blanchard (2024) argue that supply shocks largely accounted for the surge’s onset, while labor-market tightness became increasingly relevant for its persistence.",related literature
+be_newhire,美国,2025,,,,,be25_74,p. 4 (PDF p. 5),"We reconcile this view with our own by noting that average wages and the labor share declined early in the 2020s, while posted and new-hire pay rose markedly",related literature
+be_fn28,美国,2025,,,,,be25_74,p. 19 (PDF p. 20),"Their results, however, depend on measuring marginal costs using the ECI, in contrast to our model.","footnote 28, on Bernanke and Blanchard (2024)"
+be_sample,美国,2025,,2008;3;2024;4,,,be25_74,p. 22 (PDF p. 23),"a post–financial crisis sample, 2008Q3–2024Q4, for which the regressors are more reliably measured",the samples of equation (41)
+be_sig,美国,2025,,1;5;10,,,be25_74,p. 24 (PDF p. 25),"***,**,* denote statistical significance at the 1,5, and 10 percent level, respectively.",the notes to Table 4
+be_demean,美国,2025,,2;1;0,,,be25_74,p. 22 (PDF p. 23),"where πt is the inflation rate (demeaned by 2 percentage points), πte is expected inflation, ϱt is our measure of supply shocks, and Dt = 1 when θt ≥ θ ∗ (and Dt = 0 otherwise)",equation (41)
+be_core,美国,2025,,,,,be25_74,p. 22 (PDF p. 23),"In our benchmark regression, πt denotes core CPI inflation, and θt is the vacancy–unemployment ratio",equation (41)
+be_spf,美国,2025,,,,,be25_74,p. 22 (PDF p. 23),inflation expectations are proxied by the Survey of Professional Forecasters’ one-year CPI inflation expectations,equation (41)
+be_h0,美国,2025,,0;0,,,be25_74,p. 23 (PDF p. 24),A global linearity test (sup–Wald/sup–LR) of H0 : β θd = β ϱd = β π e = 0 rejects if the supremum of the restriction test over the full grid exceeds,"the tests, (i)"
+be_crit,美国,2025,,,,,be25_74,p. 23 (PDF p. 24),its bootstrap critical value,"the tests, (i)"
+be_band,美国,2025,,0.75;1.25;1,,,be25_74,p. 23 (PDF p. 24),"A restricted sup test repeats (i) on the economically plausible band θ ∗ ∈ [0.75, 1.25], which increases power around θ ∗ = 1.","the tests, (ii)"
+be_global,美国,2025,,,,,be25_74,p. 25 (PDF p. 26),"First, the global sup test does not reject linearity in either sample (see Table 3).",the tests
+be_power,美国,2025,,,,,be25_74,p. 25 (PDF p. 26),guards against false detection of nonlinearity but reduces the power to detect a threshold when one exists,the tests
+be_restricted,美国,2025,,2008;2024;22.6;0.01;7.6;0.15,,,be25_74,p. 25 (PDF p. 26),"Second, focusing the search near unity increases power: the restricted sup test strongly rejects linearity in the 2008-2024 sample (supF = 22.6, p = 0.01), while the evidence in the full sample is marginal (supF = 7.6, p = 0.15)",the tests
+be_wald,美国,2025,,1,,,be25_74,p. 25 (PDF p. 26),"Third, the fixed-break Wald tests strongly reject linearity at θ ∗ = 1 in both samples",the third of their four conclusions on Table 3
+be_weak_id,美国,2025,,,,,be25_74,p. 25 (PDF p. 26),indicating that the exact location of the kink is weakly identified,the tests
+be_tab4_lag,美国,2025,,0.3031;0.1020;0.2030;-0.1788,,,be25_74,p. 24 (PDF p. 25),Inflation lag 0.3031 ∗∗∗ 0.1020 0.2030 ∗∗ −0.1788,"Table 4, columns (1)-(4)"
+be_tab4_th,美国,2025,,0.6988;0.5046;0.3210;0.5027,,,be25_74,p. 24 (PDF p. 25),ln θ 0.6988 ∗∗∗ 0.5046 0.3210 ∗ 0.5027,"Table 4, columns (1)-(4)"
+be_tab4_d,美国,2025,,1;1.6416;4.9959,,,be25_74,p. 24 (PDF p. 25),θ≥1 1.6416 ∗ 4.9959 ∗∗∗,"Table 4, the regime term of ln theta, columns (3) and (4)"
+be_tab4_c,美国,2025,,0.4760;0.3511;0.1612;0.1646,,,be25_74,p. 24 (PDF p. 25),Constant 0.4760 ∗∗∗ 0.3511 0.1612 0.1646,"Table 4, columns (1)-(4)"
+be_tab4_obs,美国,2025,,260;66;260;66,,,be25_74,p. 24 (PDF p. 25),Observations 260 66 260 66,Table 4
+be_tab4_sup,美国,2025,,1;0.1055;0.2535,,,be25_74,p. 24 (PDF p. 25),θ≥1 0.1055 0.2535 ∗∗,"Table 4, the regime term of the supply shock, columns (3) and (4)"
+be_slope,美国,2025,,4;1;0.5027;4.9959;5.4986,,,be25_74,p. 25 (PDF p. 26),"in column (4), the slope when θ > 1 equals 0.5027 + 4.9959 = 5.4986",footnote 36
+be_factor,美国,2025,,,,,be25_74,p. 26 (PDF p. 27),The estimated slope increases by roughly a factor of three in the full sample and by a factor of ten in the short sample,on Table 4
+be_flatnull,美国,2025,,,,,be25_74,p. 26 (PDF p. 27),the null of a flat Phillips curve cannot be rejected for this region in the full sample,"on Table 4, theta below 1"
+be_supply,美国,2025,,2008;2024;1;1,,,be25_74,p. 26 (PDF p. 27),"in the 2008–2024 sample we find a large and statistically significant effect of supply shocks when θ > 1, whereas for θ < 1 their effects are both economically and statistically negligible",on Table 4
+be_thetabar,美国,2025,,0.6052;0.7208;2008;2024,,,be25_74,p. 26 (PDF p. 27),We obtain θ̄ = 0.6052 for the full sample and θ̄ = 0.7208 for the 2008–2024 subsample.,on Table 4
+be_216,美国,2025,,0.7208;2;1;2;2.16,,,be25_74,p. 30 (PDF p. 31),Raising θ from 0.7208 (our estimated neutral level consistent with 2% inflation) to θ ∗ ≈ 1 modestly increases inflation from 2% to 2.16%.,section 5
+be_5,美国,2025,,1;2;2.16;5,,,be25_74,p. 30 (PDF p. 31),"doubling θ from 1 to 2 drives inflation significantly higher, from 2.16% to roughly above 5%",section 5
+be_2020fw,美国,2025,,2020;2020;2024,,,be25_74,p. 30 (PDF p. 31),"A plausible interpretation of the 2020s surge is that, under its 2020 framework, the Federal Reserve reduced the role of preemptive tightening in anticipation of full employment (see Eggertsson and Kohn, 2024)",section 5
+be_45,美国,2025,,1960;2021;1;4.5;6.2,,,be25_74,p. 30 (PDF p. 31),"Without thresholds (red line, estimated 1960–2021Q1), the model predicts a peak of only 4.5%, compared to the realized 6.2%",Figure 5
+be_70,美国,2025,,1960;2021;1;7,,,be25_74,p. 30 (PDF p. 31),"With thresholds included (green line, estimated 1960–2021Q1), the peak forecast rises to 7.0%, close to the realization.",Figure 5
+be_resid,美国,2025,,,,,be25_74,p. 31 (PDF p. 32),"Early residuals are large, consistent with bottlenecks and shortages not captured by our pre-2020 supply proxy (cf. Bernanke and Blanchard, 2024).",on Figure 6
+be_017,美国,2025,,0.17,,,be25_74,p. 31 (PDF p. 32),tightness accounts only about 0.17 percentage points to inflation along the flat branch,on Figure 6
+be_bulk,美国,2025,,,,,be25_74,p. 31 (PDF p. 32),"The bulk of the surge is accounted for by incremental tightness effect once θ > 1, together with a sizable interaction-augmented supply term early in the episode","on Figure 6, the sentence after be_017"
+be_notcausal,美国,2025,,,,,be25_74,p. 31 (PDF p. 32),should not be read as causal shares,on Figures 6 and 7
+ek_title,美国,2023,,2020,,,ek23_74,abstract (PDF p. 1),The Inflation Surge of the 2020s: The Role of Monetary Policy,the title
+ek_no,美国,2023,,87;2023,,,ek23_74,abstract (PDF p. 1),Hutchins Center Working Paper # 87 A u g u s t 2 0 2 3,the title page
+ek_bias,美国,2023,,,,,ek23_74,abstract (PDF p. 1),Our first key finding is that the new policy framework introduces an inflationary bias that was not present in the previous one.,the abstract
+ek_asym,美国,2023,,,,,ek23_74,abstract (PDF p. 1),"an asymmetric employment loss function that penalizes only when employment falls below its maximum, unlike the prior framework which penalizes both under- and overshooting",the abstract
+ek_fait,美国,2023,,,,,ek23_74,abstract (PDF p. 1),the introduction of an asymmetric average inflation target,the abstract
+ek_15,美国,2023,,2015;2019,,,ek23_74,abstract (PDF p. 1),a widespread belief that the Fed’s preemptive tightening in 2015-2019 was a mistake because the Fed underestimated the maximum level of employment,the abstract
+ek_fg,美国,2023,,2020,,,ek23_74,abstract (PDF p. 1),the forward guidance introduced in September 2020 amplified the inherent inflationary bias of the new policy framework,the abstract
+ek_unchecked,美国,2023,,,,,ek23_74,abstract (PDF p. 1),"Taken literally, this suggested an unchecked rise in inflation if employment did not hit its estimated maximum.",the abstract
+ek_noquant,美国,2023,,,,,ek23_74,abstract (PDF p. 1),We do not aim to quantify the new framework's direct effect on inflation.,the abstract
+ek_deliberate,美国,2023,,,,,ek23_74,p. 1 (PDF p. 2),We recognize that this bias was a deliberate choice of the FOMC designed to offset the disinflationary bias of being constrained by the effective lower bound on interest rates (ELB).,Introduction
+ek_overweight,美国,2023,,,,,ek23_74,p. 1 (PDF p. 2),"such a narrative and emphasis will, by design, overweight the role of the policy framework in explaining the surge",Introduction
+ek_stress,美国,2023,,2020;2020,,,ek23_74,p. 1 (PDF p. 2),this paper can be read as using the 2020’s inflation surge as a stress test for the 2020 Policy Framework,Introduction
+ek_march22,美国,2023,,2020;2022,,,ek23_74,p. 2 (PDF p. 3),Central to our narrative is the role forward guidance in September 2020 played in delaying the policy tightening to March 2022,Introduction
+ek_escape,美国,2023,,,,,ek23_74,p. 2 (PDF p. 3),even though the FOMC did include an escape clause that was never utilized,Introduction
+ek_fn1,美国,2023,,2023,,,ek23_74,p. 2 (PDF p. 3),"One explanation for this discrepancy is that Bernanke and Blanchard (2023) only allow the labor market to influence inflation through wages, as measured by Employment Cost Index (ECI)",footnote 1
+ek_global,美国,2023,,,,,ek23_74,p. 3 (PDF p. 4),"High inflation has been a global phenomenon, sparked to an extent by unanticipated supply-side disruptions from virus variants and the Russian invasion of Ukraine.",Introduction
+ek_notprevent,美国,2023,,,,,ek23_74,p. 3 (PDF p. 4),We are not arguing that a more prompt policy response to inflation pressures would have entirely prevented the surge or its persistence.,Introduction
+ek_shaved,美国,2023,,,,,ek23_74,p. 3 (PDF p. 4),"earlier recognition and response, by damping demand sooner, likely would have shaved something off the level of inflation",Introduction
+ek_notlong,美国,2023,,,,,ek23_74,p. 32 (PDF p. 33),"We acknowledge that the delay was not long, given the information available to the policymakers, and that the FOMC made up for this delay by accelerating the subsequent tightening of policy once it realized it had misjudged the situation.",8. Lessons learned
+ek_anchored,美国,2023,,2,,,ek23_74,p. 32 (PDF p. 33),long-term inflation expectations remained anchored around the Fed’s target of 2 percent,8. Lessons learned
+ek_costs,美国,2023,,,,,ek23_74,p. 32 (PDF p. 33),"Yet, the delay incurred costs.",8. Lessons learned
+ek_powell22,美国,2023,,,,,ek23_74,p. 33 (PDF p. 34),One piece of guidance that we gave that I probably wouldn’t do again is we said we wouldn’t lift off [raise interest rates from zero] until we saw both maximum employment and price stability.,"footnote 26, quoting Powell at a Hutchins Center event, November 2022"
+ek_nov22,美国,2023,,2022,,,ek23_74,p. 33 (PDF p. 34),At a Hutchins Center event at Brookings in November 2022,footnote 26
+jh25_title,美国,2025,,22;2025,,,jh25_74,web page,"August 22, 2025 Monetary Policy and the Fed’s Framework Review",the page head
+jh25_makeup,美国,2025,,,,,jh25_74,web page,"we adopted flexible average inflation targeting—a ""makeup"" strategy to ensure that inflation expectations would remain well anchored even with the ELB constraint",on the 2020 statement
+jh25_40,美国,2025,,40,,,jh25_74,web page,the post-pandemic reopening brought the highest inflation in 40 years to economies around the world,on the 2020 statement
+jh25_like,美国,2025,,2021,,,jh25_74,web page,"Like most other central banks and private-sector analysts, through year-end 2021 we thought that inflation would subside fairly quickly without a sharp tightening in our policy stance",on 2021
+jh25_525,美国,2025,,5.25;16,,,jh25_74,web page,"we responded forcefully, raising our policy rate by 5.25 percentage points over 16 months",on 2022-2023
+jh25_unemp,美国,2025,,,,,jh25_74,web page,"That action, combined with the unwinding of pandemic supply disruptions, contributed to inflation moving much closer to our target without the painful rise in unemployment that has accompanied previous efforts to counter high inflation",on 2022-2023
+jh25_second,美国,2025,,,,,jh25_74,web page,"Second, we returned to a framework of flexible inflation targeting and eliminated the ""makeup"" strategy.",the changes
+jh25_irrel,美国,2025,,,,,jh25_74,web page,"As it turned out, the idea of an intentional, moderate inflation overshoot had proved irrelevant.",the changes
+jh25_nothing,美国,2025,,2020,,,jh25_74,web page,There was nothing intentional or moderate about the inflation that arrived a few months after we announced our 2020 changes to the consensus statement,the changes
+jh25_first,美国,2025,,,,,jh25_74,web page,"First, we removed language indicating that the ELB was a defining feature of the economic landscape.",the changes
+jh25_third,美国,2025,,2020,,,jh25_74,web page,"Third, our 2020 statement said that we would mitigate ""shortfalls,"" rather than ""deviations,"" from maximum employment.",the changes
+jh25_uncertain,美国,2025,,,,,jh25_74,web page,"The use of ""shortfalls"" reflected the insight that our real-time assessments of the natural rate of unemployment—and hence of ""maximum employment""—are highly uncertain",the changes
+jh25_comm,美国,2025,,,,,jh25_74,web page,"our use of the term ""shortfalls"" was not always interpreted as intended, raising communications challenges",the changes
+jh25_removed,美国,2025,,,,,jh25_74,web page,"Accordingly, we removed ""shortfalls"" from our statement.",the changes
+jh25_forswear,美国,2025,,,,,jh25_74,web page,"the use of ""shortfalls"" was not intended as a commitment to permanently forswear preemption or to ignore labor market tightness",the changes
+jh25_above,美国,2025,,,,,jh25_74,web page,the Committee recognizes that employment may at times run above real-time assessments of maximum employment without necessarily creating risks to price stability,quoting the revised statement
+jh25_preempt,美国,2025,,,,,jh25_74,web page,"Of course, preemptive action would likely be warranted if tightness in the labor market or other factors pose risks to price stability.",the changes
+jh25_balanced,美国,2025,,,,,jh25_74,web page,"we made changes to clarify our approach in periods when our employment and inflation objectives are not complementary. In those circumstances, we will follow a balanced approach in promoting them.",the fourth change
+jh25_2012,美国,2025,,2012,,,jh25_74,web page,The revised statement now more closely aligns with the original 2012 language.,the fourth change
+jh25_five,美国,2025,,,,,jh25_74,web page,"Today's revised statement is the outcome of the second public review of our framework, which we conduct at five-year intervals.",the review
+loc_lagarde,国际,1956,,1956,,,loc_lagarde74,authority record,"Lagarde, Christine, 1956-",the heading
+loc_lagarde_src,国际,1956,,1956,,,loc_lagarde74,authority record,b. 1956 in Paris,a source note
+be_fn9,美国,2025,,,,,be25_74,p. 5 (PDF p. 6),Peak values use quarterly averages to avoid idiosyncratic monthly spikes.,"footnote 9, on the peaks of Table 1"
+loc_erkan,土耳其,1979,,1979,,,loc_erkan74,authority record,"Erkan, Hafize Gaye, 1979-",the heading
+loc_erkan_src,土耳其,1979,,12;1979,,,loc_erkan74,authority record,"(Erkan, Hafize G., b. Apr. 12, 1979)","a source note, from Princeton University's archives"
+loc_erkan_pu,土耳其,1979,,,,,loc_erkan74,authority record,"Info. from Princeton University Archives, May 1, 2006","the source of the note; the other source is her dissertation of 2006, 'Decentralized enterprise risk'"
+loc_erkan_diss,土耳其,1979,,2006,,,loc_erkan74,authority record,"Decentralized enterprise risk, 2006",the other source of the record: her dissertation (the record adds 't.p. (Hafize Gaye Erkan)')
