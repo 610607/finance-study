@@ -11,8 +11,10 @@ statsmodels==0.14.5  # regressions (Chapter 6 seasonal price check; later filter
 linearsolve==3.6.3   # Chapters 53, 54 and 55: the RBC model, King's New Keynesian model and the three-equation model,
                      # solved by Klein's method (MIT). Its own log-linearization calls Series.ravel, gone in pandas 3:
                      # Chapter 53 writes the model in logs instead; the models of Chapters 54 and 55 are linear
+sequence-jacobian==1.0.0  # Chapter 71: the one-asset HANK model shipped with the package (examples/hank.py, MIT),
+                     # solved by the sequence-space Jacobian; the book changes only the grids (nS 7, nA 500)
+numba==0.68.1        # required by sequence-jacobian
 # Added with pinned versions when the chapter that needs them is written (docs/STYLE.md §6):
 # quantecon        dynamic programming, Markov processes
-# sequence-jacobian  heterogeneous-agent (HANK) models (Chapter 71)
 # Not Python packages: XeLaTeX with xeCJK (PDF), pandoc >= 3.1 (EPUB, tools/epub/build_epub.py),
 # optionally epubcheck (Java) to validate the EPUB; see README.md and docs/EPUB.md.
