@@ -1,0 +1,24 @@
+{
+ "title": "Global foreign exchange turnover by currency, April of each Triennial Survey, 2001-2025, for the share of each currency in Chapter 76",
+ "source": "Bank for International Settlements, OTC derivatives statistics, the Triennial Central Bank Survey: dataflow WS_DER_OTC_TOV (BIS data portal API, CSV)",
+ "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DER_OTC_TOV/1.0/A.U.A.B.5J.A.5J.A.TO1+USD+EUR+JPY+GBP+CNY+RUB.TO1.A.A.3.C?format=csv",
+ "series": "year (of the survey, April), currency (TO1: all currencies, the total; USD, EUR, JPY, GBP, CNY, RUB: the turnover in which the currency is on one side), turnover (millions of US dollars a day, as the CSV prints it): the key A.U.A.B.5J.A.5J.A.<currency>.TO1.A.A.3.C, annual, turnover, all instruments, foreign exchange risk, all reporting countries, all counterparties, against all currencies, net-net basis",
+ "retrieved": "2026-12-17",
+ "license": "BIS Data Portal terms (https://data.bis.org/help/legal): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation' (as in zlb_policy, Chapter 66). The Chinese labels in the book are not an official BIS translation; the caption of fig:hi_fx says so.",
+ "used_in": [
+  76
+ ],
+ "fetch": "data/fetch/hierarchy76.py",
+ "citation": "bis2026fx",
+ "notes": "A currency's share is its turnover divided by the total; every transaction has two currencies, so the shares of all currencies add up to 200% (checks/check_ch76.py). The CSV holds every year from the first survey of each currency to 2025; the years between the surveys are NaN and are not read. The euro begins in 2001. The figures are those of the release of the survey of April 2025 as the portal served them on 2026-12-17.",
+ "documents": {
+  "bis_fx76": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DER_OTC_TOV/1.0/A.U.A.B.5J.A.5J.A.TO1+USD+EUR+JPY+GBP+CNY+RUB.TO1.A.A.3.C?format=csv",
+   "format": "csv",
+   "sha256": "636d02fdda5b0792070a1dc53b13a7ef985be8d8126f00b74983dff156aadf91",
+   "version": "BIS data portal, WS_DER_OTC_TOV 1.0, the seven series above, CSV, retrieved 2026-12-17",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

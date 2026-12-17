@@ -108,3 +108,31 @@ Notes for the later chapters:
   lower than the US's); keep a source's next sentence when it qualifies the one quoted (Buiter's “Even then, anomalies
   abound”, Cochrane's “Not all of that spending was inappropriate”, Sims's footnote on the long run); a footnote is
   said to be a footnote; explain every institution at first use (国民保险缴费, 大陪审团, the ECB's Executive Board).
+
+## Chapter 76 (货币等级、制裁与去美元化之争)
+
+- A paper whose first page says it may not be reprinted without permission (Gourinchas, Rey and Govillot 2010, the
+  IMES copy) is paraphrased only: no words of it in quotation marks, and the 史料说明 says why. The check asserts that
+  the chapter quotes nothing word for word.
+- One side of a story may be out of reach (the Central Bank of Russia's site serves only a script shell): say so in the
+  史料说明 and use none of that side's data or statements; do not fill the gap from news sites or mirrors.
+- When a report gives a change without its interval (the ECB's “$82 billion” in March 2026), compute the change from
+  the data for a stated interval and say that the interval is the book's.
+- A data file another chapter downloaded the same day (H.4.1, `h41_64`) is reused only after the check asserts the same
+  SHA-256.
+- The BIS's turnover shares add up to 200% (two currencies in every trade); say “出现在 X% 的成交里”, never “占”.
+- Chinese-language primary sources (the PBoC's speech and report): quote at most a few words and paraphrase the rest;
+  the licence note in the bibliography says so, and the check asserts it.
+- A Library of Congress record without dates in its heading (Mahuad) can still give the birth date in a source note;
+  match it to the person by one more fact from another source (the Banco Central del Ecuador calls him president).
+- Drop the snapshot rows the text does not use before the review (eleven went here), so `has()` and the anchors see only
+  what the text says.
+- From the review: when a text is backed by only some of a body's members (25 of 27 heads of the European Council),
+  say whose text it is in every sentence that rests on it; count the measures a statement lists before writing "两条".
+- An earlier chapter's bold definition (初次收入, Chapter 5) is the definition: restate it, and assert it with a
+  statement of that chapter.
+- A person a source names (Pan's "前行长周小川") is named in the text; if no record can be matched by a second fact,
+  write 生卒年未详 and say in the 史料说明 why a record found was not used.
+- A word such as "初步" needs the source's own label; a table of an earlier quarter's revisions is not that label.
+- Colours follow STYLE §7 by meaning, not by the chapter before: currencies MONEY, external holdings EXTERNAL. AMBER is
+  too close to EXTERNAL to stand beside it, so an EXTERNAL panel has one series.

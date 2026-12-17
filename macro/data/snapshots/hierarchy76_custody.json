@@ -1,0 +1,28 @@
+{
+ "title": "Securities held in custody at the Federal Reserve Bank of New York for foreign official and international accounts, Wednesday levels, 2007-2026, for Chapter 76",
+ "source": "Board of Governors of the Federal Reserve System, Data Download Program, release H.4.1, Factors Affecting Reserve Balances (the whole release as one zip of SDMX-style XML, H41_data.xml)",
+ "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip",
+ "series": "date (the Wednesday); treasury (RESH4FG_N.WW, marketable U.S. Treasury securities) and total (RESH4F_N.WW, all securities in custody for foreign and international accounts), millions of dollars, as the XML prints them",
+ "retrieved": "2026-12-17",
+ "license": "Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites it and says which statements are its own calculation.",
+ "used_in": [
+  76
+ ],
+ "fetch": "data/fetch/hierarchy76.py",
+ "citation": "frbh41custody",
+ "notes": "The release prints 0 for both series before 4 July 2007; the snapshot begins with the first week that has a value. The zip is the file Chapter 64 downloaded the same day (key h41_64, the same SHA-256). The ECB's report of June 2026 calls the treasury series the US Treasuries held in custody at the New York Federal Reserve by official institutions, a group largely made up of central banks (row e26_custody of hierarchy76_facts).",
+ "definitions": {
+  "RESH4FG_N.WW": "Memorandum Items: Custody Holdings: Marketable U.S. Treasury securities: Wednesday level",
+  "RESH4F_N.WW": "Memorandum Items: Custody Holdings: Securities in custody for foreign and international accounts: Wednesday level"
+ },
+ "documents": {
+  "h41_64": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H41&filetype=zip",
+   "format": "zip",
+   "sha256": "0d58de73c7b49f09fd579f9dc37ba98a450ef740f9e9cd8c195e349ce3608510",
+   "version": "H.4.1, the Board's data download of the whole release, one zip of SDMX-style XML, retrieved 2026-12-17 (the file of the release current that day)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8"
+  }
+ }
+}
