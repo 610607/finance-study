@@ -184,3 +184,12 @@ Notes for the later chapters:
 - A short rule for the guide's “看穿冲击”: checks of Chapters 47 and 55 assert the goal's wording, so the quotation marks
   stay there and nowhere else in the text.
 - Delete rows of a data file by parsing it (Python's `ast`, by line numbers), not by a regular expression.
+- From the review: read the syllabus's join lists before calling a passage the Court's. A part joined by fewer than
+  five Justices (Part III, the Chief Justice with Gorsuch and Barrett) is a plurality; give it its own part in the check,
+  and quote the majority's own sentence for the holding. A page header naming the plurality can sit over the end of a
+  majority part.
+- Read a finding's whole clause before naming its subject: EO 14257's threat is the underlying conditions, and the
+  deficits are only “as indicated by”. A section that opens “Except as otherwise provided” is not 一律.
+- A date a document sets for its own end is a plan (定在 … 到期), not a fact, unless a later document confirms it.
+- Each side of a debate gets its own replies from its own source (the CEA's energy argument and its core-goods
+  sentence; Kavanaugh's conclusion), and a later speech's concession is 在同一次讲话里也说, not 已经.

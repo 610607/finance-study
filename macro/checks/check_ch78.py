@@ -311,12 +311,12 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 117
+N_QUOTED = 120
 # printed page = PDF page + offset
 OFFSETS = {"eo14257_78": 15040, "eo14266_78": 15624, "p11012_78": 9338, "nelson_78": -2, "arw_78": -2, "gn_78": -1,
            "ac_78": -1, "cea_78": -1, "wto_78": 15}
 # the slip opinion: each part is paged from 1; PDF page = page of the part + offset
-PARTS = {"syllabus": 0, "opinion of the Court": 6, "KAVANAUGH, J., dissenting": 107}
+PARTS = {"syllabus": 0, "opinion of the Court": 6, "opinion of ROBERTS, C. J., Part III": 6, "KAVANAUGH, J., dissenting": 107}
 WEB = ("powell_78", "waller_78", "barr_78", "wallerbio_78", "barrbio_78", "lagarde_78", "cnstat_78")
 RECORDS = ("loc_waller78", "loc_kavanaugh78", "loc_barr78")
 UNNUMBERED = {("nelson_78", 1), ("nelson_78", 2), ("arw_78", 1), ("arw_78", 2), ("gn_78", 1), ("ac_78", 1),
@@ -661,13 +661,21 @@ def opening(F, Y, Q):
     said("2025 年 4 月 2 日是星期三（本书的核对）", e[2], month("eo_date", "April"), e[1])
     said("美国总统特朗普（Donald Trump，1946 年生）签署了第 14257 号行政令", *told("ch75_fiscaldominance", "特朗普（Donald Trump，1946 年生）"),
          e[0])
-    has("eo_threat", "unusual and extraordinary threat to the national security and economy")
+    has("eo_threat", "unusual and extraordinary threat to the national security and economy", "as indicated by")
+    has("eo_threat", "find that underlying conditions, including a lack of reciprocity", "non-tariff barriers",
+        "economic policies that suppress domestic wages and consumption, as indicated by")
+    # the threat is the conditions the order lists; the deficits only indicate them (p. 15041)
+    say("大而持久的年度货物贸易逆差，被当作这些情况的表现")
+    assert "按行政令，大而持久的年度货物贸易逆差" not in tex_text()
     has("eo_emergency", "declare a national emergency")
     t = F["eo_12tn"]
     said("按行政令，美国的货物贸易逆差过去 5 年涨了 40\\% 以上", t[1], t[0])
     said("2024 年，逆差达到 1.2 万亿美元", t[3], t[2])
     has("eo_12tn", "over 40 percent")
-    said("从 4 月 5 日起，进口商品一律加征 10\\% 的从价关税", month("eo_apr5", "April"), F["eo_apr5"][-2], F["eo_10pc"][0])
+    said("从 4 月 5 日起，除行政令另有规定的以外，进口商品加征 10\\% 的从价关税", month("eo_apr5", "April"),
+         F["eo_apr5"][-2], F["eo_10pc"][0])
+    has("eo_10pc", "Except as otherwise provided in this order", "all articles imported", "consistent with law")
+    assert "一律" not in tex_text()
     said("从 4 月 9 日起，附件一所列的贸易伙伴改按各自的税率征收", month("eo_apr9", "April"), F["eo_apr9"][-2])
     has("eo_apr9", "Annex I")
     said("中国是 34\\%，越南是 46\\%", F["eo_cn34"][0], F["eo_vn46"][0])
@@ -707,6 +715,7 @@ def opening(F, Y, Q):
     has("lg_date", "Helsinki"), has("lg_who", "President of the ECB")
     said("她说，欧元区面对的是 1930 年代斯穆特—霍利以来最高的关税，加关税的是它最大的贸易伙伴", F["lg_smoot"][0])
     has("lg_smoot", "largest trading partner")
+    told("ch47_oil", "需求与预期都不变，物价也会多涨一截")
     say("\\chref{ch:oil}讲过，需求与预期都不变，物价也会多涨一截。")
 
 
@@ -720,8 +729,9 @@ def world(F, Y, Q):
     r24, r25 = rate_year(2024), rate_year(2025)
     said("实际关税率 2024 年是 2.6\\%，2025 年是 8.0\\%（本书的计算）", 2024, r24, 2025, r25)
     aug = rate_month("2025-08")
-    said("2025 年 8 月是 11.5\\%，与巴尔说的相合（本书的核对）", 2025, 8, aug)
-    assert round(aug) == F["br_11"][0]
+    said("2025 年 8 月是 11.5\\%，与巴尔说的约 11\\% 相近（本书的核对）", 2025, 8, aug, F["br_11"][0])
+    assert abs(aug - F["br_11"][0]) < 1                     # close; his data are not named (史料说明)
+    assert "与巴尔说的相合" not in tex_text()
     rates = {ym: rate_month(ym) for ym in customs().index if ym in world_imports().index}
     assert max(rates, key=rates.get) == "2025-11"
     said("11 月最高，是 12.2\\%（\\figref{fig:fr_tariff}；本书的计算）", 11, rates["2025-11"])
@@ -736,13 +746,19 @@ def world(F, Y, Q):
     say("Gopinath 与 Neiman 的实际税率，是每个出口国、每种十位税号商品上收到的关税除以进口额")
     has("gn_actualdef", "exporter-HTS10")
     g = F["gn_27"]
-    said("按他们的数，2025 年 9 月末的法定税率约 27\\%，实际税率只有 14.1\\%", g[0], month("gn_27", "September"), g[1],
-         F["gn_141"][0])
-    has("gn_27", "At the end of September"), has("gn_141", "by the end of September")
+    said("按他们的数，2025 年 9 月末按贸易额加权的平均法定税率约 27\\%，实际税率只有 14.1\\%", g[0],
+         month("gn_27", "September"), g[1], F["gn_141"][0])
+    has("gn_27", "At the end of September", "tradeweighted average statutory rate"), has("gn_141", "by the end of September")
     has("gn_lags", "Shipment lags", "exemptions"), has("gn_reasons", "evasion and heterogeneous enforcement")
     has("gn_catchup", "Probably not")
     said("他们说，9 月的法定税率是至少 1930 年代后期以来最高的，那时进口支出与 GDP 之比还不到今天的一半", 9, F["gn_1930s"][0])
     has("gn_1930s", "since at least the late 1930s", "less than half")
+    # the conclusion of the paper (p. 31): not nearly as large as announced, but still historically large
+    say("他们在全文的结尾说，实际税率远没有政策宣布的那么高，按历史看却仍然很高，正在改变美国的贸易格局")
+    has("gn_concl", "not nearly as large as policy announcements suggest", "still historically large",
+        "reshaping U.S. trade patterns")
+    assert note("gn_concl").startswith("section 9")
+    assert "即使只算实际交的" not in tex_text()
     # the dollar
     told("ch05_external", "一国与许多贸易伙伴之间的汇率，按贸易权重加权平均，叫")
     d = dollar()
@@ -783,6 +799,8 @@ def world(F, Y, Q):
     say("按\\chref{ch:external}的式~\\eqref{eq:external-sectors}，私人部门的储蓄减投资、政府的收支差与国外部门的净借出，三者相加为零。")
     told("ch05_external", "\\underbrace{(S-I)}_{\\text{私人部门}}+\\underbrace{(T-G)}_{\\text{政府}}+\\underbrace{(-\\mathit{CA})}_{\\text{国外}}=0")
     told("ch05_external", "没有说谁是因、谁是果")
+    # a tariff's revenue is part of T - G: the identity binds both domestic balances, not saving and investment alone
+    say("关税若不改变私人部门的储蓄减投资与政府的收支差，总的逆差就难变")
 
 
 def prices(F, Y, Q):
@@ -800,6 +818,9 @@ def prices(F, Y, Q):
     said("两者都为 0 时，传递率是 100\\%，关税的价格归宿全在进口一方", g[0], g[1])
     has("gn_full", "Γ = Φ = 0", "borne by the importer")
     has("gn_inelastic", "the more inelastic the exporter’s supply is relative to demand")
+    assert "This channel captures the familiar view" in note("gn_inelastic")         # the Φ channel, not Γ = Φ = 0
+    t_ = tex_text()
+    assert t_.index("这一项体现了人们熟悉的看法") < t_.index("$\\Gamma$衡量出口商的加成")
     p = F["gn_phidef"]
     said("$\\phi$是出口商的生产成本里本国投入（如劳动）的份额，在 0 与 1 之间，它只影响汇率的传递", p[0], p[1])
     has("gn_phidef", "share of domestic inputs (such as labor)"), has("gn_dollarin", "rigidly priced in dollars")
@@ -814,7 +835,8 @@ def prices(F, Y, Q):
     said("\\chref{ch:depressionworld}讲过凯恩斯（John Maynard Keynes，1883—1946）1931 年的估计，英镑要贬值得比 25\\% 多得多，"
          "生活费用才会上涨 10\\%", *told("ch16_mercantilism", "凯恩斯（John Maynard Keynes，1883—1946）"), 1931, *k)
     told("ch29_depressionworld", "\\begin{example}{贬值会让生活费用涨多少}")
-    say("\\Delta\\ln P\\approx s\\,\\theta\\,\\Delta\\tau .")
+    say("\\Delta\\ln P\\approx \\omega\\,\\theta\\,\\Delta\\tau .")    # omega as in eq:oil-tot; s is the primary surplus (App. B)
+    told("ch47_oil", "$\\omega$ 是净石油进口占国民生产总值的比例")
     # Waller
     wb = F["wb_office"]
     said("美联储理事沃勒（Christopher J. Waller，1959 年生）2020 年 12 月 18 日就任", F["loc_waller"][0], wb[1],
@@ -829,7 +851,7 @@ def prices(F, Y, Q):
     said("关税若永久提高约 10\\%，他预计当年的 PCE 通胀会高出 0.3 个百分点，此后一年左右消退", pp[0], pp[1])
     has("wl_03", "permanent increase", "this year")
     s_ = pp[1] / (third * pp[0])
-    said("按式~\\eqref{eq:fragmentation-cpi}，$0.3=s\\times\\tfrac{1}{3}\\times10$，他的数相当于进口品约占消费的 9\\%（本书的推导）",
+    said("按式~\\eqref{eq:fragmentation-cpi}，$0.3=\\omega\\times\\tfrac{1}{3}\\times10$，他的数相当于进口品约占消费的 9\\%（本书的推导）",
          pp[1], 1, 3, pp[0], 100 * s_)
     # Powell
     pw = F["pw_date"]
@@ -846,7 +868,9 @@ def prices(F, Y, Q):
     said("巴尔 10 月说，美联储的研究人员等认为，4 月以来通胀的上升多半来自那时生效的大幅加税", month("br_date", "October"),
          month("br_owed", "April"))
     has("br_owed", "owed largely"), has("br_inventory", "inventories built up", "compressed profit margins")
-    has("br_margins", "waiting as long as possible"), has("br_normal", "gradual, but longer")
+    has("br_margins", "Many importers, and firms affected by imports", "waiting as long as possible")
+    has("br_normal", "gradual, but longer")
+    say("他说，提前囤积的存货可能帮着减轻了最初的冲击，被压缩的利润也起了作用", "他说，很多进口商与受进口影响的企业表示")
 
 
 def dollar_section(F, Y, Q):
@@ -875,11 +899,21 @@ def dollar_section(F, Y, Q):
     has("gn_weakened", "moved in the predicted direction")
     said("2025 年却不是这样，美元走弱了", F["gn_weaken25"][0])
     has("gn_disconnect", "defied theory, even qualitatively"), has("gn_otherforces", "more forcefully")
-    said("比如，4 月宣布关税时，不确定性大增，人们预期美国经济会放缓，美联储会更快降息，美元因此贬值", month("gn_uncert", "April"))
+    said("比如，4 月宣布关税时，不确定性大增，人们预期美国经济会放缓，这促使美联储更快降息，美元因此贬值",
+         month("gn_uncert", "April"))
+    has("gn_uncert", "prompting the Fed to cut interest rates faster")
+    say("他们说，一种可能是要换用更丰富的理论")                  # section 8.3, before 'More likely, we believe'
+    say("外国投资者开始比过去更多地对冲手里的美元")             # 'to a greater extent than in the past', p. 31
     has("gn_uncert", "large surge in uncertainty"), has("gn_hedge", "hedging their dollar")
+    has("gn_richer", "richer theories", "directly cause the importer's currency to weaken")
+    has("gn_hedge2", "to a greater extent than in the past")
     has("lg_reeval", "re-evaluation of the country's position"), has("lg_safe", "ultimate safe-haven currency")
     has("lg_depr", "depreciation of the euro against the dollar")
-    said("今年以来，欧元对美元反而升了 13\\%", F["lg_euro13"][0])
+    said("欧元反而大幅升值，2025 年初以来对美元升了 13\\%", F["lg_date"][1], F["lg_euro13"][0])
+    has("lg_euro13", "Since the start of this year")
+    t_ = tex_text()
+    assert t_.index("人们原本预期关税会让欧元对美元贬值") < t_.index("她说，这是因为美国加关税")
+    say("Gopinath 与 Neiman 的模型与\\chref{ch:mundell}的浮动汇率模型都说，关税会让美元升值（本书的概括）")
     has("lg_contained", "contained imported inflation", "additional drag on growth")
     e = F["gn_8094"]
     said("\\cmprow{美国的实证}{2018—2019 年 80\\%，2025 年 94\\%\\cite{gn2025}}{两个时期都低\\cite{gn2025}}", e[1], e[2], e[0],
@@ -887,8 +921,8 @@ def dollar_section(F, Y, Q):
     has("gn_erpt", "low across both periods")
     said("\\cmprow{进口价格}{传递率$1/(1+\\Gamma+\\Phi)$\\cite{gn2025}}{传递率$\\phi/(1+\\Gamma+\\Phi)$\\cite{gn2025}}", 1, 1, 1)
     told("ch29_depressionworld", "对限制进口的作用与同样税率的关税一样大")
-    said("\\cmpsum{$\\phi<1$时，关税比同幅度的贬值更多地抬高进口价格；凯恩斯说贬值对限制进口的作用与同样税率的关税一样大，"
-         "按式~\\eqref{eq:fragmentation-pass}只在$\\phi=1$时成立（本书的推导）。}", 1, 1)
+    said("\\cmpsum{$\\phi<1$时，关税比同幅度的贬值更多地抬高进口价格；凯恩斯说贬值对限制进口的作用与同样税率的关税一样大"
+         "\\cite{keynes1931}，按式~\\eqref{eq:fragmentation-pass}只在$\\phi=1$时成立（本书的推导）。}", 1, 1)
 
 
 def reroute(F, Y, Q):
@@ -903,7 +937,9 @@ def reroute(F, Y, Q):
     said("贸易伙伴，特别是中国，对约 1,210 亿美元的美国出口加了平均 16\\% 的关税", 10 * r[1], r[0])
     has("arw_complete", "complete passthrough"), has("arw_incidence", "full incidence of the tariff has fallen on domestic consumers")
     b = F["arw_3bn"]
-    said("到 2018 年底，每月多出约 30 亿美元的税负，另有约 14 亿美元的无谓损失", F["arw_end2018"][0], 10 * b[0], 10 * b[1])
+    said("到 2018 年底，美国的消费者与进口企业每月多付约 30 亿美元的税，另有约 14 亿美元的无谓损失", F["arw_end2018"][0],
+         10 * b[0], 10 * b[1])
+    has("arw_3bn", "U.S. consumers and the firms that import foreign goods")
     has("arw_insuff", "insufficient to compensate")
     said("关税若维持下去，每年约有 1,650 亿美元的贸易会继续改道", 10 * F["arw_165"][0])
     a = F["ac_216"]
@@ -917,7 +953,8 @@ def reroute(F, Y, Q):
     has("ac_policy", "intentional government policies")
     # the case box
     said("\\begin{case}{越南与墨西哥 · 2017—2026 · 接过中国的份额}", 2017, 2026)
-    has("ac_vnmx", "electronics, apparel and textiles", "automobile parts")
+    has("ac_vnmx", "electronics, apparel and textiles", "automobile parts", "as well as glass, iron, and steel products")
+    say("墨西哥在汽车零件以及玻璃与钢铁制品上扩大")
     p = F["ac_product"]
     said("按 Alfaro 与 Chor，2017—2022 年越南在美国进口里的份额约升了两个百分点", p[0], p[1])
     assert F["ac_vn2"][0] == 2
@@ -927,7 +964,11 @@ def reroute(F, Y, Q):
     has("ac_mexico", "friendshoring or nearshoring alternatives, such as Mexico")
     said("按 4 月的行政令，越南的税率是 46\\%，比中国的 34\\% 还高", 4, F["eo_vn46"][0], F["eo_cn34"][0])
     pr = F["pr_date"]
-    said("2026 年 2 月的附加税，不加在按美墨加协定免税进口的加拿大与墨西哥货物上", pr[2], month("pr_date", "February"))
+    said("2026 年 2 月的附加税，也不加在按美墨加协定免税进口的加拿大与墨西哥货物上", pr[2], month("pr_date", "February"))
+    say("按同一道行政令，符合美墨加协定的加拿大与墨西哥货物，仍按协定的优惠条件进口")       # EO 14257 sec. 3(d)
+    has("eo_usmca", "(USMCA), continue to be eligible to enter the U.S. market under these preferential terms")
+    say("近岸外包是把生产挪到邻近的国家，友岸外包是挪到友好的国家（本书的解读）",
+        "中国加一指在中国之外再设一处供货的地方，以求供应链稳健（本书的解读）")
     has("pr_usmca", "entered free of duty as a good of Canada or Mexico")
     has("gn_plus1", "“China+1” strategy"), has("gn_routed", "simply routed through")
     has("ac_unitval", "rising unit values"), has("ac_indirect", "indirectly connected to China")
@@ -936,7 +977,9 @@ def reroute(F, Y, Q):
     said("按第 14257 号行政令，1997—2024 年美国失去了约 500 万个制造业岗位", F["eo_date"][0], j[0], j[1], 100 * j[2])
     has("eo_jobs", "around 5 million")
     said("制造业如今只占 GDP 的 11\\%", F["eo_11pc"][0])
-    said("Alfaro 与 Chor 说，美国进口品的上游度在过去 5 年略有上升，说明更多的最后加工环节在美国境内做", F["ac_upstream"][0])
+    said("Alfaro 与 Chor 说，美国进口品的上游度在过去 5 年略有上升，这提示更多的最后加工环节如今在美国境内做",
+         F["ac_upstream"][0])
+    has("ac_upstream", "which suggests")
     has("ac_dynamic", "dynamic gains from reshoring"), has("ac_static", "static welfare losses")
     told("ch42_eastasia", "研究组看不出扶持特定产业的影响，却看好与出口推动相关的干预")
     said("\\chref{ch:eastasia}讲过，世界银行 1993 年的研究组看不出扶持特定产业的影响，却看好与出口推动相关的干预",
@@ -957,11 +1000,23 @@ def court(F, Y, Q):
     has("sco_art1", "Article I, Section 8"), has("sco_clause", "The first Clause", "lay and collect Taxes, Duties, Imposts and Excises")
     has("sco_novest", "did not vest any part of the taxing power in the Executive Branch")
     has("sco_tax", "cannot identify any statute in which the power to regulate includes the power to tax")
-    has("sco_noref", "no reference to tariffs or duties"), has("sco_hold", "we hold that IEEPA does not authorize")
+    # the majority (Parts I, II-A-1, II-B): IEEPA's list of powers names no tariffs (II-B, p. 14) and its terms do not
+    # authorize tariffs (II-B, p. 20). Part III (p. 20) speaks for three Justices only: the Chief Justice's own words.
+    has("sco_noref", "tariffs or duties"), has("sco_hold", "not authorize")
     has("sco_econ", "We claim no special competence")
-    say("法院在多数意见里说，自己对经济与外交并无特别的专长")
+    juan = dict(zip(_rows()["id"], _rows()["juan"]))
+    assert juan["sco_econ"].startswith("opinion of ROBERTS, C. J., Part III,"), juan["sco_econ"]   # a plurality, not the Court
+    assert all(juan[i].startswith("opinion of the Court,") for i in ("sco_noref", "sco_hold", "sco_tax"))
+    has("sco_noref", "Absent from this lengthy list of powers"), has("sco_hold", "So too here; the terms of IEEPA")
+    say("这部法律列出的一长串权力里，也没有一项提到关税", "按多数意见，这部法律的条文不授权加征关税",
+        "罗伯茨在第三部分里写道，法院对经济与外交并无特别的专长", "按提要，这一部分只有两位大法官加入，不是多数意见",
+        "第一部分与第二部分的两节是多数意见，有五位大法官加入")
+    assert "法院在多数意见里说" not in tex_text()
+    has("sc_roberts", "Parts I, II–A–1, and II–B")
     has("sc_roberts", "ROBERTS, C. J.", "SOTOMAYOR, KAGAN, GORSUCH, BARRETT, and JACKSON, JJ., joined")
     assert len(re.findall(r"[A-Z]{4,}", quotes()["sc_roberts"].split("in which ")[1])) == 5      # five justices joined
+    has("sc_roberts", "an opinion with respect to Parts II–A–2 and III, in which GORSUCH and BARRETT, JJ., joined.")
+    assert len(re.findall(r"[A-Z]{4,}", quotes()["sc_roberts"].split("in which ")[2])) == 2      # two joined Part III
     said("按判决书前的提要，首席大法官罗伯茨（John G. Roberts Jr.，1955 年生）执笔", *told("ch75_fiscaldominance",
                                                                           "罗伯茨（John G. Roberts Jr.，1955 年生）"))
     has("sc_syllabus", "no part of the opinion of the Court", "Reporter of Decisions")
@@ -971,25 +1026,41 @@ def court(F, Y, Q):
     has("sc_refund", "refund billions of dollars", "passed on costs to consumers")
     has("sc_mess", "As was acknowledged at oral argument", "“mess.”")
     has("sc_silent", "says nothing today about whether, and if so how"), has("sc_wise", "may or may not be wise policy")
-    has("sc_other", "most if not all of these same sorts of tariffs under other statutory authorities")
+    has("sc_wise", "as a matter of text, history, and precedent, they are clearly lawful")
+    has("sc_concl", "statutory text, longstanding historical practice, and relevant Supreme Court precedents",
+        "I would conclude", "during declared national emergencies")
+    say("他写道，多数意见对政府该不该、又该怎样退还向进口商收的几十亿美元，什么也没说",
+        "他认为，按法律的条文、历来的做法与最高法院的先例，这部法律授权总统在宣布的国家紧急状态里以加征关税来管理进口",
+        "也许不是，但按条文、历史与先例，它们显然合法")         # the dissent, pp. 6 and 63
+    has("sc_other", "might not prevent", "most if not all of these same sorts of tariffs under other statutory authorities")
+    say("他也写道，判决也许挡不住总统依据别的法律")
     s = F["sc_s122"]
-    said("1974 年贸易法第 122 条允许总统加征临时的进口附加税，应对严重的国际收支逆差", s[1], s[0])
+    said("他举的第一个例子是 1974 年贸易法第 122 条，它允许总统加征临时的进口附加税，应对大而严重的国际收支逆差", s[1], s[0])
     has("sc_s122", "temporary import surcharge", "large and serious United States balance-of-payments deficits")
+    assert "first example" in note("sc_s122")
     has("sc_restrict", "not likely to greatly restrict")
+    say("所以，按他的说法，判决多半不会大大限制总统今后加关税的权力")
     pr = F["pr_date"]
     said("同一天，特朗普签署了第 11012 号公告，依据的正是第 122 条", pr[0], F["pr_122"][0])
     assert pr[1:] == [20, 2026] and F["sc_date"][4:] == [20, 2026]
     pp = F["pr_primary"]
-    said("按公告，美国的初次收入 2024 年变成逆差，这至少是 1960 年以来的第一次", pp[1], pp[0])
+    said("他在公告里说，顾问告诉他，美国的初次收入 2024 年变成逆差，这至少是 1960 年以来的第一次", pp[1], pp[0])
+    assert "As my advisors have also informed me" in note("pr_primary")
     told("ch05_external", "\\textbf{初次收入}（跨国的工资、利息、股息与利润）")
-    say("\\chref{ch:external}讲过，初次收入是跨国的工资、利息、股息与利润。")
+    told("ch05_external", "\\textbf{经常账户}（$\\mathit{CA}$）记录货物与服务的进出口、\\textbf{初次收入}")
+    told("ch05_external", "\\textbf{二次收入}（侨汇、援助等没有对价的转移）")
+    say("\\chref{ch:external}讲过，经常账户记录货物与服务的进出口、初次收入与二次收入。初次收入是跨国的工资、利息、股息与利润，"
+        "二次收入是侨汇、援助等没有对价的转移。")
     told("ch05_external", "可是 1999—2023 年，美国的初次收入每年都是顺差。")
     said("那里也讲过，1999—2023 年，美国的初次收入每年都是顺差，到 2024 年才变成逆差，为 687 亿美元",
          *told("ch05_external", "1999—2023 年"), *told("ch05_external", "到 2024 年，初次收入才变成逆差，为 687 亿美元"))
     c = F["pr_ca4"]
-    said("按公告，2024 年美国的经常账户逆差占 GDP 的 4.0\\%", c[0], c[1])
+    said("按顾问的说法，2024 年美国的经常账户逆差占 GDP 的 4.0\\%", c[0], c[1])
     n = F["pr_niip"]
-    said("净国际投资头寸是 GDP 的负 90\\%，2010—2020 年平均是负 41\\%", n[0], n[2], n[3], n[1])
+    said("按公告引的美国经济分析局的数，2024 年末，美国的净国际投资头寸是 GDP 的负 90\\%", n[0], n[1])
+    assert Y["pr_niip"] == n[0]
+    has("pr_niip", "According to the BEA, at the end of 2024", "as a share of GDP, was negative 90 percent")
+    said("2010—2020 年，它平均是负 41\\%", n[3], n[4], n[2])
     told("ch05_external", "对外金融资产 $A$、对外负债 $L$ 与两者之差，即净头寸")
     say("\\chref{ch:external}讲过，净头寸是对外金融资产减对外负债。")
     f, t = F["pr_feb24"], F["pr_10"]
@@ -997,8 +1068,13 @@ def court(F, Y, Q):
     m = F["pr_15"]
     said("按公告的转述，第 122 条最多允许 15\\%，最长 150 天，除非国会立法延长", F["pr_122"][0], m[1], m[0])
     has("pr_15", "unless extended by an Act of the Congress")
+    say("临时附加税，列明的例外不加", "例外包括部分关键矿产、能源、药品、部分电子产品与乘用车等")   # paragraph 14 (a)-(m)
+    has("pr_exempt", "shall not apply to the following products"), has("pr_minerals", "certain critical minerals")
+    has("pr_energy", "energy and energy products")
+    has("pr_pharma", "pharmaceuticals", "certain electronics", "passenger vehicles")
+    assert "the exceptions" in note("pr_usmca")
     j = F["pr_jul24"]
-    said("附加税实行到 2026 年 7 月 24 日", j[1], month("pr_jul24", "July"), j[0])
+    said("按公告，附加税定在 2026 年 7 月 24 日到期", j[1], month("pr_jul24", "July"), j[0])
     mar, octo, r24 = rate_month("2026-03"), rate_month("2026-10"), rate_year(2024)
     assert rate_month("2026-02") > mar and octo > 2 * r24
     said("实际关税率在 2026 年 3 月降到 7.9\\%，10 月是 6.7\\%，仍是 2024 年的两倍多（本书的计算）", 2026, 3, mar, 10, octo, 2024)
@@ -1022,13 +1098,24 @@ def cost(F, Y, Q):
     has("lg_13", "A year ago", "major adverse shock")
     s = F["lg_07"]
     said("她说，关税与不确定性对 2025—2027 年增长的累计影响约是 0.7 个百分点", s[1], s[2], s[0])
+    said("这是与欧洲央行上一年 12 月的预测相比", 12)
+    has("lg_07", "compared with our projections last December")
     x = F["lg_10pc"]
-    said("美国约占欧元区出口的 10\\%", x[0])
+    said("她在脚注里说，美国约占欧元区出口的 10\\%", x[0])
+    assert note("lg_10pc").startswith("footnote")
     said("新关税预计让欧元区对美国的出口减少约 9\\%，相当于总出口减少 0.9\\%", x[1], x[2])
     assert abs(x[0] / 100 * x[1] - x[2]) < 0.05
-    said("她说，欧元区内部的贸易只要增加 2\\%，就足以抵消对美国出口的损失", F["lg_2pc"][0])
+    said("她说，按欧洲央行工作人员的分析，欧元区内部的贸易只要增加 2\\%，就足以抵消对美国出口的损失", F["lg_2pc"][0])
+    assert "Staff analysis" in note("lg_2pc") and "steel and aluminium" in note("lg_26bn")
+    say("她说，增长受的这些影响，因为欧元区自己的应对而相对温和")
+    say("她说，欧洲央行的工作人员还分析了直接影响物价的情景", "会让通胀偏低", "会让通胀偏高",
+        "她说，在合理的假设下，两种情景的影响都有限")
+    assert "staff scenarios" in note("lg_china") and "staff scenarios" in note("lg_bottle")
     said("欧盟曾宣布对约 260 亿欧元的美国商品加征反制关税，7 月达成协议后暂停", 10 * F["lg_26bn"][0], month("lg_26bn", "July"))
     has("lg_little", "little inflationary impact"), has("lg_china", "Chinese export prices being lowered further")
+    has("lg_little", "relatively moderate thanks to the domestic response")
+    has("lg_china", "Staff have also examined scenarios that would affect prices more directly")
+    has("lg_limited", "In both cases", "limited under reasonable assumptions")
     has("lg_bottle", "more pronounced bottlenecks")
     has("ac_europe", "its share in Europe’s imports has risen")
     said("按国家统计局的数，2025 年中国对东盟与欧盟的出口都在增长，对美国的下降（本书的概括）", Y["cn_table"])
@@ -1036,7 +1123,7 @@ def cost(F, Y, Q):
 
 
 def lookthrough(F, Y, Q):
-    say("对物价水平的这种一次性上移不加理会，央行界叫\\textbf{看穿}（look through；本书的概括）")
+    say("对物价水平的这种一次性上移不加理会，同时不让它变成持续的通胀，央行界叫\\textbf{看穿}（look through；本书的概括）")
     n = F["ne_date"]
     said("Nelson 2025 年 5 月在美联储理事会的工作论文里回顾了它的历史", n[1], month("ne_date", "May"))
     a = F["ne_1973"]
@@ -1049,7 +1136,11 @@ def lookthrough(F, Y, Q):
          *told("ch71_heterogeneity", "托宾（James Tobin，1918—2002）"))
     has("ne_samuelson", "Paul Samuelson, citing James Tobin as the source of the idea")
     has("ne_output", "limiting the decline in U.S. real output and employment")
-    said("按 Nelson，1970 年代，特别是在澳大利亚，决策者讨论过允许价格冲击的第一轮效应，即物价水平的一次上移", F["ne_aus"][0])
+    said("按 Nelson，1970 年代，特别是在澳大利亚，决策者讨论过并赞成允许价格冲击的第一轮效应，即物价水平的一次上移", F["ne_aus"][0])
+    assert "endorsed" in note("ne_rounds")
+    say("据他的转述，萨缪尔森", "Nelson 说，萨缪尔森主张")
+    assert note("ne_pricelevel").startswith("footnote") and note("ne_permanent").startswith("footnote")
+    say("他在脚注里说，这类冲击常常是永久的变化")
     has("ne_aus", "particularly in Australia"), has("ne_rounds", "“first-round” effect", "second-rou")
     has("ne_deval", "exchange-rate devaluations or depreciations")
     has("ne_incomespol", "managed directly by incomes policy"), has("ne_separate", "largely separate")
@@ -1069,35 +1160,58 @@ def lookthrough(F, Y, Q):
     say("\\chref{ch:oil}讲过，冲击要么换成更多的失业，要么换成永久更高的通胀。")
     tay = told("ch55_consensus", "1990 年 8 月 2 日伊拉克入侵科威特")
     told("ch55_consensus", "为抵消油价造成的物价上升而加息并不合适")
-    said("\\chref{ch:consensus}讲过，泰勒（John B. Taylor，1946 年生）分析 1990 年的油价冲击，结论是为抵消油价造成的物价上升而加息并不合适",
+    told("ch55_consensus", "当时的分析认为它是暂时的")                                 # Taylor's condition
+    told("ch55_consensus", "可价格的上升若是暂时的，很快就会消失，加息就不合适")
+    said("\\chref{ch:consensus}讲过，泰勒（John B. Taylor，1946 年生）分析 1990 年的油价冲击",
          *told("ch55_consensus", "泰勒（John B. Taylor，1946 年生）"), tay[0])
+    say("价格的上升若是暂时的，加息就不合适，当时的分析认为它是暂时的。")
+    say("他的结论是，为抵消油价造成的物价上升而加息并不合适。")
     said("\\chref{ch:inflation21}讲过伯南克（Ben Bernanke，1953— ）与布兰查德（Olivier Blanchard，1948 年生）的模型",
          *told("ch74_inflation21", "伯南克（Ben Bernanke，1953— ）"), *told("ch70_stagnation", "布兰查德（Olivier Blanchard，1948 年生）"))
     told("ch74_inflation21", "他们说，弱反馈时，央行可以看穿暂时的供给冲击，这个传统的看法站得住")
-    told("ch74_inflation21", "强反馈时，追补更强，价格与工资的螺旋在起作用")
-    say("他们说，弱反馈时，央行可以看穿暂时的供给冲击，这个传统的看法站得住。强反馈时，追补更强，价格与工资的螺旋在起作用。")
+    told("ch74_inflation21", "强反馈时，追补更强，价格与工资的螺旋在起作用，一次只持续一期的通胀冲击，长期作用也不可忽视了")
+    say("他们说，弱反馈时，央行可以看穿暂时的供给冲击，这个传统的看法站得住。强反馈时，追补更强，价格与工资的螺旋在起作用，"
+        "一次只持续一期的通胀冲击，长期作用也不可忽视了。")
     has("pw_allatonce", "\"one-time\" does not mean \"all at once.\"")
     has("br_steps", "nothing \"one-time\" or predictable", "ratcheted upward")
 
 
 def debate(F, Y, Q):
     c = F["cea_july"]
-    said("经济顾问委员会 2025 年 7 月说，进口商品的价格今年不但下降了，而且从 2 月起比全部商品的价格降得更快", c[0],
+    said("经济顾问委员会 2025 年 7 月说，进口商品的价格当年不但下降了，而且从 2 月起比全部商品的价格降得更快", c[0],
          month("cea_july", "July"), month("cea_find", "February"))
     a, b = F["cea_04"], F["cea_01"]
-    said("按报告，2024 年 12 月到 2025 年 5 月，PCE 里的商品价格涨了 0.4\\%，其中进口的部分跌了 0.1\\%", a[1],
+    said("按委员会的计算，2024 年 12 月到 2025 年 5 月，PCE 里的商品价格涨了 0.4\\%，其中进口的部分跌了 0.1\\%", a[1],
          month("cea_04", "December"), a[2], month("cea_04", "May"), a[0], b[0])
     has("cea_01", "fell by 0.1 percent"), has("cea_contra", "contradict claims")
     said("Gopinath 与 Neiman 说，2025 年关税对美国进口价格的传递几乎是 100\\%", Y["gn_100pc"], F["gn_100pc"][0])
     has("gn_100pc", "almost 100 percent"), has("gn_nooffset", "no evidence")
-    said("Amiti、Redding 与 Weinstein 也说，2018 年关税的归宿全落在国内的消费者身上", Y["arw_incidence"])
+    said("Amiti、Redding 与 Weinstein 也说，到他们写作时为止，2018 年关税的归宿全落在国内的消费者身上", Y["arw_incidence"])
+    has("arw_incidence", "so far")
+    # the Council's method note (pp. 1-2) and its reply to the energy caveat (pp. 3-4)
+    say("委员会说明，PCE 的各类商品价格不分进口与国产，进口部分是按各类商品的进口比重加权得到的",
+        "委员会接着说，若是这个原因，正说明关税远不是通胀的首要因素",
+        "委员会还说，不含食品与能源的核心商品里，进口部分同期的涨幅也低于全部")
+    for bad in ("按报告", "通缩力量", "今年"):
+        assert bad not in tex_text(), bad
     has("cea_counter", "does not identify the counterfactual"), has("cea_energy", "weighted more heavily", "contribute")
-    said("它说，进口商品与全部商品的价格从 2023 年末就开始分开，今年到那时没有明显的趋势断点", F["cea_2023"][0])
+    has("cea_ifenergy", "if the lower inflation in imported goods")
+    has("cea_firstorder", "due to greater energy intensity", "very much not a first-order consideration for inflation")
+    has("cea_core", "imported core goods (which exclude food and energy price)", "by less than overall core goods")
+    has("cea_weights", "does not distinguish category-level price indices between imported and domestic goods",
+        "import intensive categories will have more weight in the import component")
+    said("委员会说，进口商品与全部商品的价格从 2023 年末就开始分开，当年到那时没有明显的趋势断点", F["cea_2023"][0])
     has("cea_2023", "towards the end of 2023"), has("cea_nobreak", "no clear trend break so far this year")
-    said("它的结论是，到 5 月为止，关税没有削弱进口商品带来的通缩力量", month("cea_impulse", "May"))
+    said("按委员会的分析，到 5 月为止，关税看来没有削弱进口商品压低通胀的力量", month("cea_impulse", "May"))
+    has("cea_impulse", "suggests", "disinflationary impulse")
     has("gn_miss", "may miss some important examples"), has("gn_japan", "Japanese automakers cut prices")
+    assert note("gn_miss").startswith("footnote 3") and "International Monetary Fund (2025)" in note("gn_japan")
+    say("Gopinath 与 Neiman 在同一篇论文的脚注里也说")
+    said("据他们引的国际货币基金组织 2025 年的研究，日本的汽车厂商卖到美国的价格，相对卖到别处的价格降了", 2025)
     has("wl_oneoff", "one-off increases in the price level"), has("wl_standard", "as long as inflation expectations are anchored, which they are")
     has("wl_nelson", "Edward Nelson"), has("wl_research", "avoid needlessly tightening policy")
+    assert note("wl_nelson").startswith("footnote 8") and note("wl_market").startswith("footnote 11")
+    say("他在脚注里引了 Nelson 的论文", "他在脚注里说，他认为调查的通胀预期不可靠")
     has("wl_cant", "In the absence of an unanchoring of inflation expectations and an acceleration of wage growth",
         "which we have not seen", "won't and can't permanently increase the inflation rate")
     has("br_skeptical", "skeptical of assurances"), has("br_principle", "in principle")
@@ -1108,11 +1222,17 @@ def debate(F, Y, Q):
          m[0], m[1])
     has("wl_mistake", "my FOMC colleagues and I", "only transitory")
     has("wl_2021", "no pandemic", "slow and slowing"), has("wl_market", "unreliable", "firmly anchored")
-    has("br_softer", "softer labor market"), has("br_chains", "second-round effe"), has("br_anchored", "well anchored")
+    has("br_softer", "softer labor market", "could help"), has("br_chains", "second-round effe"), has("br_anchored", "well anchored")
+    say("巴尔在同一次讲话里也说", "这可能有助于压住通胀")          # Barr's points come after Waller's: not marked 已经
     said("近期的预期从 4 月的高点回落了，却仍高于前一年", month("br_near", "April"))
     has("pw_base", "one-time shift in the price level"), has("pw_evolve", "continue to evolve")
-    has("pw_wage", "demand and get higher wages"), has("pw_nottight", "not particularly tight")
+    has("pw_wage", "One possibility", "demand and get higher wages")
+    has("pw_nottight", "not particularly tight and faces increasing downside risks")
+    say("他说，一种可能是工人因物价上涨、实际收入下降而要求并拿到更高的工资", "他说，另一种可能是通胀预期上升",
+        "市场与调查的长期通胀预期指标看来却仍然锚定得很好", "他也说，预期的稳定不可视为理所当然")
     has("pw_expect", "inflation expectations could move up"), has("pw_notallow", "ongoing inflation problem")
+    has("pw_anchored", "longer-term inflation expectations", "market- and survey-based measures", "well anchored")
+    has("pw_granted", "we cannot take the stability of inflation expectations for granted")
     assert word("pw_four", "four") == F["pw_four"][0] == 4
 
 
@@ -1121,11 +1241,20 @@ def sources_box(F, Y, Q):
     said("关税在货物入境后约 10 天内交纳，月度的比值因此与当月的进口差几天（本书的解读）", F["gn_importer"][0])
     said("普查局会修订过去的数，本书用 2026 年 12 月 17 日下载的数", 2026, 12, 17)
     assert meta()["retrieved"] == "2026-12-17" and "The pages are revised" in load_snapshot("fragmentation78_trade")[1]["notes"]
-    said("月度国库报表不说退的是哪一种关税，2026 年 5—9 月的退款是否都来自那次判决，本书没有查到原始的说明", 2026, 5, 9)
-    said("Gopinath 与 Neiman 的实际税率按出口国与税号算，9 月末是 14.1\\%", 9, F["gn_141"][0])
+    said("2026 年 5—9 月的退款是否都来自那次判决，本书没有查到原始的说明", 2026, 5, 9)
+    said("Gopinath 与 Neiman 的实际税率按出口国与税号算，用 2024 年固定的贸易权重加总，9 月末是 14.1\\%", 2024, 9,
+         F["gn_141"][0])                                     # p. 5: 'the same fixed trade weights from 2024'
+    say("他们在脚注里说，进口商把支出挪离了高关税的商品，按每月变动的权重算的税率因此较低")   # footnote 8
+    has("gn_variable", "Importers have shifted spending away from high-tariff goods", "variable-weight measures")
+    assert note("gn_variable").startswith("footnote 8")
+    said("用 2024 年固定的贸易权重加总", F["gn_fixed"][0])
+    has("gn_fixed", "same fixed trade weights from 2024")
+    has("ac_comtrade", "product-level trade statistics (from UN Comtrade)")
+    say("Alfaro 与 Chor 的份额据联合国的商品贸易统计库")
     said("本书的总额之比，2025 年 9 月是 11.02\\%（本书的计算）", 2025, 9, rate_month("2025-09"))
     a = F["ac_216"]
-    said("Alfaro 与 Chor 写中国的份额 2022 年是 16.5\\%，本书按普查局现在的数算是 16.6\\%（本书的计算）", a[3], a[2],
+    say("Alfaro 与 Chor 的份额据联合国的商品贸易统计库")       # p. 5 and the source line of their Figure 3
+    said("他们写中国的份额 2022 年是 16.5\\%，本书按普查局现在的数算是 16.6\\%（本书的计算）", a[3], a[2],
          share("China", 2022))
     said("Amiti、Redding 与 Weinstein 的论文据英国伦敦政治经济学院经济绩效中心的讨论稿（第 1603 号）", 1603)
     has("arw_rights", "No part of this publication may be reproduced")
@@ -1133,7 +1262,8 @@ def sources_box(F, Y, Q):
     has("bb_michigan", "University of Michigan Law School")
     assert not re.search(r"\d{4}", quotes()["loc_barr"])
     said("最高法院的判决读的是 2026 年 2 月 20 日的单行本，提要与各份意见分别编页", 2026, 2, 20)
-    said("公告在第 122 条的附加税 7 月 24 日到期以后怎样，本书没有查到原始文件", F["pr_122"][0], 7, F["pr_jul24"][0])
+    said("第 122 条的附加税按公告在 7 月 24 日到期，此后是否延长或另有安排，本书没有查到原始文件", F["pr_122"][0], 7,
+         F["pr_jul24"][0])
 
 
 def legacy(F, Y, Q):
@@ -1141,7 +1271,11 @@ def legacy(F, Y, Q):
     has("lg_little", "mainly limited to")
     d = dollar()
     assert d["2026-11"] < d["2025-01"] and d["2025-12"] < d["2025-01"]
-    said("理论说美元该升值，2025 年它却跌了（本书的概括）", 2025)
+    said("多数模型说美元该升值，2025 年它却跌了（本书的概括）", 2025)
+    assert "理论说" not in tex_text()
+    say("就这两处的证据看，通胀主要落在加税的一方，被加税的欧元区，代价主要在增长（本书的解读）")
+    assert deficit("World", 2025) > deficit("World", 2024)
+    said("2025 年，逆差在国家之间挪，总的没有变小（本书的解读）", 2025)
     said("2026 年 11 月，广义美元指数是 122.8，仍比 2025 年 1 月低（本书的计算）", 2026, 11, d["2026-11"], 2025, 1)
     said("2026 年头 10 个月，中国只占美国进口的 7.9\\%，墨西哥占 17.4\\%（本书的计算）", 2026, 10, share("China", 2026),
          share("Mexico", 2026))
@@ -1153,8 +1287,11 @@ def takeaways(F, Y, Q):
     said("2025 年美国的法定关税率升到 100 多年来的最高（Gopinath 与 Neiman）", F["gn_100yr"][0], F["gn_100yr"][1])
     said("按关税收入除以进口额，2025 年是 8.0\\%，2024 年是 2.6\\%（本书的计算）", 2025, rate_year(2025), 2024, rate_year(2024))
     e = F["gn_8094"]
-    said("按 Gopinath 与 Neiman，关税对美国进口价格的传递率 2018—2019 年是 80\\%，2025 年是 94\\%；汇率的传递低", e[1], e[2], e[0],
+    said("按 Gopinath 与 Neiman，关税对美国进口价格的传递率 2018—2019 年是 80\\%，2025 年是 94\\%", e[1], e[2], e[0],
          e[4], e[3])
+    say("。后者较高很可能是因为能研究的时间较短。汇率的传递低。")
+    said("2025 年，美国总的货物贸易逆差没有缩小，逆差在国家之间挪（本书的计算）", 2025)
+    say("巴尔对完全看穿心存怀疑，他说物价若月复一月地涨、影响到预期，关税就可能持续推高通胀")
     said("他们说表 1 的算法粗略，也可能漏掉传递率低的例子", F["gn_crude"][0])
     d = dollar()
     assert d["2018-12"] > d["2018-01"] and d["2025-12"] < d["2025-01"]
@@ -1175,8 +1312,9 @@ def answers(F, Y, Q):
 
 
 def ending(F, Y, Q):
-    said("2025 年 4 月宣布的关税，到 2026 年 2 月被最高法院推翻，第 122 条的附加税又在 7 月到期（本书的概括）", 2025, 4, 2026, 2,
-         F["pr_122"][0], month("pr_jul24", "July"))
+    said("2025 年 4 月宣布的关税，到 2026 年 2 月被最高法院推翻，同一天依据第 122 条加的附加税，按公告也只到 7 月（本书的概括）",
+         2025, 4, 2026, 2, F["pr_122"][0], month("pr_jul24", "July"))
+    assert "退款还在路上" not in tex_text()                     # 1,344 亿美元 had been refunded by September 2026
 
 
 # clauses the text keeps from its sources, with the rows that quote them (row, words)
@@ -1268,6 +1406,12 @@ EVENTS = [(GUIDE, "ch77_digitalmoney", GUIDE),
           ("普雷维什的问题以新的形式回来，初级产品出口国的收入随价格起落", "ch41_development",
            "普雷维什的问题以新的形式回来。初级产品出口国的收入随价格起落"),
           ("冲击要么换成更多的失业，要么换成永久更高的通胀", "ch47_oil", "冲击要么换成更多的失业，要么换成永久更高的通胀"),
+          ("需求与预期都不变，物价也会多涨一截", "ch47_oil", "需求与预期都不变，物价也会多涨一截"),
+          ("当时的分析认为它是暂时的", "ch55_consensus", "当时的分析认为它是暂时的"),
+          ("一次只持续一期的通胀冲击，长期作用也不可忽视了", "ch74_inflation21", "一次只持续一期的通胀冲击，长期作用也不可忽视了"),
+          ("经常账户记录货物与服务的进出口、初次收入与二次收入", "ch05_external",
+           "\\textbf{经常账户}（$\\mathit{CA}$）记录货物与服务的进出口、\\textbf{初次收入}"),
+          ("二次收入是侨汇、援助等没有对价的转移", "ch05_external", "\\textbf{二次收入}（侨汇、援助等没有对价的转移）"),
           ("为抵消油价造成的物价上升而加息并不合适", "ch55_consensus", "为抵消油价造成的物价上升而加息并不合适"),
           ("弱反馈时，央行可以看穿暂时的供给冲击，这个传统的看法站得住", "ch74_inflation21", "弱反馈时，央行可以看穿暂时的供给冲击，这个传统的看法站得住"),
           ("强反馈时，追补更强，价格与工资的螺旋在起作用", "ch74_inflation21", "强反馈时，追补更强，价格与工资的螺旋在起作用"),
@@ -1365,7 +1509,8 @@ def unnumbered(src: str) -> list[int]:
             for m_ in [re.fullmatch(r"unnumbered \(PDF p\. (\d+)\)", r.juan)] if m_]
 
 
-PART_ZH = {"syllabus": "提要", "opinion of the Court": "法院意见", "KAVANAUGH, J., dissenting": "卡瓦诺的反对意见"}
+PART_ZH = {"syllabus": "提要", "opinion of the Court": "法院意见", "opinion of ROBERTS, C. J., Part III": "罗伯茨意见的第三部分",
+           "KAVANAUGH, J., dissenting": "卡瓦诺的反对意见"}
 
 
 def page_list(src: str) -> str:
@@ -1456,7 +1601,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 78")
 
 
-MARKERS = {"本书的解读": 54, "本书的计算": 39, "本书的概括": 31, "本书的设定": 6, "本书的核对": 4, "本书的推导": 9}
+MARKERS = {"本书的解读": 56, "本书的计算": 40, "本书的概括": 31, "本书的设定": 6, "本书的核对": 4, "本书的推导": 9}
 KEY_TERMS = (("实际关税率", "effective tariff rate"), ("归宿", "incidence；本书的解读"), ("关税传递率", "tariff pass-through"),
              ("碎片化", "fragmentation；本书的概括"), ("看穿", "look through；本书的概括"))
 

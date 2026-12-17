@@ -1,15 +1,16 @@
 id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
 eo_date,美国,2025,,14257;2;2025,,,eo14257_78,p. 15041 (PDF p. 1),"Executive Order 14257 of April 2, 2025",the heading
-eo_threat,美国,2025,,,,,eo14257_78,p. 15041 (PDF p. 1),"as indicated by large and persistent annual U.S. goods trade deficits, constitute an unusual and extraordinary threat to the national security and economy of the United States",the finding
+eo_threat,美国,2025,,,,,eo14257_78,p. 15041 (PDF p. 1),"find that underlying conditions, including a lack of reciprocity in our bilateral trade relationships, disparate tariff rates and non-tariff barriers, and U.S. trading partners' economic policies that suppress domestic wages and consumption, as indicated by large and persistent annual U.S. goods trade deficits, constitute an unusual and extraordinary threat to the national security and economy of the United States",the finding
 eo_emergency,美国,2025,,,,,eo14257_78,p. 15041 (PDF p. 1),I hereby declare a national emergency with respect to this threat.,the next sentences of the finding
 eo_12tn,美国,2024,,40;5;1.2;2024,,,eo14257_78,p. 15044 (PDF p. 4),"which have grown by over 40 percent in the past 5 years alone, reaching $1.2 trillion in 2024","section 1, National Emergency"
-eo_10pc,美国,2025,,10,,,eo14257_78,p. 15045 (PDF p. 5),subject to an additional ad valorem rate of duty of 10 percent,section 3(a)
+eo_10pc,美国,2025,,10,,,eo14257_78,p. 15045 (PDF p. 5),"Except as otherwise provided in this order, all articles imported into the customs territory of the United States shall be, consistent with law, subject to an additional ad valorem rate of duty of 10 percent",section 3(a)
 eo_apr5,美国,2025,,12;1;5;2025,,,eo14257_78,p. 15045 (PDF p. 5),"on or after 12:01 a.m. eastern daylight time on April 5, 2025","section 3(a), the 10 percent"
 eo_apr9,美国,2025,,12;1;9;2025,,,eo14257_78,p. 15045 (PDF p. 5),"at 12:01 a.m. eastern daylight time on April 9, 2025, all articles from trading partners enumerated in Annex I to this order","section 3(a), the country-specific rates"
 eo_cn34,美国,2025,,34,,,eo14257_78,p. 15049 (PDF p. 9),China 34%,Annex I
 eo_eu20,美国,2025,,20,,,eo14257_78,p. 15049 (PDF p. 9),European Union 20%,Annex I
 eo_jp24,美国,2025,,24,,,eo14257_78,p. 15049 (PDF p. 9),Japan 24%,Annex I
 eo_vn46,美国,2025,,46,,,eo14257_78,p. 15050 (PDF p. 10),Vietnam 46%,Annex I
+eo_usmca,美国,2025,,,,,eo14257_78,p. 15046 (PDF p. 6),"as related to the Agreement between the United States of America, United Mexican States, and Canada (USMCA), continue to be eligible to enter the U.S. market under these preferential terms.",section 3(d): all goods of Canada or Mexico under general note 11 to the HTSUS
 eo_annex2,美国,2025,,,,,eo14257_78,p. 15046 (PDF p. 6),"other products enumerated in Annex II to this order, including copper, pharmaceuticals, semiconductors, lumber articles, certain critical minerals, and energy and energy products","section 3(b)(iv), goods not subject to the duties"
 eo_jobs,美国,2024,,1997;2024;5,,,eo14257_78,p. 15043 (PDF p. 3),"From 1997 to 2024, the United States lost around 5 million manufacturing jobs",the findings on manufacturing
 eo_11pc,美国,2025,,11,,,eo14257_78,p. 15044 (PDF p. 4),"Today, manufacturing represents just 11 percent of U.S. gross domestic product",the findings on manufacturing
@@ -21,8 +22,9 @@ eo66_10,美国,2025,,10,,,eo14266_78,p. 15626 (PDF p. 2),"shall be, consistent w
 eo66_125,美国,2025,,125,,,eo14266_78,p. 15626 (PDF p. 2),and by inserting ‘‘125%’’ in lieu thereof,section 3(b): heading 9903.01.63 amended by deleting '84%'
 eo66_apr10,美国,2025,,12;1;10;2025,,,eo14266_78,p. 15626 (PDF p. 2),"on or after 12:01 a.m. eastern daylight time on April 10, 2025","section 3, effective date"
 sc_date,美国,2026,,24;1287;5;2025;20;2026,,,scotus_78,"syllabus, p. 1 (PDF p. 1)","No. 24–1287. Argued November 5, 2025—Decided February 20, 2026","the syllabus, its heading"
-sc_roberts,美国,2026,,,,,scotus_78,"syllabus, p. 6 (PDF p. 6)","ROBERTS, C. J., announced the judgment of the Court and delivered the opinion of the Court with respect to Parts I, II–A–1, and II–B, in which SOTOMAYOR, KAGAN, GORSUCH, BARRETT, and JACKSON, JJ., joined","the syllabus, its last paragraph"
+sc_roberts,美国,2026,,,,,scotus_78,"syllabus, p. 6 (PDF p. 6)","ROBERTS, C. J., announced the judgment of the Court and delivered the opinion of the Court with respect to Parts I, II–A–1, and II–B, in which SOTOMAYOR, KAGAN, GORSUCH, BARRETT, and JACKSON, JJ., joined, and an opinion with respect to Parts II–A–2 and III, in which GORSUCH and BARRETT, JJ., joined.","the syllabus, its last paragraph"
 sc_dissent,美国,2026,,,,,scotus_78,"syllabus, p. 6 (PDF p. 6)","KAVANAUGH, J., filed a dissenting opinion, in which THOMAS and ALITO, JJ., joined.","the syllabus, its last paragraph; 'THOMAS, J., filed a dissenting opinion.' before it"
+sc_concl,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 6 (PDF p. 113)","In light of the statutory text, longstanding historical practice, and relevant Supreme Court precedents, I would conclude that IEEPA authorizes the President to “regulate . . . importation” by imposing tariffs on foreign imports during declared national emergencies.","the dissent's introduction, its conclusion before 'I therefore respectfully dissent.'"
 sc_refund,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 6 (PDF p. 113)","may be required to refund billions of dollars to importers who paid the IEEPA tariffs, even though some importers may have already passed on costs to consumers or others",the dissent: 'The United States ...'
 sc_mess,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 6 (PDF p. 113)","As was acknowledged at oral argument, the refund process is likely to be a “mess.”","the dissent, after the refunds"
 sc_restrict,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 63 (PDF p. 170)",So the Court’s decision is not likely to greatly restrict Presidential tariff authority going forward.,the dissent's conclusion
@@ -31,16 +33,20 @@ sc_1977,美国,1977,,1977,,,scotus_78,"opinion of the Court, p. 2 (PDF p. 8)","E
 sc_other,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 62 (PDF p. 169)",the Court’s decision might not prevent Presidents from imposing most if not all of these same sorts of tariffs under other statutory authorities,"the dissent: 'That said, with respect to tariffs in particular, ...'"
 sc_s122,美国,2026,,122;1974,,,scotus_78,"KAVANAUGH, J., dissenting, p. 62 (PDF p. 169)",Section 122 of the Trade Act of 1974 permits the President to impose a “temporary import surcharge” to “deal with large and serious United States balance-of-payments deficits.”,the dissent's first example
 sc_silent,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 63 (PDF p. 170)","The Court says nothing today about whether, and if so how, the Government should go about returning the billions of dollars that it has collected from importers.","the dissent, on refunds"
-sc_wise,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 63 (PDF p. 170)",The tariffs at issue here may or may not be wise policy.,the dissent's last paragraph
+sc_wise,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 63 (PDF p. 170)","The tariffs at issue here may or may not be wise policy. But as a matter of text, history, and precedent, they are clearly lawful.",the dissent's last paragraph
 pr_date,美国,2026,,11012;20;2026,,,p11012_78,p. 9339 (PDF p. 1),"Proclamation 11012 of February 20, 2026",the heading
 pr_122,美国,2026,,122;1974,,,p11012_78,p. 9339 (PDF p. 1),section 122 of the Trade Act of 1974,paragraph 3
 pr_primary,美国,2024,,1960;2024,,,p11012_78,p. 9340 (PDF p. 2),the annual balance on the United States primary income turned negative for the first time since at least 1960 in 2024,"paragraph 9, 'As my advisors have also informed me, ...'"
 pr_ca4,美国,2024,,2024;4.0,,,p11012_78,p. 9340 (PDF p. 2),"Indeed, in 2024, the United States maintained a current account deficit of 4.0 percent of gross domestic product (GDP)","paragraph 9, 'Indeed, in 2024, the United States maintained ...'"
-pr_niip,美国,2024,,90;41;2010;2020,,,p11012_78,p. 9340 (PDF p. 2),"was negative 90 percent, a sharp deterioration from the average of negative 41 percent in the decade between 2010 and 2020","paragraph 10, the net international investment position as a share of GDP"
+pr_niip,美国,2024,,2024;90;41;2010;2020,,,p11012_78,p. 9340 (PDF p. 2),"According to the BEA, at the end of 2024, the net international-investment position of the United States, as a share of GDP, was negative 90 percent, a sharp deterioration from the average of negative 41 percent in the decade between 2010 and 2020","paragraph 10, the net international investment position as a share of GDP"
 pr_10,美国,2026,,150;10,,,p11012_78,p. 9341 (PDF p. 3),"I impose, for a period of 150 days, a temporary import surcharge of 10 percent ad valorem",paragraph 13
 pr_feb24,美国,2026,,24;2026,,,p11012_78,p. 9341 (PDF p. 3),"on articles imported into the United States, effective February 24, 2026",paragraph 13
 pr_15,美国,2026,,150;15,,,p11012_78,p. 9342 (PDF p. 4),"150 days unless extended by an Act of the Congress, a temporary import surcharge up to 15 percent ad valorem","paragraph 17, the proclamation's account of section 122"
 pr_jul24,美国,2026,,24;2026,,,p11012_78,p. 9343 (PDF p. 5),"July 24, 2026","'... shall continue in effect through 12:01 a.m. eastern daylight time on July 24, 2026'"
+pr_exempt,美国,2026,,,,,p11012_78,p. 9341 (PDF p. 3),the surcharge imposed in this proclamation shall not apply to the following products,"paragraph 14, 'Because of the needs of the United States economy, I determine that ...'"
+pr_minerals,美国,2026,,,,,p11012_78,p. 9341 (PDF p. 3),(a) certain critical minerals,"paragraph 14, the first exception"
+pr_energy,美国,2026,,,,,p11012_78,p. 9341 (PDF p. 3),(c) energy and energy products,paragraph 14
+pr_pharma,美国,2026,,,,,p11012_78,p. 9341 (PDF p. 3),(f) pharmaceuticals and pharmaceutical ingredients; (g) certain electronics; (h) passenger vehicles,paragraph 14
 pr_usmca,美国,2026,,,,,p11012_78,p. 9341 (PDF p. 3),articles that are entered free of duty as a good of Canada or Mexico,"the exceptions, (l)"
 gn_100yr,美国,2025,,2025;100,,,gn_78,p. 1 (PDF p. 2),"In 2025, statutory tariff rates on U.S. imports rose to levels not seen in over one hundred years.",abstract
 gn_100pc,美国,2025,,100,,,gn_78,p. 1 (PDF p. 2),tariff pass-through to U.S. import prices is almost 100 percent,abstract
@@ -51,7 +57,7 @@ gn_importer,美国,2025,,10,,,gn_78,p. 2 (PDF p. 3),"Legally, the U.S. importer 
 gn_8094,美国,2025,,80;2018;2019;94;2025,,,gn_78,p. 3 (PDF p. 4),"Our preferred methodology results in an estimated tariff pass-through rate of 80 percent during 2018-2019 and 94 percent during 2025, although the higher rate in the recent episode likely reflects the shorter horizon we can study.",section 1
 gn_notdrop,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),"its costs are largely borne by the United States, as exporters have, on average, not dropped their prices","section 1, on 2025"
 gn_erpt,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),"By contrast, exchange rate pass-through into U.S. import prices is low across both periods.",section 1
-gn_plus1,美国,2025,,1;1,,,gn_78,p. 3 (PDF p. 4),prototypical “+1” countries in the so-called “China+1” strategy,"'For example, India and Vietnam, ...'"
+gn_plus1,美国,2025,,1;1,,,gn_78,p. 3 (PDF p. 4),prototypical “+1” countries in the so-called “China+1” strategy for supply chain robustness,"'For example, India and Vietnam, ...'"
 gn_routed,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),as opposed to value added in China that is now simply routed through these exporters,"'Future analysis will be needed to determine the extent to which these increases reflect Indian and Vietnamese value added, ...'"
 gn_miss,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),may miss some important examples of low tariff pass-through,"footnote 3: 'Our analyses, which typically rely on aggregated U.S. import price indices, ...'"
 gn_japan,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),Japanese automakers cut prices on shipments to the United States relative to prices on shipments to other markets,"footnote 3, after International Monetary Fund (2025)"
@@ -67,6 +73,11 @@ gn_weaken25,美国,2025,,2025,,,gn_78,p. 29 (PDF p. 30),"In 2025, however, the d
 gn_disconnect,美国,2025,,,,,gn_78,p. 30 (PDF p. 31),"the recent dollar movement has defied theory, even qualitatively, by depreciating instead of appreciating","section 8.3, 'Unlike 2018-19, ...'"
 gn_uncert,美国,2025,,2025,,,gn_78,p. 30 (PDF p. 31),"when “Liberation Day” tariffs were announced in April 2025, it led to a large surge in uncertainty and to expectations that the U.S. economy would slow, prompting the Fed to cut interest rates faster and leading to a dollar depreciation","section 8.3, 'More likely, we believe, ... when “Liberation Day” tariffs were announced in April 2025, ...'"
 gn_hedge,美国,2025,,,,,gn_78,p. 30 (PDF p. 31),reports suggest foreign investors started hedging their dollar,section 8.3
+gn_hedge2,美国,2025,,,,,gn_78,p. 31 (PDF p. 32),exposure to a greater extent than in the past,"section 8.3, the sentence continued from the previous page"
+gn_concl,美国,2025,,,,,gn_78,p. 31 (PDF p. 32),"Currently, the actual tariff rates on U.S. imports are not nearly as large as policy announcements suggest, but they are still historically large and reshaping U.S. trade patterns.","section 9, Conclusion"
+gn_richer,美国,2025,,,,,gn_78,p. 30 (PDF p. 31),One possibility is that our focus should shift to richer theories that allow for import tariffs to directly cause the importer's currency to weaken,section 8.3
+gn_fixed,美国,2025,,2024,,,gn_78,p. 5 (PDF p. 6),We aggregate using the same fixed trade weights from 2024 as we used for the statutory rate.,section 2.1
+gn_variable,美国,2025,,,,,gn_78,p. 6 (PDF p. 7),"Importers have shifted spending away from high-tariff goods, leaving these variable-weight measures below their fixed-weight counterparts.","footnote 8, on the dashed lines of Figure 1"
 gn_actualdef,美国,2025,,10,,,gn_78,p. 5 (PDF p. 6),"To calculate this “Actual” rate, we divide the tariff revenues that the U.S. government collects each month on imports from each exporter-HTS10 by the value of those imports.",section 2.1
 gn_141,美国,2025,,14.1,,,gn_78,p. 5 (PDF p. 6),remained at only 14.1 percent by the end of September,"section 2.1, the actual rate"
 gn_1930s,美国,2025,,1930,,,gn_78,p. 5 (PDF p. 6),"This is the highest level since at least the late 1930s, a time when import spending relative to GDP was less than half what it is today.","section 2.1, after 'September sits at 27.4 percent.' (the statutory rate)"
@@ -98,7 +109,8 @@ ac_great,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),the early phases of a “great re
 ac_vn2,美国,2022,,2,,,ac_78,p. 3 (PDF p. 4),with Vietnam most notably seeing a two-percentage point increase in its share of US imports,section 1 ('two' in words)
 ac_mexico,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),"as well as friendshoring or nearshoring alternatives, such as Mexico",section 1
 ac_product,美国,2022,,2017;2022,,,ac_78,p. 3 (PDF p. 4),decreases between 2017-2022 in China’s share of US imports are systematically correlated with gains in the import shares held by Vietnam and Mexico,"section 1, 'Across HS4 products, ...'"
-ac_vnmx,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),"with Vietnam gaining ground in electronics, apparel and textiles, and Mexico increasing its US import share in automobile parts",section 1
+ac_vnmx,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),"with Vietnam gaining ground in electronics, apparel and textiles, and Mexico increasing its US import share in automobile parts, as well as glass, iron, and steel products",section 1
+ac_comtrade,美国,2022,,,,,ac_78,p. 2 (PDF p. 3),the principal source of data we use will be product-level trade statistics (from UN Comtrade),"section 1, 'Accordingly, ...'"
 ac_upstream,美国,2022,,5,,,ac_78,p. 3 (PDF p. 4),"the upstreamness of US imports rose slightly over the past five years, which suggests that more finishing stages of production in GVCs are now being performed within the US",section 1
 ac_policy,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),The ongoing shift in production and sourcing patterns is largely the result of intentional government policies,section 1
 ac_indirect,美国,2022,,,,,ac_78,p. 4 (PDF p. 5),the US could well remain indirectly connected to China through its trade and GVC links with these third-party countries,"section 1, the first cautionary note"
@@ -115,6 +127,10 @@ cea_contra,美国,2025,,,,,cea_78,p. 1 (PDF p. 2),These findings contradict clai
 cea_04,美国,2025,,0.4;2024;2025,,,cea_78,p. 1 (PDF p. 2),Overall goods prices in the PCE index have increased by 0.4 percent from December 2024 through May 2025,second paragraph
 cea_01,美国,2025,,0.1;2024;2025,,,cea_78,p. 1 (PDF p. 2),the imported component of PCE goods prices fell by 0.1 percent from December 2024 through May 2025,second paragraph
 cea_energy,美国,2025,,,,,cea_78,p. 3 (PDF p. 4),"Declining energy prices, which are weighted more heavily in imported PCE goods compared to overall PCE goods, contribute to the lower PCE goods import inflation.",Results
+cea_ifenergy,美国,2025,,,,,cea_78,p. 3 (PDF p. 4),"However, if the lower inflation in imported goods","Results, the sentence runs onto the next page"
+cea_firstorder,美国,2025,,,,,cea_78,p. 4 (PDF p. 5),"is due to greater energy intensity, it underlines the point that tariffs are very much not a first-order consideration for inflation.","Results, continued from the previous page"
+cea_core,美国,2025,,,,,cea_78,p. 4 (PDF p. 5),"Moreover, PCE imported core goods (which exclude food and energy price) still increased by less than overall core goods over this period.",Results
+cea_weights,美国,2025,,,,,cea_78,p. 2 (PDF p. 3),"does not distinguish category-level price indices between imported and domestic goods, and so those category-level prices will impact the indices differently through the differences in weights (e.g., import intensive categories will have more weight in the import component of PCE).","Methodology: 'Moreover, PCE ...'"
 cea_counter,美国,2025,,,,,cea_78,p. 7 (PDF p. 8),"Of course, this analysis does not identify the counterfactual in which tariffs are not instituted.",the last page
 cea_2023,美国,2025,,2023,,,cea_78,p. 7 (PDF p. 8),"Goods and imported goods prices started to diverge towards the end of 2023, and have continued since.",the last page
 cea_nobreak,美国,2025,,,,,cea_78,p. 7 (PDF p. 8),"Importantly, there is no clear trend break so far this year.",the last page
@@ -130,6 +146,8 @@ pw_wage,美国,2025,,,,,powell_78,web page,"One possibility is that workers, who
 pw_nottight,美国,2025,,,,,powell_78,web page,"Given that the labor market is not particularly tight and faces increasing downside risks, that outcome does not seem likely.",
 pw_expect,美国,2025,,,,,powell_78,web page,"Another possibility is that inflation expectations could move up, dragging actual inflation with them.",
 pw_four,美国,2025,,4,,,powell_78,web page,Inflation has been above our target for more than four years,'four' in words
+pw_anchored,美国,2025,,2,,,powell_78,web page,"Measures of longer-term inflation expectations, however, as reflected in market- and survey-based measures, appear to remain well anchored and consistent with our longer-run inflation objective of 2 percent.",after 'Inflation has been above our target ...'
+pw_granted,美国,2025,,,,,powell_78,web page,"Of course, we cannot take the stability of inflation expectations for granted.",
 pw_notallow,美国,2025,,,,,powell_78,web page,"Come what may, we will not allow a one-time increase in the price level to become an ongoing inflation problem.",
 wl_date,美国,2025,,17;2025,,,waller_78,web page,"July 17, 2025",the page's date line
 wl_oneoff,美国,2025,,,,,waller_78,web page,"First, tariffs are one-off increases in the price level and do not cause inflation beyond a temporary surge.",
@@ -184,8 +202,9 @@ lg_euro13,欧元区,2025,,13,,,lagarde_78,web page,"Since the start of this year
 lg_safe,欧元区,2025,,,,,lagarde_78,web page,Investors began to question whether the US dollar would continue to warrant its status as the ultimate safe-haven currency,
 lg_contained,欧元区,2025,,,,,lagarde_78,web page,"The euro’s appreciation has therefore contained imported inflation from supply chains, while at the same time placing an additional drag on growth.",
 lg_07,欧元区,2025,,0.7;2025;2027,,,lagarde_78,web page,"The expected cumulative impact of tariffs and uncertainty on growth is around 0.7 percentage points between 2025 and 2027, compared with our projections last December.",
-lg_little,欧元区,2025,,,,,lagarde_78,web page,"with no retaliation and an appreciating exchange rate, tariffs have had little inflationary impact so far, with their adverse effects mainly limited to growth","'All in all, ...'"
-lg_china,欧元区,2025,,,,,lagarde_78,web page,Chinese export prices being lowered further as a strategic response to tariffs,"staff scenarios, 'on the downside'"
+lg_little,欧元区,2025,,,,,lagarde_78,web page,"with no retaliation and an appreciating exchange rate, tariffs have had little inflationary impact so far, with their adverse effects mainly limited to growth. Those effects, however, have been relatively moderate thanks to the domestic response.","'All in all, ...'"
+lg_china,欧元区,2025,,,,,lagarde_78,web page,"Staff have also examined scenarios that would affect prices more directly: on the downside, Chinese export prices being lowered further as a strategic response to tariffs","staff scenarios, 'on the downside'"
+lg_limited,欧元区,2025,,2027;0.1;0.2,,,lagarde_78,web page,"In both cases, however, the impact would be limited under reasonable assumptions, with inflation in 2027 differing by only 0.1-0.2 percentage points.","staff scenarios, both"
 lg_bottle,欧元区,2025,,,,,lagarde_78,web page,more pronounced bottlenecks in global supply chains,"staff scenarios, 'on the upside'"
 lg_2pc,欧元区,2025,,2,,,lagarde_78,web page,an increase of just 2% in intra-euro area trade would be enough to offset the loss of exports to the United States caused by higher tariffs,'Staff analysis shows that ...'
 lg_10pc,欧元区,2025,,10;9;0.9,,,lagarde_78,web page,"The United States accounts for 10% of total euro area exports, and the new tariffs are expected to reduce euro area exports to the United States by approximately 9%, translating to a 0.9% decline in overall euro area exports",footnote 12
@@ -233,9 +252,9 @@ sco_art1,美国,2026,,8,,,scotus_78,"opinion of the Court, p. 5 (PDF p. 11)","Ar
 sco_clause,美国,2026,,,,,scotus_78,"opinion of the Court, p. 5 (PDF p. 11)","The first Clause of that provision specifies that “The Congress shall have Power To lay and collect Taxes, Duties, Imposts and Excises.”",Part II-A-1
 sco_novest,美国,2026,,,,,scotus_78,"opinion of the Court, p. 6 (PDF p. 12)",They did not vest any part of the taxing power in the Executive Branch.,"Part II-A-1, the Framers"
 sco_tax,美国,2026,,,,,scotus_78,"opinion of the Court, p. 14 (PDF p. 20)",Yet the Government cannot identify any statute in which the power to regulate includes the power to tax.,Part II-B
-sco_noref,美国,2026,,,,,scotus_78,"opinion of the Court, p. 20 (PDF p. 26)",IEEPA contains no reference to tariffs or duties.,the conclusion
-sco_hold,美国,2026,,,,,scotus_78,"opinion of the Court, p. 20 (PDF p. 26)","Fulfilling that role, we hold that IEEPA does not authorize the President to impose tariffs.",the conclusion
-sco_econ,美国,2026,,,,,scotus_78,"opinion of the Court, p. 20 (PDF p. 26)",We claim no special competence in matters of economics or foreign affairs.,the conclusion
+sco_noref,美国,2026,,,,,scotus_78,"opinion of the Court, p. 14 (PDF p. 20)",Absent from this lengthy list of powers is any mention of tariffs or duties.,"Part II-B, after the list in 50 U. S. C. §1702(a)(1)(B)"
+sco_hold,美国,2026,,,,,scotus_78,"opinion of the Court, p. 20 (PDF p. 26)",So too here; the terms of IEEPA do not authorize tariffs.,"Part II-B, its last sentence; Part III begins on the same page, whose header reads 'Opinion of ROBERTS, C. J.'"
+sco_econ,美国,2026,,,,,scotus_78,"opinion of ROBERTS, C. J., Part III, p. 20 (PDF p. 26)",We claim no special competence in matters of economics or foreign affairs.,"Part III, joined by GORSUCH and BARRETT, JJ., only (the syllabus); the conclusion of that part"
 gn_asean,美国,2025,,,,,gn_78,p. 13 (PDF p. 14),"ASEAN countries include Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, and Vietnam.",footnote 16
 gn_drs,美国,2025,,0,,,gn_78,p. 10 (PDF p. 11),"If, however, the exporter’s production function displays decreasing returns to scale, then its marginal cost falls if it sets higher prices (and sells lower quantities) and Φ > 0.",section 3
 gn_lags,美国,2025,,,,,gn_78,p. 2 (PDF p. 3),"Shipment lags, product- and company-specific exemptions, utilization of the United States","section 1, the first words of the sentence of gn_reasons ('United States-Mexico-Canada' broken at the line end)"
