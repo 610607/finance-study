@@ -672,6 +672,10 @@ def example_tranche(F):
     th = cdo_threshold()
     assert abs(th - 8) < 1e-9
     said("原来的优先层要等池子损失超过 20\\% 才赔钱，再分一次以后，超过 8\\% 就开始赔", LAYERS["senior"][0], th)
+    # the same loss of 10 per cent in only half of the pools: the CDO's pool loses half of one third
+    half = (tranche(10, *LAYERS["mezzanine"]) + tranche(0, *LAYERS["mezzanine"])) / 2
+    assert half == Fraction(1, 6) and layers(100 * half)["senior"] == 0 and layers(100 * half)["mezzanine"] > 0
+    said("若只有一半的池子损失 10\\%，另一半没有损失，新池子的损失率只有六分之一，优先层就没有损失", 10)
     # the self-check: the pools lose 6 per cent
     m6 = tranche(6, *LAYERS["mezzanine"])
     c6 = cdo(6)
@@ -764,8 +768,10 @@ def gdp_measures() -> dict:
     trough = g[peak:].idxmin()
     back = g[trough:][g[trough:] >= g[peak]].index[0]
     q3, q1 = pd.Period("2008Q3", "Q"), pd.Period("2009Q1", "Q")
+    year = g.groupby(g.index.year).mean()                      # annual real GDP: the mean of the four quarters
+    assert year.loc[:2009].idxmax() == 2008 and year.loc[2008:].idxmin() == 2009   # the annual peak and trough
     return {"peak": peak, "trough": trough, "fall": 100 * (1 - g[trough] / g[peak]), "back": back,
-            "pace": 100 * ((g[q1] / g[q3]) ** 2 - 1)}
+            "pace": 100 * ((g[q1] / g[q3]) ** 2 - 1), "annual": 100 * (1 - year[2009] / year[2008])}
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -783,6 +789,7 @@ def opening(F, Y, Q):
     has("fc_lehman_ch11", "Monday, September 15")
     said("2008 年 9 月 15 日，星期一，投资银行雷曼兄弟按美国破产法第 11 章申请破产保护", Y["fc_lehman_ch11"], 9,
          *F["fc_lehman_ch11"])
+    said("第 11 章让公司在法院的保护下暂停还债", F["fc_lehman_ch11"][1])
     has("fc_largest", "the largest bankruptcy in American history")
     n_sub, assets, creditors, staff = F["fc_lehman_size"]
     said("它牵涉约 8,000 家子公司与关联公司，资产与负债约 6,000 亿美元", n_sub, 10 * assets)
@@ -793,7 +800,8 @@ def opening(F, Y, Q):
     said("每份的净值跌到 1 美元以下，投资者真的亏了钱", F["fc_buck_nav"][0])
     has("fc_mmf_like", "redeemable daily at a stable value")
     has("fc_mmf_nofdic", "not protected by FDIC deposit insurance")
-    said("发起人却暗中承诺每份净值保持 1 美元", F["fc_mmf_dollar"][0])
+    has("fc_mmf_dollar", "implicitly promised")
+    said("发起人却隐含地承诺每份净值保持 1 美元", F["fc_mmf_dollar"][0])
     has("fc_aig85", "On Tuesday morning")
     said("美联储提出借给保险集团 AIG 850 亿美元", 10 * F["fc_aig85"][0])
     said("伯南克（Ben Bernanke，1953— ）", 1900 + F["loc_bernanke"][0])
@@ -812,7 +820,7 @@ def world(F, Y, Q):
     has("fc_created", "passed by Congress", "Public Law 111-21")
     said("国会 2009 年 5 月通过的一部法律设立了金融危机调查委员会", F["fc_created"][0], 5)
     has("fc_preface", "examine the causes")
-    said("委员会有 10 名成员，都是在住房、经济、金融、银行等方面有经验的普通公民", F["fc_panel"][0])
+    said("委员会有 10 名成员，都是不在政府任职、在住房、经济、金融、银行等方面有经验的人", F["fc_panel"][0])
     has("fc_panel", "private citizens")
     has("fc_greatest", "the greatest financial crisis since the Great Depression")
     said("1978—2007 年，金融部门的债务从 3 万亿美元增加到 36 万亿美元", *F["fc_debt_3_36"])
@@ -855,7 +863,7 @@ def world(F, Y, Q):
 def housing(F, Y, Q):
     h = home_measures()
     said("按 Shiller 的指数，房价的顶点在 2005 年 12 月", h["peak"].year, h["peak"].month)
-    said("2006 年它在高处走平，然后一路下跌", 2006)
+    said("2006 年它在高处走平，然后逐年下跌", 2006)
     said("2012 年 2 月，实际房价跌到谷底，比顶点低了 35.7\\%，回到了 1999 年 10 月前后的水平", h["trough"].year,
          h["trough"].month, h["fall"], h["level"].year, h["level"].month)
     has("fc_nonprime", "\"subprime\" loans for borrowers with weak credit", "riskier than prime loans")
@@ -902,8 +910,9 @@ def runs_text(F, Y, Q):
     assert s["aug20"] > 2 * s["before_max"]
     has("bs09_nr", "a large mortgage lender that relied heavily on securitizations for funding")
     has("gr_nr_run", "the first in 150 years")
-    said("按 Gorton 整理的年表，2007 年 9 月 15 日储户挤兑北岩，这是英国 150 年来的第一次", Y["gr_nr_run"], 9,
-         *F["gr_nr_run"])
+    d, y150 = F["gr_nr_run"]
+    assert 11 <= d <= 20                                       # the 15th: the middle of the month
+    said("按 Gorton 整理的年表，2007 年 9 月中旬储户挤兑北岩，这是英国 150 年来的第一次", Y["gr_nr_run"], 9, y150)
     one, lo, hi = F["gr_nr_1bn"]
     said("储户取走了 10 亿英镑，占零售存款的 4\\%—5\\%", 10 * one, lo, hi)
     has("sic_nr", "On 22 February the British bank Northern Rock was nationalised", "emergency funding")
@@ -917,13 +926,15 @@ def runs_text(F, Y, Q):
     has("gm_haircut_reserve", "keep some fraction of their assets in reserve")
     has("gm_insurance_collateral", "is collateral"), has("gm_reporate", "the repo rates")
     y0, top, y1 = F["gm_index50"]
-    said("Gorton 与 Metrick 编的折扣指数，2007 年初是零，2008 年底危机最烈时接近 50\\%", y0, y1, top)
+    said("他们编的折扣指数，2007 年初是零，2008 年底危机最烈时接近 50\\%", y0, y1, top)
+    has("gm_paneld", "the interbank repo market"), has("gm_nondealer", "non-dealer bank counterparties, such as hedge funds")
+    say("这是银行之间回购市场的数据，对冲基金这类交易商银行以外的交易对手，折扣可能不同")
     has("gm_index50", "from zero in early 2007")
     said("这个指数 2007 年上半年平均是 0，下半年是 3.9\\%，2008 年是 27.2\\%", 2007, F["gm_t_idx_h1"][0],
          F["gm_t_idx_h2"][0], 2008, F["gm_t_idx_08"][0])
     has("gm_t_idx_h1", "First half of 2007"), has("gm_t_idx_h2", "Second half of 2007")
     said("2008 年，AA 到 AAA 级的担保债务凭证平均要打 53.5\\% 的折扣", 2008, F["gm_t_cdo"][0])
-    said("没有市价的资产支持证券与全部次级证券，平均是 68.0\\%", F["gm_t_unpriced"][0])
+    said("没有市价的资产支持证券、抵押贷款支持证券与全部次级证券，平均是 68.0\\%", F["gm_t_unpriced"][0])
     said("相当于 100\\% 的折扣", F["gm_stopped"][0])
     hc, short = F["gm_2tn"]
     said("以 10 万亿美元的回购市场为基准举例：加权平均的折扣升到 20\\%，银行就短缺 2 万亿美元",
@@ -951,8 +962,10 @@ def lehman(F, Y, Q):
     has("fc_bear_week", "in one week")
     said("美联储按联邦储备法第 13 条第 3 款出手", *F["fc_133"])
     has("fc_133_none", "since the Great Depression")
+    has("fc_pdcf", "again invoking its authority under 13(3)", "to investment banks and other primary dealers")
+    say("这一款让它在非常时期也能借钱给商业银行以外的机构")
     said("它成立了 Maiden Lane 公司，买下贝尔斯登的 299.7 亿美元资产", 10 * F["fc_ml29"][0])
-    said("摩根大通随即宣布以每股 2 美元收购贝尔斯登", F["fc_jpm2"][0])
+    said("星期天晚上，摩根大通宣布以每股 2 美元收购贝尔斯登", F["fc_jpm2"][0])
     has("fc_pdcf", "On the Sunday of Bear's collapse", "close to those that depository institutions")
     has("fc_jpm2", "On Sunday night")
     has("fc_primary_dealers", "trade with the New York Fed")
@@ -970,8 +983,10 @@ def lehman(F, Y, Q):
     week, three, more = F["fc_prime349"]
     assert three == 3
     said("一个星期里被投资者撤走了 3,490 亿美元", 10 * week)
-    said("此后三个星期又撤走 850 亿美元", 10 * more)
-    said("两年里，共有 62 只货币市场基金靠发起人出钱", F["fc_62funds"][1])
+    said("三个星期内又撤走了 850 亿美元", 10 * more)
+    has("fc_prime349", "within three weeks, they withdrew another")
+    europe = int(re.search(r"(\d+) in Europe", quotes()["fc_62funds"]).group(1))
+    said("两年里，共有 62 只货币市场基金靠发起人出钱，才没有跌破面值，其中 26 只在欧洲", F["fc_62funds"][1], europe)
     c = cp_measures()
     said("9 月 10 日到 10 月 22 日，金融公司的未偿商业票据少了 29.7\\%", 9, 10, 10, 22, c["fin_fall"])
     s = spread_measures()
@@ -987,11 +1002,13 @@ def response(F, Y, Q):
     has("bs08_motivation", "dissuade unnecessary borrowing", "finite store of liquid assets")
     said("伯南克 2008 年 5 月说", F["bs08_date"][1], 5)
     has("bs08_date", "May 13, 2008")
-    has("bs08_exante", "prudential supervision and regulation")
+    has("bs08_exante", "can perhaps be most effectively addressed by prudential supervision and regulation",
+        "in advance of the crisis")
+    has("bs08_motivation", "did not appear to be Bagehot's principal motivation")
     has("bs08_taf", "Last December", "every two weeks")
     said("2007 年 12 月，它推出定期拍卖便利，每两个星期把一定数额的贴现窗口贷款拍卖给合格的借款人，期限 28 天", 2007,
          12, F["bs08_taf"][1])
-    has("bs08_stigma", "draw adverse inferences")
+    has("bs08_stigma", "draw adverse inferences"), has("bs08_overcame", "appears to have overcome")
     lo, hi, n = F["bs08_52_90"]
     said("每次拍卖有 52 家到 90 多家银行参加", lo, hi)
     has("bs09_mmf", "temporary insurance program")
@@ -1008,8 +1025,10 @@ def response(F, Y, Q):
     said("到 12 月中旬，联邦基金利率的目标降到 0—0.25\\%", 12, lo, hi / 100)
     has("bs09_zero", "mid-December")
     has("swap_date", "October 13, 2008")
-    said("10 月 13 日，美联储宣布，英格兰银行、欧洲中央银行与瑞士国民银行将按固定利率、足额供应 7 天、28 天与 84 天的美元",
-         10, F["swap_date"][0], *F["swap_tenders"])
+    has("swap_date", "Federal Reserve and other central banks announce further measures")
+    said("10 月 13 日，美联储与几家中央银行一起宣布了新的措施", 10, F["swap_date"][0])
+    said("英格兰银行、欧洲中央银行与瑞士国民银行将按固定利率、足额供应 7 天、28 天与 84 天的美元", *F["swap_tenders"])
+    has("swap_tenders", "at fixed interest rates for full allotment")
     has("swap_any", "any amount they wish"), has("swap_whatever", "whatever quantity of U.S. dollar funding")
     f = fed_measures()
     said("12 月 17 日互换出去的美元有 5,831 亿美元", 12, 17, 10 * f["day"].swaps)
@@ -1041,7 +1060,7 @@ def response(F, Y, Q):
     z = fed()
     assert z.agency_mbs[day("2008-12-31")] < 0.1 * z.market[day("2008-12-31")]
     assert z.agency_mbs[day("2009-12-30")] > 10 * z.market[day("2009-12-30")]
-    said("2009 年以后，抵押贷款支持证券取代了这些便利", 2009)
+    said("2009 年以后，房利美、房地美等机构的债券（机构债）与抵押贷款支持证券取代了这些便利", 2009)
     e = f["end"]
     said("到 2010 年底，机构债与抵押贷款支持证券有 11,396 亿美元，支持市场的便利只剩 254 亿美元", 2010,
          10 * e.agency_mbs, 10 * e.market)
@@ -1126,6 +1145,9 @@ def history(F, Y, Q):
     g = gdp_measures()
     assert str(g["peak"]) == "2008Q2" and str(g["trough"]) == "2009Q2" and str(g["back"]) == "2010Q4"
     said("这一次实际 GDP 从 2008 年第二季度到 2009 年第二季度降了 4.0\\%", 2008, 2009, g["fall"])
+    assert told("ch28_depressionus", "实际 GDP 从 1929 年到 1933 年降了 26.3\\%")[:2] == [1929, 1933]   # annual data
+    said("用同样的年度数比，2009 年只比 2008 年低 2.6\\%", 2009, 2008, g["annual"])
+    assert g["annual"] < g["fall"]
     said("2010 年第四季度，它回到了原来的高点", 2010)
     said("1930—1933 年，美联储没有当好最后贷款人",
          *told("ch28_depressionus", "1930—1933 年，美联储没有当好最后贷款人"))
@@ -1148,6 +1170,7 @@ def debate(F, Y, Q):
     has("tay_below", "the previous two decades")
     said("可以与动荡的 1970 年代相比", F["tay_biggest"][0])
     has("tay_counter", "would have avoided much of the housing boom")
+    say("\\chref{ch:consensus}讲过他的泰勒规则，联邦基金利率随通胀与产出缺口调整")
     d, y = F["ba_date"]
     said("伯南克 2010 年 1 月说不是", y, 1)
     has("ba_date", "January 03, 2010")
@@ -1160,7 +1183,12 @@ def debate(F, Y, Q):
     pp, usd = F["ba_071"]
     said("可调利率抵押贷款的初始利率只高约 0.71 个百分点", pp)
     said("每月的还款只多约 75 美元", usd)
-    has("ba_exotic", "the choice of mortgage type"), has("ba_regulatory", "regulatory and supervisory policies")
+    has("ba_exotic", "focused on minimizing the initial payment", "the choice of mortgage type was far more important")
+    has("ba_regulatory", "suggests that regulatory and supervisory policies", "would have been more effective")
+    said("\\chref{ch:moderation}讲过，伯南克 2005 年说，储蓄过剩对资产价格的主要影响出现在住房上",
+         *told("ch62_moderation", "伯南克 2005 年说，储蓄过剩对资产价格的主要影响，近几年出现在住房上"))
+    y_tay = int(re.search(r"September (\d{4})", version("tay07_64")).group(1))
+    said("泰勒 2007 年说，用全球储蓄过多来解释偏低的长期利率，与数据不符", y_tay)
     s, y0, s0, y1970 = F["tay_saving"]
     said("2003—2005 年全球储蓄占 GDP 的 21\\%，1970 年代初是 25\\%", y0, 2005, s, y1970, s0)
     has("tay_saving", "in 2003-2005", "in the early 1970s")
@@ -1175,13 +1203,24 @@ def debate(F, Y, Q):
     has("bt_lehman_worse", "worsened the crisis enormously")
     has("fc_inconsistent", "inconsistent response added to the uncertainty and panic")
     has("fc_afterfact", "After the fact")
-    said("AIG 的资产足以担保 850 亿美元的信用额度", 10 * F["bs09_aig"][0])
-    said("半年以前，美联储为贝尔斯登接下了 299.7 亿美元的资产", 10 * F["fc_ml29"][0])
+    has("fc_reasons", "lack of a private firm willing and able", "uncertainty about Lehman's potential losses",
+        "moral hazard and political reaction", "erroneous assumptions", "market participants had anticipated it")
+    say("官员不救雷曼兄弟有几个原因", "对道德风险与政治反应的担心", "官员错误地以为市场早有预期")
+    has("bs09_aig", "the Federal Reserve judged")
+    said("是因为它判断 AIG 的资产足以担保 850 亿美元的信用额度", 10 * F["bs09_aig"][0])
 
 
 def sources_box(F, Y, Q):
     has("fc_date", "January 2011"), has("fc_dissent", "COMMISSIONERS DISSENTING FROM THE REPORT")
     said("调查委员会的报告 2011 年 1 月发表", F["fc_date"][0], 1)
+    juan = {r.id: r.juan for r in _own().itertuples()}
+    assert juan["fc_lehman_ch11"] == juan["fc_primary_buck"] == juan["fc_buck_nav"]
+    page = int(re.match(r"p\. (\d+) ", juan["fc_lehman_ch11"]).group(1))
+    said("开场的雷曼兄弟申请破产与 Reserve Primary Fund 跌破一美元，取自不同意见里的大事记（第 435 页）", page)
+    say("写这份不同意见的是 Hennessey、Holtz-Eakin 与 Thomas 三位委员")
+    note = _own().set_index("id").note
+    assert all(w in note["fc_lehman_ch11"] for w in ("Hennessey", "Holtz-Eakin", "Thomas", "timeline"))
+    assert note["fc_primary_buck"] == note["fc_buck_nav"] == "the dissent's timeline"
     has("gm_paneld", "the interbank repo market"), has("gm_nondealer", "such as hedge funds")
     v, sold, back, _ = F["gm_example"]
     said("正文的 100、80、88 美元", v, sold, back)
@@ -1223,10 +1262,12 @@ def legacy(F, Y, Q):
 def takeaways(F, Y, Q):
     said("2007—2008 年的挤兑，表现为资产支持商业票据的减少", 2007, 2008)
     said("衰退远比 1930 年代轻", 1930)
+    has("fc_bear18", "Monday, March 10"), has("fc_pdcf", "On the Sunday of Bear's collapse")
+    said("2008 年 3 月起，美联储放款的对象越出了商业银行", Y["fc_bear18"], 3)
 
 
 def ending(F, Y, Q):
-    said("金融体系在 2008 年几乎停摆", 2008)
+    say("雷曼兄弟倒下的那个秋天，金融体系几乎停摆")
     say(NEXT)
 
 
@@ -1309,8 +1350,17 @@ EVENTS = [("\\chref{ch:moderation}讲过，按 Shiller 的指数，1997 年 1 �
           ("\\chref{ch:goldstandard}讲过 1907 年的纽约。恐慌从也吸收存款的信托公司开始，当时美国没有中央银行。",
            "ch23_goldstandard", "美国当时没有中央银行。1907 年 10 月，纽约的恐慌从信托公司开始，信托公司也吸收存款。"),
           ("挑选救谁的不是中央银行，是银行家们自己。", "ch23_goldstandard", "挑选救谁的不是中央银行，是银行家们自己。"),
-          ("纽约的银行用清算所贷款凭证代替现钱，同时限制付现。", "ch23_goldstandard", "纽约的银行用清算所贷款凭证代替现钱。"),
-          ("纽约的银行用清算所贷款凭证代替现钱，同时限制付现。", "ch23_goldstandard", "银行同时限制付现"),
+          ("纽约的银行用清算所贷款凭证代替现钱，结清银行之间的差额，同时限制付现。", "ch23_goldstandard",
+           "纽约的银行用清算所贷款凭证代替现钱。"),
+          ("纽约的银行用清算所贷款凭证代替现钱，结清银行之间的差额，同时限制付现。", "ch23_goldstandard",
+           "贷款凭证只能用来结清银行之间的差额"),
+          ("纽约的银行用清算所贷款凭证代替现钱，结清银行之间的差额，同时限制付现。", "ch23_goldstandard", "银行同时限制付现"),
+          ("那一章还问过，银行相信危机里有人兜底，会不会因此去冒更大的险", "ch23_goldstandard",
+           "银行相信危机里有人兜底，会不会因此去冒更大的险？"),
+          ("\\chref{ch:consensus}讲过他的泰勒规则，联邦基金利率随通胀与产出缺口调整", "ch55_consensus",
+           "$i$ 是联邦基金利率，$\\pi$ 是过去四个季度的通胀，$y$ 是实际 GDP 对目标的百分比偏离"),
+          ("\\chref{ch:moderation}讲过，伯南克 2005 年说，储蓄过剩对资产价格的主要影响出现在住房上", "ch62_moderation",
+           "伯南克 2005 年说，储蓄过剩对资产价格的主要影响，近几年出现在住房上"),
           ("1913 年的联邦储备法", "ch23_goldstandard", "1913 年的联邦储备法要提供“有弹性的通货”"),
           ("\\chref{ch:depressionus}讲过，1929—1933 年美国的实际 GDP 降了 26.3\\%", "ch28_depressionus",
            "美国的实际 GDP 从 1929 年到 1933 年降了 26.3\\%"),
@@ -1498,7 +1548,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 64")
 
 
-MARKERS = {"本书的解读": 22, "本书的计算": 32, "本书的推导": 0, "本书的概括": 11, "本书的设定": 6, "本书的核对": 1}
+MARKERS = {"本书的解读": 25, "本书的计算": 34, "本书的推导": 0, "本书的概括": 9, "本书的设定": 6, "本书的核对": 1}
 
 
 def counts() -> None:
