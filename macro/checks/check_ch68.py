@@ -688,10 +688,12 @@ def example_zlb(F) -> None:
     m75, d75 = cer(p75)
     assert abs(m8 - F["cer_37"][0]) < 0.05 and d8 > 0 and d75 > 0
     has("cer_twovalues", "two values for each variable"), has("cer_steady", "jumps to the steady state")
-    said("由他们的式（3.8），零下限期间的政府支出乘数是（本书的推导）", F["cer_eq38"][1])
+    said("由他们的式（3.8），零下限期间的政府支出乘数是", F["cer_eq38"][1])
     said("\\frac{dY}{dG}&=\\frac{(1-\\beta p)(1-p)\\,c-p\\kappa}{\\Delta},\\qquad c=\\gamma(\\sigma-1)+1,\\\\\n"
-         "\\Delta&=(1-\\beta p)(1-p)-p\\kappa\\Bigl[1+\\frac{N}{1-N}(1-g)\\Bigr].", *[1] * 9)
-    said("基准参数是$\\beta=0.99$、$\\gamma=0.29$、$\\sigma=2$、$g=0.2$，由此$\\kappa=0.03$、$N=1/3$", q["beta"],
+         "\\Delta&=(1-\\beta p)(1-p)-p\\kappa\\Bigl[1+\\frac{N}{1-N}(1-\\omega)\\Bigr].", *[1] * 9)
+    say("$\\omega$是政府支出占产出的稳态份额（他们记作$g$）", "$\\kappa$是菲利普斯曲线里边际成本的系数")
+    has("cer_phillips", "Phillips curve"), has("cer_kdef", "(1 − θ) (1 − βθ) /θ")
+    said("基准参数是$\\beta=0.99$、$\\gamma=0.29$、$\\sigma=2$、$\\omega=0.2$，由此$\\kappa=0.03$、$N=1/3$", q["beta"],
          q["gamma"], q["sigma"], q["g"], q["kappa"], 1, 3)
     has("cer_kappa", "= 0.03 and N = 1/3")
     said("（1）$p=0.8$时，乘数是多少？（2）$p=0.75$呢？（3）$\\Delta$小于零意味着什么？", 1, p8, 2, p75, 3)
@@ -792,9 +794,12 @@ def world(F, Y, Q):
     said("2010 年，风向变了。Alesina 与 Ardagna 说", Y["aa_largest"])
     has("aa_largest", "the largest increases in deficits and debt accumulation in peacetime")
     said("英国的预算责任办公室 2010 年设立", F["o12_created"][0])
-    said("它估计了 2010—11 与 2011—12 两个财年计划的紧缩", 2010, 11, 2011, 12)
-    said("工党最后一个预算计划的是 GDP 的 2.8\\%，联合政府第一个预算增加到 3.7\\%", *F["o12_tightening"])
-    has("o12_tightening", "2010-11 and 2011-12", "Labour's final Budget", "the Coalition's first")
+    said("英国的财年从 4 月到次年 3 月", 4, 3)  # 本书的解读
+    said("按财政研究所的口径，2010—11 与 2011—12 两个财年计划的累计紧缩，在工党最后一个预算里是 GDP 的 2.8\\%", 2010, 11, 2011,
+         12, F["o12_tightening"][0])
+    said("联合政府第一个预算把它增加到 3.7\\%", F["o12_tightening"][1])
+    has("o12_tightening", "2010-11 and 2011-12", "planned cumulative tightening", "Labour's final Budget",
+        "the Coalition's first")
 
 
 def what(F, Y, Q):
@@ -809,18 +814,22 @@ def what(F, Y, Q):
 
 
 def zlb(F, Y, Q):
-    said("Christiano、Eichenbaum 与 Rebelo 2010 年 12 月的论文认为，名义利率的零下限约束起作用时，政府支出乘数可以远大于 1",
+    said("Christiano、Eichenbaum 与 Rebelo 在 2010 年 12 月的论文里认为，名义利率的零下限约束起作用时，政府支出乘数可以远大于 1",
          F["cer_version"][0], 12, F["cer_abstract"][0])
+    say("央行按泰勒规则定利率、通胀一上升就加息时")
+    has("cer_taylorrate", "increases the interest rate in response to a rise in inflation")
     said("基准参数下乘数是 1.05", F["cer_105"][0])
-    said("他们取$p=0.8$", F["cer_p"][0])
-    said("乘数是 3.7，约为平时的三倍", F["cer_37"][0])
-    has("cer_37", "roughly three times larger")
+    said("为了与泰勒规则下的实验可比，他们取$p=0.8$", F["cer_p"][0])
+    has("cer_p", "To make the experiment in this section comparable")
+    assert F["cer_p"][0] == cer_params()["rho"]                       # the persistence of spending under the Taylor rule
+    said("乘数是 3.7，约为泰勒规则下的三倍", F["cer_37"][0])
+    has("cer_37", "roughly three times larger than the standard multiplier")
     said("\\cmprow{简单模型的乘数}{1.05\\cite{christiano2010}}{3.7，零下限每期以 0.8 的概率延续", F["cer_105"][0],
          F["cer_37"][0], F["cer_p"][0])
     said("\\cmprow{中型模型的乘数}{一般小于 1\\cite{christiano2010}}{支出增加 12 个季度、利率不变时，当期约 1.6，最高约 2.3",
          F["cer_taylor"][0], *F["cer_12q"])
     said("延续的概率从 0.75 到 0.82，乘数随这个概率上升", *F["cer_range"])
-    said("政府支出若晚一期、在零下限仍在时才增加，乘数是 1.5", F["cer_15"][0])
+    said("政府支出若晚一期、在零下限仍在时才增加，它对当期产出的乘数是 1.5", F["cer_15"][0])
     has("cer_delay1", "increases future output")
     said("若晚两期，也只在零下限仍在时才增加，乘数是 1.44", F["cer_144"][0])
     has("cer_delay2", "two periods")
@@ -832,6 +841,7 @@ def debt(F, Y, Q):
     said("债务与 GDP 之比的动态是$b_{t+1}=\\frac{1+r}{1+g}\\,b_t-s_t$", 1, 1)
     said("欧盟委员会的 Boussard、de Castro 与 Salto 2012 年说", Y["ecp_selfdefeating"])
     said("设削减 GDP 的 1\\% 的赤字，乘数是$m$，GDP 就下降约$m\\%$（本书的推导）", 1)
+    said("即产出每低 1\\%，预算余额与 GDP 之比就少$\\varepsilon$个百分点", 1)
     said("赤字实际只减少$1-\\varepsilon m$个百分点", 1)
     said("\\Delta b\\approx-(1-\\varepsilon m)+b\\,m", 1)
     said("$m>1/(b+\\varepsilon)$时债务率上升（本书的推导）", 1)
@@ -862,13 +872,20 @@ def debt(F, Y, Q):
     said("这笔债务每年的实际利息是 0.5 美分", 100 * F["ds_150"][3])          # 0.005 dollars = 0.5 cents
     g2, pot, tax = F["ds_015"]
     assert g2 == gdp and abs(pot - F["ds_shadow"][1] * gdp) < 1e-9 and abs(tax - tau * pot) < 0.0005
-    said("今年多出的 1.50 美元，让将来的潜在产出多 1.5 美分，每年的税收多 0.5 美分", g2, 100 * pot, 100 * tax)
+    said("今年多出的 1.50 美元，让将来每年的潜在产出多 1.5 美分，税收多 0.5 美分", g2, 100 * pot, 100 * tax)
     has("ds_015", "Hence the fiscal expansion is self-financing")
     said("滞后效应$\\eta$是今年 1 个百分点的产出缺口让将来的潜在产出每年少的百分比", 1)
     has("ds_eta", "per percentage-point-year of the present-period output gap")
     said("只要$(r-g)(1-\\mu\\tau)-\\eta\\mu\\tau\\le0$", 1, 0)
     has("ds_eq6", "(r − g ) (1 − μτ ) − ημτ ≤ 0")
-    said("也就是实际利率$r\\le g+\\eta\\mu\\tau/(1-\\mu\\tau)$（本书的推导）", 1)
+    say("$r$是政府借款的实际利率，$g$是潜在产出的趋势增长率")
+    said("$\\mu\\tau$小于 1 时整理一下，就是他们的式（7），实际利率$r\\le g+\\eta\\mu\\tau/(1-\\mu\\tau)$", 1, 7, 1)
+    has("ds_10pct", "expression 7")
+    # (6) rearranged is (7) when μτ < 1: the bound of (7) makes the left side of (6) zero; their example gives 10 per cent
+    eta, mu_, tau_ = F["ds_shadow"][1] * 10, mu, tau
+    for g_ in (0.0, 0.025):
+        r7 = g_ + eta * mu_ * tau_ / (1 - mu_ * tau_)
+        assert abs((r7 - g_) * (1 - mu_ * tau_) - eta * mu_ * tau_) < 1e-12
     has("ds_arithmetic", "a matter of arithmetic")
 
 
@@ -894,12 +911,16 @@ def threshold(F, Y, Q):
     has("hap_weighting", "equally weighted by country")
     said("英国在 90\\% 以上一组有 19 年，平均增长 2.4\\%", 90, F["hap_uk19"][1], F["hap_uk19"][0])
     assert r["uk"][1] == F["hap_uk19"][1] and abs(r["uk"][0] - F["hap_uk19"][0]) < 0.05
-    has("hap_19", "nearly two decades"), has("hap_seven", "only seven countries")
+    has("hap_19", "nearly two decades"), has("hap_seven", "only seven countries"), has("hap_five", "A coding error", "five countries")
     assert len(r["seven"]) == F["hap_seven"][0]
+    # the five countries the spreadsheet left out leave seven of the ten; the early years alone leave eight
+    gone = set(r["hi_countries"].index) & set(SPREADSHEET)
+    assert sorted(set(r["hi_countries"].index) - gone) == r["seven"] and len(SPREADSHEET) == 5
+    say("工作表漏掉五国以后，这一组只剩七个国家", "一个国家的一年叫一个国家年")
     said("改正以后，90\\% 以上一组有 110 个国家年，平均增长 2.2\\%", 90, F["hap_110"][1], F["hap_gap"][2])
     said("它比 60\\%—90\\% 一组只低 1.0 个百分点", 60, 90, F["hap_gap"][0])
     assert abs(F["hap_gap"][1] - F["hap_gap"][2] - F["hap_gap"][0]) < 0.05          # 3.2 - 2.2 = 1.0
-    said("真正的非线性在 30\\% 以下与 30\\%—60\\% 两组之间", 30, 30, 60)
+    said("明显的非线性在 30\\% 以下与 30\\%—60\\% 两组之间", 30, 30, 60)
     has("hap_nonlinear", "0-30 percent and 30-60 percent")
     # the replication
     said("1,175 个有债务率与增长的国家年里", r["n"])
@@ -939,7 +960,7 @@ def identify(F, Y, Q):
     has("rom_3", "over the next three years by nearly three percent"), has("rom_deficit", "much smaller effects")
     said("Ramey 2011 年综述以后认为，临时的、以赤字融资的政府支出，乘数的合理范围大概是 0.8 到 1.5", F["ds_survey"][0],
          *F["ds_ramey"])
-    said("有理由的人会说乘数是 0.5 或 2.0", *F["ds_reasonable"])
+    said("明理的人也可能认为乘数是 0.5 或 2.0", *F["ds_reasonable"])
     said("Ramey 用 1939—2008 年的季度数据", *F["ra_sample"])
     has("ra_sample", "1939Q1 to 2008Q4"), has("ra_svar", "Blanchard and Perotti")
     said("两种设定下，政府支出与实际 GDP 都在冲击后约 6 个季度达到顶点，16 个季度时回到常态", *F["ra_peak"])
@@ -956,8 +977,9 @@ def identify(F, Y, Q):
     has("ra_1933", "January 1933 to March 1951")
     said("她以 7\\% 的失业率为界，把月份分成两种", F["ra_7"][1])
     assert F["ra_0581"][0] == F["ra_7"][1]                                          # the same 7 per cent
-    said("失业率低于这个界时，乘数约 0.58，标准误约 0.12", *F["ra_0581"][1:])
-    said("萧条时乘数的增量约是$-0.01$，标准误约 0.54", *F["ra_increment"])
+    said("失业率低于这个界时，乘数约 0.6，标准误约 0.1", *F["ra_0581"][1:])
+    assert abs(F["ra_increment"][0]) < 0.05                                         # -0.012: "几乎是零"
+    said("萧条时乘数的增量几乎是零，标准误约 0.5", F["ra_increment"][1])
     has("ra_complex", "patriotism raising labor force participation rates")
     said("Alesina 与 Ardagna 用 1970—2007 年的经合组织国家，把经周期调整的基本余额一年改善 GDP 的 1.5\\% 以上算作一次财政调整",
          *F["aa_sample"], F["aa_definition"][0])
@@ -978,7 +1000,7 @@ def after(F, Y, Q):
     has("o12_outturn", "in 2010-11 at 1.8 per cent", "in 2011-12 at 0.5 percent")
     said("2011—12 财年的增长只有 0.5\\%", 2011, 12, F["o12_outturn"][1])
     said("它在 2012 年估算，两年平均的乘数要到 1.3", Y["o12_13"], F["o12_13"][0])
-    said("那样的话 2010—11 年的增长也该低于预测，而那年的增长 1.8\\% 与预测一致", 2010, 11, F["o12_outturn"][0])
+    said("那样的话 2010—11 年的增长按理也会低于预测，而那年的增长 1.8\\% 与预测一致", 2010, 11, F["o12_outturn"][0])
     said("它在 2012 年对英国的磋商报告里假定，计入自动稳定器与央行的反应以后，整顿期间平均乘数约 0.5", *F["o12_imf05"])
     has("o12_imf05", "Article IV report for the UK"), has("o12_weo", "October 2012 World Economic Outlook")
     assert F["o12_weo"][0] == F["o12_imf05"][0]
@@ -986,7 +1008,8 @@ def after(F, Y, Q):
     said("预算责任办公室 2013 年转述了", Y["o13_bl"])
     b = F["o13_bl"]
     has("o13_bl", "April 2010 IMF World Economic Outlook", "for 2010-11")
-    said("2010 年 4 月对发达国家的预测，把 2010—11 年的乘数平均低估了 1 个百分点", b[0], 4, 2010, 11, b[1])
+    said("国际货币基金组织 2010 年 4 月的《世界经济展望》对发达国家的预测，把 2010—11 年的乘数平均低估了 1 个百分点", b[0], 4,
+         2010, 11, b[1])
     said("实际的乘数大概在 0.9 到 1.7 之间，而预测假定的平均是 0.5", *b[2:])
     said("它 2012 年承认", Y["o12_drag"])
     said("持续的通胀大概削弱了 2011 年的消费", F["o12_inflation"][0])
@@ -1022,7 +1045,9 @@ def case(F, Y, Q):
     p, m = programme(), measures()
     has("ec_18", "from 2010 to 2014")
     said("{希腊 · 2010—2014 · 方案与结果}", 2010, 2014)
-    said("2010 年 5 月的方案，要在 2010—2014 年采取相当于 GDP 的 18\\% 的财政措施", 2010, 5, 2010, 2014, F["ec_18"][0])
+    said("2010 年 5 月的方案，要在 2010—2014 年采取相当于 GDP 的 18\\% 的财政措施，其中包括 5 月以前已经宣布的", 2010, 5, 2010,
+         2014, F["ec_18"][0], 5)
+    has("ec_18", "including measures announced before May 2010")
     said("赤字只要减少 11 个百分点", F["ec_18"][1])
     said("方案预测，失业率 2012 年最高，是 15.3\\%", 2012, p["unemployment"][2012])
     said("按 AMECO，希腊的实际 GDP 2009—2013 年减少了约 24\\%；方案预测的是减少约 3.5\\%（本书的计算）", 2009, 2013,
@@ -1030,7 +1055,11 @@ def case(F, Y, Q):
     said("失业率 2013 年是 27.8\\%", 2013, m["unemployment"][2013])
     said("2011 年的债务率，方案预测 145\\%，AMECO 是 175\\%；2013 年是 180\\%（本书的计算）", 2011, p["debt"][2011],
          m["debt"][2011], 2013, m["debt"][2013])
+    said("这 30 个百分点的差距，约 13 个在 2009 年的起点就有了，方案按当时的统计是 115\\%，AMECO 是 128\\%（本书的计算）",
+         m["debt"][2011] - p["debt"][2011], m["debt"][2009] - p["debt"][2009], 2009, p["debt"][2009], m["debt"][2009])
     said("希腊的临界乘数约 0.5", table3()["EL"][2])
+    assert abs(-m["gdp_1309"] / 100 - 0.25) < 0.02                                   # "约四分之一"
+    say("可产出跌了约四分之一，其中多少来自紧缩，多少来自银行、信心与欧元区的危机，单凭乘数的算术分不清")
 
 
 def debate(F, Y, Q):
@@ -1105,8 +1134,10 @@ def legacy(F, Y, Q):
     said("资本支出当年是 1.00，下一年 0.83，再过四年降到零；税收当年只有 0.33", tbl[0][3], tbl[1][3], tbl[0][0])
     lo = F["o26_loosening"]
     has("o26_loosening", "Autumn Budget 2024", "peaked in 2025-26", "£35 billion")
-    said("2024 年秋季预算宣布了大规模的财政放松，2025—26 财年计划多借 350 亿英镑，即 GDP 的 1.2\\%", lo[0], 2025, 26,
-         10 * lo[1], lo[2])
+    said("政府在 2024 年秋季预算里宣布了大规模的财政放松，放松最多的 2025—26 财年计划多借 350 亿英镑，即 GDP 的 1.2\\%", lo[0],
+         2025, 26, 10 * lo[1], lo[2])
+    assert "Forecast evaluation report, June 2026" in version("obr26_68")
+    said("英国的预算责任办公室 2026 年 6 月公布的乘数", Y["o26_table"], 6)
     said("按 2025 年的实际数据", F["o26_unlikely"][0])
     has("o26_unlikely", "we will continue to review this issue"), has("o26_start", "a starting point rather than set values")
     said("\\chref{ch:abenomics}讲过，2014 年 4 月，消费税从 5\\% 提到 8\\%",
@@ -1117,7 +1148,7 @@ def legacy(F, Y, Q):
 
 def takeaways(F, Y, Q):
     said("零下限时，预期通胀压低实际利率，乘数可以远大于 1", F["cer_abstract"][0])
-    said("乘数从 1.05 变成 3.7", F["cer_105"][0], F["cer_37"][0])
+    said("乘数在泰勒规则下是 1.05，零下限时是 3.7", F["cer_105"][0], F["cer_37"][0])
     said("看乘数是否超过临界乘数$1/(b+\\varepsilon)$；希腊 2011 年的临界乘数只有约 0.5", 1, 2011, table3()["EL"][2])
     said("\\item 90\\% 的门槛受编码错误、剔除与等权的影响；改正以后，90\\% 以上一组的平均增长是 2.2\\%", 90, 90,
          F["hap_main"][1])
@@ -1135,8 +1166,10 @@ def selfcheck(F, Y, Q):
 def ending(F, Y, Q):
     d = measures()["debt"]
     assert d[2014] > d[2013]
-    said("2010 年的希腊，削减赤字的措施相当于 GDP 的 18\\%，债务率却没有按方案在 2013 年见顶，2014 年还在上升（本书的计算）",
-         2010, F["ec_18"][0], 2013, 2014)
+    has("ec_18", "from 2010 to 2014")
+    assert 2014 - 2010 + 1 == 5                                                     # "在五年里"
+    said("2010 年 5 月，希腊答应在五年里采取相当于 GDP 的 18\\% 的措施", 2010, 5, F["ec_18"][0])
+    said("债务率却没有按方案在 2013 年见顶，2014 年还在上升（本书的计算）", 2013, 2014)
 
 
 def headings(F, Y, Q):
@@ -1229,8 +1262,11 @@ EVENTS = [("\\chref{ch:zlb}讲过，2008 年 12 月 16 日，联邦公开市场�
           ("Hausman 与 Wieland 承认，日本税收乘数的估计相差很大", "ch67_abenomics", "他们承认，日本税收乘数的估计相差很大"),
           ("不过他们说，2014 年消费税的负面作用很大，支持税收乘数很大的估计", "ch67_abenomics",
            "不过他们说，2014 年消费税的负面作用很大，支持税收乘数很大的估计"),
-          ("一国的紧缩怎样通过银行与主权债务传到别国，是\\chref{ch:eurocrisis}的题目", "ch69_eurocrisis",
+          ("危机怎样在欧元区国家之间传开，主权债务与银行怎样互相拖累，是\\chref{ch:eurocrisis}的题目", "ch69_eurocrisis",
            "解释主权与银行之间的“厄运循环”"),
+          ("危机怎样在欧元区国家之间传开", "ch69_eurocrisis", "追踪希腊、爱尔兰、葡萄牙、西班牙与意大利的危机机制"),
+          ("\\chref{ch:rbc}讲过，结构向量自回归把几个序列放进一组联立的自回归，再用一条假定把冲击分开", "ch53_rbc",
+           "放进一组联立的自回归，再用一条假定把冲击分开"),
           ("这些是\\chref{ch:eurocrisis}的题目", "ch69_eurocrisis", "追踪希腊、爱尔兰、葡萄牙、西班牙与意大利的危机机制"),
           ("疫情中美国的直接转移支付，是\\chref{ch:pandemic}的题目", "ch73_pandemic", "美国的直接转移支付"),
           (NEXT, "ch69_eurocrisis", "\\guidequestion{" + NEXT + "}")]
@@ -1238,7 +1274,7 @@ EVENTS = [("\\chref{ch:zlb}讲过，2008 年 12 月 16 日，联邦公开市场�
 LATER = {"ch:zlb": "ch66_zlb", "ch:budget": "ch50_budget", "ch:generaltheory": "ch32_generaltheory",
          "ch:consumption": "ch39_consumption", "ch:consensus": "ch55_consensus", "ch:labor": "ch57_labor",
          "ch:ratex": "ch48_ratex", "ch:abenomics": "ch67_abenomics", "ch:eurocrisis": "ch69_eurocrisis",
-         "ch:pandemic": "ch73_pandemic"}
+         "ch:pandemic": "ch73_pandemic", "ch:rbc": "ch53_rbc"}
 # the chapters that point here
 POINTERS = ("ch32_generaltheory", "ch39_consumption", "ch66_zlb", "ch69_eurocrisis", "ch73_pandemic", "ch80_evidence",
             "parts")
@@ -1349,7 +1385,7 @@ def witnesses(F, Q):
     m = meta()
     lic = m["license"]
     for words in ("No figure, chart or table of any source is reproduced", "17 U.S.C. § 105",
-                  "Open Government Licence v3.0", "'Reproduction is authorised provided the source is acknowledged'",
+                  "the reports of 2017 and 2026 name v3.0; those of 2012 and 2013 name no version", "'Reproduction is authorised provided the source is acknowledged'",
                   "No row quotes an e-mail address, a telephone number", "(row loc_reinhart) is bibliographic metadata"):
         assert words in lic, words
     assert "@" not in str(m)
@@ -1390,7 +1426,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 68")
 
 
-MARKERS = {"本书的解读": 14, "本书的计算": 17, "本书的推导": 4, "本书的概括": 5, "本书的设定": 0, "本书的核对": 5}
+MARKERS = {"本书的解读": 16, "本书的计算": 18, "本书的推导": 2, "本书的概括": 5, "本书的设定": 0, "本书的核对": 5}
 
 
 def counts() -> None:

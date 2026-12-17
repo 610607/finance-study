@@ -430,7 +430,9 @@ post-war data (RR-processed.dta, read with pandas; their R code is not run) and 
 Answers Chapter 67's question and hands Chapter 69 its own (how a country without its own currency handles a crisis).
 
 Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 69 (the question; Greece, Ireland and Portugal
-without their own rates; Greece's programme and its outcome), 73 (the pandemic's direct transfers).
+without their own rates; how the crisis spread and the sovereign–bank loop; Greece's programme and its outcome), 73
+(the pandemic's direct transfers). Independently reviewed (offline), then the editor's round; the 2012 exchange of
+Greek bonds, which explains the dip of the debt ratio in 2012, is left to Chapter 69.
 
 Notes for the later chapters:
 - Christiano, Eichenbaum and Rebelo's PDF puts Greek letters, the minus sign and the ff/ffi ligatures in the
