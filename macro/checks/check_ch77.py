@@ -190,7 +190,7 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 110
+N_QUOTED = 111
 # printed page = PDF page + offset
 FSR = ("fsr2111_77", "fsr2205_77", "fsr2211_77", "fsr2305_77", "fsr2310_77", "fsr2404_77", "fsr2411_77", "fsr2504_77",
        "fsr2511_77", "fsr2605_77", "fsr2611_77")
@@ -472,6 +472,7 @@ def example_limit(F) -> None:
          x["deposits"], x["deposits"] / 1e4)
     assert x["share"] < c[0] / 2
     said("（3）$8.2<20.9/2$，不到塞浦路斯那次的一半（本书的计算）", 3, x["share"], c[0], 2)
+    said("20.9\\% 的分母是全部零售存款，比零售活期存款大，换成同一个分母，8.2\\% 只会更低（本书的推导）", c[0], x["share"])
     print(f"ok the holding limit: outflows x{x['ratio_out']:.2f} for limits x{x['ratio_lim']:.0f}, deposits "
           f"{x['deposits'] / 1e4:.2f} trillion euros")
 
@@ -583,7 +584,7 @@ def world(F, Y, Q):
          F["g_approved"][1], month("g_approved", "July"))
     said("数据：美联储《金融稳定报告》2021 年 11 月至 2026 年 11 月共 11 期", 2021, 11, 2026, 11, len(FSR))
     assert "November 2021" in version(FSR[0]) and "November 2026" in version(FSR[-1])
-    said("按美联储的说法，约 99\\% 的稳定币市值以美元计值", F["st_2611_99"][0])
+    said("按美联储 2026 年 11 月的说法，约 99\\% 的稳定币市值以美元计值", Y["st_2611_99"], 11, F["st_2611_99"][0])
     said("\\chref{ch:hierarchy}讲过，约 99\\% 的稳定币市值与美元挂钩", *told("ch76_hierarchy", "约 99\\% 的稳定币市值与美元挂钩"))
     said("按国际清算银行 2025 年的说法，在用不到美元的新兴市场经济体", Y["b25_ramps"])
     has("b25_ramps", "lacking access to the dollar")
@@ -676,8 +677,9 @@ def salvador(F, Y, Q):
     has("sv_dollar", "moneda de curso legal")
     d = F["sv_201"]
     said("按 2000 年 11 月 30 日的第 201 号立法令，萨尔瓦多以美元为法定货币", d[2], month("sv_201", "noviembre"), d[1], d[0])
-    said("2021 年 6 月 8 日，立法会议通过第 57 号令，即《比特币法》", Y["sv_dado"], month("sv_dado", "junio"),
+    said("2021 年 6 月 8 日，立法会议应总统的提议，通过第 57 号令，即《比特币法》", Y["sv_dado"], month("sv_dado", "junio"),
          word("sv_dado", "ocho"), F["sv_57"][0])
+    has("sv_init", "a iniciativa del presidente de la República")
     has("sv_signed", "NAYIB ARMANDO BUKELE ORTEZ"), has("sv_pres", "PRESIDENTE DE LA REPÚBLICA")
     has("loc_bukele", "Bukele Ortez, Nayib Armando"), has("loc_bukele_pres", "president of El Salvador")
     said("总统布克莱（Nayib Bukele，1981 年生）签署并公布了这部法律", F["loc_bukele"][0])
@@ -709,7 +711,9 @@ def salvador(F, Y, Q):
     said("2023 年全年侨汇约 81.8 亿美元，经加密钱包的约 8,290 万美元，约占 1.0\\%（本书的计算）", 2023, u / 100, 100 * v,
          100 * v / u)
     r = F["sv_reform"]
-    said("2025 年 1 月 29 日，立法会议通过第 199 号立法令，修改《比特币法》", r[2], month("sv_reform", "enero"), r[1], r[0])
+    said("2025 年 1 月 29 日，立法会议又应总统的提议，通过第 199 号立法令，修改《比特币法》", r[2], month("sv_reform", "enero"),
+         r[1], r[0])
+    has("d199_init", "a iniciativa del presidente de la República")
     has("d199_obj", "impulsar el crecimiento económico"), has("d199_need", "eficacia y permanencia")
     said("它在前言里说，2021 年的法律是要推动经济增长、增加国民财富", Y["sv_57"])
     has("sv_curso", "curso legal"), has("sv_art1", "aceptación voluntaria"), has("sv_art7", "Únicamente las personas")
@@ -720,8 +724,8 @@ def salvador(F, Y, Q):
 
 def stable(F, Y, Q):
     a = F["g_approved"]
-    said("2025 年 7 月 18 日，美国签署了《指导与建立美国稳定币国家创新法》，简称 GENIUS 法", a[1], month("g_approved", "July"),
-         a[0])
+    said("2025 年 7 月 18 日，美国的《指导与建立美国稳定币国家创新法》签署成为法律，简称 GENIUS 法", a[1],
+         month("g_approved", "July"), a[0])
     has("st_2511genius", "Guiding and Establishing National Innovation for U.S. Stablecoins Act (GENIUS Act)")
     has("g_pay", "means of payment or settlement"), has("g_redeem", "fixed amount of monetary value")
     has("g_stable", "stable value")
@@ -745,12 +749,12 @@ def stable(F, Y, Q):
     assert "May 2022" in version("fsr2205_77")
     said("美联储 2022 年 5 月的看法是", Y["st_2205mmf"], 5)
     has("st_2205mmf", "convertible, at par, to dollars", "prime and tax-exempt MMFs")
-    say("\\chref{ch:gfc}讲过，危机里货币市场基金 Reserve Primary Fund 遭到挤兑，每份的净值跌到 1 美元以下。")
-    said("\\chref{ch:gfc}讲过，危机里货币市场基金 Reserve Primary Fund 遭到挤兑，每份的净值跌到 1 美元以下",
-         *told("ch64_gfc", "每份的净值跌到 1 美元以下"))
-    said("两年里，共有 62 只货币市场基金靠发起人出钱，才没有跌破面值",
+    lehman = told("ch64_gfc", "2008 年 9 月 15 日")
+    said("\\chref{ch:gfc}讲过，2008 年 9 月雷曼兄弟申请破产保护的第二天，货币市场基金 Reserve Primary Fund 遭到挤兑，"
+         "每份的净值跌到 1 美元以下", lehman[0], lehman[1], *told("ch64_gfc", "每份的净值跌到 1 美元以下"))
+    said("此后两年里，共有 62 只货币市场基金靠发起人出钱，才没有跌破面值",
          *told("ch64_gfc", "两年里，共有 62 只货币市场基金靠发起人出钱，才没有跌破面值"))
-    said("贯是铜钱的单位，一贯为 1,000 文", *told("ch12_songming", "一贯为 1000 文"))
+    said("铁钱以文、贯为单位，一贯等于 1,000 文", *told("ch12_songming", "一贯为 1000 文"))
     said("国际清算银行 2022 年说，加密世界缺一个稳定的名义锚", Y["b22_flaws"])
     has("b22_flaws", "stable nominal anchor"), has("b22_piggy", "piggyback"), has("b22_peg", "currency peg")
     has("b22_without", "credibility of the central bank operating the peg"), has("b22_primary", "primary role")
@@ -759,7 +763,8 @@ def stable(F, Y, Q):
     has("g_reserves", "at least 1 to 1 basis")
     assert F["g_reserves"] == [1, 1]
     has("g_coins", "Federal Reserve Bank"), has("g_demand", "demand deposits"), has("g_repo", "repurchase agreements")
-    said("还有剩余期限 93 天以内的国库券等", F["g_93"][0])
+    said("还有剩余期限 93 天以内的美国国债、回购协议下收到的钱等", F["g_93"][0])
+    assert "Treasury bills, notes, or bonds" in note("g_93")
     has("g_93", "93 days or less"), has("g_monthly", "monthly composition")
     has("g_interest", "any form of interest or yield"), has("g_nofaith", "full faith and credit")
     has("g_priority", "shall have priority")
@@ -786,8 +791,8 @@ def stable(F, Y, Q):
     # the compare box
     said("{支付稳定币（GENIUS 法）}{货币市场基金（2008 年）}", told("ch64_gfc", "2008 年 9 月 15 日")[0])
     said("{发起人隐含地承诺每份净值保持 1 美元", *told("ch64_gfc", "发起人却隐含地承诺每份净值保持 1 美元"))
-    said("硬币与纸币、联储账户余额、活期存款、93 天以内的国库券等", F["g_93"][0])
-    said("\\cmprow{挤兑}{2023 年 3 月，USDC 最低到 87 美分", F["usdc_mar10"][1], 3, F["usdc_87"][1])
+    said("硬币与纸币、联储账户余额、活期存款、93 天以内的国债等", F["g_93"][0])
+    said("\\cmprow{挤兑}{GENIUS 法以前，2023 年 3 月 USDC 最低到 87 美分", F["usdc_mar10"][1], 3, F["usdc_87"][1])
     said("{Reserve Primary Fund 每份的净值跌到 1 美元以下", *told("ch64_gfc", "每份的净值跌到 1 美元以下"))
 
 
@@ -797,7 +802,7 @@ def cbdc(F, Y, Q):
     said("银行卡第一次比现金用得多，占 45\\%，现金占 44\\%", c[0], c[1])
     said("中国人民银行 2014 年成立了法定数字货币研究小组，2016 年成立了数字货币研究所", F["wp_2014"][0], F["wp_2016"][0])
     has("wp_2014", "法定数字货币研究小组"), has("wp_2016", "数字货币研究所")
-    said("2017 年末，经国务院批准，它开始组织商业机构共同研发", F["wp_2017"][0])
+    said("2017 年末，经国务院批准，人民银行开始组织商业机构共同研发", F["wp_2017"][0])
     w = F["wp_date"]
     said("按人民银行 2021 年 7 月的白皮书", w[0], w[1])
     has("wp_def", "价值尺度、交易媒介、价值贮藏"), has("wp_liab", "央行对公众的负债"), has("wp_m0", "现金类支付凭证（M0）")
@@ -813,10 +818,12 @@ def cbdc(F, Y, Q):
     has("pf_2026", "由央行直接负债调整为商业银行直接负债"), has("pf_reserve", "纳入存款准备金制度框架管理", "实名钱包余额计息")
     has("pf_avoid", "货币派生能力"), has("pf_tech", "仅是技术形态不同"), has("pf_same", "准备金和存款保险机制")
     has("pf_central", "跨机构资金结算"), has("pf_store", "一定的价值储藏功能")
+    said("这与 2021 年白皮书的说法不同，那里已把价值贮藏列为它的基本功能之一（本书的核对）", w[0])
+    has("wp_def", "价值贮藏等基本功能")
     t = F["pf_195"]
     said("到 2025 年末，试点地区的数字人民币累计交易 19.5 万亿元，35.7 亿笔", t[0], t[1], t[2])
     k = F["pf_wallets"]
-    said("个人钱包开了 2.3 亿个，单位钱包约 1,908 万个", k[0], k[1])
+    said("个人钱包开了 2.3 亿个，企业等单位的钱包约 1,908 万个", k[0], k[1])
     n = F["pf_20"]
     said("2026 年 3 月与 8 月，人民银行分两批新增了银行类运营机构", n[0], n[1], n[2])
     said("新增的共 20 家，运营机构增到 30 家", n[3], F["pf_30"][0])
@@ -843,12 +850,16 @@ def cbdc(F, Y, Q):
     c = F["ann_cyprus"]
     said("2013 年塞浦路斯的银行危机里，零售存款流出了 20.9\\%", c[1], c[0])
     said("2015 年希腊的债务危机里，流出了 25.9\\%", c[3], c[2])
+    said("比利时政府推出一种吸引家庭的储蓄工具时，流出了 6.4\\%", c[4])
+    has("ann_cyprus", "6.4% of retail deposits in Belgium", "attractive saving instrument for households")
+    said("这三个比例的分母是全部零售存款，8.2\\% 的分母只是其中的活期存款（本书的核对）", a[7])
+    has("ann_cyprus", "of retail deposits"), has("ann_fts", "total retail sight deposits")
     has("ann_cyprus", "banking crisis in Cyprus", "Greek debt crisis")
     pr = F["dep_period"]
     said("按欧洲央行 2026 年 12 月 2 日的进展报告", pr[3], 12, 2)
     assert "2 December 2026" in version("depro_77")
     has("dep_trilogue", "respective positions")
-    said("7 月开始了三方谈判", month("dep_trilogue", "July"))
+    said("2026 年 7 月开始了三方谈判", pr[3], month("dep_trilogue", "July"))
     said("试点定在 2027 年下半年，为期 12 个月", F["dep_h2"][0], F["dep_12m"][0])
     s = F["dep_36"]
     said("欧元体系收到 50 多份申请，选了 36 家支付服务提供者", s[0], s[1])
@@ -859,7 +870,7 @@ def cbdc(F, Y, Q):
     said("每人设持有上限，测算到 3,000 欧元", F["faq_3000"][0])
     said("\\cmprow{进度}{到 2025 年末累计交易 19.5 万亿元", t[0], t[1])
     said("{2027 年下半年试点，为期 12 个月", F["dep_h2"][0], F["dep_12m"][0])
-    said("\\cmpsum{数字人民币 2.0 把公众持有的部分并回银行存款", v[1])
+    said("\\cmpsum{数字人民币 2.0 把银行客户持有的部分并回银行存款", v[1])
     # Nigeria
     assert "December 2022" in version("cbnenaira_77")
     said("尼日利亚中央银行的《经济与金融评论》2022 年 12 月那一期，登了 Adedipe 的一篇文章", 2022, 12)
@@ -893,8 +904,10 @@ def debate(F, Y, Q):
     said("萨尔瓦多 2021 年用法律给了它法定货币的地位", Y["r27_orig"])
     has("r27_orig", "públicas o priv")
     has("b25_almost20", "almost 20 years later")
-    said("按国际清算银行 2025 年的说法，第一枚比特币挖出以后近 20 年", Y["b25_almost20"], F["b25_almost20"][0])
-    assert Y["b25_almost20"] - F["b25_firstbtc"][0] < F["b25_almost20"][0]          # 2025 - 2009 = 16: "almost"
+    said("按国际清算银行 2025 年的说法，比特币问世以后近 20 年", Y["b25_almost20"], F["b25_almost20"][0])
+    has("b25_almost20", "However, almost 20 years later")
+    assert "peer-to-peer payment system" in note("b25_almost20")
+    assert Y["b25_almost20"] - F["b25_nak2008"][0] < F["b25_almost20"][0]          # 2025 - 2008 = 17: "almost"
     has("b25_notcurrency", "not a currency in any meaningful sense"), has("b25_notused", "nor do they serve as a unit of account")
     has("b25_spec", "speculative assets"), has("lane_bitcoin", "high price volatility")
     said("萨尔瓦多的立法会议 2025 年也已经把接受比特币改为自愿", F["sv_reform"][2])
@@ -910,7 +923,8 @@ def debate(F, Y, Q):
     has("sb197_rev", "revolution"), has("sb197_buttress", "global reserve currency", "billions")
     has("sb197_trillion", "multitrillion-dollar industry")
     d = F["sb314_date"]
-    said("2025 年 11 月 12 日，他在国债市场会议上讲话", d[1], month("sb314_date", "November"), d[0])
+    said("2025 年 11 月 12 日，他在国债市场会议上讲国债的发行", d[1], month("sb314_date", "November"), d[0])
+    said("贝森特 11 月说，财政部在密切关注", month("sb314_date", "November"))
     said("他说，稳定币市场约 3,000 亿美元，靠 GENIUS 法带来的创新，到这个十年结束时可能增长到十倍", 10 * F["sb314_300"][0])
     has("sb314_300", "could grow tenfold by the end of the decade")
     has("lane_dollarisation", "digital dollarisation"), has("lane_limit", "foreign digital currencies")
@@ -938,7 +952,6 @@ def sources_box(F, Y, Q):
     b = F["loc_bukele_pres"]
     said("一条引自维基百科的来源注写着他从 2019 年起是萨尔瓦多第 43 任总统", b[1], b[0])
     assert "Wikipedia" in note("loc_bukele_pres") and b[1] < Y["sv_57"]          # president when he signed the law
-    has("lanecv_tcd", "Trinity College Dublin")
     pr = F["dep_period"]
     said("进展报告覆盖 2025 年 11 月 1 日到 2026 年 10 月 31 日，所以是 2026 年 7 月（本书的推导）", pr[1],
          month("dep_period", "November"), pr[0], pr[3], month("dep_period", "October"), pr[2], pr[3],
@@ -959,6 +972,8 @@ def legacy(F, Y, Q):
     said("萨尔瓦多 2025 年修了法", F["sv_reform"][2])
     said("数字人民币的银行类运营机构，2026 年增到 30 家", F["pf_20"][0], F["pf_30"][0])
     said("数字欧元准备 2027 年下半年试点", F["dep_h2"][0])
+    said("数字人民币 2.0 里银行客户持有的部分，从最上面一层移到了银行存款那一层（本书的解读）", F["pf_leap"][1])
+    say("美国的行政令禁止联邦机构推出央行数字货币，法律另有要求的除外\\cite{eo14178}。")
 
 
 def takeaways(F, Y, Q):
@@ -968,7 +983,11 @@ def takeaways(F, Y, Q):
     said("稳定币借中央银行的计价单位（国际清算银行 2022）", Y["b22_piggy"])
     said("USDC 2023 年 3 月最低到 87 美分", F["usdc_mar10"][1], 3, F["usdc_87"][1])
     e = F["st_2611eff"]
-    said("稳定币不受存款保险，2027 年 1 月 18 日生效", e[1], 1, e[0])
+    said("稳定币不受存款保险，将在 2027 年 1 月 18 日生效", e[1], 1, e[0])
+    has("eo_agencies", "Except to the extent required by law")
+    say("美国的行政令禁止联邦机构推出，法律另有要求的除外。")
+    has("sb314_300", "by the end of the decade"), has("b25_subsidiary", "at best")
+    say("贝森特说稳定币市场到这个十年结束时可能增长到十倍，国际清算银行说稳定币至多可能当个配角。至今没有定论。")
     said("数字人民币 2026 年起把银行客户持有的部分改为商业银行的负债并付息", F["pf_2026"][0])
 
 
@@ -981,7 +1000,46 @@ def answers(F, Y, Q):
 
 
 def ending(F, Y, Q):
+    j = F["js_date"]
+    said("2023 年 3 月的那个周末，USDC 回到 1 美元附近", j[1], month("js_date", "March"), F["usdc_stab"][0])
+    has("sv_art6", "moneda de referencia")
+    has("sb197_buttress", "US Treasuries, which back stablecoins")
     say("货币的网络会不会随贸易的网络一起分裂（本书的解读）？")
+
+
+# clauses the review of the chapter added to the text, with the rows that quote them (row, words)
+CLAUSES = (("svb_silvergate", "and to fully repay all deposits"), ("svb_209", "at an after-tax loss"),
+           ("svb_offering", "commencing a public offering to raise capital"),
+           ("svb_confidence", "These announcements led to a loss of confidence in the bank"),
+           ("svb_unable", "The bank was unable to pay those obligations"),
+           ("js_svb", "and consulting with the President"),
+           ("b18_elastic", "requires that supply be predetermined by a protocol"),
+           ("b18_volatile", "any fluctuation in demand translates into changes in valuation"),
+           ("b18_instab", "unlikely to be fully overcome by better protocols or financial engineering"),
+           ("b22_convert", "convertible into one dollar's worth of Luna"),
+           ("b22_crucial", "if Luna's market capitalisation exceeded that of UST"),
+           ("b22_burn", "Users burned their UST on a large scale"), ("b22_collapse", "and so the price of Luna collapsed"),
+           ("b22_reserves", "high-quality assets that could be liquidated to support the peg"),
+           ("b22_usdc", "This argument is supported by the inflows"),
+           ("lane_credit", "would disrupt the role of commercial banks in credit provision"),
+           ("lane_privacy", "privacy benefits associated with cash"),
+           ("wp_run", "在危机时可能会加剧商业银行挤提问题"), ("wp_runno", "而非仅从商业银行存款转移至央行数字货币"),
+           ("pf_micro", "实现商业银行权责利一致"),
+           ("ann_bias", "may overestimate the maximum possible deposit outflows"),
+           ("ann_bias", "assume that term and saving deposits are not withdrawn"),
+           ("ann_absent", "would also materialise even in the absence of a digital euro"),
+           ("ann_banknote", "significant banknote withdrawals"),
+           ("ann_stable", "particularly stablecoins"),
+           ("ann_sight", "provided they have sufficient sight deposits"),
+           ("nak_incentive", "The incentive may help encourage nodes to stay honest"),
+           ("nak_rules", "more profitable to play by the rules"),
+           ("b25_understand", "Factually, such currency competition will heighten the importance"),
+           ("sb314_evolve", "does not mean that Treasury's issuance policy cannot or should not evolve"))
+
+
+def clauses(F, Y, Q):
+    for rid, words in CLAUSES:
+        has(rid, words)
 
 
 def headings(F, Y, Q):
@@ -1059,12 +1117,14 @@ EVENTS = [(GUIDE, "ch76_hierarchy", GUIDE),
           ("如果记忆足够完备，货币是多余的。", "ch14_africa", "如果记忆足够完备，货币是多余的。"),
           ("争论的正是由谁来记账、记下什么、谁能看到这本账", "ch14_africa", "争论的正是由谁来记账、记下什么、谁能看到这本账"),
           ("美元化，即不再发行本币，直接用美元", "ch76_hierarchy", "不再发行本币，直接用美元"),
-          ("危机里货币市场基金 Reserve Primary Fund 遭到挤兑，每份的净值跌到 1 美元以下", "ch64_gfc",
-           "货币市场基金 Reserve Primary Fund 遭到挤兑"),
+          ("2008 年 9 月雷曼兄弟申请破产保护的第二天", "ch64_gfc", "雷曼兄弟按美国破产法第 11 章申请破产保护"),
+          ("的第二天，货币市场基金 Reserve Primary Fund 遭到挤兑", "ch64_gfc", "第二天，货币市场基金 Reserve Primary Fund 遭到挤兑"),
+          ("这类基金用起来像银行账户，份额每天都能按稳定的价格赎回", "ch64_gfc", "这类基金用起来像银行账户，份额每天都能按稳定的价格赎回"),
           ("两年里，共有 62 只货币市场基金靠发起人出钱，才没有跌破面值", "ch64_gfc",
            "两年里，共有 62 只货币市场基金靠发起人出钱，才没有跌破面值"),
           ("成都富商的私交子，它是存款收据", "ch12_songming", "这时的交子还只是一张存款收据"),
           ("一贯交子只能兑到七八百文", "ch12_songming", "一千文的收据只能换回七八百文"),
+          ("价值来自能换回铁钱的承诺", "ch12_songming", "价值完全来自能换回铁钱的承诺"),
           ("Frost、Shin 与 Wierts 把阿姆斯特丹银行称作早期的稳定币，它最后在冲击与缺乏财政支持之下崩溃",
            "ch15_finrevolution", "Frost、Shin 与 Wierts 把阿姆斯特丹银行称作早期的“稳定币”。它以金属为准备，暗中放款，最后在冲击与缺乏财政支持之下崩溃"),
           ("发起人隐含地承诺每份净值保持 1 美元", "ch64_gfc", "发起人却隐含地承诺每份净值保持 1 美元"),
@@ -1254,7 +1314,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 77")
 
 
-MARKERS = {"本书的解读": 37, "本书的计算": 9, "本书的概括": 29, "本书的设定": 1, "本书的核对": 2, "本书的推导": 5, "本书的整理": 1}
+MARKERS = {"本书的解读": 46, "本书的计算": 9, "本书的概括": 31, "本书的设定": 1, "本书的核对": 4, "本书的推导": 6, "本书的整理": 1}
 KEY_TERMS = (("稳定币", "stablecoin"), ("加密资产", "crypto-asset"),
              ("中央银行数字货币", "central bank digital currency，CBDC；本书的概括"), ("区块链", "blockchain；本书的解读"),
              ("挖矿", "mining；本书的解读"), ("算法稳定币", "algorithmic stablecoin"), ("货币的单一性", "singleness of money"),
@@ -1358,7 +1418,7 @@ def main() -> None:
     example_usdc(F)
     example_limit(F)
     for part in (guide, opening, world, functions, bitcoin, salvador, stable, cbdc, debate, sources_box, legacy,
-                 takeaways, answers, ending, headings):
+                 takeaways, answers, ending, headings, clauses):
         part(F, Y, Q)
     arithmetic()
     figures_data()

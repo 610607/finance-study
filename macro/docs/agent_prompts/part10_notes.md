@@ -156,3 +156,14 @@ Notes for the later chapters:
   (`columns` in `verify_web_quotes.py`); pdftotext otherwise reads across the gutter.
 - Spanish legal texts write numbers in words (veintisiete, noventa): the check maps the words it needs and asserts
   them like digits.
+- From the review: keep a source's causal chain (SVB's after-tax loss, the offering, the loss of confidence, the run;
+  the joint statement's legal steps), not only its outcome.
+- An example a source gives belongs to the claim it supports (Dai illustrates the BIS's valuation instability, not
+  its point on supply).
+- Keep the source's degree ("poor substitute" is 远不如, not 不如).
+- Read a statute's full asset list before naming what it allows (Treasury bills, notes or bonds of 93 days or less).
+- Check the denominators of compared ratios (retail deposits against retail sight deposits) and say which is which.
+- A remark is not a concession unless it was made in that debate's context (Bessent).
+- Restate an earlier chapter's fact exactly as that chapter states it (Chapter 12's jiaozi and iron coins), and
+  assert it with `told()`.
+- When the review restores qualifying clauses, add a check that the rows keep them (`clauses()` in check_ch77).
