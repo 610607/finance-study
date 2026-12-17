@@ -1,0 +1,287 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+gp_trend,英国,2022,,2022;2.5,,,ukgp22_75,p. 4 (PDF p. 6),"The Growth Plan 2022 makes growth the government’s central economic mission, setting a target of reaching a 2.5% trend rate.",executive summary
+gp_epg,英国,2022,,2500;2022,,,ukgp22_75,p. 4 (PDF p. 6),"This will mean the average household will pay no more than £2,500 per year for a period of two years from October 2022.",executive summary: the Energy Price Guarantee
+gp_cap,英国,2022,,,,,ukgp22_75,p. 24 (PDF p. 26),support for households through a cap on the unit rate of electricity,"Table 4.1, line 1: the Energy Price Guarantee ('... and gas bringing average household energy bills to £2,500')"
+gp_ct,英国,2022,,19,,,ukgp22_75,p. 4 (PDF p. 6),"cancel the Health and Social Care Levy and next year’s planned rise in Corporation Tax, keeping it at a competitive rate of 19%.",executive summary
+gp_nics,英国,2022,,1.25;2023,,,ukgp22_75,p. 18 (PDF p. 20),reducing NICs rates by 1.25 percentage points from November and cancelling the Health and Social Care Levy coming in from April 2023,"3.20, National Insurance contributions"
+gp_basic,英国,2022,,2023,,,ukgp22_75,p. 4 (PDF p. 6),"The Growth Plan also brings forward the planned cut to the basic rate of income tax to April 2023, and abolishes the additional rate of income tax completely",executive summary
+gp_obr,英国,2022,,,,,ukgp22_75,p. 5 (PDF p. 7),Chancellor has commissioned the Office for Budget Responsibility to produce a forecast before the end of the calendar year.,executive summary
+gp_provisional,英国,2022,,,,,ukgp22_75,p. 24 (PDF p. 26),4.4 Table 4.2 sets out provisional costings for the policies announced in the Growth Plan.,chapter 4
+gp_nextobr,英国,2022,,,,,ukgp22_75,p. 24 (PDF p. 26),More detailed costings and an assessment of their impact on the economy will be included in the next Office for Budget Responsibility (OBR) forecast.,chapter 4
+gp_tab41,英国,2022,,-31000,,,ukgp22_75,p. 24 (PDF p. 26),"Spend -31,000","Table 4.1, £ million, 2022-23: the Energy Price Guarantee"
+gp_tab41b,英国,2022,,-29000,,,ukgp22_75,p. 24 (PDF p. 26),"Spend -29,000","Table 4.1, £ million, 2022-23: the Energy Bill Relief Scheme"
+gp_ebrs,英国,2022,,,,,ukgp22_75,p. 24 (PDF p. 26),Energy Bill Relief Scheme: support for businesses for a six month period,"Table 4.1, line 2"
+gp_tab42,英国,2022,,-3845;-26745;-31345;-39415;-44795,,,ukgp22_75,p. 25 (PDF p. 27),"o/w Total tax policy decisions -3,845 -26,745 -31,345 -39,415 -44,795","Table 4.2, £ million, 2022-23 to 2026-27: of which the tax decisions"
+gp_2024,英国,2022,,19;2024,,,ukgp22_75,p. 26 (PDF p. 28),The rate was previously due to be cut to 19p in April 2024.,"footnote 5 of Table 4.2, on the basic rate"
+boe_date,英国,2022,,28;2022,,,boe220928_75,web page,Published on 28 September 2022,the page head
+boe_long,英国,2022,,,,,boe220928_75,web page,it is particularly affecting long-dated UK government debt,the repricing of the past day
+boe_material,英国,2022,,,,,boe220928_75,web page,"Were dysfunction in this market to continue or worsen, there would be a material risk to UK financial stability.",the release
+boe_buy,英国,2022,,28,,,boe220928_75,web page,the Bank will carry out temporary purchases of long-dated UK government bonds from 28 September,the release
+boe_scale,英国,2022,,,,,boe220928_75,web page,The purchases will be carried out on whatever scale is necessary to effect this outcome.,the release
+boe_indem,英国,2022,,,,,boe220928_75,web page,The operation will be fully indemnified by HM Treasury.,the release
+boe_until,英国,2022,,14,,,boe220928_75,web page,Auctions will take place from today until 14 October.,the release
+boe_80,英国,2022,,80,,,boe220928_75,web page,The MPC’s annual target of an £80bn stock reduction is unaffected and unchanged.,the release
+boe_qt,英国,2022,,31,,,boe220928_75,web page,The first gilt sale operations will take place on 31 October and proceed thereafter.,the release
+boe_license,英国,2026,,,,,boelegal_75,web page,Reproduction of data in the Database is subject to the terms of the UK Open Government Licence,"the terms of the Bank of England Database, read for the daily gilt yields of fiscal75_gilts"
+qb_date,英国,2023,,20;2023,,,boeqb23_75,web page,Published on 20 November 2023,the page head
+qb_by,英国,2023,,,,,boeqb23_75,web page,"By Paul Alexander, Rand Fakhoury, Tom Horn, Waris Panjwani and Matt Roberts-Sklar","the byline under the title: the article is signed by five authors, and the chapter gives its interpretations to them"
+qb_mpc,英国,2023,,22;2.25,,,boeqb23_75,web page,22 September: MPC votes at its September meeting to increase Bank Rate to 2.25% and confirms the start of Asset Purchase Facility (APF) active gilt sales,"the notes to Chart 1, (b)"
+qb_fiscal,英国,2023,,23,,,boeqb23_75,web page,23 September: Fiscal event – The Chancellor announces the Government’s Growth Plan.,"the notes to Chart 1, (c)"
+qb_130,英国,2023,,28;30;130,,,boeqb23_75,web page,"By 28 September, the yield on 30-year gilts had risen by 130 basis points in just three days of trading – a move three times larger than any other historical move over a similar period.",section 1
+qb_ldi,英国,2023,,,,,boeqb23_75,web page,"That exposed vulnerabilities in LDI funds, which are large holders of gilts and that are invested in by many UK pension funds.",section 1
+qb_ldiname,英国,2023,,,,,boeqb23_75,web page,distressed forced selling of gilts by liability-driven investment (LDI) funds led to fire-sale dynamics,the summary
+qb_ldidef,英国,2023,,,,,boeqb23_75,web page,"LDI is an investment approach used by defined benefit (DB) pension funds to help ensure that the value of their assets (ie, their investments) moves more in line with the value of their liabilities (ie, the DB pensions they have promised to pay in the future).",the footnote on LDI
+qb_nav,英国,2023,,,,,boeqb23_75,web page,"As gilt prices fell, the net asset value of these levered LDI funds dropped rapidly and their leverage increased further.",section 1
+qb_loop,英国,2023,,,,,boeqb23_75,web page,"That required selling gilts, and an adverse feedback loop took hold.",section 1
+qb_65,英国,2023,,5;13;65,,,boeqb23_75,web page,"The Bank initially offered to buy up to a maximum of £5 billion per auction over the 13-day period, which would have resulted in a maximum total of £65 billion.",the box on the purchases
+qb_linkers,英国,2023,,11,,,boeqb23_75,web page,"On 11 October, inflation-linked gilts (‘linkers’) were added to these operations.",section 1
+qb_19,英国,2023,,19.3;28;14;2022;12.1;7.2,,,boeqb23_75,web page,"In total, the Bank bought £19.3 billion of gilts between 28 September and 14 October 2022, comprising £12.1 billion of conventional gilts and £7.2 billion of index-linked gilts.",section 1
+qb_sold,英国,2023,,12;29;2022;12;2023,,,boeqb23_75,web page,over 12 trading days between 29 November 2022 and 12 January 2023,section 1
+qb_ycc,英国,2023,,,,,boeqb23_75,web page,this reference yield was not a level the Bank was attempting to defend,on the pricing of the purchases
+qb_minimal,英国,2023,,,,,boeqb23_75,web page,minimal spillovers to the stance of monetary policy,section 1
+hunt_date,英国,2022,,17;2022,,,hunt221017_75,web page,"17 October 2022 (Transcript of the speech, exactly as it was delivered)",the page head
+hunt_funds,英国,2022,,,,,hunt221017_75,web page,We are a country that funds our promises and pays our debts.,Hunt to the Commons
+hunt_obr,英国,2022,,,,,hunt221017_75,web page,We have had short term difficulties caused by the lack of an OBR forecast alongside the mini-budget,Hunt to the Commons
+hunt_pressures,英国,2022,,,,,hunt221017_75,web page,but there are also inflationary and interest pressures around the world,"Hunt to the Commons, after the OBR sentence"
+hunt_markets,英国,2022,,,,,hunt221017_75,web page,"we need to do more, more quickly, to give certainty to the markets about our fiscal plans",Hunt to the Commons
+hunt_reverse,英国,2022,,,,,hunt221017_75,web page,the Prime Minister and I agreed yesterday to reverse almost all the tax measures announced in the Growth Plan three weeks ago that have not been legislated for in Parliament,Hunt to the Commons
+hunt_6bn,英国,2022,,6,,,hunt221017_75,web page,"at a time when markets are asking serious questions about our commitment to sound public finances, we cannot afford a permanent, discretionary increase in borrowing worth £6 billion a year",Hunt on the basic rate
+hunt_basic,英国,2022,,20,,,hunt221017_75,web page,"So I have decided that the basic rate of income tax will remain at 20% - and it will do so indefinitely, until economic circumstances allow for it to be cut.",Hunt to the Commons
+hunt_32,英国,2022,,32,,,hunt221017_75,web page,"Taken together with the decision not to cut Corporation Tax, and restoring the top rate of income tax, the measures I’ve announced today will raise around £32 billion every year.",Hunt to the Commons
+hmt_ct,英国,2022,,14,,,hmt221017_75,web page,the reversal of the corporation tax cut announced on Friday 14 October by the Prime Minister,the news story of 17 October
+hmt_25,英国,2022,,25;2023,,,hmt221017_75,web page,Re-instate plans to raise Corporation Tax to 25% from April 2023,the news story's table of measures
+hmt_addl,英国,2022,,,,,hmt221017_75,web page,the previously announced decisions not to proceed with the Growth Plan proposals to remove the additional rate of income tax and to cancel the planned increase in the corporation tax rate,the news story of 17 October
+truss_date,英国,2022,,20;2022,,,truss221020_75,web page,"20 October 2022 (Transcript of the speech, exactly as it was delivered)",the page head
+truss_mandate,英国,2022,,,,,truss221020_75,web page,"I recognise though, given the situation, I cannot deliver the mandate on which I was elected by the Conservative Party.",Truss in Downing Street
+truss_resign,英国,2022,,,,,truss221020_75,web page,I have therefore spoken to His Majesty The King to notify him that I am resigning as Leader of the Conservative Party.,Truss in Downing Street
+lp_jme,国际,1991,,27;1991;129;147,,,leeper91_75,p. 129 (PDF p. 1),Journal of Monetary Economics 27 (1991) 129-147.,the head of the first page
+lp_def,国际,1991,,,,,leeper91_75,p. 129 (PDF p. 1),Policy is ‘active’ or ‘passive’ depending on its responsiveness to government debt shocks.,the abstract
+lp_active,国际,1991,,,,,leeper91_75,p. 130 (PDF p. 2),An active authority pays no attention to the state of government debt and is free to set its control variable as it sees fit.,section 1
+lp_passive,国际,1991,,,,,leeper91_75,p. 130 (PDF p. 2),A passive authority responds to government debt shocks.,section 1
+lp_swmon,国际,1991,,1981,,,leeper91_75,p. 131 (PDF p. 3),the first set of policies are like Sargent and Wallace’s (1981) regime with ‘dominant’ monetary policy,"section 1: active monetary, passive fiscal"
+lp_noinfl,国际,1991,,,,,leeper91_75,p. 131 (PDF p. 3),"Under these policies, fiscal disturbances do not influence equilibrium prices, interest rates, or real balances.",section 1: the first set
+lp_swfis,国际,1991,,,,,leeper91_75,p. 131 (PDF p. 3),These policies resemble Sargent and Wallace’s dominant fiscal regime,"section 1: active fiscal, passive monetary"
+lp_deficit,国际,1991,,,,,leeper91_75,p. 131 (PDF p. 3),"Thus, deficit shocks increase inflation now or in the future.",section 1: the second set
+lp_contract,国际,1991,,,,,leeper91_75,p. 131 (PDF p. 3),"Because they require higher money growth in the future, monetary contractions raise future inflation",section 1: the second set
+lp_unique,国际,1991,,,,,leeper91_75,p. 132 (PDF p. 4),unique pricing function requires that at least one policy authority sets its control variable actively,section 1; the sentence begins with 'A' at the foot of p. 131
+lp_balanced,国际,1991,,,,,leeper91_75,p. 132 (PDF p. 4),while an intertemporally balanced government budget requires that at least one authority sets its control variable passively,section 1
+lp_bothpass,国际,1991,,,,,leeper91_75,p. 132 (PDF p. 4),"When both policies are passive, policy is incompletely specified and the pricing function is indeterminate.",section 1
+lp_mrule,国际,1991,,,,,leeper91_75,p. 134 (PDF p. 6),The monetary authority sets the nominal interest rate as a function of current inflation:,"section 2, before (2.6), read from the page image as R_t = alpha_0 + alpha pi_t + theta_t"
+lp_gross,国际,1991,,,,,leeper91_75,p. 133 (PDF p. 5),Let the gross rate of inflation,"section 2: pi_t = P_t/P_(t-1), read from the page image"
+lp_frule,国际,1991,,,,,leeper91_75,p. 134 (PDF p. 6),while the fiscal authority adjusts direct lump-sum taxes in response,"section 2, before (2.7), read from the page image as tau_t = gamma_0 + gamma b_{t-1} + psi_t; the text layer puts 'to the level of real government debt outstanding' out of order"
+lp_game,国际,1991,,,,,leeper91_75,p. 137 (PDF p. 9),This corresponds to active fiscal and passive monetary behavior.,"section 3, on Sargent and Wallace's unpleasant monetarist arithmetic"
+lp_regions,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),Label the regions of the policy parameter space as:,section 3; the roots alpha beta and 1/beta - gamma and the four regions are read from the page image
+lp_reg1,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),"In region I, monetary policy is unconstrained and can actively pursue price stability by reacting strongly to inflation.",section 3
+lp_reg1f,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),Fiscal policy obeys the constraints imposed by private and monetary policy behavior and passively adjusts direct taxes to balance the budget.,"section 3, region I"
+lp_reg2,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),"In the second region, the fiscal authority refuses to adjust direct taxes strongly, preventing deficit shocks from being financed entirely with future taxes.",section 3
+lp_reg2m,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),Now the monetary authority obeys the constraints imposed by private and fiscal policy behavior and allows the money stock to respond to deficit shocks.,"section 3, region II"
+lp_saddle,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),A sufficient condition for a unique saddle-path equilibrium is that one root of the system lies inside the unit circle and one root lies outside,section 3
+lp_specifies,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),Active behavior completely specifies policy and uniquely determines the equilibrium pricing function.,section 3
+lp_explosive,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),Passive policy prevents an explosive path of government debt.,section 3
+lp_reg3,国际,1991,,1975,,,leeper91_75,p. 138 (PDF p. 10),This reproduces Sargent and Wallace’s (1975) price-level indeterminacy result,"section 3, region III"
+lp_pinned,国际,1991,,,,,leeper91_75,p. 138 (PDF p. 10),fiscal policy is sufficiently unresponsive to debt shocks that the initial money stock is pinned down by the government’s budget constraint.,"section 3, region II"
+lp_reg4,国际,1991,,,,,leeper91_75,p. 139 (PDF p. 11),"Finally, in region IV each authority actively disregards the budget constraint by trying to determine prices.",section 3
+lp_reg4b,国际,1991,,,,,leeper91_75,p. 139 (PDF p. 11),This produces two unstable roots.,"section 3, region IV"
+sims_title,国际,2016,,,,,sims16_75,p. 313 (PDF p. 1),"Fiscal Policy, Monetary Policy and Central Bank Independence",the title
+sims_indep,国际,2016,,,,,sims16_75,p. 314 (PDF p. 2),"Central bank independence attempts to separate monetary and fiscal policy, but it is not a complete separation, because every monetary policy action has fiscal consequences.",section I
+sims_legis,国际,2016,,,,,sims16_75,p. 317 (PDF p. 5),"when those consequences become large enough, legislatures are likely to question or modify institutional structures meant to support independence.",section III; the sentence begins 'every monetary policy action has fiscal consequences;'
+sims_deficit,国际,2016,,,,,sims16_75,p. 315 (PDF p. 3),"The deficits must be seen as financed by future inflation, not future taxes or spending cuts.",section I.iv
+sims_zlb,国际,2016,,,,,sims16_75,p. 315 (PDF p. 3),"Fiscal expansion can replace ineffective monetary policy at the zero lower bound, but fiscal expansion is not the same thing as deficit finance.",section I.iv
+sims_aimed,国际,2016,,,,,sims16_75,p. 315 (PDF p. 3),"It requires deficits aimed at, and conditioned on, generating inflation.",section I.iv
+sims_20,国际,2016,,20;10000,,,sims16_75,p. 315 (PDF p. 3),"Just as inflation reduces the value of a $20 bill, it reduces the value of a $10,000 mature Treasury bill.",section II
+sims_joint,国际,2016,,,,,sims16_75,p. 316 (PDF p. 4),"It implies that interest rate policy, tax policy and expenditure policy, both now and as they are expected to evolve in the future, jointly determine the price level.",section II
+sims_short,国际,2016,,,,,sims16_75,p. 316 (PDF p. 4),"Short-sighted politicians might find it attractive to vote for debt-financed expenditures and, to avoid this generating high interest rates, to require the central bank to purchase the debt.",section III
+sims_brazil,国际,2016,,2000,,,sims16_75,p. 317 (PDF p. 5),"As Loyo (2000) points out, in that period interest rate increases increased inflation","section III, Brazil in the 1980s"
+sims_80s,国际,2016,,1980,,,sims16_75,p. 317 (PDF p. 5),The 1980s in Brazil provide an example,section III; '1980s' read as 1980
+sims_dysfunctional,国际,2016,,,,,sims16_75,p. 317 (PDF p. 5),"The budget process was dysfunctional, so that increases in interest rates fed through to increased issuance of government debt, accelerating the rate of expansion of the debt.","section III, Brazil"
+sims_demand,国际,2016,,,,,sims16_75,p. 317 (PDF p. 5),"No expectation of future fiscal stringency was generated by the debt expansion, so the debt expansion increased demand, and thereby inflation.","section III, Brazil"
+sims_fn_short,国际,2016,,,,,sims16_75,p. 324 (PDF p. 12),"Raising interest rates temporarily reduces inflation, but leaves it higher in the long run.","footnote 3, on Loyo and Sims (2011)"
+sims_fn_assume,国际,2016,,,,,sims16_75,p. 324 (PDF p. 12),"Also, these results assume that fiscal dysfunction leaves the primary surplus invariant to interest rate changes.",footnote 3
+sims_brazil2,国际,2016,,,,,sims16_75,p. 317 (PDF p. 5),Interest payments were a large part of the government budget.,"section III, Brazil"
+sims_4,国际,2016,,4,,,sims16_75,p. 319 (PDF p. 7),A rise in interest rates to 4 percent in the United States would lead to interest expense at historically high levels as a proportion of the budget.,section III
+sims_limits,国际,2016,,,,,sims16_75,p. 318 (PDF p. 6),make clear the limits to their ability to control inflation without appropriate fiscal support.,section III: what central banks need to do
+sims_large,国际,2016,,,,,sims16_75,p. 318 (PDF p. 6),"But when the required fiscal responses are large, or unexpected, threats to independence may well emerge.","section III, before what central banks need to do"
+bu_fallacious,国际,2001,,,,,buiter01_75,p. 5 (PDF p. 3),This paper argues that the ‘fiscal theory of the price level’ (FTPL) is fallacious.,the abstract
+bu_identically,国际,2001,,,,,buiter01_75,p. 5 (PDF p. 3),"The FTPL denies a fundamental property of any model of a market economy, that the budget constraint of any agent, private or public, must be satisfied identically",the abstract
+bu_nomoney,国际,2001,,,,,buiter01_75,p. 5 (PDF p. 3),"For example, the FTPL implies the anomaly that it can price money in an economy without money.",the abstract
+bu_misguided,国际,2001,,,,,buiter01_75,p. 7 (PDF p. 4),If some misguided government were to take this seriously,the summary
+bu_painful,国际,2001,,,,,buiter01_75,p. 8 (PDF p. 5),"could be painful fiscal tightening, government default or excessive recourse to the inflation tax",the summary
+bu_fatally,国际,2001,,,,,buiter01_75,p. 9 (PDF p. 6),The ‘fiscal theory of the price level’ (FTPL) is fatally flawed.,section 1
+bu_mimic,国际,2001,,,,,buiter01_75,p. 34 (PDF p. 31),"the general price level under the FTPL can, sometimes, mimic the role played by the public debt revaluation factor under a Ricardian FFMP","section 5, the conclusion"
+bu_anomalies,国际,2001,,,,,buiter01_75,p. 34 (PDF p. 31),"Even then, anomalies abound.","section 5, after the mimic sentence"
+bu_maturity,国际,2001,,,,,buiter01_75,p. 36 (PDF p. 33),This effect will be stronger the longer the maturity of the outstanding fixed-rate nominal debt.,section 5: an unexpected rise in future short rates lowers the real value of fixed-rate nominal debt
+bu_tax,国际,2001,,,,,buiter01_75,p. 36 (PDF p. 33),This is the ‘unanticipated inflation tax’.,"section 5, after the maturity sentence"
+bu_emperor,国际,2001,,,,,buiter01_75,p. 36 (PDF p. 33),The FTPL emperor wears no clothes.,"the last paragraph of the paper, section 5"
+bu_return,国际,2001,,,,,buiter01_75,p. 36 (PDF p. 33),It is time to return to serious general equilibrium theory and monetary economics.,the last sentence of the paper before its references
+co_short,国际,2021,,,,,cochrane23_75,p. 251 (PDF p. 91),"short-term debt, then the entire revision in the present value of surpluses must be met by immediate inflation","section 8.4, after (8.4); the sentence begins 'If ω = 0,'"
+co_longer,国际,2021,,,,,cochrane23_75,p. 251 (PDF p. 91),"the more the revision in present value of surpluses can be spread to future inflation, though at the cost of more total inflation",section 8.4: the longer the maturity of the debt
+co_insure,国际,2021,,,,,cochrane23_75,p. 252 (PDF p. 92),All insurance risks moral hazard.,section 8.4; the sentence before is 'Long-term debt offers insurance.'
+co_reckon,国际,2021,,,,,cochrane23_75,p. 252 (PDF p. 92),"letting it fall on long-term bond prices rather than current budgets, refinancing, or interest costs","section 8.4: the more long-term debt, the easier for the government to put off a fiscal reckoning"
+co_equiv,国际,2021,,,,,cochrane23_75,p. 510 (PDF p. 186),is part of new-Keynesian and monetarist theories.,section 22.5; the sentence begins 'The present value equation'
+co_japanq,国际,2021,,200,,,cochrane23_75,p. 509 (PDF p. 185),"What about Japan, with debt more than 200% of GDP and no inflation?","section 22.5, among the 'armchair rejections' of the fiscal theory"
+co_lowreal,国际,2021,,,,,cochrane23_75,p. 510 (PDF p. 186),Japan has low real rates.,"section 22.5, the first answer on Japan"
+co_fails,国际,2021,,,,,cochrane23_75,p. 510 (PDF p. 186),"If somehow the present value equation fails, it rejects those theories equally.",section 22.5
+co_notight,国际,2021,,,,,cochrane23_75,p. 510 (PDF p. 186),"Fiscal theory does not predict a tight relationship, or even a positive correlation, between deficits and inflation.",section 22.5
+co_news,国际,2021,,,,,cochrane23_75,p. 510 (PDF p. 186),happen when important news about future surpluses and deficits emerges,"section 22.5: big inflations and currency crashes, and ends of inflations and stabilizations"
+co_japan,国际,2021,,264;2021;154,,,cochrane23_75,p. 510 (PDF p. 186),"264% as I write in 2021, its net debt-to-GDP ratio is 154%","section 22.5, Japan's gross and net debt"
+co_japan2,国际,2021,,,,,cochrane23_75,p. 510 (PDF p. 186),"Japan’s debt is largely long-term, held by Japanese people and domestic financial institutions.",section 22.5
+co_noproof,国际,2021,,,,,cochrane23_75,p. 510 (PDF p. 186),None of this is proof,section 22.5
+co_chicken,国际,2021,,,,,cochrane23_75,p. 511 (PDF p. 187),"The proverbial game of chicken between treasury and central bank is a conceptually useful fable, but an unrealistic description of policy formation.","section 22.6, the summary"
+co_coord,国际,2021,,,,,cochrane23_75,p. 511 (PDF p. 187),"In the end, the government must provide a coordinated fiscal and monetary policy",section 22.6
+co_watershed,国际,2021,,,,,cochrane23_75,p. 516 (PDF p. 192),is the fiscal theory watershed,"section 23.1, on Leeper (1991); the chapter's first page carries no printed number"
+co_woodford,国际,2021,,,,,cochrane23_75,p. 517 (PDF p. 193),Woodford also first uses the term “fiscal theory of the price level” that I have found.,section 23.1
+co_sims94,国际,2021,,1994,,,cochrane23_75,p. 517 (PDF p. 193),Sims (1994) writes a full nonlinear model,section 23.1
+co_w95,国际,2021,,1995,,,cochrane23_75,p. 517 (PDF p. 193),Woodford (1995) shows that fiscal theory can give a determinate price level with a passive money supply policy,"section 23.1, the sentence before 'Woodford also first uses the term'"
+co_lerner1943,国际,2021,,1943,,,cochrane23_75,p. 520 (PDF p. 196),Lerner (1943) recognizes that taxes can soak up extra currency and hence stop inflation.,section 23.2
+co_mantle,国际,2021,,,,,cochrane23_75,p. 520 (PDF p. 196),have taken on the mantle following Lerner and the chartalist school,section 23.2: the modern monetary theorists such as Kelton (2020)
+co_millennia,国际,2021,,,,,cochrane23_75,p. 520 (PDF p. 196),That money is valued if it is backed by some real claim is an idea stretching back millennia,section 23.2
+co_lerner,国际,2021,,,,,cochrane23_75,p. 520 (PDF p. 196),they mix one good idea—money can be soaked up by taxes to prevent inflation—with a great number of wrong ideas,"section 23.2, on Lerner and on Kelton (2020) and the modern monetary theorists"
+co_buiter,国际,2021,,,,,cochrane23_75,p. 520 (PDF p. 196),calls the fiscal theory “fatally flawed” and a “fallacy” for mistreating a “budget constraint.”,"section 23.3, on Buiter (1999, 2002, 2017)"
+co_valuation,国际,2021,,,,,cochrane23_75,p. 520 (PDF p. 196),"the fiscal theory is based on a valuation equation, an equilibrium condition, not a “budget constraint.”",section 23.3
+co_controversy,国际,2021,,,,,cochrane23_75,p. 521 (PDF p. 197),Controversy on this point is understandable.,section 23.3
+co_subtle,国际,2021,,,,,cochrane23_75,p. 521 (PDF p. 197),The distinction between budget constraint and valuation equation is subtle.,section 23.3
+co_closer,国际,2021,,,,,cochrane23_75,p. 521 (PDF p. 197),The valuation equation is a lot closer to an “intertemporal budget constraint” in a model with real debt and no default.,section 23.3
+co_dawned,国际,2021,,1998,,,cochrane23_75,p. 521 (PDF p. 197),"I used the word “intertemporal budget constraint” as well in Cochrane (1998a), before the distinction dawned on me.",section 23.3; '1998a' read as 1998
+co_settled,国际,2021,,,,,cochrane23_75,p. 521 (PDF p. 197),I have not spent much time in this book on theoretical controversies because I think they are settled,section 23.3
+ck24_date,国际,2024,,29;2024,,,cochrane24_75,p. 1 (PDF p. 1),"January 29, 2024",the title page
+ck24_abs,国际,2024,,,,,cochrane24_75,p. 1 (PDF p. 1),"A large one-time fiscal shock led to a price level increase, achieved by a period of inflation above the nominal interest rate.",the abstract
+ck24_fed,国际,2024,,,,,cochrane24_75,p. 1 (PDF p. 1),The Fed’s interest rate policy smoothed but cannot eliminate that inflation.,the abstract
+ck24_onetime,国际,2024,,,,,cochrane24_75,p. 1 (PDF p. 1),"Whether the fiscal shock was a “one-time” event however, is questionable.",the abstract
+ck25_date,国际,2025,,5;2025,,,cochrane25_75,p. 1 (PDF p. 1),Sept 5 2025,the title page
+ck25_surge,国际,2025,,2021;2023,,,cochrane25_75,p. 1 (PDF p. 1),Inflation surged in 2021-2023 from a classic fiscal shock: money and debt that financed huge spending without a plan for repayment.,the abstract
+ck25_eased,国际,2025,,,,,cochrane25_75,p. 1 (PDF p. 1),"Inflation eased, with no recession, once the fiscal shock was over.",the abstract
+ck25_earlier,国际,2025,,,,,cochrane25_75,p. 1 (PDF p. 1),"Higher interest rates could have brought inflation down earlier, but could not have stopped it.",the abstract
+ck25_forward,国际,2025,,,,,cochrane25_75,p. 1 (PDF p. 1),"Going forward, higher interest rates will raise debt costs, and raise inflation unless fiscal policy can tighten.",the abstract
+ck25_standard,国际,2025,,1982,,,cochrane25_75,p. 2 (PDF p. 2),"Standard doctrine says that interest rates must rise above inflation to push inflation down, with a big recession as in 1982.",section 1
+ck25_ownway,国际,2025,,,,,cochrane25_75,p. 2 (PDF p. 2),"Yet inflation came down on its own despite interest rates below inflation, and with no hint of economic slowdown.",section 1
+ck25_5tr,国际,2025,,5,,,cochrane25_75,p. 3 (PDF p. 3),"In the COVID-19 pandemic, the US spent nearly $5 trillion, mostly in the form of checks to people and businesses.",section 2
+ck25_3tr,国际,2025,,3,,,cochrane25_75,p. 3 (PDF p. 3),The Fed monetized about $3 trillion of that.,section 2
+ck25_notall,国际,2025,,,,,cochrane25_75,p. 3 (PDF p. 3),Not all of that spending was inappropriate.,section 2
+ck25_ftpl,国际,2025,,,,,cochrane25_75,p. 3 (PDF p. 3),It states that the price level adjusts so that the real value of nominal debt equals the present value of primary surpluses,"section 2, the fiscal theory"
+ck25_stock,国际,2025,,,,,cochrane25_75,p. 3 (PDF p. 3),"If stockholders see that dividends are unlikely to support the value of their stock, they try to sell, and drive down the stock price.",section 2
+ck25_bond,国际,2025,,,,,cochrane25_75,p. 3 (PDF p. 3),"If bondholders think that the US will not run surpluses sufficient to repay its debts, the bondholders try to sell too.",section 2
+ck25_inflated,国际,2025,,,,,cochrane25_75,p. 3 (PDF p. 3),Eventually the real value of debt is inflated back to what people think the government will repay.,section 2
+ck25_money,国际,2025,,,,,cochrane25_75,p. 4 (PDF p. 4),"Equivalently, inflation comes from too much money chasing too few goods.",section 2
+ck25_soak,国际,2025,,,,,cochrane25_75,p. 4 (PDF p. 4),The government can fight inflation by soaking up money with taxes greater than spending.,section 2
+ck25_bonds,国际,2025,,,,,cochrane25_75,p. 4 (PDF p. 4),"The government can also fight inflation by soaking up money with bond sales, the classic open market operation.",section 2
+ck25_willing,国际,2025,,,,,cochrane25_75,p. 4 (PDF p. 4),But people are only willing to hold more debt if they think future taxes will exceed spending to repay that debt.,section 2
+ck25_notalways,国际,2025,,,,,cochrane25_75,p. 4 (PDF p. 4),The fiscal theory does not say that debt and deficits always cause inflation.,section 2
+ck25_only,国际,2025,,,,,cochrane25_75,p. 4 (PDF p. 4),It says only that debt and deficits cause inflation when they are greater than expected future repayment.,section 2
+ck25_decades,国际,2025,,,,,cochrane25_75,p. 4 (PDF p. 4),And that repayment can take decades.,section 2
+ck25_zeit,国际,2025,,,,,cochrane25_75,p. 5 (PDF p. 5),"The zeitgeist was r < g, MMT, secular stagnation, don’t worry about debt repayment.","section 2, on 2020-23"
+ck25_2008,国际,2025,,2008,,,cochrane25_75,p. 5 (PDF p. 5),"In 2008, the government promised stimulus now, debt reduction to follow.",the paper
+ck25_2023,国际,2025,,2020;23,,,cochrane25_75,p. 5 (PDF p. 5),Nothing like this happened in 2020–23.,the sentence before 'The zeitgeist was ...'
+ck25_summer,国际,2025,,2022,,,cochrane25_75,p. 6 (PDF p. 6),"That inflation eased in summer 2022, when it became clear that additional multi-trillion spending bills would not pass, is also significant.",section 2
+ck25_rates,国际,2025,,1;100;1,,,cochrane25_75,p. 6 (PDF p. 6),"Each percentage point of higher real interest rates, undertaken to fight inflation, raises interest costs by 1%, and at 100% debt-to-GDP ratio raises interest costs by 1% of GDP.",section 2
+ck25_offset,国际,2025,,,,,cochrane25_75,p. 6 (PDF p. 6),"If Congress does not provide those extra funds, that’s an inflationary pressure, offsetting any good that higher interest rates do on inflation.",section 2
+boj_date,日本,2025,,19;2025,,,boj251219_75,web page,"December 19, 2025",the page head
+boj_unan,日本,2025,,,,,boj251219_75,web page,"the Policy Board of the Bank of Japan decided, by a unanimous vote, to set the following guideline for money market operations for the intermeeting period",the statement
+boj_075,日本,2025,,0.75,,,boj251219_75,web page,The Bank will encourage the uncollateralized overnight call rate to remain at around 0.75 percent.,the statement
+boj_real,日本,2025,,,,,boj251219_75,web page,Real interest rates are expected to remain significantly negative after the change in the policy interest rate,the statement
+boj_continue,日本,2025,,,,,boj251219_75,web page,will continue to raise the policy interest rate and adjust the degree of monetary accommodation,"the statement, if the October outlook is realized"
+pw_date,美国,2026,,11;2026,,,powell260111_75,web page,"January 11, 2026",the page head
+pw_subp,美国,2026,,,,,powell260111_75,web page,"On Friday, the Department of Justice served the Federal Reserve with grand jury subpoenas, threatening a criminal indictment related to my testimony before the Senate Banking Committee last June.",Powell's statement
+pw_pretext,美国,2026,,,,,powell260111_75,web page,Those are pretexts.,Powell's statement
+pw_testimony,美国,2026,,,,,powell260111_75,web page,This new threat is not about my testimony last June or about the renovation of the Federal Reserve buildings.,"Powell's statement, before 'Those are pretexts.'"
+pw_conseq,美国,2026,,,,,powell260111_75,web page,"The threat of criminal charges is a consequence of the Federal Reserve setting interest rates based on our best assessment of what will serve the public, rather than following the preferences of the President.",Powell's statement
+pw_evidence,美国,2026,,,,,powell260111_75,web page,This is about whether the Fed will be able to continue to set interest rates based on evidence and economic conditions—or whether instead monetary policy will be directed by political pressure or intimidation.,Powell's statement
+pw_four,美国,2026,,4,,,powell260111_75,web page,"I have served at the Federal Reserve under four administrations, Republicans and Democrats alike.",Powell's statement; 'four' read as 4
+f15_date,美国,2026,,15;2026,,,fed260515_75,web page,"May 15, 2026",the page head
+f15_concludes,美国,2026,,,,,fed260515_75,web page,"As Chair Jerome H. Powell's term as chair concludes, and with the swearing in of Kevin M. Warsh as his successor pending",the release
+f15_practice,美国,2026,,,,,fed260515_75,web page,consistent with past practice during similar transitions between chairs,the release
+f15_protem,美国,2026,,,,,fed260515_75,web page,the Federal Reserve Board on Friday named Powell as chair pro tempore,the release
+f22_date,美国,2026,,22;2026,,,fed260522_75,web page,"May 22, 2026",the page head
+f22_oath,美国,2026,,,,,fed260522_75,web page,Kevin Warsh on Friday took the oath of office as chairman and a member of the Board of Governors of the Federal Reserve System.,the release
+f22_fomc,美国,2026,,,,,fed260522_75,web page,"Also on Friday, the Federal Open Market Committee unanimously selected Warsh as its chairman.",the release
+f22_nom,美国,2026,,4;2026,,,fed260522_75,web page,"President Donald J. Trump nominated Mr. Warsh on March 4, 2026.",the release
+f22_conf,美国,2026,,12;13,,,fed260522_75,web page,"He was confirmed by the United States Senate to serve as a member of the Board on May 12, and as chairman of the Board on May 13.",the release
+f22_term,美国,2026,,21;2030;31;2040,,,fed260522_75,web page,"His term as chairman ends on May 21, 2030, and his term as a member of the Board ends on January 31, 2040.",the release
+f9_date,美国,2026,,9;2026,,,fed261209_75,web page,"December 09, 2026",the page head
+f9_vote,美国,2026,,12;0,,,fed261209_75,web page,The Federal Open Market Committee approved the following statement for release by a 12-0 vote:,the release
+f9_raise,美国,2026,,0.25;4;4.25,,,fed261209_75,web page,The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent,the statement
+f9_infl,美国,2026,,,,,fed261209_75,web page,Inflation remains elevated.,the statement
+f9_deliver,美国,2026,,,,,fed261209_75,web page,The Committee will deliver price stability.,the statement
+cook_office,美国,2022,,23;2022;31;2024,,,fedcook_75,web page,"Lisa D. Cook took office as a member of the Board of Governors of the Federal Reserve System on May 23, 2022, to fill an unexpired term ending January 31, 2024.",the biography
+cook_reappt,美国,2023,,8;2023;13;2023;31;2038,,,fedcook_75,web page,"She was reappointed to the Board on September 8, 2023, and sworn in on September 13, 2023, for a term ending January 31, 2038.",the biography
+sc_no,美国,2026,,21;2026;29;2026,,,scotus26_75,p. 528 (PDF p. 2),"No. 25A312. Argued January 21, 2026—Decided June 29, 2026",the syllabus
+sc_111,美国,2026,,111,,,scotus26_75,p. 534 (PDF p. 8),"111-year history, the President attempted to","the opinion of the Court, its opening: 'Last August, for the first time in the Federal Reserve's ... fire one of its Governors' (the text layer drops 'fi')"
+sco_14,美国,2026,,14,,,scotus26_75,p. 539 (PDF p. 13),Federal Reserve's Governors do not serve at the President's pleasure—they instead serve staggered 14,"the opinion of the Court, part I-A ('... 14-year terms'; the line breaks at the hyphen)"
+sco_cause,美国,2026,,,,,scotus26_75,p. 539 (PDF p. 13),"year terms, and may be removed only “for cause.”","the opinion of the Court, part I-A (12 U.S.C. 242)"
+sco_week,美国,2026,,2025,,,scotus26_75,p. 539 (PDF p. 13),Over the course of one week in August 2025,"the opinion of the Court, part I-B"
+sco_pulte,美国,2026,,20,,,scotus26_75,p. 539 (PDF p. 13),"On August 20, the Federal Housing Finance Agency's Director, William Pulte, posted to social media a letter dated a","the opinion of the Court, part I-B ('... week before')"
+sco_fraud,美国,2026,,,,,scotus26_75,p. 539 (PDF p. 13),it accused Cook of mortgage fraud,"the opinion of the Court, part I-B, on the letter"
+sco_30,美国,2026,,30,,,scotus26_75,p. 539 (PDF p. 13),"Less than 30 minutes later, President Trump posted to social media that “Cook must resign, now!!!”","the opinion of the Court, part I-B"
+sco_2days,美国,2026,,2,,,scotus26_75,p. 539 (PDF p. 13),"Two days later, the President told reporters that","the opinion of the Court, part I-B: '... he would “fire her if she doesn't resign.”' (the text layer drops 'fi'); 'Two' read as 2"
+sco_3days,美国,2026,,3,,,scotus26_75,p. 540 (PDF p. 14),"Three days after that, President Trump purported to","the opinion of the Court, part I-B: '... fire Cook for cause'; 'Three' read as 3"
+sco_injunction,美国,2026,,,,,scotus26_75,p. 540 (PDF p. 14),"The District Court agreed, issuing a preliminary injunction to prevent her removal.","the opinion of the Court, part I-B"
+sco_declined,美国,2026,,,,,scotus26_75,p. 541 (PDF p. 15),The Court of Appeals declined to stay the injunction.,"the opinion of the Court, part I-B"
+sco_applied,美国,2026,,,,,scotus26_75,p. 541 (PDF p. 15),The Government applied for a stay in this Court.,"the opinion of the Court, part I-B"
+sco_denied,美国,2026,,,,,scotus26_75,p. 559 (PDF p. 33),The application for a stay is denied.,"the opinion of the Court, its last words"
+sco_roberts,美国,2026,,,,,scotus26_75,p. 534 (PDF p. 8),Chief Justice Roberts delivered the opinion of the,the head of the opinion of the Court ('... Court.')
+sco_thomas,美国,2026,,,,,scotus26_75,p. 565 (PDF p. 39),"Justice Thomas, dissenting.",the first dissent
+sco_alito,美国,2026,,,,,scotus26_75,p. 596 (PDF p. 70),"Justice Alito, with whom Justice Gorsuch joins, dissenting.",the second dissent
+sc_narrow,美国,2026,,,,,scotus26_75,p. 550 (PDF p. 24),we may decide this application on narrow grounds.,"the opinion of the Court, part III"
+sc_failed,美国,2026,,,,,scotus26_75,p. 550 (PDF p. 24),the President failed to afford Cook the procedural protections to which she was entitled by statute.,"the opinion of the Court, part III"
+sc_stay,美国,2026,,,,,scotus26_75,p. 541 (PDF p. 15),Government's application for a stay—an order preventing the District Court's ruling from going into effect pending appeal,"the opinion of the Court, part II"
+sc_transform,美国,2026,,,,,scotus26_75,p. 542 (PDF p. 16),would in effect transform the Federal Reserve's for-cause protection into at-will employment,"the opinion of the Court, part II, on the Government's three arguments ('To accept any one of those arguments ...')"
+sc_tradition,美国,2026,,,,,scotus26_75,p. 542 (PDF p. 16),an interpretive leap out of step with the statute Congress enacted and our Nation's tradition of central banking protected from political interference,"the opinion of the Court, part II"
+sc_roberts,美国,2026,,,,,scotus26_75,p. 532 (PDF p. 6),"Roberts, C. J., delivered the opinion of the Court, in which Sotomayor, Kagan, Kavanaugh, and Jackson, JJ., joined.",the syllabus
+sc_barrett,美国,2026,,,,,scotus26_75,p. 601 (PDF p. 75),"Justice Barrett, dissenting.",the third dissent
+sc_appear,美国,2026,,,,,scotus26_75,p. 547 (PDF p. 21),Not only the fact of independence but also the appearance of independence is key to the Federal,the opinion of the Court ('... Reserve's design.')
+sc_incorrect,美国,2026,,,,,scotus26_75,p. 565 (PDF p. 39),The Court's decision is incorrect.,"Thomas, J., dissenting"
+sc_fraud,美国,2026,,,,,scotus26_75,p. 565 (PDF p. 39),Apparent mortgage fraud was a “cause” to remove Cook.,"Thomas, J., dissenting"
+sc_syllabus,美国,2026,,,,,scotus26_75,unnumbered (PDF p. 79),The syllabus has been prepared by the Reporter of Decisions for the convenience of the reader and constitutes no part of the opinion of the Court.,the Reporter's Note at the end of the preliminary print
+scb_roberts,美国,2026,,27;1955,,,scbio_75,web page,"John G. Roberts, Jr., Chief Justice of the United States, was born in Buffalo, New York, January 27, 1955.",the biography of the Chief Justice
+scb_thomas,美国,2026,,23;1948,,,scbio_75,web page,"Clarence Thomas, Associate Justice, was born in the Pinpoint community near Savannah, Georgia on June 23, 1948.",the biography of Justice Thomas
+sch_head,欧元区,2026,,7;2026,,,schnabel260507_75,web page,"Speech by Isabel Schnabel, Member of the Executive Board of the ECB, at the Fifth Annual Charles Goodhart Lecture London, 7 May 2026",the page head; 'Fifth' is not read
+sch_title,欧元区,2026,,,,,schnabel260507_75,web page,The quiet erosion of central bank independence,the title
+sch_risk,欧元区,2026,,,,,schnabel260507_75,web page,Central bank independence is at risk.,the opening
+sch_powell,欧元区,2026,,,,,schnabel260507_75,web page,"That was the key message conveyed by Jerome Powell at his final press conference, explicitly referring to the “legal attacks” on the Federal Reserve.",the opening
+sch_pc,欧元区,2026,,2026;29,,,schnabel260507_75,web page,"Powell, J. (2026), FOMC press conference, 29 April.",footnote 1
+sch_question,欧元区,2026,,,,,schnabel260507_75,web page,the key question was whether independent central banks had the courage to tighten policy even when higher interest rates could push the economy into renewed recession and worsen fiscal metrics by raising debt servicing costs,on 2021
+sch_verdict,欧元区,2026,,,,,schnabel260507_75,web page,The verdict is clear: central banks acted decisively,on 2021-23
+sch_anchored,欧元区,2026,,,,,schnabel260507_75,web page,"long-term inflation expectations remained broadly anchored, reducing inflation persistence and thereby compressing the sacrifice ratio",on 2021-23
+sch_many,欧元区,2026,,,,,schnabel260507_75,web page,"In many countries, long-term inflation expectations remained broadly anchored","on 2021-23, the sentence's opening"
+sch_soft,欧元区,2026,,,,,schnabel260507_75,web page,"This time, central bank credibility allowed for a soft landing.",against the 1970s
+sch_boe,欧元区,2026,,2022,,,schnabel260507_75,web page,The Bank of England's intervention in September 2022 served the same purpose: to restore market functioning at times of sudden disruption without compromising its monetary policy stance.,beside the ECB's TPI
+sch_testament,欧元区,2026,,,,,schnabel260507_75,web page,"The pandemic episode was, hence, a testament to monetary dominance",the section head that follows
+sch_maturity,欧元区,2026,,,,,schnabel260507_75,web page,the insulation that longer average maturities once provided is being progressively eroded,on governments' issuance
+sch_imf,欧元区,2026,,127;2031;99;2025,,,schnabel260507_75,web page,"The IMF projects government debt in China to rise to 127% of GDP in 2031, up from 99% in 2025.","the IMF's projection, as Schnabel gives it"
+sch_imfus,欧元区,2026,,142;124,,,schnabel260507_75,web page,"For the United States, it projects an increase to 142%, up from 124% over the same period.","the IMF's projection, as Schnabel gives it"
+sch_hedge,欧元区,2026,,2025,,,schnabel260507_75,web page,"By early 2025, hedge funds’ share of secondary market trading had increased to around one-third in the market for US Treasuries",on the buyers of long-dated debt
+sch_pricesens,欧元区,2026,,,,,schnabel260507_75,web page,This shift towards price-sensitive investors has made the demand for long-duration sovereign debt less reliable,the speech
+sch_shorten,欧元区,2026,,,,,schnabel260507_75,web page,Many governments have responded to the changing interest rate environment by significantly shortening the average maturity of the debt they issue,the speech
+sch_faster,欧元区,2026,,,,,schnabel260507_75,web page,the fiscal consequences of monetary tightening are now being felt faster and more acutely,the speech
+sch_fd,欧元区,2026,,,,,schnabel260507_75,web page,"If fiscal policy behaves irresponsibly, monetary policy may eventually be forced to monetise government debt, giving rise to fiscal dominance",the speech
+sch_5pct,欧元区,2026,,5,,,schnabel260507_75,web page,in some economies stabilising debt over the next seven years would require primary balance adjustments of as large as 5% of GDP,after Darvas et al. (2025); 'seven' is not read
+sch_rarely,欧元区,2026,,,,,schnabel260507_75,web page,History suggests that such adjustments have rarely materialised across advanced economies,the speech
+sch_term,欧元区,2026,,,,,schnabel260507_75,web page,"This could impose constraints on monetary policy, as higher policy rates could threaten fiscal sustainability.",on rising term premia
+sch_ftpl1,欧元区,2026,,,,,schnabel260507_75,web page,"In this framework, when fiscal sustainability is credibly assured, monetary policy retains full control over inflation.","a footnote on the fiscal theory of the price level, citing Cochrane (2023)"
+sch_cochrane,欧元区,2026,,2023,,,schnabel260507_75,web page,"See Cochrane, J. (2023), The Fiscal Theory of the Price Level",the footnote on the fiscal theory
+sch_ftpl2,欧元区,2026,,,,,schnabel260507_75,web page,"But when doubts emerge about the path of future surpluses, part of the inflationary adjustment is driven by fiscal expectations rather than monetary conditions alone.",the same footnote
+sch_rules,欧元区,2026,,,,,schnabel260507_75,web page,"Fiscal rules must be enforced, not suspended in the face of every shock.",the speech
+sch_notech,欧元区,2026,,,,,schnabel260507_75,web page,Central bank independence is not a technocratic preference.,the last paragraph
+kw_chancellor,英国,2026,,6;2022;14;2022,,,ukkwarteng_75,web page,Kwasi Kwarteng was previously appointed Chancellor of the Exchequer from 6 September 2022 to 14 October 2022.,the biography
+kw_mp,英国,2026,,2010,,,ukkwarteng_75,web page,Kwasi was elected the Conservative MP for Spelthorne in 2010.,the biography
+kw_books,英国,2026,,,,,ukkwarteng_75,web page,"He has authored several books, including Ghosts of Empire",the biography
+hu_chancellor,英国,2026,,14;2022;5;2024,,,ukhunt_75,web page,Jeremy Hunt was Chancellor of the Exchequer between 14 October 2022 and 5 July 2024.,the biography
+hu_hotcourses,英国,2026,,,,,ukhunt_75,web page,"Before his election as an MP, Jeremy ran his own educational publishing business, Hotcourses.",the biography
+tr_pm,英国,2026,,6;2022;25;2022,,,uktruss_75,web page,Elizabeth Truss was Prime Minister from 6 September 2022 to 25 October 2022.,the biography
+tr_norfolk,英国,2026,,2010,,,uktruss_75,web page,She was elected as the Conservative MP for south west Norfolk in 2010.,the biography
+loc_truss,英国,1975,,1975,,,loc_truss75,authority record,"Truss, Liz, 1975-",the heading
+loc_kwarteng,英国,1975,,1975,,,loc_kwarteng75,authority record,b. 1975 in London,"a source note; the heading 'Kwarteng, Kwasi' carries no dates"
+loc_hunt,英国,1966,,1966,,,loc_hunt75,authority record,"Hunt, Jeremy, 1966-",the heading
+loc_trump,美国,1946,,1946,,,loc_trump75,authority record,"Trump, Donald, 1946-",the heading
+loc_warsh,美国,1970,,1970,,,loc_warsh75,authority record,"Warsh, Kevin M., 1970-",the heading
+loc_cook,美国,0,,,,,loc_cook75,authority record,"Cook, Lisa DeNell","the heading, without dates"
+loc_schnabel,欧元区,0,,,,,loc_schnabel75,authority record,"Schnabel, Isabel","the heading, without dates"
+loc_truss_src,英国,1975,,,,,loc_truss75,authority record,she is Conservative member of parliament for South West Norfolk,"a source note, from the jacket of her book of 2024"
+loc_kwarteng_src,英国,1975,,,,,loc_kwarteng75,authority record,"MP for Spelthorne, Surrey",the same source note
+loc_kwarteng_book,英国,1975,,2011,,,loc_kwarteng75,authority record,"Ghosts of empire, 2011",the work the record was made for
+loc_hunt_born,英国,1966,,1;1966,,,loc_hunt75,authority record,"Jeremy Hunt, born 1 Nov. 1966",a source note
+loc_hunt_src,英国,1966,,1999,,,loc_hunt75,authority record,"World study guide : Gran Bretaña, 1999",the work the record was made for
+loc_trump_pres,美国,1946,,47;2025,,,loc_trump75,authority record,the 47th and current President of the United States since 2025,a source note
+loc_warsh_src,美国,1970,,,,,loc_warsh75,authority record,"Kevin M. Warsh, of New York, to be a member of the Board of Governors of the Federal Reserve System","the source, his nomination hearing of 2007"
+loc_warsh_hearing,美国,1970,,2007,,,loc_warsh75,authority record,"Kevin M. Warsh, hearing ... 2007","the source of the record: the Senate's hearing on the nominations of Lazear, Kroszner and Warsh"
+loc_cook_src,美国,0,,,,,loc_cook75,authority record,"Lisa DeNell Cook, of Michigan, to be a member of the Board of Governors of the Federal Reserve System","the source, the nomination hearing of 2022"
+loc_cook_hearing,美国,0,,2022,,,loc_cook75,authority record,"Nominations of Sarah Bloom Raskin, Lisa Denell Cook, and Philip Nathan Jefferson, 2022",the source of the record: the Senate's hearing

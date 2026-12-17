@@ -1,0 +1,24 @@
+{
+ "title": "Japanese government bond yields, 10 and 30 years (constant maturity, percent), every business day from 4 January 2024 to 30 November 2026 (Chapter 75)",
+ "source": "Ministry of Finance, Japan, 'Interest Rate' (JGB constant-maturity yields), historical data",
+ "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv",
+ "series": "date (ISO; the file prints 2024/1/4); jgb10: the column 10Y; jgb30: the column 30Y of jgbcme_all.csv, as printed",
+ "retrieved": "2026-12-17",
+ "license": "Public Data License (Version 1.0; PDL 1.0), as the Ministry's notice states (quoted in the license of mof_jgb_curves, read 2026-10-14). PDL 1.0 allows reuse with a source citation and a statement of any editing.",
+ "used_in": [
+  75
+ ],
+ "fetch": "data/fetch/fiscal75.py",
+ "citation": "Source: Ministry of Finance, Japan, 'Interest Rate' (jgbcme_all.csv); rows and columns selected by this project (bibitem mof2026jgb of Chapter 75)",
+ "notes": "Edited (PDL 1.0): two columns of the file and the business days from 2024-01-04 to 2026-11-30; dates are ISO. The file downloaded on 2026-12-17 ran from 1974-09-24 to 2026-11-30. mof_jgb_curves (Chapters 1, 3, 63, 67, 69, 70) keeps the copy of 2026-10-14, to 2026-09-30; the figures of the days both copies hold are the same (checked by checks/check_ch75.py).",
+ "documents": {
+  "mof_jgb75": {
+   "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv",
+   "format": "csv",
+   "sha256": "85710e5037db557a8e1a81455f477c0e07738e3b041c7dda6d7c8248eda15908",
+   "version": "Ministry of Finance, Japan, jgbcme_all.csv (1,199,564 bytes), 24 September 1974 to 30 November 2026",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
