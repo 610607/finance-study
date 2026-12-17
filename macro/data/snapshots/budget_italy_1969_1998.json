@@ -13,7 +13,8 @@
  "retrieved": "2026-12-13",
  "license": "The European Commission's legal notice: 'content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence' (row am_license of budget_facts); the book credits AMECO and says which numbers are its own calculation (the growth of GDP, the gap between the long-term rate and growth, the surplus of Example ex:budget-italy).",
  "used_in": [
-  50
+  50,
+  68
  ],
  "fetch": "data/fetch/budget50.py",
  "citation": "European Commission, AMECO (bibitem ameco50 of Chapter 50)",

@@ -1,0 +1,23 @@
+{
+ "title": "Greece: real GDP, general government gross debt and the unemployment rate, 2000-2025 (Chapter 68: the programme of 2010 and the outcome)",
+ "source": "European Commission, Directorate General for Economic and Financial Affairs, AMECO (the annual macro-economic database), the archive of all series ameco0.zip",
+ "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+ "series": "year; rgdp: GRC.1.1.0.0.OVGD, 'Gross domestic product at 2020 reference levels' (Mrd EURO-GRD) (AMECO6.TXT); debt: GRC.1.0.319.0.UDGG, 'General government consolidated gross debt :- Excessive deficit procedure (based on ESA 2010)' (per cent of GDP) (AMECO18.TXT); unemployment: GRC.1.0.0.0.ZUTN, 'Unemployment rate: total :- Member States: definition EUROSTAT' (per cent of active population) (AMECO1.TXT); repr of the float",
+ "retrieved": "2026-12-17",
+ "license": "The European Commission's legal notice: 'content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence' (row am_license of budget_facts); the book credits AMECO and says which numbers are its own calculation (the index of real GDP with 2009 = 100 and its changes).",
+ "used_in": [
+  68
+ ],
+ "fetch": "data/fetch/multipliers68.py",
+ "citation": "European Commission, AMECO (bibitem ameco50 of Chapter 50, which Chapter 68 also uses)",
+ "notes": "The archive is the copy that Chapter 50 read (key ameco_50 of budget_italy_1969_1998, its files dated 24 November 2026); data/fetch/multipliers68.py reads the three rows from it (Latin-1, semicolon-separated, one row per series with a column per year from 1960) and checks the country, the title and the unit of each. AMECO is revised with each forecast of the Commission: a later archive changes the hash, and data/fetch/multipliers68.py reports it and compares the rebuilt CSV. AMECO's debt of 2009 (128.5 per cent) differs from the 115.1 per cent of the programme of May 2010 (row ec_debtpath of multipliers_facts); the book has not traced where the difference comes from.",
+ "documents": {
+  "ameco_50": {
+   "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+   "format": "zip",
+   "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+   "version": "AMECO, the archive of all series (ameco0.zip, 7,358,991 bytes; its files dated 24 November 2026)",
+   "retrieved": "2026-12-13"
+  }
+ }
+}

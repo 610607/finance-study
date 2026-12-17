@@ -1,0 +1,174 @@
+{
+  "title": "Fiscal multipliers and the austerity debate: quotations of the European Commission staff's programme for Greece (May 2010) and Boussard, de Castro and Salto (2012), Reinhart and Rogoff (2010) with their responses and errata (April-May 2013), Herndon, Ash and Pollin (2013) with Ash and Pollin's technical supplement, Christiano, Eichenbaum and Rebelo (December 2010), DeLong and Summers (2012) with the comments of Martin Feldstein and Valerie A. Ramey and the general discussion, Alesina and Ardagna (2010), Jordà and Taylor (2013), Romer and Romer (2010), the Council of Economic Advisers (Economic Report of the President 2014, chapter 3) the Office for Budget Responsibility's forecast evaluation reports of October 2012, October 2013, October 2017 and June 2026, and the Library of Congress's record of Carmen M. Reinhart",
+  "source": "ec.europa.eu (the programme for Greece, Economic Paper 460); dash.harvard.edu (Reinhart and Rogoff 2010, Alesina and Ardagna 2010); carmenreinhart.com (the responses and the errata); peri.umass.edu (Herndon, Ash and Pollin, the technical supplement); kellogg.northwestern.edu (Christiano, Eichenbaum and Rebelo); brookings.edu (DeLong and Summers with the comments and the discussion); frbsf.org (Jordà and Taylor); eml.berkeley.edu (Romer and Romer); govinfo.gov (the Economic Report of the President 2014); obr.uk and assets.publishing.service.gov.uk (the OBR's reports); id.loc.gov (the record of Carmen M. Reinhart)",
+  "url": "https://peri.umass.edu/images/WP322.pdf",
+  "series": "id, dynasty (the country or group: 希腊, 欧盟, 美国, 英国, 发达国家, 经合组织, 国际), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch68.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page, or the PDF page where the document's pages are not numbered as printed; 'web page' for the page of Carmen Reinhart's website; 'MADS/RDF record' for the Library of Congress's record), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "The European Commission's papers: 'Reproduction is authorised provided the source is acknowledged' (the papers' legal notice). The OBR's reports: Open Government Licence v3.0, the OBR attributed. The Economic Report of the President: a work of the United States government (17 U.S.C. § 105). The academic papers (Reinhart and Rogoff, Herndon, Ash and Pollin, Ash and Pollin, Christiano, Eichenbaum and Rebelo, DeLong and Summers with the comments, Alesina and Ardagna, Jordà and Taylor, Romer and Romer) and the responses on Carmen Reinhart's website: short phrases in Chinese translation, the pages cited, read in copies their authors or their institutions host. The Library of Congress's record (row loc_reinhart) is bibliographic metadata. No figure, chart or table of any source is reproduced: the chapter's figures are drawn from the book's own computation of Christiano, Eichenbaum and Rebelo's formula, from the 2011 values of Boussard, de Castro and Salto's Table 3, from the data Herndon, Ash and Pollin published (snapshot multipliers_hap) and from AMECO (snapshot multipliers_ameco). No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the authors' addresses and thanks, the contact lines of the Commission's and the OBR's papers and the download lines JSTOR stamps on Alesina and Ardagna's pages are left out.",
+  "used_in": [
+    68
+  ],
+  "fetch": "data/fetch/multipliers68.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 68 (references_zh.tex): ec2010, boussard2012, reinhart2010, reinhart2013, reinhart2013b, herndon2013, ash2013, christiano2010, delong2012, alesina2010, jorda2013, romer2010, cea2014, obr2012, obr2013, obr2017, obr2026, loc68.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML page; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. The fonts of Christiano, Eichenbaum and Rebelo's PDF put the Greek letters, the minus sign and the ligatures ff and ffi in Unicode's private use area: the source's charmap maps them to the characters printed (read on the page images); U+F014 stands for κ in one font and for ≤ in another, so the charmap drops it, and the rows cer_kappa, cer_kdef and cer_range say which one the page prints. DeLong and Summers (2012) carry the comments of Martin Feldstein (rows fe_*) and Valerie A. Ramey (rows ra_*) and the general discussion (rows gd_*) in the same PDF: the rows gd_* quote the journal's summary of what Lawrence Summers said, not the words spoken; the rows ds_ramey, ds_reasonable, ds_romer, ds_hall and ds_japan quote DeLong and Summers quoting Ramey (2011), Christina Romer and Robert Hall. The rows o13_bl and o13_blref give Blanchard and Leigh's IMF working paper as the OBR's report of October 2013 summarizes it: the book did not obtain the paper itself. Reinhart and Rogoff's text (row rr_obs) counts 1,186 observations, the note to their Figure 2 (row rr_note) 1,180. Readings of the numbers (checks/check_ch68.py): the figures its rules name, in order (a row without rules reads every figure it prints; a row with an empty list reads none); English cardinals as numbers.",
+  "sources": {
+    "loc_reinhart68": {
+      "url": "https://id.loc.gov/authorities/names/no92022371.madsrdf.json",
+      "format": "json",
+      "sha256": "15f39b8df202294d368a150aab8cc98a83803282a89298aaa37855ac2ec3f241",
+      "version": "Library of Congress, Name Authority File, Reinhart, Carmen M. (no92022371), the MADS/RDF record (JSON-LD) on id.loc.gov, read as its strings; the heading and its sources give no dates",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "cer_68": {
+      "url": "https://www.kellogg.northwestern.edu/faculty/rebelo/htm/multiplier.pdf",
+      "format": "pdf",
+      "sha256": "e92a46b54239b380cfd0cc21c70ee3947d430aa4b8faf8b9e0f21c0c60b90e1e",
+      "version": "Lawrence Christiano, Martin Eichenbaum and Sergio Rebelo, 'When Is the Government Spending Multiplier Large?', December 2010 (printed page = PDF page - 1), the PDF on Sergio Rebelo's page at Northwestern University; its fonts put the Greek letters, the minus sign and the ligatures ff and ffi in Unicode's private use area, and the charmap maps them back as the page images print them",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0",
+      "charmap": {
+        "": "−",
+        "": "∗",
+        "": "β",
+        "": "γ",
+        "": "θ",
+        "": "",
+        "": "π",
+        "": "ρ",
+        "": "σ",
+        "": "φ",
+        "": "ffi",
+        "": "ff"
+      }
+    },
+    "rr10_68": {
+      "url": "https://dash.harvard.edu/bitstream/1/11129154/1/Reinhart_Rogoff_Growth_in_a_Time_of_Debt_2010.pdf",
+      "format": "pdf",
+      "sha256": "cdd98aa5ef911b9b7a479f47211b2d6336ec3f20e90c7b93950660b6bfaeb7c2",
+      "version": "Carmen M. Reinhart and Kenneth S. Rogoff, 'Growth in a Time of Debt', American Economic Review 100(2), Papers and Proceedings, May 2010, pp. 573-578 (printed page = PDF page + 571; PDF p. 1 is the repository's cover), the copy in Harvard's DASH repository; the authors' thanks and footnoted addresses are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ds12_68": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2012/03/2012a_DeLong.pdf",
+      "format": "pdf",
+      "sha256": "70b72fe9a275c66d3482a20cfb2989220e7219c1931caa21d6a535d4126a617b",
+      "version": "J. Bradford DeLong and Lawrence H. Summers, 'Fiscal Policy in a Depressed Economy', Brookings Papers on Economic Activity, Spring 2012, pp. 233-297, with the comments of Martin Feldstein and Valerie A. Ramey and the general discussion (printed page = PDF page + 232), the PDF on the Brookings Institution's website; the acknowledgments are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "hap13_68": {
+      "url": "https://peri.umass.edu/images/WP322.pdf",
+      "format": "pdf",
+      "sha256": "b481030e538a1222fb1116bd2cc0646d031b8e36a0bf3b7057f1378800e0f0e5",
+      "version": "Thomas Herndon, Michael Ash and Robert Pollin, 'Does High Public Debt Consistently Stifle Economic Growth? A Critique of Reinhart and Rogoff', Political Economy Research Institute, University of Massachusetts Amherst, Working Paper 322, 15 April 2013 (printed page = PDF page - 1), the PDF on PERI's website; the cover's contact line and the thanks footnote are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "haptech_68": {
+      "url": "https://peri.umass.edu/images/WP322PERI_TechnicalAppendix_April2013.pdf",
+      "format": "pdf",
+      "sha256": "6390ff68f9efc6ea90c7bf756a15ad0da1f2958af5212edd586f05a10743d300",
+      "version": "Michael Ash and Robert Pollin, 'Supplemental Technical Critique of Reinhart and Rogoff, \"Growth in a Time of Debt\"', PERI research brief, 29 April 2013 (the cover's date; the running heads print 'April 29, 2012') (printed page = PDF page - 1), the PDF on PERI's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "rrerr_68": {
+      "url": "https://carmenreinhart.com/wp-content/uploads/2020/04/36_data.pdf",
+      "format": "pdf",
+      "sha256": "d0e31bbdcb9515e729d1a4fc32788c6f4e16494c7939308ce23bbdb826e6be44",
+      "version": "Carmen M. Reinhart and Kenneth S. Rogoff, 'Errata: \"Growth in A Time of Debt\"', 5 May 2013 (printed page = PDF page), the PDF on Carmen Reinhart's website; the thanks line is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "rrpage_68": {
+      "url": "https://carmenreinhart.com/debt-and-growth/",
+      "format": "html",
+      "sha256": "76cffc8257c567ab5ae3a6e1c81d09cac015b5fd81415c86696a5870a8d39795",
+      "version": "Carmen Reinhart's website, 'Debt and growth', with the authors' 'Response to Critics about Content' (26 April 2013) and 'Response to Critics about Intent' (30 April 2013), the page read as text (tags removed), December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ec10_68": {
+      "url": "https://ec.europa.eu/economy_finance/publications/occasional_paper/2010/pdf/ocp61_en.pdf",
+      "format": "pdf",
+      "sha256": "e5dfaede42bde5d8c5fbfba718e1f6e64c6914fe0e854fa6c0c9726be2748278",
+      "version": "European Commission, Directorate-General for Economic and Financial Affairs, 'The Economic Adjustment Programme for Greece', European Economy, Occasional Papers 61, May 2010, the PDF on the Commission's website (PDF pages); 'Reproduction is authorised provided the source is acknowledged'",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ecp460_68": {
+      "url": "https://ec.europa.eu/economy_finance/publications/economic_paper/2012/pdf/ecp460_en.pdf",
+      "format": "pdf",
+      "sha256": "2e6f3a8c7c75e7e6d6282048d31288261e51cff42a8bdd488e50b5b072b9d0d5",
+      "version": "Jocelyn Boussard, Francisco de Castro and Matteo Salto, 'Fiscal Multipliers and Public Debt Dynamics in Consolidations', European Economy, Economic Papers 460, July 2012 (printed page = PDF page - 2), the PDF on the Commission's website; the contact lines and the authors' addresses are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "aa10_68": {
+      "url": "https://dash.harvard.edu/bitstream/handle/1/22801844/c11970%202.pdf",
+      "format": "pdf",
+      "sha256": "d2371cf9e29c766c8c6d4f33abb72316027754bae6f931d10ee9a5e08ec7615f",
+      "version": "Alberto F. Alesina and Silvia Ardagna, 'Large Changes in Fiscal Policy: Taxes versus Spending', Tax Policy and the Economy 24 (2010), pp. 35-68 (printed page = PDF page + 33; PDF p. 1 is the JSTOR cover), the copy in Harvard's DASH repository; the download lines that JSTOR stamps on each page are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "jt13_68": {
+      "url": "https://www.frbsf.org/wp-content/uploads/wp2013-25.pdf",
+      "format": "pdf",
+      "sha256": "da27130ecd0a654973d05a6d517cef000cfea30979babf4bca7cc4ee2b8b6970",
+      "version": "Òscar Jordà and Alan M. Taylor, 'The Time for Austerity: Estimating the Average Treatment Effect of Fiscal Policy', Federal Reserve Bank of San Francisco Working Paper 2013-25, September 2013 (printed page = PDF page - 2), the PDF on the Federal Reserve Bank of San Francisco's website; the authors' addresses and thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "romer10_68": {
+      "url": "https://eml.berkeley.edu/~dromer/papers/RomerandRomerAERJune2010.pdf",
+      "format": "pdf",
+      "sha256": "50ceabf00850fa1d120aa5cec05eb07d6cf87a3e7e653b513dc782d17c1a49d5",
+      "version": "Christina D. Romer and David H. Romer, 'The Macroeconomic Effects of Tax Changes: Estimates Based on a New Measure of Fiscal Shocks', American Economic Review 100(3), June 2010, pp. 763-801 (printed page = PDF page + 762), the PDF on David Romer's page at Berkeley; the authors' addresses and thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "erp14_68": {
+      "url": "https://www.govinfo.gov/content/pkg/ERP-2014/pdf/ERP-2014-chapter3.pdf",
+      "format": "pdf",
+      "sha256": "55da16f2ded44ef753d2d7a72c5f12c32578744b3e6efa659d7c8bb983cde7d9",
+      "version": "Council of Economic Advisers, Economic Report of the President 2014, chapter 3, 'The Economic Impact of the American Recovery and Reinvestment Act Five Years Later', pp. 91-146 (printed page = PDF page + 90), the PDF on govinfo.gov",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "obr12_68": {
+      "url": "https://obr.uk/download/forecast-evaluation-report-october-2012/",
+      "format": "pdf",
+      "sha256": "ffe1e8c02f693e96fbf2557bd590c0ee3021358c4821f4c45a39b01f19839fdf",
+      "version": "Office for Budget Responsibility, Forecast evaluation report, October 2012 (Cm 8460), the PDF on the OBR's website (PDF pages), Open Government Licence; the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "obr13_68": {
+      "url": "https://obr.uk/download/forecast-evaluation-report-october-2013/",
+      "format": "pdf",
+      "sha256": "f9741a3ea0c4b28f4be5bfedc163788659010961f0e068eb6246af5dab20a3d8",
+      "version": "Office for Budget Responsibility, Forecast evaluation report, October 2013, the PDF on the OBR's website (PDF pages), Open Government Licence; the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "obr17_68": {
+      "url": "https://obr.uk/download/forecast-evaluation-report-october-2017/",
+      "format": "pdf",
+      "sha256": "5e78c1363ed02dd6607c9227295676d6286547b5229986ad9ed1bdf8f3302d41",
+      "version": "Office for Budget Responsibility, Forecast evaluation report, October 2017, the PDF on the OBR's website (PDF pages), Open Government Licence; the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "obr26_68": {
+      "url": "https://assets.publishing.service.gov.uk/media/6a1ea800c7335e2ca6daadfc/Forecast-evaluation-report-June-2026.pdf",
+      "format": "pdf",
+      "sha256": "c15d6bbb20018799e13758716e73e2a773fd8e1486d2857fa4d390a81397218d",
+      "version": "Office for Budget Responsibility, Forecast evaluation report, June 2026, the PDF on GOV.UK (PDF pages), Open Government Licence; the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    }
+  }
+}

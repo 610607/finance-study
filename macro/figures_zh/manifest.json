@@ -144,6 +144,8 @@
     "money_pbc",
     "money_peru",
     "money_rates",
+    "mult_debt",
+    "mult_zlb",
     "mundell_canada",
     "mundell_model",
     "naturalrate_jpuk",
