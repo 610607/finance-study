@@ -1,0 +1,224 @@
+{
+ "title": "The inflation of 2021-2023: quotations of the FOMC statements of 16 September 2020, 28 April, 3 November and 15 December 2021 and 16 March 2022; the Summaries of Economic Projections of March and December 2021; the transcript of Jerome Powell's press conference of 15 December 2021; Powell's Jackson Hole speeches of 27 August 2021 and 22 August 2025; the ECB's monetary policy statement and press conference of 16 December 2021, its decisions of 21 July 2022 and its strategy release of 30 June 2025; the Banco Central do Brasil's Inflation Report of March 2021 (executive summary); four press releases on interest rates of the Central Bank of the Republic of Türkiye (18 March, 15 April and 16 December 2021, 22 June 2023) and its list of governors; three pages of China's National Bureau of Statistics on October 2021 (PPI, CPI and Dong Lijuan's interpretation); Bernanke and Blanchard, 'What Caused the U.S. Pandemic-Era Inflation?' (Hutchins Center WP 86, June 2023); Benigno and Eggertsson, 'It's Baaack' (version of 29 October 2025); Eggertsson and Kohn, 'The Inflation Surge of the 2020s: The Role of Monetary Policy' (Hutchins Center WP 87, August 2023); the Library of Congress's record of Christine Lagarde",
+ "source": "www.federalreserve.gov; www.ecb.europa.eu; bcb.gov.br; www.tcmb.gov.tr and tcmb.gov.tr; www.stats.gov.cn; www.brookings.edu; gautieggertsson.org; id.loc.gov",
+ "url": "https://www.brookings.edu/wp-content/uploads/2023/06/WP86-Bernanke-Blanchard_6.13.pdf",
+ "series": "id, dynasty (美国, 欧元区, 巴西, 土耳其, 中国 or 国际), year (of the document; of birth for the authority record), year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch74.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs; 'abstract (PDF p. 1)' for the unnumbered first page of the three working papers; 'web page' for the pages; 'authority record' for the record), quote (verbatim from the text of the page, the text layer of the PDF or the record), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-17",
+ "license": "Official publications of the United States (the Board of Governors of the Federal Reserve System: statements, projections, transcript, speeches; in the public domain), the European Central Bank's press releases and press conference, the Banco Central do Brasil's Inflation Report, the Central Bank of the Republic of Türkiye's press releases and China's National Bureau of Statistics' releases, quoted in short passages with the source stated, for criticism and teaching; the copies read are not committed. Working papers in copyright, read in the copies their publishers or authors host (the Brookings Institution's PDF of Hutchins Center WP 86; Eggertsson's site for Benigno and Eggertsson and for Hutchins Center WP 87): short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. No figure, chart or table of any source is reproduced (rows of Table 1 and Table 4 of Benigno and Eggertsson and of Table 1 of the Summaries of Economic Projections are cited for their numbers). No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the Acknowledgments paragraph of Bernanke and Blanchard and the Brookings donor paragraph, the title-page footnote and affiliations of Benigno and Eggertsson, the acknowledgments of Eggertsson and Kohn, the address, telephone and fax footer of the CBRT's pages and the contact block of the ECB's pages are left out. The Library of Congress's authority record is a fact of the record.",
+ "used_in": [
+  74
+ ],
+ "fetch": "data/fetch/inflation74.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 74 (references_zh.tex): fomc2021stmt (the five FOMC statements), sep2021, fomcpc2021dec, powell2021, powell2025, ecb2021dec, ecb2022jul, ecb2025, bcb2021, cbrt2021 (the four releases and the list of governors), nbs2021oct (the three pages), bb2023, be2025, ek2023, loc74.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized), and each PDF quotation was found on the one PDF page its juan column gives. The three working papers number their pages from the second PDF page (printed page = PDF page - 1); their unnumbered first page is cited as 'abstract (PDF p. 1)'. The Summaries of Economic Projections and the transcript print 'Page N of M' = PDF page N. The executive summary of the BCB's Inflation Report is printed as pages 7-9 (printed page = PDF page + 6). The NBS's interpretation by Dong Lijuan prints the date 2021/11/10 09:30; the 202302 in its URL is the site's archive, not the date of the text. The text layer of Eggertsson and Kohn's title page spaces the letters of its date ('A u g u s t 2 0 2 3'); the row ek_no quotes it as extracted. Bernanke and Blanchard's sentence on energy runs over a page break: rows bb_energy3 (PDF p. 26) and bb_energy2 (PDF p. 27). The Fed's statement of 3 November 2021 prints its date as 'November 03, 2021'. The ECB's page of 16 December 2021 holds the statement and the transcript of the questions; Lagarde's 'very unlikely' is her answer to a question, not part of the statement. Readings of the numbers (checks/check_ch74.py): every figure a quotation prints, in order, unless READINGS names its figures; dates count as figures.",
+ "sources": {
+  "fed200916_74": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200916a.htm",
+   "format": "html",
+   "sha256": "f7a2d76e579f88bda897b6012e26a747a99ea12e4a09f343422d10a256625d2e",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve issues FOMC statement', September 16, 2020",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed210428_74": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210428a.htm",
+   "format": "html",
+   "sha256": "9837d1a6e5b8731bff066d3a15c1757a683a48110351634e61660070735fb767",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve issues FOMC statement', April 28, 2021",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed211103_74": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211103a.htm",
+   "format": "html",
+   "sha256": "da896300ff2bba685b9b73aecc58cdcb52197af6bc0a08a17637907d5c9d6f3e",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve issues FOMC statement', November 3, 2021 (the page prints 'November 03, 2021')",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed211215_74": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm",
+   "format": "html",
+   "sha256": "f616a84572acf225f10aa2673967d52e599435a7f6c5d5cc841bc76ee088101e",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve issues FOMC statement', December 15, 2021",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed220316_74": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+   "format": "html",
+   "sha256": "39a8f265d727c5534d2318027a0b4dbc0de99c10dd5ca6794d39a5c768425a8a",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve issues FOMC statement', March 16, 2022",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "sep2103_74": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20210317.pdf",
+   "format": "pdf",
+   "sha256": "aa1f54fd28090c48de0fc3eebe04a52d0607cef7cc025df3c6a1a833dcc516db",
+   "version": "Board of Governors of the Federal Reserve System, 'Summary of Economic Projections', released March 17, 2021, for the FOMC meeting of March 16-17, 2021 (PDF, 17 pages; printed page 'Page N of 17' = PDF page N; Table 1 on PDF page 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "sep2112_74": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20211215.pdf",
+   "format": "pdf",
+   "sha256": "a99faad60b5cbe4bc334e4f5d9a67f748234fc9fbd1128d811751ff4ea634c8d",
+   "version": "Board of Governors of the Federal Reserve System, 'Summary of Economic Projections', released December 15, 2021, for the FOMC meeting of December 14-15, 2021 (PDF, 17 pages; printed page 'Page N of 17' = PDF page N; Table 1 on PDF page 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "pc2112_74": {
+   "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20211215.pdf",
+   "format": "pdf",
+   "sha256": "c364da5870dc10496dcc6e4a9764adf5d61eb51556b1995d4a7ad3e755149689",
+   "version": "Board of Governors of the Federal Reserve System, 'Transcript of Chair Powell's Press Conference, December 15, 2021' (PDF, 31 pages; printed page 'Page N of 31' = PDF page N)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "jh21_74": {
+   "url": "https://www.federalreserve.gov/newsevents/speech/powell20210827a.htm",
+   "format": "html",
+   "sha256": "608f3d7dcd87cd995bd78f80ffcff309713450a816b2209cce12db1beda60fd4",
+   "version": "Jerome H. Powell, 'Monetary Policy in the Time of COVID', speech at the economic policy symposium of the Federal Reserve Bank of Kansas City, Jackson Hole (via webcast), August 27, 2021",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "jh25_74": {
+   "url": "https://www.federalreserve.gov/newsevents/speech/powell20250822a.htm",
+   "format": "html",
+   "sha256": "895bffbf178c13eb4be9be13b4962fcf3051bafb2f207a7b6f4fa1cd968cbcdc",
+   "version": "Jerome H. Powell, 'Monetary Policy and the Fed's Framework Review', speech at the economic symposium of the Federal Reserve Bank of Kansas City, Jackson Hole, August 22, 2025",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecb211216_74": {
+   "url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2021/html/ecb.is211216~9abaace28e.en.html",
+   "format": "html",
+   "sha256": "2e9c8c22b60dc39e8d019fafff5978a4aa7a14e1d5b4139ac19ff5a5f3a51f7e",
+   "version": "European Central Bank, 'Monetary policy statement, press conference', Christine Lagarde and Luis de Guindos, Frankfurt am Main, 16 December 2021 (the statement and the transcript of the questions and answers)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecb220721_74": {
+   "url": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.mp220721~53e5bdd317.en.html",
+   "format": "html",
+   "sha256": "777ba49e8c4a46e4322ecf77e710eecfed2c813977cc425201f52e8aa0ebb098",
+   "version": "European Central Bank, press release, 'Monetary policy decisions', 21 July 2022",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecb250630_74": {
+   "url": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.pr250630~aabf988af8.en.html",
+   "format": "html",
+   "sha256": "9b7402b4a59d7b84dd8ec68125d0674c709487154f5c142b82ecf802366a9992",
+   "version": "European Central Bank, press release, 'ECB's Governing Council updates its monetary policy strategy', 30 June 2025",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bcb2103_74": {
+   "url": "https://bcb.gov.br/content/ri/inflationreport/202103/ri202103sei.pdf",
+   "format": "pdf",
+   "sha256": "229900ae4d4cdc9cc71d99e626fcc7afef4d07408a4e7cfcddd439f309c9bc3b",
+   "version": "Banco Central do Brasil, Inflation Report, March 2021, the executive summary (PDF, 3 pages; printed page = PDF page + 6)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "tcmb2113_74": {
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/MPC/MPC+Meeting+Decisions/ANO2021-13",
+   "format": "html",
+   "sha256": "d0d1496a2b14786905b32ab337114758b739df427b06cf7202d0609cbcb05dc8",
+   "version": "Central Bank of the Republic of Türkiye, 'Press Release on Interest Rates', No. 2021-13, 18 March 2021",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "tcmb2116_74": {
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/MPC/MPC+Meeting+Decisions/ANO2021-16",
+   "format": "html",
+   "sha256": "aa663c68b6a41dc7a67d60b8dd0c10c75ac9f8334c9dfa018b1418cd203393fc",
+   "version": "Central Bank of the Republic of Türkiye, 'Press Release on Interest Rates', No. 2021-16, 15 April 2021",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "tcmb2159_74": {
+   "url": "https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/MPC/MPC+Meeting+Decisions/ANO2021-59",
+   "format": "html",
+   "sha256": "daafe6c71cb8888fdeedeec84465f154273e45e020aead5f0894753b0a05ec56",
+   "version": "Central Bank of the Republic of Türkiye, 'Press Release on Interest Rates', No. 2021-59, 16 December 2021",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "tcmb2322_74": {
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/MPC/MPC+Meeting+Decisions/ANO2023-22",
+   "format": "html",
+   "sha256": "744b50572d215b00e0ea7106693bd06502e723c56ee461a4db4477b7bb3f20e5",
+   "version": "Central Bank of the Republic of Türkiye, 'Press Release on Interest Rates', No. 2023-22, 22 June 2023",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "tcmbgov_74": {
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/About+the+Bank/History/Governors",
+   "format": "html",
+   "sha256": "20a60ce4c84cbac8f698a669d991dec2d3cf66125c835388ff5840744cd2dfc4",
+   "version": "Central Bank of the Republic of Türkiye, About the Bank, History, 'Governors' (the list of governors with their years)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbsppi_74": {
+   "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202111/t20211110_1824284.html",
+   "format": "html",
+   "sha256": "8e6c49dcc56f1423a6cb2cb40f0cb1fc070451063c516a759492bb97638f8b16",
+   "version": "国家统计局，《2021年10月份工业生产者出厂价格同比上涨13.5% 环比上涨2.5%》，2021 年 11 月 10 日",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbscpi_74": {
+   "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202111/t20211110_1824283.html",
+   "format": "html",
+   "sha256": "9c05bd1141cd4feb5471516275a4426f7bd44e3c5eedb0026944b828eb0c973e",
+   "version": "国家统计局，《2021年10月份居民消费价格同比上涨1.5% 环比上涨0.7%》，2021 年 11 月 10 日",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbsjd_74": {
+   "url": "https://www.stats.gov.cn/sj/sjjd/202302/t20230202_1896558.html",
+   "format": "html",
+   "sha256": "3fd4120f3a1353fc0688853696d013f12753e84a8e54c46b1fe5f7b73789e369",
+   "version": "国家统计局，《国家统计局城市司高级统计师董莉娟解读2021年10月份CPI和PPI数据》，the page prints 2021/11/10 09:30 (the URL's 202302 is the date of the site's archive, not of the text)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bb23_74": {
+   "url": "https://www.brookings.edu/wp-content/uploads/2023/06/WP86-Bernanke-Blanchard_6.13.pdf",
+   "format": "pdf",
+   "sha256": "34b1a70aa40ed5fa46a024bcfa85c52cd4d4097b9c5ecf56ba559f154447f7f4",
+   "version": "Ben Bernanke and Olivier Blanchard, 'What Caused the U.S. Pandemic-Era Inflation?', Hutchins Center Working Paper #86, June 2023, Brookings Institution (PDF, 41 pages; the abstract on PDF page 1 is unnumbered; printed page = PDF page - 1 from PDF page 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "be25_74": {
+   "url": "https://gautieggertsson.org/research/its-baaack_the-inflation-surge-of-2020s-and-the-return-of-the-non-linear-phillips-curve/Benigno_Eggertsson_ItsBaaack_Oct2025.pdf",
+   "format": "pdf",
+   "sha256": "6e5e407565da7818ec2b44046f8fff74d99a363e2cdce14f48d3672d40e83b6c",
+   "version": "Pierpaolo Benigno and Gauti B. Eggertsson, 'It's Baaack: The Surge in Inflation in the 2020s and the Return of the Non-Linear Phillips Curve', version of October 29, 2025, Eggertsson's site (PDF, 77 pages; the title and abstract on PDF page 1 are unnumbered; printed page = PDF page - 1 from PDF page 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ek23_74": {
+   "url": "https://gautieggertsson.org/research/the-inflation-surge-of-the-2020-the-role-of-monetary-policy/Eggertsson_Kohn.pdf",
+   "format": "pdf",
+   "sha256": "7a81286f51cae657ba9a0baf18eb96107d13d9c27a3b4aa5f6daefa17fd84932",
+   "version": "Gauti B. Eggertsson and Don Kohn, 'The Inflation Surge of the 2020s: The Role of Monetary Policy', Hutchins Center Working Paper #87, August 2023, Eggertsson's site (PDF, 55 pages; the abstract on PDF page 1 is unnumbered; printed page = PDF page - 1 from PDF page 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_lagarde74": {
+   "url": "https://id.loc.gov/authorities/names/no2010070544.madsrdf.json",
+   "format": "json",
+   "sha256": "6b340ea5ce85d2629f3457f5ce232c8f99800ff4daefdf1eedec61411042c11a",
+   "version": "Library of Congress Name Authority File, 'Lagarde, Christine, 1956-' (no2010070544)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

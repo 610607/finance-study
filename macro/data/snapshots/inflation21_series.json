@@ -1,0 +1,40 @@
+{
+ "title": "The inflation of 2021-2023 (Chapter 74): central bank policy rates and consumer price inflation of 30 economies (BIS); the euro area's producer prices in industry and HICP, all items, energy and core (Eurostat); the US PCE price index and PCE excluding food and energy (BEA)",
+ "source": "Bank for International Settlements, Data Portal SDMX API v2 (WS_CBPOL, WS_LONG_CPI); Eurostat dissemination API (sts_inppd_m, prc_hicp_manr); U.S. Bureau of Economic Analysis, NIPA flat files (apps.bea.gov/national/Release/TXT/)",
+ "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US+XM+GB+JP+CA+AU+NZ+NO+SE+CH+KR+BR+MX+CL+CO+PE+CZ+HU+PL+TR+ZA+IN+ID+RU+IS+IL+TH+PH+MY+CN?format=csv&startPeriod=2019-01",
+ "series": "series, country, period (YYYY-MM, monthly from 2019-01), value. BIS, country = the BIS's REF_AREA (XM = the euro area), 30 economies (US, XM, GB, JP, CA, AU, NZ, NO, SE, CH, KR, BR, MX, CL, CO, PE, CZ, HU, PL, TR, ZA, IN, ID, RU, IS, IL, TH, PH, MY, CN): policy_rate (WS_CBPOL M.<area>, central bank policy rate, per cent, end of month; the United States: the midpoint of the target range of the federal funds rate; the euro area: the main refinancing operations rate, the deposit facility rate from 18 September 2024, as the BIS splices them) and cpi_yoy (WS_LONG_CPI M.<area>.771, consumer prices, year-on-year change, per cent; Australia and New Zealand publish quarterly, and the BIS's monthly series repeats each quarter's value). Eurostat, country EA20 (the euro area, 20 countries): ppi_dom (sts_inppd_m, PRC_PRR_DOM, B-E36, NSA, PCH_SM: producer prices in industry, domestic market, mining and quarrying, manufacturing, energy and water supply, i.e. industry without construction, percentage change on the same month of the previous year), hicp (prc_hicp_manr, CP00, RCH_A, annual rate of change), hicp_energy (NRG), hicp_core (TOT_X_NRG_FOOD: overall index excluding energy, food, alcohol and tobacco). BEA, country US: pce_price (DPCERG, PCE Fisher price index, 2017 = 100, table 2.8.4 line 1) and pce_core (DPCCRG, PCE excluding food and energy, table 2.8.4 line 25), as indexes; the year-on-year and fourth-quarter-over-fourth-quarter changes are the book's calculation (checks/check_ch74.py).",
+ "retrieved": "2026-12-17",
+ "license": "BIS Data Portal terms (https://data.bis.org/help/legal): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation' (as in zlb_policy, Chapter 66). The Chinese labels in the book are not an official BIS translation; the caption of fig:infl_world says so. Eurostat: 'Reuse of statistical data, metadata, publications, and other dissemination tools published on this website for commercial or non-commercial purposes is authorised provided the source is acknowledged.' (row estat_reuse of labor_facts). BEA: public domain, 'Unless stated otherwise, the information posted on the BEA web site is in the public domain and may be used or reproduced without specific permission.' with the credit line 'Source: U.S. Bureau of Economic Analysis' (row bea_pd of rbc_facts).",
+ "citation": "Bibliography items bis2026infl (BIS), eurostat2026p (Eurostat) and bea2026m (BEA; the same NipaDataM.txt as Chapter 73, a note added for Chapter 74).",
+ "used_in": [
+  74
+ ],
+ "fetch": "data/fetch/inflation21_series.py",
+ "notes": "The BIS, Eurostat and the BEA revise their series, so a later download can differ; the snapshot keeps the values as downloaded on 2026-12-17. The fetch script checks the labels of the BEA codes in SeriesRegister.txt and that each Eurostat dimension is the one asked for. The latest months: consumer prices to 2026-09 or 2026-10, policy rates to 2026-11 (India 2026-09), Eurostat to 2025-12 (HICP) and 2026-10 (producer prices), BEA to 2026-10. The year-on-year PCE changes the book quotes (July 2021: 4.4 and 3.8) differ from those Powell gave in August 2021 (4.2 and 3.6) because the BEA has revised the indexes since. China's policy rate (the seven-day reverse repo rate as the BIS gives it) was not raised in 2021-2024.",
+ "documents": {
+  "cbpol.csv": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US+XM+GB+JP+CA+AU+NZ+NO+SE+CH+KR+BR+MX+CL+CO+PE+CZ+HU+PL+TR+ZA+IN+ID+RU+IS+IL+TH+PH+MY+CN?format=csv&startPeriod=2019-01",
+   "sha256": "10caf38ce8469a11b317f732c70a08fd02874fdde768eb20c9057bfe73691a8a"
+  },
+  "long_cpi.csv": {
+   "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_LONG_CPI/1.0/M.US+XM+GB+JP+CA+AU+NZ+NO+SE+CH+KR+BR+MX+CL+CO+PE+CZ+HU+PL+TR+ZA+IN+ID+RU+IS+IL+TH+PH+MY+CN.771?format=csv&startPeriod=2019-01",
+   "sha256": "f8ed0c31a1baef7eb918747f317392abf62413a3b5191c84cdc42bef9124b7c8"
+  },
+  "sts_inppd_m.json": {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inppd_m?format=JSON&lang=EN&geo=EA20&indic_bt=PRC_PRR_DOM&nace_r2=B-E36&s_adj=NSA&unit=PCH_SM&sinceTimePeriod=2019-01",
+   "sha256": "b15d1835d2f5f1460b08209f98bf3b68889982817bbc4effda5f33290137f63d"
+  },
+  "prc_hicp_manr.json": {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr?format=JSON&lang=EN&geo=EA20&unit=RCH_A&coicop=CP00&coicop=NRG&coicop=TOT_X_NRG_FOOD&sinceTimePeriod=2019-01",
+   "sha256": "e056efe518e423abe185a52a25968f227b3ae1a5a424f18fb117ece8ac72048a"
+  },
+  "NipaDataM.txt": {
+   "url": "https://apps.bea.gov/national/Release/TXT/NipaDataM.txt",
+   "sha256": "318a83d894410ed88c063bec65f8b6ef7cda922a697996576236d92dc22d7096"
+  },
+  "SeriesRegister.txt": {
+   "url": "https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",
+   "sha256": "ca115f99e36952117ab91fdecc1b1a602296d6d70ee05ab5efec0a76d093c0d0"
+  }
+ }
+}

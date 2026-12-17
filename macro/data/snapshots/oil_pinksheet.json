@@ -6,7 +6,8 @@
   "retrieved": "2026-11-27",
   "license": "CC BY 4.0. The World Bank's page of the Pink Sheet (https://www.worldbank.org/en/research/commodity-markets, read on 2026-11-27) lists under 'Using this Data': 'Summary terms of use' (https://data.worldbank.org/summary-terms-of-use), 'Terms of use for Datasets' (https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets) and 'Data Access and Licensing' (https://datacatalog.worldbank.org/public-licenses#cc-by). That page says: 'The World Bank Group makes data publicly available according to open data standards and licenses datasets under the Creative Commons Attribution 4.0 International license (CC-BY 4.0).' and 'Users are only obligated to give appropriate credit (attribution) and indicate if they have made any changes, including translations.' (rows ps_using, wb_cc and wb_attr of oil_facts). The book credits the World Bank under each figure and in the bibliography (pinksheet2026) and says that the ratios and the conversions are its own calculation.",
   "used_in": [
-    47
+    47,
+    74
   ],
   "fetch": "data/fetch/oil47.py",
   "citation": "World Bank, Commodity Price Data (The Pink Sheet), annual prices, updated September 2, 2026 (bibitem pinksheet2026 of Chapter 47)",
