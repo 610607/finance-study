@@ -516,3 +516,9 @@ Notes for the later chapters:
   keep the workbook's precision (1.085, 5.001 and so on), so a reader can redo them.
 - Not obtained: Laubach and Williams's published version of 2003, Summers's IMF speech (Bernanke's account only),
   Caballero–Farhi–Gourinchas on safe assets, Sheiner 2018 (only as Blanchard reports it). The 史料说明 says so.
+- After the review: r − g in the legacy is the gap by which nominal growth exceeds the 10-year yield (9.6 points in 2021,
+  0.7 in 2025); say which way round. A debate gives each side its own concessions from its own source (Bernanke's
+  credit-risk caveat, Summers's “I agree with Ben” on the open economy); a commentator who argues both ways
+  (Krishnamurthy: more fiscal space with high convenience yields, but too much debt is no longer safe) goes on both
+  sides. Blanchard prefers his tax-adjusted Figure 6, whose low average rate largely reflects the non-neutrality of
+  taxation to inflation in the 1970s and 1980s.

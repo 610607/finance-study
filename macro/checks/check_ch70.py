@@ -418,6 +418,11 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'bl_prob': [('than |200', 'num'), ('in |five', 'card'), ('around |5', 'num'), ('-|15', 'num')],
     're_date': [('No |939', 'num'), ('May |2021', 'num')],
     're_antecedent': [('The |two', 'card'), ('Blanchard (|2019', 'num')],
+    'b2_eggertsson': [('Mehrotra (|2014', 'num')],
+    'bl_nonneutral': [('the |1970', 'num'), ('and |1980', 'num')],
+    'bl_fig56': [('Figures |5', 'num'), ('and |6', 'num')],
+    'bl_taxadj': [('Figure |5', 'num'), ('Figure |6', 'num')],
+    'bl_appropriate': [('Figure |6', 'num')],
     # the records of other snapshots
     'loc_summers': [('|1954', 'num')],
     'loc_blanchard': [('(|1948', 'num')],
@@ -447,7 +452,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 61
+N_QUOTED = 66
 # printed page = PDF page + offset; the other PDFs are cited by their PDF pages
 OFFSETS = {"summers14_70": 64}
 UNNUMBERED = ("lw01_70", "hlw16_70", "hlw23_70", "rs19_70", "blanchard19_70", "reis21_70")
@@ -738,10 +743,17 @@ def example_rollover(F) -> None:
     p54, p81 = m["path1954"], m["path1981"]
     said("设某年年初的债务率是 100，以后每年都没有基本收支，债务按当年十年期利率的全年平均计息（本书的设定）", 100)
     adj = F["bl_adjusted"]
-    said("布兰查德用的是扣税以后的利率，1950 年以来平均 3.8\\%，比这里的利率低", adj[1], adj[0])
+    say("布兰查德从不同的年份起做过同样的推算，一种用不扣税的利率，一种用扣掉持有人所缴利息税以后的利率")
+    has("bl_fig56", "starting at different dates"), has("bl_taxadj", "non-tax adjusted rate", "tax-adjusted interest rate")
+    assert F["bl_fig56"] == [5, 6] and F["bl_taxadj"] == [5, 6] and F["bl_appropriate"] == [6]   # Figure 6: tax-adjusted
+    say("他认为后一种更合适，结果也更乐观"), has("bl_appropriate", "the more appropriate one", "even more optimistic")
+    said("扣税以后的利率 1950 年以来平均 3.8\\%，比这里的利率低", adj[1], adj[0])
+    said("他说，这主要反映 1970 与 1980 年代税收对通胀的非中性，今天这已不那么重要", *F["bl_nonneutral"])
+    has("bl_nonneutral", "non neutrality of taxation to inflation", "much less of a factor today")
     assert adj[0] < a.loc[1954:2018, "gs10"].mean() and adj[0] < F["bl_averaged"][0]
     has("bl_adjusted", "the average adjusted rate has been lower than either the 1-year or the 10-year rates")
-    said("从 1954 年开始，到 2025 年债务率降到约 60（本书的计算）", 1954, 2025, p54[2025], slack=0.5)
+    said("从 1954 年开始，到 2025 年债务率降到约 60（本书的计算）", 1954, 2025, None)
+    assert abs(p54[2025] - 60) < 1, p54[2025]                    # “约 60”: 60.5 (the slack only for this number)
     said("从 1981 年开始，1980 年代的高利率先把它推高，2009 年升到约 143，到 2025 年才回到 101（本书的计算）", 1981, 1980,
          int(p81.idxmax()), p81.max(), 2025, p81[2025])
     assert p81.idxmax() == 2009 and (p81.loc[1981:1989].diff().dropna() > 0).sum() >= 6 and p81.min() > 99
@@ -767,7 +779,8 @@ def opening(F, Y, Q):
     has("su_prop1", "adequate growth, capacity utilization, and financial stability", "increasingly difficult")
     has("su_second", "equilibrium or natural real rate of interest"), has("su_third", "current conventional wisdom")
     m = measures()
-    said("按联储的 H.15 数据，美国十年期国债收益率的月平均，1981 年 9 月是 15.3\\%，2020 年 7 月降到 0.6\\%", 1981, 9, m["max10"][1],
+    said("按联邦储备委员会的利率统计 H.15，美国十年期国债收益率的月平均，1981 年 9 月是 15.3\\%，2020 年 7 月降到 0.6\\%", 1981, 9,
+         m["max10"][1],
          2020, 7, m["min10"][1])
     said("萨默斯演讲的那个月是 2.7\\%", us("2014-02"))
     said("2026 年 11 月，它回到了 5.0\\%", 2026, 11, us("2026-11"))
@@ -775,7 +788,7 @@ def opening(F, Y, Q):
     told("ch25_wicksell", "维克塞尔说，有一个贷款的利率对商品价格是中性的")
     say("今天的中央银行讲的中性利率$r^{*}$，是同一个想法的后代。")
     told("ch25_wicksell", "今天的中央银行讲的\\textbf{中性利率} $r^{*}$，是同一个想法的后代")
-    say("\\chref{ch:budget}讲过，利率低于增长率时，只要不再有基本赤字，债务率就会靠增长降下来。")
+    say("\\chref{ch:budget}讲过，利率低于增长率时，只要税收不少于不含利息的支出，即不再有基本赤字，债务率就会靠增长降下来。")
     told("ch50_budget", "$r<g$ 时，只要不再有基本赤字，债务率就会靠增长降下来")
     de = told("ch69_eurocrisis", "德国的收益率也从 2007 年 1 月的 4.02\\% 降到了 0.59\\%")
     end = told("ch69_eurocrisis", "到 2014 年 12 月，西班牙与意大利十年期国债的收益率已降到 2\\% 以下")
@@ -829,8 +842,12 @@ def neutral(F, Y, Q):
     has("lw_onefor", "one-for-one")
     said("Holston、Laubach 与 Williams 2023 年把自然利率的运动规律写成式", F["h23_date"][1])
     has("h23_law", "trend growth rate of the natural rate of output", "zt captures other determinants")
-    say("他们把趋势增长率记作$g_t$；本章的$g$留给 GDP 的增长率，所以改记作$\\gamma_t$（本书的设定）")
-    said("按纽约联储工作簿里的参数，美国的$c$约为 1.08", par("c"))
+    said("系数$c$是说，$z_t$不变时，趋势增长率每高 1 个百分点，自然利率就高$c$个百分点", 1)
+    say("他们把趋势增长率记作$g_t$；本章的$g$留给后面债务动态里名义 GDP 的增长率，所以改记作$\\gamma_t$（本书的设定）")
+    say("纽约联储在网页上还公开了一份电子表格，按季列出各经济的估计值与模型的参数，下面称作工作簿")
+    assert "sheets 'HLW Estimates'" in load_snapshot(HLW)[1]["documents"]["hlwdata_70"]["version"] and "'Parameters'" in \
+        load_snapshot(HLW)[1]["documents"]["hlwdata_70"]["version"]                      # estimates by quarter, parameters
+    said("按工作簿里的参数，美国的$c$约为 1.08", par("c"))
     said("2016 年，Holston、Laubach 与 Williams 把这个方法用到美国、加拿大、欧元区与英国", F["h16_date"][0])
     assert F["h16_four"] == [3] and F["h16_25"][1] == 4
     has("h16_four", "Canada, the Euro Area, and the United Kingdom")
@@ -872,25 +889,29 @@ def neutral(F, Y, Q):
 
 def why(F, Y, Q):
     assert F["su_six"] == [6]
-    said("萨默斯 2014 年说，均衡实际利率下降，至少有六个理由", Y["su_six"])
-    has("su_six", "probably is not readily amenable to precise quantification")
+    said("萨默斯 2014 年说，均衡实际利率已经下降是一个合理的假说，理由至少有六个", Y["su_six"])
+    has("su_six", "a reasonable hypothesis", "probably is not readily amenable to precise quantification")
     has("su_r1", "debt-financed investment"), has("su_apple", "swimming in cash")
     has("su_whatsapp", "greater market value than Sony"), has("su_seeded", "hundreds of thou")
-    has("su_r2", "going back to Alvin Hansen"), has("su_labor", "next two decades")
+    has("su_r2", "going back to Alvin Hansen and way before"), has("su_labor", "next two decades")
     has("su_nostand", "I take no stand")
     said("\\chref{ch:endogenous}讲过，按 Fernald 的序列，美国 2020—2025 年全要素生产率的增长平均每年 1.1\\%，仍低于 1950 年代",
          *told("ch56_endogenous", "按 Fernald 的序列，美国 2020—2025 年全要素生产率的增长平均每年 1.1\\%，仍低于 1950 年代"))
     has("su_r3", "between labor income and capital income"), has("su_r4", "the relative price")
-    has("su_cheaper", "less borrowing and spending"), has("su_r5", "after-tax, rather than pre-tax")
+    has("su_cheaper", "less borrowing and spending", "reducing the propensity for investment"), has("su_r5", "after-tax, rather than pre-tax")
     has("su_r6", "accumulate central bank reserves", "safe assets", "U.S. Treasuries")
     # Rachel and Summers
     assert Y["rs_bpea"] - Y["su_keynote"] == 5
     say("五年以后，萨默斯与英格兰银行的 Rachel 在《布鲁金斯经济活动论文》上把这些因素算了一遍")
     has("rs_boe", "Bank of England"), has("rs_bpea", "Spring 2019"), has("rs_prone", "highly prone to secular stagnation")
     has("rs_fiscal", "But for extraordinary fiscal policies")
-    said("按他们的模型，政府的政策把利率推高了近 4 个百分点，所以私人部门的$r^{*}$可能降了约 7 个百分点", *F["rs_policies"])
+    said("他们估计，工业世界的中性实际利率一代人里至少降了 300 个基点", F["rs_300"][0])
+    has("rs_300", "over the last generation")
+    said("按他们的模型，政府的政策又把利率推高了近 4 个百分点，所以私人部门的$r^{*}$可能降了约 7 个百分点", *F["rs_policies"])
+    assert F["rs_300"][0] / 100 + F["rs_policies"][0] == F["rs_policies"][1]               # 3 + 4 = 7
     said("合计拖累 5.5 个百分点，还有 1 个多百分点没有着落", *F["rs_unaccounted"])
-    said("超过 GDP 的 10\\%", F["rs_gap"][0])
+    said("若实际利率不变，工业世界私人储蓄率与私人投资率之间的缺口扩大了 GDP 的 10\\% 以上", F["rs_gap"][0])
+    has("rs_gap", "has widened by over 10 percent of GDP")
     has("rs_japan", "the challenges that Japan has faced over the last decade")
     # the global savings glut
     said("\\chref{ch:moderation}讲过伯南克 2005 年的全球储蓄过剩", *told("ch62_moderation", "概括伯南克 2005 年的全球储蓄过剩论"))
@@ -905,7 +926,9 @@ def why(F, Y, Q):
     has("sr_same", "best seen alternative ways of describing the same phenomenon")
     # safe assets
     k = F["kr_3"]
-    said("评论 Rachel 与 Summers 论文的 Krishnamurthy 说，过去 30 年，发达世界的实际利率降了约 3\\%", *k)
+    say("Rachel 与 Summers 的论文刊出时，后面附有别人的评论。")
+    assert "with the comments of Gauti Eggertsson and Arvind Krishnamurthy" in version("rs19_70")
+    said("评论人之一 Krishnamurthy 说，过去 30 年，发达世界的实际利率降了约 3\\%", *k)
     has("kr_secondorder", "not a second-order issue"), has("kr_uncertain", "considerable uncertainty")
     said("他按“最大”的口径估算，安全利率在其他利率之外另降了 1\\% 到 2\\%", *F["kr_maximal"])
     has("rs_propensities", "rather than the safety and liquidity properties")
@@ -913,12 +936,13 @@ def why(F, Y, Q):
     has("rs_70", "less than a quarter of the overall decline")
     said("安全利率在其他利率之外另降 1\\% 到 2\\%，这是“最大”的估算", *F["kr_maximal"])
     has("rs_revisions", "radical revisions"), has("kr_invalidate", "does not invalidate the policy conclusions")
-    has("rs_debtup", "levels of government debt"), has("kr_toomuch", "may no longer be viewed by investors as safe")
+    has("rs_debtup", "ceteris paribus, levels of government debt"), has("kr_toomuch", "may no longer be viewed by investors as safe")
     # the zero lower bound
     b = F["b2_date"]
     said("伯南克 2015 年 3 月 31 日这样解释萨默斯的论点", b[1], 3, b[0])
     said("只要守住 2\\% 的通胀目标，实际利率就降不到$-2\\%$以下", *F["b2_zero"])
-    said("假如均衡实际利率低于$-2\\%$并且一直如此", F["b2_minus2"][0])
+    said("假如均衡实际利率低于$-2\\%$，而且很可能一直如此", F["b2_minus2"][0])
+    has("b2_minus2", "likely to stay there")
     has("b2_alone", "the Fed alone cannot achieve full employment")
     said("\\chref{ch:zlb}讲过，在 Eggertsson 与 Woodford 的例子里，自然利率只是一时跌到每年$-2\\%$，缺口就有约 14\\%",
          *told("ch66_zlb", "自然利率跌到每年$-2\\%$，缺口就有约 14\\%"))
@@ -944,6 +968,11 @@ def why(F, Y, Q):
 def rg(F, Y, Q):
     said("\\chref{ch:budget}讲过式~\\eqref{eq:budget-dynamics}：$b_{t+1}=\\frac{1+r}{1+g}\\,b_t-s_t$", 1, 1)
     told("ch50_budget", "b_{t+1}=\\frac{1+r}{1+g}\\,b_t-s_t")
+    told("ch50_budget", "\\textbf{基本盈余}（primary surplus）是税收减去不含利息的支出")
+    say("$s$ 是基本盈余（税收减去不含利息的支出）与 GDP 之比。")
+    told("ch50_budget", "可以都用名义的，也可以都用实际的"), say("两者口径要一致，本章都用名义的")
+    said("就得到保持债务率不变的基本盈余$s^{*}=\\frac{r-g}{1+g}\\,b$", 1)
+    told("ch50_budget", "s^{*}=\\frac{r-g}{1+g}\\,b"), say("$r<g$ 时$s^{*}$是负的")
     told("ch34_warfinance", "多马的上限说，只要收入在增长，持续的赤字也只让债务比例趋于一个有限的值")
     said("\\chref{ch:warfinance}讲过，多马（Evsey D. Domar，1914—1997）的上限说，只要收入在增长，持续的赤字也只让债务比例趋于一个"
          "有限的值", 1914, 1997)
@@ -962,8 +991,15 @@ def rg(F, Y, Q):
     said("H.15 的月度数据从 1953 年 4 月开始，所以从 1954 年算起（本书的设定）", 1953, 4, 1954)
     m = measures()
     said("1954—2018 年，一年期平均 4.9\\%，十年期 5.9\\%，名义增长 6.3\\%（本书的计算）", 1954, 2018, *m["means"])
+    say("起点与数据都与布兰查德不同，两个利率的平均比他的高零点几个百分点（本书的核对）")
+    assert "Blanchard (2019) started in 1950 and used annual data of his own" in load_snapshot(US)[1]["notes"]
+    assert all(0 < m["means"][i] - F["bl_averaged"][i] < 1 for i in (0, 1))          # 零点几个百分点, both higher
+    assert round(m["means"][2], 1) == F["bl_averaged"][2]                              # growth the same 6.3
     said("十年期利率在 1950 年代到 2010 年代的七个十年里，同样有四个低于增长率", 1950, 2010)
     assert len(m["below10"]) == dec[1] and len(decades().loc[1950:2010]) == dec[2]
+    yrs = annual().loc[1954:2025]
+    said("按年算，\\figref{fig:stag_rg}(a) 的 1954—2025 年这 72 年里，有 44 年如此（本书的计算）", 1954, 2025, len(yrs),
+         int((yrs["gs10"] < yrs["g"]).sum()))
     d18 = F["bl_dec2018"]
     has("bl_dec2018", "December 2018")
     said("他写作时，一年期国库券的利率是 2.6\\%，远低于最近的名义增长率 4.8\\%", d18[1], d18[2])
@@ -999,10 +1035,17 @@ def japan_case(F, Y, Q):
     say("\\chref{ch:japanbubble}讲过泡沫破裂以后的日本；\\chref{ch:abenomics}讲过负利率与收益率曲线控制。")
     told("ch67_abenomics", "收益率曲线控制")
     e, late = m["jp_early"], m["jp_late"]
-    said("按 AMECO 的名义 GDP，1992—2012 年的 21 年里，有 19 年国债收益率高于名义增长率（本书的计算）", 1992, 2012, e[0], e[1])
+    said("按欧盟委员会 AMECO 数据库的名义 GDP，1992—2012 年的 21 年里，有 19 年国债收益率高于名义增长率（本书的计算）", 1992, 2012,
+         e[0], e[1])
     said("这段时间收益率平均 2.08\\%，名义增长平均只有 0.06\\%（本书的计算）", e[2], e[3])
     said("通缩让名义增长几乎停滞，债务率从 1991 年的 61.1\\% 升到 2012 年的 197.1\\%", 1991, j.loc[1991, "debt"], 2012,
          j.loc[2012, "debt"])
+    b12 = j.loc[1991, "debt"]                                    # no primary balance, interest at the ten-year yield
+    for y in range(1992, 2013):
+        b12 = next_ratio(j.loc[y, "r"] / 100, j.loc[y, "g"] / 100, b12)
+    said("假如没有基本收支，债务按十年期利率计息，债务率到 2012 年只会升到约 93\\%（本书的计算）", 2012, b12)
+    say("其余的上升要由基本赤字等别的因素解释（本书的解读）")
+    assert b12 < j.loc[2012, "debt"] / 2                                       # less than half of the rise is r > g
     said("2013 年以后反了过来。2013—2025 年的 13 年里，有 12 年收益率低于名义增长率，平均是 0.38\\% 对 2.17\\%（本书的计算）", 2013,
          2013, 2025, late[0], late[1], late[2], late[3])
     said("债务率 2020 年最高，为 228.8\\%，2025 年降到 205.7\\%", *m["jp_peak"], 2025, j.loc[2025, "debt"])
@@ -1043,14 +1086,16 @@ def after(F, Y, Q):
     assert rstar("2026Q3") < rstar("2021Q4") + 0.5
     has("h23_ended", "close to their respective levels estimated directly before the pandemic",
         "we do not find evidence that the era of historically low estimated natural rates of interest has ended")
-    said("Holston、Laubach 与 Williams 2023 年说，2022 年底三个经济的自然利率与疫情前夕的估计相近", F["h23_date"][1],
+    has("h23_ended", "the era of historically low estimated natural rates")
+    said("Holston、Laubach 与 Williams 2023 年说，2022 年底三个经济自然利率的估计与疫情前夕的估计相近", F["h23_date"][1],
          F["h23_ended"][0])
     av = m["avg"]
     said("按 2026 年 12 月的工作簿，美国 2024—2026 年的平均是 1.0\\%，与 2015—2019 年的 1.1\\% 相近（本书的计算）", 2026, 12, 2024,
          2026, av["2024-2026"], 2015, 2019, av["2015-2019"])
     said("布兰查德 2019 年已经提醒过另一种可能", F["bl_date"][0])
     sh = F["bl_sheiner"]
-    said("他引 Sheiner 2018 年的估计说，即使安全利率仍低于增长率，到 2043 年债务率也可能上升接近 GDP 的 60\\%", sh[0], sh[2], sh[1])
+    has("bl_sheiner", "an increase in the ratio of debt to GDP of close to 60% of GDP")         # 60 points
+    said("他引 Sheiner 2018 年的估计说，即使安全利率仍低于增长率，到 2043 年债务率也可能上升将近 60 个百分点", sh[0], sh[2], sh[1])
     bp = F["bl_bp"]
     said("按一个常用但同样很不确定的粗算，债务每增加 GDP 的 1\\%，安全利率上升 2 到 3 个基点", *bp)
     rv = F["bl_reverse"]
@@ -1066,14 +1111,30 @@ def debate(F, Y, Q):
     said("按市场上的通胀预期，整个工业世界的通胀可能十年或更久低于 2\\%", F["sr_expected"][0])
     has("sr_expected", "for a decade or more"), has("sr_negreal", "observe in practice")
     has("sr_30", "Hamilton, Harris, Hatzius, and West that he cites", "twentieth century")
-    said("他引 Hamilton、Harris、Hatzius 与 West 说，20 世纪美国的利率至少有 30\\% 的时间是负的", 20, F["sr_30"][0])
-    has("b2_skeptical", "I am skeptical")
+    has("sr_negreal", "negative real rates")                                # the rates of sr_30 are real rates
+    said("他说，伯南克引的 Hamilton、Harris、Hatzius 与 West 的论文表明，20 世纪美国的实际利率至少有 30\\% 的时间是负的", 20,
+         F["sr_30"][0])
+    has("b2_skeptical", "I am skeptical"), has("b2_hhhw", "I generally agree")
+    said("伯南克 2015 年 3 月 31 日说，他怀疑美国面临长期停滞", F["b2_date"][1], 3, F["b2_date"][0])
+    has("b2_concede", "I concede", "credit risk or uncertainty", "positive interest rates to borrow", "safe assets is negative")
+    said("Eggertsson 与 Mehrotra 2014 年也有一个模型，说明信贷约束怎样导致持续为负的回报", F["b2_eggertsson"][0])
+    has("b2_eggertsson", "credit constraints", "persistent negative returns")
+    has("b2_headwinds", "due less to secular stagnation than to temporary", "headwinds", "in the process of dissipating")
+    has("sr_agree", "I agree with Ben", "open economy aspects are very important", "in substantial part has emanated from abroad")
+    has("sr_clearer", "With the benefit of hindsight, I wish I had been clearer", "a global perspective")
+    has("b2_infra", "increased infrastructure spending would be a good thing")
+    has("b2_debt", "not be an entirely satisfactory long-term response", "already very large by historical standards")
+    has("kr_space", "more fiscal space when these convenience yields are high")
+    has("kr_strengthened", "fiscal space conclusion is strengthened")
+    has("rs_gap", "with constant real interest rates")
+    say("伯南克还大体同意 Hamilton、Harris、Hatzius 与 West 的批评。他介绍说，他们的估计表明")
     said("他在麻省理工学院读研究生时，萨缪尔森（Paul A. Samuelson，1915—2009）教过他", 1915, 2009)
     has("b2_samuelson", "graduate school at MIT", "negative indefinitely"), has("b2_rocky", "level the Rocky Mountains")
     has("b2_questionable", "negative for an extended period"), has("b2_hhhw", "Jim Hamilton, Ethan Harris, Jan Hatzius")
     has("b2_offset", "housing bubble of the 2000's")
     said("2000 年代房地产泡沫对消费需求的推动，大部分被油价飙升与相当于美国产出 6\\% 的贸易逆差抵消了", 2000, F["b2_offset"][0])
-    has("b2_international", "the international dimension"), has("b2_abroad", "weaken the dollar", "promote US exports")
+    has("b2_international", "the international dimension")
+    has("b2_abroad", "would be expected to weaken the dollar", "promote US exports")
     has("b2_everywhere", "not just in the home economy")
     has("sr_reserves", "reserve accumulation and foreign demand for safe assets")
     has("b3_optimism", "a bit more reason for optimism"), has("sr_wrong", "wrong as Alvin Hansen was")
@@ -1089,9 +1150,11 @@ def debate(F, Y, Q):
     has("re_deficit", "run a deficit forever"), has("re_constraint", "well-defined budget constraint")
     has("re_gap", "m − g and m − r"), has("re_upper", "upper limit on spending", "bubble premium")
     has("re_inflation", "Inflation reduces the fiscal space, financial repression increases it")
+    has("re_upper", "In a model that endogenizes"), say("他说，在他的模型里，支出越多")
     has("bl_third", "multiple equilibria", "self-fulfilling")
     said("他说，多重均衡若在债务为 GDP 的 100\\% 时存在，在 90\\% 时很可能也存在", *F["bl_90"])
-    has("bl_contingent", "aggressive contingent fis")
+    has("bl_contingent", "if it cannot be fully offset by looser monetary policy", "aggressive contingent fis")
+    say("紧缩若不能由宽松的货币政策完全抵消，与其紧缩，也许不如定一条视情况而动、力度很大的财政规则，来排除坏的均衡")
     assert F["re_antecedent"][0] == 2
     said("Reis 说，布兰查德 2019 年的论文是他最直接的先驱之一", F["re_antecedent"][1])
     has("re_reexamine", "re-examines these conclusions when g < m"), has("re_lunch", "no fiscal free lunches")
@@ -1118,13 +1181,17 @@ def legacy(F, Y, Q):
     said("纽约联储估计的$r^{*}$仍在 1\\% 上下，误差的 90\\% 区间是上下各约 2.4 个百分点（本书的计算）", 1, 90,
          Z90 * par("se_rstar_final"))
     a = annual()
-    said("美国十年期利率与名义增长之差，2021 年约 9.6 个百分点，2025 年约 0.7 个百分点（本书的计算）", 2021,
+    said("美国名义增长高出十年期利率的部分，2021 年约 9.6 个百分点，2025 年约 0.7 个百分点（本书的计算）", 2021,
          a.loc[2021, "g"] - a.loc[2021, "gs10"], 2025, a.loc[2025, "g"] - a.loc[2025, "gs10"])
+    said("2021 年的差距格外大，因为疫情以后名义增长反弹，是 1984 年以来最快的（本书的计算）", 2021, 1984)
+    assert a.loc[2021, "g"] == a.loc[1985:2025, "g"].max() and a.loc[1984, "g"] >= a.loc[2021, "g"]
     said("疫情期间的赤字与 2021—2023 年的通胀", 2021, 2023)
 
 
 def takeaways(F, Y, Q):
-    said("\\item 萨默斯 2014 年说，工业经济难以同时做到足够的增长、产能利用与金融稳定", Y["su_keynote"])
+    said("\\item 萨默斯 2014 年说，工业经济越来越难同时做到足够的增长、产能利用与金融稳定，这很可能与均衡实际利率的大幅下降有关",
+         Y["su_keynote"])
+    say("若未来像过去，债务可能没有财政成本，福利成本也可能比通常以为的小。")
     said("这个词出自汉森 1938 年的演说", F["b2_coined"][0])
     m = measures()
     said("美国的$r^{*}$从 1961 年第 1 季的 5.4\\% 降到 2026 年第 3 季的 1.1\\%；90\\% 的区间从$-1.4\\%$到$3.5\\%$", 1961, 1,
@@ -1382,9 +1449,9 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 70")
 
 
-MARKERS = {"本书的解读": 16, "本书的计算": 35, "本书的推导": 3, "本书的概括": 4, "本书的设定": 5, "本书的核对": 2}
+MARKERS = {"本书的解读": 21, "本书的计算": 38, "本书的推导": 3, "本书的概括": 7, "本书的设定": 5, "本书的核对": 3}
 KEY_TERMS = (("长期停滞", "secular stagnation"), ("卡尔曼滤波", "Kalman filter"), ("单边估计", "one-sided estimates"),
-             ("安全资产", "safe assets"), ("债务展期", "debt rollover"))
+             ("安全资产", "safe assets"), ("债务展期", "debt rollover"), ("便利收益", "convenience yield"))
 
 
 def counts() -> None:

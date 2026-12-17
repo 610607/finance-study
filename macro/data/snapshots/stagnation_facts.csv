@@ -58,6 +58,11 @@ b2_imf,美国,2015,,,,,bern15a_70,web page,as a participant on the IMF panel at 
 b2_samuelson,美国,2015,,,,,bern15a_70,web page,"Paul Samuelson taught me in graduate school at MIT, if the real interest rate were expected to be negative indefinitely, almost any investment is profitable",the post
 b2_rocky,美国,2015,,,,,bern15a_70,web page,"at a negative (or even zero) interest rate, it would pay to level the Rocky Mountains to save even the small amount of fuel expended by trains and cars that currently must climb steep grades",the post
 b2_questionable,美国,2015,,,,,bern15a_70,web page,It's therefore questionable that the economy's equilibrium real rate can really be negative for an extended period.,the post
+b2_concede,美国,2015,,,,,bern15a_70,web page,"I concede that there are some counterarguments to this point; for example, because of credit risk or uncertainty, firms and households may have to pay positive interest rates to borrow even if the real return to safe assets is negative.",the post
+b2_eggertsson,美国,2015,,2014,,,bern15a_70,web page,Eggertson and Mehrotra (2014) offers a model for how credit constraints can lead to persistent negative returns.,the post
+b2_headwinds,美国,2015,,,,,bern15a_70,web page,"They argue that recent slow growth is likely due less to secular stagnation than to temporary ""headwinds"" that are already in the process of dissipating.",the post
+b2_infra,美国,2015,,,,,bern15a_70,web page,I agree that increased infrastructure spending would be a good thing in today's economy.,the post
+b2_debt,美国,2015,,,,,bern15a_70,web page,"more fiscal spending might not be an entirely satisfactory long-term response either, because the government's debt is already very large by historical standards",the post
 b2_hhhw,美国,2015,,,,,bern15a_70,web page,"I generally agree with the recent critique of secular stagnation by Jim Hamilton, Ethan Harris, Jan Hatzius, and Kenneth West",the post
 b2_offset,美国,2015,,6,,,bern15a_70,web page,"the positive effects of the housing bubble of the 2000's on consumer demand were largely offset by other special factors, including the negative effects of the sharp increase in world oil prices and the drain on demand created by a trade deficit equal to 6 percent of US output",the post (Hamilton and others)
 b2_international,美国,2015,,,,,bern15a_70,web page,"My greatest concern about Larry's formulation, however, is the lack of attention to the international dimension.",the post
@@ -80,6 +85,8 @@ sr_credible,美国,2015,,,,,summ15_70,web page,it is at least an open question w
 sr_expected,国际,2015,,2,,,summ15_70,web page,Market measures of expected inflation suggest that throughout the industrial world inflation may well fall short of 2 percent for a decade or more.,the post
 sr_negreal,国际,2015,,,,,summ15_70,web page,negative real rates are phenomenon that we observe in practice if not always in theory,the post
 sr_30,美国,2015,,30,,,summ15_70,web page,"The paper by Hamilton, Harris, Hatzius, and West that he cites demonstrates that during the twentieth century, rates in America have been negative at least 30 percent of the time",the post
+sr_agree,国际,2015,,,,,summ15_70,web page,I agree with Ben that the open economy aspects are very important and that excess saving in substantial part has emanated from abroad.,the post
+sr_clearer,国际,2015,,,,,summ15_70,web page,"With the benefit of hindsight, I wish I had been clearer in seeking to resurrect the secular stagnation hypothesis that one should take a global perspective.",the post
 sr_reserves,国际,2015,,,,,summ15_70,web page,I have always listed reserve accumulation and foreign demand for safe assets among the major factors acting to depress real interest rates.,the post
 sr_same,国际,2015,,,,,summ15_70,web page,Secular stagnation and excess foreign saving are best seen alternative ways of describing the same phenomenon.,the post
 sr_wrong,美国,2015,,,,,summ15_70,web page,I would like nothing better than to be wrong as Alvin Hansen was,the post
@@ -117,17 +124,19 @@ rs_hlw,国际,2019,,2017;2.3;1990;2017;2,,,rs19_70,PDF p. 14,"Holston, Laubach, 
 rs_uncertain,国际,2019,,,,,rs19_70,PDF p. 14,despite high uncertainty surrounding the point estimates of these trends,section I
 rs_propensities,国际,2019,,,,,rs19_70,PDF p. 1,in larger part a reflection of changes in saving and investment propensities rather than the safety and liquidity properties of Treasury instruments,the abstract
 rs_debtup,国际,2019,,,,,rs19_70,PDF p. 1,"ceteris paribus, levels of government debt, the extent of pay-as-you-go old-age pensions, and the insurance value of government health",the abstract
-rs_policies,国际,2019,,4;7,,,rs19_70,PDF p. 43,pushed rates up by nearly 4 percentage points to date. This suggests that the private sector R* may have declined by about 7 percentage points,the introduction
+rs_policies,国际,2019,,4;7,,,rs19_70,PDF p. 43,pushed rates up by nearly 4 percentage points to date. This suggests that the private sector R* may have declined by about 7 percentage points,section IV
 rs_unaccounted,国际,2019,,5.5;1,,,rs19_70,PDF p. 43,"add up to a drag of 5.5 percentage points, leaving over 1 percentage point of the decline in private sector R* unaccounted for",section IV
-rs_gap,国际,2019,,10,,,rs19_70,PDF p. 3,has widened by over 10 percent of GDP,the introduction
-rs_japan,日本,2019,,,,,rs19_70,PDF p. 3,face the challenges that Japan has faced over the last decade,the conclusion
+rs_gap,国际,2019,,10,,,rs19_70,PDF p. 3,"with constant real interest rates, the gap between private saving and private investment rates in the industrialized world has widened by over 10 percent of GDP",the introduction
+rs_japan,日本,2019,,,,,rs19_70,PDF p. 3,face the challenges that Japan has faced over the last decade,the introduction
 rs_70,国际,2019,,70;1980,,,rs19_70,PDF p. 10,concluded that the rise in the spread between risky and riskfree rates accounted for about 70 basis points of the decline in risk-free rates. This is less than a quarter of the overall decline in real neutral rates since 1980.,section II (Del Negro and others 2018; Rachel and Smith 2017)
-rs_revisions,国际,2019,,,,,rs19_70,PDF p. 2,radical revisions in the conventional wisdom about monetary policy frameworks,the conclusion
+rs_revisions,国际,2019,,,,,rs19_70,PDF p. 2,radical revisions in the conventional wisdom about monetary policy frameworks,the introduction
 kr_3,国际,2019,,30;3,,,rs19_70,PDF p. 63,"Over the past 30 years, real interest rates in the developed world have fallen by about 3 percent.",Krishnamurthy's comment
 kr_secondorder,国际,2019,,,,,rs19_70,PDF p. 63,the fall in safe rates is not a second-order issue,Krishnamurthy's comment
 kr_maximal,国际,2019,,1;2,,,rs19_70,PDF p. 68,"I have offered a set of maximal computations for the further safe rate decline, estimating this at between 1 and 2 percent.",Krishnamurthy's comment
 kr_uncertain,国际,2019,,,,,rs19_70,PDF p. 63,my computations are subject to considerable uncertainty,Krishnamurthy's comment
 kr_invalidate,国际,2019,,,,,rs19_70,PDF p. 68,My analysis also does not invalidate the policy conclusions of Rachel and Summers.,Krishnamurthy's comment
+kr_space,国际,2019,,,,,rs19_70,PDF p. 69,then it follows that the government has more fiscal space when these convenience yields are high,Krishnamurthy's comment
+kr_strengthened,国际,2019,,,,,rs19_70,PDF p. 69,"Indeed, this fiscal space conclusion is strengthened in the safe asset convenience yield perspective.",Krishnamurthy's comment
 kr_toomuch,国际,2019,,,,,rs19_70,PDF p. 69,"issues too much debt, such debt may no longer be viewed by investors as safe",Krishnamurthy's comment
 bl_date,美国,2019,,2019,,,blanchard19_70,PDF p. 1,WORKING PAPER 19-4 Public Debt and Low Interest Rates Olivier Blanchard February 2019,the cover
 bl_lecture,美国,2019,,,,,blanchard19_70,PDF p. 3,The question I ask in this lecture,section I
@@ -146,12 +155,16 @@ bl_10y,美国,2018,,3;4,,,blanchard19_70,PDF p. 6,"the current 10-year nominal r
 bl_jp10,日本,2018,,0.1;1.4,,,blanchard19_70,PDF p. 3,"The 10-year Japanese nominal rate is 0.1%, compared to forecasts of 10-year nominal growth around 1.4%",section I
 bl_bigif,美国,2019,,,,,blanchard19_70,PDF p. 11,"if we assume that the future will be like the past (admittedly a big if), debt rollovers appear feasible",section II
 bl_adjusted,美国,2019,,3.8;1950,,,blanchard19_70,PDF p. 10,"the average adjusted rate has been lower than either the 1-year or the 10-year rates, averaging 3.8% since 1950",section II
+bl_nonneutral,美国,2019,,1970;1980,,,blanchard19_70,PDF p. 10,"This however largely reflects the non neutrality of taxation to inflation in the 1970s and 1980s, which is much less of a factor today.",section II
+bl_fig56,美国,2019,,5;6,,,blanchard19_70,PDF p. 12,"Figures 5 and 6 show what the evolution of the debt ratio would have been, starting at different dates in the past.",section II
+bl_taxadj,美国,2019,,5;6,,,blanchard19_70,PDF p. 12,"Figure 5 uses the non-tax adjusted rate, and Figure 6 uses the tax-adjusted interest rate.",section II
+bl_appropriate,美国,2019,,6,,,blanchard19_70,PDF p. 12,"Figure 6, which I believe is the more appropriate one, gives an even more optimistic picture",section II
 bl_sheiner,美国,2019,,2018;60;2043,,,blanchard19_70,PDF p. 37,"Estimates by Sheiner (2018) for example suggest, that even under the assumption that the safe rate remains below the growth rate, we may see an increase in the ratio of debt to GDP of close to 60% of GDP between now and 2043.",section III
 bl_bp,美国,2019,,1;2;3,,,blanchard19_70,PDF p. 37,using a standard (but admittedly rather uncertain as well) back-of-the-envelope number that an increase in debt of 1% of GDP increases the safe rate by 2-3 basis points,section III
 bl_reverse,美国,2019,,1.2;1.8,,,blanchard19_70,PDF p. 37,"this would lead to an increase in the safe rate of 1.2% to 1.8%, enough to reverse the inequality between the safe rate and the growth rate",section III
 bl_lockin,美国,2019,,1.1;30,,,blanchard19_70,PDF p. 37,"it can actually lock in a real rate of 1.1% over the next 30 years, a rate below even pessimistic forecasts of growth over the same period",section III
 bl_prob,美国,2019,,200;5;5;15,,,blanchard19_70,PDF p. 37,"Looking at 10year inflation-indexed bonds, and using realized volatility as a proxy for implied volatility (option markets are not deep enough to derive implied volatility directly), suggests that the market puts the probability that the rate will be higher than 200 bp in five years around 5-15%",section III
-bl_third,美国,2019,,,,,blanchard19_70,PDF p. 6,"The third argument is the possibility of multiple equilibria, that if investors expect the government to be unable to fully repay the debt, they may require a risk premium which makes debt harder to pay back and makes their expectations self-fulfilling.",section VI
+bl_third,美国,2019,,,,,blanchard19_70,PDF p. 6,"The third argument is the possibility of multiple equilibria, that if investors expect the government to be unable to fully repay the debt, they may require a risk premium which makes debt harder to pay back and makes their expectations self-fulfilling.",the introduction
 bl_90,美国,2019,,100;90,,,blanchard19_70,PDF p. 38,"If multiple equilibria are present at, say 100% of GDP, they are likely to still be present at 90% as well",section VI
 bl_contingent,美国,2019,,,,,blanchard19_70,PDF p. 38,"rather than embarking on fiscal austerity if it cannot be fully offset by looser monetary policy, it is better to rely on an aggressive contingent fiscal rule to eliminate the bad equilibrium",section VI
 re_date,国际,2021,,939;2021,,,reis21_70,PDF p. 1,BIS Working Papers No 939 The constraint on public debt when r < g but g < m by Ricardo Reis Monetary and Economic Department May 2021,the cover
