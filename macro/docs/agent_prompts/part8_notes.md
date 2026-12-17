@@ -374,7 +374,45 @@ Notes for the later chapters:
   (`WS_CBTA/1.0/Q.<cc>.B.XDF_R_B1GQ._Z.B?format=csv`, adjusted for breaks) answer the SDMX API v2 as CSV; quote each
   country's COMPILATION field in the snapshot's notes. The Fed's rate is the mid-point of its target range (0.125 at
   zero); the euro area's is the main refinancing rate to 17 September 2024 and the deposit facility rate after; the
-  Bank of Japan has no policy rate from 4 April 2013 to 20 September 2016 (42 months missing): leave them empty in
-  figures and say so in the caption.
+  Bank of Japan has no policy rate from 4 April 2013 to 20 September 2016 (the end-of-month series is empty from May
+  2013 to August 2016, 40 months; with the first two months of 2006, 42 missing): leave them empty in figures and say
+  so in the caption.
 - The Brookings Papers' PDFs carry the comments and general discussions: the discussions are the journal's summaries,
   not words spoken; say so when quoting them.
+
+## 第 67 章 `ch:abenomics` 安倍经济学与收益率曲线控制 (`zh/ch67_abenomics.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch67_research.md`. The Bank of Japan's statements of
+January 2013 to October 2026 (the 2% target and the joint statement, QQE and its expansion, the negative rate and its
+questions and answers, yield curve control and its changes of 2018–2023, the exit of March 2024, the rises to 1.25%,
+the purchase plans of 2024 and 2026, the Outlook Report of October 2026), its review of December 2024 (with Tsuru's
+comment), Hausman and Wieland (BPEA 2014, with Bernanke's and Krugman's comments, and 2015), the Reserve Bank of
+Australia's Review of the Yield Target (the case). Data: the Bank of Japan's accounts, monetary base and yen per
+dollar, the BIS's consumer prices for Japan, Chapter 3's yields. Answers Chapter 66's question and hands Chapter 68
+its own (whether cutting deficits in a recession lowers or raises the debt ratio).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 68 (the question; Hausman and Wieland's large
+tax multiplier of 2014), 75 (fiscal dominance in Japan).
+
+Notes for the later chapters:
+- The Bank of Japan's Time-Series Data Search answers
+  `https://www.stat-search.boj.or.jp/api/v1/getDataCode?format=csv&lang=en&db=<DB>&startDate=YYYYMM&endDate=YYYYMM&code=<codes>`
+  with a header that carries the time of the answer (its hash changes every time; compare the data rows). BS01 holds
+  the Bank's accounts at the end of month (MABJMA5B JGBs, MABJMA003 ETFs, MABJMTA total assets, MABJML1 banknotes,
+  MABJML11 current deposits, 100 million yen); MD01 the monetary base (MABS1AN11, monthly average); FM08 yen per
+  dollar (FXERM07, 17:00 in Tokyo, monthly average). Assert the series' names in the header.
+- The BIS's long consumer prices: `WS_LONG_CPI/1.0/M.JP.771?format=csv` (year on year, all items, monthly): not the
+  Bank of Japan's core measure; say so.
+- The Ministry of Finance's constant-maturity yields (`mof_jgb_curves`) differ from the newly issued 10-year bond the
+  Bank targeted: a figure of YCC says so, and the yield crosses the stated bands on some days.
+- The Bank of Japan's statements of July 2018 to December 2025 are mostly web pages (`state_YYYY/kYYMMDDa.htm`);
+  earlier ones, that of March 2024 and those of 2026 are PDFs (`mpr_YYYY/kYYMMDDa.pdf`). Its questions and answers of January 2016 were amended later: say which
+  version was read.
+- The Bank's review of December 2024 is an English translation by its staff; its printed page = PDF page − 7, with two
+  unnumbered front pages; its cover carries a permission notice and contact lines that are not quoted.
+- The review of Chapter 67 found no high-severity problem. It restored several hedges and conditions that the first
+  draft had dropped (the Bank's "as long as necessary", Hausman and Wieland's own estimates, Bernanke's reason before
+  his conclusion, the small part of the 2014 tax rise that the sources could not quantify) and explained the terms at
+  first use (the Policy Board, current accounts, the consumption tax and fiscal year, underlying inflation). In the
+  editor's round, every added reason got its own row (`n16_sato`, `hw_yencpi`, `bc_credible`, `bc_modest`,
+  `hw15_vary`); for the later chapters, quote the condition with the claim when a source states both.

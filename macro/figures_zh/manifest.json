@@ -2,6 +2,8 @@
   "language": "zh",
   "font": "Macro Noto Sans SC",
   "figures": [
+    "abe_prices",
+    "abe_ycc",
     "accounts_balances",
     "accounts_chain",
     "accounts_china",

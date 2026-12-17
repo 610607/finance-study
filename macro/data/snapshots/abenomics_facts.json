@@ -1,0 +1,240 @@
+{
+  "title": "Abenomics and yield curve control: quotations of the Bank of Japan's statements on monetary policy of 22 January 2013 (with the joint statement of the Government and the Bank), 4 April 2013, 31 October 2014, 29 January 2016 (with the key points in questions and answers), 21 September 2016, 31 July 2018, 19 March 2021, 20 December 2022, 28 July 2023, 31 October 2023, 19 March 2024, 31 July 2024, 24 January 2025, 19 December 2025, 16 June 2026 (with the plan for JGB purchases), 18 September 2026 and 30 October 2026 (with the Outlook Report), the Bank's Review of Monetary Policy from a Broad Perspective (December 2024), the Governor's profile, Hausman and Wieland (2014, 2015) with the comments and the general discussion, the Reserve Bank of Australia's Review of the Yield Target (2022) and its copyright notice, and the Library of Congress's record of Shinzō Abe",
+  "source": "boj.or.jp (the statements, the key points, the plan, the Outlook Report, the review, the Governor's profile); brookings.edu (the two Brookings Papers); rba.gov.au (the review of the yield target, the copyright notice); id.loc.gov (the name authority record)",
+  "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2013/k130404a.pdf",
+  "series": "id, dynasty (the country: 日本, 澳大利亚), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch67.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page, or the PDF page where the document prints no page number; 'web page' for the HTML pages; 'MADS/RDF record' for the Library of Congress), quote (verbatim from the text of the page, the strings of the record or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "The Bank of Japan's statements, key points, plan, Outlook Report, review and the Governor's profile: the Bank's terms allow its material to be copied with the Bank credited as the source (row bjcr of alternatives_facts); the review's cover carries a permission notice for commercial use, which the book does not need. The Brookings Papers (Brookings Institution): short phrases in Chinese translation, the pages cited. The Reserve Bank of Australia's review: 'provided under a Creative Commons Attribution 4.0 International License' (row rba_copy), the RBA attributed. The Library of Congress's authority record: a work of the United States government (17 U.S.C. § 105). No figure, chart or table of any source is reproduced: the chapter's figures are drawn from the Ministry of Finance's yields (snapshot mof_jgb_curves), the Bank of Japan's time-series data and the BIS's consumer prices (snapshot abenomics_data). No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: Hausman and Wieland's acknowledgments, the review's contact and permission lines and the address and telephone lines of the Bank of Japan's pages are left out.",
+  "used_in": [
+    67
+  ],
+  "fetch": "data/fetch/abenomics67.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 67 (references_zh.tex): boj2013a, boj2013b, boj2013c, boj2014, boj2016a, boj2016c, boj2016b, boj2018, boj2021, boj2022, boj2023a, boj2023b, boj2024, boj2024b, boj2024c, boj2025a, boj2025b, boj2026a, boj2026b, boj2026c, boj2026d, boj2026e, hausman2014, hausman2015, rba2022, bojueda, loc67; boj2016a, boj2016b and boj2024 are items of Chapter 3's block.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; the strings of the JSON record; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Hausman and Wieland (2014) carry the comments of Ben S. Bernanke and Paul Krugman and the general discussion in the same PDF: the rows of the general discussion (hd_timidity, hd_measures, hd_gagnon, hd_orphanides, hd_debt) quote the journal's summary of what each participant said, not the words spoken; the rows bc_* and pk_* quote the written comments. The rows ts_* quote Kotaro Tsuru's comments printed in the Bank's review; the rows rv_* quote the Bank's own view. The key points of January 2016 were amended after the day (row qa_added). Readings of the numbers (checks/check_ch67.py): the figures its rules name, in order (a row without rules reads none); English cardinals as numbers.",
+  "sources": {
+    "bj1301a_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2013/k130122a.pdf",
+      "format": "pdf",
+      "sha256": "7e73fda1dbc7fb322efe0eaadd153c614888695c1c2a0029e6a3c1d2eb586a05",
+      "version": "Bank of Japan, 'Introduction of the \"Price Stability Target\" and the \"Open-Ended Asset Purchasing Method\"', statement on monetary policy, 22 January 2013, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj1301c_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2013/k130122c.pdf",
+      "format": "pdf",
+      "sha256": "8cea71984c10ba009513523c0440f7e32010011c41caff16741aa751741fcc53",
+      "version": "Bank of Japan, 'Joint Statement of the Government and the Bank of Japan on Overcoming Deflation and Achieving Sustainable Economic Growth', 22 January 2013, the PDF on the Bank of Japan's website (the first page prints no page number; the second prints 1)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj1304_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2013/k130404a.pdf",
+      "format": "pdf",
+      "sha256": "808a67d9016cf22ea6e4129f2084a5a0f2ca63e8b4af8d832aacf8d90fac3d0f",
+      "version": "Bank of Japan, 'Introduction of the \"Quantitative and Qualitative Monetary Easing\"', statement on monetary policy, with its attachment, 4 April 2013, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj1410_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2014/k141031a.pdf",
+      "format": "pdf",
+      "sha256": "22cca5439f40ca355156becc9f819f592bde7f009c2d205e08bee439c0044481",
+      "version": "Bank of Japan, 'Expansion of the Quantitative and Qualitative Monetary Easing', statement on monetary policy, 31 October 2014, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj1601a_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2016/k160129a.pdf",
+      "format": "pdf",
+      "sha256": "604f4b9bb33f131864eb3f83dccb47bb15b3b9747e777b4c45caa19315500e90",
+      "version": "Bank of Japan, 'Introduction of \"Quantitative and Qualitative Monetary Easing with a Negative Interest Rate\"', statement on monetary policy, with its attachment, 29 January 2016, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj1601b_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2016/k160129b.pdf",
+      "format": "pdf",
+      "sha256": "f810569ffd3e1b56ece6ef1ed652d40a640a4451d17b3ec0e5b0d315b60c9df7",
+      "version": "Bank of Japan, 'Key Points of Today's Policy Decisions' (reference, with questions and answers), dated 29 January 2016 and amended later, the version read in December 2026, the PDF on the Bank of Japan's website (the file prints no page numbers)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj1609a_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2016/k160921a.pdf",
+      "format": "pdf",
+      "sha256": "c15180b02d80fd86300bdcefbaa01cf27ef607b2ad8f32bbb4aafb59374804cb",
+      "version": "Bank of Japan, 'New Framework for Strengthening Monetary Easing: \"Quantitative and Qualitative Monetary Easing with Yield Curve Control\"', statement on monetary policy, 21 September 2016, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj1807_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2018/k180731a.htm",
+      "format": "html",
+      "sha256": "9b4735f9bce99ddb6d44aef9749616055ad30b98a2344ebffff72edcd1ad5f53",
+      "version": "Bank of Japan, 'Strengthening the Framework for Continuous Powerful Monetary Easing', statement on monetary policy, 31 July 2018, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2103_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2021/k210319a.htm",
+      "format": "html",
+      "sha256": "53a0fa21ad6b98ab59d26891c6f568ed1237ebf050fb8b35ddbb97b261cca083",
+      "version": "Bank of Japan, 'Further Effective and Sustainable Monetary Easing', statement on monetary policy, 19 March 2021, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2212_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2022/k221220a.htm",
+      "format": "html",
+      "sha256": "cd230274c97700f9a73aafb5b05288a306cc97f29377f985eeb4fbaf988640bb",
+      "version": "Bank of Japan, 'Statement on Monetary Policy', 20 December 2022, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2307_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2023/k230728a.htm",
+      "format": "html",
+      "sha256": "58ea5a820f14793e75a3e09609d345ee4c7f5a99e188be9efc994595bf9a86f5",
+      "version": "Bank of Japan, 'Statement on Monetary Policy', 28 July 2023, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2310_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2023/k231031a.htm",
+      "format": "html",
+      "sha256": "b18b411d136ff60eddbc0e080fa832714607dd66fd9931fdd48e61730b50aa9c",
+      "version": "Bank of Japan, 'Statement on Monetary Policy', 31 October 2023, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2403_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2024/k240319a.pdf",
+      "format": "pdf",
+      "sha256": "e07e26da39f4428bd5be1c870d7ec2229a98d0428f687b19fef220c6cc70e851",
+      "version": "Bank of Japan, 'Changes in the Monetary Policy Framework', statement on monetary policy, 19 March 2024, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2407_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240731a.htm",
+      "format": "html",
+      "sha256": "26ea1c361b42399646a1de587b721fe5b91a5ee2daaf0cc254fc047177cb6ba6",
+      "version": "Bank of Japan, 'Change in the Guideline for Money Market Operations and Decision on the Plan for the Reduction of the Purchase Amount of Japanese Government Bonds', statement on monetary policy, 31 July 2024, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2412b_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2024/k241219b.pdf",
+      "format": "pdf",
+      "sha256": "17bcf918f5ff16975c56e4bb13ee4eb035a5d648dbc900fd1456222707126d53",
+      "version": "Bank of Japan, 'Review of Monetary Policy from a Broad Perspective', English translation prepared by the Bank's staff, December 2024, the PDF on the Bank of Japan's website (printed page = PDF page - 7); the permission notice and the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2501_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250124a.htm",
+      "format": "html",
+      "sha256": "ca9ae15712d28f828c35880f4d86b70d5b2e516405dde7ee3d77d259f7a9939c",
+      "version": "Bank of Japan, 'Change in the Guideline for Money Market Operations', statement on monetary policy, 24 January 2025, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2512_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k251219a.htm",
+      "format": "html",
+      "sha256": "c2919ea70749595db70751db0051556b2f2d67e81c49395f3cb78d37079888de",
+      "version": "Bank of Japan, 'Change in the Guideline for Money Market Operations', statement on monetary policy, 19 December 2025, the page of the Bank of Japan's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2606a_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+      "format": "pdf",
+      "sha256": "93fe8f756750d1b38be0b42887dddb69f78bfc00b701c8edc77052101cf9a399",
+      "version": "Bank of Japan, 'Change in the Guideline for Money Market Operations', statement on monetary policy, 16 June 2026, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2606b_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616b.pdf",
+      "format": "pdf",
+      "sha256": "1650fc676f00f2a0bd91bf28b7b9147819857423bdd5553ebd2f4772d94c498f",
+      "version": "Bank of Japan, 'Plan for the Outright Purchases of Japanese Government Bonds', 16 June 2026, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2609_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
+      "format": "pdf",
+      "sha256": "36d7aa63ff283e25dcc07bc1f6e0caaad8e6764d30cf22433b5c2dd0b6bda391",
+      "version": "Bank of Japan, 'Change in the Guideline for Money Market Operations', statement on monetary policy, 18 September 2026, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2610a_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
+      "format": "pdf",
+      "sha256": "f62859324bd87cc493b9bd2ec09b9030012602cfe66b7298543ad7cffc97a044",
+      "version": "Bank of Japan, 'Statement on Monetary Policy', 30 October 2026, the PDF on the Bank of Japan's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bj2610b_67": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030b.pdf",
+      "format": "pdf",
+      "sha256": "87a416cfc4100c5d7281146186b06724ed352f5bd176266f93b3cffc6b539510",
+      "version": "Bank of Japan, 'Outlook Report (October 2026)', the baseline scenario and the Policy Board's forecasts, 30 October 2026, the PDF on the Bank of Japan's website (the first page prints no page number)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "hw14_67": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2016/07/2014a_Hausman.pdf",
+      "format": "pdf",
+      "sha256": "73dcb6e4ecadd9a33fa2ba8f00584a816b248ffe7a974f2a35344d2c3d1fbefe",
+      "version": "Joshua K. Hausman and Johannes F. Wieland, 'Abenomics: Preliminary Analysis and Outlook', Brookings Papers on Economic Activity, Spring 2014, pp. 1-76, with the comments of Ben S. Bernanke and Paul Krugman and the general discussion (printed page = PDF page), the PDF on the Brookings Institution's website; the authors' thanks are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "hw15_67": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2015/09/HausmanTextFall15BPEA.pdf",
+      "format": "pdf",
+      "sha256": "defe58577d99e9143c9e586fc31dfb56d09ed75559111fbe7f3e12f8641b0ae3",
+      "version": "Joshua K. Hausman and Johannes F. Wieland, 'Overcoming the Lost Decades? Abenomics after Three Years', Brookings Papers on Economic Activity, Fall 2015, pp. 385-431 (printed page = PDF page + 384), the PDF on the Brookings Institution's website; the acknowledgments are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "rba22_67": {
+      "url": "https://www.rba.gov.au/monetary-policy/reviews/yield-target/pdf/review-of-the-yield-target.pdf",
+      "format": "pdf",
+      "sha256": "4751c6e5aa7f62287e0adb1d392caf6b8b5ad931ea640c180bd044a053d5d36b",
+      "version": "Reserve Bank of Australia, 'Review of the Yield Target' (2022; the PDF prints no date) (printed page = PDF page - 1), the PDF on the Reserve Bank of Australia's website, linked from https://www.rba.gov.au/monetary-policy/reviews/yield-target/",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ueda_67": {
+      "url": "https://www.boj.or.jp/en/about/organization/policyboard/gv_ueda.htm",
+      "format": "html",
+      "sha256": "e414ec8e3d6caf6f189a0edf0fa1db302b942a3d45f51629b074e0f85826fd9c",
+      "version": "Bank of Japan, 'Governor: UEDA Kazuo', the page of the Bank of Japan's website, read as text (tags removed); the address and telephone lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "loc_abe67": {
+      "url": "https://id.loc.gov/authorities/names/nr97036852.madsrdf.json",
+      "format": "json",
+      "sha256": "c3e1a723e00d43da4ee1307e4872fbf3697408aaf8a207a8c7dff981d804adba",
+      "version": "Library of Congress, Name Authority File, Abe, Shinzō, 1954-2022 (nr97036852), the MADS/RDF record (JSON-LD) on id.loc.gov, read as its strings",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "rbacopy_67": {
+      "url": "https://www.rba.gov.au/copyright/",
+      "format": "html",
+      "sha256": "4b5731dc735fefb7ebf9d1df311083f36cefa1bb0eebb41dd87d844551cb03c1",
+      "version": "Reserve Bank of Australia, 'Copyright and Disclaimer Notice', the page of the RBA's website, read as text (tags removed)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    }
+  }
+}
