@@ -1,0 +1,48 @@
+{
+ "title": "U.S. trade in goods with the world, China, Mexico and Vietnam, monthly and annual, 2016-2026, for Chapter 78",
+ "source": "U.S. Census Bureau, Foreign Trade, the country pages 'Trade in Goods with ...' (World, China, Mexico, Vietnam)",
+ "url": "https://www.census.gov/foreign-trade/balance/c0015.html",
+ "series": "partner (World, China, Mexico, Vietnam, as the page's headings name them); year; month (1-12, or 'total' for the TOTAL row of the year); exports and imports, millions of U.S. dollars on a nominal basis, not seasonally adjusted, as the page prints them (without the thousands separators)",
+ "retrieved": "2026-12-17",
+ "license": "U.S. Census Bureau: a work of the United States government, in the public domain. The book cites it and says which statements are its own calculation.",
+ "used_in": [
+  78
+ ],
+ "fetch": "data/fetch/fragmentation78.py",
+ "citation": "census78",
+ "notes": "Each page prints, for every year, the months for which there was trade and a TOTAL row; 'Details may not equal totals due to rounding' (the pages' note): data/fetch/fragmentation78.py checks that the months add up to the TOTAL row within 1 million dollars and that exports less imports equal the balance the page prints. The year 2026 runs from January to October, the last month the pages printed on the day they were read. The pages are revised with each annual revision; the snapshot is the version of the day it was read.",
+ "documents": {
+  "census_world78": {
+   "url": "https://www.census.gov/foreign-trade/balance/c0015.html",
+   "format": "html",
+   "sha256": "92e3f4a6b3abaab0f3a176717c5fa0f3c8ab4bb3a1ae67ff4c8be9e99d0e6307",
+   "version": "U.S. Census Bureau, Foreign Trade, 'Trade in Goods with World': U.S. trade in goods with World, not seasonally adjusted, millions of U.S. dollars, monthly, 1985-2026 (web page, retrieved 2026-12-17; the year 2026 runs to October)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "census_china78": {
+   "url": "https://www.census.gov/foreign-trade/balance/c5700.html",
+   "format": "html",
+   "sha256": "3061497925063ebeff9bb260738b4390355592faa6054306ae019a399f3cee5f",
+   "version": "U.S. Census Bureau, Foreign Trade, 'Trade in Goods with China': U.S. trade in goods with China, not seasonally adjusted, millions of U.S. dollars, monthly, 1985-2026 (web page, retrieved 2026-12-17; the year 2026 runs to October)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "census_mexico78": {
+   "url": "https://www.census.gov/foreign-trade/balance/c2010.html",
+   "format": "html",
+   "sha256": "a7f218b84d3853c91bf00b4e20db12266b4b7561f74d29be2e11d4ff42c1122c",
+   "version": "U.S. Census Bureau, Foreign Trade, 'Trade in Goods with Mexico': U.S. trade in goods with Mexico, not seasonally adjusted, millions of U.S. dollars, monthly, 1985-2026 (web page, retrieved 2026-12-17; the year 2026 runs to October)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "census_vietnam78": {
+   "url": "https://www.census.gov/foreign-trade/balance/c5520.html",
+   "format": "html",
+   "sha256": "2d840f55321d60dfd9981ca1900eecde81c85b1a9ca9947cf7afa5c0213b1369",
+   "version": "U.S. Census Bureau, Foreign Trade, 'Trade in Goods with Vietnam': U.S. trade in goods with Vietnam, not seasonally adjusted, millions of U.S. dollars, monthly, 1985-2026 (web page, retrieved 2026-12-17; the year 2026 runs to October)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

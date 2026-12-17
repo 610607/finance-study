@@ -1,0 +1,248 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+eo_date,美国,2025,,14257;2;2025,,,eo14257_78,p. 15041 (PDF p. 1),"Executive Order 14257 of April 2, 2025",the heading
+eo_threat,美国,2025,,,,,eo14257_78,p. 15041 (PDF p. 1),"as indicated by large and persistent annual U.S. goods trade deficits, constitute an unusual and extraordinary threat to the national security and economy of the United States",the finding
+eo_emergency,美国,2025,,,,,eo14257_78,p. 15041 (PDF p. 1),I hereby declare a national emergency with respect to this threat.,the next sentences of the finding
+eo_12tn,美国,2024,,40;5;1.2;2024,,,eo14257_78,p. 15044 (PDF p. 4),"which have grown by over 40 percent in the past 5 years alone, reaching $1.2 trillion in 2024","section 1, National Emergency"
+eo_10pc,美国,2025,,10,,,eo14257_78,p. 15045 (PDF p. 5),subject to an additional ad valorem rate of duty of 10 percent,section 3(a)
+eo_apr5,美国,2025,,12;1;5;2025,,,eo14257_78,p. 15045 (PDF p. 5),"on or after 12:01 a.m. eastern daylight time on April 5, 2025","section 3(a), the 10 percent"
+eo_apr9,美国,2025,,12;1;9;2025,,,eo14257_78,p. 15045 (PDF p. 5),"at 12:01 a.m. eastern daylight time on April 9, 2025, all articles from trading partners enumerated in Annex I to this order","section 3(a), the country-specific rates"
+eo_cn34,美国,2025,,34,,,eo14257_78,p. 15049 (PDF p. 9),China 34%,Annex I
+eo_eu20,美国,2025,,20,,,eo14257_78,p. 15049 (PDF p. 9),European Union 20%,Annex I
+eo_jp24,美国,2025,,24,,,eo14257_78,p. 15049 (PDF p. 9),Japan 24%,Annex I
+eo_vn46,美国,2025,,46,,,eo14257_78,p. 15050 (PDF p. 10),Vietnam 46%,Annex I
+eo_annex2,美国,2025,,,,,eo14257_78,p. 15046 (PDF p. 6),"other products enumerated in Annex II to this order, including copper, pharmaceuticals, semiconductors, lumber articles, certain critical minerals, and energy and energy products","section 3(b)(iv), goods not subject to the duties"
+eo_jobs,美国,2024,,1997;2024;5,,,eo14257_78,p. 15043 (PDF p. 3),"From 1997 to 2024, the United States lost around 5 million manufacturing jobs",the findings on manufacturing
+eo_11pc,美国,2025,,11,,,eo14257_78,p. 15044 (PDF p. 4),"Today, manufacturing represents just 11 percent of U.S. gross domestic product",the findings on manufacturing
+eo66_date,美国,2025,,14266;9;2025,,,eo14266_78,p. 15625 (PDF p. 1),"Executive Order 14266 of April 9, 2025",the heading
+eo66_84,美国,2025,,9;2025;8;2025;84,,,eo14266_78,p. 15625 (PDF p. 1),"On April 9, 2025, the State Council Tariff Commission of the PRC announced that, in response to the Executive Order dated April 8, 2025, an 84 percent tariff would be imposed on all goods imported into the PRC originating from the United States",the order's account of China's retaliation
+eo66_75,美国,2025,,75,,,eo14266_78,p. 15626 (PDF p. 2),more than 75 other foreign trading partners,"'..., including countries enumerated in Annex I to Executive Order 14257, have approached the United States'"
+eo66_suspend,美国,2025,,90,,,eo14266_78,p. 15626 (PDF p. 2),"to temporarily suspend, for a period of 90 days, except with respect to the PRC, application of the individual ad valorem duties",the reason for section 2
+eo66_10,美国,2025,,10,,,eo14266_78,p. 15626 (PDF p. 2),"shall be, consistent with law, subject to an additional ad valorem rate of duty of 10 percent, subject to all applicable exceptions","section 2, from 12:01 a.m. on April 10, 2025 until July 9, 2025"
+eo66_125,美国,2025,,125,,,eo14266_78,p. 15626 (PDF p. 2),and by inserting ‘‘125%’’ in lieu thereof,section 3(b): heading 9903.01.63 amended by deleting '84%'
+eo66_apr10,美国,2025,,12;1;10;2025,,,eo14266_78,p. 15626 (PDF p. 2),"on or after 12:01 a.m. eastern daylight time on April 10, 2025","section 3, effective date"
+sc_date,美国,2026,,24;1287;5;2025;20;2026,,,scotus_78,"syllabus, p. 1 (PDF p. 1)","No. 24–1287. Argued November 5, 2025—Decided February 20, 2026","the syllabus, its heading"
+sc_roberts,美国,2026,,,,,scotus_78,"syllabus, p. 6 (PDF p. 6)","ROBERTS, C. J., announced the judgment of the Court and delivered the opinion of the Court with respect to Parts I, II–A–1, and II–B, in which SOTOMAYOR, KAGAN, GORSUCH, BARRETT, and JACKSON, JJ., joined","the syllabus, its last paragraph"
+sc_dissent,美国,2026,,,,,scotus_78,"syllabus, p. 6 (PDF p. 6)","KAVANAUGH, J., filed a dissenting opinion, in which THOMAS and ALITO, JJ., joined.","the syllabus, its last paragraph; 'THOMAS, J., filed a dissenting opinion.' before it"
+sc_refund,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 6 (PDF p. 113)","may be required to refund billions of dollars to importers who paid the IEEPA tariffs, even though some importers may have already passed on costs to consumers or others",the dissent: 'The United States ...'
+sc_mess,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 6 (PDF p. 113)","As was acknowledged at oral argument, the refund process is likely to be a “mess.”","the dissent, after the refunds"
+sc_restrict,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 63 (PDF p. 170)",So the Court’s decision is not likely to greatly restrict Presidential tariff authority going forward.,the dissent's conclusion
+sc_syllabus,美国,2026,,,,,scotus_78,"syllabus, p. 1 (PDF p. 1)",The syllabus constitutes no part of the opinion of the Court but has been prepared by the Reporter of Decisions for the convenience of the reader.,the note at the head of the syllabus
+sc_1977,美国,1977,,1977,,,scotus_78,"opinion of the Court, p. 2 (PDF p. 8)","Enacted in 1977, IEEPA gives the President economic tools to address significant foreign threats.",Part I-A of the opinion of the Court
+sc_other,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 62 (PDF p. 169)",the Court’s decision might not prevent Presidents from imposing most if not all of these same sorts of tariffs under other statutory authorities,"the dissent: 'That said, with respect to tariffs in particular, ...'"
+sc_s122,美国,2026,,122;1974,,,scotus_78,"KAVANAUGH, J., dissenting, p. 62 (PDF p. 169)",Section 122 of the Trade Act of 1974 permits the President to impose a “temporary import surcharge” to “deal with large and serious United States balance-of-payments deficits.”,the dissent's first example
+sc_silent,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 63 (PDF p. 170)","The Court says nothing today about whether, and if so how, the Government should go about returning the billions of dollars that it has collected from importers.","the dissent, on refunds"
+sc_wise,美国,2026,,,,,scotus_78,"KAVANAUGH, J., dissenting, p. 63 (PDF p. 170)",The tariffs at issue here may or may not be wise policy.,the dissent's last paragraph
+pr_date,美国,2026,,11012;20;2026,,,p11012_78,p. 9339 (PDF p. 1),"Proclamation 11012 of February 20, 2026",the heading
+pr_122,美国,2026,,122;1974,,,p11012_78,p. 9339 (PDF p. 1),section 122 of the Trade Act of 1974,paragraph 3
+pr_primary,美国,2024,,1960;2024,,,p11012_78,p. 9340 (PDF p. 2),the annual balance on the United States primary income turned negative for the first time since at least 1960 in 2024,"paragraph 9, 'As my advisors have also informed me, ...'"
+pr_ca4,美国,2024,,2024;4.0,,,p11012_78,p. 9340 (PDF p. 2),"Indeed, in 2024, the United States maintained a current account deficit of 4.0 percent of gross domestic product (GDP)","paragraph 9, 'Indeed, in 2024, the United States maintained ...'"
+pr_niip,美国,2024,,90;41;2010;2020,,,p11012_78,p. 9340 (PDF p. 2),"was negative 90 percent, a sharp deterioration from the average of negative 41 percent in the decade between 2010 and 2020","paragraph 10, the net international investment position as a share of GDP"
+pr_10,美国,2026,,150;10,,,p11012_78,p. 9341 (PDF p. 3),"I impose, for a period of 150 days, a temporary import surcharge of 10 percent ad valorem",paragraph 13
+pr_feb24,美国,2026,,24;2026,,,p11012_78,p. 9341 (PDF p. 3),"on articles imported into the United States, effective February 24, 2026",paragraph 13
+pr_15,美国,2026,,150;15,,,p11012_78,p. 9342 (PDF p. 4),"150 days unless extended by an Act of the Congress, a temporary import surcharge up to 15 percent ad valorem","paragraph 17, the proclamation's account of section 122"
+pr_jul24,美国,2026,,24;2026,,,p11012_78,p. 9343 (PDF p. 5),"July 24, 2026","'... shall continue in effect through 12:01 a.m. eastern daylight time on July 24, 2026'"
+pr_usmca,美国,2026,,,,,p11012_78,p. 9341 (PDF p. 3),articles that are entered free of duty as a good of Canada or Mexico,"the exceptions, (l)"
+gn_100yr,美国,2025,,2025;100,,,gn_78,p. 1 (PDF p. 2),"In 2025, statutory tariff rates on U.S. imports rose to levels not seen in over one hundred years.",abstract
+gn_100pc,美国,2025,,100,,,gn_78,p. 1 (PDF p. 2),tariff pass-through to U.S. import prices is almost 100 percent,abstract
+gn_27,美国,2025,,2025;27,,,gn_78,p. 1 (PDF p. 2),"At the end of September 2025, the tradeweighted average statutory rate sat at 27 percent.",section 1
+gn_dollar,美国,2025,,,,,gn_78,p. 2 (PDF p. 3),"most models predict that the tariffs should lead to an appreciation of the U.S. dollar, which would mute the rise in import prices but impair demand for U.S. exports","section 1, the third prediction"
+gn_reasons,美国,2025,,,,,gn_78,p. 2 (PDF p. 3),"Agreement (USMCA), and evasion and heterogeneous enforcement all contribute to the large gap between statutory and actual rates","section 1, the statutory-actual gap: 'Shipment lags, product- and company-specific exemptions, utilization of the United States-Mexico-Canada Agreement (USMCA), ...'"
+gn_importer,美国,2025,,10,,,gn_78,p. 2 (PDF p. 3),"Legally, the U.S. importer has the full responsibility to pay the tariff to the U.S. Customs and Border Protection, typically within 10 days of when imports physically enter the United States.",footnote 2
+gn_8094,美国,2025,,80;2018;2019;94;2025,,,gn_78,p. 3 (PDF p. 4),"Our preferred methodology results in an estimated tariff pass-through rate of 80 percent during 2018-2019 and 94 percent during 2025, although the higher rate in the recent episode likely reflects the shorter horizon we can study.",section 1
+gn_notdrop,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),"its costs are largely borne by the United States, as exporters have, on average, not dropped their prices","section 1, on 2025"
+gn_erpt,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),"By contrast, exchange rate pass-through into U.S. import prices is low across both periods.",section 1
+gn_plus1,美国,2025,,1;1,,,gn_78,p. 3 (PDF p. 4),prototypical “+1” countries in the so-called “China+1” strategy,"'For example, India and Vietnam, ...'"
+gn_routed,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),as opposed to value added in China that is now simply routed through these exporters,"'Future analysis will be needed to determine the extent to which these increases reflect Indian and Vietnamese value added, ...'"
+gn_miss,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),may miss some important examples of low tariff pass-through,"footnote 3: 'Our analyses, which typically rely on aggregated U.S. import price indices, ...'"
+gn_japan,美国,2025,,,,,gn_78,p. 3 (PDF p. 4),Japanese automakers cut prices on shipments to the United States relative to prices on shipments to other markets,"footnote 3, after International Monetary Fund (2025)"
+gn_weakened,美国,2025,,2018;2019;2025,,,gn_78,p. 4 (PDF p. 5),"After the 2018-2019 tariffs, the dollar exchange rate moved in the predicted direction. However, this has not been the case in 2025, as the dollar has depreciated significantly.",section 1
+gn_eq5,美国,2025,,,,,gn_78,p. 28 (PDF p. 29),the decline in the ex-tariff dollar value of imports from the increase in tariffs must be matched with an equal decline in the dollar value of exports,"section 8.1, the assumption of an unchanged trade deficit"
+gn_sigma,美国,2025,,1,,,gn_78,p. 28 (PDF p. 29),where σ > 1 is the common elasticity of demand for both exports and imports,"section 8.1, equation (5)"
+gn_phi0,美国,2025,,0;0,,,gn_78,p. 28 (PDF p. 29),When ϕ = 0 all of the costs of the exporter are unchanged in dollars. Consequently exchange rate pass-through equals 0.,section 8.1
+gn_onetoone,美国,2025,,,,,gn_78,p. 28 (PDF p. 29),the dollar appreciates on-to-one with the size of the tariff increase,section 8.1 (the paper's spelling 'on-to-one')
+gn_phiup,美国,2025,,14,,,gn_78,p. 28 (PDF p. 29),"As ϕ increases and we move to the right of Figure 14, pass-through increases, and the extent of dollar appreciation declines.",section 8.1
+gn_gamma0,美国,2025,,0,,,gn_78,p. 28 (PDF p. 29),we assume a constant marginal cost and constant elasticity of demand (Γ = Φ = 0),footnote 31
+gn_8pp,美国,2020,,2018;2020;8,,,gn_78,p. 29 (PDF p. 30),"from early 2018 to late 2020, the actual tariff on U.S. imports from China increased by about 8 percentage points. This was roughly the same magnitude as the dollar’s appreciation relative to the renminbi during that same period",section 8.2
+gn_weaken25,美国,2025,,2025,,,gn_78,p. 29 (PDF p. 30),"In 2025, however, the dollar has weakened, not strengthened.",section 8.2
+gn_disconnect,美国,2025,,,,,gn_78,p. 30 (PDF p. 31),"the recent dollar movement has defied theory, even qualitatively, by depreciating instead of appreciating","section 8.3, 'Unlike 2018-19, ...'"
+gn_uncert,美国,2025,,2025,,,gn_78,p. 30 (PDF p. 31),"when “Liberation Day” tariffs were announced in April 2025, it led to a large surge in uncertainty and to expectations that the U.S. economy would slow, prompting the Fed to cut interest rates faster and leading to a dollar depreciation","section 8.3, 'More likely, we believe, ... when “Liberation Day” tariffs were announced in April 2025, ...'"
+gn_hedge,美国,2025,,,,,gn_78,p. 30 (PDF p. 31),reports suggest foreign investors started hedging their dollar,section 8.3
+gn_actualdef,美国,2025,,10,,,gn_78,p. 5 (PDF p. 6),"To calculate this “Actual” rate, we divide the tariff revenues that the U.S. government collects each month on imports from each exporter-HTS10 by the value of those imports.",section 2.1
+gn_141,美国,2025,,14.1,,,gn_78,p. 5 (PDF p. 6),remained at only 14.1 percent by the end of September,"section 2.1, the actual rate"
+gn_1930s,美国,2025,,1930,,,gn_78,p. 5 (PDF p. 6),"This is the highest level since at least the late 1930s, a time when import spending relative to GDP was less than half what it is today.","section 2.1, after 'September sits at 27.4 percent.' (the statutory rate)"
+gn_catchup,美国,2025,,,,,gn_78,p. 9 (PDF p. 10),Will the actual rate “catch up” with the statutory rate? Probably not.,section 2.2
+gn_weaker,美国,2025,,,,,gn_78,p. 9 (PDF p. 10),where a higher value of e implies a weaker U.S. dollar,"section 3, before equation (1)"
+gn_eq1,美国,2025,,,,,gn_78,p. 9 (PDF p. 10),The direct effect of changes in tariffs and exchange rates on the tariff-inclusive dollar import price is given,"section 3, equation (1): dpF + dτ = dτ/(1+Γ+Φ) + ϕ de/(1+Γ+Φ)"
+gn_eq3,美国,2025,,,,,gn_78,p. 13 (PDF p. 14),we can calculate the tariff-inclusive pass-through to import prices for these exporters as,"section 4, equation (3): (ex-tariff price change + tariff change) / tariff change"
+gn_cn12,美国,2025,,6;12;2025,,,gn_78,p. 13 (PDF p. 14),"Figure 6a plots the 12-month change through September 2025 in the (exclusive of tariffs, or “ex-tariff”) price of U.S. imports against the increase in the tariff rate applied on that exporter over that same period",section 4
+gn_raw,美国,2025,,,,,gn_78,p. 14 (PDF p. 15),Detrended Price Price Acceleration Raw Price,"Table 1, the heads of the three columns of pass-through (the last is the raw price pass-through)"
+gn_cn25,美国,2025,,2.5,,,gn_78,p. 13 (PDF p. 14),The ex-tariff price of U.S. imports from China declined by 2.5 percent,"section 4, the 12 months through September 2025"
+gn_cn28,美国,2025,,28.0;0.94;0.95;0.91,,,gn_78,p. 14 (PDF p. 15),China 28.0 0.94 0.95 0.91,"Table 1: tariff change (pp), detrended, price-acceleration and raw pass-through"
+gn_crude,美国,2025,,1,,,gn_78,p. 14 (PDF p. 15),The measures of pass-through in Table 1 are crude.,section 4
+gn_nooffset,美国,2025,,,,,gn_78,p. 14 (PDF p. 15),We find no evidence in the country- and region-level BLS import price indices of ex-tariff price declines that largely offset the imposed tariffs.,section 4
+gn_fn30,美国,2025,,,,,gn_78,p. 28 (PDF p. 29),we assume that monetary policy successfully targets a fixed aggregate price level and the consumption level also remains unchanged,footnote 30
+gn_close0,美国,2025,,0,,,gn_78,p. 28 (PDF p. 29),"Exchange rate pass-through into U.S. import prices was close to 0, so we might expect the dollar to appreciate by an amount comparable to the actual tariff increase.","section 8.2, 2018-2019"
+arw_283,美国,2018,,283;10;50,,,arw_78,p. 1 (PDF p. 3),"$283 billion of U.S. imports, with rates ranging between 10% and 50%","'Over the course of 2018, the Trump administration imposed import tariffs on approximately ...'"
+arw_121,美国,2018,,16;121,,,arw_78,p. 1 (PDF p. 3),retaliated with tariffs averaging 16% on approximately $121 billion of U.S. exports,"'In response, U.S. trading partners, especially China, have ...'"
+arw_complete,美国,2018,,,,,arw_78,p. 1 (PDF p. 3),complete passthrough of the tariffs into domestic prices of imported goods,section 1
+arw_incidence,美国,2018,,,,,arw_78,p. 1 (PDF p. 3),which implies that the full incidence of the tariff has fallen on domestic consumers so far,"section 1, after 'we find little evidence of such an improvement in the terms of trade up to now'"
+arw_insuff,美国,2018,,,,,arw_78,p. 1 (PDF p. 3),the tariff revenue the U.S. is now collecting is insufficient to compensate the losses being born by the consumers of imports,section 1
+arw_end2018,美国,2018,,2018,,,arw_78,p. 1 (PDF p. 3),"We estimate the likely impact on U.S. consumers and find that by the end of 2018,","section 1, the sentence goes on to the next page (row arw_3bn)"
+arw_3bn,美国,2018,,3;1.4,,,arw_78,p. 2 (PDF p. 4),import tariffs were costing U.S. consumers and the firms that import foreign goods an additional $3 billion per month in added tax costs and another $1.4 billion dollars per month in deadweight,"section 1, by the end of 2018"
+arw_165,美国,2018,,165,,,arw_78,p. 2 (PDF p. 4),approximately $165 billion dollars of trade per year will continue to be redirected,"section 1, if the tariffs in place at the end of 2018 continue"
+arw_waves,美国,2018,,2018;6,,,arw_78,p. 3 (PDF p. 5),the 2018 U.S. tariffs were introduced in six main waves,"section 2, 'six' in words"
+arw_12pc,美国,2018,,283;12,,,arw_78,p. 3 (PDF p. 5),nearly 283 billion dollars of imports—about 12 percent of total imports—were hit by duties,section 2
+arw_rights,美国,2019,,,,,arw_78,unnumbered (PDF p. 2),"No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form or by any means without the prior permission in writing of the publisher",the notice on the title page (so the paper is paraphrased only)
+ac_216,美国,2022,,21.6;2017;16.5;2022,,,ac_78,p. 3 (PDF p. 4),China’s share of US imports peaked at 21.6% in 2017 and has since fallen to 16.5% in 2022.,section 1
+ac_great,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),the early phases of a “great reallocation” in US sourcing away from China,section 1
+ac_vn2,美国,2022,,2,,,ac_78,p. 3 (PDF p. 4),with Vietnam most notably seeing a two-percentage point increase in its share of US imports,section 1 ('two' in words)
+ac_mexico,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),"as well as friendshoring or nearshoring alternatives, such as Mexico",section 1
+ac_product,美国,2022,,2017;2022,,,ac_78,p. 3 (PDF p. 4),decreases between 2017-2022 in China’s share of US imports are systematically correlated with gains in the import shares held by Vietnam and Mexico,"section 1, 'Across HS4 products, ...'"
+ac_vnmx,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),"with Vietnam gaining ground in electronics, apparel and textiles, and Mexico increasing its US import share in automobile parts",section 1
+ac_upstream,美国,2022,,5,,,ac_78,p. 3 (PDF p. 4),"the upstreamness of US imports rose slightly over the past five years, which suggests that more finishing stages of production in GVCs are now being performed within the US",section 1
+ac_policy,美国,2022,,,,,ac_78,p. 3 (PDF p. 4),The ongoing shift in production and sourcing patterns is largely the result of intentional government policies,section 1
+ac_indirect,美国,2022,,,,,ac_78,p. 4 (PDF p. 5),the US could well remain indirectly connected to China through its trade and GVC links with these third-party countries,"section 1, the first cautionary note"
+ac_europe,美国,2022,,,,,ac_78,p. 4 (PDF p. 5),"while China’s share in US imports has fallen, its share in Europe’s imports has risen",section 1
+ac_fdi,美国,2022,,,,,ac_78,p. 4 (PDF p. 5),China has moreover stepped up its trade and FDI in both Vietnam and Mexico in recent years,section 1
+ac_unitval,美国,2022,,,,,ac_78,p. 4 (PDF p. 5),decreases in product-level import shares from China are associated with rising unit values for imports from Vietnam and Mexico,"section 1, the second cautionary note"
+ac_dynamic,美国,2022,,,,,ac_78,p. 4 (PDF p. 5),whether the dynamic gains from reshoring,section 1: '... – arising say from agglomeration effects or increased innovation in the US manufacturing sector – can in fact offset the static welfare losses incurred from pursuing this goal'
+ac_static,美国,2022,,,,,ac_78,p. 4 (PDF p. 5),can in fact offset the static welfare losses incurred from pursuing this goal,"section 1, the end of the same sentence"
+wto_5pc,国际,2023,,5,,,wto_78,p. 21 (PDF p. 6),"The WTO estimates that the cost of splitting the world trade system into separate trade blocs would be about 5 per cent of real income at the global level, with some developing economies facing double-digit losses.",section A
+wto_resilient,国际,2023,,,,,wto_78,p. 21 (PDF p. 6),these numbers do not capture how fragmentation would limit access to key resources and technologies on which all economies now depend,"section A, 'Moreover, ...'"
+cea_july,美国,2025,,2025,,,cea_78,unnumbered (PDF p. 1),The Council of Economic Advisers July 2025,the cover
+cea_find,美国,2025,,,,,cea_78,p. 1 (PDF p. 2),"found that the prices of imported goods have not only fallen this year, but also declined faster than overall goods prices since February",first paragraph
+cea_contra,美国,2025,,,,,cea_78,p. 1 (PDF p. 2),These findings contradict claims that tariffs or tariff-fears would lead to an acceleration of inflation.,first paragraph
+cea_04,美国,2025,,0.4;2024;2025,,,cea_78,p. 1 (PDF p. 2),Overall goods prices in the PCE index have increased by 0.4 percent from December 2024 through May 2025,second paragraph
+cea_01,美国,2025,,0.1;2024;2025,,,cea_78,p. 1 (PDF p. 2),the imported component of PCE goods prices fell by 0.1 percent from December 2024 through May 2025,second paragraph
+cea_energy,美国,2025,,,,,cea_78,p. 3 (PDF p. 4),"Declining energy prices, which are weighted more heavily in imported PCE goods compared to overall PCE goods, contribute to the lower PCE goods import inflation.",Results
+cea_counter,美国,2025,,,,,cea_78,p. 7 (PDF p. 8),"Of course, this analysis does not identify the counterfactual in which tariffs are not instituted.",the last page
+cea_2023,美国,2025,,2023,,,cea_78,p. 7 (PDF p. 8),"Goods and imported goods prices started to diverge towards the end of 2023, and have continued since.",the last page
+cea_nobreak,美国,2025,,,,,cea_78,p. 7 (PDF p. 8),"Importantly, there is no clear trend break so far this year.",the last page
+cea_impulse,美国,2025,,,,,cea_78,p. 7 (PDF p. 8),This analysis suggests that tariffs have not reduced the disinflationary impulse from imported goods as of May.,the last page
+pw_date,美国,2025,,22;2025,,,powell_78,web page,"August 22, 2025",the page's date line
+pw_pce,美国,2025,,2.6;12;2.9,,,powell_78,web page,"Estimates based on the latest available data indicate that total PCE prices rose 2.6 percent over the 12 months ending in July. Excluding the volatile food and energy categories, core PCE prices rose 2.9 percent, above their level a year ago.","'Turning to inflation, higher tariffs have begun to push up prices in some categories of goods.'"
+pw_goods,美国,2025,,1.1;12;2024,,,powell_78,web page,"Within core, prices of goods increased 1.1 percent over the past 12 months, a notable shift from the modest decline seen over the course of 2024.",the same paragraph
+pw_visible,美国,2025,,,,,powell_78,web page,The effects of tariffs on consumer prices are now clearly visible.,
+pw_base,美国,2025,,,,,powell_78,web page,A reasonable base case is that the effects will be relatively short lived—a one-time shift in the price level.,
+pw_allatonce,美国,2025,,,,,powell_78,web page,"Of course, ""one-time"" does not mean ""all at once.""",
+pw_evolve,美国,2025,,,,,powell_78,web page,"Moreover, tariff rates continue to evolve, potentially prolonging the adjustment process.",
+pw_wage,美国,2025,,,,,powell_78,web page,"One possibility is that workers, who see their real incomes decline because of higher prices, demand and get higher wages from employers, setting off adverse wage–price dynamics.",
+pw_nottight,美国,2025,,,,,powell_78,web page,"Given that the labor market is not particularly tight and faces increasing downside risks, that outcome does not seem likely.",
+pw_expect,美国,2025,,,,,powell_78,web page,"Another possibility is that inflation expectations could move up, dragging actual inflation with them.",
+pw_four,美国,2025,,4,,,powell_78,web page,Inflation has been above our target for more than four years,'four' in words
+pw_notallow,美国,2025,,,,,powell_78,web page,"Come what may, we will not allow a one-time increase in the price level to become an ongoing inflation problem.",
+wl_date,美国,2025,,17;2025,,,waller_78,web page,"July 17, 2025",the page's date line
+wl_oneoff,美国,2025,,,,,waller_78,web page,"First, tariffs are one-off increases in the price level and do not cause inflation beyond a temporary surge.",
+wl_standard,美国,2025,,,,,waller_78,web page,"Standard central banking practice is to ""look through"" such price-level effects as long as inflation expectations are anchored, which they are.",
+wl_third,美国,2025,,1/3,,,waller_78,web page,"My presumption has been that consumers will have to pay about one-third of the price increases from higher tariffs, with the remainder split between foreign suppliers and U.S. importers.",'one-third' in words
+wl_03,美国,2025,,10;0.3,,,waller_78,web page,"So if there is a permanent increase to import tariffs of about 10 percent, I expect this will raise PCE inflation three-tenths of 1 percent this year, and that this increase would fade over the next year or so.",'three-tenths of 1 percent' in words
+wl_larger,美国,2025,,,,,waller_78,web page,"It is possible, of course, that tariffs may have a larger effect on inflation than I expect, but that won't affect my view of the implications for monetary policy.",
+wl_cant,美国,2025,,,,,waller_78,web page,"In the absence of an unanchoring of inflation expectations and an acceleration of wage growth, which we have not seen, tariffs won't and can't permanently increase the inflation rate.",
+wl_2021,美国,2025,,,,,waller_78,web page,"But unlike then, there is no pandemic disrupting labor, goods, and services supply around the world, and economic growth is now slow and slowing, rather than expanding rapidly.",on the mistake of 2021 and 2022
+br_date,美国,2025,,9;2025,,,barr_78,web page,"October 09, 2025",the page's date line
+br_effective,美国,2025,,,,,barr_78,web page,"I find it helpful to look at tariff collections relative to imports, which gives us a measure of the real effective tariff rate paid as goods come into the country.",
+br_11,美国,2025,,11,,,barr_78,web page,"This rate has risen sharply this year, reaching about 11 percent in August, and is likely to rise further in the near term.",
+br_margins,美国,2025,,,,,barr_78,web page,"Many importers, and firms affected by imports, are reporting that they are waiting as long as possible to pass on the costs from tariffs to their customers, mostly by temporarily reducing profit margins.",
+br_skeptical,美国,2025,,,,,barr_78,web page,"I am skeptical of assurances that we should fully ""look through"" higher inflation from import tariffs.","'With that experience in mind, ...'"
+br_principle,美国,2025,,,,,barr_78,web page,"While, in principle, tariffs are a one-time increase in prices and should not sustainably raise inflation, that may not be the case if prices keep rising month after month and affect expectations.",
+br_steps,美国,2025,,,,,barr_78,web page,"There has been nothing ""one-time"" or predictable about these tariff increases, which have ratcheted upward this year on particular countries and particular sectors in a series of steps.",
+br_softer,美国,2025,,,,,barr_78,web page,the softer labor market could help keep inflation in check by making it harder for workers to bargain for higher wages,"'In particular, ...'"
+br_chains,美国,2025,,,,,barr_78,web page,"the more gradual effect of tariffs on prices has not, to date, led to the type of supply chain dislocations that can have pronounced second-round effects on inflation",
+br_anchored,美国,2025,,,,,barr_78,web page,"Also, longer-term inflation expectations remain well anchored.",
+wb_office,美国,2020,,18;2020,,,wallerbio_78,web page,"Christopher J. Waller took office as a member of the Board of Governors of the Federal Reserve System on December 18, 2020",
+wb_stl,美国,2020,,2009,,,wallerbio_78,web page,Dr. Waller served as executive vice president and director of research at the Federal Reserve Bank of St. Louis since 2009,
+bb_office,美国,2022,,19;2022,,,barrbio_78,web page,"Michael S. Barr took office as a member of the Board of Governors of the Federal Reserve System on July 19, 2022",
+bb_michigan,美国,2022,,,,,barrbio_78,web page,the Roy F. and Jean Humphrey Proffitt Professor of Law at the University of Michigan Law School,"'Prior to his appointment to the Board, Mr. Barr was ...'"
+loc_waller,美国,1959,,1959,,,loc_waller78,authority record,"Waller, Christopher, 1959-",the heading
+loc_waller_nd,美国,1959,,,,,loc_waller78,authority record,"Senior Vice President and Research Director, Federal Reserve Bank of St. Louis",the source note citing the University of Notre Dame's website (Christopher J. Waller)
+loc_kav,美国,1965,,1965,,,loc_kavanaugh78,authority record,"Kavanaugh, Brett, 1965-",the heading
+loc_kav_court,美国,1965,,,,,loc_kavanaugh78,authority record,U.S. Supreme Court Justices webpage,a source note of the record
+loc_barr,美国,2007,,,,,loc_barr78,authority record,"Barr, Michael S.","the heading, without dates"
+loc_barr_mi,美国,2007,,,,,loc_barr78,authority record,assistant professor at the University of Michigan Law School,"the source note (Building inclusive financial systems, c2007)"
+ne_date,美国,2025,,27;2025,,,nelson_78,unnumbered (PDF p. 2),"May 27, 2025",the title page
+ne_accommodate,美国,2025,,,,,nelson_78,unnumbered (PDF p. 2),"in the event of a shock that is likely (on impact) to put a sizable share of consumer prices under upward pressure, one option available to the central bank is to accommodate the initial price rise",abstract
+ne_insulate,美国,2025,,,,,nelson_78,unnumbered (PDF p. 2),"it can also attempt to ensure that future inflation rates, and inflation expectations, are insulated from the shock","abstract: 'In doing so, ...'"
+ne_1973,美国,2025,,1973;1974,,,nelson_78,unnumbered (PDF p. 2),"key aspects of the “look-through” approach were aired in U.S. public discourse in 1973−1974, when the appropriate response to the first oil shock was being considered",abstract
+ne_term,美国,2025,,1970;1990,,,nelson_78,unnumbered (PDF p. 2),"The approach was subsequently refined in the course of several countries’ experiences of price shocks from the mid-1970s to the early 1990s, with the specific “look through” terminology emerging at the end of this period.","abstract: '... refined in the course of several countries’ experiences of price shocks from the mid-1970s to the early 1990s, ...'"
+ne_pricelevel,美国,2025,,,,,nelson_78,p. 1 (PDF p. 3),“price-level shocks” may better describe the shocks in question than Bernanke and Blanchard’s terminology of “temporary supply shocks.”,footnote 1
+ne_permanent,美国,2025,,,,,nelson_78,p. 1 (PDF p. 3),the shocks in question often involve permanent changes (such as the introduction of a national sales tax),footnote 1
+ne_samuelson,美国,1974,,,,,nelson_78,p. 2 (PDF p. 4),"Paul Samuelson, citing James Tobin as the source of the idea, called for the U.S. authorities to manage aggregate demand in a manner that permitted a one-time price-level increase in response to the shock","key point (2), the first oil shock of 1973-1974"
+ne_output,美国,1974,,,,,nelson_78,p. 2 (PDF p. 4),with the aim of limiting the decline in U.S. real output and employment,the same sentence
+ne_aus,国际,1970,,1970,,,nelson_78,p. 2 (PDF p. 4),"During the 1970s, there were various policymaker discussions, particularly in Australia,",key point (3)
+ne_deval,国际,1970,,,,,nelson_78,p. 2 (PDF p. 4),These discussions—which were made with particular reference to exchange-rate devaluations or depreciations,key point (3)
+ne_four,国际,2025,,,,,nelson_78,p. 1 (PDF p. 3),"such as the United Kingdom, Canada, New Zealand, and Australia",key point (1): 'Much of the practical discussion of the matter of “looking through” has taken place in countries other than the United States—'
+ne_open,国际,2025,,,,,nelson_78,p. 1 (PDF p. 3),these countries’ greater openness and their having broad-based national sales taxes,key point (1)
+ne_rounds,美国,1977,,,,,nelson_78,p. 2 (PDF p. 4),"allowing a “first-round” effect of price shocks (the first-round effect being manifested in an upward price-level shift), while preventing “second-round” effects that would imply a sustained higher inflation rate","key point (3), 'During the 1970s, there were various policymaker discussions, particularly in Australia, that endorsed the idea of ...'"
+ne_incomes,美国,1977,,,,,nelson_78,p. 2 (PDF p. 4),they envisioned considerable reliance on nonmonetary policies in the execution of the look-through approach,key point (3)
+ne_nz,美国,1990,,1989;1990,,,nelson_78,p. 2 (PDF p. 4),by the time New Zealand was poised to become the first inflation-targeting country in 1989−1990,key point (4)
+lg_date,欧元区,2025,,30;2025,,,lagarde_78,web page,"Helsinki, 30 September 2025",the page's heading
+lg_smoot,欧元区,2025,,1930,,,lagarde_78,web page,"We currently face the highest tariffs since the days of Smoot-Hawley in the 1930s, imposed by our largest trading partner.",
+lg_13,欧元区,2025,,1.5;13,,,lagarde_78,web page,"A year ago, most would have assumed that US tariffs rising from 1.5% to 13% would trigger a major adverse shock to the euro area economy.",
+lg_depr,欧元区,2025,,,,,lagarde_78,web page,Tariffs were expected to trigger a depreciation of the euro against the dollar,"'Second, the exchange rate.'"
+lg_26bn,欧元区,2025,,26,,,lagarde_78,web page,"the EU announced counter-tariffs on around €26 billion worth of American goods, but suspended them once a deal was struck in July","'In response to the US tariffs on steel and aluminium, ...'"
+lg_euro13,欧元区,2025,,13,,,lagarde_78,web page,"Since the start of this year, it has risen by 13% against the US dollar","'Rather than depreciating, the euro has appreciated substantially.'"
+lg_safe,欧元区,2025,,,,,lagarde_78,web page,Investors began to question whether the US dollar would continue to warrant its status as the ultimate safe-haven currency,
+lg_contained,欧元区,2025,,,,,lagarde_78,web page,"The euro’s appreciation has therefore contained imported inflation from supply chains, while at the same time placing an additional drag on growth.",
+lg_07,欧元区,2025,,0.7;2025;2027,,,lagarde_78,web page,"The expected cumulative impact of tariffs and uncertainty on growth is around 0.7 percentage points between 2025 and 2027, compared with our projections last December.",
+lg_little,欧元区,2025,,,,,lagarde_78,web page,"with no retaliation and an appreciating exchange rate, tariffs have had little inflationary impact so far, with their adverse effects mainly limited to growth","'All in all, ...'"
+lg_china,欧元区,2025,,,,,lagarde_78,web page,Chinese export prices being lowered further as a strategic response to tariffs,"staff scenarios, 'on the downside'"
+lg_bottle,欧元区,2025,,,,,lagarde_78,web page,more pronounced bottlenecks in global supply chains,"staff scenarios, 'on the upside'"
+lg_2pc,欧元区,2025,,2,,,lagarde_78,web page,an increase of just 2% in intra-euro area trade would be enough to offset the loss of exports to the United States caused by higher tariffs,'Staff analysis shows that ...'
+lg_10pc,欧元区,2025,,10;9;0.9,,,lagarde_78,web page,"The United States accounts for 10% of total euro area exports, and the new tariffs are expected to reduce euro area exports to the United States by approximately 9%, translating to a 0.9% decline in overall euro area exports",footnote 12
+cn_exp,中国,2025,,269890;6.1,,,cnstat_78,web page,出口 269890 亿元，增长 6.1%,对外经济，全年货物进出口
+cn_table,中国,2025,,2025,,,cnstat_78,web page,2025 年对主要国家和地区货物进出口金额、增长速度及其比重,表 13 的标题
+cn_asean,中国,2025,,47596;14.0;17.6,,,cnstat_78,web page,东盟 47596 14.0 17.6,表 13：出口额（亿元）、比上年增长（%）、占全部出口比重（%）
+cn_eu,中国,2025,,40071;9.0;14.8,,,cnstat_78,web page,欧盟 40071 9.0 14.8,表 13
+cn_us,中国,2025,,30067;-19.5;11.1,,,cnstat_78,web page,美国 30067 -19.5 11.1,表 13
+eo66_raise,美国,2025,,14257,,,eo14266_78,p. 15625 (PDF p. 1),to raise the applicable ad valorem duty rate for imports from the People’s Republic of China (PRC) established in Executive Order 14257,"the order's account of the Executive Order dated April 8, 2025"
+eo66_84del,美国,2025,,84,,,eo14266_78,p. 15626 (PDF p. 2),heading 9903.01.63 of the HTSUS shall be amended by deleting ‘‘84%’’ each place that it appears,"section 3(b), the rate on China set by the order of April 8, 2025"
+gn_Phi,美国,2025,,,,,gn_78,p. 10 (PDF p. 11),"The first parameter, Φ, captures the sensitivity of the marginal cost of the exporter to a change in the price it sets.","section 3, after equation (1)"
+gn_Gamma,美国,2025,,,,,gn_78,p. 10 (PDF p. 11),"The second parameter, Γ, captures the sensitivity of the exporter’s markup to the price it sets.",section 3
+gn_inelastic,美国,2025,,,,,gn_78,p. 10 (PDF p. 11),"the more inelastic the exporter’s supply is relative to demand, the greater the burden borne by the exporter",section 3: 'This channel captures the familiar view on tariff incidence that ...'
+gn_wages,美国,2025,,,,,gn_78,p. 10 (PDF p. 11),"The derivation assumes all domestic costs in the exporter country, such as wages, are unchanged.",footnote 12
+gn_full,美国,2025,,0;100,,,gn_78,p. 11 (PDF p. 12),"Note that when the exporter’s marginal cost and the elasticity of demand are both constant, Γ = Φ = 0, pass-through is 100 percent, and the full price incidence of the tariff is borne by the importer","section 3: 'Note that when the exporter’s marginal cost and the elasticity of demand are both constant, Γ = Φ = 0, ...'"
+gn_identical,美国,2025,,,,,gn_78,p. 11 (PDF p. 12),the factors Γ and Φ influence tariff and exchange rate pass-through in identical ways,section 3
+gn_phidef,美国,2025,,0;1,,,gn_78,p. 11 (PDF p. 12),"An additional factor capturing the share of domestic inputs (such as labor) in production costs, ϕ ∈ [0, 1], influences exchange rate pass-through.",section 3
+gn_dollarin,美国,2025,,,,,gn_78,p. 11 (PDF p. 12),"Most exporters rely on imported inputs, often rigidly priced in dollars, for production.",section 3
+gn_others,美国,2025,,2,,,gn_78,p. 13 (PDF p. 14),the price of imports from the others were essentially unchanged or rose by two percent or less,"section 4, after China's 2.5 percent ('two' in words)"
+gn_seven,美国,2025,,7;100,,,gn_78,p. 14 (PDF p. 15),pass-through rates to import prices for these 7 exporters or exporting regions were high or in excess of 100 percent,"section 4, Table 1"
+gn_appr,美国,2025,,,,,gn_78,p. 28 (PDF p. 29),This decline in exports is caused by an appreciation in the dollar.,section 8.1
+pw_who,美国,2025,,,,,powell_78,web page,Chair Jerome H. Powell,the page's byline
+pw_venue,美国,2025,,,,,powell_78,web page,"an economic symposium sponsored by the Federal Reserve Bank of Kansas City, Jackson Hole, Wyoming",the page's venue line
+wl_who,美国,2025,,,,,waller_78,web page,Governor Christopher J. Waller,the page's byline
+wl_venue,美国,2025,,,,,waller_78,web page,"At the Money Marketeers of New York University, New York, New York",the page's venue line
+wl_research,美国,2025,,,,,waller_78,web page,"Research shows that central bankers should—and, in fact, do—look through price-level shocks to avoid needlessly tightening policy in times like these and damaging the economy.",after 'tariffs won't and can't permanently increase the inflation rate'
+wl_nelson,美国,2025,,,,,waller_78,web page,Edward Nelson documents central banks' views of various price shocks.,"footnote 8, which cites Nelson (2025), FEDS 2025-037"
+wl_mistake,美国,2025,,2021;2022,,,waller_78,web page,whether I could be making the same kind of mistake my FOMC colleagues and I made in 2021 and 2022 in expecting inflation increases to be only transitory when they turned out to be persistent,'The first addresses the question of ...'
+wl_market,美国,2025,,,,,waller_78,web page,"I consider survey-based measures of inflation expectations unreliable, and the market-based measures that I watch have remained firmly anchored.",footnote 11
+br_who,美国,2025,,,,,barr_78,web page,Governor Michael S. Barr,the page's byline
+br_owed,美国,2025,,,,,barr_78,web page,the increase in inflation since April has likely owed largely to the sharp increase in tariffs that kicked in around then,'Research by Federal Reserve staff and others indicates that ...'
+br_inventory,美国,2025,,,,,barr_78,web page,"the inventories built up in anticipation of the tariffs may have had a role in easing the immediate impact, as have compressed profit margins","'While the immediate effects of tariffs on inflation have been smaller than most economic forecasters had expected, ...'"
+br_normal,美国,2025,,,,,barr_78,web page,"Normalizing margins over time implies a gradual, but longer, upward trajectory for inflation",
+br_2021,美国,2025,,2021,,,barr_78,web page,"can drive a cycle of escalating inflation, as we saw after prices began rising in 2021",'This is important because expectations of future inflation affect spending decisions in the near term and ...'
+br_near,美国,2025,,,,,barr_78,web page,"Measures of near-term inflation expectations are down from peaks in April when tariffs were announced, but they are still higher than last year.",
+lg_who,欧元区,2025,,4,,,lagarde_78,web page,"Keynote speech by Christine Lagarde, President of the ECB, at the Bank of Finland's 4th International Monetary Policy Conference","the page's heading, under the title 'Trade wars and central banks: lessons from 2025'"
+lg_reeval,欧元区,2025,,,,,lagarde_78,web page,the imposition of US tariffs coincided with a broader re-evaluation of the country's position in the global financial system,'This reflects the fact that ...'
+sco_decide,美国,2026,,,,,scotus_78,"opinion of the Court, p. 1 (PDF p. 7)",We decide whether the International Emergency Economic Powers Act (IEEPA) authorizes the President to impose tariffs.,the opening of the opinion of the Court
+sco_84,美国,2025,,34;84,,,scotus_78,"opinion of the Court, p. 3 (PDF p. 9)",the President increased the rate on Chinese goods from 34% to 84%,"Part I-A: 'Less than a week after imposing the reciprocal tariffs, ...'"
+sco_145,美国,2025,,145,,,scotus_78,"opinion of the Court, p. 3 (PDF p. 9)",This brought the total effective tariff rate on most Chinese goods to 145%.,Part I-A
+sco_20,美国,2025,,10;20,,,scotus_78,"opinion of the Court, p. 3 (PDF p. 9)","One month after imposing the 10% drug trafficking tariffs on Chinese goods, he increased the rate to 20%.",Part I-A
+sco_two,美国,2025,,2,,,scotus_78,"opinion of the Court, p. 4 (PDF p. 10)",The Learning Resources plaintiffs—two small businesses—sued in the United States District Court for the District of Columbia.,Part I-B ('two' in words)
+sco_vos,美国,2025,,5;12,,,scotus_78,"opinion of the Court, p. 4 (PDF p. 10)",The V.O.S. Selections plaintiffs—five small businesses and 12 States—sued in the United States Court of International Trade (CIT).,Part I-B ('five' in words)
+sco_art1,美国,2026,,8,,,scotus_78,"opinion of the Court, p. 5 (PDF p. 11)","Article I, Section 8, of the Constitution sets forth the powers of the Legislative Branch.",Part II-A-1 ('Article I' in a Roman numeral)
+sco_clause,美国,2026,,,,,scotus_78,"opinion of the Court, p. 5 (PDF p. 11)","The first Clause of that provision specifies that “The Congress shall have Power To lay and collect Taxes, Duties, Imposts and Excises.”",Part II-A-1
+sco_novest,美国,2026,,,,,scotus_78,"opinion of the Court, p. 6 (PDF p. 12)",They did not vest any part of the taxing power in the Executive Branch.,"Part II-A-1, the Framers"
+sco_tax,美国,2026,,,,,scotus_78,"opinion of the Court, p. 14 (PDF p. 20)",Yet the Government cannot identify any statute in which the power to regulate includes the power to tax.,Part II-B
+sco_noref,美国,2026,,,,,scotus_78,"opinion of the Court, p. 20 (PDF p. 26)",IEEPA contains no reference to tariffs or duties.,the conclusion
+sco_hold,美国,2026,,,,,scotus_78,"opinion of the Court, p. 20 (PDF p. 26)","Fulfilling that role, we hold that IEEPA does not authorize the President to impose tariffs.",the conclusion
+sco_econ,美国,2026,,,,,scotus_78,"opinion of the Court, p. 20 (PDF p. 26)",We claim no special competence in matters of economics or foreign affairs.,the conclusion
+gn_asean,美国,2025,,,,,gn_78,p. 13 (PDF p. 14),"ASEAN countries include Brunei, Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, and Vietnam.",footnote 16
+gn_drs,美国,2025,,0,,,gn_78,p. 10 (PDF p. 11),"If, however, the exporter’s production function displays decreasing returns to scale, then its marginal cost falls if it sets higher prices (and sells lower quantities) and Φ > 0.",section 3
+gn_lags,美国,2025,,,,,gn_78,p. 2 (PDF p. 3),"Shipment lags, product- and company-specific exemptions, utilization of the United States","section 1, the first words of the sentence of gn_reasons ('United States-Mexico-Canada' broken at the line end)"
+gn_otherforces,美国,2025,,,,,gn_78,p. 30 (PDF p. 31),"More likely, we believe, is that other policies and macroeconomic forces have pushed the exchange rate in the other direction, and more forcefully.",section 8.3
+ne_incomespol,国际,1977,,,,,nelson_78,p. 2 (PDF p. 4),"it was believed that wages and prices, and hence inflation, could be managed directly by incomes policy","key point (3), the mindset of the 1970s"
+ne_separate,国际,1977,,,,,nelson_78,p. 2 (PDF p. 4),"the task of inflation control was perceived, in this era, as being something that was largely separate from the responsibilities of monetary policy",key point (3)
+ne_established,国际,1990,,,,,nelson_78,p. 2 (PDF p. 4),"the idea that monetary policy, as part of its responsibility for inflation control, had a special role in preventing the pass-through of price-level shocks into the ongoing inflation rate was well established","key point (4), after ne_nz"
+ne_gst,国际,1990,,,,,nelson_78,p. 2 (PDF p. 4),references to how the RBNZ would respond to such events as GST increases and major external shocks,key point (4): the RBNZ's original inflation-targeting remit-document
+eo66_retaliate,美国,2025,,14257,,,eo14266_78,p. 15625 (PDF p. 1),in recognition of the fact that the PRC announced that it would retaliate against the United States in response to Executive Order 14257,"the reason of the Executive Order dated April 8, 2025"
+eo66_cnhead,美国,2025,,,,,eo14266_78,p. 15626 (PDF p. 2),"except for articles the product of China, including Hong Kong and Macau, as described in heading 9903.01.63",section 3(a): heading 9903.01.63 is China's rate

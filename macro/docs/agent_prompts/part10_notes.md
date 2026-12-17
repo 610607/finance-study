@@ -167,3 +167,20 @@ Notes for the later chapters:
 - Restate an earlier chapter's fact exactly as that chapter states it (Chapter 12's jiaozi and iron coins), and
   assert it with `told()`.
 - When the review restores qualifying clauses, add a check that the rows keep them (`clauses()` in check_ch77).
+
+## Chapter 78 (关税、碎片化与供给冲击)
+
+- A Federal Register PDF prints its own page numbers (90 FR 15041 …): set the offset from the first page and check
+  the last; the GPO's printing lines in the margins are not part of the text and are never copied.
+- A slip opinion has three page series (syllabus, opinion of the Court, each separate opinion); give the check a
+  table of parts and their first PDF pages and cite by part and printed page.
+- An executive order that amends an earlier one: say which order raised what (EO 14266 tells of the raise of 8 April
+  in another order); the Court's opinion is the source for the summary figures (84%, 145%), said so in the text.
+- A rate the book computes from two series (customs duties over imports) is the book's: say its numerator, its
+  denominator and what is left out (refunds, seasonal adjustment) in the 史料说明, and set it beside the source's own
+  rate without claiming the two agree.
+- Times in a quotation (12:01 a.m.) are numbers: the value column lists them too.
+- A discussion paper whose title page forbids reproduction (CEP DP 1603) is paraphrased only, never quoted.
+- A short rule for the guide's “看穿冲击”: checks of Chapters 47 and 55 assert the goal's wording, so the quotation marks
+  stay there and nowhere else in the text.
+- Delete rows of a data file by parsing it (Python's `ast`, by line numbers), not by a regular expression.
