@@ -8,7 +8,8 @@
   "used_in": [
     57,
     59,
-    68
+    68,
+    69
   ],
   "fetch": "data/fetch/labor57.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 57 (references_zh.tex): nobel2010adv, nobel2010, pissarides2010, mortensen2010, nobel2001adv, stiglitz2001, ss1984 (through sl_ref), lindbeck2002, bs1986, bdj2012, blanchard2017, ons2022, onsdata, eurostat57, boe2021, loc57; a Crossref record is cited with the work it describes.",

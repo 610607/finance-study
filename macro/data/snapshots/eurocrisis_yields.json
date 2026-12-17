@@ -1,0 +1,24 @@
+{
+ "title": "Ten-year government bond yields of Greece, Ireland, Portugal, Spain, Italy and Germany, monthly, January 2007 to November 2026 (Chapter 69: the euro crisis)",
+ "source": "Eurostat, EMU convergence criterion series - monthly data (irt_lt_mcby_m), doi:10.2908/IRT_LT_MCBY_M, the JSON-stat of Eurostat's dissemination API",
+ "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_m?format=JSON&lang=EN&geo=EL&geo=IE&geo=PT&geo=ES&geo=IT&geo=DE&sinceTimePeriod=2007-01",
+ "series": "month (YYYY-MM); el, ie, pt, es, it, de: the EMU convergence criterion bond yield (MCBY) of Greece, Ireland, Portugal, Spain, Italy and Germany, per cent per year, repr of the float as Eurostat gives it; an empty cell where Eurostat has no value (Greece, July 2015: 'For Greece, no data are available for July 2015 owing to market closure', row mt_greece of eurocrisis_facts)",
+ "retrieved": "2026-12-17",
+ "license": "Eurostat's copyright notice: reuse of statistical data published on its website is authorised provided the source is acknowledged (row estat_reuse of labor_facts); the book credits Eurostat and says which numbers are its own calculation (the spreads over Germany and the extremes).",
+ "used_in": [
+  69
+ ],
+ "fetch": "data/fetch/eurocrisis69.py",
+ "citation": "Eurostat, EMU convergence criterion series (bibitem eurostat69 of Chapter 69)",
+ "notes": "The dataset was updated on 11 December 2026 (its 'updated' field); Eurostat's metadata (row mt_maturity of eurocrisis_facts) says the series is based on central government bond yields on the secondary market, gross of tax, with a residual maturity of around 10 years. Eurostat calls the values monthly data and does not say in the metadata the book read how a month's value is formed; the book calls them the yield of the month. Eurostat revises the dataset: a later download changes the hash, and data/fetch/eurocrisis69.py reports it and compares the rebuilt CSV.",
+ "documents": {
+  "esyields_69": {
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_m?format=JSON&lang=EN&geo=EL&geo=IE&geo=PT&geo=ES&geo=IT&geo=DE&sinceTimePeriod=2007-01",
+   "format": "json",
+   "sha256": "ccc655f68a755ec233a86462c4f43b623d8149de65b99fd44cba39b10050c057",
+   "version": "irt_lt_mcby_m, JSON-stat 2.0, updated 2026-12-11T11:00:00+0100, 239 months 2007-01 to 2026-11",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

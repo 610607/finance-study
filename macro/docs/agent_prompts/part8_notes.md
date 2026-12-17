@@ -449,3 +449,32 @@ Notes for the later chapters:
   OBR reports them, and says so. NBER was not tried.
 - Pages with e-mail addresses or thanks (HAP p. 1, Romer and Romer p. 1, the OBR's contact lines, the Commission's
   authors' lines, Jordà and Taylor p. 1, Reinhart and Rogoff's footnote) are not quoted; rows assert no '@'.
+
+## 第 69 章 `ch:eurocrisis` 欧债危机 (`zh/ch69_eurocrisis.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch69_research.md`. Draghi's London speech (26 July 2012),
+the ECB's press releases on the SMP (May 2010), the statement of 7 August 2011, OMT's technical features and the press
+conference of 6 September 2012, Shambaugh's “The Euro's Three Crises” (BPEA Spring 2012, with Reis's and Rey's
+comments and the general discussion), Lane's Economic Papers 497 (2013), the Commission's report on Greek statistics
+(January 2010) and Occasional Papers 76, 79, 94 and 118 (Ireland, Portugal, Greece's second programme, Spain's banks),
+the Court of Justice's press release on Gauweiler (2015), the Federal Constitutional Court's press releases of 2014 and
+2016, and the Five Presidents' Report (2015). Data: Eurostat's monthly convergence yields (irt_lt_mcby_m) and seven
+countries on Chapter 50's AMECO archive. Answers Chapter 68's question and hands Chapter 70 its own (why interest rates
+fell for decades, and whether debt is still frightening when they are low).
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 70 (the question; Germany's yield from 4.02% to
+0.59%; Japan against Italy in 2011), 75 (Japan against Italy; whether capping one member's spreads is monetary or
+economic policy, with the two courts' rulings).
+
+Notes for the later chapters:
+- Eurostat's irt_lt_mcby_m comes from the dissemination API on ec.europa.eu as JSON-stat 2.0 (data-api.ecb.europa.eu
+  is refused); values are monthly averages, so say “月度数据” and never a day's yield. Greece has no value for July
+  2015. The metadata page (irt_lt_mcby_esms.htm) defines the yield.
+- The ECB's speech page runs place and date together in its text layer (“London26 July 2012”).
+- Shambaugh's BPEA PDF: printed page = PDF page + 156; the general discussion is the journal's summary, so write
+  “讨论纪要里，X 说/答道”. Lane's Economic Papers 497: printed page = PDF page − 3, PDF pp. 3–4 not quoted.
+- The Commission's Occasional Papers are cited by PDF page. Anglo Irish Bank is 29.3 billion euros in Occasional Paper
+  76 against Shambaugh's about 25 billion; quote both.
+- The courts' press releases are used for the OMT litigation (eur-lex and the judgments' full texts were not used);
+  never copy the courts' addresses, telephones or press contacts.
+- AMECO writes “NA” where it has no value (Japan's net lending of 2025 in this vintage): write an empty cell.

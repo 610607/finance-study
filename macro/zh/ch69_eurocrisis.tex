@@ -1,4 +1,5 @@
-% 第 69 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 69 章”，写法见 docs/STYLE.md。
+% 第 69 章。数字与算例：checks/check_ch69.py；图：figsrc/fig_ch69.py。
+% 史料：eurocrisis_facts；数据：eurocrisis_yields（欧盟统计局为趋同标准编的长期国债收益率，月度数据）与 eurocrisis_ameco（AMECO 的经常账户、政府净借出、债务率与失业率，读第 50 章的 AMECO 存档），取数脚本都是 data/fetch/eurocrisis69.py。第 5 章的部门余额、第 27 章的冲销、第 50 章的债务动态、第 51 章的布雷迪计划、第 60 章的两处缺口、第 62 章的顺差与逆差、第 68 章的希腊方案，各用原章的正文与快照；日本的十年期国债收益率用第 3 章的财务省快照。
 \chapter{欧债危机}\label{ch:eurocrisis}
 
 \begin{chapterguide}
@@ -12,4 +13,310 @@
 \guideprereq{\chref{ch:euro}\enspace\nameref{ch:euro}；\chref{ch:multipliers}\enspace\nameref{ch:multipliers}}
 \end{chapterguide}
 
-\chapterstub
+2012 年 7 月 26 日，欧洲央行行长德拉吉（Mario Draghi，1947 年生）在伦敦的全球投资大会上演讲\cite{draghi2012,loc69}。他说，投资者退回了本国境内，银行间市场已经失灵\cite{draghi2012}。他说，欧洲央行认为欧元不可逆转\cite{draghi2012}。在职责范围内，欧洲央行准备不惜一切代价保住欧元\cite{draghi2012}。他又说：“相信我，这就够了。”\cite{draghi2012}
+% 据: dr_president, loc_draghi, loc_draghi_b, dr_venue, dr_date, dr_fragmentation, dr_irreversible, dr_whatever, dr_enough
+
+按欧盟统计局的月度数据，那个月西班牙十年期国债的收益率是 6.79\%，德国只有 1.24\%\cite{eurostat69}。西班牙的这个数是 2007 年以来最高的（本书的计算）。9 月 6 日，欧洲央行公布了一个购买国债的计划，叫\textbf{直接货币交易}（Outright Monetary Transactions）\cite{ecb2012omt}。到 12 月，西班牙的收益率降到 5.34\%，意大利从 7 月的 6.00\% 降到 4.54\%（\figref{fig:euro_yields}）\cite{eurostat69}。欧盟法院 2015 年 6 月说，计划宣布两年多以后，仍然没有启动过\cite{cjeu2015}。
+% 据: omt_announced, cj_date, cj_notactivated
+
+\chref{ch:euro}讲过，加入欧元的国家连本国的货币也放弃了，货币政策由一家中央银行统一决定。那一章还讲过，条约禁止央行向成员国政府透支或提供任何其他信贷。另有一条不救助条款：共同体与成员国都不为另一个成员国政府的债务负责。一个国家出了事，它不能让本币贬值，也不能让本国央行替它买国债（本书的解读）。银行倒了，谁来付账？国债没人买了，谁来接？没有自己货币的国家怎样应对危机？
+
+\section{当时的世界}\label{sec:eurocrisis-world}
+
+欧元 1999 年诞生，希腊 2001 年加入，所以它的利率比别国晚一些趋同\cite{shambaugh2012}。Shambaugh 在 2012 年春的《欧元的三重危机》里说，趋同隐含的假定是，没有哪个欧元区国家会违约\cite{shambaugh2012}。评论这篇论文的 Reis 说，各国利率最后彼此相差不到 20 个基点，即 0.2 个百分点\cite{shambaugh2012}。2007 年 1 月，希腊十年期国债的收益率是 4.28\%，德国是 4.02\%\cite{eurostat69}。本章说的利差，指一国十年期国债与德国国债的收益率之差（本书的设定）。
+% 据: sh_greece2001, sh_title, sh_converged, rs_20bp
+
+利差那么小，资本就往南流。Reis 说，欧元消除了汇率风险，北欧的储蓄者可以把一部分储蓄投到南欧\cite{shambaugh2012}。资本源源不断地从北流向南，直到 2008 年的世界金融危机让各地的风险溢价上升\cite{shambaugh2012}。\chref{ch:moderation}讲过，Obstfeld 与 Rogoff 说，2004 年起德国的顺差大增，抵消它的是意大利、希腊，尤其是西班牙等成员国扩大的逆差。
+% 据: rs_euro, rs_north
+
+按欧盟委员会的年度宏观经济数据库 AMECO，2007 年希腊的经常账户逆差是 GDP 的 14.3\%\cite{ameco50}。葡萄牙是 9.7\%，西班牙 9.4\%，爱尔兰 6.5\%\cite{ameco50}。意大利只有 1.4\%，德国则有 6.6\% 的顺差\cite{ameco50}。逆差是谁借的？\chref{ch:external}的部门余额可以把它拆开。
+
+\begin{example}{谁在向外国借钱}\label{ex:eurocrisis-sectors}
+按\chref{ch:external}的式~\eqref{eq:external-sectors}，私人部门的净借出$S-I$加上政府的净借出$T-G$，等于经常账户差额$\mathit{CA}$。按 AMECO，2007 年西班牙的$\mathit{CA}$是 GDP 的$-9.35\%$，政府净借出$+1.88\%$\cite{ameco50}。希腊分别是$-14.29\%$与$-6.81\%$\cite{ameco50}。（1）两国私人部门的净借出各是多少？（2）谁在向外国借钱？（3）德国的$\mathit{CA}$是$+6.62\%$，政府$+0.15\%$，它的私人部门呢？
+\solution （1）$S-I=\mathit{CA}-(T-G)$。西班牙：$-9.35-1.88=-11.23$，私人部门净借入 GDP 的约 11.2\%。希腊：$-14.29+6.81=-7.48$（本书的计算）。（2）西班牙政府有盈余，向外国借钱的全是私人部门；希腊的逆差里，政府约占一半，$6.81/14.29\approx0.48$（本书的计算）。（3）$6.62-0.15=6.47$，德国的私人部门净借出 GDP 的约 6.5\%，钱借给了外国（本书的计算）。
+\end{example}
+
+财政是不是病根，看法不一。评论 Shambaugh 论文的 Rey 说，除了财政一团糟的希腊，外围国家 2007 年要么债务率低（西班牙与爱尔兰），要么在靠基本盈余稳步降低债务率（意大利）\cite{shambaugh2012}。她说，葡萄牙的情形没那么分明\cite{shambaugh2012}。按 AMECO，2007 年西班牙的债务率是 35.7\%，爱尔兰是 24.0\%\cite{ameco50}。
+% 据: ry_greece, ry_lowdebt, ry_portugal
+
+她还说，法国与德国的赤字往往比西班牙、爱尔兰大，一再突破 1997 年《稳定与增长公约》定的 3\% 上限\cite{shambaugh2012}。这个公约是欧盟约束成员国赤字的规则（本书的解读）。讨论纪要里，Baily 不同意这种辩护：他说，这些好看的财政数字大多建在流沙上，繁荣年份的收入很多来自住房部门\cite{shambaugh2012}。
+% 据: ry_frde, ry_breach, gd_quicksand
+
+资本流入也可能突然停下来。Lane 2013 年说，经常账户逆差大的国家面临\textbf{骤停}（sudden stop）的风险，即资本净流入突然逆转\cite{lane2013}。骤停通常伴随严重的衰退、国内资产价格的暴跌与金融困境\cite{lane2013}。Reis 说，希腊、爱尔兰、葡萄牙与西班牙此前接受了大量资本流入，现在遭遇了骤停\cite{shambaugh2012}。
+% 据: la_title, la_suddenstop, la_recession, rs_suddenstop
+
+\section{五个国家}\label{sec:eurocrisis-five}
+
+五个国家出事的路径各不相同：希腊先是财政，爱尔兰与西班牙先是银行，葡萄牙是十多年的低增长，意大利是高债务加慢增长（本书的概括）。
+
+希腊的危机从统计开始。2009 年 10 月，希腊政府两次向欧盟统计局报告财政数字，一次在 2 日，一次在 21 日\cite{com2010}。21 日的报告把 2008 年的赤字从 GDP 的 5.0\% 改成了 7.7\%\cite{com2010}。2009 年的计划赤字从 3.7\% 改成了 12.5\%\cite{com2010}。欧盟委员会 2010 年 1 月说，这样大的修订极为罕见，说明希腊的财政统计质量不高\cite{com2010}。\chref{ch:euro}讲过，条约给政府赤字定的参考值是 GDP 的 3\%。
+% 据: gst_title, gst_date, gst_twice, gst_revision, gst_2009, gst_rare, gst_quality
+
+\chref{ch:multipliers}讲过，2010 年 5 月，希腊与欧盟委员会、欧洲央行和国际货币基金组织达成了三年的方案，官方融资合计 1,100 亿欧元。那一章还讲过，到 2013 年，希腊的实际 GDP 比 2009 年少了约 24\%。
+
+\begin{case}{爱尔兰 · 2008—2010 · 担保与救助}
+爱尔兰的问题从银行开始（本书的解读）。欧盟委员会职员说，建筑业，尤其是住房，是国内信贷繁荣的中心\cite{ec2011ie}。从 1990 年代中期到 2006 年，爱尔兰的房价涨幅是欧盟国家里最高的\cite{ec2011ie}。2008 年 9 月，政府给银行的负债提供了为期两年的全面担保\cite{ec2011ie}。担保几乎覆盖受保银行的全部负债，只有无期限的次级债除外\cite{ec2011ie}。
+% 据: ie_construction, ie_houseprice, ie_guarantee, ie_cifs
+
+泡沫破了，爱尔兰同时面对两个问题：与建筑相关的财政收入急剧下降，国内银行突然出现巨额亏损\cite{ec2011ie}。2009—2010 年，政府向国内银行注资约 460 亿欧元，占 GDP 的 29\%\cite{ec2011ie}。其中盎格鲁爱尔兰银行一家是 293 亿欧元\cite{ec2011ie}。到 2010 年，名义 GDP 比高峰时下降约 17\%，基础赤字超过 11\%\cite{ec2011ie}。按 AMECO，2010 年的政府赤字是 GDP 的 32.2\%，多出来的部分主要是银行注资（本书的解读）\cite{ameco50}。
+% 据: ie_twin, ie_46, ie_anglo, ie_17
+
+2010 年秋天，投资者对爱尔兰失去信心，触发了恶性循环\cite{ec2011ie}。银行的存款加速外流，政府借款的成本高到不可持续\cite{ec2011ie}。11 月 21 日，爱尔兰当局请求外部援助\cite{ec2011ie}。欧盟委员会与国际货币基金组织同它在职员层面商定了 850 亿欧元的援助，并与欧洲央行协调\cite{ec2011ie}。方案要求到 2014 年整顿财政 150 亿欧元，即 GDP 的 9\%\cite{ec2011ie}。
+% 据: ie_vicious, ie_outflows, ie_request, ie_15
+
+担保是在 2008 年 9 月给出的，那时谁也说不清银行亏多少（本书的解读）。两年以后，银行的亏损成了国家的债务，国家的困难又让存款外流，银行与国家一起陷了进去（本书的解读）。
+\end{case}
+
+葡萄牙走的是另一条路。欧盟委员会职员说，它没有经历房地产的繁荣与破灭，银行也没有沾上有毒资产\cite{ec2011pt}。它的问题是危机前十多年的低增长与低生产率增长，单位劳动成本上升削弱了竞争力\cite{ec2011pt}。失业低，工资的涨幅长期明显高于生产率\cite{ec2011pt}。持续的经常账户逆差，让它积累了很高的外债\cite{ec2011pt}。
+% 据: pt_noboom, pt_lowgrowth, pt_ulc, pt_wages, pt_ca
+
+2011 年 4 月 6 日，葡萄牙两年期国债的利率超过 10\%，十年期接近 9\%\cite{ec2011pt}。第二天，它向欧盟与国际货币基金组织请求援助\cite{ec2011pt}。由欧盟委员会、欧洲央行与国际货币基金组织组成的三驾马车（Troika），同它谈判了经济调整方案\cite{ec2011pt}。融资最多 780 亿欧元，欧盟的欧洲金融稳定机制、欧元区的欧洲金融稳定基金与国际货币基金组织各出三分之一\cite{ec2011pt}。
+% 据: pt_10, pt_request, pt_troika, pt_78, pt_third, pt_efsf
+
+西班牙像爱尔兰。欧盟委员会职员说，西班牙经历过长期的高增长，部分靠信贷推动的内需繁荣\cite{ec2012es}。极低的实际利率催生了国内与对外的失衡，也催生了房地产泡沫\cite{ec2012es}。银行业的股本回报率从 2008 年年中的约 17\% 降到 2011 年底的 2.8\%\cite{ec2012es}。银行与主权之间的联系越来越紧，形成了负反馈循环\cite{ec2012es}。
+% 据: es_boom, es_bubble, es_roe, es_loop
+
+2012 年 6 月 25 日，西班牙政府为银行业的重组与补充资本请求外部援助\cite{ec2012es}。7 月 4 日，双方在职员层面商定了最多 1,000 亿欧元的融资\cite{ec2012es}。援助以后由欧洲稳定机制接手，它不享有优先受偿的地位\cite{ec2012es}。西班牙的政府 2005—2007 年都有盈余，2009 年的赤字却是 GDP 的 11.2\%（\figref{fig:euro_balances}）\cite{ameco50}。
+% 据: es_request, es_100, es_esm
+
+意大利的问题主要是债务高、增长慢（本书的解读）。按 AMECO，它的债务率 2007 年是 103.5\%，2011 年是 119.3\%\cite{ameco50}。2011 年 8 月 7 日，欧洲央行管理委员会欢迎意大利与西班牙政府宣布的财政与结构改革新措施\cite{ecb2011}。它说，正是基于这些评估，它将积极实施 2010 年 5 月开始的购债计划\cite{ecb2011,ecb2010smp}。11 月，意大利十年期国债的收益率是 7.06\%\cite{eurostat69}。
+% 据: e11_date, e11_welcome, e11_smp, smp_date
+
+\section{厄运循环}\label{sec:eurocrisis-loop}
+
+Shambaugh 说，欧元区同时有三场危机\cite{shambaugh2012}。一是银行危机，银行资本不足，又遇到流动性问题；二是主权债务危机，一些国家的国债收益率上升，融资困难\cite{shambaugh2012}。三是增长危机，整个欧元区增长缓慢，各国之间又很不均匀\cite{shambaugh2012}。他说，弱银行与高主权债务互相强化，弱增长让两者都恶化，两者又反过来拖累增长\cite{shambaugh2012}。
+% 据: sh_three, sh_growth, sh_reinforcing
+
+主权出事，先伤银行。Shambaugh 说，希腊的商业银行持有的希腊国债约相当于 GDP 的 25\%\cite{shambaugh2012}。西班牙的银行持有本国国债约相当于 GDP 的 20\%，意大利与葡萄牙的银行接近 10\%\cite{shambaugh2012}。法国与德国的银行持有希腊、爱尔兰、意大利、葡萄牙与西班牙的国债，约相当于本国 GDP 的 5\%\cite{shambaugh2012}。其中一部分一旦归零，这些银行的资本就会被抹掉\cite{shambaugh2012}。他转述 Acharya 等人的研究说，市场把主权违约风险的上升，直接折算成银行违约风险的上升\cite{shambaugh2012}。
+% 据: sh_holdgreek, sh_holdspain, sh_frde, sh_wipe, sh_acharya
+
+银行出事，也伤主权。Shambaugh 说，银行的偿付能力一直被当作各国自己的事\cite{shambaugh2012}。对银行的支持，在希腊与比利时约是 GDP 的 6\%，在荷兰与德国是 13\%—14\%\cite{shambaugh2012}。在爱尔兰，它高达 41\%\cite{shambaugh2012}。光是救盎格鲁爱尔兰银行，就花了爱尔兰政府约 250 亿欧元\cite{shambaugh2012}。他引 Mody 与 Sandri 2012 年的研究说，这次救助以后，金融部门的压力传到主权，主权的压力也传回金融部门\cite{shambaugh2012}。
+% 据: sh_solvnational, sh_41, sh_anglo, sh_loop
+
+两个方向连起来，Reis 叫作\textbf{厄运循环}（diabolical loop）\cite{shambaugh2012}。他说，这个循环接管了局面，引发了对这些国家国债与金融体系的挤兑\cite{shambaugh2012}。讨论纪要里，Mishkin 说，希腊表明，货币联盟里一个小国只要行为够坏，也能给整个联盟的银行带来大麻烦\cite{shambaugh2012}。
+% 据: rs_loop, gd_mishkin
+
+\begin{compare}{美国的州与欧元区成员国：银行倒了谁付账}{美国}{欧元区}
+\cmprow{谁出钱救银行}{联邦存款保险公司与问题资产救助计划，在全国层面；银行在哪个州，不决定谁承担成本\cite{shambaugh2012}}{银行所在国的政府\cite{shambaugh2012}}
+\cmprow{一个例子}{华盛顿互惠银行倒闭时存款近 2,000 亿美元，联邦存款保险公司促成摩根大通接手，没有财政成本\cite{shambaugh2012}}{盎格鲁爱尔兰银行花了爱尔兰政府约 250 亿欧元；欧盟 2010 年秋借给爱尔兰 850 亿欧元，救银行的钱仍由它直接负担\cite{shambaugh2012}}
+\cmprow{监管}{大部分在全国层面，那也是货币联盟的层面\cite{shambaugh2012}}{主要在各国，各国的银行受不同的监管者管，彼此没有相互支持\cite{shambaugh2012}}
+\cmprow{央行持有的债}{美联储持有联邦政府的债，不持有加利福尼亚或伊利诺伊的债\cite{shambaugh2012}}{欧元区没有共同的无风险债券\cite{shambaugh2012}}
+\cmpsum{分别在于银行的损失算在谁的账上。在美国，州的财政不必为本州的银行兜底；在欧元区，银行与本国财政绑在一起，循环由此而来（本书的概括）。}
+\end{compare}
+% 据: sh_uscost, sh_usreg, sh_wamu, sh_fdic, sh_anglo, sh_ireland85, sh_responsible, sh_national, sh_supervisors, sh_fed, sh_riskfree
+
+利率本身也能改变偿付能力。Shambaugh 说，能以低利率融资的国家也许有偿付能力；同一个国家被迫付更高的利率，即使基本预算平衡，也可能突然被怀疑无力偿债\cite{shambaugh2012}。\chref{ch:budget}的债务动态可以把这句话算出来。
+% 据: sh_solvent
+
+\begin{example}{利率与偿付能力}\label{ex:eurocrisis-debt}
+按\chref{ch:budget}的式~\eqref{eq:budget-dynamics}，债务率不变时，基本盈余$s$要等于$\frac{r-g}{1+g}\,b$。Shambaugh 用的是同一个关系，他的$D$是债务率，$R$是名义利率，$g$是名义增长率\cite{shambaugh2012}。设债务率$b=1.2$，名义增长率$g=2\%$（本书的设定）。（1）利率$r=4\%$时，所需的$s$是多少？（2）利率升到 7\% 呢？（3）利率 7\%、基本预算平衡时，债务率一年上升多少？
+\solution （1）$s=0.02\times1.2/1.02\approx0.0235$，即 GDP 的 2.35\%（本书的计算）。（2）$0.05\times1.2/1.02\approx0.0588$，要多拿出 GDP 的约 3.5\%（本书的计算）。（3）$1.07/1.02\times1.2\approx1.259$，上升约 5.9 个百分点（本书的计算）。利率越高，所需的盈余越大；盈余拿不出来，债务率就上升，投资者更不放心，利率又更高。这就是自我实现的危机（本书的解读）。
+\end{example}
+% 据: sh_eqdef
+
+\section{欧洲央行}\label{sec:eurocrisis-ecb}
+
+\chref{ch:euro}讲过，Obstfeld 1998 年说，条约没有给欧洲央行最后贷款人的法定职责，也没有禁止它担当这个角色。Shambaugh 2012 年说的是同一件事\cite{shambaugh2012}。他说，提供流动性本质上是央行的事，只有央行能立刻创造所需的全部流动性\cite{shambaugh2012}。可银行的监管与偿付问题的处理，在欧元区仍主要是各国的事\cite{shambaugh2012}。
+% 据: sh_lolr, sh_liquidity, sh_national
+
+2010 年 5 月 10 日，欧洲央行管理委员会决定采取几项措施，应对某些市场的严重紧张，因为它们妨碍了货币政策的传导\cite{ecb2010smp}。管理委员会是欧洲央行的决策机构（本书的解读）。措施之一是\textbf{证券市场计划}（Securities Markets Programme），在功能失常的市场里买欧元区的公共与私人债券，保证市场的深度与流动性\cite{ecb2010smp}。规模由管理委员会决定\cite{ecb2010smp}。\chref{ch:interwar}讲过冲销：央行让国内资产反向变动，抵消储备的进出，国内的货币不受影响。这里要抵消的是购债本身（本书的解读）。欧洲央行说，它会用专门的操作把购债注入的流动性再吸收回来\cite{ecb2010smp}。
+% 据: smp_head, smp_tensions, smp_what, smp_scope, smp_sterilise
+
+银行也缺钱。欧洲央行按期限给银行贷款，叫再融资操作（本书的解读）。2011 年 12 月，它通过\textbf{长期再融资操作}（long-term refinancing operation），以低利率向银行贷出近 5,000 亿欧元，期限最长 3 年\cite{shambaugh2012}。2012 年 2 月 29 日的第二次操作，又提供了 5,000 亿欧元以上\cite{shambaugh2012}。德拉吉在伦敦说，两次操作向欧元区的银行注入了半万亿欧元的净流动性\cite{draghi2012}。
+% 据: sh_ltro1, sh_ltro2, dr_halftrillion
+
+Shambaugh 认为这些还不够。他说，欧洲金融稳定基金提供了资金，可规模太小，当不了最后贷款人\cite{shambaugh2012}。最后贷款人必须有足够的资金，或者能创造资金，让市场看到它能无限地借出\cite{shambaugh2012}。欧洲央行则坚持不做主权的最后贷款人，说自己只是平抑市场波动、帮助货币政策传导\cite{shambaugh2012}。他说，流动性短缺推高利率、利率又造成偿付问题时，当时的政策并不合适，投入的钱始终是有限的\cite{shambaugh2012}。
+% 据: sh_efsf, sh_adamant, sh_selffulfilling, sh_finite
+
+他也写了另一面的顾虑。欧洲央行若不管一国做什么都买它的国债，市场的信号就没了，主权可以肆无忌惮地借钱\cite{shambaugh2012}。最后贷款人有一定的监管权来防止这种行为，欧洲央行却没有\cite{shambaugh2012}。
+% 据: sh_impunity, sh_noauthority
+
+德拉吉在伦敦换了一个说法。他说，国债的风险溢价与违约、流动性有关，也越来越与可兑换性的风险有关\cite{draghi2012}。可兑换性的风险，指一国退出欧元、债券改用新货币偿付的风险（本书的解读）。他说，溢价只要不是来自对手方本身的因素，就进入了欧洲央行的职责范围\cite{draghi2012}。Shambaugh 说，按预测市场 Intrade，至少一个欧元区国家 2013 年底前离开欧元区的概率约 40\%，2011 年 11 月一度超过 65\%\cite{shambaugh2012}。
+% 据: dr_premia, dr_remit, sh_intrade
+
+2012 年 9 月 6 日，管理委员会公布了直接货币交易的技术细节，这个计划 8 月 2 日已经宣布\cite{ecb2012omt}。它的目的，是保证货币政策恰当传导、保证货币政策的单一\cite{ecb2012omt}。必要条件是严格而有效的条件性：一国要先有欧洲金融稳定基金或欧洲稳定机制的方案\cite{ecb2012omt}。条件性，指拿钱的国家要按约定的方案调整政策（本书的解读）。开始、继续与暂停，由管理委员会全权决定\cite{ecb2012omt}。购买集中在期限一到三年的国债，事先不设数量上限\cite{ecb2012omt}。
+% 据: omt_aim, omt_cond, omt_discretion, omt_maturity, omt_nolimit
+
+在受偿顺序上，欧洲央行接受与私人债权人同等的待遇\cite{ecb2012omt}。创造的流动性全部冲销，证券市场计划同时终止\cite{ecb2012omt}。德拉吉在当天的记者会上说，决定不是一致通过的，有一个反对意见\cite{ecb2012pc}。他说，这样就有了一道完全有效的后盾，可以避免破坏性的情形\cite{ecb2012pc}。
+% 据: omt_paripassu, omt_sterilised, omt_smpend, pc_date, pc_dissent, pc_backstop
+
+\begin{compare}{两个购债计划：证券市场计划与直接货币交易}{证券市场计划（2010）}{直接货币交易（2012）}
+\cmprow{为什么买}{某些市场严重紧张，妨碍货币政策传导\cite{ecb2010smp}}{保证货币政策的恰当传导与单一\cite{ecb2012omt}}
+\cmprow{买什么}{功能失常的市场里的公共与私人债券\cite{ecb2010smp}}{二级市场上的国债，集中在一到三年期\cite{ecb2012omt}}
+\cmprow{买多少}{由管理委员会决定\cite{ecb2010smp}}{事先不设数量上限，每周公布持有量\cite{ecb2012omt}}
+\cmprow{条件}{管理委员会注意到，各国政府声明将按过度赤字程序实现财政目标\cite{ecb2010smp}}{先有欧洲金融稳定基金或欧洲稳定机制的方案，并请国际货币基金组织参与\cite{ecb2012omt}}
+\cmprow{受偿顺序}{同等待遇的声明不适用于它的持有\cite{ecb2012pc}}{与私人债权人同等\cite{ecb2012omt}}
+\cmpsum{两者都冲销，都在二级市场上买。分别在于规模事先有没有上限、买以前要不要一个方案的条件（本书的概括）。}
+\end{compare}
+% 据: smp_tensions, omt_aim, smp_what, omt_maturity, smp_scope, omt_nolimit, omt_weekly, smp_edp, omt_cond, omt_imf, pc_seniority, omt_paripassu
+
+市场的反应很快（\figref{fig:euro_yields}）。按欧盟法院 2015 年新闻稿的转述，欧洲央行认为，当时的利差不全是各国宏观经济的差别造成的\cite{cjeu2015}。一部分来自对某些国债过高的风险溢价，那是为了防范欧元区解体\cite{cjeu2015}。欧洲央行还声称，光是宣布计划，就足以达到目的\cite{cjeu2015}。
+% 据: cj_date, cj_premia, cj_asserted, cj_sufficient
+
+\fig{euro_yields}{十年期国债的收益率与利差，月度数据。(a) 希腊（蓝色实线）与德国（琥珀色虚线），2007 年 1 月—2026 年 11 月；希腊 2015 年 7 月市场关闭，没有数据。(b) 西班牙（蓝色实线）与意大利（琥珀色虚线）对德国的利差（百分点），2010 年 1 月—2014 年 12 月；点线是 2012 年 7 月与 9 月。按欧盟统计局的数据，本书的计算。}{fig:euro_yields}
+
+\section{没有汇率的调整}\label{sec:eurocrisis-adjust}
+
+有自己货币的国家，可以让本币贬值，让本国的东西在世界上变便宜（本书的解读）。欧元区国家没有这条路。Lane 说，实际汇率只有很小的变动，支出转换很少，结果是高逆差国家的产出大幅下降\cite{lane2013}。支出转换，指需求从进口品转向本国产品（本书的解读）。他还说，大量的官方资金流动，让债权国的私人投资者能不再续借到期的债权，从高逆差国家退出\cite{lane2013}。
+% 据: la_minor, la_exit
+
+另一条路是\textbf{内部贬值}（internal devaluation），即名义汇率不变，靠相对价格调整\cite{shambaugh2012}。Shambaugh 把一年里实际汇率下降至少 3\%、名义汇率没有类似变动的情形算作一次\cite{shambaugh2012}。他用 26 个主要是发达国家的数据，上溯到 1964 年\cite{shambaugh2012}。一年期的内部贬值有 25 次，同期所有的贬值有 255 次\cite{shambaugh2012}。1990 年以后，一年期的内部贬值只有 3 次\cite{shambaugh2012}。
+% 据: sh_intdevdef, sh_intdef, sh_26, sh_25, sh_t1all, sh_t1after
+
+他说，在普遍低通胀的时代，内部贬值很少见，即使发生，也是一条缓慢而痛苦的再平衡之路\cite{shambaugh2012}。1990 年以后的例子里，有 1990 年代末到 2000 年代初的日本，也有这次危机中的爱尔兰：工资与物价下降了，欧元的币值相对稳定\cite{shambaugh2012}。他估算，希腊若每 3 年恢复 5\% 的竞争力，要内部贬值大约十年\cite{shambaugh2012}。
+% 据: sh_rare, sh_japan, sh_ireland, sh_decade
+
+代价是失业（\figref{fig:euro_balances}）。按 AMECO，希腊的失业率从 2007 年的 8.6\% 升到 2013 年的 27.8\%\cite{ameco50}。西班牙同期从 8.2\% 升到 26.1\%\cite{ameco50}。葡萄牙从 9.5\% 升到 17.2\%，爱尔兰 2012 年是 15.5\%\cite{ameco50}。到 2013 年，西班牙的经常账户已有 GDP 的 2.1\% 的顺差，爱尔兰 2.4\%，葡萄牙 0.8\%\cite{ameco50}。Lane 说，工资与物价的刚性足够强时，没有灵活的汇率，经常账户逆差就很难很快消除，除非国内需求大幅下降、失业急剧上升\cite{lane2013}。
+% 据: la_rigid
+
+紧缩加重了收缩吗？\chref{ch:multipliers}讲过这场争论。Rey 认为，为应对危机推行的紧缩政策是弄巧成拙的\cite{shambaugh2012}。Reis 说，紧缩本身结束不了危机，但适度的紧缩大概是最优政策组合的一部分\cite{shambaugh2012}。
+% 据: ry_selfdefeating, rs_austerity
+
+\begin{compare}{有本币的高债务国与没有本币的高债务国：日本与意大利，2011 年}{日本}{意大利}
+\cmprow{债务率}{GDP 的 190.6\%\cite{ameco50}}{GDP 的 119.3\%\cite{ameco50}}
+\cmprow{十年期国债收益率}{11 月底 1.08\%\cite{mof2026}}{11 月的月度数据 7.06\%\cite{eurostat69}}
+\cmprow{国债用什么货币还}{日元，日本银行发行（本书的解读）}{欧元，由欧洲央行发行，意大利自己印不出来（本书的解读）}
+\cmprow{央行能不能兜底}{日本银行可以无限地供应日元（本书的解读）}{欧洲央行没有法定责任做最后贷款人\cite{shambaugh2012}}
+\cmpsum{债务率低得多的国家，利率反而高得多。分别在于国债用不用本国央行发行的货币偿付：只有央行能立刻创造所需的全部流动性，有本币的国家，投资者不必担心借新还旧的钱没有着落（本书的解读）。}
+\end{compare}
+% 据: sh_lolr, sh_liquidity
+
+\fig{euro_balances}{危机以前的借钱与危机以后的失业。(a) 2007 年的经常账户差额（占 GDP 的百分比）拆成政府的净借出（蓝色）与其余部门（琥珀色，斜线）：其余部门 = 经常账户 − 政府，按\chref{ch:external}的式~\eqref{eq:external-sectors}。(b) 失业率（\%），希腊（蓝色实线）与西班牙（琥珀色虚线），2000—2025 年。按 AMECO，本书的计算。}{fig:euro_balances}
+
+\section{修补制度}\label{sec:eurocrisis-repair}
+
+援助的工具是边打边造的（本书的解读）。Shambaugh 说，紧急设立的欧洲金融稳定基金起初规模与范围都有限，后来扩大，并以欧洲稳定机制的形式常设化\cite{shambaugh2012}。他说，要让 17 国的议会批准一项修改，难上加难\cite{shambaugh2012}。到 2012 年 3 月，这个基金已经与国际货币基金组织一起，向希腊、爱尔兰与葡萄牙提供了资金，防止它们无序违约\cite{shambaugh2012}。2012 年 3 月 2 日，各国签了关于经济与货币联盟的稳定、协调与治理的条约，即财政契约\cite{bverfg2014}。
+% 据: sh_efsfcreated, sh_17parl, sh_efsfgiven, b14_compact
+
+希腊还是走到了债务重组。让私人债权人承担一部分损失，叫\textbf{私人部门参与}（private sector involvement，PSI）。欧元集团是欧元区各国的财政部长会议（本书的解读）。2012 年 2 月 21 日，欧元集团认可了希腊与私人债权人达成的共识，名义减记 53.5\%\cite{ec2012gr}。它说，交换成功是下一个方案的必要条件\cite{ec2012gr}。新方案到 2014 年提供最多 1,300 亿欧元的官方资金\cite{ec2012gr}。
+% 据: g2_21feb, g2_haircut, g2_successor, g2_130
+
+2 月 24 日，希腊对面值约 2,060 亿欧元的债券提出交换要约\cite{ec2012gr}。旧债换成面值为旧债 31.5\% 的新希腊国债，加上面值 15\%、两年内到期的欧洲金融稳定基金票据，另附与 GDP 挂钩的证券\cite{ec2012gr}。新国债的期限是 30 年\cite{ec2012gr}。欧元区成员国通过欧洲金融稳定基金给希腊的贷款，为交换出资最多 300 亿欧元\cite{ec2012gr}。
+% 据: g2_206, g2_315, g2_15, g2_gdp, g2_30y, g2_30bn
+
+不愿参加的债权人怎么办？\chref{ch:latamdebt}讲过，布雷迪计划时，贷款合同里的分享条款让每家银行都能拖住别人。债券的办法是\textbf{集体行动条款}（collective action clauses）：持有一定比例债券的人同意了，修改就约束全体持有人（本书的解读）。希腊追溯性地给一部分国债加进了这种条款\cite{ec2012gr}。2 月 27 日，标准普尔因此把希腊的长期主权评级从 CC 降为选择性违约\cite{ec2012gr}。
+% 据: g2_cac, g2_sd
+
+希腊法律管辖的 1,770 亿欧元债券里，持有 1,520 亿、占 85.8\% 的人同意交换\cite{ec2012gr}。另有 5.3\% 参加表决并反对\cite{ec2012gr}。3 月 9 日，希腊批准了债权人的决定，约束全部持有人\cite{ec2012gr}。外国法律管辖的债券，可以用它们原有的集体行动条款\cite{ec2012gr}。到这时同意的约 200 亿欧元，占 69\%；对这些债券，邀约延长到 3 月 23 日\cite{ec2012gr}。合起来约 1,970 亿欧元，占合格债券的 95.7\%\cite{ec2012gr}。
+% 据: g2_177, g2_opposed, g2_bind, g2_foreign, g2_foreign69, g2_extend, g2_197
+
+\begin{example}{希腊的减记}\label{ex:eurocrisis-psi}
+按欧盟委员会职员的说明，旧债换成面值 31.5\% 的新国债与 15\% 的欧洲金融稳定基金票据\cite{ec2012gr}。（1）名义减记是多少？（2）约 1,970 亿欧元的债券参加了交换，名义上减了多少？（3）票据的钱从哪里来？
+\solution （1）$100-31.5-15=53.5$，即 53.5\%，与欧元集团认可的数相同（本书的计算）。（2）$1970\times0.535\approx1054$，约 1,054 亿欧元（本书的计算）。（3）由欧元区成员国通过欧洲金融稳定基金的贷款出资，最多 300 亿欧元\cite{ec2012gr}。这一部分只是把欠私人的债换成了欠官方的债，希腊欠的总额没有减少这么多（本书的解读）。
+\end{example}
+% 据: g2_315, g2_15, g2_haircut, g2_197, g2_30bn
+
+危机过后，欧盟回头修补货币联盟本身。2015 年 6 月 22 日，欧盟委员会发表了五位主席的报告《完成欧洲的经济与货币联盟》\cite{five2015}。报告由欧盟委员会主席执笔，与欧元区峰会、欧元集团、欧洲央行与欧洲议会的主席密切合作写成\cite{five2015}。五位主席说，今天的经济与货币联盟像一座盖了几十年、只盖了一部分的房子\cite{five2015}。欧元区有 1,800 万人失业\cite{five2015}。
+% 据: fp_date, fp_title, fv_title, fv_prepared, fv_house, fv_18m
+
+他们要在四条战线上推进\cite{five2015}。第一是经济联盟，让每个经济体都有在货币联盟里繁荣的结构\cite{five2015}。第二是金融联盟，这意味着完成\textbf{银行业联盟}（banking union）\cite{five2015}。第三是\textbf{财政联盟}（fiscal union），兼顾财政可持续与财政稳定\cite{five2015}。最后是政治联盟，作为前三者的基础\cite{five2015}。
+% 据: fv_four, fv_economic, fv_financial, fv_banking, fv_fiscal, fv_political
+
+银行业联盟对着厄运循环（本书的解读）。五位主席说，单一的银行体系是单一货币的镜像\cite{five2015}。这要求单一的银行监管、单一的银行处置与单一的存款保险\cite{five2015}。他们提议建立欧洲存款保险计划\cite{five2015}。
+% 据: fv_mirror, fv_single, fv_edis
+
+财政联盟则对着最优货币区的老问题。\chref{ch:mundell}讲过最优货币区的标准。五位主席说，欧元区是这样一个货币联盟：成员之间不打算有大规模的财政转移，劳动力的流动又相对有限\cite{five2015}。他们说，所有成熟的货币联盟都建立了共同的宏观经济稳定功能，应对单靠一国处理不了的冲击\cite{five2015}。可这种功能不应造成国家之间的永久转移，也不应只朝一个方向转移\cite{five2015}。《稳定与增长公约》仍是财政稳定的锚\cite{five2015}。
+% 据: fv_notforeseen, fv_mature, fv_transfers, fv_sgp
+
+他们定的第一阶段从 2015 年 7 月 1 日到 2017 年 6 月 30 日\cite{five2015}。最后阶段最迟在 2025 年完成\cite{five2015}。
+% 据: fv_stage1, fv_final
+
+Shambaugh 2012 年的看法不同。他说，货币联盟也许不需要财政联盟，却很可能需要金融联盟，还需要某种办法应对各国经济状况的不平衡\cite{shambaugh2012}。他说，好几个受压国家的问题，根子看来不在财政\cite{shambaugh2012}。约束财政，等于限制了各国缓冲暂时的非对称冲击的唯一途径\cite{shambaugh2012}。
+% 据: sh_financialunion, sh_notfiscal, sh_avenue
+
+他说，货币联盟看来需要的是金融联盟\cite{shambaugh2012}。为了切断银行问题向主权压力的传导，可以设计一个全欧元区的存款保险机制\cite{shambaugh2012}。讨论纪要里，他答道，让银行在整个货币联盟里争存款，监管与存款保险却各国不同，同时又让一国的纳税人独自为总部在本国的银行负责，根本行不通\cite{shambaugh2012}。
+% 据: sh_requires, sh_link, sh_deposit, gd_reply, gd_notviable
+
+Reis 的办法是一种全欧洲的安全资产：银行持有它，厄运循环就断了\cite{shambaugh2012}。他说，造这种资产不必让欧洲各国为彼此的债务承担连带责任\cite{shambaugh2012}。Shambaugh 在讨论中同意，欧洲的安全资产是一项重要的制度修补\cite{shambaugh2012}。
+% 据: rs_safeasset, rs_nojoint, gd_safeasset
+
+讨论纪要里，费尔德斯坦（Martin Feldstein，1939—2019）说到各国领导人看来已经选定的财政契约\cite{shambaugh2012,loc50}。他说，它与 1990 年代的《稳定与增长公约》不幸相似，结果大概也一样\cite{shambaugh2012}。Baily 回应他说，新的财政契约与其说是解决欧洲的问题，不如说是让欧元区其他国家在外围违约时能自保\cite{shambaugh2012}。
+% 据: gd_feldstein, gd_bailyresp, gd_baily
+
+\section{争论}\label{sec:eurocrisis-debate}
+
+\subsubsection{利差反映的是什么}
+
+一方认为，利差里有一部分是对欧元解体的恐惧，压低这一部分是货币政策的事（本书的概括）。德拉吉在 9 月 6 日的记者会上说，投资者担心欧元会逆转，这种担心没有根据\cite{ecb2012pc}。按德国联邦宪法法院的转述，欧洲央行认为，利差部分源于投资者对欧元可逆的恐惧\cite{bverfg2014}。
+% 据: pc_unfounded, b14_spreads
+
+另一方认为，利差反映的是财政。按德国联邦宪法法院的转述，德意志联邦银行认为，这样的利差只反映市场怀疑个别成员国能否守住预算纪律、长期保持偿付能力\cite{bverfg2014}。德国联邦宪法法院审查德国机构的行为是否合宪（本书的解读）。2014 年 2 月 7 日，它说，有重要的理由认为，直接货币交易超出了欧洲央行的货币政策职责，也违反了禁止为预算提供货币融资的规定\cite{bverfg2014}。
+% 据: b14_date, b14_spreads, b14_reasons
+
+它说，计划的直接目的是抵消选定成员国国债的利差，这支持把它归为经济政策\cite{bverfg2014}。它也说，计划可以无限量地买选定成员国的国债\cite{bverfg2014}。法院以 6 票对 2 票，把问题提交欧盟法院预先裁决\cite{bverfg2014}。它同时说，若按条约对计划作限制性的解释，可以与基本法相容\cite{bverfg2014}。
+% 据: b14_neutralise, b14_unlimited, b14_votes, b14_referred, b14_restrictive
+
+两方各有回应。2015 年 6 月 16 日，欧盟法院裁定，计划与欧盟法相容\cite{cjeu2015}。它说，计划属于货币政策，在欧洲中央银行体系的权限之内\cite{cjeu2015}。一项货币政策措施，不能只因为可能间接影响欧元区的稳定，就等同于经济政策\cite{cjeu2015}。二级市场上的购买，指不直接向政府买，只从已在一级市场买下债券的市场参与者手里买\cite{cjeu2015}。它说，这种购买不能产生等同于直接在一级市场购买的效果，发行与购买之间要隔一段最短的时间\cite{cjeu2015}。
+% 据: cj_head, cj_monetary, cj_indirect, cj_indirectly, cj_secondary, cj_period, cj_art
+
+2016 年 6 月 21 日，德国联邦宪法法院驳回了针对计划的宪法诉愿\cite{bverfg2016}。它说，按欧盟法院的判决解释，计划没有“明显”超出欧洲央行的权限\cite{bverfg2016}。它对那份判决仍有严重的异议：欧盟法院接受了计划追求货币政策目标的说法，却没有审查背后的事实假定\cite{bverfg2016}。不过它说，这些限制让人可以接受，计划至少在最大程度上是货币性质的\cite{bverfg2016}。利差里有多少是对欧元解体的恐惧，多少是对财政的怀疑，至今没有定论。
+% 据: b16_date, b16_head, b16_manifest, b16_objections, b16_accepts, b16_monetary
+
+\subsubsection{危机的根源是竞争力吗}
+
+一方认为是。Shambaugh 说，危机前的经常账户失衡，很可能说明外围国家有竞争力问题\cite{shambaugh2012}。他说，没有国家层面通常的调整工具，任何忽视增长与竞争力问题的办法都注定失败\cite{shambaugh2012}。讨论纪要里，布兰查德（Olivier Blanchard，1948 年生）说，三个问题里两个原则上都较容易解决，竞争力问题更让人担心\cite{shambaugh2012,loc57}。他认为它有趋势与周期两部分\cite{shambaugh2012}。
+% 据: sh_signaled, sh_dooms, gd_solvable, gd_blanchard, gd_trend
+
+另一方认为不是。Reis 说，Shambaugh 把竞争力危机加了进来，他对此有怀疑\cite{shambaugh2012}。在他看来，经常账户与竞争力的变化是危机的结果，不是原因\cite{shambaugh2012}。2008 年以前外围国家经常账户逆差的扩大，反映的不是竞争力不足，而是资本流动的方向\cite{shambaugh2012}。资本流进非贸易部门，比如爱尔兰与西班牙的建筑业，推高了那里的物价与工资\cite{shambaugh2012}。
+% 据: rs_adds, rs_doubts, rs_consequence, rs_reflection, rs_nontradables
+
+两方各有回应。Reis 说，1999—2008 年这 9 年里，德国的单位劳动成本下降近 3\%，西班牙上升近 34\%\cite{shambaugh2012}。可往前再看 10 年，危机国家的实际单位劳动成本一直涨得更快\cite{shambaugh2012}。他问，这个至少已有二十年的差距，为什么到 2008 年以后才引发深重的危机\cite{shambaugh2012}？讨论纪要里，Benjamin Friedman 附和这一点\cite{shambaugh2012}。
+% 据: rs_ulc, rs_10, rs_allalong, rs_why, gd_friedman
+
+Shambaugh 在论文里已经说过，即使失衡主要反映资本流动，流入也推高了物价，事后让这些国家失去了竞争力\cite{shambaugh2012}。讨论纪要里，他答道，他同意布兰查德，要紧的是增长；国内需求疲弱时，竞争力能带来增长，让外国需求替代国内需求\cite{shambaugh2012}。逆差是竞争力的病，还是资本流动的果，至今没有定论。
+% 据: sh_expost, gd_growth
+
+\begin{deeper}[史料说明]
+德拉吉的演讲、证券市场计划与直接货币交易的新闻稿和记者会，都用欧洲央行网站上的页面\cite{draghi2012,ecb2010smp,ecb2011,ecb2012omt,ecb2012pc}。演讲页面的文字层把地点与日期连在一起，写作 London26 July 2012，本书读作伦敦、7 月 26 日（本书的核对）。五位主席报告的日期，PDF 里没有，取自欧盟委员会的出版物页面\cite{five2015}。
+% 据: dr_date, fp_date
+
+Shambaugh 的论文、Reis 与 Rey 的评论和讨论纪要，都在布鲁金斯学会网站上的同一个 PDF 里\cite{shambaugh2012}。讨论纪要是刊物对发言的概括，不是发言的原文（本书的解读）。Shambaugh 把欧洲金融稳定基金写作 European Financial Stabilization Fund；欧盟委员会职员的文件写作 European Financial Stability Facility，本书照后者译\cite{shambaugh2012,ec2011pt}。
+% 据: sh_efsfcreated, pt_efsf
+
+盎格鲁爱尔兰银行的救助，Shambaugh 说约 250 亿欧元，欧盟委员会职员的表是 293 亿欧元\cite{shambaugh2012,ec2011ie}。两者截止的时间与口径未必相同，本书两个数都照引。欧盟统计局的长期国债收益率，按选取的准则，是中央政府在二级市场上剩余期限约 10 年的债券的税前收益率\cite{eurostat69}。本书称之为十年期国债收益率。欧盟统计局给的是月度数据；财务省的日本国债收益率，本书的快照 2013 年以前只保留每月最后一个营业日\cite{mof2026}。希腊 2015 年 7 月没有数据，欧盟统计局说是因为市场关闭\cite{eurostat69}。
+% 据: sh_anglo, ie_anglo, mt_maturity, mt_greece
+
+候选文献里 De Grauwe 关于欧元区脆弱性的论文，本书没有取得。Lane 2012 年在《经济展望杂志》上的文章，列在他 2013 年论文的参考文献里，本书也没有取得；他的看法按 2013 年的论文引用\cite{lane2013}。Shambaugh 转述的 Acharya 等人、Mody 与 Sandri 的研究，本书也没有取得原文。
+% 据: la_title, la_jep
+\end{deeper}
+
+\section{今天还剩什么}\label{sec:eurocrisis-legacy}
+
+\textbf{利差回落了。}按欧盟统计局的数据，2026 年 11 月，希腊十年期国债的收益率是 4.19\%，低于意大利的 4.50\%\cite{eurostat69}。西班牙是 3.89\%，德国是 3.29\%\cite{eurostat69}。希腊 2012 年 2 月曾高达 29.24\%\cite{eurostat69}。
+
+\textbf{债务没有回落那么多。}按 AMECO，2025 年希腊的债务率是 145.4\%，意大利是 136.7\%\cite{ameco50}。西班牙 2007 年是 35.7\%，2025 年是 100.5\%\cite{ameco50}。爱尔兰降到了 34.8\%\cite{ameco50}。
+
+\textbf{两处缺口。}\chref{ch:euro}讲过 Obstfeld 1998 年看到的两处缺口：没有最后贷款人，没有财政联邦制。直接货币交易补的是第一处，条件是先有一个方案（本书的解读）。第二处，五位主席报告的回答是银行业联盟加一个不造成永久转移的稳定功能（本书的概括）。
+
+\textbf{债券的重组。}\chref{ch:latamdebt}讲的是银行贷款的重组，希腊 2012 年的交换是债券的重组：旧债换新债，集体行动条款约束不愿参加的人（本书的概括）。
+
+\begin{takeaways}
+\begin{itemize}
+\item 欧元让南欧的利差几乎消失，资本从北流向南；2007 年西班牙的逆差全在私人部门，希腊的约一半在政府。
+\item 五国的路径不同：希腊先是财政统计，爱尔兰与西班牙先是银行，葡萄牙是多年的低增长，意大利是高债务加慢增长。
+\item 银行持有本国国债，国家为本国银行兜底，两者互相拖累，就是厄运循环；美国的银行损失不算在州的账上。
+\item 利率升高本身就能让债务率上升，偿付能力可能自我实现地丧失；直接货币交易事先不设上限，宣布以后利差大幅回落，两年多以后仍没有启动。
+\item 没有汇率，调整靠内部贬值与需求收缩，代价是大规模失业；希腊 2012 年的债券交换名义减记 53.5\%，靠追溯加入的集体行动条款约束了不愿参加的人。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 在\exref{ex:eurocrisis-sectors}里，爱尔兰 2007 年的经常账户是$-6.51\%$，政府$+0.27\%$，私人部门的净借出是多少？
+\item 在\exref{ex:eurocrisis-debt}里，利率 7\%、名义增长率 4\% 时，所需的$s$是多少？
+\item 为什么银行持有本国国债，会让主权的问题传给银行？
+\item 直接货币交易为什么要附加一个方案的条件？
+\item Reis 与 Shambaugh 对 2008 年以前经常账户逆差的解释有什么分别？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item $-6.51-0.27=-6.78$，私人部门净借入 GDP 的约 6.8\%（本书的计算）。
+\item $0.03\times1.2/1.04\approx0.0346$，即 GDP 的约 3.5\%（本书的计算）。
+\item 国债的价值一跌，银行的资本就缩水，市场随之怀疑银行会不会违约。
+\item 欧洲央行若不管一国做什么都买它的国债，市场的信号就没了；方案的条件是用来防止肆无忌惮地借钱的（本书的解读）。
+\item Reis 认为逆差反映资本流动的方向，竞争力的变化是结果；Shambaugh 认为逆差说明竞争力有问题，即使起因是资本流动，流入也让这些国家事后失去竞争力。
+\end{answers}
+
+到 2014 年 12 月，西班牙与意大利十年期国债的收益率已降到 2\% 以下\cite{eurostat69}。直接货币交易还没有启动过，利差却回落了（本书的解读）。可下降的不只是利差：德国的收益率也从 2007 年 1 月的 4.02\% 降到了 0.59\%\cite{eurostat69}。利率为什么下降了几十年？低利率下，债务还可怕吗？
+% 据: cj_notactivated
