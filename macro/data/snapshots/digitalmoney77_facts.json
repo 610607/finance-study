@@ -1,0 +1,332 @@
+{
+ "title": "Digital money: quotations of the Federal Reserve's Financial Stability Reports (November 2021 to November 2026, eleven issues) and the joint statement of the Treasury, the Federal Reserve and the FDIC of 12 March 2023; the BIS Annual Economic Reports 2018 (chapter V), 2022 (chapter III) and 2025 (chapter III), BIS Bulletin no 69 (Auer, Cornelli, Doerr, Frost and Gambacorta, 2023) and BIS Papers no 159 (Illes, Kosse and Wierts, 2025); Nakamoto's white paper; the GENIUS Act (Public Law 119-27); Executive Order 14178; the Treasury's statement of 18 July 2025, Bessent's remarks of 12 November 2025 and his biography page; Lane's speech of 20 March 2025 and his curriculum vitae; the ECB's progress report on the digital euro (2 December 2026), its FAQ and its technical annex on financial stability (October 2025); the People's Bank of China's white paper on the e-CNY (July 2021) and its China Financial Stability Report 2026 (special topic 4); El Salvador's Ley Bitcoin (Decreto 57 of 2021 as reformed by Decreto Legislativo 199 of 2025), its regulation (Decreto 27 of 2021), the law of the FIDEBITCOIN trust (Decreto 137 of 2021) and the reform of 2025, and two releases of the Banco Central de Reserva on remittances; Adedipe's paper on the eNaira in the Central Bank of Nigeria's Economic and Financial Review (December 2022); the Library of Congress's records of Nayib Bukele and Martin J. Gruenberg",
+ "source": "www.federalreserve.gov; www.bis.org; bitcoin.org; www.govinfo.gov; home.treasury.gov; www.ecb.europa.eu; www.pbc.gov.cn; www.jurisprudencia.gob.sv; www.bcr.gob.sv; www.cbn.gov.ng; id.loc.gov",
+ "url": "https://www.federalreserve.gov/publications/financial-stability-report.htm",
+ "series": "id, dynasty (美国, 国际, 欧元区, 中国, 萨尔瓦多, 尼日利亚 or 比特币), year (of the document; of birth for the authority record), year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch77.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs: 'p. N (PDF p. M)', '139 Stat. N (PDF p. M)' for the GENIUS Act, 'unnumbered (PDF p. N)' for an unnumbered page; 'web page' for the pages; 'authority record' for the record), quote (verbatim from the text of the page, the text layer of the PDF or the record), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-17",
+ "license": "Official publications quoted in short passages with the source stated, for criticism and teaching: the United States' (the Federal Reserve Board's reports and release, the Treasury's statement, remarks and page, the public law and the executive order, in the public domain; Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts)); the BIS's reports, bulletin and paper ('Brief excerpts may be reproduced or translated provided the source is stated', row bb_excerpts); the ECB's speech, report, FAQ and annex ('Reproduction is permitted provided that the source is acknowledged', row ecb_repro); the People's Bank of China's white paper and report (short quotations with the source stated); El Salvador's decrees as the Órgano Judicial's Centro de Documentación Judicial serves them, and the Banco Central de Reserva's releases (short quotations with the source stated); Adedipe's paper in the Central Bank of Nigeria's review (short quotations with the source stated). Nakamoto's white paper, read in the copy bitcoin.org hosts: short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. The copies read are not committed. No figure, chart or table of any source is reproduced: figure fig:dm_stable of the book draws the numbers the reports print in their text. No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact or acknowledgement line: the authors' e-mail addresses on the first page of BIS Bulletin no 69 and the title page of Nakamoto's paper, the author's affiliation footnote of Adedipe's paper, the printing marks of the GPO's PDFs (the operator lines and the 'VerDate' lines of the public law and of the Federal Register), the media contacts of the Federal Reserve's and the Treasury's releases and the family details of the Treasury's biography page are left out. The Library of Congress's authority records are facts of the records.",
+ "used_in": [
+  77
+ ],
+ "fetch": "data/fetch/digitalmoney77.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 77 (references_zh.tex): frbfsr77 (the eleven Financial Stability Reports), js2023, bis2018aer, bis2022aer, bis2025aer, auer2023, illes2025, nakamoto2008, genius2025, eo14178, bessent2025 (the statement, the remarks and the biography page), lane2025 (the speech and the curriculum vitae), ecbde77 (the progress report, the FAQ and the technical annex), pbcwp2021, pbcfsr2026, svley2021, svreg2021, svfide2021, svref2025, bcr77 (the two releases), adedipe2022, loc77.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs, and for the People's Bank's report, set in two columns, each half of the page on its own as its 'columns' entry gives; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized, words hyphenated at a line end joined, the line breaks inside Chinese text removed), and each PDF quotation was found on the one PDF page its juan column gives. Printed pages: the Financial Stability Reports, the body at PDF page - 6 (November 2021), - 12 (May 2022), - 10 (November 2022) and - 8 (the later issues); BIS Papers no 159 and BIS Bulletin no 69, PDF page - 2 (the bulletin's cover and editor's page unnumbered); Adedipe's paper, PDF page + 170; Nakamoto's paper and the ECB's annex, PDF page; the Federal Register, PDF page + 8646; the GENIUS Act, 139 Stat. 418 + PDF page; the People's Bank's white paper, PDF page - 1 (its cover unnumbered), its report PDF page - 8. El Salvador's decrees print no page numbers and are cited by PDF page. Nakamoto's paper prints no date: the BIS cites it as Nakamoto (2008) in its report of 2025 and as Nakamoto (2009) in its report of 2018 (rows b25_nak2008 and b18_nak2009); the book follows the report of 2025. The text of the Ley Bitcoin the Centro de Documentación Judicial serves is the law as reformed by Decreto Legislativo 199 of 2025 (the reformed articles carry the mark '(1)'); the original wording of the articles reformed or repealed in 2025 was not obtained. The Spanish decrees write dates and some numbers in words (ocho, veintisiete, setenta, noventa) and the Banco Central de Reserva writes thousands with a comma and decimals with a point (US$6,981.7 millones); checks/check_ch77.py reads them so. The Federal Reserve's figure of stablecoin market capitalization names its source as Llama Corp, DeFiLlama; the book uses only the numbers the reports print in their text. The Library of Congress's record of Bukele has his full name and his year of birth in its heading; a source note of the record, from Wikipedia (23 November 2026), says he has been the 43rd president of El Salvador since 2019, which matches the signature of the Ley Bitcoin. The record of Gruenberg has his full name and his year of birth in its heading; a source note names Martin J. Gruenberg as a member and vice chairman of the Federal Deposit Insurance Corporation, which matches the joint statement of 12 March 2023 (FDIC Chairman Martin J. Gruenberg); its other personal details are left out. Readings of the numbers (checks/check_ch77.py): every figure a quotation prints, in order, unless READINGS names its figures; dates count as figures.",
+ "sources": {
+  "js230312_77": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm",
+   "format": "html",
+   "sha256": "4fa20e158cc79e473b65d709317e4f264093a0ca405f4a40c381a616db5ef48c",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Joint Statement by Treasury, Federal Reserve, and FDIC', March 12, 2023",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "aer18_77": {
+   "url": "https://www.bis.org/publications/aer-2018/cryptocurrencies-looking-beyond-hype",
+   "format": "html",
+   "sha256": "9910b43e970ff9a91e59819cb4f9b1a6932be6b27ddc7ade9f8a99573bb8f7d4",
+   "version": "Bank for International Settlements, Annual Economic Report 2018, chapter V, 'Cryptocurrencies: looking beyond the hype', June 2018 (web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "aer22_77": {
+   "url": "https://www.bis.org/publications/aer-2022/future-monetary-system",
+   "format": "html",
+   "sha256": "8ba447d9e9ab57c1cd7adb32f54a2f120db922d2faa4576c11bd0e648270c783",
+   "version": "Bank for International Settlements, Annual Economic Report 2022, chapter III, 'The future monetary system', June 2022 (web page; Box A, 'The collapse of the TerraUSD stablecoin')",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "aer25_77": {
+   "url": "https://www.bis.org/publications/aer-2025/next-generation-monetary-financial-system",
+   "format": "html",
+   "sha256": "4ce2492553383c90bf6724f42242798f258ccec68bf430c96e7fdb90b294cc69",
+   "version": "Bank for International Settlements, Annual Economic Report 2025, chapter III, 'The next-generation monetary and financial system', June 2025 (web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bb69_77": {
+   "url": "https://www.bis.org/publications/bulletin-69-crypto-shocks-and-retail-losses.pdf",
+   "format": "pdf",
+   "sha256": "1cda2903dab30724182701bbd1f572b1af1fcd2a1463e76b23d1b1f99d968f2a",
+   "version": "Raphael Auer, Giulio Cornelli, Sebastian Doerr, Jon Frost and Leonardo Gambacorta, 'Crypto shocks and retail losses', BIS Bulletin no 69, 20 February 2023 (PDF; the cover and the editor's page unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bp159_77": {
+   "url": "https://www.bis.org/publications/paper-159-advancing-tandem-results-2024-bis-survey-central-bank-digital-currencies-and-crypto.pdf",
+   "format": "pdf",
+   "sha256": "f94cc4ae540814803ea035aa9de88ee96a605db6804cc0e078f151da00f07c6a",
+   "version": "Anamaria Illes, Anneke Kosse and Peter Wierts, 'Advancing in tandem - results of the 2024 BIS survey on central bank digital currencies and crypto', BIS Papers no 159, 2025 (PDF)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nak_77": {
+   "url": "https://bitcoin.org/bitcoin.pdf",
+   "format": "pdf",
+   "sha256": "b1674191a88ec5cdd733e4240a81803105dc412d6c6708d53ab94fc248f4f553",
+   "version": "Satoshi Nakamoto, 'Bitcoin: A Peer-to-Peer Electronic Cash System', white paper (PDF, 9 pages, printed page = PDF page; the copy on bitcoin.org)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "genius_77": {
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ27/pdf/PLAW-119publ27.pdf",
+   "format": "pdf",
+   "sha256": "6eaa3cf8ff45f1b2aff792adc73d69605a657a64eb54f72d5a47c182692de38f",
+   "version": "Public Law 119-27, the GENIUS Act (Guiding and Establishing National Innovation for U.S. Stablecoins Act), approved July 18, 2025, 139 Stat. 419 (GPO, PDF)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "eo14178_77": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-01-31/pdf/2025-02123.pdf",
+   "format": "pdf",
+   "sha256": "d6749cba663ce2b8449a85994e63c0048a1505e03f4e521524109c2f0fcb7fdd",
+   "version": "Executive Order 14178 of January 23, 2025, 'Strengthening American Leadership in Digital Financial Technology', Federal Register vol. 90, no. 20, January 31, 2025, pp. 8647-8650 (PDF; printed page = PDF page + 8646)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "sb0197_77": {
+   "url": "https://home.treasury.gov/news/press-releases/sb0197",
+   "format": "html",
+   "sha256": "3813f49a0aea11c15f1b5c56f2ebab252b66f2e7a00e539a38a880e22ea8b1e8",
+   "version": "U.S. Department of the Treasury, press release sb0197, 'Statement from U.S. Secretary of the Treasury Scott Bessent on Enactment of the GENIUS Act', July 18, 2025",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "sb0314_77": {
+   "url": "https://home.treasury.gov/news/press-releases/sb0314",
+   "format": "html",
+   "sha256": "5c68b913b17f70973fbc54fb08cac9683ec589212814ba49c9b3dfe8e267a3c6",
+   "version": "U.S. Department of the Treasury, press release sb0314, 'Remarks by Secretary of the Treasury Scott Bessent before the Treasury Market Conference', November 12, 2025",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bessentbio_77": {
+   "url": "https://home.treasury.gov/about/general-information/officials/scott-bessent",
+   "format": "html",
+   "sha256": "d2c141a075ea5bb29d65c6cd0ffdd219c7da9d1496ffea1cb5a3d67a66c52ddc",
+   "version": "U.S. Department of the Treasury, officials: Scott Bessent (biography page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "lane_77": {
+   "url": "https://www.ecb.europa.eu/press/key/date/2025/html/ecb.sp250320_1~41c9459722.en.html",
+   "format": "html",
+   "sha256": "eec33452008d399b4ad33176f0b351b04187902ff9be3524a1ffe9cc3de0894b",
+   "version": "Philip R. Lane, 'The digital euro: maintaining the autonomy of the monetary system', speech, 20 March 2025, European Central Bank",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "lanecv_77": {
+   "url": "https://www.ecb.europa.eu/ecb/decisions/html/cvlane.en.html",
+   "format": "html",
+   "sha256": "936890914800ff86a573214d661b08cea704dd55bd631947c853cf2cb21ae0a8",
+   "version": "European Central Bank, curriculum vitae of Philip R. Lane",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "depro_77": {
+   "url": "https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.depro261202.en.html",
+   "format": "html",
+   "sha256": "28a14f15c5cf4af699973d7a7a1cdaef96d091810d168a766171c464015d9c3d",
+   "version": "European Central Bank, 'Progress on the digital euro', progress report, 2 December 2026 (web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "defaq_77": {
+   "url": "https://www.ecb.europa.eu/euro/digital_euro/faqs/html/ecb.faq_digital_euro.en.html",
+   "format": "html",
+   "sha256": "a5bba6c07a61bbe0e2ee1d04435577cc035f3abd0c3598ea6b7acb193914e471",
+   "version": "European Central Bank, 'Digital euro: frequently asked questions' (web page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "deannex_77": {
+   "url": "https://www.ecb.europa.eu/euro/digital_euro/timeline/profuse/shared/pdf/ecb.deprep251010_technical_annex_financial_stability_impact_digital_euro.en.pdf",
+   "format": "pdf",
+   "sha256": "05c774c73afe4ea9cb757529b73775a9b3a209ed9d387280fe0288f5a535cbf3",
+   "version": "European Central Bank, 'Technical annex on the financial stability impact of the digital euro', October 2025 (PDF, 20 pages; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecnywp_77": {
+   "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/4293590/2021071614200022055.pdf",
+   "format": "pdf",
+   "sha256": "5e21063677821729cf957b52c7404c5bc08c0cc12ef60d4d0fdeba69f35a9db0",
+   "version": "中国人民银行数字人民币研发工作组，《中国数字人民币的研发进展白皮书》，2021 年 7 月（PDF）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "pbcfsr26_77": {
+   "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026112718161199485/2026112721521153607.pdf",
+   "format": "pdf",
+   "sha256": "5fbfc82266638ad29c6e88cfc0c53b2f34d1275e2f445834fbe2ea7fbe9cc308",
+   "version": "中国人民银行金融稳定分析小组，《中国金融稳定报告 2026》，专题四“数字人民币新计量框架平稳实施”（PDF，两栏排版，每栏分开读；印刷页码 = PDF 页码 - 8）",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0",
+   "columns": [
+    595,
+    808
+   ]
+  },
+  "svlaw_77": {
+   "url": "https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2021/06/E75F3.PDF",
+   "format": "pdf",
+   "sha256": "3b8d3f5eb4334b632f9e27fb7de699d3950548759acb22dd8919e87b351e163c",
+   "version": "Asamblea Legislativa de El Salvador, Decreto No. 57, Ley Bitcoin, 8 June 2021, text with the reforms of Decreto Legislativo No. 199 of 2025, as served by the Órgano Judicial's Centro de Documentación Judicial (PDF)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "sv27_77": {
+   "url": "https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2021/08/E9774.PDF",
+   "format": "pdf",
+   "sha256": "7e4bac95e2cd684526f37967d7a055d7db6f4f5c1914303dd17289e9f6ecaab9",
+   "version": "Presidente de la República de El Salvador, Decreto No. 27, Reglamento de la Ley Bitcoin, 27 August 2021 (PDF, Centro de Documentación Judicial)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "sv137_77": {
+   "url": "https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2021/08/E980A.PDF",
+   "format": "pdf",
+   "sha256": "aa9b983e61e7a4ea300c27ac346b2a44899cff20a25e63eca89a9e4512b97802",
+   "version": "Asamblea Legislativa de El Salvador, Decreto No. 137, Ley de Creación del Fideicomiso Bitcoin (FIDEBITCOIN), 31 August 2021 (PDF, Centro de Documentación Judicial)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "svref_77": {
+   "url": "https://www.jurisprudencia.gob.sv/DocumentosBoveda/R/2/2020-2029/2021/06/1080B6.HTML",
+   "format": "html",
+   "sha256": "cd4c24b1be393cb277529cb6576bf7242f6c50473e972ace132a35049adabf2d",
+   "version": "Asamblea Legislativa de El Salvador, Decreto Legislativo No. 199, Reformas a la Ley Bitcoin, 29 January 2025 (HTML, Centro de Documentación Judicial)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bcr2211_77": {
+   "url": "https://www.bcr.gob.sv/2022/12/19/las-remesas-familiares-alcanzaron-us6981-7-millones-al-mes-de-noviembre-de-2022/",
+   "format": "html",
+   "sha256": "d0ce503bb23223dac76dd3f76aa8c6ec54786dffdd464d52fb8993dcd0ab6ecb",
+   "version": "Banco Central de Reserva de El Salvador, 'Las remesas familiares alcanzaron US$6,981.7 millones al mes de noviembre de 2022', 19 December 2022",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bcr2312_77": {
+   "url": "https://www.bcr.gob.sv/2024/01/26/las-remesas-familiares-superaron-los-us8000-millones-en-2023/",
+   "format": "html",
+   "sha256": "4da070f2287f0a0a02e7a77c4130c808ac4bf3a937b01c46d91d4ccd95bcafd8",
+   "version": "Banco Central de Reserva de El Salvador, 'Las remesas familiares superaron los US$8,000 millones en 2023', 26 January 2024",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cbnenaira_77": {
+   "url": "https://www.cbn.gov.ng/Out/2024/RSD/Adoption%20of%20the%20eNaira%20Issues%20and%20the%20way%20forward.pdf",
+   "format": "pdf",
+   "sha256": "ce39590bfefae84c98d62d5dedf6cb75ad1a22cae2d006ff42c282ee5bbe523e",
+   "version": "Biodun Adedipe, 'Adoption of the eNaira: Issues and the Way Forward', Central Bank of Nigeria, Economic and Financial Review, vol. 60, no. 4, December 2022, pp. 171-180 (PDF on the Central Bank of Nigeria's website; printed page = PDF page + 170)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_gruenberg77": {
+   "url": "https://id.loc.gov/authorities/names/no2006019847.madsrdf.json",
+   "format": "json",
+   "sha256": "dea257f124ac8b069f2fa2f0cc10e9a730fc49a14c850f7b5bc74d406e8d4d00",
+   "version": "Library of Congress Name Authority File, 'Gruenberg, Martin James, 1953-' (no2006019847)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_bukele77": {
+   "url": "https://id.loc.gov/authorities/names/no2019011480.madsrdf.json",
+   "format": "json",
+   "sha256": "8f70272e4fe886000613df5195dc1737a3e7310e10792d044e233f9dd1c4b638",
+   "version": "Library of Congress Name Authority File, 'Bukele Ortez, Nayib Armando, 1981-' (no2019011480)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2111_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20211108.pdf",
+   "format": "pdf",
+   "sha256": "3903753da7282349467d7996eeabf058ab3fa35962332c340a87126a0058bf92",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, November 2021 (PDF; printed page = PDF page - 6 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2205_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20220509.pdf",
+   "format": "pdf",
+   "sha256": "813881c557f553ad91500875e1ec68181de4377a195d252778c680c4ceeacc68",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, May 2022 (PDF; printed page = PDF page - 12 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2211_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20221104.pdf",
+   "format": "pdf",
+   "sha256": "0d714cf13a9c0fc645d9de6a6b21f1065ec6cb27d89f5d6636f2312664d7db53",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, November 2022 (PDF; printed page = PDF page - 10 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2305_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20230508.pdf",
+   "format": "pdf",
+   "sha256": "bbb2db7c1ec620ebdbfeaea604a93451d95af2ff27fde29c72d6ea39b5d23c82",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, May 2023 (PDF; printed page = PDF page - 8 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2310_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20231020.pdf",
+   "format": "pdf",
+   "sha256": "19e7ffa80522b4dd5161cfdd1235d333e87b5331e3657b15d9eaa0f12672df17",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, October 2023 (PDF; printed page = PDF page - 8 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2404_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20240419.pdf",
+   "format": "pdf",
+   "sha256": "b3e96ba451939e901b7f6473f48697037cf5f6291fd94a48c0bf62f849c16d6c",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, April 2024 (PDF; printed page = PDF page - 8 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2411_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20241122.pdf",
+   "format": "pdf",
+   "sha256": "1cbe90304b0ab35a9fedee57146d734b3cb88304959f31b4ec9e3c5e69c3003c",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, November 2024 (PDF; printed page = PDF page - 8 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2504_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20250425.pdf",
+   "format": "pdf",
+   "sha256": "81080ea1ebc4d6a1f3027c94f05eb40daec56c4006da6f1e7e85f9044111fb0b",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, April 2025 (PDF; printed page = PDF page - 8 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2511_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20251107.pdf",
+   "format": "pdf",
+   "sha256": "31f74bcbd3ed5423a39dc11f49219a94fe129f0ab652cfba4d854ad27bac175e",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, November 2025 (PDF; printed page = PDF page - 8 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2605_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20260508.pdf",
+   "format": "pdf",
+   "sha256": "1aabf0182706b17f9ff46b14853fa06d863fe1327e1402aa66e73294572a53da",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, May 2026 (PDF; printed page = PDF page - 8 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fsr2611_77": {
+   "url": "https://www.federalreserve.gov/publications/files/financial-stability-report-20261113.pdf",
+   "format": "pdf",
+   "sha256": "ef1c57e559864854009dc4492e843ea75ce8b6c2c85d5a2d88df70acfba4a912",
+   "version": "Board of Governors of the Federal Reserve System, Financial Stability Report, November 2026 (PDF; printed page = PDF page - 8 for the body)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
