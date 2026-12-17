@@ -562,3 +562,38 @@ Notes for the later chapters:
   “by comparison”) is kept; a concession dated before the other side's claim is not a reply (say “已经”); a remark
   that does not name the opponent is marked as such; a single-panel figure has no title, and a third series of the
   same quantity is a tint of the first colour (STYLE §7.1).
+
+## 第 72 章 `ch:chinacredit` 中国：信贷、资本管制与有管理的汇率 (`zh/ch72_chinacredit.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch72_research.md`. The PBoC's briefing of 13 August 2015
+(SAFE Shanghai's transcript), the PBoC's announcement of 21 July 2005, its central parity of 11 August 2015 and its
+Monetary Policy Report for 2015 Q3, chinamoney's commentator of 7 January 2016, Xinhua's report of the State Council
+meeting of 5 November 2008 (the MOF's repost), Bai–Hsieh–Song (BPEA Fall 2016) and Chen–Chen–Hsieh–Song (BPEA Spring
+2019) with their comments and discussions, Fernald–Hsu–Spiegel (FRBSF WP 2019-19), the NBS's PPI and CPI releases of
+December 2026 with their notes and four readings by its statisticians, the MOF's fiscal accounts for 2021 and 2025 and
+its press conference of 8 November 2024. Data: BIS total credit, property prices and daily exchange rates
+(`data/fetch/bis_china_credit.py`), Chapter 5's `bis_fx` and `wb_external_annual`. Answers Chapter 71's question and
+hands Chapter 73 its own.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 73 (the question), 74 (whether PPI leads CPI in
+2021–2022), 81 (how reliable the statistics are), 83 (the long arcs).
+
+Notes for the later chapters:
+- `verify_web_quotes.py` takes an `encoding` per source (default UTF-8): the MOF's mobile page is GB2312, read as
+  gb18030. The fetch scripts of Chapters 69–71 still pass offline.
+- SAFE's legal statement allows only licensed non-commercial reprinting: quote short passages, never commit its pages.
+- BIS WS_TC (key `770.A`, “adjusted for breaks”) still jumps at 2007-Q1 for China's households (+7.4 points) and
+  non-financial corporations (−5.3), the private total moving 1.6: a change of classification with no note found.
+  Start these two series in 2007 and say so in the 史料说明; the check asserts the jump. The government series is at
+  nominal value, the others at market value.
+- Yi Gang's reserve numbers: 3.99 − 3.65 trillion is 3400 hundred-million dollars, his own words are “3000 亿” and
+  “3000 多亿”. Give the difference as the book's arithmetic and quote his phrase; do not round his words.
+- The NBS database (data.stats.gov.cn) refuses access (WAF 403): take PPI and CPI from the releases and readings.
+  Their notes define PPI and core CPI; quote those definitions.
+- Do not pass `--help` to a fetch script that takes a folder: `bis_china_credit.py` once read it as a folder and
+  made a request (to an allowed host) before failing; it now prints its docstring for any argument starting with “-”
+  and creates the folder.
+- Not to copy: Fernald–Hsu–Spiegel's footnote of thanks and e-mails (PDF p. 2), CCHS's Conflict of Interest
+  Disclosure (PDF p. 1), BHS's affiliations and ACKNOWLEDGMENTS (PDF p. 35).
+- Readability: dec2 2.0 per thousand (advisory target 1): exchange rates keep the sources' two decimals (6.11, 6.21,
+  8.28) and the parity of 11 August its four; the book's own rates are rounded.

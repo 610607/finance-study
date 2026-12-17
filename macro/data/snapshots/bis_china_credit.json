@@ -1,0 +1,14 @@
+{
+ "title": "China: credit to the non-financial sector, the private non-financial sector, households, non-financial corporations and the general government, percent of GDP, quarterly, 1985-Q4 to 2026-Q2",
+ "source": "Bank for International Settlements, BIS Data Portal (dataset WS_TC, total credit statistics)",
+ "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.CN.H.A.M.770.A?format=csv",
+ "series": "WS_TC Q.CN.C.A.M.770.A (total_pct: credit to the non-financial sector, market value), Q.CN.P.A.M.770.A (private_pct: private non-financial sector, market value), Q.CN.H.A.M.770.A (household_pct: households and NPISHs, market value), Q.CN.N.A.M.770.A (corporate_pct: non-financial corporations, market value), Q.CN.G.A.N.770.A (government_pct: general government, nominal value); all from all sectors, percentage of GDP, 'Adjusted for breaks'",
+ "retrieved": "2026-12-17",
+ "license": "BIS Data Portal terms (https://data.bis.org/help/legal, 2026-10-14): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation'. The Chinese labels in the book are not an official BIS translation.",
+ "citation": "Source: BIS, total credit statistics (WS_TC), China.",
+ "used_in": [
+  72
+ ],
+ "fetch": "data/fetch/bis_china_credit.py",
+ "notes": "Credit from all sectors to each borrowing sector, as a percentage of GDP (the BIS's own GDP denominator). The private non-financial sector begins in 1985-Q4, households and non-financial corporations in 2006-Q1, the total and the general government in 1995-Q4. From 2006-Q4 to 2007-Q1 the household ratio rises by 7.4 points and the corporate ratio falls by 5.3 while the private total changes by 1.6: it looks like a change of classification, for which no BIS note was found; the chapter starts both series in 2007-Q1. The BIS's documentation of where the debt of China's local government financing vehicles is classified was not found; the chapter says so. SHA-256 of the 2026-12-17 responses: total_pct 90a6e53bc2e93093335b44103791fa67b6e61e33aa72674021f0828abc3dd72c; private_pct 910f403cb10c2f6c88ba83e59fe6932a963321f61a761beb01b239aa4cefdacc; household_pct ded6f5873e6a2b7e17eaedf54a587b536ea2912530c066120a5b98e20e5543b1; corporate_pct c31674f29661ff7d5bd600a935597e8423ae76b4c3a3ece18667dd190fe32058; government_pct 67a55d0790a4e6764b54958181bb4521c990459bc2fe9606134c6c81c6a4e631."
+}

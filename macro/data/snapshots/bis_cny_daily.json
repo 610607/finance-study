@@ -1,0 +1,14 @@
+{
+  "title": "China: renminbi per US dollar, daily, average of observations through period, August 2015",
+  "source": "Bank for International Settlements, BIS Data Portal (dataset WS_XRU, bilateral exchange rates)",
+  "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_XRU/1.0/D.CN.CNY.A?format=csv&startPeriod=2015-08-01&endPeriod=2015-08-31",
+  "series": "WS_XRU D.CN.CNY.A (cny_usd: Exchange rates against USD China - Renminbi - Daily - Average of observations through period)",
+  "retrieved": "2026-12-17",
+  "license": "BIS Data Portal terms (https://data.bis.org/help/legal, 2026-10-14): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation'. The Chinese labels in the book are not an official BIS translation.",
+  "citation": "Source: BIS, bilateral exchange rates (WS_XRU), China, daily.",
+  "used_in": [
+    72
+  ],
+  "fetch": "data/fetch/bis_china_credit.py",
+  "notes": "The trading days of August 2015 (21 days, 3 to 31 August). SHA-256 of the 2026-12-17 response: cny_usd 9b76a493d200c3d50b17e8442549e303f06073f58031ba944f3c7dab97f6a89f."
+}

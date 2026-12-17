@@ -1,0 +1,14 @@
+{
+  "title": "China: selected residential property prices, real and nominal, index 2010 = 100, quarterly, 2005-Q2 to 2026-Q2",
+  "source": "Bank for International Settlements, BIS Data Portal (dataset WS_SPP, selected residential property prices)",
+  "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_SPP/1.0/Q.CN.R.628?format=csv",
+  "series": "WS_SPP Q.CN.R.628 (real_idx: real, index 2010 = 100), Q.CN.N.628 (nominal_idx: nominal, index 2010 = 100)",
+  "retrieved": "2026-12-17",
+  "license": "BIS Data Portal terms (https://data.bis.org/help/legal, 2026-10-14): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation'. The Chinese labels in the book are not an official BIS translation.",
+  "citation": "Source: BIS, selected residential property prices (WS_SPP), China.",
+  "used_in": [
+    72
+  ],
+  "fetch": "data/fetch/bis_china_credit.py",
+  "notes": "The responses carry no series title; the keys (REF_AREA CN, VALUE R or N, UNIT_MEASURE 628, 'Index, 2010 = 100' in the BIS's labels) are checked. SHA-256 of the 2026-12-17 responses: real_idx 065abb1ca9ed4078205ad9c74e38e5a2572ee99044d4b7579a4a83f124bc1c56; nominal_idx 71577dfa4b36b4e802e8fe02b222ff9cbb5063fd6467c9eab744493c2855d73e."
+}
