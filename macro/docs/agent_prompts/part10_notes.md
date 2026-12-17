@@ -86,3 +86,19 @@ Notes for the later chapters:
 - Before writing 生卒年未详, look at the records already downloaded: Erkan's LoC record (1979) was in the cache. Match a
   record to the person by full name and one more fact (here her doctorate), and say so in the 史料说明.
 - A clause the reviewer adds from a source needs its row extended in the same round, so `has()` can see it.
+
+## Chapter 75 (财政主导与财政价格理论)
+
+- A signed article in an institution's bulletin (the Bank of England's Quarterly Bulletin of 2023, five authors) is the
+  authors': give its readings to them and cite its facts plainly; quote the byline in a row.
+- A court's syllabus is the Reporter's, not the Court's: use it for facts with 据判决书前的提要的转述, and give the Court
+  only words of the opinion. The order of events in the syllabus (the post, the remark to reporters, then “three days
+  later”) must be kept.
+- A statement over a period of years needs its interval: Japan's interest was the lowest of the three only from 2005
+  (in 2000–2004 Britain paid less); the caption says “2005 年以后” and the check asserts both sides of the boundary.
+- When the same daily series is in an older snapshot (`mof_jgb_curves`), check that the days both copies hold agree
+  before using the newer one.
+- `said()` counts the numbers of a whole phrase, so a guide item like “（Sims 2016；Cochrane 2023）” also meets the
+  semicolon rule: write “与”.
+- Rows for persons: match a Library of Congress record by full name and one more fact (Kwarteng's book and seat,
+  Hunt's guide and birth date, Warsh's and Cook's nomination hearings) and say so in the 史料说明.

@@ -1,0 +1,264 @@
+{
+ "title": "Fiscal dominance and the fiscal theory of the price level: quotations of the Growth Plan 2022 (CP 743); the Bank of England's release of 28 September 2022, its Quarterly Bulletin article 'Financial stability buy/sell tools: a gilt market case study' (20 November 2023) and its legal page; HM Treasury's statement of Jeremy Hunt and news story of 17 October 2022 and Liz Truss's statement of 20 October 2022; the GOV.UK pages of Kwasi Kwarteng, Jeremy Hunt and Elizabeth Truss; Leeper, 'Equilibria under active and passive monetary and fiscal policies' (JME 1991); Sims, 'Fiscal Policy, Monetary Policy and Central Bank Independence' (Jackson Hole 2016); Buiter, 'The fallacy of the fiscal theory of the price level, again' (Bank of England WP 141, 2001); Cochrane, The Fiscal Theory of the Price Level (the website manuscript), 'Fiscal Narratives for US Inflation' (29 January 2024) and 'Monetary-Fiscal Interactions' (5 September 2025); the Bank of Japan's statement of 19 December 2025; Jerome Powell's statement of 11 January 2026; the Federal Reserve's releases of 15 and 22 May and 9 December 2026 and its biography of Lisa D. Cook; Trump v. Cook, 609 U.S. 528 (2026), the preliminary print; Isabel Schnabel, 'The quiet erosion of central bank independence' (7 May 2026); the Library of Congress's records of Truss, Kwarteng, Hunt, Trump, Warsh, Cook and Schnabel",
+ "source": "assets.publishing.service.gov.uk; www.bankofengland.co.uk; www.gov.uk; uva.theopenscholar.com; www.kansascityfed.org; static1.squarespace.com and www.johnhcochrane.com; www.boj.or.jp; www.federalreserve.gov; www.supremecourt.gov; www.ecb.europa.eu; id.loc.gov",
+ "url": "https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study",
+ "series": "id, dynasty (英国, 美国, 日本, 欧元区 or 国际), year (of the document; of birth for the authority records, 0 for a record without dates), year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch75.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs; 'web page' for the pages; 'authority record' for the records), quote (verbatim from the text of the page, the text layer of the PDF or the record), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-17",
+ "license": "Official publications quoted in short passages with the source stated, for criticism and teaching: the United Kingdom's (the Growth Plan, the pages of HM Treasury and No 10 and the GOV.UK pages of three ministers, under the Open Government Licence v3.0; the Bank of England's release, bulletin and legal page), the United States' (the Board of Governors of the Federal Reserve System and the Supreme Court; in the public domain), the Bank of Japan's statement and the European Central Bank's speech (whose page permits reproduction with the source acknowledged). Papers and a book in copyright, read in the copies their publishers or authors host (Elsevier's scan of Leeper 1991 on Leeper's site; the Federal Reserve Bank of Kansas City's PDF of Sims; the Bank of England's PDF of Buiter; Cochrane's site for his manuscript and papers): short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. The copies read are not committed. No figure, chart or table of any source is reproduced (rows of Tables 4.1 and 4.2 of the Growth Plan are cited for their numbers). No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact or acknowledgement line: Leeper's first footnote, the dedication, permissions and acknowledgements of Cochrane's manuscript, the title-page footnotes of Cochrane's papers, the acknowledgements and contact block of Buiter's working paper, the enquiries address of the Growth Plan, the media contacts of the Federal Reserve's pages, the address of the Bank of Japan's page, the bulletin's feedback address, the contact block of the ECB's page, the social-media handle on the GOV.UK page of Elizabeth Truss and the notice of the Supreme Court's preliminary print are left out. The Library of Congress's authority records are facts of the record.",
+ "used_in": [
+  75
+ ],
+ "fetch": "data/fetch/fiscal75.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 75 (references_zh.tex): ukgp2022, boe2022gilt (the release), boeqb2023, boe2026gilt (the legal page, with the data of fiscal75_gilts), hmt2022oct (Hunt's statement and the news story), truss2022, govuk75 (the three GOV.UK pages of ministers), leeper1991, sims2016, buiter2001, cochrane2023, cochrane2024, cochrane2025, boj2025dec, powell2026jan, fed2026 (the three releases and the biography), trumpcook2026, schnabel2026, loc75.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized), and each PDF quotation was found on the one PDF page its juan column gives. Printed pages: the Growth Plan, PDF page - 2 (its cover and title page are unnumbered and given as p. -1 and p. 0); Leeper, PDF page + 128; Sims, PDF page + 312; Buiter, the abstract p. 5 on PDF page 3, then PDF page + 3; Cochrane's manuscript leaves out chapters of the book, so its printed pages are given row by row (the first page of chapter 23, p. 516, is unnumbered); Cochrane's papers and the Supreme Court's print (PDF page + 526) as their pages print. Leeper's PDF is the publisher's scan: its text layer garbles the equations, so the rules (2.6) and (2.7) on p. 134 and the roots and the four regions on p. 138 were read from the page images; the rows quote the prose around them. The text layer of the Supreme Court's print drops the ligature 'fi' ('fred' for 'fired'): the rows quote words without it, and the notes say what the sentence goes on to say. Cochrane's manuscript prints ω as '!' in its text layer and the ligature 'ff' as '↵': the rows avoid both. The Federal Reserve's release of 9 December 2026 prints its date as 'December 09, 2026'. The IMF's projections are quoted as Schnabel gives them. The European Central Bank's page of Schnabel's curriculum vitae returned 404 on 2026-12-17, and her Library of Congress record gives no dates. The rows of the Supreme Court's print say whether they stand in the syllabus (prepared by the Reporter of Decisions, not part of the opinion) or in an opinion; the chapter attributes to the Court only words of its opinion. The GOV.UK pages give the dates of the ministers' offices and the facts that match the Library of Congress's records of Kwarteng, Hunt and Truss to them. Readings of the numbers (checks/check_ch75.py): every figure a quotation prints, in order, unless READINGS names its figures; dates count as figures.",
+ "sources": {
+  "leeper91_75": {
+   "url": "https://uva.theopenscholar.com/files/eric-leeper/files/eb34e1939af0017d5d0bf4c81b51a2e69f2f_8.pdf",
+   "format": "pdf",
+   "sha256": "6f4d96cf0167eddfc51fdc8a7baf21e3d49122f58c80175495c3ca09a63becce",
+   "version": "Eric M. Leeper, 'Equilibria under ‘active’ and ‘passive’ monetary and fiscal policies', Journal of Monetary Economics 27 (1991) 129-147, the publisher's scan with its text layer, on Leeper's site (PDF, 19 pages; printed page = PDF page + 128; the equations of p. 134 and p. 138 are read from the page images, their text layer being garbled)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "sims16_75": {
+   "url": "https://www.kansascityfed.org/documents/7040/SimsPaper_JH2016.pdf",
+   "format": "pdf",
+   "sha256": "38560112371f436be62e807ba41ee8930936ac182f304b34dfeb1816599820bb",
+   "version": "Christopher A. Sims, 'Luncheon Address: Fiscal Policy, Monetary Policy and Central Bank Independence', in Designing Resilient Monetary Policy Frameworks for the Future, economic policy symposium of the Federal Reserve Bank of Kansas City, Jackson Hole, 2016, pp. 313-325 (PDF, 14 pages; printed page = PDF page + 312)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "buiter01_75": {
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2001/the-fallacy-of-the-fiscal-theory-of-the-price-level-again.pdf",
+   "format": "pdf",
+   "sha256": "52af98c3d49273c58bca59544e8877607173eb133c35e9616b7228703c986256",
+   "version": "Willem H. Buiter, 'The fallacy of the fiscal theory of the price level, again', Bank of England Working Paper no. 141, 2001 (PDF, 36 pages; the abstract is printed p. 5 on PDF page 3, then printed page = PDF page + 3 from PDF page 4)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cochrane23_75": {
+   "url": "https://static1.squarespace.com/static/5e6033a4ea02d801f37e15bb/t/63cc7978b155d84db08b065c/1674344828516/fiscal_theory_short_website.pdf",
+   "format": "pdf",
+   "sha256": "7ed6a31893ffe2ba1f7b8d3266de9ece0f35ba73f0307cb02bca2927a5dc3ebc",
+   "version": "John H. Cochrane, The Fiscal Theory of the Price Level, the shortened manuscript on his website (copyright 2021, preface of December 2021, posted 21 January 2023; Princeton University Press published the book in 2023), PDF, 327 pages; it leaves out chapters, so its printed pages are not a fixed offset from the PDF pages: each row gives both",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cochrane24_75": {
+   "url": "https://www.johnhcochrane.com/s/Sims_comment-kzx2.pdf",
+   "format": "pdf",
+   "sha256": "331ac42a5c5a245dabd6cbb8a55953b7e8d7b6f17f0de4e3c5ee0f73ad416a43",
+   "version": "John H. Cochrane, 'Fiscal Narratives for US Inflation', January 29, 2024, comment on Christopher Sims's paper of the same title (PDF, 22 pages; the abstract on PDF page 1)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cochrane25_75": {
+   "url": "https://www.johnhcochrane.com/s/Cochrane_monetary_web.pdf",
+   "format": "pdf",
+   "sha256": "5c50fcc35bd1d8a92f529edfc00a217bda5368da1b31fc332601ff89c0207d6d",
+   "version": "John H. Cochrane, 'Monetary-Fiscal Interactions', Sept 5 2025, a paper for the Shadow Open Market Committee's fifty-year retrospective at the Hoover Institution (PDF, 27 pages; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ukgp22_75": {
+   "url": "https://assets.publishing.service.gov.uk/media/632d5bca8fa8f51d1ddaf824/CCS207_CCS0822746402-001_SECURE_HMT_Autumn_Statement_2022_BOOK_Web_Accessible.pdf",
+   "format": "pdf",
+   "sha256": "cf7d69a84c521288b459333b2eb7c9851d98a0694bf23e6fb6682206086f76e6",
+   "version": "HM Treasury, The Growth Plan 2022, CP 743, September 2022, presented to Parliament by the Chancellor of the Exchequer (PDF, 42 pages; printed page = PDF page - 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "boe220928_75": {
+   "url": "https://www.bankofengland.co.uk/news/2022/september/bank-of-england-announces-gilt-market-operation",
+   "format": "html",
+   "sha256": "099373c50a60a1e663e12728da1a00dd14c9aaedbffaeb66cfcf94d3760681a9",
+   "version": "Bank of England, news release, 'Bank of England announces gilt market operation', 28 September 2022",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "boelegal_75": {
+   "url": "https://www.bankofengland.co.uk/legal",
+   "format": "html",
+   "sha256": "646995f01cfd275e2e1065d6db766d23a434e5fc679ad196d9915de9eb861dc7",
+   "version": "Bank of England, 'Legal information' (the terms of use of the website and of the Bank of England Database)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "boeqb23_75": {
+   "url": "https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study",
+   "format": "html",
+   "sha256": "19c91433c6f534350765b2afbd93935332fb053af48fba40cdb9416e786e36b4",
+   "version": "Bank of England, Quarterly Bulletin 2023, 'Financial stability buy/sell tools: a gilt market case study'",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "hunt221017_75": {
+   "url": "https://www.gov.uk/government/speeches/chancellor-statement-17-october",
+   "format": "html",
+   "sha256": "52c21d3bd161b2d890852a0b5e326d33fe34e32ebf0ca4ae7448907942944e2e",
+   "version": "HM Treasury, speech, 'Chancellor statement - 17 October', the Rt Hon Jeremy Hunt MP, 17 October 2022",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "hmt221017_75": {
+   "url": "https://www.gov.uk/government/news/chancellor-brings-forward-further-medium-term-fiscal-plan-measures",
+   "format": "html",
+   "sha256": "1cf0e448ee3e8fdb1caa9e0c2b6588e273d3f9b84d38007705870802c1cf04e9",
+   "version": "HM Treasury, news story, 'Chancellor brings forward further Medium-Term Fiscal Plan measures', 17 October 2022",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "truss221020_75": {
+   "url": "https://www.gov.uk/government/speeches/prime-minister-liz-trusss-statement-in-downing-street-20-october-2022",
+   "format": "html",
+   "sha256": "7e2e824cb71795d28ecc758d24a41d71bf8b0055a943fff5a3a127604a907821",
+   "version": "Prime Minister's Office, speech, 'Prime Minister Liz Truss's statement in Downing Street: 20 October 2022'",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ukkwarteng_75": {
+   "url": "https://www.gov.uk/government/people/kwasi-kwarteng",
+   "format": "html",
+   "sha256": "38c37dd6c19bb73cee46df577d13ac3d128f3e94e59ebd40cb26346a5733dc8c",
+   "version": "GOV.UK, 'Kwasi Kwarteng', the page of the former minister (biography)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ukhunt_75": {
+   "url": "https://www.gov.uk/government/people/jeremy-hunt",
+   "format": "html",
+   "sha256": "6395b3742a9f4baefd8baebd0c58c89096fe6e781113e3ddb2a8c8158f20ac35",
+   "version": "GOV.UK, 'Jeremy Hunt', the page of the former minister (biography)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "uktruss_75": {
+   "url": "https://www.gov.uk/government/people/elizabeth-truss",
+   "format": "html",
+   "sha256": "585522f23107a07bd268dee74154daa54330a36624d62b7d40e9716968cfa6ef",
+   "version": "GOV.UK, 'Elizabeth Truss', the page of the former Prime Minister (biography)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "boj251219_75": {
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k251219a.htm",
+   "format": "html",
+   "sha256": "c2919ea70749595db70751db0051556b2f2d67e81c49395f3cb78d37079888de",
+   "version": "Bank of Japan, 'Change in the Guideline for Money Market Operations', statement on monetary policy, December 19, 2025",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "powell260111_75": {
+   "url": "https://www.federalreserve.gov/newsevents/speech/powell20260111a.htm",
+   "format": "html",
+   "sha256": "465961db5279f9bdb170aa1e94a0185676f4fb541250098dfecf13f81424c735",
+   "version": "Board of Governors of the Federal Reserve System, 'Statement from Federal Reserve Chair Jerome H. Powell', January 11, 2026",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed260515_75": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20260515a.htm",
+   "format": "html",
+   "sha256": "a28922b40e8a22d916bd861b56f77b3ff82c83a4e80a30b3d68c0e46c99c7885",
+   "version": "Board of Governors of the Federal Reserve System, press release, May 15, 2026",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed260522_75": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20260522a.htm",
+   "format": "html",
+   "sha256": "ecd5741b6c3058a85b47d33dc1fff452cdf0a051356221d4ecba4d6479e683c9",
+   "version": "Board of Governors of the Federal Reserve System, press release, May 22, 2026",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed261209_75": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "format": "html",
+   "sha256": "86528e13b25b8b38ae669b0c7cb054b2eab353cd774f83e24520930a7e21b644",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve issues FOMC statement', December 9, 2026",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fedcook_75": {
+   "url": "https://www.federalreserve.gov/aboutthefed/bios/board/cook.htm",
+   "format": "html",
+   "sha256": "17e6167ab0bd76520bf896f08702b26e7d2a0d15b1ea497a7e92f3d111733c08",
+   "version": "Board of Governors of the Federal Reserve System, 'Lisa D. Cook', biography of the member of the Board",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "scotus26_75": {
+   "url": "https://www.supremecourt.gov/opinions/25pdf/609us2r63_e2pg.pdf",
+   "format": "pdf",
+   "sha256": "7cd22ef99a872038d179a8d66102fab0660d0dc846f5f2cd5d17c8ce26138f17",
+   "version": "Supreme Court of the United States, Trump v. Cook, No. 25A312, argued January 21, 2026, decided June 29, 2026, 609 U.S. 528 (2026), preliminary print of Volume 609 U.S. Part 2, pages 528-604 (PDF, 79 pages; the text layer drops the ligature 'fi', so the rows quote words without it; printed pages are given beside the PDF pages)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "schnabel260507_75": {
+   "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp260507_1~d5ae988ece.en.html",
+   "format": "html",
+   "sha256": "d4c232053eb27b284d9cad4c32c1ae4b1b020f4bd0a2fbf066d89ec255ff7413",
+   "version": "Isabel Schnabel, Member of the Executive Board of the ECB, 'The quiet erosion of central bank independence', Fifth Annual Charles Goodhart Lecture, London, 7 May 2026",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_truss75": {
+   "url": "https://id.loc.gov/authorities/names/no2024042680.madsrdf.json",
+   "format": "json",
+   "sha256": "1fc8dbc6cfb23d0cdbd61dfddb3bc17d8ef98dfae95023374dcd268d0ebad547",
+   "version": "Library of Congress Name Authority File, 'Truss, Liz, 1975-' (no2024042680)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_kwarteng75": {
+   "url": "https://id.loc.gov/authorities/names/no2011125377.madsrdf.json",
+   "format": "json",
+   "sha256": "fc57845f993ceabf3abc02147b25628eef92e30a4371f3f5348111d840b652dd",
+   "version": "Library of Congress Name Authority File, 'Kwarteng, Kwasi' (no2011125377), without dates in the heading; a source note gives 'b. 1975 in London'",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_hunt75": {
+   "url": "https://id.loc.gov/authorities/names/nb99132793.madsrdf.json",
+   "format": "json",
+   "sha256": "4daa06df563d89623923bdfdf4c8d77b14bccf331a94d9e723e1f116d7dc7bf0",
+   "version": "Library of Congress Name Authority File, 'Hunt, Jeremy, 1966-' (nb99132793)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_trump75": {
+   "url": "https://id.loc.gov/authorities/names/n85387872.madsrdf.json",
+   "format": "json",
+   "sha256": "7e9dfda73b631b31c80d8805d34051d7ddeb60999ce2c36d312454c9b79673bc",
+   "version": "Library of Congress Name Authority File, 'Trump, Donald, 1946-' (n85387872)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_warsh75": {
+   "url": "https://id.loc.gov/authorities/names/no2007108379.madsrdf.json",
+   "format": "json",
+   "sha256": "47f73ba8b2fb19fd7dab90efa6a138e93a7ee4374da7ea271d11d6b1bef67e5f",
+   "version": "Library of Congress Name Authority File, 'Warsh, Kevin M., 1970-' (no2007108379)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_cook75": {
+   "url": "https://id.loc.gov/authorities/names/no2022133615.madsrdf.json",
+   "format": "json",
+   "sha256": "6d2793eb64ff86c67ff296592a09ce5fe799ef24830a661a148ed3af401a76d4",
+   "version": "Library of Congress Name Authority File, 'Cook, Lisa DeNell' (no2022133615), without dates",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_schnabel75": {
+   "url": "https://id.loc.gov/authorities/names/no2003000573.madsrdf.json",
+   "format": "json",
+   "sha256": "478d2e74b81d19fd630940c11e068ff00522a49cf2ae812c757ccfd5b99c83c1",
+   "version": "Library of Congress Name Authority File, 'Schnabel, Isabel' (no2003000573), without dates",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

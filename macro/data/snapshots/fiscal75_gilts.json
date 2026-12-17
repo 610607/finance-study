@@ -1,0 +1,24 @@
+{
+ "title": "British government stocks: the daily 10-year and 20-year nominal par yields, 1 September to 30 December 2022 (Chapter 75: the Growth Plan and the Bank of England's gilt purchases)",
+ "source": "Bank of England, Bank of England Database (the Interactive Database), series IUDMNPY and IUDLNPY",
+ "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Sep/2022&Dateto=31/Dec/2022&SeriesCodes=IUDMNPY,IUDLNPY&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+ "series": "date (ISO; the Database prints '01 Sep 2022'); gilt10: IUDMNPY, the daily 10-year nominal par yield of British government stocks (per cent); gilt20: IUDLNPY, the daily 20-year nominal par yield (per cent); the Database's figures as printed, every business day it prints",
+ "retrieved": "2026-12-17",
+ "license": "The Bank of England's legal page: 'Reproduction of data in the Database is subject to the terms of the UK Open Government Licence' (row boe_license of fiscal75_facts). The book credits the Bank of England Database (bibitem boe2026gilt) and says which numbers are its own calculation.",
+ "used_in": [
+  75
+ ],
+ "fetch": "data/fetch/fiscal75.py",
+ "citation": "Bank of England Database, IUDMNPY and IUDLNPY (bibitem boe2026gilt of Chapter 75)",
+ "notes": "The Database's 30-year par yield is not read: the Quarterly Bulletin's 130 basis points in three days is about 30-year gilts (row qb_130), and the book prints it as the Bank's figure. The par yields are the Bank's fitted yield curve, not the yield of a single bond.",
+ "documents": {
+  "boe_iadb75": {
+   "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Sep/2022&Dateto=31/Dec/2022&SeriesCodes=IUDMNPY,IUDLNPY&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N",
+   "format": "csv",
+   "sha256": "ad4ab28e474b9d601bd3256cdba063574e4ad0cb8b66f17956e73e4587a8107d",
+   "version": "Bank of England Database, CSV of IUDMNPY and IUDLNPY, 1 September to 31 December 2022 (2,261 bytes; 84 business days)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

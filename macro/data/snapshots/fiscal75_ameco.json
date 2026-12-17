@@ -1,0 +1,23 @@
+{
+ "title": "General government gross debt, interest and net lending excluding interest (per cent of GDP): the United States, Japan, the United Kingdom, Italy, Germany and France, 2000-2025, from AMECO (Chapter 75)",
+ "source": "European Commission, Directorate General for Economic and Financial Affairs, AMECO (the annual macro-economic database), the archive of all series that Chapter 50 read",
+ "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+ "series": "country (AMECO's code: USA, JPN, GBR, ITA, DEU, FRA), year; debt: <country>.1.0.319.0.UDGG, 'General government consolidated gross debt :- Excessive deficit procedure (based on ESA 2010)' (AMECO18.TXT); interest: <country>.1.0.319.0.UYIGE, 'Interest: general government :- Excessive deficit procedure' (AMECO16.TXT); primary: <country>.1.0.319.0.UBLGIE, 'Net lending (+) or net borrowing (-) excluding interest: general government :- Excessive deficit procedure (Including one-off proceeds relative to the allocation of mobile phone licences (UMTS))' (AMECO16.TXT); all per cent of GDP at current prices (excessive deficit procedure); the archive's figures as printed, an empty cell where AMECO writes NA",
+ "retrieved": "2026-12-17",
+ "license": "The European Commission's legal notice: 'content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence' (row am_license of budget_facts). The book credits AMECO (bibitem ameco50) and says which numbers are its own calculation.",
+ "used_in": [
+  75
+ ],
+ "fetch": "data/fetch/fiscal75.py",
+ "citation": "European Commission, AMECO (bibitem ameco50 of Chapter 50, which Chapter 75 also uses)",
+ "notes": "The archive is the copy that Chapter 50 read (key ameco_50, its files dated 24 November 2026); the values of 2025 are the Commission's estimates of its autumn forecast, and AMECO is revised with each forecast. Japan's interest and net lending of 2025 are NA in this vintage. The primary balance is net lending excluding interest (UBLGIE), the Commission's own series; the book does not compute it.",
+ "documents": {
+  "ameco_50": {
+   "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+   "format": "zip",
+   "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+   "version": "AMECO, the archive of all series (ameco0.zip, 7,358,991 bytes; its files dated 24 November 2026)",
+   "retrieved": "2026-12-13"
+  }
+ }
+}
