@@ -1,0 +1,257 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+loc_draghi,欧元区,,,,,,loc_draghi69,MADS/RDF record,"Draghi, Mario",the heading of the record
+loc_draghi_b,欧元区,,,1947,,,loc_draghi69,MADS/RDF record,back cover (b. 1947),the second source note (his book of 1979)
+dr_venue,欧元区,2012,,,,,draghi12_69,web page,at the Global Investment Conference in London,the head of the page
+dr_date,欧元区,2012,,26;2012,,,draghi12_69,web page,London26 July 2012,the head of the page (the place and the date run together in the page's text)
+dr_irreversible,欧元区,2012,,,,,draghi12_69,web page,we think the euro is irreversible,the speech
+dr_whatever,欧元区,2012,,,,,draghi12_69,web page,"Within our mandate, the ECB is ready to do whatever it takes to preserve the euro.",the speech
+dr_enough,欧元区,2012,,,,,draghi12_69,web page,"And believe me, it will be enough.",the speech
+dr_fragmentation,欧元区,2012,,,,,draghi12_69,web page,Investors retreated within their national boundaries. The interbank market is not functioning.,the speech
+dr_halftrillion,欧元区,2012,,2,,,draghi12_69,web page,with the two big LTROs where we injected half a trillion of net liquidity into the euro area banks,the speech
+dr_premia,欧元区,2012,,,,,draghi12_69,web page,"These premia have to do, as I said, with default, with liquidity, but they also have to do more and more with convertibility, with the risk of convertibility.",the speech
+dr_remit,欧元区,2012,,,,,draghi12_69,web page,to the extent that these premia do not have to do with factors inherent to my counterparty - they come into our mandate,the speech
+smp_head,欧元区,2010,,10;2010,,,smp10_69,web page,ECB decides on measures to address severe tensions in financial markets 10 May 2010,the head of the press release
+smp_tensions,欧元区,2010,,,,,smp10_69,web page,decided on several measures to address the severe tensions in certain market segments which are hampering the monetary policy transmission mechanism,the press release of 10 May 2010
+smp_what,欧元区,2010,,,,,smp10_69,web page,To conduct interventions in the euro area public and private debt securities markets (Securities Markets Programme) to ensure depth and liquidity in those market segments which are dysfunctional.,the first measure
+smp_scope,欧元区,2010,,,,,smp10_69,web page,The scope of the interventions will be determined by the Governing Council.,the first measure
+smp_sterilise,欧元区,2010,,,,,smp10_69,web page,"In order to sterilise the impact of the above interventions, specific operations will be conducted to re-absorb the liquidity injected through the Securities Markets Programme.",the first measure
+smp_edp,欧元区,2010,,,,,smp10_69,web page,fiscal targets this year and the years ahead in line with excessive deficit procedures,the governments' statement the ECB took note of
+smp_date,欧元区,2010,,6;12;2010,,,smp10_69,web page,To conduct a 6-month LTRO with full allotment on 12 May 2010,the third measure (the press release is dated 10 May 2010)
+e11_date,欧元区,2011,,7;2011,,,ecb110807_69,web page,7 August 2011 1. The Governing Council,the date line of the statement
+e11_welcome,欧元区,2011,,,,,ecb110807_69,web page,welcomes the announcements made by the governments of Italy and Spain concerning new measures and reforms in the areas of fiscal and structural policies,point 1
+e11_smp,欧元区,2011,,,,,ecb110807_69,web page,It is on the basis of the above assessments that the ECB will actively implement its Securities Markets Programme.,point 6
+omt_announced,欧元区,2012,,6;2012;2;2012,,,omt12_69,web page,"6 September 2012 As announced on 2 August 2012, the Governing Council of the European Central Bank (ECB) has today taken decisions on a number of technical features regarding the Eurosystem's outright transactions in secondary sovereign bond markets",the opening of the press release
+omt_aim,欧元区,2012,,,,,omt12_69,web page,aim at safeguarding an appropriate monetary policy transmission and the singleness of the monetary policy,the opening
+omt_cond,欧元区,2012,,,,,omt12_69,web page,A necessary condition for Outright Monetary Transactions is strict and effective conditionality attached to an appropriate European Financial Stability Facility/European Stability Mechanism (EFSF/ESM) programme.,Conditionality
+omt_imf,欧元区,2012,,,,,omt12_69,web page,The involvement of the IMF shall also be sought for the design of the country-specific conditionality and the monitoring of such a programme.,Conditionality
+omt_discretion,欧元区,2012,,,,,omt12_69,web page,"the Governing Council will decide on the start, continuation and suspension of Outright Monetary Transactions in full discretion",Conditionality
+omt_maturity,欧元区,2012,,1;3,,,omt12_69,web page,in particular on sovereign bonds with a maturity of between one and three years,Coverage
+omt_nolimit,欧元区,2012,,,,,omt12_69,web page,No ex ante quantitative limits are set on the size of Outright Monetary Transactions.,Coverage
+omt_paripassu,欧元区,2012,,,,,omt12_69,web page,it accepts the same (pari passu) treatment as private or other creditors,Creditor treatment
+omt_sterilised,欧元区,2012,,,,,omt12_69,web page,The liquidity created through Outright Monetary Transactions will be fully sterilised.,Sterilisation
+omt_weekly,欧元区,2012,,,,,omt12_69,web page,Aggregate Outright Monetary Transaction holdings and their market values will be published on a weekly basis.,Transparency
+omt_smpend,欧元区,2012,,,,,omt12_69,web page,the Securities Markets Programme (SMP) is herewith terminated,Securities Markets Programme
+pc_date,欧元区,2012,,6;2012,,,pc120906_69,web page,"Vice-President of the ECB,Frankfurt am Main, 6 September 2012",the head of the page (the comma and the place run together in the page's text)
+pc_dissent,欧元区,2012,,1,,,pc120906_69,web page,"Well, it was not unanimous. There was one dissenting view.",Draghi's answer to the first question
+pc_unfounded,欧元区,2012,,,,,pc120906_69,web page,unfounded fears on the part of investors of the reversibility of the euro,the introductory statement
+pc_backstop,欧元区,2012,,,,,pc120906_69,web page,"Hence, under appropriate conditions, we will have a fully effective backstop to avoid destructive scenarios with potentially severe challenges for price stability in the euro area",the introductory statement
+pc_seniority,欧元区,2012,,,,,pc120906_69,web page,"With regard to seniority, the statement on outright monetary purchases does not apply to the SMP holdings.",Draghi's answer
+sh_title,欧元区,2012,,,,,sham12_69,p. 157 (PDF p. 1),The Euro's Three Crises,the title
+sh_three,欧元区,2012,,,,,sham12_69,p. 157 (PDF p. 1),There is a banking crisis: banks are undercapitalized and have faced liquidity problems. There is a sovereign debt crisis: a number of countries have faced rising bond yields and challenges funding themselves.,the abstract
+sh_growth,欧元区,2012,,,,,sham12_69,p. 157 (PDF p. 1),"Lastly, there is a growth crisis: economic growth is slow in the euro area overall and unequally distributed across countries.",the abstract
+sh_reinforcing,欧元区,2012,,,,,sham12_69,p. 157 (PDF p. 1),"the problems of weak banks and high sovereign debt are mutually reinforcing, and both are exacerbated by weak growth but also in turn constrain growth",the abstract
+sh_financialunion,欧元区,2012,,,,,sham12_69,p. 157 (PDF p. 1),"a currency union may not need a fiscal union, but it does likely need both a financial union and some way to adjust for unbalanced economic conditions across countries",the abstract
+sh_intrade,欧元区,2012,,1;2013;40;65;2011,,,sham12_69,p. 157 (PDF p. 1),the probability that at least one country currently using the euro would leave the euro area by the end of 2013 was roughly 40 percent; these odds peaked at over 65 percent as recently as November 2011,the introduction (prices on the online betting market Intrade in March 2012)
+sh_converged,欧元区,2012,,,,,sham12_69,p. 167 (PDF p. 11),and with the implicit assumption that no euro-area country would default,"section I.B, why the rates converged after the euro removed changes in exchange rates"
+sh_greece2001,希腊,2012,,2001;9;1999,,,sham12_69,p. 167 (PDF p. 11),"(Greece joined the euro in 2001, and therefore its interest rate converged slightly later than those of the other nine countries, which joined in 1999.)",section I.B
+sh_eqdef,欧元区,2012,,,,,sham12_69,p. 167 (PDF p. 11),"where D is the debt-to-GDP ratio, R is the nominal interest rate, g is the nominal growth rate",equation (1)
+sh_solvent,欧元区,2012,,,,,sham12_69,p. 169 (PDF p. 13),"A country that can fund itself with low interest rates may be solvent, but the very same country forced to pay a higher interest rate may suddenly be feared to be insolvent, even if its primary budget is in balance.",section I.B
+sh_lolr,欧元区,2012,,1998,,,sham12_69,p. 163 (PDF p. 7),"But the ECB has no statutory responsibility to serve as the lender of last resort, although it can act as one (Obstfeld 1998).",section I.A
+sh_liquidity,欧元区,2012,,,,,sham12_69,p. 163 (PDF p. 7),"The provision of liquidity, however, is by its nature a central bank activity, as only a central bank can instantly create as much liquidity as needed.",section I.A
+sh_national,欧元区,2012,,,,,sham12_69,p. 163 (PDF p. 7),"bank supervision and resolution of banking solvency problems are still primarily national activities, even in the euro area where funds can flow freely in the same currency across borders",section I.A
+sh_holdgreek,希腊,2012,,25,,,sham12_69,p. 188 (PDF p. 32),Greek commercial banks hold roughly the equivalent of 25 percent of Greek GDP in the form of Greek government bonds,section II.B (the stress tests of 91 banks)
+sh_holdspain,西班牙,2012,,20;10,,,sham12_69,p. 188 (PDF p. 32),Spanish banks hold local sovereign debt equivalent to roughly 20 percent of Spain's GDP; the comparable figures for Italian and Portuguese banks are closer to 10 percent,section II.B
+sh_frde,欧元区,2012,,5,,,sham12_69,p. 188 (PDF p. 32),banks in France and Germany hold roughly the equivalent of 5 percent of their respective countries' GDP in the sovereign debt of the GIIPS countries,section II.B
+sh_wipe,欧元区,2012,,,,,sham12_69,p. 188 (PDF p. 32),"If the value of just some of these assets were set to zero, it would effectively wipe out the capital of these banks, making them insolvent.",section II.B
+sh_tier,欧元区,2012,,,,,sham12_69,p. 188 (PDF p. 32),"bank holdings of Belgian, Italian, and Spanish debt summed to well over 100 percent of core tier 1 bank capital in each of those three countries","section II.B, the OECD's calculation"
+sh_markdown,欧元区,2012,,,,,sham12_69,p. 188 (PDF p. 32),the threat of a significant markdown helps explain why,section II.B
+sh_acharya,欧元区,2012,,,,,sham12_69,p. 188 (PDF p. 32),increased risk of sovereign default is directly translated in the market into increased risk of bank default,"section II.B, summarizing Acharya, Drechsler and Schnabl (2011)"
+sh_solvnational,欧元区,2012,,,,,sham12_69,p. 190 (PDF p. 34),bank solvency concerns have been treated as a national matter,section II.C
+sh_41,欧元区,2012,,6;13;14;41,,,sham12_69,p. 191 (PDF p. 35),"roughly 6 percent of GDP in countries such as Greece and Belgium, 13 to 14 percent in the Netherlands and Germany, and as high as 41 percent in Ireland","section II.C, the IMF's estimate of direct support by mid-2011"
+sh_imf,欧元区,2011,,,,,sham12_69,p. 191 (PDF p. 35),The IMF (2011a) estimates that total direct support to the financial sector by mid-2011 (not including liability guarantees,section II.C
+sh_anglo,爱尔兰,2012,,25,,,sham12_69,p. 191 (PDF p. 35),The bailout of Anglo Irish Bank alone has cost the Irish government roughly €25 billion.,section II.C
+sh_ireland85,爱尔兰,2012,,85;2010,,,sham12_69,p. 191 (PDF p. 35),the European Union provided a loan of €85 billion in the fall of 2010,section II.C
+sh_responsible,爱尔兰,2012,,,,,sham12_69,p. 191 (PDF p. 35),"Despite the loan, Ireland remains directly responsible for paying for the bank bailout.",section II.C
+sh_wamu,美国,2012,,200,,,sham12_69,p. 191 (PDF p. 35),the state of Washington would have had to bear the fiscal burden when Washington Mutual collapsed with nearly $200 billion in deposits,section II.C
+sh_fdic,美国,2012,,,,,sham12_69,p. 191 (PDF p. 35),the FDIC was able to broker a deal with JP Morgan Chase and avoid any fiscal cost,section II.C
+sh_supervisors,欧元区,2012,,,,,sham12_69,p. 192 (PDF p. 36),they were subject to different supervisory authorities and lacked any mutual bank support across countries,section II.C
+sh_loop,爱尔兰,2012,,2012,,,sham12_69,p. 192 (PDF p. 36),"After the Anglo Irish Bank bailout, the loop was strengthened and financial sector stress was transmitted to sovereigns, but sovereign stress was also transmitted to the financial sector (Mody and Sandri 2012).",section II.C
+sh_ltro1,欧元区,2012,,2011;500;3,,,sham12_69,p. 189 (PDF p. 33),"As part of a long-term refinancing operation (LTRO) in December 2011, the ECB provided nearly €500 billion of long-term (up to 3 years) credit at low interest rates to ease banks' funding crunch.",section II.B
+sh_ltro2,欧元区,2012,,29;2012;500,,,sham12_69,p. 189 (PDF p. 33),"A second LTRO on February 29, 2012, provided over €500 billion more.",section II.B
+sh_efsf,欧元区,2012,,,,,sham12_69,p. 197 (PDF p. 41),"The EFSF has provided funds, but it is too small to be a lender of last resort: such an institution must have sufficient funds, or the ability to create such funds, to clearly demonstrate an ability to lend without limit, so that the market withdraws liquidity pressure and the crisis is averted.",section II.E
+sh_adamant,欧元区,2012,,,,,sham12_69,p. 197 (PDF p. 41),it has been adamant that it will not act as a lender of last resort to sovereigns and is merely smoothing market fluctuations to aid in the transmission of monetary policy,section II.E
+sh_selffulfilling,欧元区,2012,,,,,sham12_69,p. 197 (PDF p. 41),"where liquidity shortages lead to interest rate increases that in turn lead to solvency problems, the current policy has not been appropriate","section II.E, if the problem is a self-fulfilling crisis"
+sh_finite,欧元区,2012,,,,,sham12_69,p. 197 (PDF p. 41),The amount of money provided has always been finite.,section II.E
+sh_impunity,欧元区,2012,,,,,sham12_69,p. 197 (PDF p. 41),"If the ECB bought sovereign debt regardless of what a country did, the market signal would be removed, and sovereigns could borrow with impunity.",footnote 37
+sh_noauthority,欧元区,2012,,,,,sham12_69,p. 197 (PDF p. 41),"the lender of last resort has some supervisory power to prevent such actions, but the ECB has no such authority",footnote 37
+sh_intdef,国际,2012,,3;1,,,sham12_69,p. 180 (PDF p. 24),"If one defines an internal devaluation as a change in the real exchange rate, without a similar move in the nominal exchange rate, of at least 3 percent in 1 year",section I.D
+sh_26,国际,2012,,26;1964,,,sham12_69,p. 180 (PDF p. 24),for a sample of 26 mostly developed countries stretching back to 1964,section I.D
+sh_25,国际,2012,,25;1;26;3;17;5,,,sham12_69,p. 180 (PDF p. 24),"there have been 25 internal devaluations at the 1-year horizon, 26 at the 3-year horizon and 17 at the 5-year horizon",section I.D
+sh_t1after,国际,2012,,1990;3;6;3,,,sham12_69,p. 181 (PDF p. 25),"Internal devaluations only, after 1990 3 6 3",Table 1
+sh_t1all,国际,2012,,1964;255;136;90,,,sham12_69,p. 181 (PDF p. 25),"All devaluations, since 1964 255 136 90",Table 1
+sh_rare,国际,2012,,,,,sham12_69,p. 161 (PDF p. 5),"is rare among countries in an era of generalized low inflation, and a slow and painful route to rebalancing when it does occur","the introduction, of an internal devaluation"
+sh_intdevdef,国际,2012,,,,,sham12_69,p. 161 (PDF p. 5),(relative price adjustments without a change in the nominal exchange rate),the introduction
+sh_notfiscal,欧元区,2012,,,,,sham12_69,p. 205 (PDF p. 49),The problems do not appear to be at root fiscal for a number of the countries currently under stress.,section IV
+sh_avenue,欧元区,2012,,1,,,sham12_69,p. 205 (PDF p. 49),constraining fiscal policy limits the one avenue available to countries to cushion against temporary asymmetric shocks or smooth adjustment to permanent ones,section IV
+sh_requires,欧元区,2012,,,,,sham12_69,p. 205 (PDF p. 49),"It does, however, appear that a currency union requires a financial union.",section IV
+sh_link,欧元区,2012,,,,,sham12_69,p. 205 (PDF p. 49),to break the link from bank problems to sovereign stress,section IV
+sh_deposit,欧元区,2012,,,,,sham12_69,p. 205 (PDF p. 49),deposit insurance mechanism could be designed,section IV (euro-area-wide)
+sh_riskfree,欧元区,2012,,,,,sham12_69,p. 205 (PDF p. 49),The euro area lacks a common risk-free bond.,section IV
+sh_fed,美国,2012,,,,,sham12_69,p. 205 (PDF p. 49),"The Federal Reserve does not hold the debt of California or Illinois; it holds U.S. government debt, and state debt is not considered a risk-free asset.",section IV
+gd_blanchard,欧元区,2012,,,,,sham12_69,p. 227 (PDF p. 71),"The competitiveness problem, Blanchard felt, was more worrisome",the general discussion (the journal's summary)
+gd_feldstein,欧元区,2012,,1990,,,sham12_69,p. 228 (PDF p. 72),"a fiscal compact among countries to limit their budget deficits, bore an unfortunate resemblance to the Stability and Growth Pact of the 1990s and would likely, in his view, have the same outcome",the general discussion (the journal's summary of Martin Feldstein)
+gd_baily,欧元区,2012,,,,,sham12_69,p. 229 (PDF p. 73),"the new fiscal pact was intended not so much as a solution to the continent's problems, but more as a way for the rest of the euro area to insulate itself from any defaults in the periphery","the general discussion (the journal's summary of Martin Baily, responding to Feldstein)"
+gd_mishkin,欧元区,2012,,,,,sham12_69,p. 229 (PDF p. 73),even a small country in a monetary union can cause large problems for banks throughout the union if it misbehaves badly enough,the general discussion (the journal's summary of Frederic Mishkin)
+gd_reply,欧元区,2012,,,,,sham12_69,p. 231 (PDF p. 75),"Although he saw no evidence that a currency union necessarily requires a fiscal union, it seemed to him that it does require a financial union.",the general discussion (the journal's summary of Shambaugh's reply)
+la_title,欧元区,2013,,,,,ecp497_69,front matter (PDF p. 1),Capital Flows in the Euro Area,the cover
+la_jep,欧元区,2012,,2012,,,ecp497_69,p. 25 (PDF p. 28),"Lane, Philip R. (2012c), ""The European Sovereign Debt Crisis,"" Journal of Economic Perspectives 26(3), 49-68.",the references
+la_suddenstop,欧元区,2013,,,,,ecp497_69,p. 3 (PDF p. 6),"A country running a large deficit faces the risk of a ""sudden stop"" by which net capital flows go into reverse.",section 1
+la_recession,欧元区,2013,,,,,ecp497_69,p. 3 (PDF p. 6),"such a sudden stop will typically be associated with a sharp recession, plunges in domestic asset prices and financial distress",section 1
+la_minor,欧元区,2013,,,,,ecp497_69,p. 12 (PDF p. 15),"Since there was only minor movement in real exchange rates, there was little by way of expenditure switching such that the net outcome was severe output declines in the high-deficit countries.",section 3
+la_exit,欧元区,2013,,,,,ecp497_69,p. 12 (PDF p. 15),Large official gross flows also allowed private-sector foreign investors in creditor countries to exit from positions in the high-deficit countries by declining to rollover expiring claims.,section 3
+la_rigid,欧元区,2013,,,,,ecp497_69,p. 22 (PDF p. 25),the crisis has also reinforced the body of evidence that wage/price rigidities are sufficiently strong that current account deficits cannot be quickly closed in the absence of flexible exchange rates without deep declines in domestic demand and sharp increases in unemployment,the conclusions
+gst_title,希腊,2010,,,,,esgr10_69,PDF p. 1,REPORT ON GREEK GOVERNMENT DEFICIT AND DEBT STATISTICS,the title page
+gst_date,希腊,2010,,2010,,,esgr10_69,PDF p. 1,"Brussels, 8.1.2010 COM(2010) 1 final",the title page
+gst_revision,希腊,2009,,21;2008;5;2009;7.7,,,esgr10_69,PDF p. 3,"In the 21 October notification, the Greek government deficit for 2008 was revised from 5.0% of GDP (the ratio reported by Greece, and published and validated by Eurostat in April 2009) to 7.7% of GDP.",the introduction
+gst_2009,希腊,2009,,2009;3.7;12.5,,,esgr10_69,PDF p. 3,the Greek authorities also revised the planned deficit ratio for 2009 from 3.7% of GDP (the figure reported in spring) to 12.5% of GDP,the introduction
+gst_rare,希腊,2010,,,,,esgr10_69,PDF p. 3,"Revisions of this magnitude in the estimated past government deficit ratios have been extremely rare in other EU Member States, but have taken place for Greece on several occasions",the introduction
+gst_quality,希腊,2010,,,,,esgr10_69,PDF p. 3,revisions are an illustration of the lack of quality of the Greek fiscal statistics,the introduction
+gst_twice,希腊,2009,,2;21,,,esgr10_69,PDF p. 6,the Greek authorities reported twice in October: on 2 October and 21 October,section 2
+ie_guarantee,爱尔兰,2008,,2;2008,,,ec76_69,PDF p. 15,Government offered a complete two-year guarantee on banks' liabilities in September 2008.,"section III, early policy actions"
+ie_cifs,爱尔兰,2008,,,,,ec76_69,PDF p. 15,covered essentially all liabilities of the covered banks apart from undated subordinated debt,"section III, the Credit Institutions Financial Support Scheme"
+ie_construction,爱尔兰,2011,,,,,ec76_69,PDF p. 9,"Construction, notably housing, was at the heart of a domestic credit boom",section I
+ie_houseprice,爱尔兰,2011,,1990;2006,,,ec76_69,PDF p. 9,House-price inflation was the highest among EU countries between the mid-1990s and 2006,section I
+ie_twin,爱尔兰,2011,,,,,ec76_69,PDF p. 8,This left Ireland facing the twin problems of a sharp decline in cyclical construction-related revenues and the sudden appearance of very large losses in the domestic banking system.,the executive summary
+ie_46,爱尔兰,2010,,46;29;2009;2010,,,ec76_69,PDF p. 16,"In total, some €46 billion (29% of GDP) has been injected in domestic banks over the period 2009-2010",section III
+ie_anglo,爱尔兰,2011,,29.3,,,ec76_69,PDF p. 16,Anglo Irish Bank Total: €29.3bn,"Table 2, capital injections as of 28 January 2011"
+ie_17,爱尔兰,2010,,2010;17;11,,,ec76_69,PDF p. 8,by 2010 GDP had fallen from peak by an estimated 17% in nominal terms and the underlying government deficit had increased to over 11%,the executive summary
+ie_vicious,爱尔兰,2010,,2010,,,ec76_69,PDF p. 8,By the autumn of 2010 the loss of investor confidence in Ireland triggered a vicious cycle.,the executive summary
+ie_outflows,爱尔兰,2010,,,,,ec76_69,PDF p. 8,Deposit outflows from the banking sector accelerated and the cost of government borrowing reached unsustainable highs.,the executive summary
+ie_request,爱尔兰,2010,,21;2010;85,,,ec76_69,PDF p. 8,"These challenges led the Irish authorities to request external help on 21 November 2010. A programme of €85bn financial assistance was agreed at staff level with the European Commission and the IMF, in liaison with the ECB",the executive summary
+ie_15,爱尔兰,2011,,15;9;2014,,,ec76_69,PDF p. 8,Fiscal consolidation of €15bn (9% of GDP) by 2014,the executive summary
+ie_split,爱尔兰,2011,,45;22.5;17.5,,,ec76_69,PDF p. 42,"The programme will be financed through contributions from the EU (€45 bn), the IMF (€22.5 bn) and the use of Irish financial buffers (€17.5 bn).",paragraph 65
+pt_lowgrowth,葡萄牙,2011,,,,,ec79_69,PDF p. 6,suffered from low GDP and productivity growth for more than a decade before the outbreak of the recent crisis,the executive summary
+pt_ulc,葡萄牙,2011,,,,,ec79_69,PDF p. 6,with competitiveness being undermined by rising unit labour costs and deep-rooted structural problems,the executive summary
+pt_ca,葡萄牙,2011,,,,,ec79_69,PDF p. 6,"As a consequence of persistent current account deficits, Portugal has accumulated a high external debt",the executive summary
+pt_noboom,葡萄牙,2011,,,,,ec79_69,PDF p. 6,"Portugal did not witness a property boom and bust, nor were banks exposed to toxic assets",the executive summary
+pt_wages,葡萄牙,2011,,,,,ec79_69,PDF p. 14,Low unemployment led to wage increases significantly and persistently above productivity growth,section II
+pt_10,葡萄牙,2011,,6;2011;2;10;10;9,,,ec79_69,PDF p. 17,"6 April 2011: Interest rates for 2-year bonds exceed 10 percent, while 10-year bonds reach yields of nearly 9 percent.","Box 4, the chronology"
+pt_request,葡萄牙,2011,,7;2011,,,ec79_69,PDF p. 17,7 April 2011: Portugal request financial assistance from EFSM/EFSF and IMF.,Box 4
+pt_78,葡萄牙,2011,,78,,,ec79_69,PDF p. 6,Its financial package will cover up to EUR 78 billion for possible fiscal financing needs and support to the banking system.,the executive summary
+pt_third,葡萄牙,2011,,26,,,ec79_69,PDF p. 6,One third (up to EUR 26 billion) will be financed by the European Union under the European Financial Stabilisation Mechanism (EFSM),the executive summary
+g2_130,希腊,2012,,130;2014,,,ec94_69,PDF p. 17,"additional official programme of up to EUR 130 billion, until 2014","Box 1, the Eurogroup's statement of 21 February 2012"
+g2_haircut,希腊,2012,,53.5,,,ec94_69,PDF p. 57,This common understanding provided for a nominal haircut amounting to 53.5 percent.,Box 4
+g2_206,希腊,2012,,24;2012;206,,,ec94_69,PDF p. 57,"On 24 February 2012, Greece launched an exchange offer for bonds with an aggregate outstanding face amount of approximately EUR 206 billion.",Box 4
+g2_315,希腊,2012,,31.5,,,ec94_69,PDF p. 57,new bonds to be issued by Greece with a face value of 31.5 percent of the face amount of their exchanged bonds,Box 4
+g2_15,希腊,2012,,2;15,,,ec94_69,PDF p. 57,EFSF notes with a maturity date of two years or less and having a face value of 15 percent of the face amount of their exchange bonds,Box 4
+g2_gdp,希腊,2012,,,,,ec94_69,PDF p. 57,detachable GDP-linked securities issued by Greece,Box 4
+g2_cac,希腊,2012,,,,,ec94_69,PDF p. 57,The downgrade was triggered after Greece retroactively inserted collective action clauses (CACs) in the documentation of certain sovereign debt series.,"Box 4, credit rating action"
+g2_sd,希腊,2012,,27;2012,,,ec94_69,PDF p. 57,"On 27 February 2012, Greece had its long-term sovereign credit ratings cut from CC to SD (selective default) by Standard & Poor's Ratings Services",Box 4
+g2_177,希腊,2012,,177;152;85.8,,,ec94_69,PDF p. 58,"From a total of EUR 177 billion of Greek sovereign bonds governed by Greek law and eligible to the exchange offer, Greece received tenders for exchange and consents from holders of EUR 152 billion of bonds, representing 85.8 percent of the outstanding face amount of these bonds.","Box 4, the result"
+g2_bind,希腊,2012,,9;2012,,,ec94_69,PDF p. 57,decided on 9 March 2012 to approve the bond holders decision to accept the bond exchange. This decision binds all bondholders of eligible titles.,"Box 4, the Greek Council of Ministers"
+g2_foreign,希腊,2012,,,,,ec94_69,PDF p. 57,"In relation to bonds governed by foreign law, existing collective action clauses that are part of the terms and conditions of those bonds may be used.",Box 4
+g2_197,希腊,2012,,197;95.7,,,ec94_69,PDF p. 58,"amount to approximately EUR 197 billion, or 95.7 percent of the eligible bonds",Box 4
+es_boom,西班牙,2012,,,,,ec118_69,PDF p. 10,"Spain recorded a long period of strong growth, which was, in part, based on a credit-driven domestic demand boom.",section 2
+es_bubble,西班牙,2012,,,,,ec118_69,PDF p. 10,Very low real interest rates triggered the accumulation of high domestic and external imbalances as well as a real estate bubble.,section 2
+es_loop,西班牙,2012,,,,,ec118_69,PDF p. 10,"As the linkages between the banking sector and the sovereign have increased, a negative feedback loop has emerged.",the executive summary
+es_request,西班牙,2012,,25;2012,,,ec118_69,PDF p. 56,"On 25 June 2012, the Spanish Government requested external financial assistance in the context of the ongoing restructuring and recapitalisation of the Spanish banking sector.",section 1
+es_100,西班牙,2012,,4;100,,,ec118_69,PDF p. 4,On 4 July the mission concluded a staff level agreement for a financing package of up to EUR 100 billion for recapitalisation and restructuring of the Spanish financial sector.,the executive summary
+es_esm,西班牙,2012,,,,,ec118_69,PDF p. 4,"the assistance will subsequently be taken over by the European Stability Mechanism (ESM), once this institution is fully operational, without gaining seniority status",the executive summary
+es_roe,西班牙,2012,,17;2008;2.8;2011,,,ec118_69,PDF p. 19,The return on equity for the entire banking sector declined from about 17% in mid-2008 to 2.8% at the end of 2011,section 2
+cj_date,欧元区,2015,,16;2015,,,cjeu15_69,PDF p. 1,"Luxembourg, 16 June 2015",the head of the press release
+cj_head,欧元区,2015,,2012,,,cjeu15_69,PDF p. 1,The OMT programme announced by the ECB in September 2012 is compatible with EU law,the headline
+cj_premia,欧元区,2015,,,,,cjeu15_69,PDF p. 1,"In the ECB's view, those spreads were not accounted for solely by macroeconomic differences between the States concerned but were caused, in part, by the demand for excessive risk premia for the bonds issued by certain Member States, such premia being intended to guard against the risk of a break-up of the euro area","the facts, the ECB's view"
+cj_asserted,欧元区,2015,,,,,cjeu15_69,PDF p. 1,The ECB has asserted,the facts: whose assertion the next row reports (a footnote mark follows)
+cj_sufficient,欧元区,2015,,,,,cjeu15_69,PDF p. 1,simply making the announcement about the OMT programme was sufficient to achieve the effect sought,"the facts, the ECB's assertion"
+cj_notactivated,欧元区,2015,,2,,,cjeu15_69,PDF p. 1,"More than two years after that announcement was made, the programme has still not been activated.",the facts
+cj_monetary,欧元区,2015,,,,,cjeu15_69,PDF p. 2,falls within monetary policy and therefore within the powers of the ESCB,the powers of the ESCB
+cj_indirect,欧元区,2015,,,,,cjeu15_69,PDF p. 2,A monetary policy measure cannot be treated as equivalent to an economic policy measure merely because it is likely to have indirect effects on the stability of the euro area.,the powers of the ESCB
+cj_secondary,欧元区,2015,,,,,cjeu15_69,PDF p. 3,the purchase of government bonds on secondary markets must not have an effect equivalent to that of a direct purchase of such bonds on the primary market,the prohibition of monetary financing
+cj_period,欧元区,2015,,,,,cjeu15_69,PDF p. 3,has also explained that the ESCB intends to ensure that a minimum period is observed between the issue of a security on the primary market and its purchase on the secondary market,"the prohibition of monetary financing, the ECB's safeguards"
+cj_safeguards,欧元区,2015,,,,,cjeu15_69,PDF p. 4,"ensure that implementation of the OMT programme will not, in practice, have an effect equivalent to that of a direct purchase of government bonds","the prohibition of monetary financing, the Court's view of the safeguards"
+cj_note,欧元区,2015,,,,,cjeu15_69,PDF p. 4,"A reference for a preliminary ruling allows the courts and tribunals of the Member States, in disputes which have been brought before them, to refer questions to the Court of Justice about the interpretation of European Union law or the validity of a European Union act.",the note at the end of the press release
+cj_art,欧元区,2015,,119;123,,,cjeu15_69,PDF p. 2,"Articles 119 TFEU, 123(1) TFEU and 127(1) and (2) TFEU",footnote 5
+b14_date,欧元区,2014,,9;2014;7;2014,,,bverfg14_69,web page,"No. 9/2014 , Date: of 7 February 2014",the head of the press release
+b14_referred,欧元区,2014,,6;2012,,,bverfg14_69,web page,"The Senate has separated the matters that relate to the OMT Decision of the Governing Council of the European Central Bank of 6 September 2012, stayed these proceedings and referred several questions to the Court of Justice of the European Union for a preliminary ruling.",the summary
+b14_reasons,欧元区,2014,,,,,bverfg14_69,web page,"In the view of the Senate, there are important reasons to assume that it exceeds the European Central Bank's monetary policy mandate and thus infringes the powers of the Member States, and that it violates the prohibition of monetary financing of the budget.",the summary
+b14_restrictive,欧元区,2014,,,,,bverfg14_69,web page,"if the OMT Decision were interpreted restrictively in the light of the Treaties, conformity with primary law could be achieved",the summary
+b14_votes,欧元区,2014,,6;2,,,bverfg14_69,web page,The Senate decided with 6:2 votes,the summary
+b14_unlimited,欧元区,2014,,,,,bverfg14_69,web page,can purchase government bonds of selected Member States up to an unlimited amount,the facts
+b14_spreads,欧元区,2014,,,,,bverfg14_69,web page,"According to the European Central Bank, these spreads are partly based on fear of investors of a reversibility of the euro; however, according to the Bundesbank , such interest rate spreads only reflect the scepticism of market participants that individual Member States will show sufficient budgetary discipline to stay permanently solvent.",the Senate's considerations
+b14_compact,欧元区,2012,,2;2012,,,bverfg14_69,web page,"the Treaty of 2 March 2012 on Stability, Coordination and Governance in the Economic and Monetary Union (Fiscal Compact)",the summary
+b16_date,欧元区,2016,,34;2016;21;2016,,,bverfg16_69,web page,"No. 34/2016 , Date: of 21 June 2016",the head of the press release
+b16_head,欧元区,2016,,,,,bverfg16_69,web page,Constitutional complaints and Organstreit proceedings against the OMT programme of the European Central Bank unsuccessful,the headline
+b16_manifest,欧元区,2016,,,,,bverfg16_69,web page,"If interpreted in accordance with the Court of Justice's judgment, the policy decision on the OMT programme does not ""manifestly"" exceed the competences attributed to the European Central Bank.",the summary
+b16_objections,欧元区,2016,,16;2015,,,bverfg16_69,web page,evidenced in the judgment of 16 June 2015 meets with serious objections on the part of the Senate,"the Senate's considerations, 3 b)"
+b16_accepts,欧元区,2016,,,,,bverfg16_69,web page,the Court of Justice accepts the assertion that the OMT programme pursues a monetary policy objective without questioning or at least discussing and individually reviewing the soundness of the underlying factual assumptions,"the Senate's considerations, 3 b)"
+b16_monetary,欧元区,2016,,,,,bverfg16_69,web page,they make it appear acceptable to assume that the character of the OMT programme is at least to the largest extent monetary in kind,"the Senate's considerations, 3 c)"
+fp_date,欧元区,2015,,22;2015,,,fivepage_69,web page,Publication date 22 June 2015,the publication page
+fv_title,欧元区,2015,,,,,five15_69,PDF p. 1,Completing Europe's Economic and Monetary Union,the cover
+fv_house,欧元区,2015,,,,,five15_69,PDF p. 4,Europe's Economic and Monetary Union (EMU) today is like a house that was built over decades but only partially finished.,section 1
+fv_18m,欧元区,2015,,18,,,five15_69,PDF p. 4,with 18 million unemployed in the euro area,section 1
+fv_financial,欧元区,2015,,,,,five15_69,PDF p. 4,"Second, towards a Financial Union that guarantees the integrity of our currency across the Monetary Union and increases risk-sharing with the private sector.",section 1
+fv_fiscal,欧元区,2015,,,,,five15_69,PDF p. 5,"Third, towards a Fiscal Union that delivers both fiscal sustainability and fiscal stabilisation.",section 1
+fv_stage1,欧元区,2015,,1;1;2015;30;2017,,,five15_69,PDF p. 5,Stage 1 (1 July 2015 - 30 June 2017),section 1
+fv_final,欧元区,2015,,2025,,,five15_69,PDF p. 5,Final Stage (at the latest by 2025),section 1
+fv_notforeseen,欧元区,2015,,,,,five15_69,PDF p. 7,large scale fiscal transfers between members are not foreseen and where labour mobility is relatively limited,section 2
+fv_mirror,欧元区,2015,,,,,five15_69,PDF p. 11,a single banking system is the mirror image of a single money,section 3
+fv_edis,欧元区,2015,,,,,five15_69,PDF p. 11,European Deposit Insurance Scheme (EDIS),section 3
+fv_mature,欧元区,2015,,,,,five15_69,PDF p. 14,all mature Monetary Unions have put in place a common macroeconomic stabilisation function to better deal with shocks that cannot be managed at the national level alone,section 4
+fv_transfers,欧元区,2015,,1,,,five15_69,PDF p. 15,should not lead to permanent transfers between countries or to transfers in one direction only,"section 4, the guiding principles of a stabilisation function"
+fv_sgp,欧元区,2015,,,,,five15_69,PDF p. 18,The Stability and Growth Pact remains the anchor for fiscal stability and confidence in the respect of our fiscal rules.,section 4
+dr_president,欧元区,2012,,,,,draghi12_69,web page,"Speech by Mario Draghi, President of the European Central Bank",the head of the page
+rs_doubts,欧元区,2012,,,,,sham12_69,p. 213 (PDF p. 57),I will raise some doubts about whether there is a competitiveness problem behind the euro crisis,Ricardo Reis's comment
+rs_consequence,欧元区,2012,,,,,sham12_69,p. 213 (PDF p. 57),"the movements in countries' current accounts and competitiveness are a consequence, not a cause, of the crisis",Reis's comment
+rs_austerity,欧元区,2012,,,,,sham12_69,p. 214 (PDF p. 58),"Fiscal austerity will not by itself end the crisis, but a moderate amount of it is probably part of the menu of optimal policies.",Reis's comment
+rs_ulc,欧元区,2012,,9;3;34,,,sham12_69,p. 215 (PDF p. 59),"In those 9 years, unit labor costs fell by almost 3 percent in Germany, while increasing by almost 34 percent in Spain.",Reis's comment (1999 to 2008)
+rs_allalong,欧元区,2012,,,,,sham12_69,p. 215 (PDF p. 59),the faster relative increase in real unit labor costs in the crisis countries is there all along,"Reis's comment (his figure 1, back to 1990)"
+rs_why,欧元区,2012,,2;2008,,,sham12_69,p. 215 (PDF p. 59),"Why, then, did this gap, which is at least two decades old, lead to a deep crisis only after 2008?",Reis's comment
+rs_endemic,欧元区,2012,,,,,sham12_69,p. 215 (PDF p. 59),gaps in competitiveness between regions are an endemic and worrisome feature of the European Union. But it is less obvious that these gaps caused or even played a significant role in the crisis,Reis's comment
+rs_20bp,欧元区,2012,,20,,,sham12_69,p. 216 (PDF p. 60),interest rates across European countries all eventually came within less than 20 basis points of each other,Reis's comment
+rs_north,欧元区,2012,,2008,,,sham12_69,p. 216 (PDF p. 60),Capital flowed steadily from north to south until in 2008 a world financial crisis led to a worldwide increase in risk premiums.,Reis's comment
+rs_suddenstop,欧元区,2012,,,,,sham12_69,p. 216 (PDF p. 60),"Greece, Ireland, Portugal, and Spain, the recipients of these large inflows of capital in the years before, were now hit with a sudden stop.",Reis's comment
+sh_euronomics,欧元区,2011,,,,,sham12_69,p. 161 (PDF p. 5),"composed of academics from various euro-area nations, has dubbed the connection between banks and sovereigns the","section I (the Euro-nomics group, 2011)"
+rs_loop,欧元区,2012,,,,,sham12_69,p. 218 (PDF p. 62),The diabolical loop between banks and sovereigns then took over,Reis's comment
+rs_reflection,欧元区,2012,,2008,,,sham12_69,p. 218 (PDF p. 62),"the widening current account deficits in the periphery countries before 2008 are a reflection, not of lack of competitiveness, but of the direction of capital flows",Reis's comment
+rs_nontradables,欧元区,2012,,,,,sham12_69,p. 218 (PDF p. 62),"it found its way to the nontradables sector (construction in Ireland and Spain comes to mind), pushing up prices and wages in that sector",Reis's comment
+rs_safeasset,欧元区,2012,,,,,sham12_69,p. 218 (PDF p. 62),"To escape its crisis, Europe needs a Europe-wide safe asset. If banks held such an asset, the diabolical loop would be broken.",Reis's comment
+rs_nojoint,欧元区,2012,,,,,sham12_69,p. 218 (PDF p. 62),without the need for joint and several liability of each European state for the other states' debts,Reis's comment
+ry_greece,欧元区,2012,,,,,sham12_69,p. 221 (PDF p. 65),"Except for Greece, whose public finances were clearly in shambles",Hélène Rey's comment
+ry_lowdebt,欧元区,2012,,2007,,,sham12_69,p. 221 (PDF p. 65),the periphery countries either had low debt-to-GDP ratios in 2007 (Spain and Ireland) or were steadily decreasing their debt-to-GDP ratios through primary surpluses (Italy),Rey's comment
+ry_portugal,欧元区,2012,,,,,sham12_69,p. 221 (PDF p. 65),(The case of Portugal is less clear-cut.),Rey's comment
+ry_frde,欧元区,2012,,,,,sham12_69,p. 221 (PDF p. 65),France and Germany tended to have fiscal deficits larger than those of Spain and Ireland,Rey's comment (1999 to 2007)
+ry_breach,欧元区,2012,,3;1997,,,sham12_69,p. 221 (PDF p. 65),repeatedly breaching the 3 percent maximum set out in the 1997 Stability and Growth Pact,Rey's comment
+ry_selfdefeating,欧元区,2012,,,,,sham12_69,p. 221 (PDF p. 65),the austerity policies put in place to deal with the crisis are self-defeating,Rey's comment
+gd_solvable,欧元区,2012,,2;3,,,sham12_69,p. 227 (PDF p. 71),"over the longer run of five to ten years, two of the three problems that Shambaugh had identified were, in principle, relatively easily solvable, but not the third",the general discussion (Blanchard)
+gd_trend,欧元区,2012,,,,,sham12_69,p. 227 (PDF p. 71),he perceived it as having both trend and cyclical components,the general discussion (Blanchard)
+gd_quicksand,欧元区,2012,,,,,sham12_69,p. 229 (PDF p. 73),those good fiscal results had largely been built on quicksand: much of the revenue in the boom years had come from the housing sector,the general discussion (Baily)
+gd_bailyresp,欧元区,2012,,,,,sham12_69,p. 229 (PDF p. 73),"Finally, responding to Feldstein, Baily suggested",the general discussion
+gd_friedman,欧元区,2012,,,,,sham12_69,p. 229 (PDF p. 73),"the divergence of prices, wages, and unit labor costs within what is now the euro area had started long before the launch of the euro","the general discussion (Benjamin Friedman, seconding Reis)"
+gd_growth,欧元区,2012,,,,,sham12_69,p. 230 (PDF p. 74),"agreeing with Blanchard, that growth is what matters, and when domestic demand is weak, competitiveness is what provides growth, allowing foreign demand to substitute for domestic demand",the general discussion (Shambaugh's reply)
+gd_safeasset,欧元区,2012,,,,,sham12_69,p. 230 (PDF p. 74),Shambaugh agreed with Reis that an important institutional fix would be the creation of a European safe asset,the general discussion (Shambaugh's reply)
+gd_notviable,欧元区,2012,,,,,sham12_69,p. 231 (PDF p. 75),"It was simply not viable to have banks competing for deposits across an entire currency union, under different regulations and with differences in institutions such as deposit insurance in the different countries, while at the same time holding the taxpayers of a country solely responsible for those banks that happen to be headquartered within its borders.",the general discussion (Shambaugh's reply)
+sh_efsfcreated,欧元区,2012,,,,,sham12_69,p. 196 (PDF p. 40),"An emergency European Financial Stabilization Fund (EFSF) was created but was initially somewhat limited in size and scope (it has been expanded and made permanent with the European Stability Mechanism, ESM).",Shambaugh's name for the European Financial Stability Facility
+sh_17parl,欧元区,2012,,17,,,sham12_69,p. 196 (PDF p. 40),trying to get the parliaments of 17 nations to ratify a change is immensely so,
+sh_efsfgiven,欧元区,2012,,2012,,,sham12_69,p. 196 (PDF p. 40),"As of March 2012 the EFSF, in concert with the IMF, had already provided funds to Greece, Ireland, and Portugal to prevent their disorderly default.",
+sh_japan,欧元区,2012,,1990;2000,,,sham12_69,p. 182 (PDF p. 26),"Another was in Japan in the late 1990s and early 2000s, when domestic prices were falling but the yen was relatively constant in value or depreciating slowly.",the internal devaluations after 1990
+sh_ireland,欧元区,2012,,,,,sham12_69,p. 182 (PDF p. 26),"The third is in Ireland during the current crisis, where wages and prices have fallen while the euro has remained relatively constant in value.",the internal devaluations after 1990
+pt_troika,葡萄牙,2011,,,,,ec79_69,PDF p. 6,"the Troika consisting of the European Commission, ECB and IMF negotiated an Economic Adjustment Programme",
+pt_efsf,葡萄牙,2011,,,,,ec79_69,PDF p. 6,"another third by the European Financial Stability Facility (EFSF), and the final third by the IMF under an Extended Fund Facility",
+g2_successor,希腊,2012,,,,,ec94_69,PDF p. 17,A successful PSI operation is a necessary condition for a successor programme.,the Eurogroup's statement
+g2_30y,希腊,2012,,30;2042,,,ec94_69,PDF p. 57,The new Greek bonds have a term of 30 years (final maturity is in 2042),
+fv_banking,欧元区,2015,,,,,five15_69,PDF p. 4,This means completing the Banking Union,section 1
+fv_single,欧元区,2015,,,,,five15_69,PDF p. 11,"This requires single bank supervision, single bank resolution and single deposit insurance.",section 3
+fv_four,欧元区,2015,,4,,,five15_69,PDF p. 4,Progress must happen on four fronts,section 1
+cj_indirectly,欧元区,2015,,,,,cjeu15_69,PDF p. 1,"not directly from public authorities and bodies of the Member States concerned, but only indirectly, from market operators who have previously purchased them on the primary market",footnote 2
+g2_opposed,希腊,2012,,5.3,,,ec94_69,PDF p. 58,Holders of 5.3 percent of the outstanding face amount of these bonds participated and opposed the proposed amendments.,the bonds under Greek law
+g2_foreign69,希腊,2012,,20;69,,,ec94_69,PDF p. 58,"approximately EUR 20 billion, or 69 percent, of its bonds issued under foreign law",
+g2_extend,希腊,2012,,23;2012,,,ec94_69,PDF p. 58,Greece has decided to extend the invitation period until 23 March 2012 in respect of each series of its bonds issued under laws other than Greek law,
+g2_30bn,希腊,2012,,30,,,ec94_69,PDF p. 57,the euro area Member States agreed to contribute up to EUR 30 billion via an EFSF loan,Box 4
+b14_neutralise,欧元区,2014,,,,,bverfg14_69,web page,which is to neutralise spreads on government bonds of selected Member States of the euro currency area,the Senate's reasons
+rs_euro,欧元区,2012,,,,,sham12_69,p. 216 (PDF p. 60),The introduction of the euro removed exchange rate risk for Northern Europeans wanting to diversify their savings by investing part of those savings in the south of Europe.,Reis's comment
+rs_adds,欧元区,2012,,,,,sham12_69,p. 215 (PDF p. 59),Shambaugh adds a competitiveness crisis to the mix,Reis's comment
+rs_10,欧元区,2012,,10,,,sham12_69,p. 215 (PDF p. 59),if one extends the comparison back in time for 10 more years,Reis's comment
+sh_signaled,欧元区,2012,,,,,sham12_69,p. 171 (PDF p. 15),The precrisis current account imbalances likely signaled competitiveness problems in the periphery.,
+sh_expost,欧元区,2012,,,,,sham12_69,p. 171 (PDF p. 15),"Even if one assumes that those imbalances were primarily a reflection of capital flows, not of a lack of competitiveness ex ante, the capital inflows helped increase prices, which made the recipient countries less competitive ex post.",
+sh_dooms,欧元区,2012,,,,,sham12_69,p. 161 (PDF p. 5),The lack of the usual tools for adjustment at the national level dooms to failure any solution that ignores the growth and competitiveness problem.,
+sh_decade,希腊,2012,,5;3,,,sham12_69,p. 184 (PDF p. 28),For Greece to regain its lost competitiveness at a rate of 5 percent every 3 years would thus require roughly a decade of internal devaluation.,
+sh_p182,国际,2012,,3;3,,,sham12_69,p. 182 (PDF p. 26),no single year in Japan's deflation reaches a 3 percent real depreciation; the three 1-year episodes are in Hong Kong (twice) and Ireland,"section III, Table 1's internal devaluations after 1990"
+sh_uscost,美国,2012,,,,,sham12_69,p. 191 (PDF p. 35),"stands in contrast to policy in the United States, where the specific state location is not the determinant of who bears costs",
+sh_usreg,美国,2012,,,,,sham12_69,p. 191 (PDF p. 35),most bank regulation take place at the national level (which in the United States is also the currency union level),
+fv_economic,欧元区,2015,,,,,five15_69,PDF p. 4,"first, towards a genuine Economic Union that ensures each economy has the structural features to prosper within the Monetary Union",section 1
+fv_political,欧元区,2015,,,,,five15_69,PDF p. 5,"And finally, towards a Political Union that provides the foundation for all of the above",section 1
+g2_21feb,希腊,2012,,21;2012,,,ec94_69,PDF p. 57,"On 21 February 2012, the Eurogroup acknowledged the common understanding",Box 4
+fv_prepared,欧元区,2015,,,,,five15_69,PDF p. 2,"This report has been prepared by the President of the European Commission, in close cooperation with the President of the Euro Summit, the President of the Eurogroup, the President of the European Central Bank, and the President of the European Parliament.",the preface
+fp_title,欧元区,2015,,,,,fivepage_69,web page,The Five Presidents' Report: Completing Europe's Economic and Monetary Union,the title of the page
+mt_maturity,欧元区,,,10,,,esms_69,web page,"Selection guidelines require data to be based on central government bond yields on the secondary market, gross of tax, with a residual maturity of around 10 years.",Eurostat's metadata of the series
+mt_greece,希腊,2015,,2015,,,esms_69,web page,"For Greece, no data are available for July 2015 owing to market closure.",Eurostat's metadata of the series

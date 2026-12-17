@@ -1,0 +1,23 @@
+{
+ "title": "Greece, Ireland, Portugal, Spain, Italy, Germany and Japan: the current account, general government net lending and gross debt (per cent of GDP) the unemployment rate and the net lending of the total economy, 2000-2025 (Chapter 69: the euro crisis)",
+ "source": "European Commission, Directorate General for Economic and Financial Affairs, AMECO (the annual macro-economic database), the archive of all series ameco0.zip",
+ "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+ "series": "country (AMECO's code: GRC, IRL, PRT, ESP, ITA, DEU, JPN), year; ca: <country>.1.0.310.0.UBCA, 'Balance on current transactions with the rest of the world (National accounts)' (per cent of GDP) (AMECO10.TXT); gov: <country>.1.0.319.0.UBLG, 'Net lending (+) or net borrowing (-): general government :- ESA 2010' (per cent of GDP, excessive deficit procedure) (AMECO16.TXT); debt: <country>.1.0.319.0.UDGG, 'General government consolidated gross debt :- Excessive deficit procedure (based on ESA 2010)' (per cent of GDP) (AMECO18.TXT); unemployment: <country>.1.0.0.0.ZUTN, 'Unemployment rate: total :- Member States: definition EUROSTAT' (per cent of active population) (AMECO1.TXT); nation: <country>.1.0.310.0.UBLA, 'Net lending (+) or net borrowing (-): total economy' (per cent of GDP) (AMECO10.TXT); repr of the float; an empty cell where AMECO writes NA (Japan's net lending of 2025 in this vintage)",
+ "retrieved": "2026-12-17",
+ "license": "The European Commission's legal notice: 'content owned by the EU on this website is licensed under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence' (row am_license of budget_facts); the book credits AMECO and says which numbers are its own calculation (the current account less government net lending, the shares and the peaks).",
+ "used_in": [
+  69
+ ],
+ "fetch": "data/fetch/eurocrisis69.py",
+ "citation": "European Commission, AMECO (bibitem ameco50 of Chapter 50, which Chapter 69 also uses)",
+ "notes": "The archive is the copy that Chapter 50 read (key ameco_50 of budget_italy_1969_1998, its files dated 24 November 2026); data/fetch/eurocrisis69.py reads the 35 rows from it (Latin-1, semicolon-separated, one row per series with a column per year from 1960) and checks the country, the title and the unit of each. The 2025 values are the Commission's estimates in that vintage. By Chapter 5's identity (eq:external-sectors) the current account less government net lending is the net lending of the private sector (with the capital account left aside); the book computes it. The net lending of the total economy (UBLA) is the current account plus the capital account; it less government net lending is the net lending of the private sector with the capital account counted (Greece's capital account was about 2.2 per cent of GDP in 2007). AMECO is revised with each forecast of the Commission: a later archive changes the hash, and data/fetch/eurocrisis69.py reports it and compares the rebuilt CSV.",
+ "documents": {
+  "ameco_50": {
+   "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+   "format": "zip",
+   "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+   "version": "AMECO, the archive of all series (ameco0.zip, 7,358,991 bytes; its files dated 24 November 2026)",
+   "retrieved": "2026-12-13"
+  }
+ }
+}

@@ -1,0 +1,168 @@
+{
+  "title": "The euro crisis: quotations of Mario Draghi's speech in London (26 July 2012); the European Central Bank's press releases on the Securities Markets Programme (10 May 2010), the statement of 7 August 2011, the technical features of Outright Monetary Transactions (6 September 2012) and the press conference of that day; Jay C. Shambaugh, 'The Euro's Three Crises' (Brookings Papers on Economic Activity, Spring 2012) with the comments of Ricardo Reis and Hélène Rey and the general discussion; Philip R. Lane, 'Capital Flows in the Euro Area' (Economic Papers 497, 2013); the European Commission's report on Greek government deficit and debt statistics (January 2010); the Commission staff's programmes for Ireland (2011), Portugal (2011), Greece (the second, 2012) and Spain's financial sector (2012); the Court of Justice's press release on Gauweiler (16 June 2015); the Federal Constitutional Court's press releases of 7 February 2014 and 21 June 2016; the Five Presidents' Report (22 June 2015) and its page; Eurostat's metadata of the convergence bond yields; the Library of Congress's record of Mario Draghi",
+  "source": "ecb.europa.eu (the speech, the press releases, the press conference); brookings.edu (Shambaugh with the comments and the discussion); ec.europa.eu (Lane, the programmes, the report on Greek statistics on Eurostat's site, Eurostat's metadata); curia.europa.eu (the Court of Justice); bundesverfassungsgericht.de (the Federal Constitutional Court); commission.europa.eu (the Five Presidents' Report and its page); id.loc.gov (the record of Mario Draghi)",
+  "url": "https://www.brookings.edu/wp-content/uploads/2012/03/2012a_Shambaugh.pdf",
+  "series": "id, dynasty (the country or group: 希腊, 爱尔兰, 葡萄牙, 西班牙, 欧元区, 美国), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch69.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page, or the PDF page where the document's pages are not numbered as printed; 'web page' for the pages of the European Central Bank, the Federal Constitutional Court, the Commission and Eurostat; 'MADS/RDF record' for the Library of Congress's record), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "The European Central Bank's pages: 'Reproduction is permitted provided that the source is acknowledged' (the foot of each page). The European Commission's Occasional Papers: 'Reproduction is authorised provided the source is acknowledged' (their legal notice); Lane's Economic Paper, the report on Greek statistics, the Five Presidents' Report and its page: the Commission's legal notice, content owned by the EU licensed under CC BY 4.0 (row am_license of budget_facts). Eurostat's metadata: reuse authorised provided the source is acknowledged (row estat_reuse of labor_facts). The Court of Justice's press release ('Unofficial document for media use, not binding on the Court of Justice') and the Federal Constitutional Court's press releases: official documents, short phrases in Chinese translation. Shambaugh's paper with the comments and the discussion: short phrases in Chinese translation, the pages cited, read in the copy the Brookings Institution hosts. The Library of Congress's record (rows loc_draghi, loc_draghi_b) is bibliographic metadata. No figure, chart or table of any source is reproduced: the chapter's figures are drawn from Eurostat's yields (snapshot eurocrisis_yields) and AMECO (snapshot eurocrisis_ameco). No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the contact blocks of the ECB's and the Commission's pages, the press contacts of the Court of Justice, the address and telephone of the Federal Constitutional Court and Lane's e-mail and acknowledgements are left out.",
+  "used_in": [
+    69
+  ],
+  "fetch": "data/fetch/eurocrisis69.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 69 (references_zh.tex): draghi2012, ecb2010smp, ecb2011, ecb2012omt, ecb2012pc, shambaugh2012, lane2013, com2010, ec2011ie, ec2011pt, ec2012gr, ec2012es, cjeu2015, bverfg2014, bverfg2016, five2015, eurostat69, loc69.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. Shambaugh's PDF carries the comments of Ricardo Reis (rows rs_*) and Hélène Rey (rows ry_*) and the general discussion (rows gd_*): the rows gd_* quote the journal's summary of what Olivier Blanchard, Martin Feldstein, Martin Baily, Frederic Mishkin, Benjamin Friedman and Jay Shambaugh said, not the words spoken. Shambaugh calls the EFSF the 'European Financial Stabilization Fund' (row sh_efsfcreated); the Commission staff call it the 'European Financial Stability Facility' (row pt_efsf). The Court of Justice's press release reports the ECB's view of the spreads (row cj_premia, 'In the ECB's view') and the ECB's assertion that the announcement sufficed (row cj_sufficient, 'The ECB has asserted'); the Federal Constitutional Court's press release of 2014 reports the views of the ECB and the Bundesbank (row b14_spreads). The text of the ECB's speech page runs the place and the date together ('London26 July 2012', row dr_date). Shambaugh puts the cost of Anglo Irish Bank at roughly EUR 25 billion (row sh_anglo); the Commission staff's table gives EUR 29.3 billion (row ie_anglo). Readings of the numbers (checks/check_ch69.py): the figures its rules name, in order (a row without rules reads every figure it prints; a row with an empty list reads none); English cardinals as numbers.",
+  "sources": {
+    "loc_draghi69": {
+      "url": "https://id.loc.gov/authorities/names/n79048482.madsrdf.json",
+      "format": "json",
+      "sha256": "9632fb7589e8be47f81564ccc23bbbdfcbd1f85d01067bd4835ef79d53b69edd",
+      "version": "Library of Congress, Name Authority File, Draghi, Mario (n79048482), the MADS/RDF record (JSON-LD) on id.loc.gov, read as its strings; the heading gives no dates, its second source note gives 'b. 1947'",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "draghi12_69": {
+      "url": "https://www.ecb.europa.eu/press/key/date/2012/html/sp120726.en.html",
+      "format": "html",
+      "sha256": "9753377ba969852298c9d6010489b806ce798ef966b24821ad4d04f3fec38c5f",
+      "version": "Mario Draghi, speech at the Global Investment Conference in London, 26 July 2012, the page on the European Central Bank's website read as text (tags removed), December 2026; 'Reproduction is permitted provided that the source is acknowledged'",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "smp10_69": {
+      "url": "https://www.ecb.europa.eu/press/pr/date/2010/html/pr100510.en.html",
+      "format": "html",
+      "sha256": "96c2c2a43e1c2e154bfe79c1d91b56273b614421ab4ef80c55e8c628a6b358e2",
+      "version": "European Central Bank, press release, 'ECB decides on measures to address severe tensions in financial markets', 10 May 2010, the page on the ECB's website read as text, December 2026; the contact block is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ecb110807_69": {
+      "url": "https://www.ecb.europa.eu/press/pr/date/2011/html/pr110807.en.html",
+      "format": "html",
+      "sha256": "1cf0f1d4c1d851a9a81a9fa41c206403efc72f1419ed8445bda75452aa594a83",
+      "version": "European Central Bank, 'Statement by the President of the ECB', 7 August 2011, the page on the ECB's website read as text, December 2026; the contact block is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "omt12_69": {
+      "url": "https://www.ecb.europa.eu/press/pr/date/2012/html/pr120906_1.en.html",
+      "format": "html",
+      "sha256": "5224ded26a212cc64ca020e3726e7868fa7d9a0f64e4aa570503a9c45b93bcda",
+      "version": "European Central Bank, press release, 'Technical features of Outright Monetary Transactions', 6 September 2012, the page on the ECB's website read as text, December 2026; the contact block is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "pc120906_69": {
+      "url": "https://www.ecb.europa.eu/press/pressconf/2012/html/is120906.en.html",
+      "format": "html",
+      "sha256": "1c2f4444430d3c9a074c2bfd572f65b5cd112b9fd3f95834d0a7c41e02654373",
+      "version": "Mario Draghi and Vítor Constâncio, 'Introductory statement to the press conference (with Q&A)', 6 September 2012, the page on the ECB's website read as text, December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "sham12_69": {
+      "url": "https://www.brookings.edu/wp-content/uploads/2012/03/2012a_Shambaugh.pdf",
+      "format": "pdf",
+      "sha256": "d6411c0ce0314be6ff61eaf2ae2e9f799b039f63f229bdd4060c7251b5702ce5",
+      "version": "Jay C. Shambaugh, 'The Euro's Three Crises', Brookings Papers on Economic Activity, Spring 2012, pp. 157-231, with the comments of Ricardo Reis and Hélène Rey and the general discussion (printed page = PDF page + 156), the PDF on the Brookings Institution's website",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ecp497_69": {
+      "url": "https://ec.europa.eu/economy_finance/publications/economic_paper/2013/pdf/ecp497_en.pdf",
+      "format": "pdf",
+      "sha256": "5fa7201c52d5a31dba4f3e7dfb14e6502dddd9c50580af0e2e23bfc18958ed31",
+      "version": "Philip R. Lane, 'Capital Flows in the Euro Area', European Economy, Economic Papers 497, April 2013 (printed page = PDF page - 3), the PDF on the European Commission's website; the author's contact and acknowledgement lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "esgr10_69": {
+      "url": "https://ec.europa.eu/eurostat/documents/4187653/6404656/COM_2010_report_greek.pdf/c8523cfa-d3c1-4954-8ea1-64bb11e59b3a?t=1418918108000",
+      "format": "pdf",
+      "sha256": "5395196979fcf5d8ec547ff3156f09f66290b4f1fca9f73fffe74fb45d3c7fde",
+      "version": "European Commission, 'Report on Greek Government Deficit and Debt Statistics', COM(2010) 1 final, 8 January 2010, the PDF on Eurostat's website (PDF pages)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ec76_69": {
+      "url": "https://ec.europa.eu/economy_finance/publications/occasional_paper/2011/pdf/ocp76_en.pdf",
+      "format": "pdf",
+      "sha256": "94e3df759a8a167df0456a770469ffded8c8e835da6bb46e6faad865b07b7f19",
+      "version": "European Commission, Directorate-General for Economic and Financial Affairs, 'The Economic Adjustment Programme for Ireland', European Economy, Occasional Papers 76, February 2011, the PDF on the Commission's website (PDF pages); 'Reproduction is authorised provided the source is acknowledged'; the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ec79_69": {
+      "url": "https://ec.europa.eu/economy_finance/publications/occasional_paper/2011/pdf/ocp79_en.pdf",
+      "format": "pdf",
+      "sha256": "c2b159bf99b55a788c87eca33646f0cf91187b7b3aa95bd1ef4d52413e69eed4",
+      "version": "European Commission, Directorate-General for Economic and Financial Affairs, 'The Economic Adjustment Programme for Portugal', European Economy, Occasional Papers 79, June 2011, the PDF on the Commission's website (PDF pages); the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ec94_69": {
+      "url": "https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp94_en.pdf",
+      "format": "pdf",
+      "sha256": "d52136681862a21df78d912729e958e28ff0b8fc016dc7ccf28f66538ff68313",
+      "version": "European Commission, Directorate-General for Economic and Financial Affairs, 'The Second Economic Adjustment Programme for Greece', European Economy, Occasional Papers 94, March 2012, the PDF on the Commission's website (PDF pages); the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "ec118_69": {
+      "url": "https://ec.europa.eu/economy_finance/publications/occasional_paper/2012/pdf/ocp118_en.pdf",
+      "format": "pdf",
+      "sha256": "c2aca036eaef9109171d87c14dba6dfb3f9ff39345ea10e5e368b2c08ff34afa",
+      "version": "European Commission, Directorate-General for Economic and Financial Affairs, 'The Financial Sector Adjustment Programme for Spain', European Economy, Occasional Papers 118, October 2012, the PDF on the Commission's website (PDF pages); the contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "cjeu15_69": {
+      "url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2015-06/cp150070en.pdf",
+      "format": "pdf",
+      "sha256": "e094bc1862449fed6e818884eecd47b7cc82684ee9a7279217349ab57c252a16",
+      "version": "Court of Justice of the European Union, Press Release No 70/15, Judgment in Case C-62/14, Gauweiler and Others, 16 June 2015, the PDF on the Court's website (PDF pages); the press contact lines are not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bverfg14_69": {
+      "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2014/bvg14-009.html",
+      "format": "html",
+      "sha256": "97512ba83620a0b99d3e38f3154b3392a732d660d736b4e4acd82ccd127d8125",
+      "version": "Federal Constitutional Court (Bundesverfassungsgericht), Press Release No. 9/2014 of 7 February 2014, 'Principal proceedings ESM/ECB - Pronouncement of the judgment and referral for a preliminary ruling to the Court of Justice of the European Union', the English page on the Court's website read as text, December 2026; the Court's address is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "bverfg16_69": {
+      "url": "https://www.bundesverfassungsgericht.de/SharedDocs/Pressemitteilungen/EN/2016/bvg16-034.html",
+      "format": "html",
+      "sha256": "a50447826832bc585bf0a182d16528f462a32c6fe2e871ad137cfe4e772adc2e",
+      "version": "Federal Constitutional Court (Bundesverfassungsgericht), Press Release No. 34/2016 of 21 June 2016, 'Constitutional complaints and Organstreit proceedings against the OMT programme of the European Central Bank unsuccessful', the English page on the Court's website read as text, December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "five15_69": {
+      "url": "https://commission.europa.eu/document/download/261ad02b-070a-47a1-b52b-b242db48addf_en?filename=The%20Five%20President%27s%20Report%3A%20Completing%20Europe%27s%20Economic%20and%20Monetary%20Union",
+      "format": "pdf",
+      "sha256": "0d42a294ddec4ac6b0fda9966669b09513b091563096a009dc4a64e013c68b22",
+      "version": "Jean-Claude Juncker in close cooperation with Donald Tusk, Jeroen Dijsselbloem, Mario Draghi and Martin Schulz, 'Completing Europe's Economic and Monetary Union' (the Five Presidents' Report), 22 June 2015, the PDF on the European Commission's website (PDF pages)",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "fivepage_69": {
+      "url": "https://commission.europa.eu/publications/five-presidents-report-completing-europes-economic-and-monetary-union_en",
+      "format": "html",
+      "sha256": "57fff65603d5cd0521e5a0e5036b38326077c88b1aa2aa035768d31151b9ed76",
+      "version": "European Commission, the publication page of 'The Five Presidents' Report: Completing Europe's Economic and Monetary Union', read as text (tags removed), December 2026",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    },
+    "esms_69": {
+      "url": "https://ec.europa.eu/eurostat/cache/metadata/en/irt_lt_mcby_esms.htm",
+      "format": "html",
+      "sha256": "8f57ad7bdef5820ceb6835d652f1140a000e97365fc0d4e219e18f0d3d4ad86c",
+      "version": "Eurostat, reference metadata in Euro SDMX Metadata Structure (ESMS) of 'EMU convergence criterion series' (irt_lt_mcby), the page read as text (tags removed), December 2026; the contact block is not quoted",
+      "retrieved": "2026-12-17",
+      "user_agent": "curl/8.5.0"
+    }
+  }
+}
