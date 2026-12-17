@@ -288,3 +288,22 @@ Notes for the later chapters:
 - When a source dates a document wrongly (Greenspan's testimony of 16 February 2005, whose page title prints 2004), say
   so in the 史料说明 and cite the date the page gives in its head.
 
+## 第 63 章 `ch:minsky` 另一条线：明斯基、存量–流量一致模型与 MMT (`zh/ch63_minsky.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch63_research.md`. Minsky from his own summary of 1992;
+Godley's sector balances from his report of 1999 with the BEA's data; Godley and Lavoie's SFC model (2007) simulated
+with NumPy; MMT from Wray (1998), Tymoigne and Wray (2013) and the PSE report (2018); Argentina's Plan Jefes (Galasso
+and Ravallion 2003) as the case; Japan with the BOJ's share and Kuroda's answer of 2019; the critics (IGM 2019, Powell
+2019, Drumetz and Pfister 2021). Hands Chapter 64 its question, and names Chapters 65, 67 and 75.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 64 (the question; 2008 and the rescues), Ch 65,
+Ch 67, Ch 75.
+
+Notes for the later chapters:
+- A scanned source whose text layer runs columns together can still be quoted: register it with format `image`, type
+  each quotation with the printed spacing, and check it against `pdftotext -raw` with spaces and hyphens removed.
+- When a model in a source is reproduced, assert the printed table against the simulation column by column; the check
+  found a misprinted parameter (ι), a column whose deficit disagrees with its own outlays and taxes, and an entry cut
+  rather than rounded. Say the first two in the 史料说明.
+- A simulated stock that the accounts tie to another (debt and wealth) should be tied in the code too: carried as two
+  states, a rounding error grows when the real rate exceeds the growth rate.
