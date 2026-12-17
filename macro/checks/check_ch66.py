@@ -197,6 +197,8 @@ def measures() -> dict:
     out["jp_2012"] = ja["2012-Q4"]
     peak = ja[ja.index >= "2006-Q4"].idxmax()
     out["jp_peak"] = (peak, ja[peak])
+    out["peaks"] = {c: (series("assets", c).idxmax(), series("assets", c).max(), series("assets", c).iloc[-1])
+                    for c in COUNTRIES}
     ratios = {}
     for c in COUNTRIES:
         a = series("assets", c)
@@ -683,12 +685,17 @@ def example_trap(F) -> None:
     t = tex_text()
     assert EQ_MODEL in t and EQ_TRAP in t
     P = params()
-    said("参数用 Eggertsson 与 Woodford 的：一期一个季度，$\\sigma=0.5$，$\\phi=0.02$，$\\beta=0.99$", *F["ew_params"])
+    said("参数也用他们的：一期一个季度，$\\sigma=0.5$，$\\phi=0.02$，$\\beta=0.99$", *F["ew_params"])
+    say("式里的前两个方程就是 Eggertsson 与 Woodford 的 IS 关系与菲利普斯曲线，只是去掉了成本冲击（本书的核对）")
     has("ew_params", "we interpret periods as quarters")
     said("第 0 期，自然利率意外跌到每年$-2\\%$；此后每个季度有 0.1 的概率回到每年 4\\%，平均要等十个季度",
          F["ew_shock"][0], F["ew_shock"][1], F["ew_shock"][3], F["ew_shock"][2])
     assert F["ew_ten"] == [10] and round(1 / F["ew_shock"][3]) == 10
-    say("央行的通胀目标是零，自然利率回升以后，它让通胀与缺口回到零（本书的设定）")
+    say("央行的通胀目标是零，自然利率回升以后，它让通胀与缺口回到零，与他们的基准情形相同（本书的设定）")
+    has("ew_14", "The inability of the central bank to set a negative nominal interest rate")
+    # the notation: their x, kappa and r^n; their IS relation and Phillips curve without the cost-push term
+    say("本书把他们的缺口$x$记作$y$，斜率$\\kappa$记作$\\phi$，自然利率$r^{n}$记作$r^{*}$")
+    has("ew_params", "κ = 0.02")
     said("下一季仍在陷阱里的概率是$\\mu=0.9$", P["mu"])
     assert P["mu"] == F["ew_90"][0] / 100
     said("$r^{*}_L$是每季$-0.5\\%$", 100 * P["rl"])
@@ -752,8 +759,11 @@ def opening(F, Y, Q):
          y, 12, d, *F["f08_range"])
     said("投票的委员以主席伯南克（Ben Bernanke，1953— ）为首", 1900 + F["loc_bernanke"][0])
     has("f08_vote", "Ben S. Bernanke, Chairman")
-    has("f08_tools", "all available tools"), has("f08_low", "for some time")
-    has("f08_focus", "at a high level"), has("f08_mbs", "agency debt and mortgage-backed securities")
+    has("f08_tools", "all available tools", "the resumption of sustainable economic growth")
+    has("f08_low", "for some time", "are likely to warrant")
+    has("f08_focus", "at a high level", "support the functioning of financial markets and stimulate the economy",
+        "through open market operations")
+    has("f08_mbs", "agency debt and mortgage-backed securities", "over the next few quarters")
     has("f08_treasury", "evaluating the potential benefits")
     d, y2 = F["b02_date"]
     has("b02_date", "November 21, 2002"), has("b02_club", "Governor Ben S. Bernanke", "National Economists Club")
@@ -771,11 +781,11 @@ def world(F, Y, Q):
          *told("ch19_bullion", "桑顿（Henry Thornton，1760—1815）"),
          *told("ch19_bullion", "英格兰银行被高利贷法卡在 5\\% 的上限"))
     said("伯南克举例说，物价若每年跌 10\\%，按零利率借一年钱的人，实际要付 10\\% 的资金成本", *F["b02_ten"])
-    said("美联储在 1930 年代显然犯过这个错", *F["b02_1930s"])
+    said("美联储在 1930 年代看来就犯过这个错", *F["b02_1930s"])
     has("b02_1930s", "apparently made this error")
     said("\\chref{ch:depressionus}讲过，1930 年代的名义利率已经很低，货币政策却并不宽松",
          *told("ch28_depressionus", "1930 年代的名义利率已经很低，货币政策却并不宽松"))
-    has("b02_tight", "monetary policy tight")
+    has("b02_tight", "the real interest rate may be high and monetary policy tight")
     a, b = F["ew_call"]
     said("Eggertsson 与 Woodford 2003 年写道，日本的隔夜拆借利率自 1995 年 10 月起一直在零以上 50 个基点以内",
          Y["ew_call"], b, 10, a)
@@ -786,12 +796,14 @@ def world(F, Y, Q):
     said("它与 GDP 之比已是 1990 年代初的两倍多", *F["ew_base"])
     has("ew_base", "more than twice as large"), has("ug_base", "banknotes, and coins in circulation")
     has("ew_anemic", "prices have continued to fall")
+    say("看来也没有怎么刺激需求"), has("ew_little", "seemed to do little to stimulate demand")
     said("\\chref{ch:japanbubble}讲过，日本银行从 1999 年 2 月起实行零利率政策",
          *told("ch58_japanbubble", "日本银行从 1999 年 2 月起已经实行零利率政策"))
     said("伯南克在 2002 年列了几种办法（本书的概括）", F["b02_date"][1])
     has("b02_commit", "in the past couple of years by the Bank of Japan")
     has("b02_average", "plus a term premium"), has("b02_ceiling", "which I personally prefer")
-    has("b02_unlimited", "unlimited purchases"), has("b02_agency", "agency debt")
+    has("b02_unlimited", "could enforce", "by committing to make unlimited purchases"), has("b02_agency", "agency debt")
+    has("b02_commit", "for some specified period")
     has("b02_taxcut", "A broad-based tax cut")
     said("伯南克说，把国债价格钉住的最突出的例子，是 1951 年美联储与财政部达成协议以前的那些年", *F["b02_accord"])
     said("那时美联储把长期国债收益率的上限定在 2.5\\%，维持了将近十年", *F["b02_25"])
@@ -801,15 +813,19 @@ def world(F, Y, Q):
 
 
 def model_text(F, Y, Q):
-    say("那里的 IS 曲线说，本期产出既取决于利率，也取决于预期的未来产出")
+    say("那里的 IS 曲线来自家庭储蓄决策的消费欧拉方程，本期产出既取决于利率，也取决于预期的未来产出")
+    say("产出缺口是实际产出对潜在产出的百分比偏离（本书的解读）")
+    say("央行应当表明，物价水平对目标的任何偏离，事后都会抵消，高了压回去，低了补上来\\cite{ew2003}")
     said("\\chref{ch:wicksell}讲过维克塞尔（Knut Wicksell，1851—1926）的自然利率",
          *told("ch25_wicksell", "维克塞尔（Knut Wicksell，1851—1926）"))
     said("克鲁格曼（Paul Krugman，1953 年生）1998 年说", Y["loc_krugman"], Y["kr_irresp"])
     has("loc_krugman", "Krugman, Paul R.")
     said("他为日本设想过每年 4\\% 的通胀，持续 15 年", *F["kr_415"])
-    has("kr_serious", "should not really be taken seriously")
+    has("kr_serious", "This target should not really be taken seriously")
     has("ew_settled", "settled the theoretical debate"), has("ew_intent", "is powerless")
-    has("ew_key", "the management of expectations"), has("ew_optimal", "history-dependent price-level target")
+    has("ew_key", "the management of expectations")
+    has("ew_optimal", "the optimal commitment if it is described as a history-dependent price-level target")
+    has("ew_irrelevance", "in a variety of types of assets")
     has("ew_phelps", "Edmund Phelps, Lawrence Summers, and Stanley Fischer")
     # the comparison box
     has("ew_undo", "undo any over- or undershooting"), has("ew_fixed", "gives people no reason")
@@ -847,9 +863,11 @@ def qe(F, Y, Q):
     assert amt / 8 == pace                                          # eight months, November to June
     d, y = F["f12s_date"]
     said("2012 年 9 月 13 日，它决定每月增购 400 亿美元的机构抵押贷款支持证券", y, 9, d, 10 * F["f12s_40"][0])
-    has("f12s_date", "September 13, 2012"), has("f12s_until", "does not improve substantially")
+    has("f12s_date", "September 13, 2012")
+    has("f12s_until", "does not improve substantially", "until such improvement is achieved in a context of price stability")
     d, y = F["f12d_date"]
-    said("12 月 12 日，又加上每月 450 亿美元的长期国债", 12, d, 10 * F["f12d_45"][0])
+    said("12 月 12 日，它又决定年底以后买长期国债，起初每月 450 亿美元", 12, d, 10 * F["f12d_45"][0])
+    has("f12d_45", "is completed at the end of the year, initially at a pace of")
     has("f12d_date", "December 12, 2012")
     said("\\chref{ch:money}讲过，2008 年 10 月 6 日，美联储理事会宣布为准备金余额支付利息，此后进入地板体系",
          told("ch04_money", "2008 年秋天")[0], *told("ch04_money", "10 月 6 日（星期一），美联储理事会宣布"))
@@ -863,11 +881,12 @@ def qe(F, Y, Q):
     has("b12_mbs", "lower the yields"), has("b12_rebalance", "rebalance their portfolios")
     has("b12_signal", "more accommodative policy stance")
     _, lo, hi = F["b12_lsap1"]
-    said("伯南克引的研究说，第一轮购买使十年期国债收益率下降 40 到 110 个基点", lo, hi)
+    said("伯南克说，有研究发现，第一轮购买使十年期国债收益率下降 40 到 110 个基点", lo, hi)
+    has("b12_lsap1", "studies have found")
     has("b12_lsap1", "10-year Treasury securities")
     a, lo, hi = F["b12_lsap2"]
     said("第二轮的 6,000 亿美元又降了 15 到 45 个基点", 10 * a, lo, hi)
-    said("三项研究估计，算上全部购买，总效应在 80 到 120 个基点之间", *F["b12_total"])
+    said("据他引的三项研究，算上全部购买，总效应在 80 到 120 个基点之间", *F["b12_total"])
     has("b12_total", "Three studies")
     y, out, _ = F["b12_frbus"]
     said("用理事会的 FRB/US 模型估计，到 2012 年，头两轮购买可能使产出水平提高近 3\\%", y, out)
@@ -906,6 +925,8 @@ def data_text(F, Y, Q):
          int(gap[0][:4]), int(gap[0][5:]), int(gap[1][5:]), int(gap[2][:4]), int(gap[2][5:]), int(gap[-1][:4]),
          int(gap[-1][5:]))
     say("(b) 总资产占 GDP 的百分比，每季，用国际清算银行调整过统计断点的序列")
+    said("欧洲央行 2014 年起的负利率是存款便利的利率，图中没有画出", F["ec14_date"][1])
+    assert m["xm_min_mro"] == 0.0 and F["ec_rate"][0] < 0
     said("按国际清算银行的数据，美联储、瑞士国家银行、英格兰银行与欧洲央行的政策利率先后降到 1\\% 或更低（本书的计算）", 1)
     f = m["first1"]
     said("最早的是 2008 年 10 月的美联储，最晚的是 2009 年 5 月的欧洲央行（本书的计算）",
@@ -915,6 +936,10 @@ def data_text(F, Y, Q):
     said("美联储的利率从 2008 年 12 月起停在 0 到 0.25\\% 的区间，2015 年 12 月才调高（本书的计算）",
          2008, 12, *F["f12d_threshold"], int(lift[:4]), int(lift[5:]))
     assert F["f12d_threshold"] == F["f08_range"]
+    # every ratio peaked in 2021 and is lower now
+    assert {p_[:4] for p_, _, _ in m["peaks"].values()} == {"2021"}, m["peaks"]
+    assert all(last_ < top_ for _, top_, last_ in m["peaks"].values())
+    said("五家央行的总资产占 GDP 的比例，都在 2021 年达到最高，此后有所回落（本书的计算）", 2021)
     peak, top = m["jp_peak"]
     py, pq = quarter_zh(peak)
     assert pq == "一"
@@ -933,7 +958,9 @@ def guidance(F, Y, Q):
     has("ce_fg", "are referred to as forward guidance")
     d, y = F["f12d_date"]
     said("2012 年 12 月 12 日，FOMC 把日期换成了条件", y, 12, d)
-    said("只要失业率高于 6.5\\%，一到两年以后的通胀预测不高于 2\\% 的目标半个百分点", *F["f12d_65"], F["f12d_half"][2])
+    said("委员会预计，至少在失业率高于 6.5\\%、一到两年以后的通胀预测不高于 2\\% 的目标半个百分点", *F["f12d_65"],
+         F["f12d_half"][2])
+    has("f12d_threshold", "currently anticipates", "will be appropriate"), has("f12d_65", "at least as long as")
     assert F["f12d_half"][:2] == [1, 2]
     has("f12d_half", "no more than a half percentage point above")
     has("f12d_threshold", "exceptionally low range"), has("f12d_consistent", "earlier date-based guidance")
@@ -943,12 +970,15 @@ def guidance(F, Y, Q):
     has("ce_delphic", "publicly states a forecast"), has("ce_nocommit", "does not publicly commit")
     has("ce_delphi", "We do not mean \"Delphic\" in this sense")
     has("ce_odyssean", "bound to the mast"), has("ce_odyssean_def", "publicly commits the FOMC to a future action")
-    has("ce_challenge", "will be bygones"), has("ce_prefer", "addresses only the present circumstances")
+    has("ce_challenge", "will be bygones")
+    has("ce_prefer", "addresses only the present circumstances", "ignores the beneficial effects of its anticipation")
+    has("ce_reduce", "presumably")
     has("ce_reduce", "uncertainty"), has("ce_improve", "improves macroeconomic performance today")
     has("ce_regret", "regretting their commitment"), has("ce_reputation", "their reputations for accuracy and honesty")
     # Del Negro, Giannoni and Patterson
     has("dg_puzzle", "forward guidance puzzle"), has("dg_positive", "positive and meaningful effects")
-    has("dg_overestimate", "grossly overestimate"), has("dg_euler", "standard consumption Euler equation")
+    has("dg_overestimate", "grossly overestimate"), has("dg_euler", "we stress", "standard consumption Euler equation")
+    has("dg_puzzle", "a phenomenon we call")
     has("dg_youth", "a possible resolution")
     said("(b) 某一个季度的利率按年率降 1 个百分点，对今天产出缺口的影响", 1)
 
@@ -961,12 +991,19 @@ def negative(F, Y, Q):
     d, y = F["sn_date"]
     said("2015 年 1 月 15 日，瑞士国家银行放弃了每欧元兑 1.20 瑞士法郎的最低汇率", y, 1, d, *F["sn_floor"])
     has("sn_date", "15 January 2015"), has("sn_intro", "exceptional overvaluation")
-    said("同时，它把超过免除额度的活期存款账户余额的利率降低 0.5 个百分点，降到$-0.75\\%$", *F["sn_rate"])
+    say("最低汇率的意思是，一欧元至少换这么多瑞士法郎，法郎对欧元的升值以此为限（本书的解读）")
+    has("sn_floor", "minimum exchange rate of CHF 1.20 per euro")
+    said("同时，银行等机构在它那里的活期存款账户，余额超过免除额度的部分，利率降低 0.5 个百分点，降到$-0.75\\%$",
+         *F["sn_rate"])
+    has("sn_rate", "sight deposit account balances that exceed a given exemption threshold")
     has("sn_tight", "inappropriate tightening")
     y, n = F["bm_four"]
     said("Bech 与 Malkhozov 2016 年说，2014 年年中以来，欧洲有四家中央银行把政策利率降到了零以下", F["bm_qr"][0], y)
     assert n == 4
-    has("bm_transmit", "in the same way that positive rates do"), has("bm_retail", "perversely increased")
+    has("bm_transmit", "The experience so far suggests", "in the same way that positive rates do")
+    has("bm_retail", "perversely increased")
+    has("ec_excess", "(i) banks' average reserve holdings", "(ii) government deposits")
+    say("超过一定数额的政府存款等几类存款")
     has("bm_cash", "somewhere below zero"), has("bm_moveup", "likely to move up")
     said("\\chref{ch:africa}讲过，可可豆的持有收益是负的", )
     assert "即使物价不变，持有它的收益也是负的" in chapter("ch14_africa")
@@ -979,10 +1016,16 @@ def case(F, Y, Q):
     has("ug_survey", "from March 2001 through March 2006")
     said("\\chref{ch:islm}讲过，2001 年 3 月 19 日，日本银行把操作目标从隔夜拆借利率改为金融机构在它那里的经常账户余额",
          *told("ch33_islm", "2001 年 3 月 19 日，日本银行把操作目标从拆借利率改为金融机构在它那里的经常账户余额"))
+    say("与国际收支里的经常账户不是一回事")
+    assert "与国际收支里的经常账户不是一回事" in chapter("ch33_islm")
+    has("bj06_effects", "the quantitative easing policy"), has("ug_survey", "quantitative easing policy (QEP)")
+    said("美联储 2009 年以后的量化宽松则主要是买长期证券（本书的解读）", F["f09_date"][1])
+    has("kv_qe", "purchasing large quantities of long-term securities")
     said("Ugai 2006 年把这套政策概括为三根支柱", F["ug_wp"][0])
     assert F["ug_three"] == [3]
     has("ug_one", "substantially in excess of the required reserves"), has("ug_commit", "stably at zero percent")
-    has("ug_jgb", "long-term Japanese government bonds")
+    has("ug_jgb", "long-term Japanese government bonds", "up to a ceiling of the outstanding balance of banknotes issued",
+        "providing liquidity smoothly")
     _, tgt, req = F["ug_5tn"]
     said("余额的目标从 5 万亿日元开始，比法定准备的 4 万亿多一些", tgt, req)
     lo, hi, y = F["ug_3035"]
@@ -1005,7 +1048,7 @@ def case(F, Y, Q):
     has("bj06_zero", "effectively zero percent"), has("bj06_positive", "turned positive")
     has("bj06_remain", "expected to remain positive"), has("bj06_fulfilled", "are fulfilled")
     has("bj06_reduce", "in line with required reserves"), has("bj06_months", "a few months")
-    has("bj06_effects", "mainly result from short-term interest rates being zero")
+    has("bj06_effects", "mainly result from short-term interest rates being zero", "there will be no abrupt change")
 
 
 def debate(F, Y, Q):
@@ -1015,22 +1058,26 @@ def debate(F, Y, Q):
          *F["gg_91"])
     assert F["gg_eight"][1] == 8
     has("gg_91", "ten-year Treasury yield, ten-year agency debt yield")
-    said("Krishnamurthy 与 Vissing-Jorgensen 2011 年用同样的事件研究看了第一轮与第二轮购买", Y["kv_event"])
+    said("Krishnamurthy 与 Vissing-Jorgensen 2011 年也用事件研究的方法，看了第一轮与第二轮购买", Y["kv_event"])
     has("kv_event", "event-study methodology"), has("kv_channels", "several channels")
     has("kv_evidence", "a signaling channel"), has("kv_mbs", "crucial for lowering MBS yields")
     has("kv_qe2", "disproportionate effect on Treasuries and agency bonds")
     has("kv_duration", "no evidence for an impact of QE on the duration risk premium")
-    has("kv_gagnon", "Gagnon asked"), has("kv_agree", "did not disagree with Gagnon")
+    has("kv_gagnon", "Gagnon asked", "Treasury bond yields fall more than Treasury bill yields")
+    has("kv_agree", "did not disagree with Gagnon")
     has("kv_habitat", "preferred habitat"), has("kv_distinction", "disproportionately move Treasury yields")
-    has("ug_largest", "smaller than the effect of the commitment")
+    has("ug_largest", "even in the analyses that detect the portfolio rebalancing effect",
+        "smaller than the effect of the commitment")
     has("ce_barrier", "insurmountable barrier"), has("ce_marketdelphic", "interpret the dates as Delphic")
-    has("ce_threshold", "bright-line thresholds")
+    has("ce_threshold", "bright-line thresholds", "might impart")
     a, b, c = F["ce_73"]
     said("作者之一 Evans 2011 年提议，FOMC 承诺，失业率降到 7\\% 以下，或中期的预期通胀升到 3\\% 以上", a, b, c)
     has("ce_discussion", "GENERAL DISCUSSION David Romer"), has("ce_romer", "plain language")
     has("ce_plain", "forecast economic conditions were what warranted low interest rates")
     said("2008 年 12 月投票的委员之一 Kohn 说", F["f08_date"][1], 12)
-    has("f08_kohn", "Donald L. Kohn"), has("ce_kohn", "no central bank to date")
+    has("f08_kohn", "Donald L. Kohn"), has("ce_kohn", "no central bank to date", "he suggested that the reasons")
+    say("据纪要，David Romer 指出", "Campbell 等人的论文里有一段话，正好针对这第一条原因（本书的解读）")
+    has("ce_risk", "guarding against unforeseen circumstances"), has("ce_reasons", "unforeseen")
     has("ce_reasons", "hard-won credibility as inflation fighters")
     has("ce_risk", "a risk management approach"), has("ce_monitor", "monitor the boundaries")
     assert F["ce_scenarios"] == [2]
@@ -1063,7 +1110,8 @@ def legacy(F, Y, Q):
     said("2020 年 8 月 27 日，FOMC 修改了长期目标与策略的声明，寻求“一段时间里平均为 2\\%”的通胀", y, 8, d,
          F["lr20_average"][1])
     has("lr20_date", "August 27, 2020")
-    said("通胀持续低于 2\\% 以后，适当的政策很可能让通胀在一段时间里适度高于 2\\%", *F["lr20_moderately"])
+    said("通胀持续低于 2\\% 以后，适当的政策很可能力求让通胀在一段时间里适度高于 2\\%", *F["lr20_moderately"])
+    has("lr20_moderately", "will likely aim to achieve")
     _, _, d, y = F["lr25_date"]
     said("2025 年 8 月 22 日修改后的声明里，这些话已经没有了（本书的核对）", y, 8, d)
     has("lr25_date", "as amended effective August 22, 2025"), has("lr25_tools", "constrained by its effective lower bound")
@@ -1078,7 +1126,10 @@ def legacy(F, Y, Q):
 
 def takeaways(F, Y, Q):
     y, _ = closed_form()
-    said("按 Eggertsson 与 Woodford 的参数，自然利率跌到每年$-2\\%$，缺口就有约 14\\%", F["ew_shock"][1], 100 * y)
+    said("按 Eggertsson 与 Woodford 的参数，通胀目标为零时，自然利率跌到每年$-2\\%$，缺口就有约 14\\%", F["ew_shock"][1],
+         100 * y)
+    say("美联储与英格兰银行大量购买长期资产，估计压低了长期收益率；日本银行的量化宽松主要靠承诺，压低的是以短、中期为中心的收益率")
+    say("承诺让人们预期零利率会持续，压低了以短、中期为中心的收益率曲线")
 
 
 def selfcheck(F, Y, Q):
@@ -1145,7 +1196,9 @@ OTHER_LIVES = [("Ben Bernanke，1953— ", "ch28_depressionus"), ("Paul Krugman�
                ("Irving Fisher，1867—1947", "ch03_prices"), ("Henry Thornton，1760—1815", "ch19_bullion"),
                ("Richard Cantillon，约 1680—1734", "ch16_mercantilism"), ("Knut Wicksell，1851—1926", "ch25_wicksell")]
 # what other chapters tell: (words of this chapter, chapter where it is told, words there)
-EVENTS = [("\\chref{ch:prices}讲过，费雪（Irving Fisher，1867—1947）1896 年说，一种可以不费事、无风险、无成本地囤积的货币，它的利率永远不会降到零以下",
+EVENTS = [("\\chref{ch:money}讲过，银行之间隔夜拆借准备金的利率，叫联邦基金利率", "ch04_money",
+           "银行之间隔夜拆借准备金的利率，叫联邦基金利率"),
+          ("\\chref{ch:prices}讲过，费雪（Irving Fisher，1867—1947）1896 年说，一种可以不费事、无风险、无成本地囤积的货币，它的利率永远不会降到零以下",
            "ch03_prices", "一种可以囤积的货币（不费事、无风险、无成本），它的利率永远不会降到零以下"),
           ("\\chref{ch:bullion}讲过，桑顿（Henry Thornton，1760—1815）那时，英格兰银行被高利贷法卡在 5\\% 的上限", "ch19_bullion",
            "而英格兰银行被高利贷法卡在 5\\% 的上限"),
@@ -1157,8 +1210,16 @@ EVENTS = [("\\chref{ch:prices}讲过，费雪（Irving Fisher，1867—1947）18
            "ch16_mercantilism", "一家与大臣有默契的银行，能够按这位大臣的意愿抬高并支撑公债的价格，压低国内的利率"),
           ("央行买国债算不算替财政融资，是\\chref{ch:fiscaldominance}的题目", "ch75_fiscaldominance",
            "\\chapter{财政主导与财政价格理论}"),
-          ("\\chref{ch:consensus}讲过新凯恩斯的两个方程：IS 曲线与菲利普斯曲线。那里的 IS 曲线说，本期产出既取决于利率，也取决于预期的未来产出",
+          ("\\chref{ch:consensus}讲过新凯恩斯的两个方程。一条是 IS 曲线，产出缺口与实际利率反向变动；一条是菲利普斯曲线，通胀与产出缺口同向变动",
+           "ch55_consensus", "一条 IS 曲线，产出缺口与实际利率反向变动；一条菲利普斯曲线，通胀与产出缺口同向变动"),
+          ("那里的 IS 曲线来自家庭储蓄决策的消费欧拉方程，本期产出既取决于利率，也取决于预期的未来产出",
+           "ch55_consensus", "由家庭储蓄决策的消费欧拉方程对数线性化而来"),
+          ("那里的 IS 曲线来自家庭储蓄决策的消费欧拉方程，本期产出既取决于利率，也取决于预期的未来产出",
            "ch55_consensus", "主要在于本期产出既取决于利率，也取决于预期的未来产出"),
+          ("\\chref{ch:prices}讲过，持有长期债券要承担价格波动的风险，投资者要求的补偿叫作期限溢价", "ch03_prices",
+           "持有长期债券要承担价格波动的风险"),
+          ("\\chref{ch:prices}讲过，持有长期债券要承担价格波动的风险，投资者要求的补偿叫作期限溢价", "ch03_prices",
+           "他们会要求一个补偿，叫作\\textbf{期限溢价}"),
           ("\\chref{ch:wicksell}讲过维克塞尔（Knut Wicksell，1851—1926）的自然利率", "ch25_wicksell",
            "\\chapter{维克塞尔与费雪：自然利率与实际利率}"),
           ("\\chref{ch:say}讲过，利率降到零，物价又不肯下跌，对货币的超额需求就可能持续很久", "ch20_say",
@@ -1353,7 +1414,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 66")
 
 
-MARKERS = {"本书的解读": 25, "本书的计算": 17, "本书的推导": 3, "本书的概括": 6, "本书的设定": 6, "本书的核对": 3}
+MARKERS = {"本书的解读": 29, "本书的计算": 18, "本书的推导": 3, "本书的概括": 6, "本书的设定": 6, "本书的核对": 4}
 
 
 def counts() -> None:
