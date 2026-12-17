@@ -1,0 +1,192 @@
+{
+ "title": "The pandemic shock and the fiscal response: quotations of the transcripts of Jerome Powell's press conference call of 15 March 2020 and press conference of 17 March 2021; the FOMC statement of 15 March 2020 and the Federal Reserve's release of 23 March 2020; the ECB's releases of 18 March, 4 June and 10 December 2020 on the PEPP; the Bundestag's report of its sitting of 13 March 2020 and its research service's Aktueller Begriff 'Kurzarbeit in der COVID-19-Pandemie' (No. 05/20, 6 May 2020); Public Law 116-136 (the CARES Act) and Public Law 117-2 (the American Rescue Plan Act of 2021); Guerrieri, Lorenzoni, Straub and Werning, 'Macroeconomic Implications of Covid-19' (version of September 2021); Giupponi, Landais and Lapeyre, 'Should We Insure Workers or Jobs During Recessions?' (JEP, Spring 2022); Barrero, Bloom and Davis, 'COVID-19 Is Also a Reallocation Shock' (BPEA, Summer 2020) with Katharine Abraham's comment and the general discussion; Coibion, Gorodnichenko and Weber (IZA DP 13604); Blanchard's PIIE blog of 18 February 2021; the FRBSF Economic Letters 2021-27 (Barnichon, Oliveira and Shapiro) and 2022-07 (Jordà, Liu, Nechio and Rivera-Reyes); the BEA's table 'Effects of Selected Federal Pandemic Response Programs on Personal Income, 2021Q1 Second' (27 May 2021); two Library of Congress authority records",
+ "source": "www.federalreserve.gov; www.ecb.europa.eu; www.bundestag.de; www.govinfo.gov; sites.northwestern.edu (served from bpb-us-e1.wpmucdn.com); researchonline.lse.ac.uk; www.brookings.edu; docs.iza.org; www.piie.com; www.frbsf.org; www.bea.gov; id.loc.gov",
+ "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20200315.pdf",
+ "series": "id, dynasty (美国, 德国, 欧元区 or 国际), year (of the document; of birth for the authority records), year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch73.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs, 'abstract (PDF p. 3)' for the unnumbered abstract page of the IZA paper; 'web page' for the pages; 'authority record' for the records), quote (verbatim from the text of the page, the text layer of the PDF or the record), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-17",
+ "license": "Official publications of the United States (the Board of Governors of the Federal Reserve System, the Federal Reserve Bank of San Francisco's Economic Letters, the public laws as the Government Publishing Office prints them, the Bureau of Economic Analysis's table, in the public domain), the European Central Bank's press releases and the German Bundestag's report and research note, quoted in short passages with the source stated, for criticism and teaching; the copies read are not committed. Articles in copyright, read to verify in the copies their authors, publishers or institutions host (the author's page of Guerrieri, Lorenzoni, Straub and Werning; LSE Research Online's copy of Giupponi, Landais and Lapeyre; the Brookings Institution's PDFs of the Brookings Papers; IZA's discussion paper; PIIE's blog); short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. No figure, chart or table of any source is reproduced (Blanchard's table is cited for four of its totals). No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the title-page footnote of Guerrieri, Lorenzoni, Straub and Werning (affiliations, e-mails, thanks; PDF p. 1), the authors' affiliations and e-mails of Giupponi, Landais and Lapeyre (PDF p. 2) and the contact line of LSE Research Online's cover page, the Conflict of Interest Disclosure (PDF p. 1) and the acknowledgements of Barrero, Bloom and Davis, the corresponding author's address and e-mail of Coibion, Gorodnichenko and Weber (PDF p. 3) and IZA's address block, the reprint-permission line of the FRBSF letters, and the Government Publishing Office's user tags in the margins of the public laws are left out. The Library of Congress's authority records are facts of the records.",
+ "used_in": [
+  73
+ ],
+ "fetch": "data/fetch/pandemic73.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 73 (references_zh.tex): fomcpc2020, fomc2020mar, frb2020mar, ecb2020mar, ecb2020jun, ecb2020dec, bt2020, btwd2020, cares2020, arp2021, glsw2022, gll2022, bbd2020, bbdc2020, cgw2020, blanchard2021, fomcpc2021, bos2021, jlnr2022, beaeff2021, loc73.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, zero-width spaces and Unicode compatibility forms normalized), and each PDF quotation was found on the one PDF page its juan column gives. The public laws are cited by their printed page of the Statutes at Large (134 STAT. = PDF page + 280 for Public Law 116-136; 135 STAT. = PDF page + 2 for Public Law 117-2). The paper of Guerrieri, Lorenzoni, Straub and Werning is the version of September 2021 on Lorenzoni's page (printed page = PDF page); it was published in the American Economic Review 112(5), 2022 (Crossref), which was not read. Blanchard's blog sets its table in cells: the row bl_sum joins the cells of the table's last row with spaces, as the extracted text does. The general discussion of the Brookings Paper is the editors' reported summary, not the participants' words. The Bundestag's report on its sitting gives Scholz's words partly in direct quotation and partly in indirect speech (Konjunktiv); the rows say which. The BEA's table of the effects of the pandemic programmes (PDF, no printed page numbers) is cited by its PDF page; it lists 'Economic impact payments' as an 'Of which' line under line 29, 'Other', of government social benefits to persons (row beaeff_eip quotes its note 5). Readings of the numbers (checks/check_ch73.py): every figure a quotation prints, in order, unless READINGS names its figures; dates count as figures.",
+ "sources": {
+  "pc20_73": {
+   "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20200315.pdf",
+   "format": "pdf",
+   "sha256": "a8e9f41d40455cc97d012f288dbd0911474c7c6096974252aa8b56c7ea0eea38",
+   "version": "Board of Governors of the Federal Reserve System, 'Transcript of Chair Powell's Press Conference Call, March 15, 2020' (PDF, 21 pages; printed page 'Page N of 21' = PDF page N)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed0315_73": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+   "format": "html",
+   "sha256": "c75e97f03a42d80718e2547e6deda0799f69f527426cb79cc98c579b0c89d6b0",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve issues FOMC statement', March 15, 2020",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "fed0323_73": {
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323b.htm",
+   "format": "html",
+   "sha256": "77c4cddc9619cd989176324db22ff971dec6af35dac57927c70043c0e62dcad6",
+   "version": "Board of Governors of the Federal Reserve System, press release, 'Federal Reserve announces extensive new measures to support the economy', March 23, 2020",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecb0318_73": {
+   "url": "https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.pr200318_1~3949d6f266.en.html",
+   "format": "html",
+   "sha256": "ff81466cac7e1878c865c0104ed841e2f13ee380475e569f461d6251e8f8567a",
+   "version": "European Central Bank, press release, 'ECB announces EUR 750 billion Pandemic Emergency Purchase Programme (PEPP)', 18 March 2020",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecb0604_73": {
+   "url": "https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp200604~a307d3429c.en.html",
+   "format": "html",
+   "sha256": "1e4cc24cc4ce7119f064b0ba8d2f41d1ee59bf663d9f59eae376e063917d3451",
+   "version": "European Central Bank, press release, 'Monetary policy decisions', 4 June 2020",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "ecb1210_73": {
+   "url": "https://www.ecb.europa.eu/press/pr/date/2020/html/ecb.mp201210~8c2778b843.en.html",
+   "format": "html",
+   "sha256": "c989d4a142f0b65adc0b9a59155bd6d7dcc17007af1ef4482b1a02fb0c272798",
+   "version": "European Central Bank, press release, 'Monetary policy decisions', 10 December 2020",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bt0313_73": {
+   "url": "https://www.bundestag.de/dokumente/textarchiv/2020/kw11-de-ausbildungsfoerderung-686436",
+   "format": "html",
+   "sha256": "a68475ce0bf727d428b71a44d1b9c4b92126c5965939c97e11bff6aa8ba0fb7c",
+   "version": "Deutscher Bundestag, Textarchiv 2020, 'Bundestag stimmt für Änderungen beim Kurzarbeitergeld' (the sitting of 13 March 2020)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "btwd20_73": {
+   "url": "https://www.bundestag.de/resource/blob/694420/Kurzarbeit_Corona.pdf",
+   "format": "pdf",
+   "sha256": "ccfec84503a5a01575bd44f41beeef4674bf6275d516e7ff2c6ef65c8bf9faea",
+   "version": "Wissenschaftliche Dienste des Deutschen Bundestages, Aktueller Begriff 'Kurzarbeit in der COVID-19-Pandemie', Nr. 05/20, 6 May 2020 (PDF, 2 pages; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cares_73": {
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-116publ136/pdf/PLAW-116publ136.pdf",
+   "format": "pdf",
+   "sha256": "67f5deb7607b8a4d09301cbdaf6d15402f632eb1ff74f5192d17d68eba0ece5d",
+   "version": "Public Law 116-136, Coronavirus Aid, Relief, and Economic Security Act (CARES Act), March 27, 2020, 134 Stat. 281-615 (GPO PDF, 335 pages; printed page, 134 STAT., = PDF page + 280)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "arp_73": {
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ2/pdf/PLAW-117publ2.pdf",
+   "format": "pdf",
+   "sha256": "d86676ff491d31691b4d18e428e59632586704fd35c6d7752ba1019351e3671b",
+   "version": "Public Law 117-2, American Rescue Plan Act of 2021, March 11, 2021, 135 Stat. 4-245 (GPO PDF, 243 pages; printed page, 135 STAT., = PDF page + 2)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "glsw21_73": {
+   "url": "https://sites.northwestern.edu/guidolor/files/2021/09/GLSW_2021.pdf",
+   "format": "pdf",
+   "sha256": "db5011bafcdbf1706d8c2dc5b6e3edb3dd7612f75acc5eb9b3ab99904938ada1",
+   "version": "Veronica Guerrieri, Guido Lorenzoni, Ludwig Straub and Iván Werning, 'Macroeconomic Implications of Covid-19: Can Negative Supply Shocks Cause Demand Shortages?', version of September 2021 (first version March 2020), Lorenzoni's site at Northwestern (PDF, 55 pages; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "gll22_73": {
+   "url": "https://researchonline.lse.ac.uk/id/eprint/115371/1/jep.36.2.29.pdf",
+   "format": "pdf",
+   "sha256": "2b0914e8e4113fd34c2c8b03bded838fd50acc1213285048ed83739ed8534916",
+   "version": "Giulia Giupponi, Camille Landais and Alice Lapeyre, 'Should We Insure Workers or Jobs During Recessions?', Journal of Economic Perspectives 36(2), Spring 2022, pp. 29-54, LSE Research Online copy of the published version (PDF, 27 pages; page 1 is the repository's cover; printed page = PDF page + 27)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bbd20_73": {
+   "url": "https://www.brookings.edu/wp-content/uploads/2020/06/SU20_S5_1_Barrero-et-al_-final-paper.pdf",
+   "format": "pdf",
+   "sha256": "87cf6531f58c10deb5120b87c5a2e0845524d36757d51e2ad70f81d070532594",
+   "version": "Jose Maria Barrero, Nicholas Bloom and Steven J. Davis, 'COVID-19 Is Also a Reallocation Shock', Brookings Papers on Economic Activity, Summer 2020, pp. 329-371 (Brookings PDF, 43 pages; printed page = PDF page + 328)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bbdc20_73": {
+   "url": "https://www.brookings.edu/wp-content/uploads/2020/06/SU20_S5_1_Barrero-et-al_-Comment-GD.pdf",
+   "format": "pdf",
+   "sha256": "0c67db1db1392dde89c67c74d9c5a66a4149a7711e8dbef1988dbe8944558f1f",
+   "version": "Comments and Discussion on Barrero, Bloom and Davis: the comment of Katharine Abraham and the general discussion, Brookings Papers on Economic Activity, Summer 2020, pp. 372-384 (Brookings PDF, 13 pages; printed page = PDF page + 371)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "cgw20_73": {
+   "url": "https://docs.iza.org/dp13604.pdf",
+   "format": "pdf",
+   "sha256": "99569251be582694db692b958e6b198bef9c8b3c2e1f0769d64b9f4bb3f78fb2",
+   "version": "Olivier Coibion, Yuriy Gorodnichenko and Michael Weber, 'How Did U.S. Consumers Use Their Stimulus Payments?', IZA Discussion Paper No. 13604, August 2020 (PDF, 39 pages; the abstract on PDF page 3; printed page = PDF page - 2 from PDF page 4)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "blanchard21_73": {
+   "url": "https://www.piie.com/blogs/realtime-economics/2021/defense-concerns-over-19-trillion-relief-plan",
+   "format": "html",
+   "sha256": "c36b4a30ce717c90e690876035f3e7a91e0c9a12d8b4563003b948163231476b",
+   "version": "Olivier Blanchard, 'In defense of concerns over the $1.9 trillion relief plan', PIIE RealTime Economics, February 18, 2021",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "pc21_73": {
+   "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20210317.pdf",
+   "format": "pdf",
+   "sha256": "edf6aac534d3fb722ed7658bf5da31627536e455e60e262f4b2ae348d688c57e",
+   "version": "Board of Governors of the Federal Reserve System, 'Transcript of Chair Powell's Press Conference, March 17, 2021' (PDF, 30 pages; printed page 'Page N of 30' = PDF page N)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "bos21_73": {
+   "url": "https://www.frbsf.org/wp-content/uploads/sites/4/el2021-27.pdf",
+   "format": "pdf",
+   "sha256": "9a7582f4d9993e9c787f0fbaf2bf7a499be685b839425fb20174a398bb5d6d31",
+   "version": "Regis Barnichon, Luiz E. Oliveira and Adam H. Shapiro, 'Is the American Rescue Plan Taking Us Back to the '60s?', FRBSF Economic Letter 2021-27, October 18, 2021 (PDF, 6 pages; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "jlnr22_73": {
+   "url": "https://www.frbsf.org/wp-content/uploads/sites/4/el2022-07.pdf",
+   "format": "pdf",
+   "sha256": "11d6323effaad5de856ec1e23503d14cc9504d81ed269accd12799f79e6adff5",
+   "version": "Òscar Jordà, Celeste Liu, Fernanda Nechio and Fabián Rivera-Reyes, 'Why Is U.S. Inflation Higher than in Other Countries?', FRBSF Economic Letter 2022-07, March 28, 2022 (PDF, 6 pages; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "beaeff21_73": {
+   "url": "https://www.bea.gov/sites/default/files/2021-05/effects-of-selected-federal-pandemic-response-programs-on-personal-income-2021q1-2nd.pdf",
+   "format": "pdf",
+   "sha256": "4146531dafd49a2d3982a8937e99ca38bc3e81936064bc2348edef996d36cc8d",
+   "version": "U.S. Bureau of Economic Analysis, 'Effects of Selected Federal Pandemic Response Programs on Personal Income, 2021Q1 Second', release date May 27, 2021 (PDF, 2 pages: the quarters 2019Q4-2021Q1 and the years 2015-2020; no printed page numbers)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_scholz73": {
+   "url": "https://id.loc.gov/authorities/names/no2009182738.madsrdf.json",
+   "format": "json",
+   "sha256": "669d25443d122629f033c57cb6f661443b4da861acab423c272c3b3d706f1217",
+   "version": "Library of Congress Name Authority File, 'Scholz, Olaf, 1958-' (no2009182738)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_heil73": {
+   "url": "https://id.loc.gov/authorities/names/n94111809.madsrdf.json",
+   "format": "json",
+   "sha256": "d44fa3a9cb985b182ad20e282acf2cb618791e26a1c6bec0dac42501a49703a4",
+   "version": "Library of Congress Name Authority File, 'Heil, Hubertus' (n94111809; the heading has no dates)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

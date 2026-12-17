@@ -7,7 +7,8 @@
  "license": "BIS Data Portal terms (https://data.bis.org/help/legal): 'The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics; if the statistics will be translated into another language, a statement must be included in your publication or product that the translation is not an official BIS translation'. The Chinese labels in the book are not an official BIS translation; the caption of fig:zlb_policy says so.",
  "citation": "Source: BIS, central bank policy rates (WS_CBPOL) and central bank total assets (WS_CBTA). Bibliography item bis2026cb of Chapter 66.",
  "used_in": [
-  66
+  66,
+  73
  ],
  "fetch": "data/fetch/zlb66.py",
  "documents": {

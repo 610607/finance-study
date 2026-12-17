@@ -1,0 +1,65 @@
+# Part 10 (第十部分 疫情通胀与当下，2020—2026 年): notes for the chapter writers
+
+Parts 1–9 are written and reviewed, so Part 10 is written against them. It opens Book 5 (第 5 分册). Chapters are
+written by the editor in the same project thread as Parts 8 and 9, staggered with the reviews: while one chapter is in
+independent review the next is begun, and they are merged in order (the author, 2026-12-13: “审稿同时开始下一章”“在
+同一个thread”“之后都这样错开做”; 2026-12-17: “继续往下写”, no stop point given). Each chapter's research record is
+`docs/agent_prompts/chNN_research.md`.
+
+Part 10 is where the pandemic, the return of inflation and high debt pushed the line between fiscal and monetary
+policy back into view.
+
+## Rules carried over (every Part 10 chapter)
+
+The rules of Parts 5–9 apply, condensed in `docs/STYLE.md` §12 (the version to read); `part8_notes.md` (which holds
+Parts 8 and 9) records the later editor's rounds and the data and sites as found in December 2026. A new general rule
+goes into §12, not here. The author's rule of 2026-12-16 applies: give readers the background and the cause and
+effect, and explain institutions and terms at first use.
+
+## 第 73 章 `ch:pandemic` 疫情冲击与财政应对 (`zh/ch73_pandemic.tex`)
+
+Written by the editor; research record `docs/agent_prompts/ch73_research.md`. Powell's press conferences of 15 March
+2020 and 17 March 2021, the FOMC's statement of 15 March and the Fed's release of 23 March 2020, the ECB's PEPP and
+its two increases, the Bundestag's report of 13 March 2020 and its research service's note of 6 May 2020, Public Laws
+116-136 (CARES) and 117-2 (ARP), Guerrieri–Lorenzoni–Straub–Werning (September 2021 version), Giupponi–Landais–Lapeyre
+(JEP 2022), Barrero–Bloom–Davis (BPEA Summer 2020) with Abraham's comment and the general discussion,
+Coibion–Gorodnichenko–Weber (IZA DP 13604), Blanchard's blog of 18 February 2021, Barnichon–Oliveira–Shapiro (FRBSF EL
+2021-27) and Jordà–Liu–Nechio–Rivera-Reyes (FRBSF EL 2022-07). Data: BEA NIPA flat files, Eurostat, the
+Bundesagentur's short-time work workbook and the Monthly Treasury Statement (`data/fetch/pandemic_series.py`);
+Chapter 66's `zlb_policy`. Answers Chapter 72's question and hands Chapter 74 its own.
+
+Promises made to later chapters (rows in `docs/FORWARD_REFS.md`): Ch 74 (the inflation of 2021–2023 and the question
+why almost every central bank was late), Ch 75 (whether the deficits and debt press the central bank).
+
+Notes for the later chapters:
+- US unemployment: the BLS refuses access and FRED is not used. Eurostat's `une_rt_m` carries the US series
+  (seasonally adjusted; April 2020 = 14.8, against the BLS's first 14.7); it has no value for 2025-10.
+- BEA's monthly flat file `NipaDataM.txt` (36 MB) has table 2.6; codes are checked in `SeriesRegister.txt`. Monthly
+  values are at annual rates: divide by 12 for a month and say so.
+- The Monthly Treasury Statement comes from `api.fiscaldata.treasury.gov` (table 1, `page[size]=1000`, written
+  `page%5Bsize%5D` in the URL and `page\%5Bsize\%5D` in the bibliography). Fiscal years end on 30 September.
+- The Bundesagentur's workbook gives short-time work on all legal bases; the share of employees counts only the
+  cyclical kind. Its May 2009 count (1.469 million) differs from the research service's “约 140 万”; no explanation
+  was found (said in the 史料说明).
+- The general discussion of a Brookings Paper is the editors' summary: mark it 据纪要的转述. The Bundestag's report
+  of a sitting gives speeches partly in Konjunktiv: mark that as 据联邦议院报道的转述.
+- Do not run `data/fetch/pandemic_series.py` without a folder in a review: it downloads (the BEA, Eurostat, the
+  Bundesagentur and the Treasury, all allowed hosts). Reviewers run only `data/fetch/pandemic73.py --offline`.
+- Not to copy: GLSW's title-page footnote (PDF p. 1), GLL's affiliations and e-mails (PDF p. 2) and the LSE cover's
+  contact line, BBD's Conflict of Interest Disclosure (PDF p. 1) and acknowledgements, CGW's corresponding author's
+  address and e-mail (PDF p. 3) and the IZA address block, the FRBSF's reprint-permission line, the GPO's user tags.
+- Other chapters' checks read Chapter 74's file: the title `\chapter{2021—2023 年通胀}` (Ch 38, 47, 55, 57, 66), and
+  phrases of the plan's stub: “分解需求、能源与供应链、劳动市场对通胀的贡献” (Ch 47), “这一判断为什么出错” (Ch 55),
+  “劳动市场对通胀的贡献” (Ch 57). Keep them in the written chapter (the guide's goals) or bring those checks up to date
+  when Chapter 74 is written; run every chapter's check before the commit. `checks/check_ch57.py`'s expectation of
+  Chapter 70 (a phrase of its stub) was brought up to date with Chapter 73.
+- A table without printed page numbers (the BEA's effects table in Chapter 73) is cited by its PDF page alone:
+  juan “PDF p. N”, a SPECIAL entry in the check, and “PDF 第 N 页（表上没有印刷页码）” in the bibliography.
+- Explain at first use every institution and legal term a reader may not know (the author, 2026-12-16): Chapter 73's
+  review found 合格的孩子, 户主身份, 条例, 联邦劳动局, 外汇稳定基金, 机构抵押贷款支持证券 and the ECB's Governing
+  Council unexplained. A pointer to the chapter that explained a term (\chref{ch:gfc}讲过…) is enough.
+- Chapter 74's series: `data/fetch/inflation21_series.py` (BIS policy rates and long CPI for 30 economies, Eurostat's
+  euro-area PPI and HICP, the BEA's PCE prices) prints its doc and exits unless given exactly one folder: reviewers do
+  not run it. www.resmigazete.gov.tr (Turkey's Official Gazette) timed out: not retried, so the dismissals of the
+  CBRT's governors are not dated from it.
+
