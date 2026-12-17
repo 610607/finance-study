@@ -62,3 +62,12 @@ Chapter 50), moderation_facts (sw_temp, sw_again: Stock and Watson 2003, Chapter
 NBER, FRED and ALFRED are not used under the earlier rules. No site was bypassed and no mirror of a refusing site was
 used. Godley's PDF names an e-mail address and a telephone number of the Institute on its inside cover; neither is
 quoted (rows are asserted to hold no '@').
+
+## 4. After the review
+
+The editor's round added ten rows from documents already read (Powell's “whether that is fair”; Galasso and Ravallion
+p. 20 on May–October 2002 and on the 78%; the PSE report's net budget cost, p. 1; Tymoigne and Wray p. 45 on the job
+guarantee and the near-zero overnight rate; the rest of Kuroda's answer) and one authority record: Hart, Oliver D.
+(LoC n84233966, source note “born 9 Oct. 1948”; GND 124080243 agrees). For Senator David Perdue, the LoC record
+no2004120026 (“Perdue, David J.”, from a book of 2004) cannot be matched to him and the GND has no dates; the Congress's
+biographical directory answered the plain download with a Cloudflare page, read as a refusal and not retried.

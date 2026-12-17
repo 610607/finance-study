@@ -150,12 +150,15 @@ tw_real,国际,2013,,,,,tw13_63,p. 42 (PDF p. 43),"Inflation is a real constrain
 tw_default,国际,2013,,,,,tw13_63,p. 41 (PDF p. 42),MMT agrees that a monetarily sovereign government can willingly default on its currency for both economic and political reasons.,default
 tw_cantor,国际,2013,,1995;3,,,tw13_63,p. 41 (PDF p. 42),"""Domestic currency defaults have usually been the result of an overthrow of an old political order-as in Russia and Vietnam-or the byproduct of dramatic economic adjustment programs aimed at curbing hyperinflation-as in Argentina and Brazil"" (Cantor and Parker 1995, 3).",default
 tw_rare,国际,2013,,,,,tw13_63,p. 41 (PDF p. 42),"However, Cantor and Parker also note that this type of default is rare.",default
+tw_zero,国际,2013,,,,,tw13_63,p. 45 (PDF p. 46),"two specific aspects of policy advocated by most proponents of MMT, the Job Guarantee program and the central bank policy of a permanently zero or near-zero overnight interest rate.",their reply on policy
+tw_palley_jg,国际,2013,,,,,tw13_63,p. 45 (PDF p. 46),his belief that full employment must generate rising inflation cannot apply to the JG program.,their reply to Palley
 ps_date,美国,2018,,2018,,,pse18_63,cover (PDF p. 1),"PUBLIC SERVICE EMPLOYMENT: A PATH TO FULL EMPLOYMENT L. Randall Wray, Flavia Dantas, Scott Fullwiler, Pavlina R. Tcherneva, and Stephanie A. Kelton April 2018",the cover
 ps_15,美国,2018,,15,,,pse18_63,p. 1 (PDF p. 5),"Joblessness, defined as the inability to secure a job at a living wage ($15 per hour), can be eliminated in every corner of America for every eligible person who desires to work.",the executive summary
 ps_15m,美国,2018,,15,,,pse18_63,p. 1 (PDF p. 5),"the program would attract roughly 15 million people into the PSE workforce, based on our higherbound estimates of likely program participants.",the executive summary
 ps_560,美国,2018,,560;2020;2027,,,pse18_63,p. 1 (PDF p. 5),"Real, inflation-adjusted GDP (2017Q4 dollar values) would be boosted by $560 billion per year on average, once the PSE program is at full strength (from 2020 to 2027).",the executive summary
 ps_42,美国,2018,,4.2,,,pse18_63,p. 1 (PDF p. 5),would also increase private sector employment by up to an additional 4.2 million private sector jobs relative to the baseline,the executive summary
 ps_074,美国,2018,,0.74;0.09,,,pse18_63,p. 1 (PDF p. 5),the boost to inflation peaks at 0.74 percentage points higher than the baseline projection and then progressively falls to a negligible 0.09 percentage points higher than the baseline by the end of the simulation period.,the executive summary
+ps_budget,美国,2018,,1.53;2018;1.13;2023,,,pse18_63,p. 1 (PDF p. 5),The program's net impact on the federal budget averages 1.53 percent of GDP in the first five years of the program (2018-22) and 1.13 percent of GDP in the last five years (2023-27).,the executive summary
 ps_buffer,美国,2018,,,,,pse18_63,p. 27 (PDF p. 31),with a buffer stock of the employed.,macroeconomic stabilization
 ps_10pct,美国,2018,,15;10,,,pse18_63,p. 37 (PDF p. 41),"it is possible that the program will initially need to absorb 15 million PSE workers, which is approximately 10 percent of the labor force.",the size of the program
 ps_4h,阿根廷,2001,,2001;4,,,pse18_63,p. 42 (PDF p. 46),Argentina created the Plan Jefes y Jefas in the depths of the 2001 economics crisis in Argentina. It guaranteed four hours of daily work paid at the minimum wage to an unemployed (male or female) head of household.,the box on Argentina
@@ -178,6 +181,8 @@ gr_26_23,阿根廷,2002,,26;23,,,gr03_63,p. 20 (PDF p. 20),"imply that 26% of Je
 gr_assume,阿根廷,2002,,,,,gr03_63,p. 20 (PDF p. 20),INDEC's (2002a) estimates that had assumed that all Jefes participants would have been unemployed without the program.,the impact on unemployment
 gr_58,阿根廷,2002,,5.8;2.5,,,gr03_63,p. 20 (PDF p. 20),"While INDEC's calculation implies a 5.8 percentage point drop in the unemployment rate due to the program, we get an impact of 2.5 points.",the impact on unemployment
 gr_78,阿根廷,2002,,78;20,,,gr03_63,p. 20 (PDF p. 20),We found that 78% of Jefes participants doing the work requirement reported exactly the legally required number of hours (20).,a note to the impact on unemployment
+gr_minhours,阿根廷,2002,,,,,gr03_63,p. 20 (PDF p. 20),"This may reflect the fact that municipalities, in order to generate work for a large number of participants, employed them for the minimum number of hours. It is also possible that some participants over-reported their number of hours worked to accord with the legal requirements.",the reasons the authors give for the 78%
+gr_without,阿根廷,2002,,2002;2002,,,gr03_63,p. 20 (PDF p. 20),we find that the unemployment rate would have fallen between May 2002 and October 2002 even without the program.,the impact on unemployment
 gr_25,阿根廷,2002,,2.5,,,gr03_63,p. 25 (PDF p. 25),We estimate that the program reduced Argentina's unemployment rate by about 2.5 percentage points.,the conclusions
 ig_date,美国,2019,,13;2019,,,igm19_63,web page,"US Modern Monetary Theory March 13, 2019",the heading of the poll
 ig_about,美国,2026,,,,,igm19_63,web page,"The Forum for the Kent A. Clark Center for Global Markets is home to the European, Finance, and US Economic Experts Panels",the foot of the page (about the forum)
@@ -205,6 +210,7 @@ pw_date,美国,2019,,26;2019,,,pow19_63,web page,"FEBUARY 26, 2019",the title pa
 pw_hrg,美国,2019,,116;2,,,pow19_63,web page,S. Hrg. 116-2 THE SEMIANNUAL MONETARY POLICY REPORT TO THE CONGRESS,the title of the hearing
 pw_perdue,美国,2019,,,,,pow19_63,web page,"There is a growing debate in Congress now among some of my colleagues about advocating a change in how monetary and fiscal policy work together, and these people are advocating a modern monetary theory.",Senator Perdue's question
 pw_notseen,美国,2019,,,,,pow19_63,web page,"I have not really seen a carefully worked out, you know, description of what it meant by MMT, what you are mentioning. It may exist, but I have not seen it. I have heard some pretty extreme claims attributed to that framework,",Powell's answer
+pw_fair,美国,2019,,,,,pow19_63,web page,and I do not know whether that is fair or not.,Powell's answer
 pw_wrong,美国,2019,,,,,pow19_63,web page,The idea that deficits do not matter for countries that can borrow in their own currency I think is just wrong.,Powell's answer
 pw_high,美国,2019,,,,,pow19_63,web page,"I think U.S. debt is fairly high at a level of GDP and, much more importantly than that, it is growing faster than GDP, fairly significantly faster. We are not even close to primary balance,",Powell's answer
 bj_head,日本,2019,,2019;4;25;65;2019;4;26,,,boj19_63,web page,総裁記者会見要旨2019年4月25日(木)午後3時半から約65分2019年4月26日日本銀行,the heading of the summary
@@ -212,9 +218,13 @@ bj_kelton,日本,2019,,,,,boj19_63,web page,MMTを主張、提唱しているア
 bj_theory,日本,2019,,,,,boj19_63,web page,MMTの理論は、理論としてきちんとした体系になっていないので、批判・反論も難しいのです。,Kuroda's answer
 bj_western,日本,2019,,,,,boj19_63,web page,欧米の著名な経済学者は全て、これを極端な議論で全く採ることを得ないと言っておられます。私も、理論がきちっとしていないということもありますが、やはり極端な議論で適切なものとは思っておりません。,Kuroda's answer
 bj_joint,日本,2013,,2013;1;2,,,boj19_63,web page,わが国の政策というのは、2013年1月の「共同声明」にもあるように、政府と日本銀行でそれぞれ適切な役割分担をして、日本銀行は2%の「物価安定の目標」をできるだけ早期に実現する、そして政府は中長期的には財政の持続可能性を高める,Kuroda's answer
+bj_flexible,日本,2019,,,,,boj19_63,web page,一方で、経済に応じた弾力的な財政運営を行う,Kuroda's answer
+bj_growth,日本,2019,,,,,boj19_63,web page,いわゆる成長戦略といわれるような構造改革を通じて潜在成長力を高めていく,Kuroda's answer
 bj_nothing,日本,2019,,,,,boj19_63,web page,この役割分担と政策体系というのは、私は理論的にもまた政策としてもしっかりしたものであると思っており、MMTとは全く何の関係もないと思います。,Kuroda's answer
 loc_godley_head,国际,1926,,,,,loc_godley63,authority record,"Godley, Wynne",the heading
 loc_godley_b,国际,1926,,1926;9;2,,,loc_godley63,authority record,1926-09-02,born 2 September 1926
 loc_godley_d,国际,2010,,2010;5;13,,,loc_godley63,authority record,2010-05-13,died 13 May 2010
 loc_powell,美国,1953,,1953,,,loc_powell63,authority record,"Powell, Jerome H., 1953-",the heading
 loc_kuroda,日本,1944,,1944,,,loc_kuroda63,authority record,"Kuroda, Haruhiko, 1944-",the heading
+loc_hart_head,美国,1948,,,,,loc_hart63,authority record,"Hart, Oliver D.",the heading
+loc_hart,美国,1948,,1948,,,loc_hart63,authority record,born 9 Oct. 1948,"the source note: professor of economics, Harvard Univ."

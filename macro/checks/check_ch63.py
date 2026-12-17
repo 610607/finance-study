@@ -13,7 +13,7 @@ Inputs:
                                 on its page
   bea_nipa_annual               the BEA's annual national accounts (Chapter 2): net lending by sector, real GDP
   boj_jgb_holders               the Bank of Japan's flow of funds (Chapter 1): the Bank's share of the JGBs
-  mof_jgb_curves                the Ministry of Finance's JGB yields (Chapter 1): the 10-year yield
+  mof_jgb_curves                the Ministry of Finance's JGB yields (Chapter 1): the 1- and 10-year yields
   REUSED                        Modigliani (Chapter 50), Stock and Watson (Chapter 62), checked by the scripts of their
                                 chapters
   zh/...                        the statements of other chapters that this chapter repeats (EVENTS); the chapters that
@@ -176,6 +176,11 @@ def jgb10() -> pd.Series:
     return data("mof_jgb_curves").set_index("date")["10Y"]
 
 
+@lru_cache(maxsize=None)
+def jgb1() -> pd.Series:
+    return data("mof_jgb_curves").set_index("date")["1Y"]
+
+
 # ---------------------------------------------------------------------------------------------------
 # 1. Readings of the quotations
 SMALL = {"thirty": 30, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
@@ -197,6 +202,9 @@ HOW = {"num": figure, "card": cardinal}
 # id -> [(phrase, how)], in order. A phrase 'context|word' is searched from the end of the previous match and read from
 # `word`. The rows that READINGS does not name read nothing.
 READINGS: dict[str, list[tuple[str, str]]] = {
+    'ps_budget': [('averages |1.53', 'num'), ('(|2018', 'num'), ('and |1.13', 'num'), ('five years (|2023', 'num')],
+    'gr_without': [('May |2002', 'num'), ('October |2002', 'num')],
+    'loc_hart': [('Oct. |1948', 'num')],
     'mn_date': [('No. |74', 'num'), ('May |1992', 'num')],
     'mn_handbook': [('Aldershot, |1993', 'num')],
     'mn_levy': [('in |1986', 'num')],
@@ -297,7 +305,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 81
+N_QUOTED = 84
 # printed page = PDF page + offset
 OFFSETS = {"min92_63": -1, "god99_63": 0, "gl07_63": 0, "tw13_63": -1, "pse18_63": -4, "gr03_63": 0, "bdf21_63": -3}
 FRONT = {("min92_63", 1): "cover", ("god99_63", 2): "inside cover", ("gl07_63", 1): "cover", ("tw13_63", 1): "cover",
@@ -307,7 +315,7 @@ FRONT_ZH = {"cover": "封面", "inside cover": "封二", "first page": "首页",
             "p. ii": "第 ii 页"}
 UNNUMBERED = ("wray98_63",)                                    # no printed page numbers: 'PDF p. N'
 WEB = ("godpg_63", "wray98pg_63", "igm19_63", "pow19_63", "boj19_63")
-RECORDS = ("loc_godley63", "loc_powell63", "loc_kuroda63")
+RECORDS = ("loc_godley63", "loc_powell63", "loc_kuroda63", "loc_hart63")
 
 
 def check_readings(df: pd.DataFrame) -> None:
@@ -558,7 +566,7 @@ def minsky_model() -> None:
 
 
 # 4b. Godley and Lavoie's model
-EQ_SFC = ("y^{d}_t=y_t+r_tV_{t-1}-T_t,\\qquad x_t=\\alpha_{1}y^{d}_t+\\alpha_{2}V_{t-1},\\\\\n"
+EQ_SFC = ("y^{d}_t=y_t+r_tW_{t-1}-T_t,\\qquad x_t=\\alpha_{1}y^{d}_t+\\alpha_{2}W_{t-1},\\\\\n"
           "G_t=y_t-x_t,\\qquad B_t=(1+r_t)B_{t-1}+G_t-T_t .\n\\end{gathered}\\label{eq:minsky-sfc}")
 EQ_DEBT = ("b=\\frac{(1-\\alpha_1)(1-\\theta)(1+g)}{g+\\alpha_2+(1-\\alpha_1)\\theta\\pi/(1+\\pi)-(1-\\alpha_1)(1-\\theta)r} ."
            "\\label{eq:minsky-debt}")
@@ -726,9 +734,10 @@ def opening(F, Y, Q):
     assert p[1] == g[1] == 1999
     said("1999 年第一季度，私人部门的赤字是 GDP 的 5.2\\%，政府的盈余是 GDP 的 2.2\\%，都创了纪录", p[1], p[0], g[0])
     has("gd_revert", "severe and unusually protracted recession")
-    has("gd_lastresort", "rather irresponsibly", "indefinitely")
+    has("gd_lastresort", "seems to be depending, rather irresponsibly", "indefinitely")
     assert balances().private.idxmin() == 2000 and balances().private.index[0] == 1960
-    said("私人部门的净借出 2000 年是 GDP 的 $-4.2\\%$，是 1960 年以来最低的", 2000, bal("private", 2000), 1960)
+    said("私人部门的净借出（收入减去支出，为负就是借入）2000 年是 GDP 的 $-4.2\\%$，是 1960 年以来最低的", 2000,
+         bal("private", 2000), 1960)
     said("2001 年实际 GDP 只增长 1.0\\%", 2001, growth(2001))
     assert bal("private", 2001) > bal("private", 2000)
     said("私人部门的余额随后迅速回升，2003 年是 $+1.8\\%$", 2003, bal("private", 2003))
@@ -771,7 +780,9 @@ def fih(F, Y, Q):
     assert F["mn_three"] == [3]
     has("mn_hedge", "the greater the weight of equity")
     has("mn_ponzi", "either the repayment of principle or the interest due")
-    has("mn_constraint", "speculative units will become Ponzi units")
+    has("mn_constraint", "speculative units will become Ponzi units", "in an inflationary state", "monetary constraint")
+    has("mn_1930s_b", "was a part of the evidence")
+    has("mn_classic", "evidence supporting the view")
     d = F["mn_downside"]
     said("保证金融不再像 1929—1933 年那样恶化", d[0], d[1])
     has("mn_upside", "inflationary")
@@ -808,7 +819,8 @@ def balances_text(F, Y, Q):
     has("mo_crowd", "crowd out an equal amount of private capital")
     has("gl_nocapital", "accumulation of capital by firms has been assumed away")
     said("\\begin{compare}{部门余额的两种读法}{部门余额（戈德利）}{挤出（莫迪利亚尼 1985）}", Y["mo_independent"])
-    has("mo_slack", "may not crowd out investment", "raise income and saving")
+    has("mo_slack", "may not crowd out investment", "accommodating monetary policy", "raise income and saving")
+    has("gd_revert", "as seems likely")
     has("mo_cyclical", "cyclically balanced budget")
     has("gl_nolimits", "outside the context of how any economy actually works")
     assert bal("private", 1999) < 0 and bal("private", 2000) < bal("private", 1999)
@@ -819,6 +831,11 @@ def balances_text(F, Y, Q):
         assert bal("private", y + 1) < bal("private", y) and bal("government", y + 1) > bal("government", y)
     assert bal("private", 2002) > 0 > bal("government", 2002)
     said("2001 年以后，私人余额回升", 2001)
+    # 国外的余额变动不大，恒等式就要求这两者大致相反: 2000-2003 the foreign balance moves under a sixth as much
+    d_priv, d_gov = bal("private", 2003) - bal("private", 2000), bal("government", 2003) - bal("government", 2000)
+    d_row = bal("rest_of_world", 2003) - bal("rest_of_world", 2000)
+    assert d_priv > 5 and d_gov < -5 and abs(d_row) < abs(d_priv) / 6, (d_priv, d_gov, d_row)
+    say("国外的余额变动不大，恒等式就要求这两者大致相反")
     said("衰退却不长，2001 年实际 GDP 仍增长 1.0\\%，2002 年增长 1.7\\%", 2001, growth(2001), 2002, growth(2002))
 
 
@@ -831,8 +848,10 @@ def sfc_text(F, Y, Q):
     has("gl_rows", "Private", "Taxes", "Interest")
     has("gl_fisher", "rr ≡ (1 + r)/(1 + π) -1")
     said("$r=(1+i)/(1+\\pi)-1$是实际利率", 1, 1, 1)
+    say("他们的记号不同，$r$是名义利率，$rr$才是实际利率")
     has("gl_alpha1", "α1 = α10 - ι.rr-1")
     has("gl_tax", "plus nominal interest receipts")
+    has("gl_grow", "is assumed to grow")
     has("gl_check", "there is no (individual) equation to make this happen")
     g = F["gl_params"]
     said("参数是：增长率 2.5\\%，税率 25\\%，$\\alpha_2=0.2$，$\\alpha_{10}=0.9$", g[0], g[1], g[2], g[3])
@@ -846,7 +865,7 @@ def sfc_text(F, Y, Q):
     said("名义赤字占名义 GDP 的 1.8\\%，实际赤字占实际 GDP 的 1.0\\%", m[0], m[2])
     said("债务是 GDP 的 40.9\\%", F["gl_t2_gdy"][0])
     has("gl_endog", "endogenously generated")
-    said("利率对支出比例的作用$\\iota$取 2", IOTA)
+    said("利率对支出比例的作用$\\iota$取 2，与他们表里的数相符", IOTA)
     base = steady(*BASE)
     quoted("the simulated base: g/y", 100 * base["gy"], F["gl_259"][0], tol=0.05)
     quoted("  nominal deficit / GDP", 100 * base["DEFY"], m[0], tol=0.05)
@@ -904,7 +923,7 @@ def mmt(F, Y, Q):
     has("wr_hire", "announced fixed wage")
     has("wr_elr", "employer of last resort", "Hyman Minsky")
     has("tw_solvent", "always solvent", "inflationary and political constraints")
-    has("tw_floating", "only floating currency regimes are \"fully\" sovereign")
+    has("tw_floating", "Many of those who adopt MMT", "only floating currency regimes are \"fully\" sovereign")
     has("tw_agnostic", "MMT is agnostic")
     has("tw_real", "Inflation is a real constraint")
     said("2018 年 4 月，Wray、Kelton 等五人在利维研究所发表了一个美国的公共服务就业方案", F["ps_date"][0], 4)
@@ -916,6 +935,9 @@ def mmt(F, Y, Q):
     said("计划在 2020—2027 年全面运行时，实际 GDP 平均每年多 5,600 亿美元", p[1], p[2], 10 * p[0])
     said("私人部门的就业最多多出 420 万个", 100 * F["ps_42"][0])
     said("通胀最多高出基准 0.74 个百分点，模拟期末只高 0.09 个百分点", *F["ps_074"])
+    b = F["ps_budget"]
+    said("计划对联邦预算的净影响，头五年平均为 GDP 的 1.53\\%，后五年为 1.13\\%", b[0], b[2])
+    has("ps_budget", "(2018-22)", "(2023-27)")
     has("ps_buffer", "buffer stock of the employed")
 
 
@@ -932,7 +954,9 @@ def case(F, Y, Q):
     said("计划给每个合格者每月 150 比索（即阿根廷的货币），约为 2002 年阿根廷人均家庭月收入平均数的一半", c[0], c[1])
     has("gr_150", "about one half of mean household income per capita per month")
     has("gr_eligible", "unemployed household heads with dependents")
-    said("参加者要做 20 小时的社区工作、培训或上学，Wray 等人说是每天 4 小时", F["gr_20h"][0], F["ps_4h"][1])
+    has("gr_20h", "community work, training activities, school attendance or employment in a private company with a wage subsidy")
+    said("参加者要做 20 小时的社区工作、培训或上学，也可以到拿工资补贴的私人企业做工，Wray 等人说是每天 4 小时",
+         F["gr_20h"][0], F["ps_4h"][1])
     m = F["gr_2m"]
     said("到 2002 年底覆盖约 200 万户", m[1], 100 * m[0])
     has("gr_2m", "World Bank loan", "households")
@@ -945,11 +969,17 @@ def case(F, Y, Q):
     has("gr_inactive", "as many people into the workforce from inactivity")
     said("计划使失业率降了约 2.5 个百分点", F["gr_25"][0])
     assert F["gr_58"][1] == F["gr_25"][0]
+    g = F["gr_without"]
+    said("即使没有这个计划，失业率在 2002 年 5 月到 10 月之间也会下降", g[0], 5, 10)
+    assert g[0] == g[1]
+    has("gr_without", "even without the program")
     said("统计局假定参加者原本都失业，算出的降幅是 5.8 个百分点", F["gr_58"][0])
     has("gr_assume", "assumed that all Jefes participants would have been unemployed")
     w = F["gr_78"]
     said("做工的参加者中，78\\% 报告的工时正好是法定的 20 小时", w[0], w[1])
-    has("gr_leak", "substantial leakage", "partially compensate")
+    has("gr_minhours", "minimum number of hours", "over-reported")
+    has("gr_leak", "substantial leakage to formally ineligible families", "incomplete coverage", "partially compensate many losers")
+    say("相当多的钱流到了按规定不合格的家庭，合格的家庭也没有全部覆盖")
 
 
 def japan(F, Y, Q):
@@ -969,14 +999,20 @@ def japan(F, Y, Q):
     y0, y1 = float(jgb10()["2019-04-25"]), float(jgb10()["2026-09-30"])
     assert y1 > y0 and jgb10().index[-1] == "2026-09-30"
     said("十年期国债收益率 2019 年 4 月 25 日是 $-0.03\\%$，2026 年 9 月 30 日是 3.06\\%", 2019, 4, 25, y0, 2026, 9, 30, y1)
+    s0, s1 = float(jgb1()["2019-04-25"]), float(jgb1()["2026-09-30"])
+    assert s0 < 0 < s1
+    said("同期一年期的收益率从 $-0.16\\%$ 升到 1.68\\%", s0, s1)
     h = F["bj_head"]
-    said("日本银行行长黑田东彦（Haruhiko Kuroda，1944 年生）2019 年 4 月 25 日在记者会上被问到这件事", F["loc_kuroda"][0],
+    said("日本银行行长黑田东彦（Haruhiko Kuroda，1944 年生）2019 年 4 月 25 日在记者会上被问到现代货币理论与日本", F["loc_kuroda"][0],
          h[0], h[1], h[2])
     has("bj_kelton", "ケルトン教授", "日本がモデル")
     has("bj_theory", "体系になっていない")
     j = F["bj_joint"]
     said("按政府与日本银行 2013 年 1 月的共同声明，两者各有分工：日本银行尽早实现 2\\% 的物价稳定目标", j[0], j[1], j[2])
+    has("bj_flexible", "弾力的な財政運営")
+    has("bj_growth", "構造改革", "潜在成長力")
     has("bj_nothing", "MMTとは全く何の関係もない")
+    said("日本 2019 年以后的利率回升", 2019)
     say("约一半的国债")
 
 
@@ -984,7 +1020,7 @@ def debate(F, Y, Q):
     d = F["ig_date"]
     has("ig_about", "US Economic Experts Panels")
     say("Clark 全球市场中心的论坛设有美国、欧洲与金融三个专家小组")
-    said("2019 年 3 月 13 日，它问美国的经济专家小组是否同意两个说法", d[1], 3, d[0])
+    said("2019 年 3 月 13 日，它公布了一次调查，问的是美国的经济专家小组是否同意两个说法", d[1], 3, d[0])
     has("ig_a", "should not worry about government deficits")
     has("ig_b", "as much real government spending as they want")
     said("42 位专家里有 38 位作答", *F["ig_38"])
@@ -992,12 +1028,18 @@ def debate(F, Y, Q):
     said("对第一个说法，15 人不同意，22 人强烈不同意，1 人没有意见", a[1], a[2], a[0])
     said("对第二个说法，11 人不同意，24 人强烈不同意，3 人没有意见", b[1], b[2], b[0])
     assert sum(a) == sum(b) == F["ig_38"][1]                       # 没有一人同意
-    has("ig_hart", "close to full capacity")
+    has("ig_hart", "can quickly lead to inflation", "close to full capacity")
+    said("小组成员哈特（Oliver Hart，1948 年生）说", F["loc_hart"][0])
+    has("loc_hart_head", "Hart, Oliver D.")
+    has("loc_hart", "born 9 Oct. 1948")
     pd_ = F["pw_date"]
     said("同年 2 月 26 日，美联储主席鲍威尔（Jerome H. Powell，1953 年生）在参议院银行委员会作证", 2, pd_[0],
          F["loc_powell"][0])
     assert pd_[1] == F["ig_date"][1]
     has("pw_perdue", "modern monetary theory")
+    has("pw_notseen", "extreme claims attributed to that framework")
+    has("pw_fair", "whether that is fair or not")
+    say("参议员珀杜（David Perdue，生卒年未详）")
     has("pw_wrong", "is just wrong")
     has("pw_high", "not even close to primary balance")
     said("Drumetz 与 Pfister 2021 年 9 月在法兰西银行的工作论文里提出几条批评", F["bf_date"][0], 9)
@@ -1005,6 +1047,8 @@ def debate(F, Y, Q):
     has("bf_expect", "changed expectations on financial markets")
     has("bf_closed", "closed economy assumption")
     has("bf_noone", "The answer is negative")
+    has("tw_palley_jg", "cannot apply to the JG program")
+    has("tw_zero", "permanently zero or near-zero overnight interest rate")
     said("\\begin{compare}{现代货币理论与它的批评者}{现代货币理论（Tymoigne 与 Wray 2013）}{批评（Drumetz 与 Pfister 2021）}",
          F["tw_date"][1], F["bf_date"][0])
     has("bf_overstated", "This assumption is overstated")
@@ -1018,7 +1062,8 @@ def debate(F, Y, Q):
     has("tw_rare", "rare")
     has("sw_temp", "half or more")
     said("共同的国际冲击若回到 1970 年代的规模，波动就会回升", F["sw_again"][0])
-    has("mn_goodtimes", "protracted period of good times")
+    has("mn_goodtimes", "protracted period of good times", "tend to move")
+    has("mn_theorem1", "financing regimes under which it is stable")
 
 
 def sources_box(F, Y, Q):
@@ -1027,6 +1072,7 @@ def sources_box(F, Y, Q):
     has("mn_handbook", "Handbook of Radical Political Economy")
     said("他 1986 年的书本书没有取得", 1986)
     has("mn_govhedge", "are typically hedge units")
+    has("mn_rollover", "roll over")
     g = F["gdpg_date"]
     said("利维研究所的网页把它的日期写作 1999 年 1 月 1 日", g[1], 1, g[0])
     has("gd_cbo", "revised outlook in July")
@@ -1038,12 +1084,16 @@ def sources_box(F, Y, Q):
     said("戈德利与 Lavoie 表 2 的表头印的是$\\iota=0.2$", 2, F["gl_params"][4])
     a1_02 = steady(*BASE, iota=0.2)["a1"]
     said("基准的$\\alpha_1$应是 0.898，表里印的是 0.88", a1_02, F["gl_t2_a1"][0])
-    said("取$\\iota=2$，表里的数都能由模型重现", IOTA)
+    said("取$\\iota=2$，表里的数除两处以外都能由模型重现", IOTA)
     m = steady(*MID)
     said("那一栏是通胀 6\\%、名义利率 7\\%，表里印的名义赤字是 GDP 的 2.2\\%", 100 * MID[0], 100 * MID[1], F["gl_t2_def"][1])
     gt, ty = F["gl_t2_gt"][1], F["gl_t2_ty"][1]
     said("同一栏的总支出 28.9\\% 减去税收 25.7\\%，却是 3.2\\%，本书的模拟也是 3.2\\%", gt, ty, gt - ty, 100 * m["DEFY"])
     has("gl_t2_text", "from 1.8 to 2.2%")
+    high = steady(*HIGH)
+    said("另一处是最后一栏的基本盈余，模拟是 GDP 的 4.87\\%，表与正文都印作 4.8\\%", 100 * high["ps"], F["gl_t2_ps"][2])
+    assert F["gl_t2_ps"][2] == F["gl_48"][0] and round(100 * high["ps"], 1) != F["gl_48"][0]
+    say("取$\\iota=2$，表里的数除两处以外都能由模型重现")
     has("gl_modler", "MODLER")
     w = F["wr_date"]
     said("Wray 1998 年的工作论文没有印日期", w[2])
@@ -1167,7 +1217,7 @@ EVENTS = [("\\chref{ch:moderation}讲过，平稳的十几年里，信贷与房�
           ("\\chref{ch:islm}讲过，IS–LM 的图里没有不确定与预期，也没有存量与时间", "ch33_islm", "图里没有不确定与预期，也没有存量与时间"),
           ("\\chref{ch:monetarism}讲过，明斯基认为要把货币解释补完整，就得让金融危机成为体系内生的", "ch45_monetarism",
            "要把货币解释补完整，就得让金融危机成为体系内生的"),
-          ("\\chref{ch:money}讲过克纳普（Georg Friedrich Knapp，1842—1926）的国定货币论", "ch04_money", "货币国定论"),
+          ("\\chref{ch:money}讲过克纳普（Georg Friedrich Knapp，1842—1926）的货币国定论", "ch04_money", "货币国定论"),
           ("\\chref{ch:warfinance}讲过勒纳（Abba P. Lerner，1903—1982）的功能财政", "ch34_warfinance", "功能财政"),
           ("\\chref{ch:marx}讲过卡莱茨基的利润式", "ch22_marx", "\\text{毛利润}=\\text{毛投资}+\\text{资本家的消费}"),
           ("\\chref{ch:goldstandard}讲过，救人的承诺会改变被救的人", "ch23_goldstandard", "救人的承诺会改变被救的人"),
@@ -1180,6 +1230,9 @@ EVENTS = [("\\chref{ch:moderation}讲过，平稳的十几年里，信贷与房�
           ("\\chref{ch:warfinance}讲过勒纳的两条规律：用开支与税收管总支出，用借款管利率", "ch34_warfinance",
            "第二条规律关于借款"),
           ("\\chref{ch:emcrises}讲过阿根廷 2001 年的货币局危机", "ch61_emcrises", "\\section{阿根廷，2001 年，与货币局}"),
+          ("货币局是最硬的一种钉住，货币基础全部由外汇储备支持", "ch61_emcrises", "货币局是最硬的一种钉住"),
+          ("货币局是最硬的一种钉住，货币基础全部由外汇储备支持", "ch61_emcrises", "货币基础全部由外汇储备支持"),
+          ("大缓和（\\chref{ch:moderation}那段平稳的年代）", "ch62_moderation", "\\chapter{全球失衡与大缓和}"),
           ("\\chref{ch:intro}讲过，日本的债务约为 GDP 的两倍，却没有违约，利率长期接近零", "ch01_intro",
            "日本的债务约为 GDP 的两倍，却没有违约，利率长期接近零"),
           ("\\chref{ch:rbc}讲过，实际经济周期理论把衰退看作对技术冲击的最优反应", "ch53_rbc", "把衰退看作对技术冲击的最优反应"),
@@ -1241,7 +1294,8 @@ def book(F, Q):
 ITEM_OF = {"min92_63": "minsky1992", "god99_63": "godley1999", "godpg_63": "godley1999", "gl07_63": "godley2007",
            "wray98_63": "wray1998", "wray98pg_63": "wray1998", "tw13_63": "tymoigne2013", "pse18_63": "wray2018",
            "gr03_63": "galasso2003", "igm19_63": "igm2019", "bdf21_63": "drumetz2021", "pow19_63": "powell2019",
-           "boj19_63": "boj2019", "loc_godley63": "loc63", "loc_powell63": "loc63", "loc_kuroda63": "loc63"}
+           "boj19_63": "boj2019", "loc_godley63": "loc63", "loc_powell63": "loc63", "loc_kuroda63": "loc63",
+           "loc_hart63": "loc63"}
 OWN = set(ITEM_OF.values())
 # the works of other chapters' blocks this chapter cites
 OTHERS = {"loc45", "gnd45", "loc32", "bnf32", "loc34", "loc39", "modigliani1985", "stock2003", "bea2026", "boj2026ff",
@@ -1356,7 +1410,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 63")
 
 
-MARKERS = {"本书的解读": 22, "本书的计算": 21, "本书的推导": 5, "本书的概括": 22, "本书的设定": 4, "本书的核对": 12}
+MARKERS = {"本书的解读": 27, "本书的计算": 21, "本书的推导": 5, "本书的概括": 23, "本书的设定": 4, "本书的核对": 13}
 
 
 def counts() -> None:

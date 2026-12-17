@@ -123,6 +123,13 @@
       "sha256": "3e9dad1e7e3c2ae23a30573aaa02bb309f71c35d096a88c21c8c785e9abe0ecf",
       "version": "Library of Congress Name Authority File, record n81060799 (MADS/RDF JSON)",
       "retrieved": "2026-12-17"
+    },
+    "loc_hart63": {
+      "url": "https://id.loc.gov/authorities/names/n84233966.madsrdf.json",
+      "format": "json",
+      "sha256": "5deeef96999933799b49eb871617697e984836422611b81812b57d7db7d802ed",
+      "version": "Library of Congress Name Authority File, record n84233966 (MADS/RDF JSON)",
+      "retrieved": "2026-12-17"
     }
   }
 }
