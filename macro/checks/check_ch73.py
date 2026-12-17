@@ -247,7 +247,7 @@ ALL = ('pc_cut', 'pc_u35', 'fed_0315', 'fed_buy', 'fed_300', 'ecb_750', 'ecb_end
        'bl_desirable', 'abr_ppp', 'abr_dec31', 'abr_flat', 'arp_joint', 'cares_payroll', 'fed_esf', 'bbd_329',
        'wd_cabinet', 'wd_50', 'gll_great', 'cares_2201', 'cares_2104', 'cares_1107', 'bl_cea', 'bl_cbo17', 'bl_q4',
        'bl_sum', 'wd_0809', 'wd_0426', 'cgw_july', 'gll_april', 'bl_nakamura', 'bl_pot1', 'bl_kennedy',
-       'loc_heil_src')
+       'loc_heil_src', 'bl_jan20', 'beaeff_title', 'beaeff_date', 'bos_core', 'jl_diverge')
 
 
 def read_rule(rid: str, text: str) -> list[float]:
@@ -269,13 +269,15 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 134
+N_QUOTED = 139
 # printed page = PDF page + offset; the abstract of the IZA paper is unnumbered
 OFFSETS = {"pc20_73": 0, "btwd20_73": 0, "cares_73": 280, "arp_73": 2, "glsw21_73": 0, "gll22_73": 27,
-           "bbd20_73": 328, "bbdc20_73": 371, "cgw20_73": -2, "pc21_73": 0, "bos21_73": 0, "jlnr22_73": 0}
+           "bbd20_73": 328, "bbdc20_73": 371, "cgw20_73": -2, "pc21_73": 0, "bos21_73": 0, "jlnr22_73": 0,
+           "beaeff21_73": 0}
 WEB = ("fed0315_73", "fed0323_73", "ecb0318_73", "ecb0604_73", "ecb1210_73", "bt0313_73", "blanchard21_73")
 RECORDS = {"loc_scholz73": "authority record", "loc_heil73": "authority record"}
-SPECIAL = {"cgw20_73": "abstract (PDF p. 3)"}
+# the BEA table prints no page numbers
+SPECIAL = {"cgw20_73": "abstract (PDF p. 3)", "beaeff21_73": "PDF p. 1"}
 
 
 def check_readings(df: pd.DataFrame) -> None:
@@ -312,6 +314,7 @@ def check_readings(df: pd.DataFrame) -> None:
         assert fmt == "pdf", r.id
         if r.juan == SPECIAL.get(r.file):
             continue
+        assert r.file != "beaeff21_73", (r.id, r.juan)
         g = re.fullmatch(r"p\. (\d+) \(PDF p\. (\d+)\)", r.juan)
         assert g, (r.id, r.juan)
         printed, pdf = int(g.group(1)), int(g.group(2))
@@ -339,6 +342,8 @@ def check_readings(df: pd.DataFrame) -> None:
                        ("blanchard21_73", "February 18, 2021"),
                        ("bos21_73", "Economic Letter 2021-27, October 18, 2021 (PDF, 6 pages; printed page = PDF page)"),
                        ("jlnr22_73", "Economic Letter 2022-07, March 28, 2022 (PDF, 6 pages; printed page = PDF page)"),
+                       ("beaeff21_73", "release date May 27, 2021 (PDF, 2 pages"),
+                       ("beaeff21_73", "no printed page numbers"),
                        ("loc_scholz73", "'Scholz, Olaf, 1958-' (no2009182738)"),
                        ("loc_heil73", "'Heil, Hubertus' (n94111809; the heading has no dates)")):
         assert words in version(key), (key, words)
@@ -516,7 +521,7 @@ def example_rate(F) -> None:
     """The natural rate in the model of Guerrieri, Lorenzoni, Straub and Werning: phi = 0.2, e = 2."""
     phi, e, mu = 0.2, 2, 0.5
     has("glsw_mu", "µ ∈ [0, 1)"), has("glsw_phi", "A fraction φ of agents work in sector A")
-    said("取$\\phi=0.2$、$e=2$（本书的设定）", phi, e)
+    said("取$\\phi=0.2$、$\\eta=2$（本书的设定）", phi, e)
     said("（1）完全市场（$\\mu=0$）里，$\\sigma=0.5$与$\\sigma=3$时，$(1+r_0)\\beta$各是多少？", 1, 0, 0.5, 3, 1)
     said("（2）$\\mu=0.5$时，式~\\eqref{eq:pandemic-cond}的门槛是多少？", 2, mu)
     said("（3）$\\sigma=1.8$时，完全市场与$\\mu=0.5$的结果各是多少？", 3, 1.8, mu)
@@ -542,6 +547,10 @@ def example_rate(F) -> None:
     said("$\\mu=0.5$时再乘$0.9^{1/1.8}\\approx0.943$，得约 0.967，下降（本书的计算）", mu, 1 - mu * phi,
          (1 - mu * phi) ** (1 / s), im)
     assert cm > 1 > im and th < s < e
+    # condition (13) says the same as (12) < 1 when eta > 1 (the step the text names)
+    for sg in (0.3, 0.8, 1.2, 1.6, 2.5, 4.0):
+        for mu_ in (0.0, 0.25, 0.5):
+            assert (natural_rate(phi, e, sg, mu_) < 1) == (sg > threshold(phi, e, mu_)), (sg, mu_)
     print(f"ok the natural rate: {lo:.3f} and {hi:.3f}; threshold {th:.3f}; sigma 1.8: {cm:.3f} and {im:.3f}")
 
 
@@ -611,14 +620,21 @@ def example_gap(F) -> None:
     base, mean, low, high = F["bl_sum"]
     said("方案的这几部分共 18,450 亿美元，平均情形的需求是 21,955 亿美元", base * 10, mean * 10)
     said("低与高的情形是 7,345 亿与 36,005 亿美元", low * 10, high * 10)
-    said("（1）$1.7\\%+2.5\\%=4.2\\%$，约 9,000 亿美元，与他的数一致（本书的核对）", 1, cbo, gq, cbo + gq, g[5] * 10)
+    j = F["bl_jan20"]
+    said("（1）布兰查德说，2020 年 1 月的失业率是 3.5\\%，为 1953 年以来最低，产出很可能很接近潜在水平", 1, j[0], 1, j[1],
+         j[2])
+    has("bl_jan20", "In January 2020"), has("bl_close", "probably very close to potential")
+    say("这个算法就是把一年前的产出当作潜在产出（本书的解读）")
+    said("$1.7\\%+2.5\\%=4.2\\%$，约 9,000 亿美元，与他的数一致（本书的核对）", cbo, gq, cbo + gq, g[5] * 10)
     said("$1.9+0.9=2.8$万亿美元（本书的核对）", F["bos_19"][0], F["bl_28"][0] / 1000, F["bl_28"][2])
     assert round(F["bos_19"][0] + F["bl_28"][0] / 1000, 6) == F["bl_28"][2] == x3[1]
     mult = [c / (1 - c) for c in (0.3, 0.5, 0.7)]
     said("（2）$0.3/0.7\\approx0.43$，$0.5/0.5=1$，$0.7/0.3\\approx2.33$（本书的计算）", 2, 0.3, 0.7, mult[0], 0.5, 0.5,
          mult[1], 0.7, 0.3, mult[2])
     said("他写作 0.4、1 与 2.3", m[3], m[1], m[5])
-    said("乘数为 1 时，$2.8/0.9\\approx3.1$，将近 3 倍", 1, x3[1], x3[3] / 1000, x3[1] / (x3[3] / 1000), x3[2])
+    r3 = x3[1] / (x3[3] / 1000)
+    said("乘数为 1 时，$2.8/0.9\\approx3.1$，需求是缺口的 3 倍多，他写作将近 3 倍", 1, x3[1], x3[3] / 1000, r3, r3, x3[2])
+    assert 3 < r3 < 3.5 and x3[2] == 3                 # a little over 3 times; he writes "nearly 3 times"
     said("为 0.3 时，$2.8\\times0.3=0.84$，接近填满缺口（本书的计算）", 0.3, x3[1], 0.3, x3[1] * 0.3)
     assert x3[1] * 0.3 < x3[3] / 1000
     has("bl_x3", "nearly 3 times"), has("bl_03", "comes close to filling the gap")
@@ -726,12 +742,15 @@ def supply(F, Y, Q):
     has("glsw_pool", "pool their income"), has("glsw_depress", "depress spending in the rest of the economy")
     has("glsw_mu", "has no access to credit")
     ones("1+r_0=\\frac{1}{\\beta}\\,(1-\\mu\\phi)^{\\frac{1}{\\sigma}}\\,(1-\\phi)^{\\frac{1}{\\sigma}\\cdot"
-         "\\frac{\\sigma-e}{e-1}}")
+         "\\frac{\\sigma-\\eta}{\\eta-1}}")
     has("glsw_rstar", "since all consumption levels are constant")
     ones("所有人的消费不变时，即没有冲击的稳态里，$1+r^{*}=1/\\beta$")
     said("右边后两项的乘积小于 1，自然利率就比平时低（本书的解读）", 1)
     said("$\\mu=0$时，第一项是 1，只看第二项的指数是正是负（本书的解读）", 0, 1)
-    ones("\\sigma>e+(1-e)\\,\\frac{\\ln(1-\\mu\\phi)}{\\ln(1-\\phi)}")
+    ones("\\sigma>\\eta+(1-\\eta)\\,\\frac{\\ln(1-\\mu\\phi)}{\\ln(1-\\phi)}")
+    # the step from (12) to (13): ln(1 - phi) < 0 turns the inequality; multiplying by eta - 1 needs eta > 1
+    said("整理时两边除以$\\ln(1-\\phi)$，这个数是负的，不等号反过来；再乘以$\\eta-1$，这要求$\\eta>1$（本书的推导）", 1, 1, 1)
+    say("他们把它记作$e$，本书改记$\\eta$，因为附录 B 里的$e$是汇率。")
     has("glsw_prop3", "In the incomplete markets economy"), has("glsw_amplify", "amplify the Keynesian forces")
     has("glsw_fiscal", "smaller multiplier"), has("glsw_highmpc", "the highest MPC"), has("glsw_lowmpc", "lower MPCs")
     said("在他们的一个示例性的基准情形里，乘数恰好是 1", F["glsw_mult1"][0])
@@ -752,6 +771,10 @@ def united_states(F, Y, Q):
     assert F["cares_2201"][1] == F["cares_6428"][1] == 2020
     said("每人 1,200 美元，合并申报的夫妇 2,400 美元，每个合格的孩子再加 500 美元", *F["cares_1200"], F["cares_500"][0])
     said("调整后总收入超过起点的，超出部分的 5\\% 从款项里扣掉", F["cares_5pct"][0])
+    said("合格的孩子按《国内税收法》第 24 条的定义来认", F["cares_500"][1])
+    has("cares_500", "qualifying children (within the meaning of section 24(c))")
+    say("那一条讲的是子女税收抵免（本书的解读）", "户主身份是美国报税的一种身份，大体给独自养家的未婚者（本书的解读）")
+    has("cares_112k", "head of household")
     said("起点是合并申报 15 万美元，以户主身份申报 11.25 万美元，其他人 7.5 万美元", F["cares_150k"][0] / 1e4,
          F["cares_112k"][0] / 1e4, F["cares_75k"][0] / 1e4)
     w = "调整后总收入超过 7.5 万美元（夫妇 15 万）的，超出部分的 5\\% 从款项里扣掉"
@@ -786,8 +809,9 @@ def united_states(F, Y, Q):
     has("arp_date", "MAR. 11, 2021")
     said("这次每人 1,400 美元，合并申报 2,800 美元，每个受抚养人再加 1,400 美元", *F["arp_1400"], F["arp_dep"][0])
     s = F["arp_sept6"]
-    said("第 9013 条把联邦疫情失业补偿延长到 2021 年 9 月 6 日", F["arp_fpuc"][0], s[3], 9, s[2])
-    has("arp_sept6", "‘‘September 6, 2021’’")
+    said("第 9013 条把联邦疫情失业补偿的截止日从 2021 年 3 月 14 日推到 9 月 6 日", F["arp_fpuc"][0], s[1], 3, s[0], 9,
+         s[2])
+    has("arp_sept6", "striking ‘‘March 14, 2021’’", "‘‘September 6, 2021’’")
     j = F["arp_joint"]
     said("2021 年的合并申报，调整后总收入超过 15 万美元以后，款项按超出部分占 1 万美元的比例扣减", F["arp_6428b"][0],
          j[1] / 1e4, j[3] / 1e4)
@@ -804,6 +828,13 @@ def united_states(F, Y, Q):
     top = oth.loc["2019-01":"2023-12"].nlargest(3)
     assert set(top.index) == {"2020-04", "2021-01", "2021-03"}
     said("这一项最高的三个月是 2020 年 4 月、2021 年 1 月与 2021 年 3 月（本书的核对）", 2020, 4, 2021, 1, 2021, 3)
+    e = F["beaeff_date"]
+    said("经济分析局 2021 年 5 月 27 日发布的一张表里，经济影响补助列在其他一项之下", e[1], 5, e[0])
+    has("beaeff_date", "May 27, 2021"), has("beaeff_title", "Pandemic Response Programs on Personal Income")
+    assert "'Economic impact payments' as an 'Of which' line under line 29, 'Other'" in meta()["notes"]
+    assert "W827RC (Other, line 23)" in _series_meta()["series"]
+    say("按表的注，这笔补助最初由 CARES 法设立，直接发给个人")
+    has("beaeff_eip", "initially established by the CARES Act", "direct payments to individuals")
     sr = series("saving_rate")
     said("个人储蓄占可支配收入的比例，2020 年 2 月是 7.5\\%，4 月升到 31.8\\%", 2020, 2, sr["2020-02"], 4, sr["2020-04"])
     assert sr.idxmax() == "2020-04" and sr.idxmin() == "2022-06"
@@ -826,6 +857,10 @@ def united_states(F, Y, Q):
     said("问卷里的 40\\% 是已经花掉与打算花掉的合计", F["cgw_40"][0])
     w = "按技能比例发一笔转移，当季多花 6.7\\%，第一年合计 12.7\\%"
     said("\\chref{ch:heterogeneity}的例题里，" + w, *told("ch71_heterogeneity", w))
+    said("那一章也说，这比退税研究的约 25\\% 小得多，因为单资产模型里家庭的财富多",
+         *told("ch71_heterogeneity", "约 25\\% 的数小得多"))
+    told("ch71_heterogeneity", "单资产模型的财富一多，边际消费倾向就小")
+    say("全职当量是把兼职的人按工时折成全职来数（本书的解读）")
 
 
 def figure_pan_us(F, Y, Q):
@@ -856,7 +891,9 @@ def germany(F, Y, Q):
     said("被看作德国在 2008—2009 年的危机中很快恢复、失业率几乎没有变的重要原因", *F["wd_0809"])
     has("wd_grund", "neben dem Abbau von Arbeitszeitkonten", "wesentlicher Grund"), has("wd_konstant", "nahezu konstant")
     say("这项制度与削减工时账户一起")
-    said("3 月 13 日的法律让政府可以发布条例，到 2021 年底有效，不必经联邦参议院同意", 3, F["bt_date"][0], F["bt_2021"][0])
+    said("3 月 13 日的法律授权政府在 2021 年底以前发布条例，不必经代表各州的联邦参议院同意", 3, F["bt_date"][0],
+         F["bt_2021"][0])
+    has("bt_2021", "befristet bis Ende 2021 Rechtsverordnungen erlassen kann")
     has("bt_bundesrat", "Zustimmung des Bundesrates")
     has("bt_third", "mindestens ein Drittel"), has("wd_third", "einem Drittel")
     said("新的条例只要求 10\\%", F["bt_10pct"][0])
@@ -898,7 +935,7 @@ def germany(F, Y, Q):
     said("德国的失业率最高只到 3.9\\%；与 2008—2009 年一样，调整落在了工时上", peak(series("unemp", "DE")), 2008, 2009)
     # the figure
     said("经季节调整，劳动力的百分比，月度，2019 年 1 月至 2023 年 12 月", 2019, 1, 2023, 12)
-    said("百万人，月度，2008 年 1 月至 2026 年 5 月（橙色）", 2008, 1, 2026, 5)
+    said("百万人，月度，2008 年 1 月至 2026 年 5 月（绿色）", 2008, 1, 2026, 5)
     said("灰色点线标出 2009 年 5 月与 2020 年 4 月", 2009, 5, 2020, 4)
     said("联邦劳动局《短时工作》工作簿（2026 年 11 月数据），2026 年 12 月 17 日下载", 2026, 11, 2026, 12, 17)
     # Giupponi, Landais and Lapeyre
@@ -927,7 +964,7 @@ def germany(F, Y, Q):
     assert first_back(series("gdp_real", "EA20"), "2019-Q4") == "2021-Q3"
     said("2020 年 4 月，欧盟宣布向成员国提供至多 1,000 亿欧元的资助", F["gll_april"][0], 4, F["gll_sure"][0] * 10)
     has("gll_april", "In April 2020"), has("gll_robust", "very robust negative correlation")
-    said("每多一人参加短时工作，不就业的人就少 0.27 人", F["gll_27"][0])
+    said("每多一人参加短时工作，平均对应着少 0.27 个不就业的人", F["gll_27"][0])
     has("gll_27", "is correlated with")
 
 
@@ -935,13 +972,22 @@ def central_banks(F, Y, Q):
     has("pc_liquidity", "providing liquidity to financial systems")
     told("ch23_goldstandard", "最后贷款人")
     z = F["fed_0315"]
-    said("联邦公开市场委员会当天把联邦基金利率的目标区间降到 0 到 1/4\\%", *z)
+    said("当天，美联储制定货币政策的联邦公开市场委员会（FOMC）把联邦基金利率的目标区间降到 0 到 1/4\\%", *z)
+    told("ch04_money", "FOMC，美联储制定货币政策的委员会")
+    told("ch04_money", "银行之间隔夜拆借准备金的利率，叫联邦基金利率")
+    say("\\chref{ch:money}讲过，联邦基金利率是银行之间隔夜拆借准备金的利率。")
     has("fed_0315", "0 to 1/4 percent")
     said("会至少增持 5,000 亿美元的国债与 2,000 亿美元的机构抵押贷款支持证券", *[x * 10 for x in F["fed_buy"]])
     has("fed_buy", "over coming months", "at least")
-    said("八天后，数额的上限取消了。3 月 23 日", 3, 23)
+    said("八天后的 3 月 23 日，美联储说", 3, 23)
+    say("国债与机构抵押贷款支持证券的购买不再定下数额")                  # the amounts of 15 March were floors (“at least”)
     assert (dt.date(2020, 3, 23) - dt.date(2020, 3, 15)).days == 8
     has("fed_full", "full range of authorities"), has("fed_0323", "in the amounts needed")
+    told("ch64_gfc", "池子发行住房抵押贷款支持证券卖给投资者")
+    say("\\chref{ch:gfc}讲过抵押贷款支持证券。", "机构抵押贷款支持证券，由房利美、房地美这类政府支持的机构担保（本书的解读）",
+        "外汇稳定基金是财政部掌管的一笔钱，原本用来干预汇率（本书的解读）",
+        "希腊国债的信用评级低于投资级，按平时的要求不能买（本书的解读）", "欧洲央行的决策机构管理委员会说")
+    has("ecb_greek", "waiver of the eligibility requirements"), has("ecb_everything", "The Governing Council")
     said("新设的几项工具合计提供至多 3,000 亿美元的新融资，财政部用外汇稳定基金出 300 亿美元的股本", F["fed_300"][0] * 10,
          F["fed_esf"][0] * 10)
     has("fed_pmccf", "Primary Market Corporate Credit Facility", "Secondary Market Corporate Credit Facility")
@@ -995,6 +1041,9 @@ def size(F, Y, Q):
     o = F["bl_okun"]
     said("布兰查德说，按今天的奥肯定律，产出少 1\\%，失业率高约 0.5 个百分点", *o)
     has("bl_okun", "roughly 0.5 percent")
+    said("倒过来，失业率每高 1 个百分点，产出少约 2\\%，比奥肯当年的约 3\\% 小（本书的计算）", 1, o[0] / o[1],
+         told("ch38_phillips", w)[-1])
+    assert o[0] / o[1] < told("ch38_phillips", w)[-1]
     g = F["bl_15"]
     said("产出若高出潜在水平 5\\%，失业率就比自然率低约 2.5 个百分点", *g)
     assert g[0] * o[1] == g[1]
@@ -1008,7 +1057,7 @@ def size(F, Y, Q):
     has("bl_05", "hardly something to lose sleep over")
     said("他说，这样的上升甚至是可取的，因为美联储早就想让通胀超过 2\\% 的目标", F["bl_desirable"][0])
     has("bl_desirable", "overshoot its 2 percent inflation target")
-    said("斜率取 Nakamura 等更大的估计，约 0.5，也只升约 1.25 个百分点", F["bl_nakamura"][0], F["bl_125"][0])
+    said("这个斜率若取 Nakamura 等更大的估计，约 0.5，通胀也只升约 1.25 个百分点", F["bl_nakamura"][0], F["bl_125"][0])
     assert g[1] * F["bl_nakamura"][0] == F["bl_125"][0]
     has("bl_deanchor", "might well deanchor")
     k = F["bl_kennedy"]
@@ -1027,6 +1076,8 @@ def debate(F, Y, Q):
     has("bbd_third", "one-third or more"), has("bbd_sense", "won’t return to their old jobs")
     has("bbd_hedge", "could be too small or too large")
     has("bbd_impede", "irrespective of the employer’s commercial outlook", "impede reallocation")
+    has("bbd_airline", "airlines"), has("bbd_delay", "In circumstances like these")
+    say("他们以航空业为例说，在这类情形下")
     said("对大多数工人，额外的 600 美元让失业救济超过了原来的工资", F["bbd_600"][0])
     has("bbd_delay", "during the crisis and afterward")
     has("abr_name", "KATHARINE ABRAHAM"), has("abr_lessconc", "much less concerned")
@@ -1041,11 +1092,15 @@ def debate(F, Y, Q):
     has("gd_liquidity", "liquidity support"), has("gd_ackn", "Davis acknowledges that point")
     has("gd_learning", "alter what is efficient going forward")
     has("abr_uncomf", "uncomfortable to defend")
-    said("可许多州管理失业保险的计算机系统做不到，只好一律加 600 美元", F["abr_flat"][0])
-    has("abr_flat", "far preferable"), has("abr_systems", "state computer systems")
+    said("她说，提高替代率比每周一律加 600 美元要好得多", F["abr_flat"][0])
+    has("abr_flat", "far preferable", "per week"), has("abr_systems", "state computer systems", "does not appear to be a feasible")
     has("abr_harddis", "hard to disagree"), has("abr_hardassess", "hard to assess the longer-term outlook")
     has("gll_bbd", "Barrero et al."), has("gll_brakeui", "general brake"), has("gll_brakestw", "specific brake")
     has("gll_compl", "strong complementarities"), has("gll_exclude", "cannot exclude")
+    has("gll_italy2", "below the median of labor productivity", "twice as likely", "during the Great Recession")
+    has("gll_small", "clearly supports the idea that short-time work slows down reallocation", "remains small")
+    say("他们引的研究说，大衰退期间，危机前劳动生产率已低于中位数的意大利企业，选短时工作的可能性高出一倍",
+        "他们说，这清楚地支持短时工作拖慢再配置的看法，可估计的作用仍然小")
     has("gd_vr_costly", "long-term, costly process"), has("gd_vanreenen", "balance protection and reallocation")
     # the second debate
     said("\\subsubsection{1.9 万亿美元是不是太多}", F["bos_19"][0])
@@ -1055,7 +1110,7 @@ def debate(F, Y, Q):
     said("若潜在产出今年仍低 1\\%，需求能填的缺口只有 6,800 亿美元", p[0], F["bl_680"][1] * 10)
     assert p[1] == F["bl_680"][0] == 2021
     s = F["bl_16"]
-    said("2020 年家庭多攒了约 1.6 万亿美元，会花掉一部分", s[0], s[1])
+    said("2020 年家庭多攒了约 1.6 万亿美元，很可能会花掉一部分", s[0], s[1])
     has("bl_16", "will be partly spent"), has("bl_central", "this is not my central scenario")
     said("萨默斯（Lawrence H. Summers，1954 年生）", 1954)
     assert "Summers, Lawrence H.（n79047451；出生日期一栏 1954-11-30）" in block()[2]["loc57"]
@@ -1063,14 +1118,18 @@ def debate(F, Y, Q):
     has("pc21_title", "Press Conference")
     said("2021 年 3 月 17 日，鲍威尔在记者会上说，2 月的失业率仍高，为 6.2\\%", 2021, 3, 17, 2, F["pc21_u"][0])
     assert "March 17, 2021" in version("pc21_73")
-    has("pc21_u", "in February"), has("pc21_transient", "transient effects")
+    has("pc21_u", "in February"), has("pc21_transient", "are likely to have only transient effects")
     said("FOMC 成员对今年通胀预测的中位数是 2.4\\%", F["pc21_24"][0])
     has("pc21_dinner", "once per night"), has("pc21_modest", "relatively modest increases")
     has("pc21_supply", "very dynamic"), has("pc21_bulge", "one-time sort of bulge")
     said("他说，通胀预期牢牢锚定在 2\\% 附近，往后的通胀不会因此改变", F["pc21_bulge"][0])
-    b = F["bos_03"]
-    said("Barnichon、Oliveira 与 Shapiro 2021 年 10 月估计，救援计划每年把通胀推高约 0.3 个百分点，直到 2022 年",
+    b = F["bos_core"]
+    assert b == F["bos_03"]
+    said("Barnichon、Oliveira 与 Shapiro 2021 年 10 月估计，救援计划每年把核心个人消费支出物价的通胀推高约 0.3 个百分点，直到 2022 年",
          F["bos_no"][0], 10, b[0], b[1])
+    has("bos_core", "core personal consumption expenditures (PCE) inflation")
+    say("核心通胀不算食品与能源（本书的解读）")
+    has("pc21_likely", "our most likely case"), say("他接着说，这仍是他们最可能的情形")
     has("bos_title", "Back to the ’60s")
     said("他们假定长期通胀预期像过去 20 年那样牢牢锚定", F["bos_anchor"][0])
     said("他们说，这离 1960 年代的严重过热还很远", F["bos_farcry"][0])
@@ -1078,8 +1137,11 @@ def debate(F, Y, Q):
     has("pc21_poss", "different possibilities"), has("pc21_unusual", "very unusual situation")
     has("bos_rests", "transitory nature", "stability of longer-run inflation expectations")
     j = F["jl_3"]
-    said("Jordà、Liu、Nechio 与 Rivera-Reyes 2022 年 3 月估计，财政支持到 2021 年底把美国的通胀推高了约 3 个百分点",
-         F["jl_no"][0], 3, j[1], j[0])
+    said("Jordà、Liu、Nechio 与 Rivera-Reyes 2022 年 3 月说，从 2021 年上半年起，美国的通胀越来越高于其他发达国家",
+         F["jl_no"][0], 3, F["jl_diverge"][0])
+    has("jl_diverge", "outpaced inflation in other developed countries")
+    said("他们估计，财政支持可能促成了这个差距，到 2021 年底把美国的通胀推高了约 3 个百分点", j[1], j[0])
+    has("jl_3", "may have contributed to this divergence")
     has("jl_no", "March 28, 2022"), has("jl_title", "Why Is U.S. Inflation Higher")
     has("jl_unc", "considerable uncertainty"), has("jl_upper", "upper range"), has("jl_smaller", "much smaller")
     has("jl_deflation", "outright deflation")
@@ -1103,6 +1165,11 @@ def sources_box(F, Y, Q):
     said("2009 年 5 月的人数，工作簿是 146.9 万，研究处写约 140 万", 2009, 5, k["2009-05"] / 1e4, F["wd_2009"][1] * 100)
     say("两者的出入本书没有查到说明")
     said("12 月 9,000 亿美元的救济，本书只据 Barnichon 等与布兰查德的转述", 12, F["bos_22"][2] * 10)
+    said("这次救济把每周另加的失业补偿改成多少，本书没有读到原文；救援计划第 9013 条只改了截止日", F["arp_fpuc"][0])
+    has("arp_sept6", "striking ‘‘March 14, 2021’’")
+    said("经济影响补助在表 2.6 的月度数据里没有单列，它计在其他一项里，据的是经济分析局 2021 年 5 月的那张表", 2.6, 2021,
+         5)
+    assert "table 2.6" in _series_meta()["series"]
     has("loc_scholz", "Scholz, Olaf, 1958-"), has("loc_scholz_born", "born June 14, 1958")
     has("loc_heil", "Heil, Hubertus"), has("loc_heil_born", "(b. 1972; MdB)")
     said("海尔的标目没有生卒年，来源注引 2006 年的一本书，写他生于 1972 年、是联邦议院议员", F["loc_heil_src"][0],
@@ -1112,21 +1179,32 @@ def sources_box(F, Y, Q):
 def legacy(F, Y, Q):
     said("2021—2023 年的通胀，是\\chref{ch:inflation21}的题目", 2021, 2023)
     say("赤字与债务会不会逼央行让步，是\\chref{ch:fiscaldominance}的题目")
+    sr, k = series("saving_rate"), series("kug_workers", "DE")
+    assert sr.index[-1] == "2026-10" and k.index[-1] == "2026-05" and sr["2026-10"] < sr["2020-02"]
+    said("按 2026 年 12 月 17 日下载的数据，美国的个人储蓄率 2026 年 10 月是 4.1\\%，比 2020 年 2 月的 7.5\\% 还低", 2026,
+         12, 17, 2026, 10, sr["2026-10"], 2020, 2, sr["2020-02"])
+    k19 = k["2019-01":"2019-12"].mean()
+    said("德国领短时工作津贴的人，2026 年 5 月约 14.5 万，与 2019 年的平均相当（本书的计算）", 2026, 5, k["2026-05"] / 1e4,
+         2019)
+    assert abs(k["2026-05"] / k19 - 1) < 0.01
+    said("2023 年以来，人数最多的月份也不到 2020 年 4 月的十分之一（本书的核对）", 2023, 2020, 4)
+    assert k.idxmax() == "2020-04" and k["2023-01":].max() < k.max() / 10
 
 
 def takeaways(F, Y, Q):
     uu, ud = series("unemp", "US"), series("unemp", "DE")
-    said("\\item 2020 年春，美国的失业率从 3.5\\% 跳到 14.8\\%，德国最高只到 3.9\\%", 2020, uu["2020-02"], uu["2020-04"],
+    said("\\item 2020 年春，美国的失业率从 3.5\\% 跳到 14.8\\%，德国此后最高只到 3.9\\%", 2020, uu["2020-02"], uu["2020-04"],
          peak(ud))
     fall = [growth(series("gdp_real", c)["2019-Q4"], series("gdp_real", c)["2020-Q2"]) for c in ("US", "DE")]
     say("两国的产出都跌了一成左右")
     assert all(-11.5 < f < -8.5 for f in fall)
-    said("在他们的一个基准情形里，乘数恰好是 1", F["glsw_mult1"][0])
+    said("在他们一个示例性的基准情形里，乘数恰好是 1", F["glsw_mult1"][0])
     k = series("kug_workers", "DE")
     said("储蓄率一度升到 31.8\\%；德国用短时工作保住岗位，2020 年 4 月有 600 万人领津贴", series("saving_rate").max(), 2020, 4,
          None)
     assert 595e4 < k["2020-04"] < 605e4
-    said("\\item 布兰查德担心 1.9 万亿美元太多；Jordà 等事后估计财政支持把通胀推高约 3 个百分点", F["bos_19"][0], F["jl_3"][0])
+    said("\\item 布兰查德担心 1.9 万亿美元太多，鲍威尔与 Barnichon 等认为通胀的作用有限；Jordà 等事后估计，财政支持可能把通胀推高约 3 "
+         "个百分点", F["bos_19"][0], F["jl_3"][0])
     # the self-check
     r = F["glsw_rowe"]
     said("一半的部门产出减少 100\\% 与所有部门产出减少 50\\%，为什么不一样？", r[0], r[2])
@@ -1136,7 +1214,7 @@ def takeaways(F, Y, Q):
 
 
 def ending(F, Y, Q):
-    said("2020 年 3 月 15 日晚上，鲍威尔说，美联储没有工具把钱送到个人手里", 2020, 3, 15)
+    said("2020 年 3 月 15 日晚上，鲍威尔说，美联储没有工具直接帮到个人", 2020, 3, 15)
     has("pc_notools", "we don’t have the tools to reach individuals")
     said("2021 年 3 月，鲍威尔预计物价会有一次性的鼓包", 2021, 3)
 
@@ -1221,13 +1299,18 @@ EVENTS = [(GUIDE, "ch72_chinacredit", GUIDE),
           ("耶伦（Janet L. Yellen，1946 年生）", "ch65_frictions", "耶伦（Janet L. Yellen，1946 年生）"),
           ("布兰查德（Olivier Blanchard，1948 年生）", "ch57_labor", "布兰查德（Olivier Blanchard，1948 年生）"),
           ("萨默斯（Lawrence H. Summers，1954 年生）", "ch70_stagnation", "萨默斯（Lawrence H. Summers，1954 年生）"),
+          ("这比退税研究的约 25\\% 小得多，因为单资产模型里家庭的财富多", "ch71_heterogeneity",
+           "单资产模型的财富一多，边际消费倾向就小"),
+          ("美联储制定货币政策的联邦公开市场委员会（FOMC）", "ch04_money", "FOMC，美联储制定货币政策的委员会"),
+          ("联邦基金利率是银行之间隔夜拆借准备金的利率", "ch04_money", "银行之间隔夜拆借准备金的利率，叫联邦基金利率"),
           (NEXT, "ch74_inflation21", "\\guidequestion{" + NEXT + "}")]
 # the chapters this chapter names, with their files
 LATER = {"ch:chinacredit": "ch72_chinacredit", "ch:consensus": "ch55_consensus", "ch:consumption": "ch39_consumption",
          "ch:fiscaldominance": "ch75_fiscaldominance", "ch:goldstandard": "ch23_goldstandard",
          "ch:heterogeneity": "ch71_heterogeneity", "ch:inflation21": "ch74_inflation21",
          "ch:multipliers": "ch68_multipliers", "ch:phillips": "ch38_phillips", "ch:say": "ch20_say",
-         "ch:stagnation": "ch70_stagnation", "ch:wicksell": "ch25_wicksell", "ch:zlb": "ch66_zlb"}
+         "ch:stagnation": "ch70_stagnation", "ch:wicksell": "ch25_wicksell", "ch:zlb": "ch66_zlb",
+         "ch:money": "ch04_money", "ch:gfc": "ch64_gfc"}
 # the chapters that point here
 POINTERS = ("ch39_consumption", "ch66_zlb", "ch68_multipliers", "ch70_stagnation", "ch71_heterogeneity",
             "ch74_inflation21", "parts")
@@ -1269,7 +1352,7 @@ ITEM_OF = {"pc20_73": "fomcpc2020", "fed0315_73": "fomc2020mar", "fed0323_73": "
            "cares_73": "cares2020", "arp_73": "arp2021", "glsw21_73": "glsw2022", "gll22_73": "gll2022",
            "bbd20_73": "bbd2020", "bbdc20_73": "bbdc2020", "cgw20_73": "cgw2020", "blanchard21_73": "blanchard2021",
            "pc21_73": "fomcpc2021", "bos21_73": "bos2021", "jlnr22_73": "jlnr2022", "loc_scholz73": "loc73",
-           "loc_heil73": "loc73"}
+           "loc_heil73": "loc73", "beaeff21_73": "beaeff2021"}
 DATA_ITEMS = {"bea2026m", "eurostat2026", "ba2026", "mts2026"}
 OWN = set(ITEM_OF.values()) | DATA_ITEMS
 # the works of other chapters' blocks this chapter cites
@@ -1302,6 +1385,8 @@ def pages(src: str, pattern: str) -> str:
 
 def page_list(src: str) -> str:
     """What the bibliography says of the pages of a document."""
+    if src == "beaeff21_73":
+        return "PDF 第 1 页（表上没有印刷页码）"
     off = OFFSETS[src]
     head = {"cgw20_73": "摘要（PDF 第 3 页）与"}.get(src, "")
     printed = pages(src, r"p\. (\d+) \(PDF p\. \d+\)")
@@ -1404,7 +1489,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 73")
 
 
-MARKERS = {"本书的解读": 26, "本书的计算": 23, "本书的概括": 10, "本书的设定": 2, "本书的核对": 5}
+MARKERS = {"本书的解读": 39, "本书的计算": 25, "本书的概括": 10, "本书的设定": 2, "本书的核对": 6, "本书的推导": 1}
 KEY_TERMS = (("短时工作", "Kurzarbeit，short-time work"), ("跨期替代弹性", "intertemporal elasticity of substitution"),
              ("凯恩斯式供给冲击", "Keynesian supply shock"), ("劳动力囤积", "labor hoarding"),
              ("薪资保护计划", "Paycheck Protection Program，PPP"), ("再配置冲击", "reallocation shock"))
@@ -1498,7 +1583,7 @@ def counts() -> None:
         assert t.count(bold) == 1, bold
         assert body.index(term) == body.index(bold) + len("\\textbf{"), term
     # the colours of the captions (STYLE §7)
-    for words in ("琥珀色虚线", "朱红色", "橙色", "浅蓝色细线", "灰色点线"):
+    for words in ("琥珀色虚线", "朱红色", "绿色", "浅蓝色细线", "灰色点线"):
         assert words in t, words
     print("ok " + "，".join(f"{w_} {t.count(w_)}" for w_ in MARKERS))
 

@@ -1,7 +1,7 @@
 """Figures for Chapter 73 (疫情冲击与财政应对).
 
 Style as in fig_ch72.py (docs/STYLE.md §7): bold titles that state the point, direct labels in the colour of their
-series, no legends. Income is MONEY, the saving rate PRICE, short-time work EXTERNAL; the second series of a panel is
+series, no legends. Income is MONEY, the saving rate PRICE, short-time work OUTPUT (the labour market, as the real economy); the second series of a panel is
 AMBER, dashed (4, 2) with squares; a third series of the same unit is a light tint of the first colour, thin
 (STYLE §7.1). Reference lines are MUTED and dotted.
 All numbers come from checks/check_ch73.py: income_panel() and saving_panel() (BEA, NIPA table 2.6, snapshot
@@ -18,7 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "checks"))
 import check_ch73 as C
-from style import AMBER, EXTERNAL, FIG_W, LIGHT, MONEY, MUTED, PRICE, T, clean_axes, figure, halo, tint
+from style import AMBER, FIG_W, LIGHT, MONEY, MUTED, OUTPUT, PRICE, T, clean_axes, figure, halo, tint
 
 SECOND = dict(color=AMBER, dashes=(4, 2), marker="s")
 DOT = dict(color=MUTED, lw=0.8, dashes=(1, 2), zorder=2)
@@ -99,7 +99,7 @@ def pan_us():
 def pan_jobs():
     """(a) The unemployment rates of the United States (MONEY) and Germany (AMBER dashed with squares), seasonally
     adjusted, January 2019 to December 2023. (b) Short-time workers in Germany, all kinds, millions, January 2008 to
-    May 2026 (EXTERNAL), with dotted lines at May 2009 and April 2020."""
+    May 2026 (OUTPUT), with dotted lines at May 2009 and April 2020."""
     a, b = C.unemployment_panel(), C.kurzarbeit_panel()
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(FIG_W, 4.6), gridspec_kw=dict(hspace=0.5))
     fig.subplots_adjust(left=0.09, right=0.84, top=0.94, bottom=0.07)
@@ -129,12 +129,12 @@ def pan_jobs():
     w = b["workers"]
     for m in b["marks"]:
         a2.axvline(C.month_value(m), **DOT)
-    a2.plot(xk, w, color=EXTERNAL, lw=1.5, zorder=6)
+    a2.plot(xk, w, color=OUTPUT, lw=1.5, zorder=6)
     i09, i20 = b["months"].index("2009-05"), b["months"].index("2020-04")
     for i, s in ((i09, T(f"2009 年 5 月\n{w[i09]:.2f}", f"May 2009\n{w[i09]:.2f}")),
                  (i20, T(f"2020 年 4 月\n{w[i20]:.2f}", f"April 2020\n{w[i20]:.2f}"))):
-        a2.plot([xk[i]], [w[i]], ls="none", marker="o", ms=3.6, color=EXTERNAL, mec="white", mew=0.5, zorder=7)
-        _text(a2, xk[i] + 0.35, w[i] + (0.3 if i == i09 else -0.2), s, EXTERNAL, va="bottom" if i == i09 else "top")
+        a2.plot([xk[i]], [w[i]], ls="none", marker="o", ms=3.6, color=OUTPUT, mec="white", mew=0.5, zorder=7)
+        _text(a2, xk[i] + 0.35, w[i] + (0.3 if i == i09 else -0.2), s, OUTPUT, va="bottom" if i == i09 else "top")
     a2.set_xlim(2007.6, 2026.6)
     a2.set_xticks(range(2008, 2027, 3))
     a2.set_ylim(0, 6.6)

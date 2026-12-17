@@ -11,7 +11,9 @@ the Bundestag's report of its sitting of 13 March 2020 and its research service'
 Lorenzoni, Straub and Werning (version of September 2021); Giupponi, Landais and Lapeyre (JEP, Spring 2022); Barrero,
 Bloom and Davis (Brookings Papers, Summer 2020) with Katharine Abraham's comment and the general discussion; Coibion,
 Gorodnichenko and Weber (IZA DP 13604); Blanchard's PIIE blog of 18 February 2021; the FRBSF Economic Letters 2021-27
-and 2022-07; the Library of Congress's records of Olaf Scholz and Hubertus Heil.
+and 2022-07; the BEA's table of the effects of the pandemic programmes on personal income (2021Q1 second, 27 May
+2021; no printed page numbers, so its rows give the PDF page only); the Library of Congress's records of Olaf Scholz
+and Hubertus Heil.
 
 The .json of pandemic_facts lists every document with a URL and the SHA-256 of the copy read. This script fetches
 each into the cache with verify_web_quotes.fetch (curl's user agent, as each source names). A PDF whose hash differs

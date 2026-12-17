@@ -53,3 +53,13 @@ Notes for the later chapters:
   “劳动市场对通胀的贡献” (Ch 57). Keep them in the written chapter (the guide's goals) or bring those checks up to date
   when Chapter 74 is written; run every chapter's check before the commit. `checks/check_ch57.py`'s expectation of
   Chapter 70 (a phrase of its stub) was brought up to date with Chapter 73.
+- A table without printed page numbers (the BEA's effects table in Chapter 73) is cited by its PDF page alone:
+  juan “PDF p. N”, a SPECIAL entry in the check, and “PDF 第 N 页（表上没有印刷页码）” in the bibliography.
+- Explain at first use every institution and legal term a reader may not know (the author, 2026-12-16): Chapter 73's
+  review found 合格的孩子, 户主身份, 条例, 联邦劳动局, 外汇稳定基金, 机构抵押贷款支持证券 and the ECB's Governing
+  Council unexplained. A pointer to the chapter that explained a term (\chref{ch:gfc}讲过…) is enough.
+- Chapter 74's series: `data/fetch/inflation21_series.py` (BIS policy rates and long CPI for 30 economies, Eurostat's
+  euro-area PPI and HICP, the BEA's PCE prices) prints its doc and exits unless given exactly one folder: reviewers do
+  not run it. www.resmigazete.gov.tr (Turkey's Official Gazette) timed out: not retried, so the dismissals of the
+  CBRT's governors are not dated from it.
+

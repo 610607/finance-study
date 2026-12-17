@@ -73,3 +73,13 @@ shock) are checked against their text.
 CBO, OECD, GAO and congress.gov refused access: no CBO estimates or bill summaries; the December 2020 relief of $900
 billion is only as Barnichon et al. and Blanchard report it. Summers's own article was not read (quoted after
 Barnichon et al.). The published AER version of GLSW was not checked. BLS refused access. The 史料说明 says so.
+
+## 4. After the review
+
+The editor's round added the BEA's table “Effects of Selected Federal Pandemic Response Programs on Personal Income,
+2021Q1 Second” (release date 27 May 2021; www.bea.gov answered 200): table 2.6's line “Other” of government social
+benefits holds the economic impact payments (an “Of which” line, its note 5). The table prints no page numbers: its
+rows give “PDF p. 1” and `checks/check_ch73.py` treats it as a special case. The FPUC amount after December 2020 was
+not found in the sources read: ARP section 9013 only strikes “March 14, 2021” and inserts “September 6, 2021”; the
+December 2020 law was not obtained (congress.gov refuses), so the text gives no weekly amount for 2021.
+

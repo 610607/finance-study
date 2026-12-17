@@ -53,7 +53,7 @@ cares_fpuc,美国,2020,,600,,,cares_73,p. 318 (PDF p. 38),an additional amount o
 cares_july,美国,2020,,31;2020,,,cares_73,p. 319 (PDF p. 39),"ending on or before July 31, 2020",section 2104(e)(2)
 cares_6428,美国,2020,,6428;2020,,,cares_73,p. 335 (PDF p. 55),SEC. 6428. 2020 RECOVERY REBATES FOR INDIVIDUALS.,section 2201 inserts section 6428 into the Internal Revenue Code
 cares_1200,美国,2020,,1200;2400,,,cares_73,p. 335 (PDF p. 55),"$1,200 ($2,400 in the case of eligible individuals filing a joint return), plus",section 6428(a)(1)
-cares_500,美国,2020,,500,,,cares_73,p. 335 (PDF p. 55),an amount equal to the product of $500 multiplied by the number of qualifying children,section 6428(a)(2)
+cares_500,美国,2020,,500;24,,,cares_73,p. 335 (PDF p. 55),an amount equal to the product of $500 multiplied by the number of qualifying children (within the meaning of section 24(c)),section 6428(a)(2)
 cares_5pct,美国,2020,,5,,,cares_73,p. 335 (PDF p. 55),by 5 percent of so much of the taxpayer’s adjusted gross income as exceeds,section 6428(c)
 cares_150k,美国,2020,,150000,,,cares_73,p. 335 (PDF p. 55),"$150,000 in the case of a joint return",section 6428(c)(1)
 cares_112k,美国,2020,,112500,,,cares_73,p. 335 (PDF p. 55),"$112,500 in the case of a head of household",section 6428(c)(2)
@@ -111,7 +111,8 @@ bbd_impede,美国,2020,,,,,bbd20_73,p. 329 (PDF p. 1),"Unemployment benefit leve
 bbd_hedge,美国,2020,,,,,bbd20_73,p. 331 (PDF p. 3),our adjustment could be too small or too large for the current episode,the hedge on the permanent share
 bbd_600,美国,2020,,600,,,bbd20_73,p. 357 (PDF p. 29),"For most workers, the extra $600 pushes total unemployment benefits to levels that exceed their previous earnings.",section III
 bbd_continuity,美国,2020,,,,,bbd20_73,p. 359 (PDF p. 31),"If there is social value to business continuity that exceeds the private value captured by owners, employees, suppliers, and customers, then taxpayer subsidies that encourage the operation of temporarily unprofitable businesses might create positive social value.","their own concession, on the PPP"
-bbd_delay,美国,2020,,,,,bbd20_73,p. 361 (PDF p. 33),employee-retention subsidies delay the redeployment of workers and other productive inputs to more efficient uses during the crisis and afterward,section III
+bbd_airline,美国,2020,,,,,bbd20_73,p. 361 (PDF p. 33),Other major US airlines also plan to cut employment this fall.,"section III, the example of the airlines"
+bbd_delay,美国,2020,,,,,bbd20_73,p. 361 (PDF p. 33),"In circumstances like these, employee-retention subsidies delay the redeployment of workers and other productive inputs to more efficient uses during the crisis and afterward",section III
 abr_name,美国,2020,,,,,bbdc20_73,p. 372 (PDF p. 1),KATHARINE ABRAHAM,the discussant
 abr_serious,美国,2020,,,,,bbdc20_73,p. 377 (PDF p. 6),"The more serious problem, in my view, is that without federal action too many adversely affected workers will be unable to sustain themselves and their families.",Abraham
 abr_noevidence,美国,2020,,,,,bbdc20_73,p. 377 (PDF p. 6),early analyses have found no evidence that the higher benefits payable under the CARES Act have raised unemployment,"Abraham, citing the early studies"
@@ -138,7 +139,7 @@ bl_date,美国,2021,,18;2021,,,blanchard21_73,web page,"February 18, 2021",the d
 bl_gap,美国,2021,,2020;4;1.7;2.5;4.2;900,,,blanchard21_73,web page,"this CBO estimate implies an output gap in 2020 Q4 of 1.7% + 2.5% = 4.2%, or, in nominal terms, about $900 billion",the output gap
 bl_680,美国,2021,,2021;680,,,blanchard21_73,web page,Then the output gap that could be filled in 2021 by an increase in demand is only $680 billion.,with potential output 1 per cent lower
 bl_28,美国,2021,,900;2020;2.8,,,blanchard21_73,web page,it will come on top of the $900 billion program passed in December 2020—a total of $2.8 trillion,the December 2020 package
-bl_16,美国,2021,,2020;1.6,,,blanchard21_73,web page,"the excess household savings accumulated in 2020, to the tune of about $1.6 trillion, will be partly spent",excess savings
+bl_16,美国,2021,,2020;1.6,,,blanchard21_73,web page,"it is also likely that the excess household savings accumulated in 2020, to the tune of about $1.6 trillion, will be partly spent",excess savings
 bl_m,美国,2021,,0.5;1;0.3;0.4;0.7;2.3,,,blanchard21_73,web page,"If c=0.5, the multiplier is 1. If c=0.3, the multiplier is 0.4. If c=0.7, the multiplier is 2.3.",m = c/(1-c)
 bl_formula,美国,2021,,1,,,blanchard21_73,web page,"m=c/(1-c), where m is the multiplier and c is the marginal propensity to consume",the textbook tax-cut multiplier
 bl_mean,美国,2021,,2195.5;1845;1.2,,,blanchard21_73,web page,"is equal to 2195.5/1845, or 1.2",the mean overall multiplier from the CEA's 2014 table
@@ -162,10 +163,12 @@ pc21_24,美国,2021,,2.4,,,pc21_73,p. 3 (PDF p. 3),The median inflation projecti
 pc21_mpc,美国,2021,,,,,pc21_73,p. 28 (PDF p. 28),the marginal propensity to consume,answering Don Lee on excess savings
 pc21_bulge,美国,2021,,2,,,pc21_73,p. 29 (PDF p. 29),"a one-time sort of bulge in, in prices, but it won’t change inflation going forward, because inflation expectations are strongly anchored around 2 percent",the same answer
 pc21_poss,美国,2021,,,,,pc21_73,p. 29 (PDF p. 29),There are different possibilities.,the same answer
+pc21_likely,美国,2021,,,,,pc21_73,p. 29 (PDF p. 29),"Nonetheless, that, that is our most likely case.",the same answer
 pc21_unusual,美国,2021,,,,,pc21_73,p. 29 (PDF p. 29),"very unusual situation to have all these savings and this, this amount of fiscal support and monetary policy support",the same answer
 bos_title,美国,2021,,60,,,bos21_73,p. 1 (PDF p. 1),Is the American Rescue Plan Taking Us Back to the ’60s?,the title
 bos_no,美国,2021,,2021;27;18;2021,,,bos21_73,p. 1 (PDF p. 1),"2021-27 | October 18, 2021",the number and date
 bos_03,美国,2021,,0.3;2022,,,bos21_73,p. 1 (PDF p. 1),pushing up inflation by about 0.3 percentage point per year through 2022,the summary
+bos_core,美国,2021,,0.3;2022,,,bos21_73,p. 1 (PDF p. 1),translates into only a temporary increase in core personal consumption expenditures (PCE) inflation of about 0.3 percentage point per year through 2022,the opening
 bos_22,美国,2021,,2.2;2020;900,,,bos21_73,p. 1 (PDF p. 1),Beginning with the $2.2 trillion CARES Act in March 2020 and followed by $900 billion of additional relief in December,the sizes
 bos_19,美国,2021,,1.9,,,bos21_73,p. 1 (PDF p. 1),$1.9 trillion American Rescue Plan (ARP) this past March,the size
 bos_summers,美国,2021,,,,,bos21_73,p. 1 (PDF p. 1),there is a chance that macroeconomic stimulus on a scale closer to World War II levels than normal recession levels will set off inflationary pressures of a kind we have not seen in a generation,quoting Summers (2021)
@@ -174,7 +177,8 @@ bos_farcry,美国,2021,,1960,,,bos21_73,p. 4 (PDF p. 4),it is still a far cry fr
 bos_rests,美国,2021,,,,,bos21_73,p. 5 (PDF p. 5),"The impact of the ARP on inflation rests on the transitory nature of the fiscal spending increase, but also on the stability of longer-run inflation expectations.",the conclusion
 jl_title,美国,2022,,,,,jlnr22_73,p. 1 (PDF p. 1),Why Is U.S. Inflation Higher than in Other Countries?,the title
 jl_no,美国,2022,,2022;7;28;2022,,,jlnr22_73,p. 1 (PDF p. 1),"2022-07 | March 28, 2022",the number and date
-jl_3,美国,2022,,3;2021,,,jlnr22_73,p. 1 (PDF p. 1),by raising inflation about 3 percentage points by the end of 2021,the summary
+jl_3,美国,2022,,3;2021,,,jlnr22_73,p. 1 (PDF p. 1),may have contributed to this divergence by raising inflation about 3 percentage points by the end of 2021,the summary
+jl_diverge,美国,2022,,2021,,,jlnr22_73,p. 1 (PDF p. 1),"since the first half of 2021, U.S. inflation has increasingly outpaced inflation in other developed countries",the summary
 jl_u,美国,2022,,14.7;2020;3.8;2022,,,jlnr22_73,p. 1 (PDF p. 1),Unemployment recovered from a high of 14.7% in April 2020 to 3.8% in February 2022.,the opening
 jl_unc,美国,2022,,,,,jlnr22_73,p. 4 (PDF p. 4),this relatively sizable contribution is estimated with considerable uncertainty because the available sample is too short for any greater precision,their hedge
 jl_upper,美国,2022,,,,,jlnr22_73,p. 5 (PDF p. 5),Our estimates fall in the upper range of findings from other recent research,their hedge
@@ -295,7 +299,7 @@ gll_april,国际,2022,,2020,,,gll22_73,p. 34 (PDF p. 7),"In April 2020, the Euro
 gll_admin,国际,2022,,,,,gll22_73,p. 36 (PDF p. 9),The figure builds on administrative data from Germany,Germany and Italy
 gll_smaller,国际,2022,,,,,gll22_73,p. 36 (PDF p. 9),short-time work clearly insures smaller shocks,their Figure 2
 bl_nakamura,美国,2021,,0.5,,,blanchard21_73,web page,"Even taking larger estimates of the slope coefficients, such as those around 0.5",Nakamura et al.
-bl_assume,美国,2021,,,,,blanchard21_73,web page,Assuming that inflation expectations were not deanchored,the condition of the arithmetic
+bl_assume,美国,2021,,,,,blanchard21_73,web page,"Assuming that inflation expectations were not deanchored, and thus did not respond to actual inflation",the condition of the arithmetic
 bl_pot1,美国,2021,,1;2021,,,blanchard21_73,web page,"Suppose, conservatively, that potential output will still be down by 1 percent in 2021",on the output gap
 bl_taxcut,美国,2021,,,,,blanchard21_73,web page,Recall the textbook formula for the multipliers associated with tax cuts,on the multipliers
 bl_kennedy,美国,2021,,1961;1967,,,blanchard21_73,web page,"From 1961 to 1967, the Kennedy and Johnson administrations ran the economy above potential",the 1960s
@@ -304,3 +308,11 @@ bt_bundesrat,德国,2020,,,,,bt0313_73,web page,die nicht der Zustimmung des Bun
 bl_takeoff,美国,2021,,,,,blanchard21_73,web page,"If inflation were to take off, there would be two scenarios",on the Fed
 bl_tighten,美国,2021,,,,,blanchard21_73,web page,another—more likely—in which the Fed would tighten monetary policy,on the Fed
 bl_neither,美国,2021,,,,,blanchard21_73,web page,Neither of these two scenarios is ideal.,on the Fed
+bl_jan20,美国,2021,,2020;3.5;1953,,,blanchard21_73,web page,"In January 2020, the unemployment rate was 3.5 percent, the lowest since 1953",on the output gap
+bl_close,美国,2021,,,,,blanchard21_73,web page,output was probably very close to potential,on the output gap
+gll_might,国际,2022,,,,,gll22_73,p. 36 (PDF p. 9),two elements suggest that these costs might be significant,the moral hazard costs of short-time work
+gll_italy2,国际,2022,,,,,gll22_73,p. 48 (PDF p. 21),Italian firms that were already below the median of labor productivity before the onset of the recession were twice as likely to select into short-time work during the Great Recession,the evidence of Giupponi and Landais (2020b)
+gll_small,国际,2022,,,,,gll22_73,p. 48 (PDF p. 21),"While this clearly supports the idea that short-time work slows down reallocation, the magnitude of the estimated effects remains small.",the same passage
+beaeff_title,美国,2021,,2021;1,,,beaeff21_73,PDF p. 1,"Effects of Selected Federal Pandemic Response Programs on Personal Income, 2021Q1 Second",the title of the table
+beaeff_date,美国,2021,,27;2021,,,beaeff21_73,PDF p. 1,"Release Date: May 27, 2021",the release date
+beaeff_eip,美国,2021,,,,,beaeff21_73,PDF p. 1,"Economic impact payments, initially established by the CARES Act, provide direct payments to individuals.","note 5 of the table, to the line 'Economic impact payments', an 'Of which' line under line 29 'Other' of government social benefits to persons"
