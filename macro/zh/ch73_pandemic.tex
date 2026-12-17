@@ -1,4 +1,5 @@
-% 第 73 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 73 章”，写法见 docs/STYLE.md。
+% 第 73 章。数字与算例：checks/check_ch73.py；图：figsrc/fig_ch73.py。
+% 史料：pandemic_facts（data/fetch/pandemic73.py）；数据：pandemic_series（data/fetch/pandemic_series.py）与 zlb_policy（第 66 章）。第 20、32、38、39、55、66、68、70、71、72 章的说法，各用原章的正文。
 \chapter{疫情冲击与财政应对}\label{ch:pandemic}
 
 \begin{chapterguide}
@@ -12,4 +13,294 @@
 \guideprereq{\chref{ch:heterogeneity}\enspace\nameref{ch:heterogeneity}；\chref{ch:multipliers}\enspace\nameref{ch:multipliers}}
 \end{chapterguide}
 
-\chapterstub
+2020 年 3 月 15 日是星期日（本书的核对）。那天晚上，美联储主席鲍威尔（Jerome H. Powell，1953 年生）开了一场电话记者会，开口是“大家晚上好”\cite{fomcpc2020,loc63}。他说，为控制疫情采取的措施必不可少，近期却会让经济活动付出代价\cite{fomcpc2020}。当天，美联储把政策利率的目标区间降了 1 个百分点，接近零\cite{fomcpc2020}。他说，经济进入这段艰难时期时基础稳固，2 月的失业率是 3.5\%\cite{fomcpc2020}。
+% 据: pc_title, pc_evening, pc_toll, pc_cut, pc_footing, pc_u35
+
+有人问到家庭。鲍威尔答，美联储没有办法直接帮到个人、小企业和可能失业的人：“我们没有那些工具。”\cite{fomcpc2020}他说，财政政策才能把救济直接送到特定的人群手里\cite{fomcpc2020}。美联储认为财政的应对至关重要\cite{fomcpc2020}。到后面，他又说，能直接帮到受影响的行业与工人的，只有财政政策\cite{fomcpc2020}。他也说，应对这场挑战，首先要靠医护人员与卫生政策的专家\cite{fomcpc2020}。
+% 据: pc_households, pc_notools, pc_notools2, pc_direct, pc_critical, pc_onlyfiscal, pc_primary
+
+两天前的 3 月 13 日，星期五，德国联邦议院一致通过了一项法案\cite{bt2020}。\textbf{短时工作}（Kurzarbeit，short-time work）是让遇到暂时冲击的企业缩短雇员的工时，不裁人\cite{gll2022}。雇员少拿的工资，由公共的保险补上一部分，这就是短时工作津贴\cite{gll2022}。法案临时放宽了领取这项津贴的条件\cite{bt2020}。劳动部长海尔（Hubertus Heil，1972 年生）因为新冠病毒，预防性地在家办公\cite{bt2020,loc73}。辩论的第一篇发言，由财政部长朔尔茨（Olaf Scholz，1958 年生）来作\cite{bt2020,loc73}。
+% 据: bt_date, bt_unanimous, gll_def, gll_instead, gll_fraction, gll_reimb, bt_heil, loc_heil, loc_heil_born, bt_scholz, loc_scholz
+
+朔尔茨问，一场直接冲击劳动与就业的大规模结构性危机，该怎样应对？他接着说：“我们有这方面的经验。”\cite{bt2020}他指的是 2008—2009 年金融危机中大规模使用的短时工作\cite{bt2020}。据联邦议院报道的转述，他说那时短时工作运转良好\cite{bt2020}。他强调，必须保住工作岗位\cite{bt2020}。
+% 据: bt_frage, bt_erfahrung, bt_damals, bt_erhalten
+
+3 月 27 日，美国的《新冠病毒援助、救济与经济安全法》（CARES 法）成为第 116 届国会的第 136 号公法\cite{cares2020}。它向家庭发钱，给失业的人加发救济，也给小企业放可以免还的贷款\cite{cares2020}。两年后，Giupponi、Landais 与 Lapeyre 说，大西洋两岸劳动市场的应对规模空前，性质截然相反\cite{gll2022}。美国保的是工人的收入，欧洲保的是工人与企业之间的关系\cite{gll2022}。
+% 据: cares_date, cares_name, cares_6428, cares_fpuc, cares_ppp, cares_forgive, gll_opposed, gll_usfocus, gll_eufocus
+
+\chref{ch:chinacredit}讲过，2008 年的冲击来自国外，中国用信贷与地方投资顶了上去。这一次，冲击是人为按下的暂停键：为了不让人聚在一起，靠人与人接触的行业停了下来（本书的概括）。经济被人为按下暂停键时，宏观政策该做什么？
+
+\section{当时的世界}\label{sec:pandemic-world}
+
+停下来的有多少？按经济分析局的数据，美国的实际 GDP 2020 年第二季度比 2019 年第四季度少了 9.1\%（本书的计算）\cite{bea2026m}。按欧盟统计局的数据，同期德国少了 10.6\%，欧元区少了 14.0\%（本书的计算）\cite{eurostat2026}。美国这一季的折年增长率是$-28.0\%$\cite{bea2026m}。折年率是把一个季度的变化按复利放大到一年（本书的解读）。
+
+失业却走得完全不同（\figref{fig:pan_jobs}(a)）。按欧盟统计局经季节调整的数据，美国的失业率 2020 年 2 月是 3.5\%，4 月跳到 14.8\%\cite{eurostat2026}。德国 2 月是 3.3\%，此后最高只到 3.9\%\cite{eurostat2026}。日本从 2.4\% 升到最高 3.1\%\cite{eurostat2026}。美国的失业率升了 11.3 个百分点，德国最多升了 0.6 个百分点（本书的计算）。
+
+Giupponi、Landais 与 Lapeyre 把差别归到两种制度上。他们说，美国领失业保险金的人占劳动年龄人口的比例，2020 年 4 月从约 2\% 猛增到 12\%\cite{gll2022}。在德国、英国、法国与意大利四个最大的欧洲经济体，领失业保险金的人增加得很少\cite{gll2022}。参加短时工作的人却猛增，2020 年 4 月超过劳动年龄人口的 16\%\cite{gll2022}。美国约有 25 个州也有类似的工作分担计划，参加的人却没有这样的增加\cite{gll2022}。
+% 据: gll_ui, gll_limited, gll_stw, gll_25states, gll_nosuch
+
+两条路的起点，是对冲击性质的判断（本书的解读）。Guerrieri、Lorenzoni、Straub 与 Werning 说，遇到暂时的供给冲击，传统的反应是认为刺激需求没有用，只会带来通胀或短缺\cite{glsw2022}。照这个想法，生产能力暂时少了，需求跟着少就是了（本书的解读）。他们说，冲击若只打在一部分部门上，这种想法可能是错的\cite{glsw2022}。
+% 据: glsw_trad, glsw_asym
+
+\section{供给还是需求}\label{sec:pandemic-supply}
+
+他们这篇论文的初稿写于 2020 年 3 月\cite{glsw2022}。开头一句说，经济学里有一个老观念：“供给创造需求”\cite{glsw2022}。意思是一个部门生产出来的收入，为别的部门的产出创造需求\cite{glsw2022}。他们在注里引萨伊（Jean-Baptiste Say，1767—1832）论销路的一章：收成不好，就会妨碍所有商品的销路\cite{glsw2022,loc32}。\chref{ch:say}讲过萨伊引起的普遍过剩之争。
+% 据: glsw_version, glsw_supply, glsw_old, glsw_say
+
+他们又引 Rowe 的博客：一半的部门产出暂时减少 100\%，与所有部门的产出减少 50\%，很不一样\cite{glsw2022}。Rowe 说，前一种正是新冠病毒干的事\cite{glsw2022}。他们要问的是，直接受冲击的部门减产，会不会传到别的部门，造成总产出与就业无效率的下降\cite{glsw2022}？
+% 据: glsw_rowe, glsw_q
+
+他们的模型有两个部门，名义工资有刚性\cite{glsw2022}。A 部门的生意要人与人接触，比如餐馆、旅馆与娱乐场所\cite{glsw2022}。比例为$\phi$的人在 A 部门工作，其余$1-\phi$在 B 部门\cite{glsw2022}。他们假定货币政策让名义利率保持不变\cite{glsw2022}。冲击让 A 部门暂时完全停下来（本书的概括）。
+% 据: glsw_model, glsw_sectorA, glsw_phi, glsw_fixedi
+
+一种商品买不到，对消费者有两种作用\cite{glsw2022}。一是眼下花钱变得不那么吸引人，消费者把支出推到将来\cite{glsw2022}。二是把支出从停业的部门挪到还开着的部门\cite{glsw2022}。第一种力量的大小由\textbf{跨期替代弹性}（intertemporal elasticity of substitution）$\sigma$决定，第二种由两种商品之间的替代弹性$e$决定\cite{glsw2022}。\chref{ch:consensus}讲过，IS 曲线里实际利率的负效应来自消费的跨期替代。
+% 据: glsw_postpone, glsw_realloc, glsw_es
+
+他们证明，在完全市场里，A 部门停下来使按 B 商品计的自然利率下降，当且仅当$\sigma>e$\cite{glsw2022}。他们的解释是，A 商品买不到时，消费者把现在的消费换到将来，因为将来两种商品又都有了\cite{glsw2022}。\chref{ch:wicksell}讲过自然利率。名义利率不动而自然利率降了，B 部门的需求就会不足（本书的解读）。他们把这叫作\textbf{凯恩斯式供给冲击}（Keynesian supply shock）：一个部门潜在产出的下降，压低了别的部门的需求，使总的活动低于潜在水平\cite{glsw2022}。
+% 据: glsw_prop1, glsw_why, glsw_kssdef, glsw_kss
+
+完全市场里，两个部门的工人把收入放在一起花\cite{glsw2022}。现实中，A 部门的工人丢了收入，这些损失会压低别的部门的支出\cite{glsw2022}。他们假定，每个部门里随机的比例$\mu$的人借不到钱\cite{glsw2022}。冲击期间按 B 商品计的自然利率$r_0$变成
+% 据: glsw_pool, glsw_depress, glsw_mu
+\begin{keyeq}
+1+r_0=\frac{1}{\beta}\,(1-\mu\phi)^{\frac{1}{\sigma}}\,(1-\phi)^{\frac{1}{\sigma}\cdot\frac{\sigma-e}{e-1}} .\label{eq:pandemic-rate}
+\end{keyeq}
+$\beta$是贴现因子。所有人的消费不变时，即没有冲击的稳态里，$1+r^{*}=1/\beta$\cite{glsw2022}。式~\eqref{eq:pandemic-rate}右边后两项的乘积小于 1，自然利率就比平时低（本书的解读）。$\mu=0$时，第一项是 1，只看第二项的指数是正是负（本书的解读）。取对数整理，自然利率下降的条件是\cite{glsw2022}
+% 据: glsw_rstar
+\begin{equation}
+\sigma>e+(1-e)\,\frac{\ln(1-\mu\phi)}{\ln(1-\phi)} .\label{eq:pandemic-cond}
+\end{equation}
+他们说，市场不完全放宽了完全市场的条件\cite{glsw2022}。不完全的市场与借贷约束提高了边际消费倾向，放大了模型里的凯恩斯式力量\cite{glsw2022}。
+% 据: glsw_prop3, glsw_relax, glsw_amplify
+
+\begin{example}{自然利率是升是降}\label{ex:pandemic-rate}
+取$\phi=0.2$、$e=2$（本书的设定）。（1）完全市场（$\mu=0$）里，$\sigma=0.5$与$\sigma=3$时，$(1+r_0)\beta$各是多少？（2）$\mu=0.5$时，式~\eqref{eq:pandemic-cond}的门槛是多少？（3）$\sigma=1.8$时，完全市场与$\mu=0.5$的结果各是多少？
+\solution （1）$\sigma=0.5$时，第二项的指数是$\frac{1}{0.5}\times\frac{0.5-2}{2-1}=-3$，$0.8^{-3}\approx1.953$，自然利率上升（本书的计算）。$\sigma=3$时，指数是$\frac{1}{3}$，$0.8^{1/3}\approx0.928$，自然利率下降（本书的计算）。（2）$2-\ln0.9/\ln0.8\approx2-0.472=1.528$（本书的计算）。（3）完全市场：指数是$\frac{1}{1.8}\times(-0.2)\approx-0.111$，$0.8^{-0.111}\approx1.025$，上升。$\mu=0.5$时再乘$0.9^{1/1.8}\approx0.943$，得约 0.967，下降（本书的计算）。同一个$\sigma$，借不到钱的人一多，上升就变成了下降（本书的解读）。
+\end{example}
+
+政策的含义有几条。第一，财政政策的乘数可能比平时小\cite{glsw2022}。他们说，直接受冲击的部门里，工人的收入损失最大，边际消费倾向也最高\cite{glsw2022}。多出来的支出却到不了他们的部门，因为那里的供给受到限制\cite{glsw2022}。钱流向收入损失较小、边际消费倾向较低的部门\cite{glsw2022}。在他们的一个示例性的基准情形里，乘数恰好是 1\cite{glsw2022}。\chref{ch:multipliers}讲过乘数怎样一轮一轮地放大支出。
+% 据: glsw_fiscal, glsw_highmpc, glsw_lowmpc, glsw_mult1
+
+第二，补回失去的收入的转移支付有双重的福利好处\cite{glsw2022}。在凯恩斯式供给冲击里，它减少无效率的失业；它也替代了缺失的保险市场\cite{glsw2022}。第一种好处可能在替代率低于 1 时就消失了\cite{glsw2022}。替代率是补回的收入与失去的收入之比（本书的解读）。他们说，原因是只要补回足够的收入，让还开着的部门的支出回到疫情以前，就够了\cite{glsw2022}。补得更多，从保险的角度看仍可能提高福利\cite{glsw2022}。第三，保持社交距离的政策与转移支付是互补的\cite{glsw2022}。
+% 据: glsw_double, glsw_fade, glsw_reason, glsw_above, glsw_compl
+
+他们也看企业。A 部门的企业不开工，若仍给工人发工资，就是\textbf{劳动力囤积}（labor hoarding）\cite{glsw2022}。他们证明，劳动力囤积毫无疑问对经济有益，因为它给受冲击的工人提供了保险\cite{glsw2022}。宽松的货币政策可以鼓励企业这样做\cite{glsw2022}。企业若因流动性不足而囤积不了，央行注入流动性会有帮助\cite{glsw2022}。反过来，B 部门的企业若撑不下去，关门裁员，就生出又一次凯恩斯式供给冲击\cite{glsw2022}。他们把这叫作企业退出的乘数\cite{glsw2022}。
+% 据: glsw_hoard, glsw_easy, glsw_liq, glsw_exit2, glsw_exit
+
+\begin{compare}{两种看法：传统的供给冲击与凯恩斯式供给冲击}{传统的看法}{凯恩斯式供给冲击}
+\cmprow{冲击的样子}{生产能力暂时下降（本书的概括）}{一部分部门停下来，比如要人与人接触的服务\cite{glsw2022}}
+\cmprow{别的部门}{跟着生产能力走，没有需求的缺口（本书的解读）}{需求下降，总的活动低于潜在水平\cite{glsw2022}}
+\cmprow{刺激需求}{只会带来通胀或短缺\cite{glsw2022}}{补回收入的转移支付有双重的好处\cite{glsw2022}}
+\cmprow{什么时候成立}{完全市场里$\sigma<e$，自然利率反而上升（本书的解读）}{$\sigma$较高、$e$较低、市场不完全时更容易出现\cite{glsw2022}}
+\cmpsum{一半的部门停工与所有部门减产一半，不是同一种冲击（本书的概括）。}
+\end{compare}
+% 据: glsw_trad, glsw_kss, glsw_sectorA, glsw_double, glsw_likely, glsw_prop1
+
+\section{美国：把钱发到家里}\label{sec:pandemic-us}
+
+CARES 法的第 2201 条是 2020 年的复苏退税，它在《国内税收法》里加了第 6428 条\cite{cares2020}。每人 1,200 美元，合并申报的夫妇 2,400 美元，每个合格的孩子再加 500 美元\cite{cares2020}。调整后总收入超过起点的，超出部分的 5\% 从款项里扣掉\cite{cares2020}。起点是合并申报 15 万美元，以户主身份申报 11.25 万美元，其他人 7.5 万美元\cite{cares2020}。\chref{ch:consumption}讲过，2008 年的刺激款，调整后总收入超过 7.5 万美元（夫妇 15 万）的，超出部分的 5\% 从款项里扣掉。2020 年沿用了这两个起点与比例（本书的核对）。
+% 据: cares_2201, cares_6428, cares_1200, cares_500, cares_5pct, cares_150k, cares_112k, cares_75k
+
+失业救济加了钱。第 2104 条规定，每周另加 600 美元，叫联邦疫情失业补偿\cite{cares2020}。这笔钱发到 2020 年 7 月 31 日或以前结束的那一周\cite{cares2020}。第 2102 条的疫情失业援助，覆盖平时领不到失业救济的人，比如自雇者、找兼职的人与工作经历不够的人\cite{cares2020}。援助最多领 39 周\cite{cares2020}。
+% 据: cares_2104, cares_fpuc, cares_july, cares_pua, cares_self, cares_39
+
+企业也有一份。第 1102 条设立了\textbf{薪资保护计划}（Paycheck Protection Program，PPP），贷款由小企业管理局担保\cite{cares2020}。贷款发放后 8 周里，花在工资、房贷利息、房租与水电上的钱，可以免还\cite{cares2020}。全职当量的雇员少了，免还的数额按比例减少\cite{cares2020}。第 1107 条为这些担保贷款拨款 3,490 亿美元\cite{cares2020}。Abraham 后来概括说，最初的规则是，若 2020 年 6 月 30 日的雇员不少于此前的一个基期，贷款可以全部免还；这个日子后来改成了 12 月 31 日\cite{bbdc2020}。PPP 其实也是一种保岗位的补贴，只是要企业自己去借（本书的解读）。
+% 据: cares_ppp, cares_guar, cares_8wk, cares_payroll, cares_rent, cares_util, cares_forgive, cares_reduce, cares_1107, cares_349, abr_ppp, abr_dec31
+
+钱一轮接一轮地发。Barnichon、Oliveira 与 Shapiro 2021 年 10 月概括说，先是 2020 年 3 月 2.2 万亿美元的 CARES 法，12 月又加了 9,000 亿美元的救济\cite{bos2021}。2021 年 3 月 11 日，《2021 年美国救援计划法》成为法律，规模 1.9 万亿美元\cite{arp2021,bos2021}。这次每人 1,400 美元，合并申报 2,800 美元，每个受抚养人再加 1,400 美元\cite{arp2021}。第 9013 条把联邦疫情失业补偿延长到 2021 年 9 月 6 日\cite{arp2021}。
+% 据: bos_22, bos_19, arp_date, arp_name, arp_6428b, arp_1400, arp_dep, arp_fpuc, arp_sept6
+
+减额的规则收紧了。2021 年的合并申报，调整后总收入超过 15 万美元以后，款项按超出部分占 1 万美元的比例扣减\cite{arp2021}。同样是这对夫妇，2020 年的规则是超出部分的 5\%（本书的解读）。
+% 据: arp_ratio, arp_joint
+
+\begin{example}{两次发款的算术}\label{ex:pandemic-rebate}
+一对夫妇合并申报，有两个孩子，都算合格的孩子与受抚养人（本书的设定）。（1）调整后总收入是 10 万美元时，2020 年与 2021 年各能拿到多少？（2）收入是 15.5 万美元与 16 万美元时呢？（3）2020 年的款项在收入多高时扣完？
+\solution （1）2020 年：$2400+2\times500=3400$美元。2021 年：$2800+2\times1400=5600$美元。收入没有超过 15 万美元，都不扣（本书的计算）。（2）15.5 万美元：2020 年扣$0.05\times5000=250$美元，剩 3,150 美元；2021 年扣$5000/10000=50\%$，剩 2,800 美元。16 万美元：2020 年扣 500 美元，剩 2,900 美元；2021 年扣 100\%，一分也没有（本书的计算）。（3）$150000+3400/0.05=218000$美元（本书的计算）。2021 年的钱更多，却更集中在收入较低的家庭（本书的解读）。
+\end{example}
+
+钱到了家里（\figref{fig:pan_us}(a)）。按经济分析局的月度数据，2020 年 4 月的工资比 2 月少了 10.5\%（本书的计算）\cite{bea2026m}。同期，政府给个人的社会福利从年率约 3.2 万亿美元增到约 6.4 万亿美元\cite{bea2026m}。个人收入反而多了 9.8\%（本书的计算）\cite{bea2026m}。月度数据是折成一年的年率（本书的解读）。福利里的其他一项，4 月比 2 月多了约 2.9 万亿美元的年率，折成一个月约 2,400 亿美元（本书的计算）\cite{bea2026m}。这一项最高的三个月是 2020 年 4 月、2021 年 1 月与 2021 年 3 月（本书的核对）。三个月都紧跟在一轮救济成为法律之后（本书的解读）。
+
+钱多半没有花掉。个人储蓄占可支配收入的比例，2020 年 2 月是 7.5\%，4 月升到 31.8\%\cite{bea2026m}。2021 年 3 月是 26.2\%，2022 年 6 月降到 2.4\%\cite{bea2026m}。\chref{ch:consumption}讲过，日本的家庭储蓄率在疫情中的 2020 年升到 10.2\%。储蓄率升得这样高，一半是钱发了，一半是餐馆、旅行这类钱花不出去（本书的解读）。
+
+家庭怎样用这笔钱？Coibion、Gorodnichenko 与 Weber 的调查，对象是尼尔森家庭消费面板的成员\cite{cgw2020}。2020 年 7 月的一轮，约 4.6 万人受邀，1.2 万人回答\cite{cgw2020}。他们说，只有约 15\% 的人说自己把钱大多花了\cite{cgw2020}。大多存起来的占 33\%，大多用来还债的占 52\%\cite{cgw2020}。平均而言，人们花掉或打算花掉的，只有约 40\%\cite{cgw2020}。平均一张支票里，约 30\% 存了起来，另 30\% 用来还债\cite{cgw2020}。
+% 据: cgw_title, cgw_nielsen, cgw_july, cgw_sample, cgw_15, cgw_3352, cgw_40, cgw_3030
+
+\chref{ch:heterogeneity}讲过 Kaplan、Moll 与 Violante 概括的退税研究：小额、一次性的政府转移，季度的总边际消费倾向约为 25\%。问卷里的 40\% 是已经花掉与打算花掉的合计，没有时间的限制，两者不是一个口径（本书的解读）。\chref{ch:heterogeneity}的例题里，按技能比例发一笔转移，当季多花 6.7\%，第一年合计 12.7\%。照凯恩斯式供给冲击的逻辑，钱花不出去本身就是冲击的一部分（本书的解读）。
+
+\fig{pan_us}{疫情中美国家庭的收入与储蓄。(a) 看钱从哪里来：个人收入（蓝色）、工资（琥珀色虚线）与政府给个人的社会福利（浅蓝色细线），万亿美元，月度，折年率，2019 年 1 月至 2023 年 12 月；福利三次冒尖，都紧跟在一轮救济之后。(b) 看钱有没有花掉：个人储蓄占可支配收入的百分比，月度（朱红色）；灰色点线是 2020 年 2 月的 7.5\%。数据：经济分析局，国民收入与产品账户表 2.6，2026 年 12 月 17 日下载。}{fig:pan_us}
+
+\section{保收入还是保岗位}\label{sec:pandemic-germany}
+
+美国把钱发给了家庭与失业的人，德国走了另一条路（本书的概括）。
+
+\begin{case}{德国 · 2020 · 短时工作}
+联邦议院的研究处 2020 年 5 月 6 日说明过这项制度\cite{btwd2020}。短时工作津贴的目的，是在经济疲弱时避免裁员，保住雇佣关系\cite{btwd2020}。有孩子的人领损失的净工资的 67\%，其他人领 60\%\cite{btwd2020}。过去几十年里，短时工作的人数按年平均通常在 10 万到 20 万之间\cite{btwd2020}。2009 年 5 月，人数达到约 140 万的高峰\cite{btwd2020}。研究处说，这项制度与削减工时账户一起，被看作德国在 2008—2009 年的危机中很快恢复、失业率几乎没有变的重要原因\cite{btwd2020}。
+% 据: wd_no, wd_aim, wd_rate, wd_usual, wd_2009, wd_0809, wd_grund, wd_konstant
+
+3 月 13 日的法律让政府可以发布条例，到 2021 年底有效，不必经联邦参议院同意\cite{bt2020}。按原来的规定，至少三分之一的雇员受到停工影响，企业才能申请\cite{bt2020}。新的条例只要求 10\%\cite{bt2020}。雇主的社会保险缴费由联邦劳动局全额退还，派遣工也能领\cite{bt2020,btwd2020}。条例 3 月 25 日发布，追溯到 3 月 1 日，有效到 2020 年 12 月 31 日\cite{btwd2020}。
+% 据: bt_2021, bt_bundesrat, bt_third, bt_10pct, wd_third, bt_social, wd_refund, bt_temp, wd_vo
+
+申请像潮水一样涌来。研究处说，到 4 月 26 日，约 75.1 万家企业为至多 1,010 万雇员申报了短时工作\cite{btwd2020}。危机那年的 2009 年，这个数是 330 万\cite{btwd2020}。申报不等于真的去做短时工作\cite{btwd2020}。2008—2009 年的危机主要打在工业上，这一次各行各业都有\cite{btwd2020}。工时降到零的，叫“零短时工作”，这时雇员除了津贴，拿不到工资\cite{btwd2020}。
+% 据: wd_0426, wd_751, wd_33, wd_notall, wd_sectors, wd_null, wd_nolohn
+
+联邦劳动局后来的统计给出了实际的人数（\figref{fig:pan_jobs}(b)）。2020 年 4 月，61.0 万家企业里有 600.7 万人领短时工作津贴\cite{ba2026}。人数是 2009 年 5 月的约 4.1 倍（本书的计算）。按损失的工时折成全职，当月相当于 305.9 万人\cite{ba2026}。平均每人少干了约一半的工时（本书的计算）。2020 年全年平均是 293.9 万人，2019 年只有 14.5 万人（本书的计算）\cite{ba2026}。
+
+津贴不算高。有的企业自愿补上一部分，工会则要求提高津贴\cite{btwd2020}。内阁 4 月 29 日提出，净工资至少少了一半的人，从领取的第 4 个月起，津贴提到 70\% 与 77\%\cite{btwd2020}。第 7 个月起提到 80\% 与 87\%，先到年底\cite{btwd2020}。受周期影响的短时工作者，占参加社会保险的雇员的比例，2020 年 4 月是 17.9\%，2009 年 5 月是 5.2\%\cite{ba2026}。德国的失业率最高只到 3.9\%；与 2008—2009 年一样，调整落在了工时上，没有落在裁员上（本书的解读）\cite{eurostat2026}。
+% 据: wd_topup, wd_unions, wd_cabinet, wd_50, wd_raise, wd_yearend
+\end{case}
+
+\fig{pan_jobs}{两种制度下的劳动市场。(a) 看失业率：美国（蓝色）与德国（琥珀色虚线），经季节调整，劳动力的百分比，月度，2019 年 1 月至 2023 年 12 月。(b) 看短时工作：德国领短时工作津贴的人（各种依据合计），百万人，月度，2008 年 1 月至 2026 年 5 月（橙色）；灰色点线标出 2009 年 5 月与 2020 年 4 月。数据：欧盟统计局（une\_rt\_m），联邦劳动局《短时工作》工作簿（2026 年 11 月数据），2026 年 12 月 17 日下载；中文名称不是这两个机构的官方译文。}{fig:pan_jobs}
+
+两种制度保的东西不同。Giupponi、Landais 与 Lapeyre 说，短时工作为雇佣关系保险，防的是工时的暂时减少；失业保险为工人保险，防的是失去工作\cite{gll2022}。美国各州的工作分担计划，要求每周工时至少减 10\%、至多减 60\%\cite{gll2022}。他们说，德国的调查发现，短时工作保护的多半是内部人，即收入较高、自我保险能力较强的人\cite{gll2022}。
+% 据: gll_matches, gll_us1060, gll_insiders
+
+他们也说到它的局限与成本。他们用德国与意大利的行政数据说明，短时工作能为较小的、暂时的冲击保险，对持久或永久的冲击就不那么有效\cite{gll2022}。失业保险的成本另有一笔：人们会因为它改变行为（本书的解读）。他们说，文献大致的共识是，政府多发 1 美元失业保险，总成本在 1.5 到 2.5 美元之间\cite{gll2022}。短时工作的这类证据少得多\cite{gll2022}。他们引的研究说，大衰退期间，意大利每给短时工作的工人 1 欧元，政府的总成本约为 1.4 欧元\cite{gll2022}。瑞士的另一项研究却发现，短时工作自己付清了成本\cite{gll2022}。
+% 据: gll_admin, gll_smaller, gll_temp, gll_consensus, gll_cost, gll_great, gll_italy, gll_swiss
+
+\begin{compare}{保收入与保岗位：美国与德国，2020 年}{美国：直接转移支付}{德国：短时工作}
+\cmprow{保的是什么}{工人的收入，防的是失去工作\cite{gll2022}}{工人与企业之间的关系，防的是工时减少\cite{gll2022}}
+\cmprow{钱怎样到手}{每周另加 600 美元的失业补偿，另有一次性发款\cite{cares2020}}{有孩子的领损失的净工资的 67\%，其他人 60\%\cite{btwd2020}}
+\cmprow{失业率}{2 月 3.5\%，4 月 14.8\%\cite{eurostat2026}}{2 月 3.3\%，最高 3.9\%\cite{eurostat2026}}
+\cmprow{实际 GDP 回到 2019 年第四季度}{2021 年第一季度（本书的计算）}{2021 年第四季度（本书的计算）}
+\cmpsum{美国的产出回得更快，德国的失业升得更少；两种保险各有所长（本书的概括）。}
+\end{compare}
+% 据: gll_matches, gll_usfocus, gll_eufocus, cares_fpuc, wd_rate
+
+欧盟也站在保岗位这边。Giupponi、Landais 与 Lapeyre 说，2020 年 4 月，欧盟宣布向成员国提供至多 1,000 亿欧元的资助，用来建立或扩大短时工作计划\cite{gll2022}。他们说，在这次危机中，各国参加短时工作的比例与不就业率的变化之间，有很稳健的负相关\cite{gll2022}。每多一人参加短时工作，不就业的人就少 0.27 人\cite{gll2022}。这是跨国的相关关系，不是因果的估计（本书的解读）。
+% 据: gll_april, gll_sure, gll_robust, gll_27
+
+\section{央行：最后贷款人与资产购买}\label{sec:pandemic-cb}
+
+鲍威尔那天晚上说，美联储原本的职责，是在金融体系受压时提供流动性\cite{fomcpc2020}。\chref{ch:goldstandard}讲过最后贷款人。联邦公开市场委员会当天把联邦基金利率的目标区间降到 0 到 1/4\%\cite{fomc2020mar}。它说，未来几个月，会至少增持 5,000 亿美元的国债与 2,000 亿美元的机构抵押贷款支持证券\cite{fomc2020mar}。
+% 据: pc_liquidity, fed_0315, fed_buy
+
+八天后，数额的上限取消了。3 月 23 日，美联储说，它会用上全部权限，支持流向家庭与企业的信贷\cite{frb2020mar}。国债与机构抵押贷款支持证券改为按维持市场平稳运行所需的数量购买\cite{frb2020mar}。新设的几项工具合计提供至多 3,000 亿美元的新融资，财政部用外汇稳定基金出 300 亿美元的股本\cite{frb2020mar}。其中两项支持大雇主的信贷：一级市场公司信贷便利买新发的债券与贷款，二级市场公司信贷便利为已发行的公司债提供流动性\cite{frb2020mar}。美联储还说，很快会宣布一项支持中小企业贷款的“主街”计划\cite{frb2020mar}。
+% 据: fed_0323, fed_full, fed_300, fed_esf, fed_pmccf, fed_main
+
+欧洲央行走的是购买的路。3 月 18 日，它宣布一项临时的资产购买计划，买公共与私人部门的证券，即疫情紧急购买计划（PEPP）\cite{ecb2020mar}。它说，这是为了应对疫情给货币政策的传导与欧元区前景带来的严重风险\cite{ecb2020mar}。总额度是 7,500 亿欧元，购买到 2020 年底\cite{ecb2020mar}。希腊政府的债券，购买的资格要求可以豁免\cite{ecb2020mar}。管理委员会说，它会在职责范围内做一切必要的事\cite{ecb2020mar}。
+% 据: ecb_private, ecb_purpose, ecb_750, ecb_end20, ecb_greek, ecb_everything
+
+额度后来加了两次。6 月 4 日加 6,000 亿欧元，到 1.35 万亿欧元\cite{ecb2020jun}。12 月 10 日再加 5,000 亿欧元，到 1.85 万亿欧元，净购买至少延长到 2022 年 3 月底\cite{ecb2020dec}。\chref{ch:zlb}讲过量化宽松。按国际清算银行的数据，美联储的总资产 2019 年第四季度是 GDP 的 19.3\%，2020 年第四季度是 34.4\%\cite{bis2026cb}。欧元区从 38.1\% 升到 59.7\%\cite{bis2026cb}。日本从 100.2\% 升到 126.9\%\cite{bis2026cb}。英国从 25.8\% 升到 42.2\%\cite{bis2026cb}。
+% 据: ecb_1350, ecb_1850, ecb_2022
+
+美联储这次的支持，从国债与抵押贷款支持证券一直伸到了大企业的债券（本书的解读）。照 Guerrieri 等的模型，宽松的货币与流动性能帮企业留住工人（本书的解读）。可钱最终要到受冲击的工人手里，鲍威尔说，这只有财政政策做得到\cite{fomcpc2020}。
+
+\section{规模与通胀}\label{sec:pandemic-size}
+
+钱花了多少？按财政部的月度报表，2019 财年的赤字是 9,843.9 亿美元，2020 财年是 31,319.2 亿美元\cite{mts2026}。2021 财年是 27,721.8 亿美元，2022 财年降到 13,753.9 亿美元\cite{mts2026}。联邦的财政年度到 9 月 30 日结束\cite{mts2026}。2020 财年的支出比上年多了 47.3\%，收入反而少了 1.2\%（本书的计算）\cite{mts2026}。
+
+\chref{ch:multipliers}讲过，费尔德斯坦（Martin Feldstein，1939—2019）评论 2009 年的刺激时说，这 8,500 亿美元里，计入国民账户政府购买的很少\cite{loc50}。这一次，钱也大多是转移支付（本书的解读）。转移支付对需求有多大的作用，要看拿到钱的人花多少（本书的解读）。\chref{ch:stagnation}讲过，美国名义增长高出十年期利率的部分，2021 年约 9.6 个百分点。
+
+到 2021 年初，争论转到了规模上。布兰查德（Olivier Blanchard，1948 年生）2021 年 2 月 18 日在彼得森国际经济研究所的博客上，为对 1.9 万亿美元方案的担忧辩护\cite{blanchard2021,loc57}。他说，他同意财政部长耶伦（Janet L. Yellen，1946 年生）要“做大”保护与刺激方案的看法\cite{blanchard2021,loc54}。他担心的是规模，算法如下。
+% 据: bl_title, bl_date, bl_yellen
+
+\begin{example}{布兰查德的算术}\label{ex:pandemic-gap}
+布兰查德说，按国会预算办公室的估计，潜在产出这几年每年增长约 1.7\%\cite{blanchard2021}。2020 年第四季度的实际 GDP 比一年前低 2.5\%\cite{blanchard2021}。（1）产出缺口是多少？加上 2020 年 12 月的 9,000 亿美元，方案合计多少？（2）他说，减税的乘数，教科书的公式是$m=c/(1-c)$，$c$是边际消费倾向。$c$取 0.3、0.5、0.7 时，$m$各是多少？乘数为 1 与 0.3 时，2.8 万亿美元的需求与 9,000 亿美元的缺口相比如何？（3）他按 2014 年经济顾问委员会的乘数，估计方案对需求的作用\cite{blanchard2021}。方案的这几部分共 18,450 亿美元，平均情形的需求是 21,955 亿美元\cite{blanchard2021}。低与高的情形是 7,345 亿与 36,005 亿美元\cite{blanchard2021}。总的乘数各是多少？
+\solution （1）$1.7\%+2.5\%=4.2\%$，约 9,000 亿美元，与他的数一致（本书的核对）。$1.9+0.9=2.8$万亿美元（本书的核对）。（2）$0.3/0.7\approx0.43$，$0.5/0.5=1$，$0.7/0.3\approx2.33$（本书的计算）；他写作 0.4、1 与 2.3\cite{blanchard2021}。乘数为 1 时，$2.8/0.9\approx3.1$，将近 3 倍；为 0.3 时，$2.8\times0.3=0.84$，接近填满缺口（本书的计算）。（3）$21955/18450\approx1.19$，$7345/18450\approx0.40$，$36005/18450\approx1.95$（本书的计算），他写作 1.2、0.4 与将近 2.0\cite{blanchard2021}。
+\end{example}
+% 据: bl_cbo17, bl_q4, bl_gap, bl_28, bl_taxcut, bl_formula, bl_m, bl_x3, bl_03, bl_cea, bl_sum, bl_mean, bl_range
+
+通胀会升多少？布兰查德先算了不让人担心的一面\cite{blanchard2021}。\chref{ch:phillips}讲过，奥肯（Arthur Okun，1928—1980）1962 年说，失业率在 4\% 以上每多 1 个百分点，实际国民生产总值就少约 3\%\cite{loc38,gnd38}。布兰查德说，按今天的奥肯定律，产出少 1\%，失业率高约 0.5 个百分点\cite{blanchard2021}。产出若高出潜在水平 5\%，失业率就比自然率低约 2.5 个百分点\cite{blanchard2021}。自然率取 4\%，失业率就是 1.5\%\cite{blanchard2021}。
+% 据: bl_phillips, bl_okun, bl_15, bl_natural
+
+他假定通胀预期不脱锚\cite{blanchard2021}。失业率每低 1 个百分点，通胀约高 0.2 个百分点，通胀就只升 0.5 个百分点，不值得失眠\cite{blanchard2021}。他说，这样的上升甚至是可取的，因为美联储早就想让通胀超过 2\% 的目标\cite{blanchard2021}。斜率取 Nakamura 等更大的估计，约 0.5，也只升约 1.25 个百分点\cite{blanchard2021}。他担心的是预期：经济过热到这个程度，预期很可能脱锚\cite{blanchard2021}。1961—1967 年，美国让经济在潜在水平以上运行，通胀只从 1\% 升到不到 3\%\cite{blanchard2021}。到 1969 年，通胀已近 6\%\cite{blanchard2021}。他说，通胀若起飞，美联储要么任它上升，要么收紧货币政策，后一种的可能更大\cite{blanchard2021}。两种情形都不理想，他宁可不走到那一步\cite{blanchard2021}。
+% 据: bl_assume, bl_slope, bl_05, bl_desirable, bl_nakamura, bl_125, bl_deanchor, bl_kennedy, bl_6167, bl_60s, bl_takeoff, bl_tighten, bl_neither, bl_notgo
+
+\section{争论}\label{sec:pandemic-debate}
+
+\subsubsection{保岗位会不会拖慢再配置}
+
+一方担心保护拖慢了调整。Barrero、Bloom 与 Davis 2020 年夏天说，新冠冲击也是一次\textbf{再配置冲击}（reallocation shock）\cite{bbd2020}。他们说，2020 年 3 月 1 日到 5 月中旬，冲击每带来 10 个裁员，就带来 3 到 4 个新雇用\cite{bbd2020}。他们预计，这段时间的裁员有三分之一以上是永久的，即失业的人回不到原来的雇主那里\cite{bbd2020}。他们也说，他们的调整对这一次可能太小，也可能太大\cite{bbd2020}。
+% 据: bbd_title, bbd_bpea, bbd_hires, bbd_third, bbd_sense, bbd_hedge
+
+他们说，高于工资的失业救济、不问雇主商业前景的保岗位补贴，以及阻碍工人流动与创业的壁垒，都妨碍对冲击的再配置\cite{bbd2020}。对大多数工人，额外的 600 美元让失业救济超过了原来的工资\cite{bbd2020}。他们说，保岗位的补贴推迟了工人与其他投入转向更有效的用途，危机中如此，危机后也如此\cite{bbd2020}。
+% 据: bbd_impede, bbd_600, bbd_delay
+
+另一方认为眼下要紧的是保护。评论人 Abraham 说，她远不像作者那样担心失业救济太慷慨\cite{bbdc2020}。她说，早期的分析没有发现 CARES 法提高的救济推高了失业\cite{bbdc2020}。她认为更严重的问题是，联邦政府不出手，太多受冲击的工人将无法养活自己和家人\cite{bbdc2020}。她还说，若让大批企业因眼下入不敷出而倒闭，以后还要花成本，用类似的企业把它们换回来\cite{bbdc2020}。至于便利再配置，她认为那不是眼下的主要问题\cite{bbdc2020}。
+% 据: abr_name, abr_lessconc, abr_noevidence, abr_serious, abr_replace, abr_dominant
+
+讨论时，据纪要的转述，布兰查德强调要分清暂时的冲击与永久的冲击\cite{bbdc2020}。他说，对暂时的冲击，再配置的论据看来是弱的\cite{bbdc2020}。他对为了再配置而容忍高失业的想法仍有疑问\cite{bbdc2020}。Acemoglu 提出，可能有大量再配置其实很没有效率\cite{bbdc2020}。Van Reenen 说，作者也许在走出封锁时过于强调再配置了\cite{bbdc2020}。
+% 据: gd_blanchard, gd_weak, gd_doubts, gd_acemoglu, gd_vr_emph
+
+两年后，Giupponi、Landais 与 Lapeyre 说，本文收集的证据表明，欧洲的决策者很可能做对了\cite{gll2022}。他们说，短时工作提供的保险价值明显低于失业保险，可它带来的道德风险看来更有限\cite{gll2022}。
+% 据: gll_right, gll_value, gll_hazard
+
+两方各有回应。Barrero、Bloom 与 Davis 在论文里已经说，企业持续经营的社会价值若高于业主、雇员、供应商与顾客得到的私人价值\cite{bbd2020}。那样的话，用税款补贴暂时亏损的企业经营，可能创造正的社会价值\cite{bbd2020}。据纪要的转述，Davis 在讨论中说，论文的看法与 Abraham 的远比有些人以为的接近\cite{bbdc2020}。他承认的分歧，在于不问雇主长期商业前景的保岗位补贴\cite{bbdc2020}。他说，论文明确支持给企业流动性支持\cite{bbdc2020}。对 Acemoglu 的意见，他承认这一点，说论文讲经济持续性机制的一节正是讨论这个问题的\cite{bbdc2020}。他还说，网购与居家办公里有大量的边干边学，这些投资改变了往后什么是有效率的\cite{bbdc2020}。
+% 据: bbd_continuity, gd_closer, gd_disagree, gd_liquidity, gd_ackn, gd_learning
+
+Abraham 也有让步。她说，让领失业救济的人拿得比原来的工资多，她觉得难以辩护\cite{bbdc2020}。她说，提高替代率要好得多，可许多州管理失业保险的计算机系统做不到，只好一律加 600 美元\cite{bbdc2020}。对作者反对不问前景的保岗位补贴，她说，这样说的话，很难不同意\cite{bbdc2020}。只是眼下很难判断许多企业的长期前景\cite{bbdc2020}。
+% 据: abr_uncomf, abr_flat, abr_systems, abr_harddis, abr_hardassess
+
+Giupponi、Landais 与 Lapeyre 说，在理论上，失业保险是总的再配置的刹车，短时工作是部门与企业之间再配置的刹车\cite{gll2022}。他们认为两类政策远不是替代品，而是强烈互补的\cite{gll2022}。他们也承认，不能排除短时工作在这次复苏中对再配置有强得多的负面作用\cite{gll2022}。据纪要的转述，Van Reenen 也说，再配置是一个长期而代价高的过程，决策者要在保护与再配置之间求平衡\cite{bbdc2020}。保岗位会不会拖慢再配置，至今没有定论。
+% 据: gll_bbd, gll_brakeui, gll_brakestw, gll_compl, gll_exclude, gd_vr_costly, gd_vanreenen
+
+\subsubsection{1.9 万亿美元是不是太多}
+
+一方认为太多。布兰查德说，他同意产出缺口无从度量的说法，但这一次能推出缺口的一个合理的上限\cite{blanchard2021}。按\exref{ex:pandemic-gap}，缺口至多约 9,000 亿美元\cite{blanchard2021}。他说，疫情压低了潜在产出，若潜在产出今年仍低 1\%，需求能填的缺口只有 6,800 亿美元\cite{blanchard2021}。2020 年家庭多攒了约 1.6 万亿美元，会花掉一部分\cite{blanchard2021}。若方案全部通过，也许一切都好，但这不是他的核心情形\cite{blanchard2021}。
+% 据: bl_measure, bl_upper, bl_gap, bl_pot1, bl_680, bl_16, bl_central
+
+萨默斯（Lawrence H. Summers，1954 年生）也这样担心\cite{loc57}。按 Barnichon、Oliveira 与 Shapiro 的引述，他说，规模更接近二战而不是寻常衰退的刺激，有可能引发一代人没见过的通胀压力\cite{bos2021}。
+% 据: bos_summers
+
+另一方认为通胀的作用有限。2021 年 3 月 17 日，鲍威尔在记者会上说，2 月的失业率仍高，为 6.2\%\cite{fomcpc2021}。他说，一次性的涨价可能只对通胀有暂时的作用\cite{fomcpc2021}。FOMC 成员对今年通胀预测的中位数是 2.4\%\cite{fomcpc2021}。他说，美联储与别的预测者一样，在估计人们会把这些钱花掉多少，即边际消费倾向\cite{fomcpc2021}。人们只能每晚出去吃一顿饭，可很多人都能出去吃\cite{fomcpc2021}。出现瓶颈也不奇怪，一段时间里可能满足不了所有的需求\cite{fomcpc2021}。他说，模型里看到的是通胀相对温和的上升\cite{fomcpc2021}。美国的供给方面很有活力，物价会有一次性的鼓包\cite{fomcpc2021}。他说，通胀预期牢牢锚定在 2\% 附近，往后的通胀不会因此改变\cite{fomcpc2021}。
+% 据: pc21_title, pc21_u, pc21_transient, pc21_24, pc21_mpc, pc21_dinner, pc21_bottle, pc21_modest, pc21_supply, pc21_bulge
+
+Barnichon、Oliveira 与 Shapiro 2021 年 10 月估计，救援计划每年把通胀推高约 0.3 个百分点，直到 2022 年\cite{bos2021}。他们假定长期通胀预期像过去 20 年那样牢牢锚定\cite{bos2021}。他们说，这离 1960 年代的严重过热还很远\cite{bos2021}。
+% 据: bos_title, bos_no, bos_03, bos_anchor, bos_farcry
+
+两方各有回应。布兰查德在博客里已经说，眼下对菲利普斯曲线的估计，给不出特别令人担忧的结果\cite{blanchard2021}。他也已经说，乘数确实不确定，在眼下的环境里尤其如此\cite{blanchard2021}。对拿到钱的人会存起来的说法，他回答，说这些措施是帮助有需要的人，又假定他们会把支票存起来，二者明显矛盾\cite{blanchard2021}。鲍威尔在同一场记者会上说，有不同的可能，这样多的储蓄加上这样多的财政与货币支持，是非常不寻常的情况\cite{fomcpc2021}。Barnichon 等说，结果取决于支出增加是暂时的，也取决于长期通胀预期的稳定\cite{bos2021}。
+% 据: bl_phillips, bl_uncertain, bl_tension, pc21_poss, pc21_unusual, bos_rests
+
+事后的估计更高。旧金山联储的 Jordà、Liu、Nechio 与 Rivera-Reyes 2022 年 3 月估计，财政支持到 2021 年底把美国的通胀推高了约 3 个百分点\cite{jlnr2022}。他们说，这个相当大的贡献估计得很不精确，因为样本太短\cite{jlnr2022}。他们的估计在近期研究的上端；Barnichon 等间接得到的贡献小得多\cite{jlnr2022}。他们也说，没有这些措施，经济可能滑进通缩，增长也会更慢\cite{jlnr2022}。1.9 万亿美元是不是太多，至今没有定论。
+% 据: jl_title, jl_no, jl_3, jl_unc, jl_upper, jl_smaller, jl_deflation
+
+\begin{deeper}[史料说明]
+Guerrieri、Lorenzoni、Straub 与 Werning 用的是 Lorenzoni 在西北大学网页上的 2021 年 9 月版本，正文的页码指这个版本\cite{glsw2022}。论文 2022 年发表在《美国经济评论》上，本书没有核对发表的版本。Giupponi、Landais 与 Lapeyre 用的是伦敦政治经济学院存档的发表版\cite{gll2022}。Barrero、Bloom 与 Davis 和 Abraham 的评论、讨论纪要，用的是布鲁金斯学会网站上的两个 PDF\cite{bbd2020,bbdc2020}。讨论纪要是编者的转述，不是与会者的原话。Coibion、Gorodnichenko 与 Weber 用的是 IZA 的讨论稿\cite{cgw2020}。
+% 据: glsw_title, gll_title, gll_jep, abr_name, cgw_no
+
+美国的失业率用的是欧盟统计局的序列，2020 年 4 月是 14.8\%\cite{eurostat2026}。Jordà 等写的是 14.7\%，那是劳工统计局最初公布的数\cite{jlnr2022}。经济分析局与联邦劳动局都会修订旧的数据，本书用的是 2026 年 12 月 17 日下载的版本。Barrero、Bloom 与 Davis 写美国第二季度按年率萎缩 32.9\%，是经济分析局最初的估计\cite{bbd2020}；现在的数是$-28.0\%$\cite{bea2026m}。联邦劳动局工作簿的人数是各种依据的短时工作的合计，占雇员的比例只算受周期影响的一种\cite{ba2026}。2009 年 5 月的人数，工作簿是 146.9 万，研究处写约 140 万\cite{ba2026,btwd2020}。两者的出入本书没有查到说明。
+% 据: jl_u, bbd_329
+
+Summers 的原文本书没有读，他的话据 Barnichon 等的引述。国会预算办公室、经济合作与发展组织、政府问责局与国会网站拒绝了本书的访问，相关的估计与对法案的说明没有取得。12 月 9,000 亿美元的救济，本书只据 Barnichon 等与布兰查德的转述。
+
+朔尔茨与海尔的生卒年据美国国会图书馆的规范档\cite{loc73}。海尔的标目没有生卒年，来源注引 2006 年的一本书，写他生于 1972 年、是联邦议院议员。
+% 据: loc_scholz, loc_scholz_born, loc_heil, loc_heil_src, loc_heil_born
+\end{deeper}
+
+\section{今天还剩什么}\label{sec:pandemic-legacy}
+
+\textbf{开头的问题。}经济被人为按下暂停键时，宏观政策该做什么？这一次的答案是两种保险：美国保收入，德国保岗位（本书的概括）。照 Guerrieri 等的模型，这样的冲击可以从供给变成需求的不足；补回收入的转移有双重的好处，乘数却可能小\cite{glsw2022}。货币政策管住了金融市场，把钱送到工人手里的是财政（本书的概括）。
+
+\textbf{再配置。}保岗位会不会把工人留在没有前途的企业里，取决于冲击是暂时的还是永久的（本书的概括）。Giupponi、Landais 与 Lapeyre 认为两类政策是互补的\cite{gll2022}。
+
+\textbf{通胀与债务。}2021—2023 年的通胀，是\chref{ch:inflation21}的题目。赤字与债务会不会逼央行让步，是\chref{ch:fiscaldominance}的题目。
+
+\begin{takeaways}
+\begin{itemize}
+\item 2020 年春，美国的失业率从 3.5\% 跳到 14.8\%，德国最高只到 3.9\%；两国的产出都跌了一成左右。
+\item Guerrieri 等说，一部分部门停下来，可能压低别的部门的需求；跨期替代弹性高、部门间的替代弹性低、市场不完全时更容易出现。
+\item 补回收入的转移支付有双重的好处，乘数却可能比平时小；在他们的一个基准情形里，乘数恰好是 1。
+\item 美国把钱发给家庭与失业的人，储蓄率一度升到 31.8\%；德国用短时工作保住岗位，2020 年 4 月有 600 万人领津贴。
+\item 布兰查德担心 1.9 万亿美元太多；Jordà 等事后估计财政支持把通胀推高约 3 个百分点，但估计很不精确。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 一半的部门产出减少 100\% 与所有部门产出减少 50\%，为什么不一样？
+\item 按式~\eqref{eq:pandemic-cond}，$\mu=0$时自然利率下降的条件是什么？
+\item 在\exref{ex:pandemic-rebate}里，收入是 21 万美元的那对夫妇 2020 年能拿多少？
+\item 短时工作与失业保险，各为什么保险？
+\item 布兰查德算出的通胀只升 0.5 个百分点，他为什么还担心？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item 前者让停工部门的工人没了收入，他们少花的钱会压低还开着的部门的需求；后者人人少一半，没有这种传递（本书的解读）。
+\item $\sigma>e$。
+\item $3400-0.05\times60000=400$美元（本书的计算）。
+\item 短时工作为雇佣关系防工时的暂时减少，失业保险为工人防失去工作\cite{gll2022}。
+\item 他担心经济过热时通胀预期脱锚，1960 年代就是这样\cite{blanchard2021}。
+\end{answers}
+
+2020 年 3 月 15 日晚上，鲍威尔说，美联储没有工具把钱送到个人手里\cite{fomcpc2020}。一年后，财政把钱送到了，储蓄率升了又降（本书的概括）。2021 年 3 月，鲍威尔预计物价会有一次性的鼓包\cite{fomcpc2021}。为什么几乎所有央行都晚了一步？
+% 据: pc_notools, pc21_bulge

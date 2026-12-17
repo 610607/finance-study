@@ -1,0 +1,306 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+pc_title,美国,2020,,,,,pc20_73,p. 1 (PDF p. 1),Transcript of Chair Powell’s Press Conference Call,the title
+pc_toll,美国,2020,,,,,pc20_73,p. 1 (PDF p. 1),"These measures, which are essential for containing the outbreak, will nonetheless understandably take a toll on economic activity in the near term.",the opening statement
+pc_cut,美国,2020,,1,,,pc20_73,p. 1 (PDF p. 1),"Today we reduced the target range for our policy interest rate by 1 percentage point, bringing it close to zero",the opening statement
+pc_u35,美国,2020,,3.5,,,pc20_73,p. 1 (PDF p. 1),The unemployment rate was 3.5 percent in February,the opening statement
+pc_notools,美国,2020,,,,,pc20_73,p. 8 (PDF p. 8),we don’t have the tools to reach individuals and particularly small businesses and other businesses and people who may be out of work,answering a question about households
+pc_notools2,美国,2020,,,,,pc20_73,p. 8 (PDF p. 8),We don’t have those tools.,the same answer
+pc_direct,美国,2020,,,,,pc20_73,p. 8 (PDF p. 8),"I think fiscal policy is a way to direct relief, really, to particular populations and groups.",the same answer
+pc_critical,美国,2020,,,,,pc20_73,p. 8 (PDF p. 8),We do think fiscal response is—is critical,the same answer
+pc_onlyfiscal,美国,2020,,,,,pc20_73,p. 15 (PDF p. 15),"the thing that fiscal policy and, really, only fiscal policy can do is reach out directly to affected industries, affected workers",a later answer
+fed_0315,美国,2020,,0;1;4,,,fed0315_73,web page,the Committee decided to lower the target range for the federal funds rate to 0 to 1/4 percent,"FOMC statement, March 15, 2020"
+fed_buy,美国,2020,,500;200,,,fed0315_73,web page,over coming months the Committee will increase its holdings of Treasury securities by at least $500 billion and its holdings of agency mortgage-backed securities by at least $200 billion,the same statement
+fed_0323,美国,2020,,,,,fed0323_73,web page,will purchase Treasury securities and agency mortgage-backed securities in the amounts needed to support smooth market functioning,"March 23, 2020: the limits of 15 March dropped"
+fed_300,美国,2020,,300,,,fed0323_73,web page,"establishing new programs that, taken together, will provide up to $300 billion in new financing",the same release
+fed_pmccf,美国,2020,,,,,fed0323_73,web page,the Primary Market Corporate Credit Facility (PMCCF) for new bond and loan issuance and the Secondary Market Corporate Credit Facility (SMCCF) to provide liquidity for outstanding corporate bonds,the same release
+fed_main,美国,2020,,,,,fed0323_73,web page,the Federal Reserve expects to announce soon the establishment of a Main Street Business Lending Program,the same release
+ecb_750,欧元区,2020,,750,,,ecb0318_73,web page,will have an overall envelope of €750 billion,18 March 2020
+ecb_end20,欧元区,2020,,2020,,,ecb0318_73,web page,Purchases will be conducted until the end of 2020,18 March 2020
+ecb_1350,欧元区,2020,,600;1350,,,ecb0604_73,web page,"The envelope for the pandemic emergency purchase programme (PEPP) will be increased by €600 billion to a total of €1,350 billion.",4 June 2020
+ecb_1850,欧元区,2020,,500;1850,,,ecb1210_73,web page,"increase the envelope of the pandemic emergency purchase programme (PEPP) by €500 billion to a total of €1,850 billion",10 December 2020
+ecb_2022,欧元区,2020,,2022,,,ecb1210_73,web page,extended the horizon for net purchases under the PEPP to at least the end of March 2022,10 December 2020
+bt_unanimous,德国,2020,,,,,bt0313_73,web page,einstimmig einen Gesetzentwurf von CDU/CSU und SPD zur befristeten krisenbedingten Verbesserung der,"the report of the sitting of Friday, 13 March 2020"
+bt_date,德国,2020,,13;2020,,,bt0313_73,web page,"Freitag, 13. März 2020",the same report
+bt_2021,德国,2020,,2021,,,bt0313_73,web page,befristet bis Ende 2021 Rechtsverordnungen erlassen kann,what the law allows the government
+bt_10pct,德国,2020,,10,,,bt0313_73,web page,nur zehn Prozent der Beschäftigten eines Betriebes vom Arbeitsausfall betroffen sein müssen,the threshold the ordinance may set
+bt_third,德国,2020,,,,,bt0313_73,web page,"Nach derzeitigem Recht gilt, dass mindestens ein Drittel der Beschäftigten vom Arbeitsausfall betroffen sein müssen.",the threshold before the law
+bt_social,德国,2020,,,,,bt0313_73,web page,Arbeitgeber sollen die Sozialversicherungsbeiträge vollständig erstattet bekommen.,the contributions refunded
+bt_temp,德国,2020,,,,,bt0313_73,web page,auch Leiharbeitern den Zugang zu Kurzarbeitergeld zu ermöglichen,temporary agency workers
+bt_heil,德国,2020,,,,,bt0313_73,web page,wegen des Coronavirus vorsorglich im,"the labour minister, Hubertus Heil, working from home as a precaution (the next word, Homeoffice, is a link)"
+bt_scholz,德国,2020,,,,,bt0313_73,web page,die erste Rede der Debatte,"the finance minister, Olaf Scholz (SPD), gave the first speech"
+bt_erfahrung,德国,2020,,2008;2009,,,bt0313_73,web page,"Und wir haben Erfahrung damit“, sagte er unter Verweis auf den großflächigen Einsatz der Kurzarbeit während der Finanzkrise 2008/2009.","Scholz, as the report quotes him"
+bt_erhalten,德国,2020,,,,,bt0313_73,web page,"„wir müssen dafür sorgen, dass Arbeitsplätze erhalten bleiben“, betonte Scholz.","Scholz, as the report quotes him"
+bt_damals,德国,2020,,,,,bt0313_73,web page,Kurzarbeit habe damals gut funktioniert.,"Scholz, in the report's indirect speech"
+wd_no,德国,2020,,5;20;6;2020,,,btwd20_73,p. 1 (PDF p. 1),Nr. 05/20 (06. Mai 2020),the number and date
+wd_aim,德国,2020,,,,,btwd20_73,p. 1 (PDF p. 1),"Ziel der Regelung ist es, in konjunkturschwachen Phasen Entlassungen zu vermeiden und Arbeitsverhältnisse zu erhalten.",what Kurzarbeitergeld is for
+wd_rate,德国,2020,,67;60,,,btwd20_73,p. 1 (PDF p. 1),"Für Anspruchsberechtigte mit mindestens einem Kind beträgt es 67 Prozent des ausgefallenen Nettoentgelts, alle anderen erhalten 60 Prozent.",the rate of Kurzarbeitergeld
+wd_usual,德国,2020,,100000;200000,,,btwd20_73,p. 1 (PDF p. 1),In der Regel schwankte die Anzahl der Kurzarbeitenden im Jahresdurchschnitt der letzten Jahrzehnte zwischen 100.000 und 200.000.,the usual number
+wd_2009,德国,2020,,2009;1.4,,,btwd20_73,p. 1 (PDF p. 1),"Im Mai 2009 erreichte die Anzahl der Kurzarbeitenden mit etwa 1,4 Millionen einen Höhepunkt.",the peak of 2009
+wd_konstant,德国,2020,,,,,btwd20_73,p. 1 (PDF p. 1),die Arbeitslosenquote trotz der Rezession nahezu konstant blieb,2008/2009
+wd_vo,德国,2020,,25;2020;1;2020;31;2020,,,btwd20_73,p. 1 (PDF p. 1),"Verordnung vom 25. März 2020 erlassen, die rückwirkend ab dem 1. März 2020 und befristet bis zum 31. Dezember 2020",the Kurzarbeitergeld-Verordnung
+wd_third,德国,2020,,10,,,btwd20_73,p. 1 (PDF p. 1),Mindestanteils von einem Drittel der Beschäftigten mindestens zehn Prozent vom Arbeitsausfall,the threshold lowered
+wd_refund,德国,2020,,,,,btwd20_73,p. 2 (PDF p. 2),Außerdem erstattet die BA dem Arbeitgeber die Sozialversicherungsbeiträge für die ausgefallene Arbeitszeit.,the contributions refunded
+wd_751,德国,2020,,751000;10.1,,,btwd20_73,p. 2 (PDF p. 2),"rund 751.000 Unternehmen Kurzarbeit für insgesamt bis zu 10,1 Millionen Beschäftigte angezeigt","by 26 April 2020, according to the Bundesagentur"
+wd_33,德国,2020,,2009;3.3,,,btwd20_73,p. 2 (PDF p. 2),"Im Krisenjahr 2009 lag diese Zahl bei 3,3 Millionen.",the notified number in 2009
+wd_notall,德国,2020,,,,,btwd20_73,p. 2 (PDF p. 2),"nicht alle, für die Kurzarbeit angezeigt wurde, letztlich tatsächlich in Kurzarbeit gehen müssen",a notification is not a payment
+wd_sectors,德国,2020,,2008;2009,,,btwd20_73,p. 2 (PDF p. 2),"Anders als in der Krise 2008/2009, die vor allem die Industrie betraf, sind in der Corona-Krise Betriebe branchenübergreifend von Kurzarbeit betroffen.","industry then, all sectors now"
+wd_null,德国,2020,,,,,btwd20_73,p. 2 (PDF p. 2),Kurzarbeit null,a complete stop of work
+wd_raise,德国,2020,,4;70;77;7;80;87,,,btwd20_73,p. 2 (PDF p. 2),ab dem vierten Bezugsmonat auf 70 beziehungsweise 77 Prozent und ab dem siebten Bezugsmonat auf 80 beziehungsweise 87 Prozent angehoben werden,the cabinet's draft of 29 April 2020 (Sozialschutz-Paket II)
+cares_name,美国,2020,,,,,cares_73,p. 281 (PDF p. 1),"Coronavirus Aid, Relief, and Economic Security Act’’ or the ‘‘CARES Act’’","section 1, the short title"
+cares_date,美国,2020,,116;136;27;2020,,,cares_73,p. 281 (PDF p. 1),"PUBLIC LAW 116–136—MAR. 27, 2020",the running head
+cares_ppp,美国,2020,,1102,,,cares_73,p. 286 (PDF p. 6),SEC. 1102. PAYCHECK PROTECTION PROGRAM.,section 1102
+cares_fpuc,美国,2020,,600,,,cares_73,p. 318 (PDF p. 38),an additional amount of $600 (in this section referred to as ‘‘Federal Pandemic Unemployment Compensation’’),section 2104(b)(1)(B): a week
+cares_july,美国,2020,,31;2020,,,cares_73,p. 319 (PDF p. 39),"ending on or before July 31, 2020",section 2104(e)(2)
+cares_6428,美国,2020,,6428;2020,,,cares_73,p. 335 (PDF p. 55),SEC. 6428. 2020 RECOVERY REBATES FOR INDIVIDUALS.,section 2201 inserts section 6428 into the Internal Revenue Code
+cares_1200,美国,2020,,1200;2400,,,cares_73,p. 335 (PDF p. 55),"$1,200 ($2,400 in the case of eligible individuals filing a joint return), plus",section 6428(a)(1)
+cares_500,美国,2020,,500,,,cares_73,p. 335 (PDF p. 55),an amount equal to the product of $500 multiplied by the number of qualifying children,section 6428(a)(2)
+cares_5pct,美国,2020,,5,,,cares_73,p. 335 (PDF p. 55),by 5 percent of so much of the taxpayer’s adjusted gross income as exceeds,section 6428(c)
+cares_150k,美国,2020,,150000,,,cares_73,p. 335 (PDF p. 55),"$150,000 in the case of a joint return",section 6428(c)(1)
+cares_112k,美国,2020,,112500,,,cares_73,p. 335 (PDF p. 55),"$112,500 in the case of a head of household",section 6428(c)(2)
+cares_75k,美国,2020,,75000,,,cares_73,p. 335 (PDF p. 55),"$75,000 in the case of a taxpayer not described in",section 6428(c)(3)
+arp_name,美国,2021,,2021,,,arp_73,p. 4 (PDF p. 2),This Act may be cited as the ‘‘American Rescue Plan Act of 2021’’.,section 1
+arp_date,美国,2021,,117;2;11;2021,,,arp_73,p. 4 (PDF p. 2),"PUBLIC LAW 117–2—MAR. 11, 2021",the running head
+arp_fpuc,美国,2021,,9013,,,arp_73,p. 119 (PDF p. 117),SEC. 9013. EXTENSION OF FEDERAL PANDEMIC UNEMPLOYMENT COMPENSATION.,"section 9013 moves the end from March 14 to September 6, 2021"
+arp_6428b,美国,2021,,2021,,,arp_73,p. 138 (PDF p. 136),SEC. 6428B. 2021 RECOVERY REBATES TO INDIVIDUALS.,section 9601
+arp_1400,美国,2021,,1400;2800,,,arp_73,p. 138 (PDF p. 136),"$1,400 ($2,800 in the case of a joint return), plus",section 6428B(b)(1)
+arp_dep,美国,2021,,1400,,,arp_73,p. 138 (PDF p. 136),"$1,400 multiplied by the number of dependents of the taxpayer",section 6428B(b)(2)
+glsw_title,国际,2021,,,,,glsw21_73,p. 1 (PDF p. 1),Macroeconomic Implications of Covid-19: Can Negative Supply Shocks Cause Demand Shortages?,the title
+glsw_version,国际,2021,,2021;2020,,,glsw21_73,p. 1 (PDF p. 1),This version: September 2021. First version: March 2020.,the title-page note
+glsw_kss,国际,2021,,,,,glsw21_73,p. 1 (PDF p. 1),"we present a theory of Keynesian supply shocks: shocks that reduce potential output in a sector of the economy, but that, by reducing demand in other sectors, ultimately push aggregate activity below potential",the abstract
+glsw_likely,国际,2021,,,,,glsw21_73,p. 1 (PDF p. 1),"A Keynesian supply shock is more likely when the elasticity of substitution between sectors is relatively low, the intertemporal elasticity of substitution is relatively high, and markets are incomplete",the abstract
+glsw_fiscal,国际,2021,,,,,glsw21_73,p. 1 (PDF p. 1),"Fiscal policy can display a smaller multiplier, but the insurance benefit of fiscal transfers can be enhanced",the abstract
+glsw_say,国际,2021,,,,,glsw21_73,p. 2 (PDF p. 2),"A bad harvest, on the contrary, hurts the sale of commodities at large.","footnote 1, quoting Say's chapter des débouchés in the 1824 English translation"
+glsw_rowe,国际,2021,,100;50;50;100,,,glsw21_73,p. 2 (PDF p. 2),a temporary 100% output cut in 50% of the sectors (what the Coronavirus does) is very different from a 50% output cut in 100% of the sectors.,quoting Rowe (2020)
+glsw_mult1,国际,2021,,1,,,glsw21_73,p. 4 (PDF p. 4),"In an illustrative baseline case of our model, the multiplier is exactly 1.",the introduction
+glsw_double,国际,2021,,,,,glsw21_73,p. 4 (PDF p. 4),"these programs have a double welfare benefit: they reduce inefficient unemployment, in the case of a Keynesian supply shock, and they replace missing insurance markets",transfers replacing lost incomes
+glsw_compl,国际,2021,,,,,glsw21_73,p. 4 (PDF p. 4),Social distancing policies and fiscal transfers are complements in our context.,the introduction
+glsw_hoard,国际,2021,,,,,glsw21_73,p. 5 (PDF p. 5),"We show that labor hoarding unambiguously aids the economy, as it provides insurance to workers hit by the shock.",the introduction
+glsw_easy,国际,2021,,,,,glsw21_73,p. 5 (PDF p. 5),We also show that easy monetary policy can be used to incentivize firms’ labor hoarding.,the introduction
+glsw_exit,国际,2021,,,,,glsw21_73,p. 5 (PDF p. 5),which we dub the business exit multiplier,the introduction
+glsw_sectorA,国际,2021,,,,,glsw21_73,p. 9 (PDF p. 9),"require personal contact—for example, restaurants, hotels, and entertainment venues",sector A
+glsw_phi,国际,2021,,,,,glsw21_73,p. 9 (PDF p. 9),A fraction φ of agents work in sector A and a fraction 1 − φ in sector B.,section 2
+glsw_es,国际,2021,,,,,glsw21_73,p. 9 (PDF p. 9),"so there is constant elasticity of substitution e between the two goods, and constant intertemporal elasticity of substitution σ.",section 2
+glsw_prop1,国际,2021,,,,,glsw21_73,p. 11 (PDF p. 11),"In the complete markets economy, a shock that shuts down sector A reduces the natural interest rate in terms of good B if and only if",Proposition 1: sigma > e
+glsw_why,国际,2021,,,,,glsw21_73,p. 11 (PDF p. 11),"When good A becomes unavailable, consumers respond by substituting inter-temporally from present to future consumption since, in the future, both goods will be available again.",the intuition of Proposition 1
+glsw_kssdef,国际,2021,,,,,glsw21_73,p. 11 (PDF p. 11),We call a situation in which the reduction in potential output in sector A causes a decrease in the natural interest rate in sector B a “Keynesian supply shock” (KSS).,the definition
+glsw_mu,国际,2021,,0;1,,,glsw21_73,p. 15 (PDF p. 15),"a random fraction µ ∈ [0, 1) of agents in each sector has no access to credit","section 2.2, incomplete markets"
+glsw_prop3,国际,2021,,,,,glsw21_73,p. 17 (PDF p. 17),"In the incomplete markets economy, a shock that shuts down sector A reduces the natural interest rate in terms of good B if and only if",Proposition 3: condition (13)
+glsw_relax,国际,2021,,3;1,,,glsw21_73,p. 17 (PDF p. 17),Proposition 3 shows that market incompleteness relaxes the condition in Proposition 1,after Proposition 3
+gll_title,国际,2022,,,,,gll22_73,p. 29 (PDF p. 2),Should We Insure Workers or Jobs During Recessions?,the title
+gll_jep,国际,2022,,36;2;2022;29;54,,,gll22_73,p. 29 (PDF p. 2),"Journal of Economic Perspectives—Volume 36, Number 2—Spring 2022—Pages 29–54",the running head
+gll_ui,美国,2022,,2;12;2020,,,gll22_73,p. 29 (PDF p. 2),insurance benefits surged from about 2 to 12 percent in April 2020,the share of the working-age population on UI in the United States
+gll_stw,国际,2022,,16;2020,,,gll22_73,p. 29 (PDF p. 2),with more than 16 percent of the working-age population enrolled in this type of scheme in April 2020,"short-time work in Germany, the UK, France and Italy, weighted"
+gll_600,美国,2022,,600;2020,,,gll22_73,p. 34 (PDF p. 7),in which unemployment benefits were increased by $600 a week from March to July 2020,FPUC
+gll_sure,国际,2022,,100,,,gll22_73,p. 34 (PDF p. 7),provide financial assistance for up to €100 billion to EU countries to develop or expand short-time work schemes,the EU's announcement of April 2020
+gll_insiders,德国,2022,,,,,gll22_73,p. 35 (PDF p. 8),"short-time work tended to protect mostly insiders, individuals with higher incomes and better self-insurance options",German HOPP survey
+gll_temp,国际,2022,,,,,gll22_73,p. 36 (PDF p. 9),"short-time work tends to insure against temporary shocks, but is less effective at insuring against persistent or permanent shocks",from German and Italian data of 2007-09
+gll_cost,国际,2022,,1;1.50;2.50,,,gll22_73,p. 36 (PDF p. 9),the cost to the government of an additional $1 of unemployment insurance ranges from $1.50 to $2.50,the consensus they report
+gll_italy,国际,2022,,1.4,,,gll22_73,p. 38 (PDF p. 11),the total cost to the government implied by behavioral responses was around €1.4,"Italy, for every euro of short-time work transferred"
+gll_27,国际,2022,,0.27,,,gll22_73,p. 40 (PDF p. 13),One additional worker enrolling in short-time work is correlated with .27 fewer workers being non-employed,across countries in the COVID crisis; a correlation
+gll_bbd,国际,2022,,,,,gll22_73,p. 48 (PDF p. 21),"concerns have emerged again on the impact that higher social insurance might have on the pace of this sectoral and firm reallocation (for example, Barrero et al. 2021)",the reallocation debate
+gll_brakeui,国际,2022,,,,,gll22_73,p. 48 (PDF p. 21),unemployment insurance is a general brake to aggregate reallocation,in theory
+gll_brakestw,国际,2022,,,,,gll22_73,p. 48 (PDF p. 21),Short-time work is a specific brake to sectoral/firm reallocation,in theory
+gll_exclude,国际,2022,,,,,gll22_73,p. 49 (PDF p. 22),cannot exclude that short-time work may have much stronger negative effects on reallocation in the current recovery,the concession
+gll_right,国际,2022,,,,,gll22_73,p. 50 (PDF p. 23),shows they probably did the right thing,"the conclusion, on European policymakers"
+gll_compl,国际,2022,,,,,gll22_73,p. 50 (PDF p. 23),"far from being substitutes, these two types of policies exhibit strong complementarities",the conclusion
+bbd_title,美国,2020,,,,,bbd20_73,p. 329 (PDF p. 1),COVID-19 Is Also a Reallocation Shock,the title
+bbd_bpea,美国,2020,,2020,,,bbd20_73,p. 330 (PDF p. 2),"Brookings Papers on Economic Activity, Summer 2020",the running head
+bbd_hires,美国,2020,,3;4;10;1;2020,,,bbd20_73,p. 329 (PDF p. 1),the shock caused three to four new hires for every ten layoffs from March 1 to mid-May 2020,the abstract
+bbd_third,美国,2020,,,,,bbd20_73,p. 329 (PDF p. 1),we project that one-third or more of the layoffs during this period are permanent,the abstract
+bbd_impede,美国,2020,,,,,bbd20_73,p. 329 (PDF p. 1),"Unemployment benefit levels that exceed worker earnings, policies that subsidize employee retention irrespective of the employer’s commercial outlook, and barriers to worker mobility and business formation impede reallocation responses to the COVID-19 shock.",the abstract
+bbd_hedge,美国,2020,,,,,bbd20_73,p. 331 (PDF p. 3),our adjustment could be too small or too large for the current episode,the hedge on the permanent share
+bbd_600,美国,2020,,600,,,bbd20_73,p. 357 (PDF p. 29),"For most workers, the extra $600 pushes total unemployment benefits to levels that exceed their previous earnings.",section III
+bbd_continuity,美国,2020,,,,,bbd20_73,p. 359 (PDF p. 31),"If there is social value to business continuity that exceeds the private value captured by owners, employees, suppliers, and customers, then taxpayer subsidies that encourage the operation of temporarily unprofitable businesses might create positive social value.","their own concession, on the PPP"
+bbd_delay,美国,2020,,,,,bbd20_73,p. 361 (PDF p. 33),employee-retention subsidies delay the redeployment of workers and other productive inputs to more efficient uses during the crisis and afterward,section III
+abr_name,美国,2020,,,,,bbdc20_73,p. 372 (PDF p. 1),KATHARINE ABRAHAM,the discussant
+abr_serious,美国,2020,,,,,bbdc20_73,p. 377 (PDF p. 6),"The more serious problem, in my view, is that without federal action too many adversely affected workers will be unable to sustain themselves and their families.",Abraham
+abr_noevidence,美国,2020,,,,,bbdc20_73,p. 377 (PDF p. 6),early analyses have found no evidence that the higher benefits payable under the CARES Act have raised unemployment,"Abraham, citing the early studies"
+abr_uncomf,美国,2020,,,,,bbdc20_73,p. 377 (PDF p. 6),"Still, I find it uncomfortable to defend paying unemployment recipients more while out of work than they had been earning before they became unemployed.",Abraham's concession
+abr_dominant,美国,2020,,,,,bbdc20_73,p. 379 (PDF p. 8),"In my view, that is not in fact the dominant concern at the present time.","Abraham, on facilitating reallocation"
+gd_blanchard,美国,2020,,,,,bbdc20_73,p. 380 (PDF p. 9),Olivier Blanchard emphasized the need to differentiate between temporary and permanent shocks.,the general discussion (a summary of what was said)
+gd_weak,美国,2020,,,,,bbdc20_73,p. 380 (PDF p. 9),Blanchard argued that a reallocation argument seems weak in the context of a temporary shock.,the general discussion
+gd_doubts,美国,2020,,,,,bbdc20_73,p. 380 (PDF p. 9),Blanchard still had doubts about the idea of allowing for high unemployment for the sake of reallocation.,the general discussion
+gd_vanreenen,美国,2020,,,,,bbdc20_73,p. 381 (PDF p. 10),policymakers need to balance protection and reallocation,the general discussion: Van Reenen
+gd_closer,美国,2020,,,,,bbdc20_73,p. 381 (PDF p. 10),the views expressed in the paper are much closer to those of Katharine Abraham than some may think,the general discussion: Davis replying
+gd_disagree,美国,2020,,,,,bbdc20_73,p. 381 (PDF p. 10),One area in which he does acknowledge disagreement is when it comes to subsidizing employee retention irrespective of the employer’s long-term commercial outlook.,the general discussion: Davis
+gd_liquidity,美国,2020,,,,,bbdc20_73,p. 381 (PDF p. 10),Davis explained that the paper explicitly comes down in favor of liquidity support for businesses.,the general discussion: Davis
+gd_ackn,美国,2020,,,,,bbdc20_73,p. 381 (PDF p. 10),Davis acknowledges that point and suggested that their section on economic persistence mechanisms precisely speaks to that issue.,the general discussion: Davis on Acemoglu's point
+gd_learning,美国,2020,,,,,bbdc20_73,p. 382 (PDF p. 11),those investments alter what is efficient going forward,the general discussion: Davis on learning by doing
+cgw_title,美国,2020,,,,,cgw20_73,abstract (PDF p. 3),How Did U.S. Consumers Use Their Stimulus Payments?,the title
+cgw_no,美国,2020,,13604,,,cgw20_73,abstract (PDF p. 3),IZA DP No. 13604,the number
+cgw_15,美国,2020,,15,,,cgw20_73,abstract (PDF p. 3),with only about 15 percent reporting that they mostly spent it,the abstract
+cgw_40,美国,2020,,40,,,cgw20_73,abstract (PDF p. 3),spent or planning to spend only around 40 percent of the total transfer on average,the abstract
+cgw_3352,美国,2020,,33;52,,,cgw20_73,p. 2 (PDF p. 4),mostly saved it (33 percent) or used it to pay down debt (52 percent),the introduction
+cgw_3030,美国,2020,,30;30,,,cgw20_73,p. 2 (PDF p. 4),about 30 percent of the average check being saved and the remaining 30 percent being used to pay down debt,the introduction
+cgw_sample,美国,2020,,46000;12000,,,cgw20_73,p. 5 (PDF p. 7),"approximately 46,000 individuals were invited and 12,000 responded to the survey",the July 2020 wave of the Nielsen Homescan survey
+bl_title,美国,2021,,1.9,,,blanchard21_73,web page,In defense of concerns over the $1.9 trillion relief plan,the title
+bl_date,美国,2021,,18;2021,,,blanchard21_73,web page,"February 18, 2021",the date
+bl_gap,美国,2021,,2020;4;1.7;2.5;4.2;900,,,blanchard21_73,web page,"this CBO estimate implies an output gap in 2020 Q4 of 1.7% + 2.5% = 4.2%, or, in nominal terms, about $900 billion",the output gap
+bl_680,美国,2021,,2021;680,,,blanchard21_73,web page,Then the output gap that could be filled in 2021 by an increase in demand is only $680 billion.,with potential output 1 per cent lower
+bl_28,美国,2021,,900;2020;2.8,,,blanchard21_73,web page,it will come on top of the $900 billion program passed in December 2020—a total of $2.8 trillion,the December 2020 package
+bl_16,美国,2021,,2020;1.6,,,blanchard21_73,web page,"the excess household savings accumulated in 2020, to the tune of about $1.6 trillion, will be partly spent",excess savings
+bl_m,美国,2021,,0.5;1;0.3;0.4;0.7;2.3,,,blanchard21_73,web page,"If c=0.5, the multiplier is 1. If c=0.3, the multiplier is 0.4. If c=0.7, the multiplier is 2.3.",m = c/(1-c)
+bl_formula,美国,2021,,1,,,blanchard21_73,web page,"m=c/(1-c), where m is the multiplier and c is the marginal propensity to consume",the textbook tax-cut multiplier
+bl_mean,美国,2021,,2195.5;1845;1.2,,,blanchard21_73,web page,"is equal to 2195.5/1845, or 1.2",the mean overall multiplier from the CEA's 2014 table
+bl_range,美国,2021,,0.4;2.0,,,blanchard21_73,web page,"The overall multiplier, under the low multiplier estimates, is 0.4; using the high multiplier, it is nearly 2.0.",the range
+bl_uncertain,美国,2021,,,,,blanchard21_73,web page,"In short, multipliers are genuinely uncertain, especially in the current environment.",his hedge
+bl_phillips,美国,2021,,,,,blanchard21_73,web page,the current estimates of the Phillips curve—which shows the inverse relation between the rates of inflation and unemployment—do not yield particularly worrisome results,his concession
+bl_15,美国,2021,,5;2.5,,,blanchard21_73,web page,this 5 percent output gap would imply an unemployment rate about 2.5 percentage points below the natural rate,Okun's law
+bl_05,美国,2021,,0.5,,,blanchard21_73,web page,"inflation would increase by 0.5 percent, hardly something to lose sleep over",with a slope of 0.2
+bl_slope,美国,2021,,0.2;1,,,blanchard21_73,web page,assuming an effect on inflation of about 0.2 percent for every 1 percentage point decrease in the unemployment rate,the slope
+bl_125,美国,2021,,1.25,,,blanchard21_73,web page,"the increase in inflation would be only around 1.25 percent, not a catastrophic increase",with a slope of 0.5
+bl_deanchor,美国,2021,,,,,blanchard21_73,web page,"But, with such overheating, expectations might well deanchor.",his worry
+bl_60s,美国,2021,,1969;6,,,blanchard21_73,web page,"by 1969, inflation had increased to close to 6 percent and was then seen as a major issue",the 1960s
+bl_6167,美国,2021,,1;3,,,blanchard21_73,web page,"Inflation increased but not very much, from 1 percent to just below 3 percent",1961-67
+bl_notgo,美国,2021,,,,,blanchard21_73,web page,I would rather not go there.,on the two scenarios
+bl_central,美国,2021,,,,,blanchard21_73,web page,"if the full package passes, it may be that everything turns out fine, but this is not my central scenario",his last hedge
+bl_yellen,美国,2021,,,,,blanchard21_73,web page,Those economists (like myself) who agree with Treasury Secretary Janet Yellen about the need to “go big” on a protection and stimulus package,the first sentence
+pc21_title,美国,2021,,,,,pc21_73,p. 1 (PDF p. 1),Transcript of Chair Powell’s Press Conference,the title
+pc21_u,美国,2021,,6.2,,,pc21_73,p. 3 (PDF p. 3),The unemployment rate remains elevated at 6.2 percent in February,the opening statement
+pc21_transient,美国,2021,,,,,pc21_73,p. 3 (PDF p. 3),these one-time increases in prices are likely to have only transient effects on inflation,the opening statement
+pc21_24,美国,2021,,2.4,,,pc21_73,p. 3 (PDF p. 3),The median inflation projection of FOMC participants is 2.4 percent this year,the opening statement
+pc21_mpc,美国,2021,,,,,pc21_73,p. 28 (PDF p. 28),the marginal propensity to consume,answering Don Lee on excess savings
+pc21_bulge,美国,2021,,2,,,pc21_73,p. 29 (PDF p. 29),"a one-time sort of bulge in, in prices, but it won’t change inflation going forward, because inflation expectations are strongly anchored around 2 percent",the same answer
+pc21_poss,美国,2021,,,,,pc21_73,p. 29 (PDF p. 29),There are different possibilities.,the same answer
+pc21_unusual,美国,2021,,,,,pc21_73,p. 29 (PDF p. 29),"very unusual situation to have all these savings and this, this amount of fiscal support and monetary policy support",the same answer
+bos_title,美国,2021,,60,,,bos21_73,p. 1 (PDF p. 1),Is the American Rescue Plan Taking Us Back to the ’60s?,the title
+bos_no,美国,2021,,2021;27;18;2021,,,bos21_73,p. 1 (PDF p. 1),"2021-27 | October 18, 2021",the number and date
+bos_03,美国,2021,,0.3;2022,,,bos21_73,p. 1 (PDF p. 1),pushing up inflation by about 0.3 percentage point per year through 2022,the summary
+bos_22,美国,2021,,2.2;2020;900,,,bos21_73,p. 1 (PDF p. 1),Beginning with the $2.2 trillion CARES Act in March 2020 and followed by $900 billion of additional relief in December,the sizes
+bos_19,美国,2021,,1.9,,,bos21_73,p. 1 (PDF p. 1),$1.9 trillion American Rescue Plan (ARP) this past March,the size
+bos_summers,美国,2021,,,,,bos21_73,p. 1 (PDF p. 1),there is a chance that macroeconomic stimulus on a scale closer to World War II levels than normal recession levels will set off inflationary pressures of a kind we have not seen in a generation,quoting Summers (2021)
+bos_anchor,美国,2021,,20,,,bos21_73,p. 4 (PDF p. 4),we assume that expectations for longer-run inflation remain strongly anchored as they have been over the past 20 years,their assumption
+bos_farcry,美国,2021,,1960,,,bos21_73,p. 4 (PDF p. 4),it is still a far cry from the strong overheating of the 1960s,their reading
+bos_rests,美国,2021,,,,,bos21_73,p. 5 (PDF p. 5),"The impact of the ARP on inflation rests on the transitory nature of the fiscal spending increase, but also on the stability of longer-run inflation expectations.",the conclusion
+jl_title,美国,2022,,,,,jlnr22_73,p. 1 (PDF p. 1),Why Is U.S. Inflation Higher than in Other Countries?,the title
+jl_no,美国,2022,,2022;7;28;2022,,,jlnr22_73,p. 1 (PDF p. 1),"2022-07 | March 28, 2022",the number and date
+jl_3,美国,2022,,3;2021,,,jlnr22_73,p. 1 (PDF p. 1),by raising inflation about 3 percentage points by the end of 2021,the summary
+jl_u,美国,2022,,14.7;2020;3.8;2022,,,jlnr22_73,p. 1 (PDF p. 1),Unemployment recovered from a high of 14.7% in April 2020 to 3.8% in February 2022.,the opening
+jl_unc,美国,2022,,,,,jlnr22_73,p. 4 (PDF p. 4),this relatively sizable contribution is estimated with considerable uncertainty because the available sample is too short for any greater precision,their hedge
+jl_upper,美国,2022,,,,,jlnr22_73,p. 5 (PDF p. 5),Our estimates fall in the upper range of findings from other recent research,their hedge
+jl_smaller,美国,2022,,2021,,,jlnr22_73,p. 5 (PDF p. 5),"Barnichon et al. (2021), for example, indirectly find a much smaller, though statistically significant, contribution from fiscal measures",on the other estimate
+jl_deflation,美国,2022,,,,,jlnr22_73,p. 5 (PDF p. 5),might have tipped into outright deflation and slower economic growth,the conclusion: without the measures
+loc_scholz,德国,1958,,1958,,,loc_scholz73,authority record,"Scholz, Olaf, 1958-",the heading
+loc_scholz_born,德国,1958,,14;1958;8;2021,,,loc_scholz73,authority record,"(Olaf Scholz; born June 14, 1958, in Osnabrück; German politician (SPD); on December 8, 2021, he became the ninth Chancellor of the Federal Republic of Germany)","a source cited: German Wikipedia, viewed August 1, 2023"
+loc_heil,德国,1972,,,,,loc_heil73,authority record,"Heil, Hubertus",the heading (no dates)
+loc_heil_born,德国,1972,,139;1972,,,loc_heil73,authority record,t.p. (Hubertus Heil) p. 139 (b. 1972; MdB),"a source cited: Soziales Deutschland, c2006; MdB = member of the Bundestag"
+cares_8wk,美国,2020,,8,,,cares_73,p. 297 (PDF p. 17),the 8-week period beginning on the date of the origination of a covered loan,"section 1106(a)(3), the covered period"
+cares_forgive,美国,2020,,,,,cares_73,p. 298 (PDF p. 18),shall be eligible for forgiveness of indebtedness on a covered loan,"section 1106(b): payroll costs, mortgage interest, rent and utilities in the covered period"
+cares_reduce,美国,2020,,,,,cares_73,p. 299 (PDF p. 19),"The amount of loan forgiveness under this section shall be reduced, but not increased",section 1106(d)(2): by the ratio of full-time equivalent employees
+cares_349,美国,2020,,349000000000,,,cares_73,p. 301 (PDF p. 21),"$349,000,000,000 under the heading ‘‘Small Business Administration—Business Loans Program Account, CARES Act’’","section 1107(a)(1), for the cost of the guaranteed loans"
+cares_pua,美国,2020,,2102,,,cares_73,p. 313 (PDF p. 33),SEC. 2102. PANDEMIC UNEMPLOYMENT ASSISTANCE.,section 2102
+cares_self,美国,2020,,,,,cares_73,p. 314 (PDF p. 34),"is self-employed, is seeking part-time employment, does not have sufficient work history",section 2102(a)(3)(A)(ii)(II): who is covered
+cares_39,美国,2020,,39,,,cares_73,p. 315 (PDF p. 35),shall not exceed 39 weeks,section 2102(c)(2)
+arp_sept6,美国,2021,,14;2021;6;2021,,,arp_73,p. 119 (PDF p. 117),"is amended by striking ‘‘March 14, 2021’’ and inserting ‘‘September 6, 2021’’",section 9013(a): the end of FPUC
+glsw_trad,国际,2021,,,,,glsw21_73,p. 2 (PDF p. 2),trying to stimulate demand is not useful and will only cause inflation or shortages,"the traditional reaction to a transitory supply shock, which they question"
+glsw_model,国际,2021,,,,,glsw21_73,p. 3 (PDF p. 3),We analyze a two sector model with nominal wage rigidities,the introduction
+glsw_fixedi,国际,2021,,,,,glsw21_73,p. 3 (PDF p. 3),assuming that monetary policy keeps the nominal interest rate unchanged,the introduction
+glsw_postpone,国际,2021,,,,,glsw21_73,p. 3 (PDF p. 3),it makes it less attractive to spend overall and induces consumers to postpone spending to the future,the first effect of a missing good
+glsw_realloc,国际,2021,,,,,glsw21_73,p. 3 (PDF p. 3),it induces consumers to reallocate their spending away from the shut-down sector and in favor of the sector still active,the second effect
+glsw_highmpc,国际,2021,,,,,glsw21_73,p. 4 (PDF p. 4),the workers in the directly affected sector are the ones facing larger income losses and also the ones with the highest MPC,why the multiplier is smaller
+glsw_lowmpc,国际,2021,,,,,glsw21_73,p. 4 (PDF p. 4),"Rather, it will go to other sectors with lower income losses and lower MPCs.",the same passage
+glsw_fade,国际,2021,,1,,,glsw21_73,p. 4 (PDF p. 4),it is possible that the first effect fades out at a replacement rate lower than 1,transfers
+glsw_liq,国际,2021,,,,,glsw21_73,p. 5 (PDF p. 5),"if hoarding is stymied by liquidity problems, liquidity injections by the central bank can help",labor hoarding
+glsw_exit2,国际,2021,,,,,glsw21_73,p. 5 (PDF p. 5),"When these businesses close and lay off workers, an additional, endogenous, Keynesian supply shock emerges, amplifying the initial one.",the business exit multiplier
+gll_opposed,国际,2022,,,,,gll22_73,p. 29 (PDF p. 2),absolutely unprecedented in scope—and also diametrically opposed in nature,the opening
+gll_usfocus,美国,2022,,,,,gll22_73,p. 29 (PDF p. 2),the focus of the US labor market policy response was on insuring the income of workers against the cost of job losses,the opening
+gll_eufocus,国际,2022,,,,,gll22_73,p. 29 (PDF p. 2),"In Europe, the emphasis was on preserving the relationship between workers and firms",the opening
+gll_25states,美国,2022,,25,,,gll22_73,p. 29 (PDF p. 2),about 25 US states have operational work-sharing schemes similar to short-time work,the opening
+gll_def,国际,2022,,,,,gll22_73,p. 31 (PDF p. 4),a subsidy for temporary reductions in the number of hours worked in firms experiencing temporary drops in demand or production,what short-time work is
+gll_matches,国际,2022,,,,,gll22_73,p. 31 (PDF p. 4),"short-time work programs insure job matches against temporary hours reductions, while unemployment insurance insures workers against job loss",the difference
+gll_us1060,美国,2022,,10;60,,,gll22_73,p. 32 (PDF p. 5),work weeks must be reduced by at least 10 percent and no more than 60 percent,the US state schemes
+pc_evening,美国,2020,,,,,pc20_73,p. 1 (PDF p. 1),"CHAIR POWELL. Good evening, everyone.",the first words
+pc_primary,美国,2020,,,,,pc20_73,p. 1 (PDF p. 1),While the primary response to this challenge will come from our health-care providers and policy experts,the opening statement
+pc21_dinner,美国,2021,,,,,pc21_73,p. 28 (PDF p. 28),"you can only go out to dinner once per night, but a lot of people can go out to dinner",answering Don Lee
+pc21_bottle,美国,2021,,,,,pc21_73,p. 28 (PDF p. 28),there’ll be bottlenecks,the same answer
+pc21_modest,美国,2021,,,,,pc21_73,p. 28 (PDF p. 28),what we see is relatively modest increases in inflation,the same answer
+bl_x3,美国,2021,,1;2.8;3;900,,,blanchard21_73,web page,"With a multiplier of 1, the combined programs generate an additional demand of $2.8 trillion, or nearly 3 times an overly generous estimate of the output gap of $900 billion.",on the multipliers
+bl_03,美国,2021,,0.3,,,blanchard21_73,web page,"With a multiplier of 0.3, the stimulus comes close to filling the gap",on the multipliers
+bl_tension,美国,2021,,,,,blanchard21_73,web page,there is a clear tension in arguing that the motivation for these measures is to help people in need and then to assume that the people who will receive the checks will save rather than spend them,why he doubts that the checks will be saved
+bl_okun,美国,2021,,1;0.5,,,blanchard21_73,web page,implies that a 1 percent decrease in output leads to an increase in the unemployment rate of roughly 0.5 percent,Okun's law
+bl_natural,美国,2021,,4;1.5,,,blanchard21_73,web page,"if we take the natural rate to be around 4 percent, the unemployment rate would be 1.5 percent",the arithmetic
+bl_desirable,美国,2021,,2,,,blanchard21_73,web page,"such an increase would be desirable, given the Fed's long-standing aim to overshoot its 2 percent inflation target",on the 0.5 per cent
+abr_ppp,美国,2020,,30;2020,,,bbdc20_73,p. 377 (PDF p. 6),"provided loans to cover operating expenses that could be fully forgiven if employment as of June 30, 2020 was as large as employment in a defined earlier base period",Abraham on the original PPP
+abr_dec31,美国,2020,,31;2020,,,bbdc20_73,p. 377 (PDF p. 6),"That date was later changed to December 31, 2020.",the same
+abr_flat,美国,2020,,600,,,bbdc20_73,p. 377 (PDF p. 6),increasing replacement rates would be far preferable to adding a flat $600 per week,Abraham
+abr_systems,美国,2020,,,,,bbdc20_73,p. 377 (PDF p. 6),"given the limitations of many of the state computer systems used to administer unemployment insurance benefits, this does not appear to be a feasible option","Abraham, why the flat amount"
+abr_lessconc,美国,2020,,,,,bbdc20_73,p. 376 (PDF p. 5),I am much less concerned about unemployment benefits being too generous than the authors seem to be,Abraham
+abr_replace,美国,2020,,,,,bbdc20_73,p. 378 (PDF p. 7),costs later will be incurred to replace many of them with similar businesses,Abraham on business failures
+abr_harddis,美国,2020,,,,,bbdc20_73,p. 378 (PDF p. 7),"Put that way, it is hard to disagree with the authors’ position.","Abraham's concession, on retention irrespective of the outlook"
+abr_hardassess,美国,2020,,,,,bbdc20_73,p. 378 (PDF p. 7),at this point it is hard to assess the longer-term outlook for many businesses,Abraham
+arp_ratio,美国,2021,,,,,arp_73,p. 138 (PDF p. 136),shall be reduced (but not below zero) by the amount which bears the same ratio to such credit,"section 6428B(d)(1): the excess of AGI over the threshold, as a share of the band"
+arp_joint,美国,2021,,1;150000;75000;10000;5000,,,arp_73,p. 138 (PDF p. 136),"paragraph (1) shall be applied by substituting ‘$150,000’ for ‘$75,000’ and ‘$10,000’ for ‘$5,000’.",section 6428B(d)(2)(A): joint returns
+pc_footing,美国,2020,,,,,pc20_73,p. 1 (PDF p. 1),The economy came into this challenging period on a strong footing.,the opening statement
+pc_households,美国,2020,,,,,pc20_73,p. 8 (PDF p. 8),"Now, you asked about households.",the answer
+pc_liquidity,美国,2020,,,,,pc20_73,p. 8 (PDF p. 8),our original role was providing liquidity to financial systems when they’re under stress,the same answer
+bt_frage,德国,2020,,,,,bt0313_73,web page,"Wie können wir mit einer großen strukturellen Krise, die Arbeit und Beschäftigung unmittelbar betrifft, gut umgehen?","Scholz, as the report quotes him"
+gll_fraction,国际,2022,,,,,gll22_73,p. 31 (PDF p. 4),"The program provides a subsidy to employees put on reduced hours (that is, put on short-time work) equivalent to a fraction of their lost earnings.",what short-time work is
+gll_instead,国际,2022,,,,,gll22_73,p. 31 (PDF p. 4),Short-time work programs allow employers facing temporary shocks to reduce their employees’ hours instead of laying them off.,what short-time work is
+gll_reimb,国际,2022,,,,,gll22_73,p. 32 (PDF p. 5),who is subsequently reimbursed by a social insurance administration via lower contribution payments,the firm advances the subsidy
+gll_limited,国际,2022,,,,,gll22_73,p. 29 (PDF p. 2),the increase in the number of unemployment insurance recipients was very limited,the four largest European economies
+gll_nosuch,美国,2022,,,,,gll22_73,p. 29 (PDF p. 2),There was no such increase in short-time work take-up in the US economy,the opening
+glsw_old,国际,2021,,,,,glsw21_73,p. 2 (PDF p. 2),that income produced in one sector of the economy creates demand for the output of other sectors,"the old idea, 'supply creates demand'"
+glsw_q,国际,2021,,,,,glsw21_73,p. 2 (PDF p. 2),Can this reduction be transmitted to other sectors and cause an inefficient drop in total output and employment?,their question
+glsw_rstar,国际,2021,,,,,glsw21_73,p. 11 (PDF p. 11),since all consumption levels are constant,in steady state 1 + r* = 1/beta
+glsw_pool,国际,2021,,,,,glsw21_73,p. 3 (PDF p. 3),agents working in both sectors pool their income and spend it,the representative household
+glsw_depress,国际,2021,,,,,glsw21_73,p. 3 (PDF p. 3),These income losses can depress spending in the rest of the economy.,the second observation
+glsw_amplify,国际,2021,,,,,glsw21_73,p. 3 (PDF p. 3),"Incomplete markets and borrowing constraints amplify the Keynesian forces in the model, by increasing the marginal propensity to consume (MPC) of agents",the second observation
+glsw_reason,国际,2021,,,,,glsw21_73,p. 4 (PDF p. 4),The reason is that we only need to replace enough income to sustain the pre-pandemic level of spending in the sectors still active.,why the first benefit may fade
+glsw_above,国际,2021,,,,,glsw21_73,p. 4 (PDF p. 4),it may be welfare improving to increase transfers above the level that ensures full employment in the non-directly-affected sectors,the insurance motive
+cares_guar,美国,2020,,,,,cares_73,p. 297 (PDF p. 17),the term ‘‘covered loan’’ means a loan guaranteed under paragraph (36) of section 7(a) of the Small Business Act,section 1106(a)(1)
+cares_payroll,美国,2020,,1,,,cares_73,p. 298 (PDF p. 18),(1) Payroll costs.,section 1106(b)(1)
+cares_rent,美国,2020,,,,,cares_73,p. 298 (PDF p. 18),Any payment on any covered rent obligation.,section 1106(b)(3)
+cares_util,美国,2020,,,,,cares_73,p. 298 (PDF p. 18),Any covered utility payment.,section 1106(b)(4)
+fed_full,美国,2020,,,,,fed0323_73,web page,the Federal Reserve is using its full range of authorities to provide powerful support for the flow of credit to American families and businesses,"March 23, 2020"
+fed_esf,美国,2020,,30,,,fed0323_73,web page,"The Department of the Treasury, using the Exchange Stabilization Fund (ESF), will provide $30 billion in equity to these facilities.","March 23, 2020"
+ecb_purpose,欧元区,2020,,,,,ecb0318_73,web page,to counter the serious risks to the monetary policy transmission mechanism and the outlook for the euro area posed by the outbreak and escalating diffusion of the coronavirus,18 March 2020
+ecb_private,欧元区,2020,,,,,ecb0318_73,web page,temporary asset purchase programme of private and public sector securities,18 March 2020
+ecb_greek,欧元区,2020,,,,,ecb0318_73,web page,A waiver of the eligibility requirements for securities issued by the Greek government will be granted for purchases under PEPP.,18 March 2020
+ecb_everything,欧元区,2020,,,,,ecb0318_73,web page,The Governing Council will do everything necessary within its mandate.,18 March 2020
+glsw_supply,国际,2021,,,,,glsw21_73,p. 2 (PDF p. 2),"An old idea in economics is that “supply creates demand,”",the first sentence of the introduction
+bbd_329,美国,2020,,5.0;2020;32.9,,,bbd20_73,p. 330 (PDF p. 2),The US economy shrank an annualized rate of 5.0 percent in the first quarter of 2020 and 32.9 percent in the second quarter,"the BEA's first estimates, as they cite them"
+bbd_sense,美国,2020,,,,,bbd20_73,p. 329 (PDF p. 1),in the sense that job losers won’t return to their old jobs,what permanent means
+glsw_asym,国际,2021,,,,,glsw21_73,p. 2 (PDF p. 2),in the presence of an asymmetric shock that line of thinking may be incorrect,the traditional reaction questioned
+wd_nolohn,德国,2020,,,,,btwd20_73,p. 2 (PDF p. 2),keinen Lohn neben der Versicherungsleistung,Kurzarbeit null: no wage besides the benefit
+wd_topup,德国,2020,,,,,btwd20_73,p. 2 (PDF p. 2),Teilweise bieten Unternehmen eine freiwillige Aufstockung des Kurzarbeitergeldes an.,top-ups
+wd_unions,德国,2020,,,,,btwd20_73,p. 2 (PDF p. 2),In der Corona-Krise wurde deshalb von Seiten der Gewerkschaften eine Anhebung des Kurzarbeitergeldes gefordert,the unions' demand
+wd_cabinet,德国,2020,,29;2020,,,btwd20_73,p. 2 (PDF p. 2),Das Bundeskabinett hat am 29. April 2020 eine Formulierungshilfe,Sozialschutz-Paket II
+wd_50,德国,2020,,50,,,btwd20_73,p. 2 (PDF p. 2),deren Nettoarbeitsentgelt um mindestens 50 Prozent reduziert ist,who gets the raise
+wd_yearend,德国,2020,,,,,btwd20_73,p. 2 (PDF p. 2),Das soll zunächst bis zum Jahresende gelten.,"the raise, for the time being to the end of the year"
+gll_value,国际,2022,,,,,gll22_73,p. 50 (PDF p. 23),The value of insurance provided by short-time work transfers is clearly lower than that of,the conclusion: than that of unemployment insurance benefits
+gll_hazard,国际,2022,,,,,gll22_73,p. 50 (PDF p. 23),but the moral hazard they entail seems more limited than for unemployment insurance,the conclusion
+gll_consensus,国际,2022,,,,,gll22_73,p. 36 (PDF p. 9),"Overall, the consensus is that the fiscal externality of increasing the generosity of unemployment insurance is relatively large",before the $1.50-2.50
+gll_great,国际,2022,,1,,,gll22_73,p. 38 (PDF p. 11),find that for every €1 transferred to a worker on short-time work during the Great Recession,"Giupponi and Landais (2020b), Italy"
+gll_swiss,国际,2022,,,,,gll22_73,p. 38 (PDF p. 11),short-time work paid for itself,"Kopp and Siegenthaler (2021), Switzerland, the Great Recession"
+gll_robust,国际,2022,,,,,gll22_73,p. 40 (PDF p. 13),the presence of a very robust negative correlation,across countries in the COVID crisis
+gd_acemoglu,美国,2020,,,,,bbdc20_73,p. 381 (PDF p. 10),He raised the possibility that we could witness a significant amount of reallocation that is actually quite inefficient,the general discussion: Acemoglu
+gd_vr_emph,美国,2020,,,,,bbdc20_73,p. 381 (PDF p. 10),the authors were perhaps putting too much emphasis on reallocation as we emerge from the lockdown period,the general discussion: Van Reenen
+gd_vr_costly,美国,2020,,,,,bbdc20_73,p. 381 (PDF p. 10),"reallocation is a long-term, costly process",the general discussion: Van Reenen on the research of the last decade
+pc21_supply,美国,2021,,,,,pc21_73,p. 29 (PDF p. 29),the supply side in the United States is very dynamic,answering Don Lee
+cares_2201,美国,2020,,2201;2020,,,cares_73,p. 335 (PDF p. 55),SEC. 2201. 2020 RECOVERY REBATES FOR INDIVIDUALS.,section 2201
+cares_2104,美国,2020,,2104,,,cares_73,p. 318 (PDF p. 38),SEC. 2104. EMERGENCY INCREASE IN UNEMPLOYMENT COMPENSATION BENEFITS.,section 2104
+cares_1107,美国,2020,,1107,,,cares_73,p. 301 (PDF p. 21),SEC. 1107. DIRECT APPROPRIATIONS.,section 1107
+bl_upper,美国,2021,,,,,blanchard21_73,web page,we can derive a plausible upper bound for the size of the output gap,on the output gap
+bl_measure,美国,2021,,,,,blanchard21_73,web page,we do not know how to measure output gaps. I agree,"Krugman's point, and his agreement"
+bl_cea,美国,2021,,2014;3;5,,,blanchard21_73,web page,"Council of Economic Advisers 2014 report, table 3-5",the source of the multipliers
+bl_cbo17,美国,2021,,1.7,,,blanchard21_73,web page,The Congressional Budget Office (CBO) has estimated the potential real growth for the past few years at around 1.7 percent.,on the output gap
+bl_q4,美国,2021,,2020;4;2.5,,,blanchard21_73,web page,actual real GDP in 2020 Q4 was 2.5 percent below its level a year earlier,on the output gap
+bl_sum,美国,2021,,1845;2195.5;734.5;3600.5,,,blanchard21_73,web page,"Sum 1,845 2,195.5 734.5 3,600.5",the last row of his table
+wd_grund,德国,2020,,,,,btwd20_73,p. 1 (PDF p. 1),"gilt neben dem Abbau von Arbeitszeitkonten als wesentlicher Grund dafür, dass Deutschland die Krise im Vergleich zu anderen Staaten schnell überwunden hat","the rules of short-time work, in 2008/2009"
+wd_0809,德国,2020,,2008;2009,,,btwd20_73,p. 1 (PDF p. 1),im Zuge der Wirtschafts- und Finanzkrise 2008/2009,the last wide use of short-time work
+wd_0426,德国,2020,,26;2020,,,btwd20_73,p. 2 (PDF p. 2),Nach Angaben der BA haben bis zum 26. April 2020,the notifications to 26 April 2020
+cgw_nielsen,美国,2020,,,,,cgw20_73,p. 4 (PDF p. 6),Our survey was run on individuals participating in the Nielsen Homescan panel.,the survey
+cgw_july,美国,2020,,2020,,,cgw20_73,p. 5 (PDF p. 7),The results presented in this paper focus on the July 2020 wave of the survey,the wave
+gll_april,国际,2022,,2020,,,gll22_73,p. 34 (PDF p. 7),"In April 2020, the European Union announced that it would",the EU's support for short-time work
+gll_admin,国际,2022,,,,,gll22_73,p. 36 (PDF p. 9),The figure builds on administrative data from Germany,Germany and Italy
+gll_smaller,国际,2022,,,,,gll22_73,p. 36 (PDF p. 9),short-time work clearly insures smaller shocks,their Figure 2
+bl_nakamura,美国,2021,,0.5,,,blanchard21_73,web page,"Even taking larger estimates of the slope coefficients, such as those around 0.5",Nakamura et al.
+bl_assume,美国,2021,,,,,blanchard21_73,web page,Assuming that inflation expectations were not deanchored,the condition of the arithmetic
+bl_pot1,美国,2021,,1;2021,,,blanchard21_73,web page,"Suppose, conservatively, that potential output will still be down by 1 percent in 2021",on the output gap
+bl_taxcut,美国,2021,,,,,blanchard21_73,web page,Recall the textbook formula for the multipliers associated with tax cuts,on the multipliers
+bl_kennedy,美国,2021,,1961;1967,,,blanchard21_73,web page,"From 1961 to 1967, the Kennedy and Johnson administrations ran the economy above potential",the 1960s
+loc_heil_src,德国,1972,,2006,,,loc_heil73,authority record,"Soziales Deutschland, c2006:",the source of the note b. 1972
+bt_bundesrat,德国,2020,,,,,bt0313_73,web page,die nicht der Zustimmung des Bundesrates bedürfen,the ordinances of the government
+bl_takeoff,美国,2021,,,,,blanchard21_73,web page,"If inflation were to take off, there would be two scenarios",on the Fed
+bl_tighten,美国,2021,,,,,blanchard21_73,web page,another—more likely—in which the Fed would tighten monetary policy,on the Fed
+bl_neither,美国,2021,,,,,blanchard21_73,web page,Neither of these two scenarios is ideal.,on the Fed

@@ -1463,7 +1463,7 @@ EVENTS = [("\\chref{ch:naturalrate}的自然率，是由劳动市场与商品市
            "他在脚注里说，它不一定是失业人数等于空缺岗位数的那一点"),
           ("2021—2023 年各国的通胀里劳动市场贡献了多少，是\\chref{ch:inflation21}的题目", "ch74_inflation21",
            "劳动市场对通胀的贡献"),
-          ("萨默斯的长期停滞论是\\chref{ch:stagnation}的题目", "ch70_stagnation", "萨默斯（2014）的长期停滞论"),
+          ("萨默斯的长期停滞论是\\chref{ch:stagnation}的题目", "ch70_stagnation", "萨默斯 2014 年的长期停滞论"),
           (NEXT, "ch58_japanbubble", "\\guidequestion{" + NEXT)]
 # the chapters this one names, and where their labels are
 LATER = {"ch:naturalrate": "ch44_naturalrate", "ch:endogenous": "ch56_endogenous", "ch:rbc": "ch53_rbc",
