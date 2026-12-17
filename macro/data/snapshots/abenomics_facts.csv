@@ -43,6 +43,7 @@ n16_reasons,日本,2016,,,,,bj1601a_67,p. 3 (PDF p. 3),conversion of the deflati
 n16_oil,日本,2016,,,,,bj1601a_67,p. 3 (PDF p. 3),crude oil prices,the reasons
 n16_shirai,日本,2016,,,,,bj1601a_67,p. 3 (PDF p. 3),might be misunderstood as reaching a limit to the Bank's asset purchases and that such a complex policy framework could cause confusion,the dissent
 n16_ishida,日本,2016,,,,,bj1601a_67,p. 3 (PDF p. 3),a further decline in JGB yields would not have significantly positive effects on economic activity,the dissent
+n16_sato,日本,2016,,,,,bj1601a_67,p. 3 (PDF p. 3),Mr. T. Sato considered that a negative interest rate should be introduced when the Bank slows down the pace of increase in the monetary base,"Note 1, the dissents"
 n16_kiuchi,日本,2016,,,,,bj1601a_67,p. 3 (PDF p. 3),"which would adversely affect smooth conduct of the Bank's JGB purchases, would only be an appropriate policy measure in a crisis situation",the dissent
 n16_below,日本,2016,,0.1,,,bj1601a_67,p. 2 (PDF p. 2),the Bank can carry out outright purchases of JGBs with negative yields lower than minus 0.1 percent,the note
 qa_tiers,日本,2016,,,,,bj1601b_67,PDF p. 2,in order to make sure that financial institutions' functions as financial intermediaries would not be impaired,question 3
@@ -201,6 +202,7 @@ hw_significant,日本,2014,,4;2013;2,,,hw14_67,p. 2 (PDF p. 2),"In what we show 
 hw_second,日本,2014,,2013;2,,,hw14_67,p. 2 (PDF p. 2),"The second arrow is fiscal policy. In February 2013, the Diet passed a 2 percent of GDP ""supplementary budget"" (Ito 2013), although the actual stimulus being carried out is much smaller than this headline number suggests.",the introduction
 hw_yen,日本,2014,,21;225;57,,,hw14_67,p. 4 (PDF p. 4),"Over the year, the yen fell 21 percent against the dollar, and the Nikkei 225 stock market index rose 57 percent.",the introduction
 hw_cpi,日本,2014,,12;0.1;2012;1.6;2013,,,hw14_67,p. 4 (PDF p. 4),The 12-month change in the CPI rose from negative 0.1 percent in December 2012 to positive 1.6 percent in December 2013.,the introduction
+hw_yencpi,日本,2014,,,,,hw14_67,p. 4 (PDF p. 4),"Much of this increase was driven by the effects of the weaker yen on imported energy and food prices, but even the CPI excluding food and energy rose over the year.",the introduction
 hw_ended,日本,2014,,2013,,,hw14_67,p. 1 (PDF p. 1),Abenomics ended deflation in 2013 and raised long-run inflation expectations,the abstract
 hw_output,日本,2014,,2013;0.9;1.8,,,hw14_67,p. 1 (PDF p. 1),raised 2013 output growth by 0.9 to 1.8 percentage points. Monetary policy alone accounted for up to a percentage point,the abstract
 hw_credible,日本,2014,,2,,,hw14_67,p. 1 (PDF p. 1),the Bank of Japan's 2 percent inflation target is not yet fully credible,the abstract
@@ -212,6 +214,8 @@ bc_independence,日本,2014,,,,,hw14_67,p. 65 (PDF p. 65),"failure to act would 
 bc_replaced,日本,2014,,,,,hw14_67,p. 65 (PDF p. 65),the government replaced a governor of the central bank who had expressed reservations about the efficacy of further monetary expansion with a governor who publicly embraced more aggressive policies,the comment of Ben S. Bernanke
 bc_rogoff,日本,2014,,,,,hw14_67,p. 65 (PDF p. 65),in a variant of Kenneth Rogoff's hawkish central banker model,the comment of Ben S. Bernanke
 bc_noteasy,日本,2014,,,,,hw14_67,p. 68 (PDF p. 68),raising inflation expectations in a controlled and predictable way is not so easy in practice,the comment of Ben S. Bernanke
+bc_credible,日本,2014,,,,,hw14_67,p. 68 (PDF p. 68),for a number of reasons the Bank of Japan's ongoing commitment to raise inflation expectations should be exceptionally credible,Bernanke's comment
+bc_modest,日本,2014,,,,,hw14_67,p. 68 (PDF p. 68),"In short, there seems little reason for observers to doubt that the Bank of Japan will follow through on its promises to hit its newly minted inflation target. Nevertheless, inflation expectations in Japan (especially when measured in terms of producer rather than consumer prices) appear to have moved up only modestly thus far.",Bernanke's comment
 bc_adaptive,日本,2014,,,,,hw14_67,p. 68 (PDF p. 68),expectations may be formed by some type of adaptive learning,the comment of Ben S. Bernanke
 pk_low,日本,2014,,2,,,hw14_67,p. 70 (PDF p. 70),I worry that the inflation target of 2 percent is too low and will turn into a self-denying prophecy,the comment of Paul Krugman
 pk_bold,日本,2014,,,,,hw14_67,p. 72 (PDF p. 72),"although it is bold, it is not bold enough",the comment of Paul Krugman
@@ -226,6 +230,7 @@ hw15_base,日本,2015,,2012;4;2015;1,,,hw15_67,p. 385 (PDF p. 1),between 2012Q4 
 hw15_base2,日本,2015,,25;57,,,hw15_67,p. 386 (PDF p. 2),increased the monetary base from 25 percent of GDP to 57 percent of GDP,the introduction
 hw15_credibility,日本,2015,,2,,,hw15_67,p. 386 (PDF p. 2),"this persistent low expected inflation largely reflects the imperfect credibility of the 2 percent inflation target, although we cannot rule out some role for adaptive expectation formation",the introduction
 hw15_multiplier,日本,2015,,2014,,,hw15_67,p. 406 (PDF p. 22),the observed large negative effects of the consumption tax in 2014 provide evidence supporting the high multipliers,section III
+hw15_vary,日本,2015,,,,,hw15_67,p. 406 (PDF p. 22),quantifying the negative effects of the consumption tax on output is difficult since estimates of the tax multiplier in Japan vary widely,section on the slow growth of 2014
 hw15_consolidation,日本,2015,,,,,hw15_67,p. 406 (PDF p. 22),"If the tax multiplier is large, fiscal consolidation will continue to depress Japanese output",section III
 rba_start,澳大利亚,2020,,19;2020;3;0.25,,,rba22_67,p. 2 (PDF p. 3),"On 19 March 2020, the Reserve Bank Board introduced a target for the yield on three-year Australian Government bonds of around 0.25 per cent",the summary
 rba_sep,澳大利亚,2020,,2020;2023;2024;3,,,rba22_67,p. 2 (PDF p. 3),"In September 2020, the Bank indicated that the yield target would move from the April 2023 bond to the April 2024 bond once its maturity became closest to three years",the summary

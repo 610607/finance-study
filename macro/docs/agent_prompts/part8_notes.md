@@ -410,3 +410,9 @@ Notes for the later chapters:
   version was read.
 - The Bank's review of December 2024 is an English translation by its staff; its printed page = PDF page − 7, with two
   unnumbered front pages; its cover carries a permission notice and contact lines that are not quoted.
+- The review of Chapter 67 found no high-severity problem. It restored several hedges and conditions that the first
+  draft had dropped (the Bank's "as long as necessary", Hausman and Wieland's own estimates, Bernanke's reason before
+  his conclusion, the small part of the 2014 tax rise that the sources could not quantify) and explained the terms at
+  first use (the Policy Board, current accounts, the consumption tax and fiscal year, underlying inflation). In the
+  editor's round, every added reason got its own row (`n16_sato`, `hw_yencpi`, `bc_credible`, `bc_modest`,
+  `hw15_vary`); for the later chapters, quote the condition with the claim when a source states both.

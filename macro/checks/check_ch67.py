@@ -767,7 +767,7 @@ def opening(F, Y, Q):
     d, y = F["q13_date"]
     has("q13_date", "April 4, 2013")
     said("2013 年 4 月 4 日，日本银行的政策委员会决定实行“量化质化宽松”", y, 4, d)
-    said("委员会以新任行长黑田东彦（Haruhiko Kuroda，1944 年生）为首", Y["loc_kuroda"])
+    said("政策委员会是日本银行的决策机构，以新任行长黑田东彦（Haruhiko Kuroda，1944 年生）为首", Y["loc_kuroda"])
     has("q13_kuroda", "(Governor)"), has("loc_kuroda", "Kuroda, Haruhiko, 1944-")
     said("尽早实现消费物价同比上涨 2\\% 的物价稳定目标", F["q13_target"][0])
     has("q13_target", "with a time horizon of about two years"), has("q13_double", "in two years", "more than double")
@@ -810,6 +810,8 @@ def world(F, Y, Q):
     said("2013 年 1 月 22 日，日本银行以 7 比 2 的多数，把物价稳定的目标定为消费物价同比上涨 2\\%", y, 1, d,
          *F["a13_vote"], F["a13_target"][0])
     has("a13_dissent", "Mr. T. Sato and Mr. T. Kiuchi dissented")
+    say("政策委员会共九位委员，各投一票（本书的解读）。")                     # 九: the votes of the Board
+    assert sum(F["a13_vote"]) == sum(F["q13_continue"]) == sum(F["y16_vote"]) == 9
     has("j13_coordination", "strengthen their policy coordination"), has("j13_earliest", "at the earliest possible time")
     has("j13_fiscal", "a sustainable fiscal structure", "the credibility of fiscal management")
     said("伯南克（Ben Bernanke，1953— ）评论 Hausman 与 Wieland 时说", 1900 + F["loc_bernanke"][0])
@@ -819,7 +821,7 @@ def world(F, Y, Q):
     has("bc_replaced", "replaced a governor of the central bank")
     said("伯南克说，这是罗戈夫（Kenneth S. Rogoff，1953 年生）“鹰派央行行长”模型的一个变体", Y["loc_rogoff"])
     has("bc_rogoff", "a variant of Kenneth Rogoff's")
-    say("\\chref{ch:credibility}讲过，罗戈夫说，应当挑一个比社会更看重通胀的行长。")
+    say("\\chref{ch:credibility}讲过，罗戈夫说，应当挑一个比社会更看重通胀、又不无限看重的行长。")
 
 
 def qqe(F, Y, Q):
@@ -839,7 +841,8 @@ def qqe(F, Y, Q):
     a, b = F["q13_etf"]
     said("交易所交易基金每年增加约 1 万亿日元，日本的不动产投资信托增加约 300 亿日元", a, 10 * b)
     has("q13_etf", "30 billion yen respectively")
-    said("第四项以 8 比 1 的多数通过，为了稳定地维持 2\\% 的目标", *F["q13_continue"], F["q13_target"][0])
+    said("第四项以 8 比 1 的多数通过，只要为稳定地维持 2\\% 的目标所必需，就一直实行这一政策", *F["q13_continue"],
+         F["q13_target"][0])
     has("q13_necessary", "in a stable manner")
     has("q13_drastic", "drastically change"), has("q13_expectations", "markets and economic entities")
     said("克服持续了近 15 年的通缩", *F["q13_15years"])
@@ -871,13 +874,16 @@ def qqe(F, Y, Q):
     s1 = told("ch30_alternatives", "1933—1935 年，日本银行承购了约 25.7 亿日元，卖出约 23.4 亿日元，卖出的占 91.3\\%")
     s2 = told("ch30_alternatives", "1936 年卖不动了。这一年日本银行承购约 15.8 亿日元，只卖出约 6.9 亿，卖出的占 43.4\\%")
     said("{再卖给市场，1933—1935 年卖出 91.3\\%，1936 年只卖出 43.4\\%", s1[0], s1[1], s1[4], s2[0], s2[3])
-    said("{大多持有到期，2024 年以后逐步减少买入", F["r24_date"][1])
+    said("{大多持有到期（本书的解读），2024 年以后逐步减少买入", F["r24_date"][1])
+    say("新发的国债都由日本银行与大藏省的存款部承购，发多少由政府定（本书的解读）")
     say("要紧的是，日本银行能不能按自己的判断停下来（本书的解读）。")
     # the comparison box of the two easings
     a, b = told("ch66_zlb", "\\begin{case}{日本 · 2001—2006 · 量化宽松}")
     said("\\begin{compare}{两次量化宽松：2001—2006 年与 2013 年起}{2001—2006 年}{2013 年起}", a, b, y, a, b, y)
     lo, hi, _ = F["ug_3035"]
-    said("{金融机构的经常账户余额，最高 30 万亿至 35 万亿日元", lo, hi)
+    said("{金融机构在日本银行的经常账户（即活期存款）余额，最高 30 万亿至 35 万亿日元", lo, hi)
+    assert "这里的经常账户，是金融机构在日本银行开的活期存款账户" in chapter("ch66_zlb")
+    say("{事后的研究认为，主要来自承诺", "{当时的设想是彻底改变市场与经济主体的预期")
     said("{基础货币，每年增加 60 万亿至 70 万亿日元", *F["q13_pace"])
     _, b, y2 = F["ug_400"]
     said("{2002 年 10 月起每月 1.2 万亿日元，以银行券的发行余额为上限", y2, 10, b / 1000)
@@ -896,6 +902,7 @@ def qqe(F, Y, Q):
     said("消费物价的同比涨幅，从 2012 年 12 月的$-0.1\\%$升到 2013 年 12 月的 1.6\\%", y1, 12, a, y2, 12, b)
     assert m_ == 12
     has("hw_cpi", "from negative 0.1 percent in December 2012 to positive 1.6 percent in December 2013")
+    has("hw_yencpi", "the weaker yen on imported energy and food prices"), has("hw_yencpi", "even the CPI excluding food and energy rose")
     said("安倍经济学在 2013 年结束了通缩", *F["hw_ended"])
     said("它让 2013 年的产出增长提高了 0.9 至 1.8 个百分点，其中货币政策至多贡献 1 个百分点", *F["hw_output"], 1)
     has("hw_output", "Monetary policy alone accounted for up to a percentage point")
@@ -907,6 +914,7 @@ def qqe(F, Y, Q):
     said("日本银行 2013 年 1 月假定加税全部转嫁，算出这次加税会把 2014 财年的消费物价推高 2.0 个百分点", y, 1,
          *F["a13_fy"], F["a13_tax"][1])
     has("a13_passed", "fully passed on")
+    said("消费税是对商品与服务的消费征的税，日本的财年从每年 4 月算起（本书的解读）", 4)
     m = measures()
     first, last = m["cpi_high"][0], m["cpi_high"][-1]
     said("按国际清算银行的数据，2013 年 4 月到 2022 年 3 月，消费物价的同比涨幅达到 2\\% 的，只有 2014 年 4 月到 2015 年 3 月这一年（本书的计算）",
@@ -929,7 +937,7 @@ def qqe(F, Y, Q):
     said("Hausman 与 Wieland 2015 年说，2012 年第四季度到 2015 年第一季度，基础货币从 GDP 的 25\\% 增加到 57\\%",
          Y["hw15_base"], y1, y2, *F["hw15_base2"])
     assert F["hw15_base"][1] == 4 and F["hw15_base"][3] == 1
-    said("可真实的通胀与预期的通胀都还没有到 2\\%", F["hw15_neither"][0])
+    said("可实际发生的通胀与预期的通胀都还没有到 2\\%，安倍经济学对产出的作用也不大", F["hw15_neither"][0])
     has("hw15_neither", "The real effects of Abenomics have been modest")
 
 
@@ -943,6 +951,7 @@ def negative(F, Y, Q):
          *told("ch66_zlb", "2014 年年中以来，欧洲有四家中央银行把政策利率降到了零以下"))
     has("n16_shirai", "misunderstood as reaching a limit"), has("n16_ishida", "significantly positive effects")
     has("n16_kiuchi", "in a crisis situation"), has("qa_tiers", "would not be impaired")
+    has("n16_sato", "slows down the pace of increase in the monetary base")
     has("qa_marginal", "Transaction prices in financial markets"), has("qa_continue", "passed on to its purchasing prices")
     said("收益率低于$-0.1\\%$的国债，它也可以买", *F["n16_below"])
 
@@ -1051,13 +1060,16 @@ def figure_ycc(F, Y, Q):
     a, b, level = ycc_reference()
     said("点线是 2023 年 7 月 28 日到 2024 年 3 月 18 日的 1.0\\%，先是每日固定利率买入的利率，10 月 31 日起只作参考",
          a.year, a.month, a.day, b.year, b.month, b.day, level, 10, F["y23b_date"][0])
-    said("(b) 日本银行所持的国债（蓝色实线）与银行券的发行余额（琥珀色虚线），每月月末，万亿日元")
+    said("(b) 日本银行所持的国债（蓝色实线）与银行券的发行余额（琥珀色虚线），2012 年 1 月起每月月末，万亿日元", 2012, 1)
+    assert series("jgb").index[0] == "2012-01"
 
 
 def case(F, Y, Q):
     said("\\begin{case}{澳大利亚 · 2020—2021 · 收益率目标}", F["rba_start"][1], F["rba_discontinued"][0])
     d, y, n, r = F["rba_start"]
-    said("2020 年 3 月 19 日，澳大利亚储备银行的理事会给 3 年期澳大利亚政府债券的收益率定了约 0.25\\% 的目标", y, 3, d,
+    say("澳大利亚储备银行是澳大利亚的中央银行")
+    has("rba_only", "the only central bank")
+    said("2020 年 3 月 19 日，它的理事会给 3 年期澳大利亚政府债券的收益率定了约 0.25\\% 的目标", y, 3, d,
          n, r)
     has("rba_start", "On 19 March 2020", "three-year Australian Government bonds")
     y, a, b, n = F["rba_sep"]
@@ -1073,7 +1085,7 @@ def case(F, Y, Q):
     has("rba_jul", "In July 2021", "retain the April 2024 bond")
     say("盯一只到期日固定的债券，目标的期限就随着时间缩短（本书的解读）。")
     _, a, b = F["rba_avg"]
-    said("这只债券的收益率平均是 0.24\\% 与 0.09\\%", a, b)
+    said("目标债券的收益率平均是 0.24\\% 与 0.09\\%", a, b)
     has("rba_avg", "0.10 per cent targets")
     a, b = F["rba_cpi"]
     said("2021 年 10 月下旬，公布的消费物价同比上涨 3\\%，基础通胀是 2.1\\%", F["rba_discontinued"][0], 10, a, b)
@@ -1102,7 +1114,7 @@ def exit_(F, Y, Q):
     said("这项决定以 7 比 2 通过\\cite{boj2024}", *F["x24_vote"])
     has("x24_roles", "have fulfilled their roles"), has("x24_overshoot", "fulfilled the conditions")
     has("x24_primary", "a primary policy tool"), has("x24_jgb", "broadly the same amount")
-    said("国债暂时大体照买，每月约 6 万亿日元", *F["x24_6tn"])
+    said("国债大体照原来的量买，每月约 6 万亿日元", *F["x24_6tn"])
     has("x24_etf", "discontinue purchases of exchange-traded funds")
     has("x24_against", "NAKAMURA Toyoaki and NOGUCHI Asahi"), has("x24_nakamura", "small and mediumsized firms")
     has("x24_noguchi", "simultaneously should be avoided")
@@ -1182,11 +1194,13 @@ def debate(F, Y, Q):
          *F["pk_low"])
     has("loc_krugman", "Krugman, Paul R."), has("pk_low", "a self-denying prophecy"), has("pk_bold", "not bold enough")
     has("bc_noteasy", "is not so easy in practice"), has("bc_adaptive", "some type of adaptive learning")
+    has("bc_credible", "should be exceptionally credible"), has("bc_modest", "appear to have moved up only modestly")
     said("日本银行 2016 年在综合评估里也认为", F["y16_date"][1])
     said("2024 年，日本银行在多角度评估里认为，仅靠影响预期，不足以把通胀稳定在 2\\%", F["rv_decided"][2], *F["rv_expectations2"])
     has("rv_expectations", "influencing expectations alone")
     has("hd_timidity", "He agreed with Krugman's comment")
-    said("也说 2013 年各种度量的通胀预期都上升了", *F["hd_measures"])
+    said("2013 年各种度量都显示通胀预期上升了", *F["hd_measures"])
+    has("hd_timidity", "the potential for")
     said("Hausman 与 Wieland 2015 年说，预期持续偏低，主要反映 2\\% 的目标不完全可信", Y["hw15_credibility"],
          *F["hw15_credibility"])
     has("hw15_credibility", "although we cannot rule")
@@ -1194,7 +1208,7 @@ def debate(F, Y, Q):
     has("ts_natural", "likely quite natural")
     said("还问当初把目标定在 1\\% 左右会不会更好", *F["ts_1pct"])
     m = measures()
-    said("2022 年 4 月以后，消费物价的涨幅多数月份在 2\\% 以上（\\figref{fig:abe_prices}）", 2022, 4, 2)
+    said("2022 年 4 月以后物价涨了起来（\\figref{fig:abe_prices}）", 2022, 4)
     assert m["after"][0] > m["after"][1] / 2
     # the second debate
     said("日本银行 2013 年说，买国债是为了实施货币政策，不是为财政赤字融资", F["q13_date"][1])
@@ -1204,7 +1218,7 @@ def debate(F, Y, Q):
     has("ts_close", "an unlimited amount of JGBs, even from private financial institutions")
     said("Gagnon 说，日本银行若能把通胀预期抬高 2 个百分点而长期利率不涨，日本的财政赤字就会减少 3 个百分点",
          *F["hd_gagnon"])
-    has("hd_orphanides", "distributional consequences"), has("hd_debt", "still unsustainable")
+    has("hd_orphanides", "distributional consequences", "the baseline scenario could be"), has("hd_debt", "still unsustainable")
     has("rv_aim", "should not be to support monetary financing of government debt")
     has("ts_cheap", "rather than resorting to cheap talk")
 
@@ -1231,7 +1245,8 @@ def legacy(F, Y, Q):
     y = yields()
     assert y.loc["2026-09-30", "10Y"] == ten and y.loc["2026-09-30", "30Y"] == thirty
     hi, last = told("ch63_minsky", "最高是 2023 年 9 月末的 53.9\\%")[-1], told("ch63_minsky", "2026 年 6 月末是 46.7\\%")
-    said("\\chref{ch:minsky}讲过，按市值，日本银行持有的国债最高占 53.9\\%，2026 年 6 月末是 46.7\\%", hi, *last)
+    said("\\chref{ch:minsky}讲过，按市值，日本银行持有的国债占全部国债的比例最高是 53.9\\%，2026 年 6 月末是 46.7\\%", hi,
+         *last)
     assert "按市值" in chapter("ch63_minsky")
     c = series("cpi")
     said("\\fig{abe_prices}{物价与汇率，2012—2026 年。(a) 日本消费物价（全部项目）的同比涨幅，每月，百分比；点线是 2\\% 的目标",
@@ -1273,6 +1288,7 @@ def ending(F, Y, Q):
     said("2014 年 4 月的加税，让 Hausman 与 Wieland 看到了财政的另一面", F["hw15_tax"][0], 4)
     said("他们说，2014 年消费税的负面作用很大，支持税收乘数很大的估计", *F["hw15_multiplier"])
     has("hw15_multiplier", "supporting the high multipliers"), has("hw15_consolidation", "continue to depress")
+    has("hw15_vary", "estimates of the tax multiplier in Japan vary widely")
     say(NEXT)
 
 
@@ -1345,8 +1361,8 @@ OTHER_LIVES = [("Haruhiko Kuroda，1944 年生", "ch63_minsky"), ("Ben Bernanke�
 EVENTS = [("\\chref{ch:zlb}讲过，日本银行 2006 年退出了第一次量化宽松", "ch66_zlb", "日本银行 2006 年退出了量化宽松"),
           ("\\chref{ch:japanbubble}讲过，泡沫破裂以后，银行跟着出了事，增长也停了下来", "ch58_japanbubble", "银行跟着出了事"),
           ("\\chref{ch:japanbubble}讲过，泡沫破裂以后，银行跟着出了事，增长也停了下来", "ch58_japanbubble", "增长也停了下来"),
-          ("\\chref{ch:credibility}讲过，罗戈夫说，应当挑一个比社会更看重通胀的行长", "ch49_credibility",
-           "罗戈夫说，应当挑一个比社会更看重通胀"),
+          ("\\chref{ch:credibility}讲过，罗戈夫说，应当挑一个比社会更看重通胀、又不无限看重的行长", "ch49_credibility",
+           "罗戈夫说，应当挑一个比社会更看重通胀、又不无限看重的行长"),
           ("\\chref{ch:zlb}讲过，国际清算银行的数据里，日本银行 2013 年 5 月到 2016 年 8 月没有政策利率", "ch66_zlb",
            "2013 年 5 月到 2016 年 8 月没有政策利率"),
           ("\\chref{ch:zlb}讲过，基础货币是流通中的现金加上金融机构在央行的存款", "ch66_zlb",
@@ -1363,6 +1379,8 @@ EVENTS = [("\\chref{ch:zlb}讲过，日本银行 2006 年退出了第一次量�
           ("\\chref{ch:prices}讲过，2016 年 1 月 29 日，日本银行以 5 票对 4 票决定", "ch03_prices",
            "日本银行在 2016 年 1 月 29 日以 5 票对 4 票决定"),
           ("并采用三层结构", "ch03_prices", "日本银行采用三层结构"),
+          ("三层分别适用正利率、零利率与负利率，只有其中一层付负利率", "ch03_prices",
+           "分别适用正利率、零利率与负利率，只有其中一层付负利率"),
           ("\\chref{ch:zlb}讲过，2014 年年中以来，欧洲有四家中央银行把政策利率降到了零以下", "ch66_zlb",
            "2014 年年中以来，欧洲有四家中央银行把政策利率降到了零以下"),
           ("\\chref{ch:naturalrate}讲过，适应性预期是按去年的通胀预期今年", "ch44_naturalrate", "即按去年的通胀预期今年"),
@@ -1377,14 +1395,17 @@ EVENTS = [("\\chref{ch:zlb}讲过，日本银行 2006 年退出了第一次量�
            "日本银行的总资产，2012 年第四季度是 GDP 的 31\\%，2021 年第一季度最高，是 129\\%"),
           ("\\chref{ch:prices}讲过，2026 年 9 月 30 日，10 年期国债收益率约 3.1\\%", "ch03_prices",
            "到 2026 年 9 月 30 日，10 年期收益率为 3.057\\%，30 年期为 4.098\\%"),
-          ("\\chref{ch:minsky}讲过，按市值，日本银行持有的国债最高占 53.9\\%，2026 年 6 月末是 46.7\\%", "ch63_minsky",
+          ("\\chref{ch:minsky}讲过，按市值，日本银行持有的国债占全部国债的比例最高是 53.9\\%，2026 年 6 月末是 46.7\\%", "ch63_minsky",
            "最高是 2023 年 9 月末的 53.9\\%"),
+          ("\\chref{ch:wicksell}讲过，中性利率是既不刺激也不抑制经济的实际利率", "ch25_wicksell",
+           "它是既不刺激也不抑制经济的实际利率"),
           ("是\\chref{ch:fiscaldominance}的题目", "ch75_fiscaldominance", "\\chapter{财政主导与财政价格理论}"),
           (NEXT, "ch68_multipliers", "\\guidequestion{" + NEXT + "}")]
 # the chapters this chapter names, with their files
 LATER = {"ch:zlb": "ch66_zlb", "ch:japanbubble": "ch58_japanbubble", "ch:credibility": "ch49_credibility",
          "ch:alternatives": "ch30_alternatives", "ch:prices": "ch03_prices", "ch:naturalrate": "ch44_naturalrate",
-         "ch:warfinance": "ch34_warfinance", "ch:minsky": "ch63_minsky", "ch:fiscaldominance": "ch75_fiscaldominance"}
+         "ch:warfinance": "ch34_warfinance", "ch:minsky": "ch63_minsky", "ch:fiscaldominance": "ch75_fiscaldominance",
+         "ch:wicksell": "ch25_wicksell"}
 # the chapters that point here
 POINTERS = ("ch01_intro", "ch03_prices", "ch30_alternatives", "ch33_islm", "ch34_warfinance", "ch58_japanbubble",
             "ch63_minsky", "ch66_zlb", "ch75_fiscaldominance")
@@ -1542,7 +1563,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 67")
 
 
-MARKERS = {"本书的解读": 19, "本书的计算": 20, "本书的推导": 0, "本书的概括": 3, "本书的设定": 2, "本书的核对": 1}
+MARKERS = {"本书的解读": 24, "本书的计算": 20, "本书的推导": 0, "本书的概括": 3, "本书的设定": 2, "本书的核对": 1}
 
 
 def counts() -> None:
