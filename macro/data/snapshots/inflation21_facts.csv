@@ -146,7 +146,7 @@ bb_spiral,美国,2023,,,,,bb23_74,p. 7 (PDF p. 8),A stronger catch-up effect imp
 bb_tight,美国,2023,,,,,bb23_74,p. 8 (PDF p. 9),"If, on the other hand, the economy experiences sustained overheating in the labor market, it will see a slow but steady increase in inflation",conclusions of Figures 1 and 2
 bb_both,美国,2023,,,,,bb23_74,p. 8 (PDF p. 9),"If the two types of shocks hit the economy simultaneously, the shock to prices will dominate inflation initially.",conclusions of Figures 1 and 2
 bb_1990,美国,2023,,1990;1,,,bb23_74,p. 8 (PDF p. 9),we begin our estimation in 1990Q1,section 3
-bb_2019,美国,2023,,2019;4;2020;1;2023;1,,,bb23_74,p. 8 (PDF p. 9),"we end the sample in 2019Q4, thus excluding the covid period (2020Q1-2023Q1)",section 3
+bb_2019,美国,2023,,2019;4;2020;1;2023;1,,,bb23_74,p. 8 (PDF p. 9),"we end the sample in 2019Q4, thus excluding the covid period (2020Q1-2023Q1), with one exception: In order to include meaningful variation in the effects of sectoral shortages, we estimate the baseline price equation over the full sample, including the covid period.",section 3
 bb_eci,美国,2023,,,,,bb23_74,p. 9 (PDF p. 10),"as measure by the rate of change in the Employment Cost Index (ECI), BLS","Table 1, the wage variable (sic 'as measure')"
 bb_vu1,美国,2023,,1.0;2021;1.9,,,bb23_74,p. 11 (PDF p. 12),"That ratio rose from less than 1.0 in April 2021 (that is, less than one open job per unemployed worker) to a historically high level of about 1.9 (nearly two job openings per unemployed worker) a year later.",section 3
 bb_energy,美国,2023,,,,,bb23_74,p. 25 (PDF p. 26),"First, the contributions of food and (especially) energy price shocks to the pandemic-era inflation were large.",conclusions of Figure 12
@@ -156,7 +156,7 @@ bb_short,美国,2023,,2021;2,,,bb23_74,p. 26 (PDF p. 27),"Second, sectoral short
 bb_small,美国,2023,,2020;2021,,,bb23_74,p. 26 (PDF p. 27),"the contribution to inflation of tight labor-market conditions—the leading concern of many early critics of U.S. monetary and fiscal policies—was quite small early on, and indeed was negative in 2020 and early 2021",conclusions of Figure 12
 bb_assert,美国,2023,,,,,bb23_74,p. 26 (PDF p. 27),"with the high vacancyto-unemployment ratio becoming an increasingly important, though by no means dominant, source of inflation",conclusions of Figure 12
 bb_initial,美国,2023,,2;2023,,,bb23_74,p. 25 (PDF p. 26),"absent the pandemic-era shocks considered here, inflation would have likely remained stable at around 2 percent or a bit higher into 2023",Figure 12: initial conditions
-bb_under,美国,2023,,,,,bb23_74,p. 27 (PDF p. 28),in focusing on unemployment rates and total employment rather than the vacancy-to-unemployment ratio they did underestimate labor market tightness,the same paragraph
+bb_under,美国,2023,,,,,bb23_74,p. 27 (PDF p. 28),"least for the short run, policymakers were initially more right than wrong in arguing that tight labor markets would not generate high inflation, although in focusing on unemployment rates and total employment rather than the vacancy-to-unemployment ratio they did underestimate labor market tightness",the same paragraph; the sentence begins with 'At' at the foot of p. 26 (PDF p. 27)
 bb_vind,美国,2023,,,,,bb23_74,p. 27 (PDF p. 28),"Over the longer run, then, the critics who worried about an overheated economy leading to inflation may be able to claim some vindication",the same paragraph
 bb_12,美国,2023,,1.2;2019;4,,,bb23_74,p. 27 (PDF p. 28),"we assume that 𝑣/𝑢∗ equals 1.2, its value in 2019Q4",projections
 bb_demand,美国,2023,,,,,bb23_74,p. 29 (PDF p. 30),"Ultimately, as many have recognized, the inflation largely reflected strong aggregate demand, the product of easy fiscal and monetary policies, excess savings accumulated during the pandemic, and the reopening of locked-down economies.",4. Conclusion
@@ -193,6 +193,7 @@ be_band,美国,2025,,0.75;1.25;1,,,be25_74,p. 23 (PDF p. 24),"A restricted sup t
 be_global,美国,2025,,,,,be25_74,p. 25 (PDF p. 26),"First, the global sup test does not reject linearity in either sample (see Table 3).",the tests
 be_power,美国,2025,,,,,be25_74,p. 25 (PDF p. 26),guards against false detection of nonlinearity but reduces the power to detect a threshold when one exists,the tests
 be_restricted,美国,2025,,2008;2024;22.6;0.01;7.6;0.15,,,be25_74,p. 25 (PDF p. 26),"Second, focusing the search near unity increases power: the restricted sup test strongly rejects linearity in the 2008-2024 sample (supF = 22.6, p = 0.01), while the evidence in the full sample is marginal (supF = 7.6, p = 0.15)",the tests
+be_wald,美国,2025,,1,,,be25_74,p. 25 (PDF p. 26),"Third, the fixed-break Wald tests strongly reject linearity at θ ∗ = 1 in both samples",the third of their four conclusions on Table 3
 be_weak_id,美国,2025,,,,,be25_74,p. 25 (PDF p. 26),indicating that the exact location of the kink is weakly identified,the tests
 be_tab4_lag,美国,2025,,0.3031;0.1020;0.2030;-0.1788,,,be25_74,p. 24 (PDF p. 25),Inflation lag 0.3031 ∗∗∗ 0.1020 0.2030 ∗∗ −0.1788,"Table 4, columns (1)-(4)"
 be_tab4_th,美国,2025,,0.6988;0.5046;0.3210;0.5027,,,be25_74,p. 24 (PDF p. 25),ln θ 0.6988 ∗∗∗ 0.5046 0.3210 ∗ 0.5027,"Table 4, columns (1)-(4)"
@@ -212,6 +213,7 @@ be_45,美国,2025,,1960;2021;1;4.5;6.2,,,be25_74,p. 30 (PDF p. 31),"Without thre
 be_70,美国,2025,,1960;2021;1;7,,,be25_74,p. 30 (PDF p. 31),"With thresholds included (green line, estimated 1960–2021Q1), the peak forecast rises to 7.0%, close to the realization.",Figure 5
 be_resid,美国,2025,,,,,be25_74,p. 31 (PDF p. 32),"Early residuals are large, consistent with bottlenecks and shortages not captured by our pre-2020 supply proxy (cf. Bernanke and Blanchard, 2024).",on Figure 6
 be_017,美国,2025,,0.17,,,be25_74,p. 31 (PDF p. 32),tightness accounts only about 0.17 percentage points to inflation along the flat branch,on Figure 6
+be_bulk,美国,2025,,,,,be25_74,p. 31 (PDF p. 32),"The bulk of the surge is accounted for by incremental tightness effect once θ > 1, together with a sizable interaction-augmented supply term early in the episode","on Figure 6, the sentence after be_017"
 be_notcausal,美国,2025,,,,,be25_74,p. 31 (PDF p. 32),should not be read as causal shares,on Figures 6 and 7
 ek_title,美国,2023,,2020,,,ek23_74,abstract (PDF p. 1),The Inflation Surge of the 2020s: The Role of Monetary Policy,the title
 ek_no,美国,2023,,87;2023,,,ek23_74,abstract (PDF p. 1),Hutchins Center Working Paper # 87 A u g u s t 2 0 2 3,the title page
@@ -227,7 +229,7 @@ ek_overweight,美国,2023,,,,,ek23_74,p. 1 (PDF p. 2),"such a narrative and emph
 ek_stress,美国,2023,,2020;2020,,,ek23_74,p. 1 (PDF p. 2),this paper can be read as using the 2020’s inflation surge as a stress test for the 2020 Policy Framework,Introduction
 ek_march22,美国,2023,,2020;2022,,,ek23_74,p. 2 (PDF p. 3),Central to our narrative is the role forward guidance in September 2020 played in delaying the policy tightening to March 2022,Introduction
 ek_escape,美国,2023,,,,,ek23_74,p. 2 (PDF p. 3),even though the FOMC did include an escape clause that was never utilized,Introduction
-ek_fn1,美国,2023,,2023,,,ek23_74,p. 2 (PDF p. 3),"Bernanke and Blanchard (2023) only allow the labor market to influence inflation through wages, as measured by Employment Cost Index (ECI)",footnote 1
+ek_fn1,美国,2023,,2023,,,ek23_74,p. 2 (PDF p. 3),"One explanation for this discrepancy is that Bernanke and Blanchard (2023) only allow the labor market to influence inflation through wages, as measured by Employment Cost Index (ECI)",footnote 1
 ek_global,美国,2023,,,,,ek23_74,p. 3 (PDF p. 4),"High inflation has been a global phenomenon, sparked to an extent by unanticipated supply-side disruptions from virus variants and the Russian invasion of Ukraine.",Introduction
 ek_notprevent,美国,2023,,,,,ek23_74,p. 3 (PDF p. 4),We are not arguing that a more prompt policy response to inflation pressures would have entirely prevented the surge or its persistence.,Introduction
 ek_shaved,美国,2023,,,,,ek23_74,p. 3 (PDF p. 4),"earlier recognition and response, by damping demand sooner, likely would have shaved something off the level of inflation",Introduction
@@ -258,3 +260,8 @@ jh25_2012,美国,2025,,2012,,,jh25_74,web page,The revised statement now more cl
 jh25_five,美国,2025,,,,,jh25_74,web page,"Today's revised statement is the outcome of the second public review of our framework, which we conduct at five-year intervals.",the review
 loc_lagarde,国际,1956,,1956,,,loc_lagarde74,authority record,"Lagarde, Christine, 1956-",the heading
 loc_lagarde_src,国际,1956,,1956,,,loc_lagarde74,authority record,b. 1956 in Paris,a source note
+be_fn9,美国,2025,,,,,be25_74,p. 5 (PDF p. 6),Peak values use quarterly averages to avoid idiosyncratic monthly spikes.,"footnote 9, on the peaks of Table 1"
+loc_erkan,土耳其,1979,,1979,,,loc_erkan74,authority record,"Erkan, Hafize Gaye, 1979-",the heading
+loc_erkan_src,土耳其,1979,,12;1979,,,loc_erkan74,authority record,"(Erkan, Hafize G., b. Apr. 12, 1979)","a source note, from Princeton University's archives"
+loc_erkan_pu,土耳其,1979,,,,,loc_erkan74,authority record,"Info. from Princeton University Archives, May 1, 2006","the source of the note; the other source is her dissertation of 2006, 'Decentralized enterprise risk'"
+loc_erkan_diss,土耳其,1979,,2006,,,loc_erkan74,authority record,"Decentralized enterprise risk, 2006",the other source of the record: her dissertation (the record adds 't.p. (Hafize Gaye Erkan)')

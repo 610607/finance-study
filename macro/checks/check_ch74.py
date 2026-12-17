@@ -278,6 +278,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     'bb_45': [('about |4-1/2', 'mixed')],
     'be_sig': [('at the |1', 'num'), (',|5', 'num'), ('and |10', 'num')],
     'ek_no': [('# |87', 'num'), ('A u g u s t |2 0 2 3', 'spaced')],
+    'be_wald': [('= |1', 'num')],
 }
 # the rows that read every figure they print
 ALL = ('bcb_mtg', 'bcb_hike', 'bcb_focus', 'bcb_upper', 'bcb_swift', 'sep3_pce', 'sep3_ff', 'sep3_u', 'sep12_pce',
@@ -295,7 +296,7 @@ ALL = ('bcb_mtg', 'bcb_hike', 'bcb_focus', 'bcb_upper', 'bcb_swift', 'sep3_pce',
        'be_tab4_c', 'be_tab4_obs', 'be_tab4_sup', 'be_slope', 'be_supply', 'be_thetabar', 'be_216', 'be_5',
        'be_2020fw', 'be_45', 'be_70', 'be_017', 'ek_title', 'ek_15', 'ek_fg', 'ek_stress', 'ek_march22', 'ek_fn1',
        'ek_anchored', 'ek_nov22', 'jh25_title', 'jh25_40', 'jh25_like', 'jh25_525', 'jh25_nothing', 'jh25_third',
-       'jh25_2012', 'loc_lagarde', 'loc_lagarde_src')
+       'jh25_2012', 'loc_lagarde', 'loc_lagarde_src', 'loc_erkan', 'loc_erkan_src', 'loc_erkan_diss')
 
 
 def read_rule(rid: str, text: str) -> list[float]:
@@ -317,14 +318,14 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 136
+N_QUOTED = 140
 # printed page = PDF page + offset; the working papers' first pages are unnumbered
 OFFSETS = {"sep2103_74": 0, "sep2112_74": 0, "pc2112_74": 0, "bcb2103_74": 6, "bb23_74": -1, "be25_74": -1,
            "ek23_74": -1}
 WEB = ("fed200916_74", "fed210428_74", "fed211103_74", "fed211215_74", "fed220316_74", "jh21_74", "jh25_74",
        "ecb211216_74", "ecb220721_74", "ecb250630_74", "tcmb2113_74", "tcmb2116_74", "tcmb2159_74", "tcmb2322_74",
        "tcmbgov_74", "nbsppi_74", "nbscpi_74", "nbsjd_74")
-RECORDS = {"loc_lagarde74": "authority record"}
+RECORDS = {"loc_lagarde74": "authority record", "loc_erkan74": "authority record"}
 SPECIAL = {"bb23_74": "abstract (PDF p. 1)", "be25_74": "abstract (PDF p. 1)", "ek23_74": "abstract (PDF p. 1)"}
 
 
@@ -389,7 +390,8 @@ def check_readings(df: pd.DataFrame) -> None:
                        ("be25_74", "version of October 29, 2025"), ("be25_74", "printed page = PDF page - 1 from PDF page 2"),
                        ("ek23_74", "Hutchins Center Working Paper #87, August 2023"),
                        ("ek23_74", "printed page = PDF page - 1 from PDF page 2"),
-                       ("loc_lagarde74", "'Lagarde, Christine, 1956-' (no2010070544)")):
+                       ("loc_lagarde74", "'Lagarde, Christine, 1956-' (no2010070544)"),
+                       ("loc_erkan74", "'Erkan, Hafize Gaye, 1979-' (no2006052063)")):
         assert words in version(key), (key, words)
     print(f"ok {len(df)} rows; {len(READINGS)} read by rules, {len(ALL)} read whole")
 
@@ -689,7 +691,7 @@ def opening(F, Y, Q):
     said("巴西央行的货币政策委员会（Copom）开完第 237 次会议", F["bcb_mtg"][0])
     said("把基准利率 Selic 提高 0.75 个百分点，到年利率 2.75\\%", *F["bcb_hike"])
     has("bcb_hike", "unanimously"), has("bcb_ceased", "ceased to prescribe an extraordinary stimulus")
-    has("bcb_gdp", "rose above target")
+    has("bcb_gdp", "rose above target at the relevant horizon for monetary policy")
     said("调得快一些，可以减少 2021 年完不成通胀目标的可能", F["bcb_swift"][0])
     assert rate("BR")["2021-03"] == F["bcb_hike"][1]
     say("同一天，美联储制定货币政策的联邦公开市场委员会（FOMC）也开完了会", "按国际清算银行的数据，美国的政策利率仍贴着零")
@@ -717,7 +719,8 @@ def opening(F, Y, Q):
     said("美联储一年后的 3 月才第一次加息（本书的核对）", 3)
     assert first_hike("US") == "2022-03"
     before = hikes_by("2022-02")
-    said("在那以前，30 个经济体里已有 16 个在 2021 年以来加过息（本书的计算）", len(AREAS), len(before), 2021)
+    said("在那以前，本书选取的 30 个经济体里，已有 16 个在 2021 年以来加过息（本书的计算）", len(AREAS), len(before), 2021)
+    assert "/M." + "+".join(AREAS) + "?" in _series_meta()["documents"]["cbpol.csv"]["url"]   # the book's 30, not the BIS's all
     said("伯南克（Ben Bernanke，1953— ）与布兰查德（Olivier Blanchard，1948 年生）",
          *told("ch28_depressionus", "伯南克（Ben Bernanke，1953— ）"),
          *told("ch57_labor", "布兰查德（Olivier Blanchard，1948 年生）"))
@@ -725,14 +728,15 @@ def opening(F, Y, Q):
     has("bb_failed", "failed to predict", "were accordingly slow to react")
     early = hikes_by("2021-06")
     said("到 2021 年 6 月底加过息的只有 7 个，多数央行是在那以后才动手的（本书的概括）", 2021, 6, len(early))
-    assert len(AREAS) - len(early) > len(AREAS) / 2
+    later = [c for c in AREAS if first_hike(c) is not None and first_hike(c) > "2021-06"]
+    assert len(later) > len(AREAS) / 2 and len(later) + len(early) == len(AREAS) - 1   # China alone did not raise
 
 
 def world(F, Y, Q):
     peaks = {c: peak(c) for c in AREAS}
     over5 = [c for c, v in peaks.items() if v > 5]
     over8 = [c for c, v in peaks.items() if v > 8]
-    said("2021—2024 年里，30 个经济体中有 26 个的消费物价同比涨幅一度超过 5\\%（本书的计算）", 2021, 2024, len(AREAS),
+    said("2021—2024 年里，这 30 个经济体中有 26 个的消费物价同比涨幅一度超过 5\\%（本书的计算）", 2021, 2024, len(AREAS),
          len(over5), 5)
     said("其中 17 个超过 8\\%（本书的计算）", len(over8), 8)
     xm, gb = cpi("XM"), cpi("GB")
@@ -752,6 +756,7 @@ def world(F, Y, Q):
     said("PCE 价格指数的同比涨幅 2022 年 6 月最高，是 7.2\\%（本书的计算）", 2022, 6, p.max())
     said("核心 PCE 同年 9 月最高，是 5.6\\%（本书的计算）", 9, c.max())
     said("储蓄率一度升到 31.8\\%", *told("ch73_pandemic", "储蓄率一度升到 31.8\\%"))
+    say("需求回来得快，家庭手里也有钱。")
     said("疫情时期三个财政方案的账面成本约为《2009 年美国复苏与再投资法》的 4.5 倍", 2009, F["bb_45"][0])
     has("bb_45", "three covid-era fiscal packages", "American Recovery and Reinvestment Act")
     assert told("ch68_multipliers", "签署了《2009 年美国复苏与再投资法》") == [2009]
@@ -780,6 +785,10 @@ def figure_world(F, Y, Q):
     said("月度，2019 年 1 月至 2026 年 9 月（美国）或 10 月", 2019, 1, 2026, 9, 10)
     assert all(a["rate_months"][c][-1] == "2026-11" for c in ("US", "XM", "BR"))
     said("月末，2019 年 1 月至 2026 年 11 月", 2019, 1, 2026, 11)
+    # the euro area's rate as the BIS splices it: the main refinancing rate, the deposit facility rate from 18 September
+    # 2024 (the figure shows 0.5 in July 2022, when the deposit facility rate was 0)
+    said("欧元区取主要再融资利率，2024 年 9 月 18 日起为存款便利利率", 2024, 9, 18)
+    assert rate("XM")["2022-07"] == F["ecb22_rates"][0] == 0.5 and F["ecb22_rates"][2] == 0   # the MRO, not the DFR
     said("巴西先动手，美国与欧元区 2022 年才加息（本书的解读）", 2022)
     assert first_hike("BR") == "2021-03" and first_hike("US")[:4] == first_hike("XM")[:4] == "2022"
     said("2026 年 12 月 17 日下载", 2026, 12, 17)
@@ -790,7 +799,8 @@ def framework(F, Y, Q):
     said("2020 年 8 月 27 日，FOMC 修改了长期目标与策略的声明，寻求一段时间里平均为 2\\% 的通胀",
          *told("ch66_zlb", "2020 年 8 月 27 日，FOMC 修改了长期目标与策略的声明，寻求“一段时间里平均为 2\\%”的通胀"))
     has("jh25_makeup", "flexible average inflation targeting", "\"makeup\" strategy", "even with the ELB")
-    said("2020 年 9 月 16 日，FOMC 给了前瞻指引", F["f20_date"][1], month("f20_date", "September"), F["f20_date"][0])
+    said("2020 年 9 月 16 日，FOMC 给了\\chref{ch:zlb}讲过的前瞻指引", F["f20_date"][1], month("f20_date", "September"),
+         F["f20_date"][0])
     said("要等劳动市场达到委员会评估的最大就业，通胀升到 2\\%，并有望在一段时间里适度超过 2\\%", *F["f20_guid"])
     has("f20_guid", "maximum employment", "moderately exceed 2 percent for some time")
     has("f20_kaplan", "retain greater policy rate flexibility")
@@ -833,10 +843,13 @@ def transitory(F, Y, Q):
     said("缩减的步子加倍，每月少买 200 亿与 100 亿美元", t2[0] * 10, t2[1] * 10)
     assert t2 == [2 * x for x in t1]
     said("FOMC 说，通胀已在一段时间里超过 2\\%，所以只等劳动市场达到最大就业", F["f21d_exceed"][0])
-    has("pc_widely", "very, very widely held"), has("pc_labor", "labor supply"), has("pc_labday", "after Labor Day")
+    has("pc_widely", "very, very widely held"), has("pc_labor", "labor supply")
+    has("pc_labday", "after Labor Day", "both larger in its effect on inflation and more persistent")
+    said("9 月初的劳工节以后，情况开始清楚：这些因素对通胀的作用更大，也更持久", 9)
+    assert dt.date(2021, 9, 6).weekday() == 0                              # Labor Day: the first Monday of September
     has("pc_taper", "much faster taper")
-    said("美联储仍预计通胀到明年底会降到接近 2\\%", F["pc_like"][0])
-    has("pc_like", "Like most forecasters")
+    said("美联储仍预计通胀到明年底会降到离 2\\% 的长期目标更近的水平", F["pc_like"][0])
+    has("pc_like", "Like most forecasters", "closer to our 2 percent longer-run goal by the end of next year")
     said("从今年的 5.3\\% 降到明年的 2.6\\%", *F["pc_53"])
     assert F["pc_53"] == F["sep12_pce"][:2]
     said("联邦基金利率的中位预测，2022 年底是 0.9\\%", F["pc_09"][1], F["pc_09"][0])
@@ -854,9 +867,11 @@ def tightening(F, Y, Q):
     said("2021 年 12 月 16 日，拉加德在记者会上说，在目前的情况下，2022 年加息的可能性非常小", 2021, 12, 16,
          F["ecb_unlikely"][0])
     has("ecb_unlikely", "under the present circumstances", "very unlikely")
-    said("2022 年的大部分时间里通胀会高于目标", F["ecb_ease"][0])
+    said("2022 年的大部分时间里通胀会高于目标，但很可能在这一年里回落", F["ecb_ease"][0])
+    has("ecb_ease", "most of 2022, but is likely to ease in the course of next year")      # said in December 2021
     said("2022 年 7 月 21 日，欧洲央行的管理委员会把三个关键利率都提高 0.5 个百分点", 2022, 7, 21, F["ecb22_50"][0] / 100)
     has("ecb22_larger", "larger first step")
+    said("\\chref{ch:eurocrisis}讲过，管理委员会是欧洲央行的决策机构。", )
     x = F["ecb22_rates"]
     said("存款便利利率，从 7 月 27 日起是 0\\%", month("ecb22_rates", "July"), x[3], x[2])
     assert first_hike("XM") == "2022-07"
@@ -882,8 +897,8 @@ def bb_section(F, Y, Q):
     ones("p-p(-1)=\\bigl(w-w(-1)\\bigr)+\\bigl(z_p-z_p(-1)\\bigr),")
     assert [abs(v) for v in F["bb_eq4"][1:]] == [1] * 3
     e5, e6 = F["bb_eq5"], F["bb_eq6"]
-    said("p^{e}-p(-1)=\\delta\\,\\pi^{L}+(1-\\delta)\\bigl(p(-1)-p(-2)\\bigr),\\qquad \\pi^{L}=\\gamma\\,\\pi^{L}(-1)+"
-         "(1-\\gamma)\\bigl(p(-1)-p(-2)\\bigr).", *e5[1:], *e6[1:])
+    said("p^{e}-p(-1)=\\delta\\,\\pi^{L}+(1-\\delta)\\bigl(p(-1)-p(-2)\\bigr),\\\\", *e5[1:])
+    said("\\pi^{L}=\\gamma\\,\\pi^{L}(-1)+(1-\\gamma)\\bigl(p(-1)-p(-2)\\bigr).", *e6[1:])
     has("bb_catch", "compensated for last period"), has("bb_zp", "relative costs of nonlabor inputs")
     said("$\\alpha=0$时，它就是普通的附加预期的工资菲利普斯曲线", 0)
     has("bb_alpha0", "expectations-augmented wage Phillips curve")
@@ -893,10 +908,15 @@ def bb_section(F, Y, Q):
     said("强反馈（$\\alpha=0.6$，$\\delta=0.7$，$\\gamma=0.9$，琥珀色虚线）", *STRONG)
     said("第 1 期价格永久地升 1 个单位", 1, 1)
     has("bb_look", "look through"), has("bb_spiral", "price-wage spiral"), has("bb_tight", "slow but steady increase")
+    has("bb_034", "temporary inflation shock", "no longer negligible")
+    say("一次只持续一期的通胀冲击，长期作用也不可忽视了")   # Example 74.2's permanent price shock is one period of inflation
     has("bb_both", "the shock to prices will dominate inflation initially")
     said("估计用的是 1990 年第一季度到 2019 年第四季度的数据", F["bb_1990"][0], F["bb_2019"][0])
     assert F["bb_1990"][1] == 1 and F["bb_2019"][1] == 4
     has("bb_2019", "excluding the covid period"), has("bb_eci", "Employment Cost Index (ECI)")
+    say("价格方程是例外，为了纳入部门性短缺的作用，用的是含疫情时期的全部样本")
+    has("bb_2019", "with one exception", "we estimate the baseline price equation over the full sample, including the covid period")
+    say("价格方程是例外，为了纳入部门性短缺的作用，用的是含疫情时期的全部样本")   # the row's next sentence: see the report
     v = F["bb_vu1"]
     said("这个比 2021 年 4 月还不到 1.0，一年后升到约 1.9", v[1], month("bb_vu1", "April"), v[0], v[2])
     has("bb_vu1", "nearly two job openings per unemployed worker")
@@ -906,32 +926,40 @@ def bb_section(F, Y, Q):
     assert F["bb_short"][1] == 2
     said("2020 年与 2021 年初甚至是负的", *F["bb_small"])
     has("bb_assert", "by no means dominant")
-    said("通胀大概会稳在 2\\% 或稍高", F["bb_initial"][0])
+    said("通胀大概会稳在 2\\% 左右或稍高", F["bb_initial"][0])
+    has("bb_initial", "at around 2 percent or a bit higher")
     has("bb_demand", "excess savings"), has("bb_excess", "raising prices given wages")
     has("bb_nospiral", "did not de-anchor")
     said("\\cmprow{2021—2023 年}{早期的主要来源", F["bb_given"][0], F["bb_minority"][0])
-    say("反馈弱、预期锚定时，价格冲击的作用会消退，留下来的是劳动市场的作用（本书的概括）")
+    say("反馈弱、预期锚定时，价格冲击的作用会消退；劳动市场若一直过热，它的作用不会自己消退（本书的概括）")
+    has("bb_grow", "will not subside on its own")
 
 
 def steep(F, Y, Q):
-    has("bb_flat", "quite flat"), has("bb_steepen", "steepen")
+    has("bb_flat", "many studies had concluded", "quite flat"), has("bb_steepen", "steepen")
+    say("疫情以前，许多研究者的结论是菲利普斯曲线很平")
     said("菲利普斯（A. W. H. Phillips，1914—1975）1958 年的曲线",
          *told("ch38_phillips", "菲利普斯（A. W. H. Phillips，1914—1975）"),
          *told("ch38_phillips", "1958 年 11 月，伦敦经济学院的《经济学刊》（Economica）登出")[:1])
     said("用 1960—2024 年美国的季度数据检验了这个想法", *F["be_unity"])
-    said("本书读的是他们 2025 年 10 月 29 日的版本", F["be_date"][1], month("be_date", "October"), F["be_date"][0])
     said("贝弗里奇（William Beveridge，1879—1963）1941 年把$v/u=1$定为劳动市场的平衡点",
          *told("ch57_labor", "贝弗里奇（William Beveridge，1879—1963）"), *F["be_beveridge"])
     has("be_threshold", "Beveridge threshold"), has("be_kink", "rise sharply")
+    say("他们说，紧度超过这一点，菲利普斯曲线的斜率与供给冲击的传导都急剧上升",
+        "他们把这个拐点叫\\textbf{贝弗里奇门槛}（Beveridge threshold）")
     has("be_six", "all six U.S. inflation surges since the establishment of the Federal Reserve")
     d = F["be_tab1_def"]
-    said("高峰的标准是，消费物价同比涨幅至少连续 12 个月超过 4\\%，平均至少 5\\%", d[1], d[0], d[2])
+    said("高涨期的标准是，消费物价同比涨幅至少连续 12 个月超过 4\\%，平均至少 5\\%", d[1], d[0], d[2])
+    say("他们先数了美联储成立以来的通胀高涨期", "这样的高涨期有六次")
     s = F["be_tab1_2020s"]
     said("2020 年代这一次从 2021 年 4 月到 2023 年 5 月，持续 26 个月", s[0], s[1], month("be_tab1_2020s", "Apr"), s[2],
          month("be_tab1_2020s", "May"), s[3])
     said("这期间通胀平均 6.4\\%，最高 8.3\\%", s[4], s[5])
     said("紧度$\\theta$平均 1.66，最高 1.91", s[6], s[7])
     has("be_eclipsed", "only eclipsed by the two World Wars")
+    has("be_fn9", "Peak values use quarterly averages")                # hence 8.3, not the monthly 9.1
+    say("最高值用的都是季度平均，以免受个别月份的异常跳动影响")
+    assert s[5] < peak("US")
     g = F["be_tab1_70s"]
     said("例外是 1970 年代的大通胀", g[0])
     said("那次从 1973 年 3 月到 1982 年 11 月，$\\theta$平均只有 0.60，最高 0.99", g[1], month("be_tab1_70s", "Mar"), g[2],
@@ -946,9 +974,18 @@ def steep(F, Y, Q):
     p = F["be_sample"]
     said("短样本是金融危机以后的 2008 年第三季度到 2024 年第四季度", p[0], p[2])
     assert (p[1], p[3]) == (3, 4)
-    has("be_sample", "more reliably measured"), has("be_factor", "a factor of ten in the short sample")
+    has("be_sample", "more reliably measured")
+    say("他们用两个样本，长样本就是上面的全部数据")
+    # three and ten: the slope above the threshold against the constant-slope estimate (Table 4, columns 1-4)
+    has("be_factor", "roughly a factor of three in the full sample and by a factor of ten in the short sample")
+    th, dd = F["be_tab4_th"], F["be_tab4_d"]
+    assert 2.5 < (th[2] + dd[1]) / th[0] < 3.5 and 10 < (th[3] + dd[2]) / th[1] < 11
+    say("与斜率不分门槛的估计相比，门槛以上的斜率在长样本里约为三倍，在短样本里约为十倍")
+    has("be_supply", "in the 2008–2024 sample")
+    say("他们说，在短样本里，门槛以上，供给冲击的作用大而显著")
     has("be_supply", "large and statistically significant effect of supply shocks")
     has("be_h0", "global linearity test"), has("be_crit", "bootstrap")
+    say("临界值用自助法（bootstrap）求", "自助法从数据里反复重新抽样，得出统计量在原假设下的分布（本书的解读）")
     said("原假设是越过门槛以后多出的三个系数都为 0", F["be_h0"][1])
     has("be_global", "does not reject linearity in either sample"), has("be_power", "reduces the power")
     b = F["be_band"]
@@ -957,9 +994,12 @@ def steep(F, Y, Q):
     said("这样，2008—2024 年的样本强烈拒绝线性，$p=0.01$；1960—2024 年的证据只是边缘的，$p=0.15$", r[0], r[1], r[3],
          F["be_unity"][0], F["be_unity"][1], r[5])
     has("be_restricted", "strongly rejects linearity", "is marginal")
+    said("第三种把门槛固定在 1，两个样本都强烈拒绝线性", F["be_wald"][0])
+    has("be_wald", "fixed-break Wald tests strongly reject linearity at θ ∗ = 1 in both samples")
     has("be_weak_id", "weakly identified"), has("be_flatnull", "cannot be rejected for this region in the full sample")
     f45, f70 = F["be_45"], F["be_70"]
-    said("只用 2021 年第一季度以前的数据，不设门槛的模型预测通胀最高只有 4.5\\%，实际是 6.2\\%", f45[1], f45[3], f45[4])
+    said("只用 2021 年第一季度以前的数据，不设门槛的模型预测核心 CPI 通胀最高只有 4.5\\%，实际是 6.2\\%", f45[1], f45[3],
+         f45[4])
     assert f45[1:3] == [2021, 1] and f70[1:3] == [2021, 1]
     said("设了门槛，预测的高峰是 7.0\\%", f70[3])
     has("be_under", "underestimated the magnitude")
@@ -969,7 +1009,7 @@ def ppi_section(F, Y, Q):
     said("工业生产者出厂价格指数（PPI）反映工业企业产品第一次出售时的出厂价格的变化",
          *told("ch72_chinacredit", "反映工业企业产品第一次出售时的出厂价格的变化"))
     has("nbs_ppidef", "第一次出售时的出厂价格的变化")
-    said("2021—2022 年的数据可以检验这个说法", 2021, 2022)
+    say("这一次通胀的数据可以检验这个说法")
     ppi, h, core = ea("ppi_dom"), ea("hicp"), ea("hicp_core")
     said("欧元区工业品的国内出厂价格 2021 年 4 月同比已涨 8.1\\%，HICP 只涨 1.6\\%", 2021, 4, ppi["2021-04"], h["2021-04"])
     assert ppi.idxmax() == "2022-08" and h.idxmax() == "2022-10" and core.idxmax() == "2023-03"
@@ -1008,6 +1048,7 @@ def emerging(F, Y, Q):
     early = hikes_by("2021-06")
     assert sorted(early) == sorted(["BR", "RU", "TR", "IS", "CZ", "HU", "MX"]), early
     said("到 2021 年 6 月底，巴西、俄罗斯、土耳其、冰岛、捷克、匈牙利与墨西哥都在当年加过息（本书的核对）", 2021, 6)
+    say("走在前面的多是新兴经济体")                                        # Iceland is the advanced one of the seven
     said("巴西央行在 2021 年 3 月的通胀报告里说，截至 2 月的那个季度", 2021, 3, month("bcb_commod", "February"))
     has("bcb_commod", "commodity prices in local currency", "fuel prices"), has("bcb_partial", "partial normalization")
     has("bcb_next", "unless there is a significant change")
@@ -1029,6 +1070,8 @@ def emerging(F, Y, Q):
     said("它说，11 月通胀的上升来自汇率与供给方面的变化", month("tr59_drivers", "November"))
     say("暂时一词在这里被用来为降息辩护（本书的解读）")
     said("土耳其的消费物价同比涨幅 2021 年 9 月是 19.6\\%，12 月是 36.1\\%", 2021, 9, ptr["2021-09"], 12, ptr["2021-12"])
+    say("降息的那几个月里，通胀越来越高")
+    assert tr.loc["2021-08":"2021-12"].idxmin() == "2021-12" and ptr["2021-12"] > ptr["2021-09"] > ptr["2021-08"]
     said("2022 年 10 月，它到了 85.5\\%", 2022, 10, ptr["2022-10"])
     assert tr.loc["2022-01":"2022-07"].nunique() == 1 and tr["2022-08"] < tr["2022-07"]
     assert tr.loc["2022-08":"2023-02"].diff().max() <= 0 and tr["2023-02"] == tr.loc["2022-08":"2023-05"].min()
@@ -1038,6 +1081,9 @@ def emerging(F, Y, Q):
     g = F["trgov_list"]
     said("阿巴尔任职于 2020—2021 年，卡夫哲奥卢于 2021—2023 年", *g[:4])
     has("trgov_list", "Naci Ağbal (2020-2021)", "Şahap Kavcıoğlu (2021-2023)", "Hafize Gaye Erkan, Ph.D. (2023-2024)")
+    said("此后是埃尔坎（Hafize Gaye Erkan，1979 年生）", F["loc_erkan"][0])
+    assert F["loc_erkan_src"] == [12, 1979] and F["loc_erkan"] == [1979]
+    has("loc_erkan", "Erkan, Hafize Gaye, 1979-")
     t = F["tr23_date"]
     said("2023 年 6 月 22 日，委员会把政策利率从 8.5\\% 提高到 15\\%", t[3], month("tr23_date", "June"), t[2], *F["tr23_hike"])
     assert F["tr23_hike"][0] == tr["2023-05"] and tr["2023-06"] == F["tr23_hike"][1]
@@ -1071,7 +1117,8 @@ def review(F, Y, Q):
     said("美联储随后有力地应对，16 个月里把政策利率提高了 5.25 个百分点", j[1], j[0])
     us = rate("US")
     assert us["2023-07"] - us["2022-02"] == j[0] and (2023 - 2022) * 12 + (7 - 3) == j[1]
-    has("jh25_unemp", "unwinding of pandemic supply disruptions")
+    has("jh25_unemp", "unwinding of pandemic supply disruptions", "contributed to inflation moving much closer")
+    say("帮助通胀离目标近了许多")
     has("jh25_first", "defining feature"), has("jh25_second", "eliminated the \"makeup\" strategy")
     has("jh25_irrel", "proved irrelevant")
     said("2020 年宣布修改以后几个月来的那场通胀", F["jh25_nothing"][0])
@@ -1080,7 +1127,9 @@ def review(F, Y, Q):
     has("jh25_third", "\"shortfalls,\" rather than \"deviations,\""), has("jh25_uncertain", "real-time assessments")
     has("jh25_comm", "not always interpreted as intended"), has("jh25_forswear", "permanently forswear preemption")
     has("jh25_removed", "we removed \"shortfalls\""), has("jh25_above", "without necessarily creating risks")
-    has("jh25_preempt", "would likely be warranted"), has("jh25_balanced", "not complementary")
+    has("jh25_preempt", "would likely be warranted if tightness in the labor market or other factors")
+    has("jh25_balanced", "not complementary")
+    say("所以 FOMC 从新声明里删去了缺口一词，改为承认", "鲍威尔说，劳动市场的紧张或其他因素若危及物价稳定")
     said("措辞更接近 2012 年的原文", F["jh25_2012"][0])
     said("2025 年 8 月 22 日修改后的声明里，平均通胀的那些话已经没有了",
          *told("ch66_zlb", "2025 年 8 月 22 日修改后的声明里，这些话已经没有了"))
@@ -1093,16 +1142,20 @@ def review(F, Y, Q):
     has("ecb25_uncertain", "artificial intelligence")
     said("此前的战略评估在 2003 年与 2021 年，下一次预计在 2030 年", F["ecb25_reviews"][1], F["ecb25_reviews"][2],
          F["ecb25_2030"][0])
-    say("两家央行都在框架里写明，必要时要有力或抢先地行动（本书的概括）")
+    say("两家央行都表明，必要时要有力或抢先地行动（本书的概括）")
 
 
 def debate(F, Y, Q):
     # labour markets
     said("2021 年开始的通胀大部分来自给定工资下的价格冲击", F["bb_given"][0])
     has("bb_given", "contrary to early concerns"), has("bb_goods", "underestimated the inflationary potential")
+    has("bb_grow", "is likely to grow"), say("这一部分很可能变大")
     said("到 2023 年初，劳动市场的紧张仍只占超额通胀的较小一部分", F["bb_minority"][0])
     has("be_muted", "strong, statistically significant effects")
     said("平坦的那一段上紧度只贡献约 0.17 个百分点", F["be_017"][0])
+    say("他们说，通胀高涨的大部分来自紧度越过门槛以后多出的作用，早期还有一块不小的、被紧度放大的供给项")
+    has("be_bulk", "The bulk of the surge is accounted for by incremental tightness effect once θ > 1",
+        "a sizable interaction-augmented supply term early in the episode")
     has("be_notcausal", "should not be read as causal shares")
     said("伯南克与布兰查德在 2023 年的论文里已经说", F["bb_june"][0])
     has("bb_nonlin", "nonlinearities in the Phillips curve", "Benigno and Eggertsson 2023")
@@ -1112,9 +1165,11 @@ def debate(F, Y, Q):
     said("2020 年代初平均工资与劳动份额下降了", 2020)
     has("be_newhire", "declined early in the 2020s", "new-hire pay rose markedly")
     has("ek_fn1", "Bernanke and Blanchard (2023) only allow the labor market to influence inflation through wages")
+    say("Eggertsson 与 Kohn 把分歧的一个原因归于")
+    has("ek_fn1", "One explanation for this discrepancy is that")
     has("be_resid", "Early residuals are large")
     # the framework
-    said("Eggertsson 与 Kohn 2023 年 8 月的工作论文认为", F["ek_no"][1], month("ek_no", "A u g u s t"))
+    said("Eggertsson 与 Kohn 在 2023 年 8 月的工作论文里认为", F["ek_no"][1], month("ek_no", "A u g u s t"))
     has("ek_bias", "inflationary bias that was not present in the previous one")
     has("ek_asym", "asymmetric employment loss function"), has("ek_fait", "asymmetric average inflation target")
     said("他们说，2020 年 9 月的前瞻指引放大了这种偏向，把收紧推迟到 2022 年 3 月", F["ek_fg"][0],
@@ -1122,12 +1177,13 @@ def debate(F, Y, Q):
     has("ek_unchecked", "unchecked rise in inflation"), has("ek_escape", "escape clause that was never utilized")
     has("be_2020fw", "reduced the role of preemptive tightening", "A plausible interpretation")
     said("一种说得通的解释是，美联储在 2020 年的框架下，减少了为预期中的充分就业而抢先收紧的做法", F["be_2020fw"][1])
-    said("另一方是鲍威尔 2025 年的回顾", F["jh25_title"][1])
+    said("另一方是鲍威尔 2025 年的回顾（本书的解读）", F["jh25_title"][1])     # he does not answer Eggertsson and Kohn
     said("美联储到 2021 年底都以为通胀会较快消退", F["jh25_like"][0])
     has("ek_deliberate", "deliberate choice of the FOMC"), has("ek_notlong", "the delay was not long")
     has("ek_global", "High inflation has been a global phenomenon"), has("ek_overweight", "by design, overweight")
     has("ek_costs", "the delay incurred costs")
-    said("他 2022 年 11 月在布鲁金斯说过", F["ek_nov22"][0], month("ek_nov22", "November"))
+    said("他 2022 年 11 月在布鲁金斯已经说过", F["ek_nov22"][0], month("ek_nov22", "November"))
+    assert (F["ek_nov22"][0], month("ek_nov22", "November")) < (F["ek_no"][1], month("ek_no", "A u g u s t"))
     has("ek_powell22", "I probably wouldn’t do again")
     said("他 2025 年说，缺口一词并不总被按原意理解", F["jh25_title"][1])
     say("据 Eggertsson 与 Kohn 的引述")
@@ -1158,8 +1214,10 @@ def sources_box(F, Y, Q):
 
 
 def legacy(F, Y, Q):
-    say("为什么几乎所有央行都晚了一步？这一章给了三层答案（本书的概括）")
-    has("bb_under", "rather than the vacancy-to-unemployment ratio")
+    say("为什么几乎所有央行都晚了一步？答案有三层（本书的概括）。第一，", "第二，伯南克与布兰查德说，至少在短期内，决策者认为"
+        "紧张的劳动市场不会带来高通胀，起初是对多于错", "按 Benigno 与 Eggertsson 的估计，紧度越过门槛以后，曲线变陡", "第三，")
+    has("bb_under", "rather than the vacancy-to-unemployment ratio", "least for the short run, policymakers were initially "
+        "more right than wrong")                                        # "At" ends the page before
     said("市场的通胀预期平均来说是对的，但不能预见十年里的大事",
          *told("ch03_prices", "市场的通胀预期平均来说是对的，但不能预见十年里的大事"))
     b = h15()["breakeven"]
@@ -1180,17 +1238,21 @@ def legacy(F, Y, Q):
     xm, tr = cpi("XM")["2026-10"], cpi("TR")["2026-10"]
     said("欧元区的消费物价同月涨 4.0\\%", xm)
     said("土耳其同月涨 29.8\\%，政策利率 11 月是 36\\%", tr, 11, rate("TR")["2026-11"])
-    said("几家的通胀都还没有回到 2\\%（本书的核对）", 2)
-    assert min(p, xm, tr) > 2.5
+    br = cpi("BR")["2026-10"]
+    assert cpi("BR").index[-1] == "2026-10" and rate("BR").index[-1] == "2026-11"         # the latest of the snapshot
+    said("巴西同月涨 4.6\\%，基准利率 11 月是 13.75\\%", br, 11, rate("BR")["2026-11"])
+    said("几家的通胀都还在 2\\% 以上（本书的核对）", 2)
+    assert min(p, xm, tr, br) > 2.5
     say("债务很高时物价由谁决定，是\\chref{ch:fiscaldominance}的题目",
         "关税与供应链的碎片化会不会带来新的供给冲击，是\\chref{ch:fragmentation}的题目")
 
 
 def takeaways(F, Y, Q):
     peaks = {c: peak(c) for c in AREAS}
-    said("\\item 2021—2024 年，国际清算银行有数据的 30 个经济体里有 26 个的通胀一度超过 5\\%；美联储 2022 年 3 月才第一次加息，"
-         "此前已有 16 个经济体在 2021 年以来加过息", 2021, 2024, len(AREAS), sum(v > 5 for v in peaks.values()), 5, 2022, 3,
-         len(hikes_by("2022-02")), 2021)
+    said("\\item 2021—2024 年，本书从国际清算银行的数据里选取的 30 个经济体中，有 26 个的通胀一度超过 5\\%。美联储 2022 年 3 月"
+         "才第一次加息，此前已有 16 个经济体在 2021 年以来加过息", 2021, 2024, len(AREAS), sum(v > 5 for v in peaks.values()), 5,
+         2022, 3, len(hikes_by("2022-02")), 2021)
+    say("\\item 按伯南克与布兰查德的分解，起初的通胀主要来自")
     said("紧度$v/u$越过约为 1 的门槛以后", F["be_tab4_d"][0])
     c = correlations()
     said("本书算出，2019—2025 年欧元区的 HICP 与 5 个月以前的出厂价格相关最高，核心与 10 个月以前的相关最高；中国 2021 年 10 月的 "
@@ -1209,7 +1271,8 @@ def takeaways(F, Y, Q):
 
 
 def ending(F, Y, Q):
-    said("2021 年 3 月的那一周，巴西先加息，美联储预计三年都不加息，土耳其加了息，一个月内却换了行长（本书的概括）", 2021, 3)
+    said("2021 年 3 月的那一周，巴西先加息，美联储的中位预测是三年都不加息，土耳其加了息，一个月内却换了行长（本书的概括）", 2021,
+         3)
     assert F["tr16_date"][2] == 15 and month("tr16_date", "April") == 4
     say("两年里，三国的通胀走出了三条很不一样的路（本书的概括）", "加息以后，各国政府借钱的成本也上来了（本书的解读）")
 
@@ -1305,6 +1368,9 @@ EVENTS = [(GUIDE, "ch73_pandemic", GUIDE),
           ("2020 年 8 月 27 日，FOMC 修改了长期目标与策略的声明，寻求一段时间里平均为 2\\% 的通胀", "ch66_zlb",
            "2020 年 8 月 27 日，FOMC 修改了长期目标与策略的声明，寻求“一段时间里平均为 2\\%”的通胀"),
           ("\\chref{ch:zlb}讲过利率的有效下限", "ch66_zlb", "\\textbf{有效下限}（effective lower bound）"),
+          ("FOMC 给了\\chref{ch:zlb}讲过的前瞻指引", "ch66_zlb", "\\section{前瞻指引}"),
+          ("欧元区取主要再融资利率，2024 年 9 月 18 日起为存款便利利率", "ch66_zlb", "欧洲中央银行（主要再融资利率，2024 年 9 月 18 日起为存款便利利率）"),
+          ("\\chref{ch:eurocrisis}讲过，管理委员会是欧洲央行的决策机构", "ch69_eurocrisis", "管理委员会是欧洲央行的决策机构（本书的解读）"),
           ("\\chref{ch:zlb}讲过量化宽松与这类证券", "ch66_zlb", "机构抵押贷款支持证券"),
           ("泰勒（John B. Taylor，1946 年生）", "ch55_consensus", "泰勒（John B. Taylor，1946 年生）"),
           ("对 1990 年油价冲击的论证是，暂时的油价冲击不该引起加息", "ch55_consensus",
@@ -1333,7 +1399,7 @@ EVENTS = [(GUIDE, "ch73_pandemic", GUIDE),
 LATER = {"ch:pandemic": "ch73_pandemic", "ch:consensus": "ch55_consensus", "ch:prices": "ch03_prices",
          "ch:multipliers": "ch68_multipliers", "ch:oil": "ch47_oil", "ch:zlb": "ch66_zlb",
          "ch:naturalrate": "ch44_naturalrate", "ch:labor": "ch57_labor", "ch:phillips": "ch38_phillips",
-         "ch:chinacredit": "ch72_chinacredit", "ch:stagnation": "ch70_stagnation",
+         "ch:chinacredit": "ch72_chinacredit", "ch:stagnation": "ch70_stagnation", "ch:eurocrisis": "ch69_eurocrisis",
          "ch:fiscaldominance": "ch75_fiscaldominance", "ch:fragmentation": "ch78_fragmentation"}
 # the chapters that point here
 POINTERS = ("ch01_intro", "ch03_prices", "ch38_phillips", "ch47_oil", "ch55_consensus", "ch57_labor", "ch66_zlb",
@@ -1343,7 +1409,7 @@ PERSONS = (("鲍威尔", "鲍威尔（Jerome H. Powell，1953 年生）"), ("伯
            ("布兰查德", "布兰查德（Olivier Blanchard，1948 年生）"), ("拉加德", "拉加德（Christine Lagarde，1956 年生）"),
            ("泰勒", "泰勒（John B. Taylor，1946 年生）"), ("菲利普斯(?!曲线)", "菲利普斯（A. W. H. Phillips，1914—1975）"),
            ("贝弗里奇", "贝弗里奇（William Beveridge，1879—1963）"), ("阿巴尔", "阿巴尔（Naci Ağbal，生卒年未详）"),
-           ("卡夫哲奥卢", "卡夫哲奥卢（Şahap Kavcıoğlu，生卒年未详）"), ("埃尔坎", "埃尔坎（Hafize Gaye Erkan，生卒年未详）"),
+           ("卡夫哲奥卢", "卡夫哲奥卢（Şahap Kavcıoğlu，生卒年未详）"), ("埃尔坎", "埃尔坎（Hafize Gaye Erkan，1979 年生）"),
            ("董莉娟", "董莉娟（生卒年未详）"))
 
 
@@ -1368,7 +1434,11 @@ def book(F, Q):
         assert first == body.index(words) + words.index(plain), name          # the first mention gives the dates
     # the Latin-script authors carry no dates; the Turkish governors' and Dong Lijuan's were not found
     assert "Benigno（" not in t and "Eggertsson（" not in t and "Kohn（" not in t
-    say("土耳其三位行长的生卒年，本书在美国国会图书馆的规范档里没有查到", "董莉娟的生卒年，国家统计局的解读页没有写，本书也没有查到")
+    say("阿巴尔与卡夫哲奥卢的生卒年，本书在美国国会图书馆的规范档里没有查到", "董莉娟的生卒年，国家统计局的解读页没有写，本书也没有查到",
+        )
+    said("那条记录的全名与央行名单上的相同，来源之一是她 2006 年在普林斯顿大学的博士论文", F["loc_erkan_diss"][0])
+    has("loc_erkan_pu", "Princeton University Archives"), has("loc_erkan_src", "b. Apr. 12, 1979")
+    has("loc_erkan_diss", "Decentralized enterprise risk, 2006")
     print(f"ok {len(EVENTS)} statements of other chapters, {len(LATER)} other chapters named, {len(POINTERS)} chapters "
           f"point here, {len(PERSONS)} persons first named with their dates")
 
@@ -1381,7 +1451,7 @@ ITEM_OF = {"fed200916_74": "fomc2021stmt", "fed210428_74": "fomc2021stmt", "fed2
            "bcb2103_74": "bcb2021", "tcmb2113_74": "cbrt2021", "tcmb2116_74": "cbrt2021", "tcmb2159_74": "cbrt2021",
            "tcmb2322_74": "cbrt2021", "tcmbgov_74": "cbrt2021", "nbsppi_74": "nbs2021oct", "nbscpi_74": "nbs2021oct",
            "nbsjd_74": "nbs2021oct", "bb23_74": "bb2023", "be25_74": "be2025", "ek23_74": "ek2023",
-           "loc_lagarde74": "loc74"}
+           "loc_lagarde74": "loc74", "loc_erkan74": "loc74"}
 DATA_ITEMS = {"bis2026infl", "eurostat2026p"}
 OWN = set(ITEM_OF.values()) | DATA_ITEMS
 # the works of other chapters' blocks this chapter cites
@@ -1515,7 +1585,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 74")
 
 
-MARKERS = {"本书的解读": 31, "本书的计算": 31, "本书的概括": 12, "本书的设定": 3, "本书的核对": 10, "本书的推导": 1}
+MARKERS = {"本书的解读": 33, "本书的计算": 31, "本书的概括": 12, "本书的设定": 3, "本书的核对": 10, "本书的推导": 1}
 KEY_TERMS = (("核心通胀", "core inflation"), ("调和消费物价指数", "Harmonised Index of Consumer Prices，HICP"),
              ("灵活的平均通胀目标制", "flexible average inflation targeting"), ("缩减购债", "taper"),
              ("追补项", "catch-up term"), ("雇佣成本指数", "Employment Cost Index，ECI"),

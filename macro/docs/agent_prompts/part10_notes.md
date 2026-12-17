@@ -80,3 +80,9 @@ Notes for the later chapters:
   `\figref{fig:name}` earlier in the text must not end the slice.
 - Rows collected but not used are dropped from the snapshot before the review (17 dropped this time), unless a check
   names them; the pages each bibliography item lists follow the rows that remain (`page_list()`).
+- Review: compare what a source compares (BE's “factor of ten” is against the constant-slope fit, not the slope below
+  the threshold); keep a source's horizon and hedges (“at the relevant horizon”, “closer to”, “at least for the short
+  run”); a peak a paper computes from quarterly averages is not the monthly peak.
+- Before writing 生卒年未详, look at the records already downloaded: Erkan's LoC record (1979) was in the cache. Match a
+  record to the person by full name and one more fact (here her doctorate), and say so in the 史料说明.
+- A clause the reviewer adds from a source needs its row extended in the same round, so `has()` can see it.
