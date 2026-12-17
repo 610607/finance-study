@@ -597,3 +597,10 @@ Notes for the later chapters:
   Disclosure (PDF p. 1), BHS's affiliations and ACKNOWLEDGMENTS (PDF p. 35).
 - Readability: dec2 2.0 per thousand (advisory target 1): exchange rates keep the sources' two decimals (6.11, 6.21,
   8.28) and the parity of 11 August its four; the book's own rates are rounded.
+- Lessons of the review: an analyst's estimate of an accumulated deviation is not the gap between two prices; read
+  the number's own subject in the source (Zhang Xiaohui's “偏差大约累积了 3% 左右” against Yi Gang's 1000 points)
+  before setting it beside another, and check it against the rule it must obey (a 3% gap cannot sit inside a 2%
+  band). A speaker's own reading of a fall in reserves (Yi Gang: 藏汇于民, a normal range) goes beside the book's.
+  Concessions in the general discussions are each side's own (Hsieh on the anticorruption campaign; Fischer and
+  Wright, opposite ways, in the second debate). The page's own date wins over the date in its URL (MOF's 2021
+  accounts: 29 January 2022, URL 20220128). Interpretations signed by an NBS statistician are cited to the signer.

@@ -230,13 +230,14 @@ def figure(s: str) -> float:
     return float(unicodedata.normalize("NFKC", s).replace(",", "").replace("−", "-"))
 
 
-HOW = {"num": figure}
+HOW = {"num": figure, "sp": lambda w: figure(w.replace(" ", ""))}    # sp: a figure printed with a space inside
 # id -> [(phrase, how)], in order. A phrase 'context|word' is searched from the end of the previous match and read from
 # `word`. The rows that neither READINGS nor ALL names read nothing.
 READINGS: dict[str, list[tuple[str, str]]] = {
     'br_m2': [('M|2', 'num'), ('|7', 'num'), ('为 |13.3', 'num')],          # “M2 7 月份”, printed without a space
     'cc_adjust5': [('about |5', 'num')],                                    # not the 2000 of “mid-2000s”
     'fh_li': [('in |2007', 'num')],
+    'mof21_local': [('收入|1 11077', 'sp')],                                # the page prints “1 11077亿元”
 }
 # the rows that read every figure they print
 ALL = ('br_date', 'br_posted', 'br_statement', 'br_gap3', 'br_bis14', 'br_aug10', 'br_2pct', 'br_10pct', 'br_neer',
@@ -251,7 +252,8 @@ ALL = ('br_date', 'br_posted', 'br_statement', 'br_gap3', 'br_bis14', 'br_aug10'
        'cpi_cover', 'cpi_points', 'cpi_nov', 'ppi1609_turn', 'ppi16_year', 'ppi2603_turn', 'core25', 'ppi25_year',
        'mof21_land', 'mof25_fund', 'mof25_land', 'mof25_general', 'hd_meeting', 'hd_6tn', 'hd_hidden', 'hd_8000',
        'hd_4tn', 'hd_10tn', 'hd_shanty', 'hd_23', 'hd_85', 'hd_g20', 'mof21_fund', 'mof25_general2', 'hd_npc',
-       'hd_from2024', 'dl_predict', 'gd2_shambaugh', 'bhs_three', 'bhs_until')
+       'hd_from2024', 'dl_predict', 'gd2_shambaugh', 'bhs_three', 'bhs_until', 'br_foreign', 'hd_rain_oct', 'mof25_local', 'bhs_fell', 'bhs_fell2',
+       'gd_hsieh_corrupt')
 
 
 def read_rule(rid: str, text: str) -> list[float]:
@@ -273,7 +275,7 @@ def read_text(rid: str, text: str) -> list[float]:
     return read_rule(rid, text) if rid in READINGS else []
 
 
-N_QUOTED = 108
+N_QUOTED = 115
 # printed page = PDF page + offset; the cover of the report and the abstract of the working paper are unnumbered
 OFFSETS = {"mpr15_72": -6, "bhs16_72": 128, "cchs19_72": 76, "fhs19_72": -2}
 WEB = ("brief15_72", "pbc05_72", "pbcpar_72", "cm16_72", "xh08_72", "nbsppi_72", "nbscpi_72", "nbs1609_72",
@@ -358,6 +360,7 @@ TRANSLATIONS: dict[str, tuple[str, ...]] = {
     "零容忍": ("hd_zero",),
     "替代指标": ("fh_li",),
     "局部的": ("bhs_partial",),
+    "藏汇于民": ("br_cang",),
 }
 # the words of the source each rendering renders, in the quotation
 KEYWORDS: dict[str, list[str]] = {
@@ -368,6 +371,7 @@ KEYWORDS: dict[str, list[str]] = {
     "hd_zero": ["“零容忍”"],
     "fh_li": ['"alternative indicators,"'],
     "bhs_partial": ["partial financial liberalization", "It was only partial because"],
+    "br_cang": ["藏汇于民"],
 }
 
 
@@ -505,7 +509,8 @@ def example_parity(F) -> None:
     band05, band15 = 3 / 1000, F["br_2pct"][0] / 100
     has("pb05_band", "上下千分之三的幅度内浮动")
     said("（1）2005 年 7 月 21 日，美元对人民币从 8.28 元调到 8.11 元，人民币升值多少？", 1, *a, old, new)
-    say("按千分之三的波幅，当天的交易价可以在什么区间？")
+    # the announcement of 2005 (art. 3): 8.11 was the parity of the next working day
+    said("8.11 元是第二天的中间价，按千分之三的波幅，第二天的交易价可以在什么区间？", new)
     d = F["br_aug10"]
     said("（2）2015 年 8 月 10 日，中间价 6.11、收盘价 6.21，差多少个基点？", 2, Y_["br_aug10"], d[0], d[1], d[2], d[3])
     par = F["par_0811"][4]
@@ -520,7 +525,8 @@ def example_parity(F) -> None:
     assert round(bp) == d[4]
     gap = 100 * (d[3] - d[2]) / d[2]
     said("$0.10/6.11\\approx1.6\\%$（本书的计算）", d[3] - d[2], d[2], gap)
-    said("张晓慧说的约 3\\% 是累积的偏差，口径不同", F["br_gap3"][0])
+    said("张晓慧说的约 3\\% 是分析师估计的累积偏差，不是两个价格之差", F["br_gap3"][0])
+    assert F["br_gap3"][0] > 100 * band15     # a gap of 3% could not hold in a 2% band
     lo15, hi15 = par * (1 - band15), par * (1 + band15)
     said("（3）$6.2298\\times0.98\\approx6.1052$，$6.2298\\times1.02\\approx6.3544$（本书的计算）", 3, par, 1 - band15, lo15,
          par, 1 + band15, hi15)
@@ -584,14 +590,18 @@ def opening(F, Y, Q):
     has("pb05_close", "作为下一个工作日该货币对人民币交易的中间价格"), has("pb05_band", "上下千分之三的幅度内浮动")
     has("br_deviation", "中间价与市场汇率偏离的幅度比较大", "市场基准地位")
     said("大约累积了 3\\% 左右", F["br_gap3"][0])
+    say("按市场调查和分析师的普遍估计")
+    has("br_gap3", "根据市场调查和分析师的普遍估计")
     has("br_gap3", "既与国内因素有关，也与国际因素有关"), has("br_fed", "美联储将在今年年内加息", "美元总体走强")
     a = F["br_aug10"]
     said("易纲举了 8 月 10 日的例子", a[0], a[1])
     said("那天报出的中间价是 6.11，他举的收盘价是 6.21，差了 1000 个基点", a[2], a[3], a[4])
+    say("人民币对美元的一个基点是万分之一元")
+    assert round((a[3] - a[2]) / 0.0001) == a[4]
     has("br_aug10", "当前的收盘价比如是在")                 # “他举的”: an example
     has("br_quote", "开盘以前由中间价的报价商报"), has("br_trim", "去掉最高价和最低价", "加权平均值")
     has("br_close", "参考昨天的收盘价，同时也参考供求关系")
-    said("8 月 11 日的中间价是 1 美元兑 6.2298 元", *F["par_0811"][1:])
+    said("8 月 11 日的中间价是 1 美元兑 6.23 元", *F["par_0811"][1:])
     has("br_question", "汇率调整和可能进行的有效管理", "流动性和利率水平"), has("br_framework", "都是相互联系的")
     told("ch37_mundell", "要保住货币政策，就得放开汇率，或者管住资本、让$i$可以偏离$i^{f}$")
     say("\\chref{ch:mundell}讲过，要保住货币政策，就得放开汇率，或者管住资本、让$i$可以偏离$i^{f}$")
@@ -610,13 +620,16 @@ def world(F, Y, Q):
     said("易纲后来说，人民币是从 8.28 元开始浮动的", F["br_828"][3])
     assert F["br_828"][:3] == r
     said("到 2015 年，易纲说，每天的波幅在 2\\% 以内", Y["br_2pct"], F["br_2pct"][0])
-    said("十年以后，两者却差了约 3\\%", F["br_gap3"][0])
+    said("十年以后，两者却分开了，易纲举的例子差了 1000 个基点", F["br_aug10"][4])
+    m33 = F["cm_33bp"]
+    assert 850 < m33[4] + m33[9] < 1000                     # before 11 August 2015 the gap averaged 907 points
     said("按 2005 年的规则，中间价就是前一天的收盘价", r[0])
     said("第二个等式是 2005 年的规则，中间价取前一个工作日的收盘价", r[0])
     assert Y["br_2pct"] - r[0] == 10
     # the band
-    said("(1-b)\\,C_t\\le S_t\\le(1+b)\\,C_t", 1, 1)
-    said("$b$是每天的波幅：2005 年是 0.3\\%，2015 年是 2\\%（本书的设定）", r[0], 3 / 10, Y["br_2pct"],
+    said("(1-\\delta)\\,\\bar e_t\\le e_t\\le(1+\\delta)\\,\\bar e_t", 1, 1)
+    say("$e_t$是第$t$天的汇率，即一美元折合的人民币，$\\bar e_t$是当天的中间价")       # the symbols of Appendix B
+    said("$\\delta$是每天的波幅：2005 年是 0.3\\%，2015 年是 2\\%（本书的设定）", r[0], 3 / 10, Y["br_2pct"],
          F["br_2pct"][0])
     # the effective rates
     for words in ("一国与许多贸易伙伴之间的汇率，按贸易权重加权平均，叫", "指数上升表示本币升值"):
@@ -633,7 +646,7 @@ def world(F, Y, Q):
     b14 = F["br_bis14"]
     said("2014 年以来升得更快", b14[0])
     assert b14[1] / (2015.6 - 2014) > n[1] / (2015.6 - 1994)        # “更快”: per year
-    said("张晓慧说，2014 年以来，人民币名义与实际有效汇率分别升值 10.28\\% 和 9.54\\%", *b14)
+    said("张晓慧说，2014 年以来，人民币名义与实际有效汇率分别升值约 10.3\\% 和 9.5\\%", *b14)
     m = F["mpr_bis"]
     said("人民银行的货币政策分析小组算到 2015 年 7 月，是 11.6\\% 和 11.3\\%", *m[1:])
     assert m[0] == b14[0] and all(9 < v < 12 for v in (*b14[1:], *m[3:]))       # “大致都是一成”
@@ -641,9 +654,10 @@ def world(F, Y, Q):
     # against the dollar while its effective rates rose by a tenth
     assert f.loc["2015-07", "cny_usd_avg"] > f.loc["2014-01", "cny_usd_avg"]
     assert growth(f.loc["2013-12", "cn_neer"], f.loc["2015-07", "cn_neer"]) > 9
-    said("易纲说，1993 年中国提出这个目标，1996 年实现了经常项目可兑换", *F["br_1996"])
+    said("易纲说，1993 年中国提出了最终使人民币可兑换的目标，1996 年先实现了经常项目可兑换", *F["br_1996"])
     has("br_ownpace", "依照中国自己定的日程表"), has("br_plenum", "十八届三中全会的决定", "稳步实现资本项目可兑换")
-    said("\\chref{ch:moderation}讲过，中国的投资率在 2000 年代节节上升，危机时超过 45\\%，储蓄率升得更快",
+    told("ch62_moderation", "Obstfeld 与 Rogoff 说，中国的投资率在 2000 年代节节上升")
+    said("\\chref{ch:moderation}讲过，按 Obstfeld 与 Rogoff 的说法，中国的投资率在 2000 年代节节上升，危机时超过 45\\%，储蓄率升得更快",
          *told("ch62_moderation", "中国的投资率在 2000 年代节节上升，危机时超过 45\\%，储蓄率升得更快"))
     g = told("ch64_gfc", "2008 年 9 月 15 日，星期一，投资银行雷曼兄弟按美国破产法第 11 章申请破产保护")
     said("\\chref{ch:gfc}讲过，2008 年 9 月 15 日，投资银行雷曼兄弟申请破产保护", *g[:3])
@@ -670,14 +684,24 @@ def stimulus(F, Y, Q):
     has("bhs_4tn", "roughly equivalent to 11 percent of its annual GDP")
     has("bhs_lfv", "off-balance-sheet companies"), has("bhs_lfv_name", "local financing vehicles")
     has("bhs_prohibited", "legally prohibited from borrowing or running deficits")
-    said("按 1994 年的预算法，地方政府不得有预算赤字", F["bhs_budgetlaw"][0])
-    said("他们说，1990 年代的三项关键的制度改革", F["bhs_three"][0])
+    said("第二项是 1994 年的预算法，它规定地方政府不得有预算赤字", F["bhs_budgetlaw"][0])
+    said("他们把这道严格的预算约束归于 1990 年代的三项关键的制度改革", F["bhs_three"][0])
+    # the third reform: BHS p. 136 (PDF p. 8), the reorganization of the state-owned banks in the late 1990s
+    said("第三项是 1990 年代末国有银行的改组", F["bhs_three"][0])
+    has("bhs_third_change", "The third change that came in the late 1990s", "reorganization of state-owned banks")
+    has("bhs_appoint", "appointments of local bank officers", "centralized by the People")
+    say("地方官员任免当地银行人员的权力收归了人民银行")
     has("bhs_three", "Three key institutional reforms in the 1990s", "severe budget constraints")
     said("直到 1990 年代初，税收大多由地方政府掌握", F["bhs_until"][0])
     has("bhs_until", "Until the early 1990s")
+    # BHS write "In 1994", and that in 1994 the local share fell from almost 80 to 50 and then 40 percent
     said("他们举例说，1994 年，全部税收的近 80\\% 由地方政府征收、支配", *F["bhs_80pct"])
+    said("同年的分税制拿走了地方政府支配地方税收的权力，这个份额从近 80\\% 降到 50\\%，后来又降到 40\\%", F["bhs_fell"][1],
+         *F["bhs_fell2"])
+    assert F["bhs_fell"] == F["bhs_80pct"] and F["bhs_taxsharing"] == [F["bhs_fell"][0]]
+    has("bhs_fell", "the tax share of local governments fell from almost 80 percent"), has("bhs_fell2", "and then 40")
     has("bhs_80pct", "for example, almost 80 percent"), has("bhs_taxsharing", "removed local governments' control")
-    assert F["bhs_taxsharing"] == [F["bhs_80pct"][0]]                  # “同年的分税制”
+    assert F["bhs_taxsharing"] == [F["bhs_80pct"][0]]
     said("\\chref{ch:transition}讲过，分税制下增值税由中央分享 75\\%，地方分享 25\\%",
          *told("ch59_transition", "增值税由中央分享 75\\%，地方分享 25\\%"))
     has("bhs_seized", "seized land from farmers and urban residents")
@@ -732,14 +756,21 @@ def trilemma(F, Y, Q):
     said("回到 2015 年", Y["br_managed"])
     has("br_managed", "有管理的浮动汇率制度"), has("br_exit", "退出了常态式的干预")
     has("br_rigid", "僵化的、固定的汇率", "不可持续"), has("br_10pct", "完全是无稽之谈")
-    said("有记者说官方要让人民币贬值 10\\% 来促进出口", F["br_10pct"][0])
+    said("有记者转述外媒的报道，说接近官方的人士希望人民币一次贬值 10\\% 左右，以稳住出口", F["br_foreign"][0])
+    assert F["br_foreign"] == F["br_10pct"]
+    has("br_foreign", "外媒引述", "接近官方人士", "以保证出口的稳定"), has("br_10pct", "官方认为人民币要贬值")
+    say("易纲说，所谓官方要让人民币贬值来促进出口，完全是无稽之谈")
     r = F["br_reserves"]
     said("易纲说，过去一年外汇储备从 3.99 万亿美元降到了 3.65 万亿美元，大数降了 3000 亿美元", *r)
     said("两个数相减是 3400 亿美元（本书的计算）", 1e4 * (r[0] - r[1]))
-    said("说到这一块，他说美元少了 3000 多亿", F["br_3000plus"][0])
+    said("说到这一块，他说美元少了 3000 多亿，指的是储备的总降幅", F["br_3000plus"][0])
+    assert r[2] == F["br_3000plus"][0]
     has("br_3000plus", "第三块，美元少了3000多亿")
     said("第一块是境内居民和企业在境内银行的美元存款大幅增加，去年增加了 1080 亿美元，今年上半年 700 多亿美元",
          *F["br_deposits"])
+    has("br_cang", "藏汇于民"), has("br_good", "转到企业的美元存款和居民的美元存款上了", "这是一个好的现象")
+    has("br_normal", "资本流动，应该是在一个正常范围内的")
+    say("他说，总体而言，资本流动应该在一个正常范围内", "从官方储备看，前两块是外汇离开了央行")
     has("br_odi", "对外投资力度很大"), has("br_valuation", "欧元和日元等其他货币兑美元都贬值了很多", "分散化的外汇储备")
     said("中国的储备 2014 年末是 39,000 亿美元，2016 年末降到 30,977 亿美元",
          *told("ch05_external", "2014 年末的 39,000 亿美元，2016 年末降到 30,977 亿美元"))
@@ -766,7 +797,8 @@ def trilemma(F, Y, Q):
     m33 = F["cm_33bp"]
     said("8 月 11 日到年末，两者平均差 33 个基点，比此前的平均点差小了 874 个基点", m33[1], m33[2], m33[4], m33[9])
     has("cm_33bp", "至2015年末", "比2015年初至2015年8月10日的平均点差大幅下降了")
-    has("cm_depreciation", "倾向贬值方向", "一定贬值态势")
+    has("cm_depreciation", "倾向贬值方向", "一定贬值态势"), has("cm_dollar", "再次走强")
+    say("他也说，近来美元再次走强，报价倾向贬值方向，中间价呈现了一定的贬值态势")
     # the second compare box
     p = F["par_0811"]
     said("{两次汇改：2005 年与 2015 年}{2005 年 7 月 21 日}{2015 年 8 月 11 日}", 2005, 2015, *F["pb05_regime"], *p[:3])
@@ -776,6 +808,10 @@ def trilemma(F, Y, Q):
     f = fx()
     # “人民币逐步升值” after July 2005: the monthly rate falls from 8.28 to 6.05 by January 2014
     assert f.loc["2005-06", "cny_usd_avg"] > 8.27 and f.loc["2014-01", "cny_usd_avg"] < 6.1
+    strong = f.loc["2005-07":, "cny_usd_avg"]
+    said("人民币逐步升值，直到 2014 年初", int(strong.idxmin()[:4]))
+    assert strong.idxmin() == "2014-01"
+    said("按月平均，人民币对美元 2014 年 1 月最强，一美元折 6.05 元", 2014, 1, strong.min())
     said("2005 年是升值，2015 年是贬值", 2005, 2015)
     # the days of August 2015
     s = daily()
@@ -784,7 +820,8 @@ def trilemma(F, Y, Q):
     days = list(s.index)
     assert days.index("2015-08-13") - days.index("2015-08-10") == 3                  # “三个交易日”
     said("三个交易日，一美元折合的人民币多了 3.0\\%（本书的计算）", growth(s.loc["2015-08-10"], s.loc["2015-08-13"]))
-    said("人民币对美元的月平均汇率 2016 年 12 月是 6.9 元", 2016, 12, f.loc["2016-12", "cny_usd_avg"])
+    said("这与张晓慧说的约 3\\% 相当", F["br_gap3"][0])
+    said("2016 年 12 月，它是 6.9 元", 2016, 12, f.loc["2016-12", "cny_usd_avg"])
     weak = f.loc["2015-08":, "cny_usd_avg"]
     said("2015 年 8 月以后，最弱的月份是 2023 年 10 月，为 7.3 元", 2015, 8, 2023, 10, weak.max())
     # the caption of fig:chn_fx
@@ -822,8 +859,12 @@ def property_(F, Y, Q):
     assert gen[1] == F["mof25_general"][0]
     said("2025 年的土地出让收入，相当于当年全国一般公共预算收入 216045 亿元的 19.2\\%（本书的计算）", gen[0], gen[1],
          100 * l25 / gen[1])
-    said("地方政府性基金预算的本级收入，2021 年是 93936 亿元，2025 年是 52648 亿元", 2021, F["mof21_fund"][0], 2025,
+    said("这项预算的本级收入，2021 年是 93936 亿元，2025 年是 52648 亿元", 2021, F["mof21_fund"][0], 2025,
          F["mof25_fund"][0])
+    o21, o25 = F["mof21_local"][0], F["mof25_local"][0]
+    has("mof21_local", "地方一般公共预算本级收入"), has("mof25_local", "地方一般公共预算本级收入122082亿元")
+    said("地方一般公共预算的本级收入，2021 年是 111077 亿元，2025 年是 122082 亿元", 2021, o21, 2025, o25)
+    said("土地出让收入相当于这项收入的比例，从 78.4\\% 降到 34.0\\%（本书的计算）", 100 * l21 / o21, 100 * l25 / o25)
 
 
 def debtcase(F, Y, Q):
@@ -850,6 +891,11 @@ def debtcase(F, Y, Q):
     assert F["hd_g20"][0] == d[0]
     said("全口径看，2023 年末政府的债务总额为 85 万亿元，负债率为 67.5\\%", F["hd_hidden"][0], d[0], d[4])
     said("其中国债 30 万亿元，地方政府法定债务 40.7 万亿元，隐性债务 14.3 万亿元", *d[1:4])
+    g23 = credit().loc["2023-Q4", "government_pct"]
+    said("按 BIS 的数据，2023 年第四季度政府的债务是 GDP 的 84.1\\%，比他的数高", 2023, g23)
+    assert g23 > d[4]
+    said("他说，他在 10 月 12 日的发布会上，就把这项政策比作一场“及时雨”", *F["hd_rain_oct"])
+    has("hd_rain_oct", "10月12日的发布会上")
     has("hd_zero", "高压监管态势")
 
 
@@ -931,7 +977,9 @@ def data_section(F, Y, Q):
 def debate(F, Y, Q):
     has("bhs_hedge", "is likely an important force"), has("bhs_favored", "favored private firms")
     has("bhs_undo", "may make it very difficult to undo LFVs")
-    say("很可能是中国增长放慢的一个重要力量", "他们还说，这可能使以后很难撤掉平台")
+    say("很可能是中国增长放慢的一个重要力量", "他们还说，以后可能很难撤掉平台")
+    has("ts_open", "remains an open question")
+    say("这篇论文并不打算谈财政刺激本身，也不谈基础设施支出的后果")
     has("ob_agree", "I agree with most of the paper"), has("ob_implying", "comes close to implying")
     has("ob_thin", "is thin"), has("ob_sharp", "I find it hard to see")
     has("ts_plausible", "equally plausible"), has("ts_short", "fall a bit short of being fully convincing")
@@ -944,6 +992,10 @@ def debate(F, Y, Q):
     has("gd_hsieh_misalloc", "not as the allocation of resources to inefficient firms")
     has("gd_hsieh_cronies", "they are efficient but are receiving more capital")
     has("ob_surely", "surely hurting potential growth"), has("ob_lower", "would actually now be lower")
+    has("ob_reprise", "on a smaller scale"), has("ob_store", "store up problems for later")
+    has("ts_surely", "surely right", "less than efficient")
+    said("他还说，增长放慢最重要的力量，可能是 2012 年秋开始的反腐", F["gd_hsieh_corrupt"][0])
+    has("gd_hsieh_corrupt", "most important force behind the slowdown", "crackdown on corruption")
     has("ts_open", "remains an open question")
     # the second debate
     a = F["cc_18"]
@@ -972,6 +1024,9 @@ def debate(F, Y, Q):
     has("gd2_hsieh_deflators", "used the official deflators")
     said("Hsieh 还说，他们只是说 GDP 的增长每年可能低大约 1\\% 或 2\\%", *F["gd2_hsieh_12"])
     has("gd2_hsieh_12", "only claims")
+    has("gd2_fischer", "small difference"), has("gd2_wright", "roughly double")
+    has("gd2_wright_data", "do not use any Chinese data")
+    say("Fischer 注意到，官方的数与作者的数相差不大", "它得出的误报约为作者的两倍", "那项估计没有用任何中国的数据")
 
 
 def sources_box(F, Y, Q):
@@ -986,7 +1041,9 @@ def sources_box(F, Y, Q):
 
 
 def legacy(F, Y, Q):
-    said("管不住的部分变成了储备的增减：到 2015 年 8 月，一年里少了 3000 多亿美元", 2015, 8, F["br_3000plus"][0])
+    said("管不住的部分变成了储备的增减：到 2015 年 8 月，一年里少了 3000 多亿美元，易纲说其中一块只是估值的变化", 2015, 8,
+         F["br_3000plus"][0])
+    said("按 Dollar 的转述，两种办法估出的高估，每年在 0.6 到 1.8 个百分点之间", F["dl_062"][0], F["dl_two"][0])
     said("预算外借的钱，2024 年起由法定债券逐步置换", F["hd_from2024"][0])
     said("土地出让收入 2025 年比 2021 年少了一半多", 2025, 2021)
     assert F["mof25_land"][0] < F["mof21_land"][0] / 2
@@ -997,15 +1054,15 @@ def legacy(F, Y, Q):
 
 def takeaways(F, Y, Q):
     said("\\item 2015 年 8 月 11 日，人民银行改了中间价的报价", *F["par_0811"][:3])
-    said("此前两者差了约 3\\%", F["br_gap3"][0])
-    said("到 2015 年 8 月，一年里少了 3000 多亿美元", 2015, 8, F["br_3000plus"][0])
+    say("此前两者常差近千个基点，此后中间价有一定的贬值态势")
+    said("到 2015 年 8 月，一年里少了 3000 多亿美元，其中一块只是估值的变化", 2015, 8, F["br_3000plus"][0])
     said("\\item 2008 年的四万亿刺激", Y["xh_meeting"])
     said("2024 年起，6 万亿元的限额与专项债券置换地方的隐性债务", F["hd_from2024"][0], F["hd_6tn"][0])
     t, u = F["ppi1609_turn"], F["ppi2603_turn"]
     said("它 2012—2016 年连跌 54 个月，2022—2026 年又连跌 41 个月", t[3], 2016, t[2], 2022, 2026, u[2])
     # the self-check
     said("\\item 2005 年的规则里", F["pb05_regime"][0])
-    said("为什么到 2015 年会与收盘价差了约 3\\%", 2015, F["br_gap3"][0])
+    said("为什么到 2015 年，两者会差近千个基点", 2015)
 
 
 def ending(F, Y, Q):
@@ -1255,7 +1312,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 72")
 
 
-MARKERS = {"本书的解读": 39, "本书的计算": 16, "本书的概括": 10, "本书的设定": 1, "本书的核对": 8}
+MARKERS = {"本书的解读": 44, "本书的计算": 17, "本书的概括": 12, "本书的设定": 1, "本书的核对": 9}
 KEY_TERMS = (("中间价", "central parity"), ("经常项目可兑换", "current account convertibility"),
              ("地方政府融资平台", "local financing vehicles，LFV"), ("隐性债务", "hidden debt"),
              ("工业生产者出厂价格指数", "Producer Price Index，PPI"))
@@ -1307,7 +1364,7 @@ def counts() -> None:
         assert re.search(r"至今没有定论。\s*$", d.rstrip()), d[-120:]
         assert "各有回应" in d
     # the general discussions are reported speech: marked where they are used
-    assert t.count("据纪要的转述") == 2
+    assert t.count("据纪要的转述") == 3
     for words, k in MARKERS.items():
         assert t.count(words) == k, (words, t.count(words))
     for s in re.split(r"(?<=[。？！])|\n", re.sub(r"“[^”]*”", "“”", main_)):
