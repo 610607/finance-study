@@ -1,0 +1,146 @@
+{
+  "title": "The financial crisis of 2007-2009: quotations of the Financial Crisis Inquiry Report (2011), Gorton (2008), Gorton and Metrick (2009), Taylor (2007), the report of Iceland's Special Investigation Commission (2010), the Federal Reserve's results of the Supervisory Capital Assessment Program (2009), Bernanke's speeches of 13 May 2008, 21 August 2009 and 3 January 2010 and his testimony of 2 September 2010, the Federal Reserve's press releases of 8 and 13 October 2008, the G20's Pittsburgh statement (2009), and the Library of Congress's authority record of Paulson",
+  "source": "govinfo.gov (the Financial Crisis Inquiry Report); kansascityfed.org (the Jackson Hole symposia of 2007 and 2008); repec.som.yale.edu (Yale ICF Working Paper 09-14); rna.is (the Special Investigation Commission's English chapters and page); federalreserve.gov (speeches, testimony, press releases and the SCAP results); g20.utoronto.ca (the G20 Information Centre); id.loc.gov (authority records)",
+  "url": "https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf",
+  "series": "id, dynasty (the country: 美国, 英国, 冰岛, or 国际 for general findings and joint statements), year, year_note, value (the numbers the quotation prints, ';'-separated, read by checks/check_ch64.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page; 'web page' for the HTML pages; 'authority record' for the Library of Congress's record), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document)",
+  "retrieved": "2026-12-17",
+  "license": "The Financial Crisis Inquiry Report (U.S. Government Printing Office), the Federal Reserve Board's speeches, testimony, press releases and the results of the SCAP are works of the United States government, in the public domain (17 U.S.C. § 105); the Board's website: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). Gorton (2008) and Taylor (2007), papers of the Federal Reserve Bank of Kansas City's symposia, Gorton and Metrick (2009), a Yale working paper, the chapters of the Special Investigation Commission's report in English and the G20's statement: short phrases in Chinese translation, the pages cited. No figure, chart or table of any source is reproduced: the chapter's figures are drawn from the Federal Reserve Board's data (commercial paper, H.15, H.4.1), Shiller's home price index and the book's own examples; the haircuts of Gorton and Metrick's Table 2 are quoted as numbers in the text. The authority record of the Library of Congress (rows loc_*) is public data. No row quotes an e-mail address, a telephone number, a street address or an author, contact or acknowledgement line: the sales and contact lines of the Financial Crisis Inquiry Report's front matter and the acknowledgement footnote of Gorton and Metrick's title page are left out.",
+  "used_in": [
+    64
+  ],
+  "fetch": "data/fetch/gfc64.py",
+  "citation": "Each row is cited to its document in the bibliography block of Chapter 64 (references_zh.tex): fcic2011, gorton2008, gorton2009, taylor2007, sic2010, frb2009scap, bernanke2008, bernanke2009, bernanke2010a, bernanke2010b, frb2008cut, frb2008swap, g202009, loc64.",
+  "notes": "Every quotation is copied from the text of the document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; strings of the JSON record; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes and Unicode compatibility forms normalized, a word broken by a hyphen at the end of a line joined), and each PDF quotation was found on the one PDF page its juan column gives. The fonts of the Financial Crisis Inquiry Report put its digits and the signs $, %, €, ( ) and - in Unicode's private use area: the source's 'charmap' maps them back before the text is compared (verify_web_quotes.py and data/fetch/gfc64.py both apply it). The report is dated January 2011 on its title page (row fc_date) and prints the dissenting views of four commissioners after the majority's report (row fc_dissent); the chapter quotes the majority's findings, and the timeline and one note of the dissent of Hennessey, Holtz-Eakin and Thomas. A quotation broken by a page is split into two rows (gm_repo_a, gm_repo_b). Readings of the numbers (checks/check_ch64.py): the figures its rules name, in order (a row without rules reads none); English cardinals as numbers; '2-1/2' as 2.5. The rows gm_t_* quote whole lines of Gorton and Metrick's Table 2, Panel D (the mean, median, standard deviation, maximum and minimum of the spread in basis points, then the mean haircut); only the last figure, the haircut, is read. Bernanke dates the nationalization of Northern Rock to September 2007 (row bs09_nr); the Special Investigation Commission dates it 22 February 2008, five months after the emergency funding (row sic_nr): the chapter follows the latter and says so in its notes on sources. Gorton counts a fall of $404 billion in asset-backed commercial paper to December 2007 (row gr_abcp404); the Federal Reserve's series of today gives $382 billion (gfc_cp).",
+  "sources": {
+    "fcic_64": {
+      "url": "https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf",
+      "format": "pdf",
+      "sha256": "4ff588a66237fda69da2e08b162003716a08bce95be2e2fad0ee8c2d2825ae7c",
+      "version": "The Financial Crisis Inquiry Commission, The Financial Crisis Inquiry Report: Final Report of the National Commission on the Causes of the Financial and Economic Crisis in the United States, Official Government Edition, U.S. Government Printing Office, January 2011 (with the dissenting views), 663 PDF pages: front matter numbered in Roman numerals (p. xv = PDF p. 16), then printed page = PDF page - 29; its fonts put the digits and the signs $, %, €, ( ) and - in Unicode's private use area, which the builder maps back ('charmap') before it compares; the sales and contact lines of the front matter are not quoted: a work of the United States government",
+      "retrieved": "2026-12-17",
+      "charmap": {
+        "": "%",
+        "": "0",
+        "": "1",
+        "": "2",
+        "": "3",
+        "": "4",
+        "": "5",
+        "": "6",
+        "": "7",
+        "": "8",
+        "": "9",
+        "": "€",
+        "": "$",
+        "": "(",
+        "": ")",
+        "": "-"
+      }
+    },
+    "gor08_64": {
+      "url": "https://www.kansascityfed.org/documents/3164/2008-Gorton031209.pdf",
+      "format": "pdf",
+      "sha256": "3f5ed838ca0c143a40d2629bc2203cee898463ab91f7fce8bbeeae605e78fcba",
+      "version": "Gary B. Gorton, 'The Panic of 2007', in Maintaining Stability in a Changing Financial System, a symposium sponsored by the Federal Reserve Bank of Kansas City, Jackson Hole, Wyoming, August 2008, pp. 131-262 (printed page = PDF page + 130), the PDF on the bank's website",
+      "retrieved": "2026-12-17"
+    },
+    "gm09_64": {
+      "url": "https://repec.som.yale.edu/icfpub/publications/2358.pdf",
+      "format": "pdf",
+      "sha256": "167b883fa33e769355d7a027d8fd9e2efcaa3f0b6ef5327559042b833fb3ca0f",
+      "version": "Gary Gorton and Andrew Metrick, 'Securitized Banking and the Run on Repo', Yale ICF Working Paper No. 09-14, first version 22 January 2009, this version 13 November 2009, 57 PDF pages (two title pages, then printed page = PDF page - 2), the PDF on the Yale School of Management's RePEc archive; the authors' acknowledgement footnote on the title page is not quoted",
+      "retrieved": "2026-12-17"
+    },
+    "tay07_64": {
+      "url": "https://www.kansascityfed.org/documents/3240/pdf-taylor_0415.pdf",
+      "format": "pdf",
+      "sha256": "88d1a028fdd50e08032aae890b97d56744e0860823cad7a3b89f143941a7f092",
+      "version": "John B. Taylor, 'Housing and Monetary Policy', in Housing, Housing Finance, and Monetary Policy, a symposium sponsored by the Federal Reserve Bank of Kansas City, Jackson Hole, Wyoming, August-September 2007, pp. 463-476 (printed page = PDF page + 462), the PDF on the bank's website",
+      "retrieved": "2026-12-17"
+    },
+    "sic2_64": {
+      "url": "https://rna.is/media/skjol/RNAvefKafli2Enska.pdf",
+      "format": "pdf",
+      "sha256": "e7c902be60a318b6f7c3c5d92dc153aae7eb8a5f9ef432be4d1933a21638b3e3",
+      "version": "Special Investigation Commission (Rannsóknarnefnd Alþingis), Report of the Special Investigation Commission, chapter 2, 'Summary of the Report's Main Conclusions', the English translation on the Commission's website, 18 pages (printed page = PDF page)",
+      "retrieved": "2026-12-17"
+    },
+    "sic21_64": {
+      "url": "https://rna.is/media/skjol/RNAvefurKafli21Enska.pdf",
+      "format": "pdf",
+      "sha256": "dc19f24a52fd696dac92d685f98ddcdc6314596f02a38a1494046d74b375e3bf",
+      "version": "Special Investigation Commission, Report of the Special Investigation Commission, chapter 21, 'Causes of the Collapse of the Icelandic Banks: Responsibility, Mistakes and Negligence', the English translation on the Commission's website, 160 pages (printed page = PDF page)",
+      "retrieved": "2026-12-17"
+    },
+    "sicpg_64": {
+      "url": "https://rna.is/eldri-nefndir/addragandi-og-orsakir-falls-islensku-bankanna-2008/skyrsla-nefndarinnar/english/",
+      "format": "html",
+      "sha256": "1247034120448e1ca1dbc4449f79c4f809d0a22c49523f852a3cf996f2a02937",
+      "version": "the English page of the Special Investigation Commission's report on the Althingi's website, read as text (tags removed)",
+      "retrieved": "2026-12-17"
+    },
+    "scap09_64": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/files/bcreg20090507a1.pdf",
+      "format": "pdf",
+      "sha256": "45d37f261d5047dbfefdad9288cbb8fbb0d972fbdc3e81788c6a729c2d1d0a31",
+      "version": "Board of Governors of the Federal Reserve System, The Supervisory Capital Assessment Program: Overview of Results, 7 May 2009, 38 PDF pages (a cover, then printed page = PDF page - 1); its text layer spaces out the letters of some words, which no quotation spans: a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "bt10_64": {
+      "url": "https://www.federalreserve.gov/newsevents/testimony/bernanke20100902a.htm",
+      "format": "html",
+      "sha256": "aba3c82bd8032936567b5a3d3955cf349ad6756ff8fe1c1b3e0da8153639ef30",
+      "version": "Ben S. Bernanke, 'Causes of the Recent Financial and Economic Crisis', testimony before the Financial Crisis Inquiry Commission, Washington, D.C., 2 September 2010: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "bs09_64": {
+      "url": "https://www.federalreserve.gov/newsevents/speech/bernanke20090821a.htm",
+      "format": "html",
+      "sha256": "a84b2aa13ebd3673589678344c86f6789ecebd47d726f575bf43b532fd39e692",
+      "version": "Ben S. Bernanke, 'Reflections on a Year of Crisis', at the Federal Reserve Bank of Kansas City's Annual Economic Symposium, Jackson Hole, Wyoming, 21 August 2009: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "bs08_64": {
+      "url": "https://www.federalreserve.gov/newsevents/speech/bernanke20080513.htm",
+      "format": "html",
+      "sha256": "042e83abca423ac7ed0b50d6b8b8087557114674d9879e39428c49e78602c33f",
+      "version": "Ben S. Bernanke, 'Liquidity Provision by the Federal Reserve', at the Federal Reserve Bank of Atlanta Financial Markets Conference, Sea Island, Georgia (via satellite), 13 May 2008: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "ba10_64": {
+      "url": "https://www.federalreserve.gov/newsevents/speech/bernanke20100103a.htm",
+      "format": "html",
+      "sha256": "bce78bc2a9cbd79782904251dae635b1021d443185839a24df056075c0a31839",
+      "version": "Ben S. Bernanke, 'Monetary Policy and the Housing Bubble', at the Annual Meeting of the American Economic Association, Atlanta, Georgia, 3 January 2010: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "swap08_64": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20081013a.htm",
+      "format": "html",
+      "sha256": "51755945b090d2bb238d4166c900a43aa69a332ea50e52532bd0762976eb0ad9",
+      "version": "Board of Governors of the Federal Reserve System, press release of 13 October 2008, 'Federal Reserve and other central banks announce further measures to provide broad access to liquidity and funding to financial institutions': the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "cut08_64": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20081008a.htm",
+      "format": "html",
+      "sha256": "ebd2be8658404f17e689463e4e1ce6c7d2ec3a7694ea7aebaf213229c0e63baa",
+      "version": "Board of Governors of the Federal Reserve System, press release of 8 October 2008, the FOMC statement and the joint statement by central banks: the page of the Federal Reserve Board's website, read as text (tags removed): a work of the United States government",
+      "retrieved": "2026-12-17"
+    },
+    "g20_64": {
+      "url": "https://www.g20.utoronto.ca/2009/2009communique0925.html",
+      "format": "html",
+      "sha256": "6fd7733cf251bb3ea407a2a331499b521886fcdab52dc6a8f6f8b108699840de",
+      "version": "G20 Leaders Statement: The Pittsburgh Summit, 24-25 September 2009, the text on the G20 Information Centre of the University of Toronto, read as text (tags removed)",
+      "retrieved": "2026-12-17"
+    },
+    "loc_paulson64": {
+      "url": "https://id.loc.gov/authorities/names/no2007008228.madsrdf.json",
+      "format": "json",
+      "sha256": "2a4f059a6512892cca7ece7085634fcdf65c62558d343299cdce8327d90f24a8",
+      "version": "Library of Congress Name Authority File, record no2007008228 (MADS/RDF JSON)",
+      "retrieved": "2026-12-17"
+    }
+  }
+}

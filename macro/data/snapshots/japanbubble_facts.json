@@ -7,7 +7,8 @@
   "license": "Short quotations for teaching and criticism; no figure, chart or table of any source is reproduced (the chapter's figures are drawn from the Bank of Japan's series, the BIS's land price data, the FSA's tables, AMECO and the book's own calculations). Okina et al. (IMES, Bank of Japan), Nakaso (BIS; its papers 'may be reproduced or translated with the authorisation of the authors', row nk_reprod: the book reproduces nothing and quotes short phrases), Caballero et al. (American Economic Association; the copy read is the authors' version on MIT's economics site), Koo (copyright the author), Krugman (Brookings Institution), Baeckstroem (Sveriges Riksbank), the Plaza statement (reproduced on the G8 page by permission of the Institute for International Economics, row pz_source): short phrases in Chinese translation with the pages cited, and their numbers cited as facts; nothing is reprinted. Bernanke's speech is a work of the Federal Reserve Board. The FSA's content is under the Public Data License 1.0 (rows fsa_pdl, fsa_cite); the Bank of Japan's terms (rows boj_copy, boj_api). No row quotes an e-mail address: the author lines of Okina et al. (p. 395), the publications address on Nakaso's cover, the address footnote of Caballero et al., the G8 pages' comments address, the Riksbank page's contact form and registry, and the e-mail lines of the Bank of Japan's pages are left out. The Library of Congress records (rows loc_*) are bibliographic metadata.",
   "used_in": [
     58,
-    59
+    59,
+    64
   ],
   "fetch": "data/fetch/japanbubble58.py",
   "citation": "Each row is cited to its document in the bibliography block of Chapter 58 (references_zh.tex): plaza1985, louvre1987, okina2001, nakaso2001, chk2008, koo2011, krugman1998, bernanke2003, backstrom1997, fsa2002, fsa2006 (the FSA's terms of use, rows fsa_pdl and fsa_cite), bojdata58 (the Bank of Japan's terms and the notice on its API, rows boj_copy and boj_api), nomura58, loc58.",

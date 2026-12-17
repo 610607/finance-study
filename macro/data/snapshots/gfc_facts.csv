@@ -1,0 +1,201 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+fc_date,美国,2011,,2011,,,fcic_64,title page (PDF p. 4),Pursuant to Public Law 111-21 January 2011 OFFICIAL GOVERNMENT EDITION,the title page
+fc_dissent,美国,2011,,,,,fcic_64,list of commissioners (PDF p. 9),COMMISSIONERS DISSENTING FROM THE REPORT:,the list of commissioners
+fc_greatest,美国,2011,,,,,fcic_64,p. xv (PDF p. 16),given the economic damage that America has suffered in the wake of the greatest financial crisis since the Great Depression.,"the conclusions, p. xv"
+fc_26m,美国,2010,,26,,,fcic_64,p. xv (PDF p. 16),"As this report goes to print, there are more than 26 million Americans who are out of work, cannot find full-time work, or have given up looking for work.","the conclusions, p. xv"
+fc_4m,美国,2010,,4,,,fcic_64,p. xv (PDF p. 16),About four million families have lost their homes to foreclosure,"the conclusions, p. xv"
+fc_11tn,美国,2010,,11,,,fcic_64,p. xv (PDF p. 16),Nearly $11 trillion in household wealth has vanished,"the conclusions, p. xv"
+fc_created,美国,2009,,2009,,,fcic_64,p. xi (PDF p. 12),The Commission was established as part of the Fraud Enforcement and Recovery Act (Public Law 111-21) passed by Congress and signed by the President in May 2009.,"the preface, p. xi"
+fc_panel,美国,2009,,10,,,fcic_64,p. xi (PDF p. 12),"This independent, 10-member panel was composed of private citizens with experience in areas such as housing, economics, finance, market regulation, banking, and consumer protection.","the preface, p. xi"
+fc_preface,美国,2009,,,,,fcic_64,p. xi (PDF p. 12),"The Financial Crisis Inquiry Commission was created to ""examine the causes of the current financial and economic crisis in the United States.""","the preface, p. xi"
+fc_buck_nav,美国,2008,,1,,,fcic_64,p. 435 (PDF p. 464),"Its net asset value declined below $1, meaning that an investment in the fund had actually lost money.",the dissent's timeline
+fc_mmf_like,美国,2011,,,,,fcic_64,p. 30 (PDF p. 59),"The funds functioned like bank accounts, although with a different mechanism: customers bought shares redeemable daily at a stable value.","chapter 3, money market mutual funds"
+fc_gse_def,美国,2011,,,,,fcic_64,p. 38 (PDF p. 67),"Fannie Mae and Freddie Mac, the two massive government-sponsored enterprises (GSEs) created by Congress to support the mortgage market.",chapter 4
+fc_nonprime,美国,2011,,,,,fcic_64,p. 102 (PDF p. 131),"""subprime"" loans for borrowers with weak credit and ""Alt-A"" loans, with characteristics riskier than prime loans, to borrowers with strong credit.",chapter 5
+fc_primary_dealers,美国,2008,,,,,fcic_64,p. 294 (PDF p. 323),primary dealers-the securities affiliates of the large commercial banks and investment banks that trade with the New York Fed,chapter 15
+fc_debt_3_36,美国,2007,,1978;2007;3;36,,,fcic_64,p. xvii (PDF p. 18),"From 1978 to 2007, the amount of debt held by the financial sector soared from $3 trillion to $36 trillion, more than doubling as a share of gross domestic product.","the conclusions, p. xvii"
+fc_top10,美国,2005,,2005;10;55;1990,,,fcic_64,p. xvii (PDF p. 18),"By 2005, the 10 largest U.S. commercial banks held 55% of the industry's assets, more than double the level held in 1990.","the conclusions, p. xvii"
+fc_profits,美国,2006,,2006;27;15;1980,,,fcic_64,p. xvii (PDF p. 18),"On the eve of the crisis in 2006, financial sector profits constituted 27% of all corporate profits in the United States, up from 15% in 1980.","the conclusions, p. xvii"
+fc_5banks,美国,2007,,2007;5,,,fcic_64,p. xix (PDF p. 20),"as of 2007, the five major investment banks-Bear Stearns, Goldman Sachs, Lehman Brothers, Merrill Lynch, and Morgan Stanley-were operating with extraordinarily thin capital.","the conclusions, p. xix"
+fc_lev40,美国,2007,,40;1,,,fcic_64,p. xix (PDF p. 20),"By one measure, their leverage ratios were as high as 40 to 1, meaning for every $40 in assets, there was only $1 in capital to cover losses.","the conclusions, p. xix"
+fc_lev3pct,美国,2007,,3,,,fcic_64,p. xix (PDF p. 20),Less than a 3% drop in asset values could wipe out a firm.,"the conclusions, p. xix"
+fc_gse75,美国,2007,,2007;75,,,fcic_64,p. xx (PDF p. 21),"by the end of 2007, Fannie's and Freddie's combined leverage ratio, including loans they owned and guaranteed, stood at 75 to 1.","the conclusions, p. xx"
+fc_perhh,美国,2007,,2001;2007;63;91500;149500,,,fcic_64,p. xx (PDF p. 21),"from 2001 to 2007, national mortgage debt almost doubled, and the amount of mortgage debt per household rose more than 63% from $91,500 to $149,500, even while wages were essentially stagnant.","the conclusions, p. xx"
+fc_shadow_rival,美国,2011,,,,,fcic_64,p. xx (PDF p. 21),a shadow banking system-opaque and laden with shortterm debt-that rivaled the size of the traditional banking system.,"the conclusions, p. xx"
+fc_19th,美国,2011,,,,,fcic_64,p. xx (PDF p. 21),We had a 21st-century financial system with 19th-century safeguards.,"the conclusions, p. xx"
+fc_inconsistent,美国,2008,,,,,fcic_64,p. xxi (PDF p. 22),"We conclude the government was ill prepared for the crisis, and its inconsistent response added to the uncertainty and panic in the financial markets.","the conclusions, p. xxi"
+fc_inconsistent_b,美国,2008,,,,,fcic_64,p. xxi (PDF p. 22),"the decision to rescue Bear Stearns and then to place Fannie Mae and Freddie Mac into conservatorship, followed by its decision not to save Lehman Brothers and then to save AIG-increased uncertainty and panic in the market.","the conclusions, p. xxi"
+fc_policymakers,美国,2008,,,,,fcic_64,p. 439 (PDF p. 468),"In most cases during the crisis, the three key policymakers were Treasury Secretary Henry Paulson, Federal Reserve Chairman Ben Bernanke, and Federal Reserve Bank of New York President Timothy Geithner","the dissent of Hennessey, Holtz-Eakin and Thomas, a note to its timeline: Paulson and Bernanke in office in the crisis"
+fc_aig79,美国,2008,,79,,,fcic_64,p. xix (PDF p. 20),AIG senior management's ignorance of the terms and risks of the company's $79 billion derivatives exposure to mortgage-related securities,"the conclusions, p. xix"
+fc_aig_reserves,美国,2008,,,,,fcic_64,p. xxv (PDF p. 26),"AIG, which had not been required to put aside capital reserves as a cushion for the protection it was selling, was bailed out when it could not meet its obligations.","the conclusions, p. xxv"
+fc_moody45000,美国,2007,,2000;2007;45000,,,fcic_64,p. xxv (PDF p. 26),"From 2000 to 2007, Moody's rated nearly 45,000 mortgage-related securities as triple-A.","the conclusions, p. xxv"
+fc_six,美国,2010,,6;2010,,,fcic_64,p. xxv (PDF p. 26),This compares with six private-sector companies in the United States that carried this coveted rating in early 2010.,"the conclusions, p. xxv"
+fc_30day,美国,2006,,2006;30,,,fcic_64,p. xxv (PDF p. 26),"In 2006 alone, Moody's put its triple-A stamp of approval on 30 mortgage-related securities every working day.","the conclusions, p. xxv"
+fc_83pct,美国,2006,,83,,,fcic_64,p. xxv (PDF p. 26),83% of the mortgage securities rated triple-A that year ultimately were downgraded.,"the conclusions, p. xxv"
+fc_mmf_nofdic,美国,2011,,,,,fcic_64,p. 30 (PDF p. 59),they were not protected by FDIC deposit insurance.,"chapter 3, money market mutual funds"
+fc_mmf_dollar,美国,2011,,1,,,fcic_64,p. 30 (PDF p. 59),The fund sponsors implicitly promised to maintain the full $1 net asset value of a share.,"chapter 3, money market mutual funds"
+fc_cp_def,美国,2011,,,,,fcic_64,p. 30 (PDF p. 59),Commercial paper was unsecured corporate debt-meaning that it was backed not by a pledge of collateral but only by the corporation's promise to pay.,chapter 3
+fc_originate,美国,2011,,,,,fcic_64,p. 73 (PDF p. 102),"Lenders extend mortgages, including subprime and Alt-A loans.","chapter 7, figure 7.1 (how mortgage securitization works)"
+fc_pool,美国,2011,,,,,fcic_64,p. 73 (PDF p. 102),Securities firms purchase these loans and pool them.,"chapter 7, figure 7.1"
+fc_rmbs,美国,2011,,,,,fcic_64,p. 73 (PDF p. 102),"Residential mortgage-backed securities are sold to investors, giving them the right to the principal and interest from the mortgages.","chapter 7, figure 7.1"
+fc_tranche_order,美国,2011,,,,,fcic_64,p. 73 (PDF p. 102),"with AAA tranches getting the first cut of principal and interest payments, then AA, then A, and so on.","chapter 7, figure 7.1"
+fc_equity_first,美国,2011,,,,,fcic_64,p. 117 (PDF p. 146),would buy the equity tranches of mortgage-backed securities; they would be the first to lose if there were problems.,chapter 7
+fc_cdo_def,美国,2011,,,,,fcic_64,p. 128 (PDF p. 157),Collateralized debt obligations (CDOs) are structured financial instruments that purchase and pool financial assets such as the riskier tranches of various mortgage-backed securities.,"chapter 8, figure 8.1"
+fc_cdo700,美国,2007,,2003;2007;27;4;700,,,fcic_64,p. 129 (PDF p. 158),"Between 2003 and 2007, as house prices rose 27% nationally and $4 trillion in mortgage-backed securities were created, Wall Street issued nearly $700 billion in CDOs",chapter 8
+fc_abcp_def,美国,2007,,,,,fcic_64,p. 246 (PDF p. 275),"This kind of financing allowed companies to raise money by borrowing against high-quality, short-term assets.","chapter 13, asset-backed commercial paper"
+fc_abcp_12,美国,2007,,2007;1.2,,,fcic_64,p. 246 (PDF p. 275),"By mid-2007, hundreds of billions out of the $1.2 trillion U.S. ABCP market were backed by mortgage-related assets, including some with subprime exposure.",chapter 13
+fc_bnp,美国,2007,,9;3,,,fcic_64,p. 250 (PDF p. 279),"On August 9, BNP Paribas SA suspended redemptions from three investment funds",chapter 13
+fc_bnp_20,美国,2007,,20;2;2.2,,,fcic_64,p. 250 (PDF p. 279),that had plunged 20% in less than two weeks. Total assets in those funds were $2.2 billion,chapter 13
+fc_bear18,美国,2008,,10;18,,,fcic_64,p. 286 (PDF p. 315),"Bear opened for business on Monday, March 10, with approximately $18 billion in cash reserves.",chapter 15
+fc_bear142,美国,2008,,12;1.1;142,,,fcic_64,p. 288 (PDF p. 317),"On Wednesday, March 12, the SEC noted that Bear paid another $1.1 billion for margin calls from 142 nervous derivatives counterparties.",chapter 15
+fc_bear_treasury,美国,2008,,,,,fcic_64,p. 288 (PDF p. 317),"Some repo lenders were already so averse to Bear that they stopped lending to the company at all, not even against Treasury collateral",chapter 15
+fc_bear_thu,美国,2008,,,,,fcic_64,p. 288 (PDF p. 317),"By Thursday, he believed the end was near.",chapter 15: Bear's treasurer; the next rows are that Thursday
+fc_bear2,美国,2008,,2,,,fcic_64,p. 288 (PDF p. 317),"By that night, liquidity had dwindled to a mere $2 billion",chapter 15
+fc_bear_week,美国,2008,,1,,,fcic_64,p. 288 (PDF p. 317),Bear had run out of cash in one week.,chapter 15
+fc_133,美国,2008,,13;3,,,fcic_64,p. 287 (PDF p. 316),"the Federal Reserve Board was required under section 13(3) of the Federal Reserve Act to determine that there were ""unusual and exigent circumstances.""",chapter 15
+fc_133_none,美国,2008,,,,,fcic_64,p. 287 (PDF p. 316),The Fed had not invoked its section 13(3) authority since the Great Depression;,chapter 15
+fc_ml29,美国,2008,,29.97,,,fcic_64,p. 290 (PDF p. 319),agreed to purchase $29.97 billion of Bear's assets to get them off the firm's books through a new entity called Maiden Lane LLC,chapter 15
+fc_jpm2,美国,2008,,2,,,fcic_64,p. 290 (PDF p. 319),"On Sunday night, with Maiden Lane in place, JP Morgan publicly announced a deal to buy Bear Stearns for $2 a share.",chapter 15
+fc_pdcf,美国,2008,,,,,fcic_64,p. 294 (PDF p. 323),"On the Sunday of Bear's collapse, the Fed announced the new Primary Dealer Credit Facility-again invoking its authority under 13(3) of the Federal Reserve Act-to provide cash, not Treasuries, to investment banks and other primary dealers on terms close to those that depository institutions-banks and thrifts-received through the Fed's discount window.",chapter 15
+fc_gse_cons,美国,2008,,7;2008,,,fcic_64,p. 309 (PDF p. 338),"From the fall of 2007 until Fannie Mae and Freddie Mac were placed into conservatorship on September 7, 2008",chapter 17
+fc_largest,美国,2008,,,,,fcic_64,p. 325 (PDF p. 354),The debate will continue over the largest bankruptcy in American history,chapter 18
+fc_dow500,美国,2008,,500;700,,,fcic_64,p. 339 (PDF p. 368),"On the day that Lehman filed for bankruptcy, the Dow plummeted more than 500 points; $700 billion in value from retirement plans, government pension funds, and other investment portfolios disappeared.",chapter 18
+fc_lehman_size,美国,2008,,8000;600;100000;26000,,,fcic_64,p. 339 (PDF p. 368),"the bankruptcy affected about 8,000 subsidiaries and affiliates with $600 billion in assets and liabilities, the firm's more than 100,000 creditors, and about 26,000 employees.",chapter 18
+fc_afterfact,美国,2008,,,,,fcic_64,p. 343 (PDF p. 372),"After the fact, they justified their decision by stating that the Federal Reserve did not have legal authority to rescue Lehman.","chapter 18, the Commission's conclusions"
+fc_aig85,美国,2008,,85,,,fcic_64,p. 350 (PDF p. 379),"On Tuesday morning, the Fed put a number on the table: it would loan $85 billion so that AIG could meet its immediate obligations.",chapter 19
+fc_aig_loss,美国,2008,,99.3;2008,,,fcic_64,p. 350 (PDF p. 379),"the $99.3 billion loss for this one year, 2008",chapter 19
+fc_aig_tarp,美国,2008,,49.1,,,fcic_64,p. 350 (PDF p. 379),Treasury added $49.1 billion under its Troubled Asset Relief Program (TARP).,chapter 19
+fc_bernanke_worst,美国,2008,,2008,,,fcic_64,p. 354 (PDF p. 383),"I honestly believe that September and October of 2008 was the worst financial crisis in global history, including the Great Depression.",chapter 20: Bernanke to the FCIC
+fc_bernanke_12,美国,2008,,13;12,,,fcic_64,p. 354 (PDF p. 383),"So out of maybe the 13, 13 of the most important financial institutions in the United States, 12 were at risk of failure within a period of a week or two.",chapter 20: Bernanke to the FCIC
+fc_house_no,美国,2008,,29;700;7;16,,,fcic_64,p. 356 (PDF p. 385),September 29-the day that the House of Representatives initially voted against the $700 billion Troubled Asset Relief Program (TARP) proposal to provide extraordinary support to financial markets and firms- when the Dow Jones fell 7% and financial stocks fell 16%.,chapter 20
+fc_prime349,美国,2008,,349;3;85,,,fcic_64,p. 357 (PDF p. 386),"Within a week, investors in prime money market funds-funds that invested in highly rated securities-withdrew $349 billion; within three weeks, they withdrew another $85 billion.",chapter 20
+fc_62funds,美国,2010,,2;62,,,fcic_64,p. 357 (PDF p. 386),"Over the next two years, 62 money market funds-36 based in the United States, 26 in Europe",chapter 20
+fc_cpp_div,美国,2008,,5;5;9,,,fcic_64,p. 374 (PDF p. 403),Treasury would purchase senior preferred stock that would pay a 5% dividend for the first five years; the rate would rise to 9% thereafter to encourage the companies to pay the government back.,chapter 20
+fc_cpp_707,美国,2008,,188;2008;205;707,,,fcic_64,p. 375 (PDF p. 404),"Treasury invested about $188 billion in financial institutions under TARP's Capital Purchase Program by the end of 2008; ultimately, it would invest $205 billion in 707 financial institutions.",chapter 20
+fc_lehman_ch11,美国,2008,,15;11,,,fcic_64,p. 435 (PDF p. 464),"Monday, September 15, Lehman filed for Chapter 11 bankruptcy protection.","the dissent of Hennessey, Holtz-Eakin and Thomas, its timeline"
+fc_primary_buck,美国,2008,,16,,,fcic_64,p. 435 (PDF p. 464),"Tuesday, September 16, the Reserve Primary Fund, a money market mutual fund, ""broke the buck"" after facing an investor run.",the dissent's timeline
+gr_panic,国际,2008,,,,,gor08_64,p. 132 (PDF p. 2),"Still, I would say that the current credit crisis is essentially a banking panic.",the introduction
+gr_classic,国际,2008,,,,,gor08_64,p. 132 (PDF p. 2),"Like the classic panics of the 19th and early 20th centuries in the U.S., holders of short-term liabilities (mostly commercial paper, but also repo) refused to fund ""banks"" due to rational fears of loss",the introduction
+gr_information,国际,2008,,,,,gor08_64,p. 132 (PDF p. 2),"As with the earlier panics, the problem at root is a lack of information.",the introduction
+gr_quarter,美国,2006,,6,,,gor08_64,p. 141 (PDF p. 11),The outstanding amounts of subprime and Alt-A combined amount to about one-quarter of the $6 trillion mortgage market.,section 2
+gr_subprime12,美国,2006,,2005;2006;1.2;80,,,gor08_64,p. 134 (PDF p. 4),"Subprime mortgage origination in 2005 and 2006 was about $1.2 trillion, of which 80 percent was securitized.",section 2
+gr_abcp404,美国,2007,,2007;404;1.2;34,,,gor08_64,p. 208 (PDF p. 78),"As of December 2007, ABCP had declined by $404 billion from a peak of $1.2 trillion-a decline of about 34 percent",section 5
+gr_nr_run,英国,2007,,15;150,,,gor08_64,p. 240 (PDF p. 110),"September 15: There is a run on British bank Northern Rock, the first in 150 years;",the appendix (timeline)
+gr_nr_1bn,英国,2007,,1;4;5,,,gor08_64,p. 240 (PDF p. 110),"£1 billion, amounting to 4-5 percent of retail deposits, are withdrawn",the appendix (timeline)
+gm_date,国际,2009,,13;2009,,,gm09_64,title page and abstract (PDF p. 2),"First version: January 22, 2009 This version: November 13, 2009",the title page
+gm_abstract,国际,2008,,,,,gm09_64,title page and abstract (PDF p. 2),"The Panic of 2007-2008 was a run on the sale and repurchase market (the ""repo"" market)",the abstract
+gm_secbank,国际,2009,,,,,gm09_64,title page and abstract (PDF p. 2),"We refer to the combination of securitization plus repo finance as ""securitized banking""",the abstract
+gm_insolvent,美国,2008,,,,,gm09_64,title page and abstract (PDF p. 2),"With declining asset values and increasing haircuts, the U.S. banking system was effectively insolvent for the first time since the Great Depression.",the abstract
+gm_1930s,美国,1930,,1930,,,gm09_64,p. 2 (PDF p. 4),Traditional-banking runs were ended in United States in the 1930s with the introduction of deposit insurance and discount-window lending by the Federal Reserve.,the introduction
+gm_cap100k,美国,2008,,100000,,,gm09_64,p. 2 (PDF p. 4),"When deposit insurance was capped at $100,000, institutions such as sovereign-wealth funds, mutual funds, and cash-rich companies did not have easy access to safe short-term investments.",the introduction
+gm_collateral,国际,2009,,,,,gm09_64,p. 2 (PDF p. 4),"To achieve similar protection in Step 1 of Figure 2, the investor receives collateral from the bank.",the introduction
+gm_repo_a,国际,2009,,,,,gm09_64,p. 2 (PDF p. 4),"this deposit-collateral transaction takes the form of a repo agreement: the investor buys some asset (=collateral) from the bank for $X, and the bank agrees to",the introduction
+gm_repo_b,国际,2009,,,,,gm09_64,p. 3 (PDF p. 5),repurchase the same asset some time later (perhaps the next day) for $Y.,the introduction (continued)
+gm_repo_deposit,国际,2009,,,,,gm09_64,p. 3 (PDF p. 5),"is the ""repo rate"", and is analogous to the interest rate on a bank deposit.",the introduction
+gm_example,国际,2009,,100;80;88;10,,,gm09_64,p. 3 (PDF p. 5),"if an asset has a market value of $100 and a bank sells it for $80 with an agreement to repurchase it for $88, then we would say that the repo rate is 10 percent",the introduction
+gm_example_b,国际,2009,,20,,,gm09_64,p. 3 (PDF p. 5),and the haircut is 20 percent,the introduction
+gm_haircut_reserve,国际,2009,,,,,gm09_64,p. 3 (PDF p. 5),"The analogue in securitized banking is the repo haircut, which forces banks to keep some fraction of their assets in reserve when they borrow money through repo markets.","the introduction, Figure 3"
+gm_insurance_collateral,国际,2009,,,,,gm09_64,p. 3 (PDF p. 5),The analogue in securitized banking is collateral.,"the introduction, Figure 3 (deposit insurance)"
+gm_reporate,国际,2009,,,,,gm09_64,p. 4 (PDF p. 6),the analogues for securitized banking are the repo rates.,"the introduction, Figure 3 (deposit rates)"
+gm_index50,美国,2008,,2007;50;2008,,,gm09_64,p. 4 (PDF p. 6),This index rises from zero in early 2007 to nearly 50 percent at the peak of the crisis in late 2008.,the introduction
+gm_stopped,美国,2008,,100,,,gm09_64,p. 4 (PDF p. 6),"several classes of assets stopped entirely from being used as collateral, an unprecedented event that is equivalent to a haircut of 100 percent.",the introduction
+gm_10tn,美国,2008,,10,,,gm09_64,p. 4 (PDF p. 6),"take as a benchmark a repo market size of, for example, $10 trillion.",the introduction
+gm_2tn,美国,2008,,20;2,,,gm09_64,p. 4 (PDF p. 6),"When the weighted-average haircut reaches, say, 20 percent, then banks have a shortage of $2 trillion.",the introduction
+gm_ratio630,美国,2007,,6;1990;30;2007,,,gm09_64,p. 10 (PDF p. 12),the ratio of broker-dealer total assets to banks' total assets has grown from about six percent in 1990 to a peak of 30 percent in 2007.,"section II, Figure 7 (Flow of Funds)"
+gm_paneld,美国,2008,,,,,gm09_64,p. 16 (PDF p. 18),Panel D summarizes the data on the interbank repo market.,section III
+gm_nondealer,国际,2009,,,,,gm09_64,p. 16 (PDF p. 18),"Repo rates and haircuts could be different for non-dealer bank counterparties, such as hedge funds.","section III, footnote 18"
+gm_t_idx_h1,美国,2007,,0,,,gm09_64,p. 47 (PDF p. 49),First half of 2007 6.03 5.67 1.45 11.33 3.81 0.0%,"Table 2, Panel D, Repo-Rate Index and Repo-Haircut Index: the first half of 2007, mean of haircut (last column)"
+gm_t_idx_h2,美国,2007,,3.9,,,gm09_64,p. 47 (PDF p. 49),Second half of 2007 84.27 89.18 51.14 172.46 5.37 3.9%,the same row: the second half of 2007
+gm_t_idx_08,美国,2008,,27.2,,,gm09_64,p. 47 (PDF p. 49),All of 2008 248.29 171.20 149.95 688.10 81.55 27.2%,the same row: all of 2008
+gm_t_cdo,美国,2008,,53.5,,,gm09_64,p. 47 (PDF p. 49),All of 2008 231.72 241.39 56.52 380.38 129.33 53.5%,"Panel D, AA-AAA CDO: all of 2008, mean of haircut"
+gm_t_unpriced,美国,2008,,68,,,gm09_64,p. 47 (PDF p. 49),All of 2008 187.28 197.88 42.23 295.38 99.33 68.0%,"Panel D, Unpriced ABS / MBS / all subprime: all of 2008, mean of haircut"
+tay_below,美国,2006,,2003;2006;2,,,tay07_64,p. 464 (PDF p. 2),"During the period from 2003 to 2006, the federal funds rate was well below what experience during the previous two decades of good economic macroeconomic performance-the Great Moderation-would have predicted.",the first section
+tay_biggest,美国,2006,,1970,,,tay07_64,p. 464 (PDF p. 2),"but this was the biggest deviation, comparable to the turbulent 1970s.",the first section
+tay_counter,美国,2006,,,,,tay07_64,p. 468 (PDF p. 6),"Hence, a higher federal funds rate path would have avoided much of the housing boom, according to this model.",the counterfactual simulation
+tay_saving,国际,2005,,21;2003;25;1970,,,tay07_64,p. 468 (PDF p. 6),"According to International Monetary Fund (IMF) data, global saving was 21 percent of GDP in 2003-2005, compared with 25 percent in the early 1970s.",on long-term rates
+sicpg_date,冰岛,2010,,12;2010,,,sicpg_64,web page,The Special Investigation Commission (SIC) delivered its report to Althingi on April 12 2010.,the Commission's English page
+sicpg_est,冰岛,2008,,2008,,,sicpg_64,web page,"The Commission was established by Act No. 142/2008 by Althingi, the Icelandic Parliament, in December 2008",the Commission's English page
+sicpg_english,冰岛,2010,,,,,sicpg_64,web page,The following is an English summary and excerpts of the report,the Commission's English page
+sic_50pct,冰岛,2004,,50;2004,,,sic2_64,p. 1 (PDF p. 1),Growth in lending by the banks' parent companies averaged nearly 50% from the beginning of 2004 until their collapse.,"chapter 2, p. 1"
+sic_14bn,冰岛,2005,,2005;14,,,sic2_64,p. 1 (PDF p. 1),"In 2005, Glitnir, Kaupthing Bank and Landsbanki got hold of around EUR 14 billion in foreign debt securities markets.","chapter 2, p. 1"
+sic_14gdp,冰岛,2005,,,,,sic2_64,p. 1 (PDF p. 1),This amount was slightly higher than Iceland's gross domestic product,"chapter 2, p. 1"
+sic_owners,冰岛,2008,,,,,sic2_64,p. 2 (PDF p. 2),"in all of the banks, their principal owners were among the largest borrowers.",chapter 2
+sic_ca16,冰岛,2006,,2006;16,,,sic2_64,p. 6 (PDF p. 6),"At the beginning of 2006, the Icelandic krona was much stronger than was sustainable in the long-term. The current account deficit was over 16% of GDP.",chapter 2
+sic_fx_gdp,冰岛,2006,,,,,sic2_64,p. 6 (PDF p. 6),liabilities in foreign currencies in excess of assets nearly amounted to the GDP of the country.,chapter 2
+sic_icesave,英国,2006,,2006,,,sic2_64,p. 11 (PDF p. 11),the Icesave accounts which Landsbanki opened in the UK in October 2006.,chapter 2
+sic_foreign50,冰岛,2007,,2007;50,,,sic2_64,p. 11 (PDF p. 11),In 2007 the share of foreign parties in deposits rose to over 50%.,chapter 2
+sic_nordic,冰岛,2008,,2008,,,sic2_64,p. 13 (PDF p. 13),"In the spring of 2008, only the Danish, Norwegian and Swedish central banks were willing to enter into currency swap agreements with the CBI, though not without insistence.",chapter 2
+sic_glitnir,冰岛,2008,,29;2008;600;75,,,sic2_64,p. 13 (PDF p. 13),"on Monday 29 September 2008, it was publicly announced that the Icelandic government would supply Glitnir with EUR 600 million in exchange for a 75% share in the bank.",chapter 2
+sic_quarter,冰岛,2008,,,,,sic2_64,p. 13 (PDF p. 13),the amount in question was nearly a quarter of the CBI's foreign currency reserves.,chapter 2
+sic_res_gl,冰岛,2008,,7;2008,,,sic2_64,p. 14 (PDF p. 14),"In the evening of 7 October 2008, the FME decided, on the basis of Emergency Act (Act No. 125/2008), that a special resolution committee take control of Glitnir.",chapter 2
+sic_res_lb,冰岛,2008,,6;2008,,,sic2_64,p. 15 (PDF p. 15),"In the evening of 6 October 2008, the London branch of Landsbanki was closed down. The following day a special resolution committee assumed control of the bank",chapter 2
+sic_emergency,冰岛,2008,,6;2008,,,sic2_64,p. 15 (PDF p. 15),The Emergency Act was adopted by Althingi late on 6 October 2008.,chapter 2
+sic_res_kb,冰岛,2008,,9;2008,,,sic2_64,p. 16 (PDF p. 16),"On the eve of 9 October 2008, a special resolution committee took control of the bank",chapter 2 (Kaupthing)
+sic_40pct,冰岛,2008,,40,,,sic2_64,p. 16 (PDF p. 16),The results of the asset valuation showed 40% of the booked value at the time when the banks collapsed.,chapter 2
+sic_ninefold,冰岛,2007,,2007,,,sic21_64,p. 1 (PDF p. 1),"At the end of 2007, the three big banks had become international banks with total assets amounting to ninefold gross domestic product of Iceland.","chapter 21, p. 1"
+sic_nr,英国,2008,,2008;22;5,,,sic21_64,p. 56 (PDF p. 56),"At the beginning of 2008 their concern became increasingly more serious. The average CDS spreads on the Icelandic banks almost doubled in January of that year, going from appr. 200 points, which was considered high at that time, to appr. 400 points. In February the CDS spreads continued to rise and the krona weakened steadily. On 22 February the British bank Northern Rock was nationalised; five months earlier it had received emergency funding from the Bank of England after there was a run on it.",chapter 21
+scap_date,美国,2009,,7;2009,,,scap09_64,cover (PDF p. 1),"The Supervisory Capital Assessment Program: Overview of Results May 7, 2009",the cover
+scap_19,美国,2009,,19,,,scap09_64,p. 1 (PDF p. 2),a comprehensive simultaneous assessment of the capital held by the 19 largest U.S.,the introduction
+scap_600,美国,2010,,19;2009;2010;600,,,scap09_64,p. 3 (PDF p. 4),"The results of the SCAP suggest that if the economy were to track the more adverse scenario, losses at the 19 firms during 2009 and 2010 could be $600 billion.",the summary
+scap_91,美国,2010,,9.1;1930,,,scap09_64,p. 3 (PDF p. 4),"The estimated two-year cumulative losses on total loans under the more adverse scenario is 9.1 percent at the 19 participating BHCs; for comparison, this two-year rate is higher than during the historical peak loss years of the 1930s.",the summary
+scap_185,美国,2010,,185,,,scap09_64,p. 3 (PDF p. 4),these firms need to add $185 billion to capital buffers to reach the target SCAP capital buffer at the end of 2010 under the more adverse scenario.,the summary
+scap_10of19,美国,2010,,10;19,,,scap09_64,p. 3 (PDF p. 4),the $185 billion accrues to 10 of the 19 firms,the summary
+scap_end2008,美国,2008,,2008,,,scap09_64,p. 3 (PDF p. 4),billion estimated additional capital buffers correspond to the estimate that would have applied at the end of 2008.,section on capital needs
+scap_75,美国,2009,,75,,,scap09_64,p. 3 (PDF p. 4),The effects of these transactions and revenues rendered the additional capital needed to establish the SCAP buffer equal to $75 billion.,section on capital needs
+bt_date,美国,2010,,2;2010,,,bt10_64,web page,"September 02, 2010",the page's date
+bt_shadow_def,美国,2010,,,,,bt10_64,web page,"Shadow banks are financial entities other than regulated depository institutions (commercial banks, thrifts, and credit unions) that serve as intermediaries to channel savings into investment.",the testimony
+bt_shadow_list,美国,2010,,,,,bt10_64,web page,"Securitization vehicles, ABCP vehicles, money market funds, investment banks, mortgage companies, and a variety of other entities are part of the shadow banking system.",the testimony
+bt_repo25,美国,2007,,2.5;4,,,bt10_64,web page,repo liabilities of U.S. broker dealers increased by 2-1/2 times in the four years before the crisis.,the testimony
+bt_runs,美国,2010,,,,,bt10_64,web page,"the reliance of shadow banks on short-term uninsured funds made them subject to runs, much as commercial banks and thrift institutions had been exposed to runs prior to the creation of deposit insurance.",the testimony
+bt_blur,美国,2010,,,,,bt10_64,web page,a run may blur the distinction between an insolvent and an illiquid firm.,the testimony
+bt_abcp200,美国,2007,,200,,,bt10_64,web page,outstanding U.S. ABCP plummeted almost $200 billion in August.,the testimony
+bt_haircut_sell,美国,2010,,,,,bt10_64,web page,"In such a situation, the borrower's main available response is to sell assets. However, in the aggregate, such forced sales, particularly into illiquid markets, tend to amplify the downturn in asset values.",the testimony
+bt_noauth,美国,2010,,,,,bt10_64,web page,no one in the U.S. government had legal authority to resolve failing nonbank financial institutions,the testimony
+bt_chapter11,美国,2010,,11,,,bt10_64,web page,"Chapter 11 bankruptcy, which focuses on creditor rights rather than on financial and economic stability, is not an effective vehicle",the testimony
+bt_lehman_worse,美国,2010,,11,,,bt10_64,web page,The failure of Lehman Brothers through Chapter 11 proceedings worsened the crisis enormously.,the testimony
+bt_resolution,美国,2010,,,,,bt10_64,web page,The creation of a resolution regime for systemically critical nonbank financial firms is a critical innovation of the recently passed financial reform bill.,the testimony
+bs09_date,美国,2009,,21;2009,,,bs09_64,web page,"August 21, 2009",the page's date
+bs09_slow,国际,2009,,,,,bs09_64,web page,History is full of examples in which the policy responses to financial crises have been slow and inadequate,the speech
+bs09_speed,国际,2009,,,,,bs09_64,web page,"In this episode, by contrast, policymakers in the United States and around the globe responded with speed and force to arrest a rapidly deteriorating and dangerous situation.",the speech
+bs09_nr,英国,2007,,2007,,,bs09_64,web page,"In September 2007, Northern Rock, a large mortgage lender that relied heavily on securitizations for funding, was nationalized by U.K. authorities after experiencing a run by retail depositors.",the speech
+bs09_buyer,美国,2008,,,,,bs09_64,web page,Concerted government attempts to find a buyer for the company or to develop an industry solution proved unavailing,the speech (Lehman)
+bs09_collateral,美国,2008,,,,,bs09_64,web page,the company's available collateral fell well short of the amount needed to secure a Federal Reserve loan of sufficient size to meet its funding needs.,the speech (Lehman)
+bs09_unsecured,美国,2008,,,,,bs09_64,web page,"As the Federal Reserve cannot make an unsecured loan, and as the government as a whole lacked appropriate resolution authority or the ability to inject capital, the firm's failure was, unfortunately, unavoidable.",the speech (Lehman)
+bs09_aig,美国,2008,,85,,,bs09_64,web page,"the Federal Reserve judged that the company's financial and business assets were adequate to secure an $85 billion line of credit, enough to avert its imminent failure.",the speech (AIG)
+bs09_mmf,美国,2008,,19,,,bs09_64,web page,"on September 19, the Fed announced the creation of a facility aimed at stabilizing money market mutual funds, and the Treasury unveiled a temporary insurance program for those funds.",the speech
+bs09_cpff,美国,2008,,7;3,,,bs09_64,web page,"On October 7, the Fed announced the creation of a backstop commercial paper facility, which stood ready to lend against highly rated commercial paper for a term of three months.",the speech
+bs09_cut,国际,2008,,8;5;50,,,bs09_64,web page,"on October 8, the Federal Reserve and five other major central banks simultaneously cut their policy rates by 50 basis points.",the speech
+bs09_tarp,美国,2008,,3,,,bs09_64,web page,"On October 3, on the recommendation of the Administration and with the strong support of the Federal Reserve, the Congress approved the creation of the Troubled Asset Relief Program",the speech
+bs09_oct14,美国,2008,,14,,,bs09_64,web page,"announced on October 14, included capital injections into both large and small banks by the Treasury; a program which allowed banks and bank holding companies, for a fee, to issue FDIC-guaranteed senior debt; the extension of deposit insurance to all noninterest-bearing transactions deposits, of any size;",the speech
+bs09_zero,美国,2008,,0;25,,,bs09_64,web page,"bringing the federal funds rate down, in steps, to a target range of 0 to 25 basis points by mid-December of last year.",the speech
+bs09_stress_public,美国,2009,,19,,,bs09_64,web page,"the agencies' report made public considerable information on the projected losses and revenues of the 19 firms, allowing private analysts to judge for themselves the credibility of the exercise.",the speech
+bs09_tap,美国,2009,,,,,bs09_64,web page,many of the tested banks were subsequently able to tap public capital,the speech
+bs09_gdp6,美国,2009,,6;2,,,bs09_64,web page,"In the United States, real GDP plummeted at nearly a 6 percent average annual pace over those two quarters",the speech: 2008Q4 and 2009Q1
+bs08_date,美国,2008,,13;2008,,,bs08_64,web page,"May 13, 2008",the page's date
+bs08_motivation,国际,1873,,,,,bs08_64,web page,"the risk of moral hazard did not appear to be Bagehot's principal motivation for recommending a high rate; rather, he saw it as a tool to dissuade unnecessary borrowing and thus to help protect the Bank of England's own finite store of liquid assets.",the speech
+bs08_exante,美国,2008,,,,,bs08_64,web page,the problem of moral hazard can perhaps be most effectively addressed by prudential supervision and regulation that ensures that financial institutions manage their liquidity risks effectively in advance of the crisis.,the speech
+bs08_taf,美国,2007,,2;28,,,bs08_64,web page,"Last December, the Federal Reserve introduced the Term Auction Facility, or TAF, through which predetermined amounts of discount window credit are auctioned every two weeks to eligible borrowers for terms of 28 days.",the speech
+bs08_stigma,美国,2008,,,,,bs08_64,web page,arises primarily from banks' concerns that market participants will draw adverse inferences about their financial condition if their borrowing from the Federal Reserve were to become known.,the speech
+bs08_overcame,美国,2008,,,,,bs08_64,web page,appears to have overcome the stigma problem to a significant degree.,the speech
+bs08_52_90,美国,2008,,52;90;11,,,bs08_64,web page,a large number of banks--ranging from 52 to more than 90--have participated in each of the 11 auctions held thus far.,the speech
+ba_date,美国,2010,,3;2010,,,ba10_64,web page,"January 03, 2010",the page's date
+ba_200bp,美国,2006,,2002;2006;200;5;2007,,,ba10_64,web page,"during the period from 2002 to 2006, as the actual federal funds rate is below the values implied by the Taylor rule--by about 200 basis points on average over this five-year period (Taylor, 2007).",the speech
+ba_forecast,美国,2010,,3,,,ba10_64,web page,an alternative version of the Taylor rule that replaces the current rate of inflation on the right-hand side with a forecast of inflation over the current and subsequent three quarters.,the speech
+ba_reasonable,美国,2010,,2001,,,ba10_64,web page,"monetary policy following the 2001 recession appears to have been reasonably appropriate, at least in relation to a simple policy rule.",the speech
+ba_071,美国,2010,,0.71;75,,,ba10_64,web page,they found that the initial ARM rate would have been about 0.71 percentage point higher than in the baseline and that the initial monthly payment for an ARM borrower would have increased by only about $75.,the speech: the Board staff's simulation
+ba_exotic,美国,2010,,,,,ba10_64,web page,"for lenders and borrowers focused on minimizing the initial payment, the choice of mortgage type was far more important than the level of short-term interest rates.",the speech
+ba_regulatory,美国,2010,,,,,ba10_64,web page,"This description suggests that regulatory and supervisory policies, rather than monetary policies, would have been more effective means of addressing the run-up in house prices.",the speech
+ba_imf20,国际,2010,,20,,,ba10_64,web page,The figure is drawn from a recent study of 20 industrial countries by the International Monetary Fund (IMF),the speech
+ba_weak,国际,2010,,,,,ba10_64,web page,the relationship between the stance of monetary policy and house price appreciation across countries is quite weak.,the speech
+ba_11of20,国际,2006,,11;20,,,ba10_64,web page,"11 of the 20 countries in the sample had both tighter monetary policies, relative to the standard Taylor-rule prescriptions, and greater house price appreciation than the United States.",the speech
+swap_date,国际,2008,,13;2008,,,swap08_64,web page,"October 13, 2008 Federal Reserve and other central banks announce further measures to provide broad access to liquidity and funding to financial institutions",the press release
+swap_tenders,国际,2008,,7;28;84,,,swap08_64,web page,"dollar funding at 7-day, 28-day, and 84-day maturities at fixed interest rates for full allotment.","the press release (BoE, ECB, SNB)"
+swap_any,国际,2008,,,,,swap08_64,web page,Counterparties in these operations will be able to borrow any amount they wish against the appropriate collateral in each jurisdiction.,the press release
+swap_whatever,国际,2008,,,,,swap08_64,web page,"sizes of the reciprocal currency arrangements (swap lines) between the Federal Reserve and the BoE, the ECB, and the SNB will be increased to accommodate whatever quantity of U.S. dollar funding is demanded.",the press release
+cut08_joint,国际,2008,,,,,cut08_64,web page,"the Bank of Canada, the Bank of England, the European Central Bank, the Federal Reserve, Sveriges Riksbank, and the Swiss National Bank are today announcing reductions in policy interest rates.",the joint statement of 8 October 2008
+cut08_date,国际,2008,,8;2008,,,cut08_64,web page,"October 08, 2008 FOMC statement: Federal Reserve and other central banks announce reductions in policy interest rate",the press release
+g20_date,国际,2009,,24;25;2009,,,g20_64,web page,"G20 Leaders Statement: The Pittsburgh Summit September 24-25, 2009, Pittsburgh",the statement's heading
+g20_ccp,国际,2012,,2012,,,g20_64,web page,"All standardized OTC derivative contracts should be traded on exchanges or electronic trading platforms, where appropriate, and cleared through central counterparties by end-2012 at the latest.",the statement
+g20_noncentral,国际,2009,,,,,g20_64,web page,Non-centrally cleared contracts should be subject to higher capital requirements.,the statement
+loc_paulson_head,美国,1946,,1946,,,loc_paulson64,authority record,"Paulson, Henry M., 1946-",the heading
+loc_paulson_b,美国,1946,,1946;3;28,,,loc_paulson64,authority record,1946-03-28,born 28 March 1946

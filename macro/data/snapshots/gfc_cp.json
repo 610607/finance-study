@@ -1,0 +1,28 @@
+{
+ "title": "US commercial paper outstanding, asset-backed and financial, weekly, 2006-2009, for the runs of 2007-2008 in Chapter 64",
+ "source": "Board of Governors of the Federal Reserve System, Data Download Program, the commercial paper release (the whole release as one zip of SDMX-style XML, CP_data.xml)",
+ "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=CP&filetype=zip",
+ "series": "date (the Wednesday of the observation); abcp: DTBSPCKA_N.WW, asset-backed commercial paper outstanding; financial: DTBSPCKF_N.WW, financial commercial paper outstanding (both millions of dollars, not seasonally adjusted, as the XML prints them)",
+ "retrieved": "2026-12-17",
+ "license": "Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites it and says which statements are its own calculation.",
+ "used_in": [
+  64
+ ],
+ "fetch": "data/fetch/gfc64.py",
+ "citation": "frbcp2026",
+ "notes": "data/fetch/gfc64.py checks that each series keeps its short description (see 'definitions') and that every one of its observations was read. The series are revised from time to time; Gorton (2008) used the data of his time (row gr_abcp404 of gfc_facts).",
+ "definitions": {
+  "DTBSPCKA_N.WW": "Asset-backed commercial paper outstanding",
+  "DTBSPCKF_N.WW": "Financial commercial paper outstanding"
+ },
+ "documents": {
+  "cp_64": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=CP&filetype=zip",
+   "format": "zip",
+   "sha256": "eaac2e814bd85a082947c8c8ece61d6f40477f6f746f3013152bfa47d1a7f122",
+   "version": "commercial paper, the Board's data download of the whole release, one zip of SDMX-style XML, retrieved 2026-12-17 (the file of the release current that day)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8"
+  }
+ }
+}

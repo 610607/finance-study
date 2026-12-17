@@ -1,0 +1,27 @@
+{
+ "title": "Daily 3-month eurodollar deposit rate and 3-month Treasury bill rate, 2006-2009, for the interbank risk premium in Chapter 64",
+ "source": "Board of Governors of the Federal Reserve System, Data Download Program, release H.15 (the whole release as one zip of SDMX-style XML, H15_data.xml)",
+ "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+ "series": "date (the business day); eurodollar: RILSPDEPM03_N.B, the 3-month eurodollar deposit rate (London, bid); tbill: RIFSGFSM03_N.B, the 3-month Treasury bill rate, secondary market (both per cent a year, as the XML prints them; empty on the days the release has no value)",
+ "retrieved": "2026-12-13",
+ "license": "Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The book cites it (bibitem h15data) and says which statements are its own calculation.",
+ "used_in": [
+  64
+ ],
+ "fetch": "data/fetch/gfc64.py",
+ "citation": "h15data",
+ "notes": "The same copy of the H.15 zip as moderation_rates (Chapter 62). data/fetch/gfc64.py checks that each series keeps its short description (see 'definitions') and that every one of its observations was read; the release's code for a day without a value (-9999) is left empty. checks/check_ch64.py takes the spread on the days both rates are given. The Board stopped the eurodollar series in 2016; its history stays in the release.",
+ "definitions": {
+  "RILSPDEPM03_N.B": "3-month eurodollar deposit rate",
+  "RIFSGFSM03_N.B": "3-month Treasury bill"
+ },
+ "documents": {
+  "h15_62": {
+   "url": "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip",
+   "format": "zip",
+   "sha256": "9b87264ff28b8093b38d69012714e0b5d5179ed9833286f41f609cfb62fe182f",
+   "version": "H.15 data download, all series of the release in one zip, retrieved 2026-12-13 (the file of the release current that day); the same copy as h15_55 of consensus_us; the same copy as h15_62 of moderation_rates",
+   "retrieved": "2026-12-13"
+  }
+ }
+}
