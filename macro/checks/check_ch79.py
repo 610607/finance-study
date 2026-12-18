@@ -317,7 +317,7 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 90
+N_QUOTED = 94
 # printed page = PDF page + offset
 OFFSETS = {"amm_79": -1, "mss_79": 386, "acem_79": -1, "ab_79": 0, "bfr_79": -2}
 WEB = ("nbs22_79", "cnstat_79", "nbswpp_79", "shir_79", "shirai_79", "bojgov_79", "keio_79", "cook26_79")
@@ -641,6 +641,8 @@ def lifecycle_section(F, Y, Q):
     x = lifecycle(0.0, theta=0.4)
     assert abs(x["c"] - 40 / 50) < 1e-12 and abs(x["k"] - (1 - x["tau"] - 40 / 50)) < 1e-12
     said("一生的消费仍是每年$N/L$，工作时每年存$1-\\tau-N/L$（本书的推导）", 1)
+    say("一生缴的与领的相等，所以一生的消费仍是每年$N/L$")           # tau N = theta (L - N): what is paid is received
+    assert abs(x["tau"] * 40 - 0.4 * (50 - 40)) < 1e-12
     say("设人口的增长率为$n$，总储蓄率为$s$，财富为$W$，劳动收入为$Y_L$，则（本书的推导）")
     said("s=n\\,\\frac{W}{Y_L},\\qquad \\frac{W}{Y_L}\\Big|_{n=0}=\\frac{L-N}{2}\\Bigl(1-\\frac{\\theta L}{N}\\Bigr).", 2, 1)   # n=0 is a subscript
     for L, N, th in ((50, 40, 0.0), (60, 45, 0.3), (55, 40, 0.25)):                  # the closed form against quad
@@ -660,7 +662,7 @@ def lifecycle_section(F, Y, Q):
     said("按同一模型，人口增长 2\\% 时，一生 55 年的储蓄率约 11.9\\%（\\figref{fig:dg_life}；本书的计算）", 2, 55,
          100 * e["s55"])
     said("这比一生 50 年时的约 8.2\\% 高（本书的计算）", 50, 100 * e["s2"])
-    say("劳动供给的变化在在职者的比重里：工作年数不变，寿命越长，比重越低（本书的解读）")
+    say("劳动供给的变化，要看在职者占的比重。工作年数不变，寿命越长，这个比重越低（本书的解读）")
     told("ch42_eastasia", "Krugman 说，新加坡的就业比例差不多翻了一番，不可能再翻一番")
     say("\\chref{ch:eastasia}讲过，Krugman 说，新加坡的就业比例差不多翻了一番，不可能再翻一番\\cite{krugman1994}。")
     hor = "按 Horioka（2024）的综述，人口年龄结构的变化能解释日本家庭储蓄率过去与未来的大部分趋势，近年的下降则更多来自退休老人储蓄率的下降"
@@ -706,7 +708,7 @@ def example_lifecycle(F, Y, Q):
 
 def reversal(F, Y, Q):
     g = F["gp_date"]
-    said("2017 年 5 月，古德哈特（Charles Goodhart，1936 年生）与 Pradhan 在国际清算银行的工作论文里提出一个论点", g[1],
+    said("2017 年 5 月，古德哈特（Charles Goodhart，1936 年生）与 Pradhan 在一篇论文里提出一个论点，论文收入国际清算银行的工作论文", g[1],
          month("gp_date", "May"), *told("ch45_monetarism", "古德哈特（Charles Goodhart，1936 年生）"))
     has("gp_wp", "BIS working papers, 656"), has("gp_copyright", "Bank for International Settlements")
     said("他们说，30 多年来，全球的实际利率下降，发达经济的通胀与实际收入随之走低，不平等则急剧上升", word("gp_trends", "three decades"))
@@ -729,19 +731,26 @@ def reversal(F, Y, Q):
     has("gp_turn", "worsen rapidly"), has("gp_care", "labour-intensive care")
     told("ch11_medieval", "黑死病（1348—1350）使英格兰人口在三年里减少约 46\\%，而且一个世纪没有恢复；土地没有减少，劳动变得稀缺")
     say("\\chref{ch:medieval}讲过，黑死病以后，土地没有减少，劳动变得稀缺。这一回劳动变得稀缺，是因为生得少、活得长（本书的解读）。")
+    has("gp_allthree", "all three trends will reverse"), say("他们说，这一切要反过来了")
+    has("gp_horizon", "medium and longer run", "temporary effect of central bank policy")
+    say("他们说，这是中长期的情形，即央行对短期实际利率的暂时作用消退以后")
     has("gp_key", "lower both desired savings and desired investment", "will fall by more")
     has("gp_controversial", "most controversial proposition")
-    has("gp_exante", "ex ante savings and ex ante investment")
+    has("gp_exante", "ex ante savings and ex ante investment", "falling when desired savings are greater than desired investment",
+        "vice versa")
+    say("实际利率调节的是事前的储蓄与投资之差，即想要的储蓄与想要的投资之差，前者多时利率下降，反之上升")
     has("gp_flat", "flat, or even rising, with age", "considerable transfer from workers to the old")
     say("他们说，从数据看，按年龄算的消费到老不降，甚至上升")
     has("gp_safety", "key political economy assumption", "safety net will remain in place")
     has("gp_housing", "raise, not lower, the desired stock of housing")
-    has("gp_kl", "raising the K/L ratio")
+    has("gp_kl", "raising the K/L ratio", "is likely to")
+    say("企业很可能多用资本，替代越来越稀缺、越来越贵的劳动")
     has("gp_tax", "tax rates on workers will have to rise markedly")
     has("gp_bargain", "stronger bargaining position", "higher wages")
     has("gp_dependents", "purely consumers", "inflationary impulse")
     has("gp_onechild", "one-child policy, extended for too long")
-    has("gp_cnsave", "personal sector savings ratio", "current account balance", "this has already begun")
+    has("gp_cnsave", "personal sector savings ratio", "China’s current account balance", "this has already begun")
+    say("中国的个人储蓄率与经常账户顺差都会下降，他们说这已经开始了")
     has("gp_pushback", "lower potential output growth and hence real interest rates", "We agree")
     has("gp_same", "equally lessen the need for more capital, houses")
     say("他们说，前一半完全同意，后一半不同意")
@@ -771,7 +780,12 @@ def composition(F, Y, Q):
     said("财富与 GDP 之比升 10\\%，即 47 个百分点", c[1], c[2])
     has("amm_central", "central estimate being -123bp", "47pp in levels")
     p, r = F["amm_period"], F["amm_range"]
-    said("2016—2100 年，各国的升幅从匈牙利的 48 个百分点到印度的 327 个百分点不等", p[1], p[2], r[0], r[1])
+    said("各国的构成效应差别很大，2016—2100 年从匈牙利的 48 个百分点到印度的 327 个百分点不等", p[1], p[2], r[0], r[1])
+    assert "2016-2100" in note("amm_range") and "2016-2100" in note("amm_china")
+    # the paper's 48-327pp are the compositional effects of section 3.1 (age distribution alone); the 47pp is the world's
+    # general-equilibrium rise: a world rise below every country's compositional effect shows they are not one quantity
+    assert c[2] < r[0]
+    said("构成效应只让年龄分布变化，47 个百分点则是全球一般均衡的结果（本书的解读）", c[2])
     has("amm_range", "Hungary", "India")
     ch = F["amm_china"]
     assert (ch[0], ch[2]) == (r[0], r[1])
@@ -784,7 +798,9 @@ def composition(F, Y, Q):
     said("这正是\\exref{ex:demography-lifecycle}的第一问：储蓄率降到零，财富收入比却从约 4.1 升到 5（本书的解读）", e["W2"],
          e["W0"])
     has("amm_richer", "bequests, individual savings, and the tax-and-transfer system")
-    has("amm_except", "with one exception", "fall entirely either on tax increases or benefit cuts")
+    has("amm_except", "with one exception", "fall entirely either on tax increases or benefit cuts", "close quantitatively",
+        "sufficient statistic methodology")
+    say("数量上也与直接按构成效应算出的相近，只有财政调整全落在加税或全落在削减福利上这种极端情形是例外")
     has("amm_onesided", "uniformly smaller", "balanced entirely with")
     said("\\exref{ex:demography-lifecycle}的第三问是同一个方向：提高$\\tau$，财富收入比只升约 0.9，降低$\\theta$升约 2.3（本书的计算）",
          e["Wtau"] - e["Wp"], e["Wtheta"] - e["Wp"])
@@ -801,6 +817,9 @@ def composition(F, Y, Q):
     has("mss_scf", "Survey of Consumer Finances Plus (SCF+)")
     has("mss_abs", "rising income inequality is more important than the aging of the baby boom generation")
     has("mss_smaller", "smaller", "consistent monotonic shift in income")
+    has("mss_within", "within a given birth cohort relative to other households in the same birth cohort")
+    say("他们发现，同一出生年代里，高收入家庭的储蓄率明显高于其他家庭", "相比之下，在职的各年龄之间，储蓄率的差别较小",
+        "婴儿潮一代指二战以后生育高峰中出生的人（本书的解读）")
     has("mss_boomers", "low saving rate retirement years at the end of the sample")
     said("到样本末尾，美国私人部门的储蓄全由收入最高的 10\\% 产生", F["mss_top10"][0])
     has("mss_top10", "all of the private saving in the U.S. economy")
@@ -837,10 +856,21 @@ def japan(F, Y, Q):
     said("人均实际 GDP 的增长，从 1980 年代的 4\\% 左右降到如今的将近 1\\%", F["sh_percap"][0], word("sh_percap", "four"),
          word("sh_percap", "one"))
     has("sh_percap", "around four percent", "almost one percent")
-    has("sh_perm", "lower permanent income"), has("sh_aware", "yet-to-materialize declines")
+    has("sh_perm", "lower permanent income", "could undermine"), has("sh_aware", "yet-to-materialize declines")
+    say("增长放慢可能压低人们对潜在增长的中长期预期，家庭的永久收入随之降低")
+    has("sh_supply", "stagnant supply capacity", "would offset such decline in aggregate demand", "keep the price level unchanged")
+    say("他说，潜在增长下降，等于供给能力停滞；总供给相应收缩，本可以抵消总需求的下降，让物价不变")
+    say("可还没有发生的增长放慢也被计入了预期，压低了眼前的总需求，这些前瞻的反应是通缩的背景")
+    t_ = tex_text()
+    assert t_.index("让物价不变") < t_.index("可还没有发生的增长放慢")          # the step comes before the forward-looking demand
     c = F["sh_corr"]
     said("2000 年代，24 个发达经济的人口增长率与通胀正相关，这可能部分来自经济周期造成的共同波动", c[0], c[1])
     has("sh_cycle", "co-movement caused by business cycles")
+    has("sh_immig", "impertinent in some countries including Japan", "impact of immigration on the total population is extremely small")
+    assert "immigration" in note("sh_immig")
+    say("可周期若经由移民影响人口，在日本说不通，移民对日本总人口的影响极小")
+    said("他说，单看日本，1990 年代以来通胀与人口增长的正相关越来越强", F["sh_japan"][0])
+    has("sh_japan", "increasingly positive correlation between inflation and population growth")
     said("他在脚注里说，加上发展中国家的更大样本，2000 年代与更早都看不到这种正相关", F["sh_broad"][0])
     assert note("sh_broad").startswith("footnote")
     has("sh_broad", "broader sample, including developing countries", "does not detect positive correlation")
@@ -864,13 +894,19 @@ def japan(F, Y, Q):
     said("约 20 年后，劳动年龄人口开始减少，1990 年代中期起明显下降", F["si_lag"][0], F["si_mid90"][0])
     has("si_mid90", "from the mid-1990s"), has("si_lag", "after the decline in the TFR")
     has("si_rstar", "decrease in the natural rate of interest"), has("si_debatable", "remains debatable")
-    has("si_expect", "structural factors, including demographic changes"), has("si_firms", "conservatively")
+    has("si_expect", "structural factors, including demographic changes", "more strongly"), has("si_firms", "conservatively")
+    has("si_some", "Bank of Japan's monetary policy")
+    say("有人认为，通胀预期的长期下降与日本银行的货币政策有关")
+    told("ch67_abenomics", "政策委员会是日本银行的决策机构")
+    say("\\chref{ch:abenomics}讲过，政策委员会是日本银行的决策机构。")
+    say("反过来，本书把总抚养比上升的时期叫人口负债（本书的设定）。")
 
 
 def compare_box(F, Y, Q):
-    say("\\cmprow{总抚养比}{孩子减少，大幅下降\\cite{shirai2012}}{劳动者与老人之比迅速恶化\\cite{gp2017}}")
-    said("\\cmprow{日本}{二战以后，助长了较高的增长\\cite{shirai2012}}{总抚养比 2050 年预计 95.0（本书的计算）\\cite{unwpp2024}}",
-         2050, dependency("日本")[2050])
+    # the first row sets the total dependency ratio against workers to the elderly: the row is the age structure, not one measure
+    say("\\cmprow{年龄结构}{孩子减少，总抚养比大幅下降\\cite{shirai2012}}{劳动者与老人之比迅速恶化\\cite{gp2017}}")
+    say("\\cmprow{日本}{二战以后，助长了较高的增长\\cite{shirai2012}}{后一个十年，快速的老龄化从多个渠道拖累了经济\\cite{shirakawa2012}}")
+    has("sh_two", "rapid population aging")
     said("\\cmprow{世界的劳动}{中国与东欧并入，可用劳动一次增加 120\\%\\cite{gp2017}}{能做先进生产的经济几乎同时老龄化\\cite{gp2017}}",
          F["gp_120"][0])
     has("gp_120", "added 120% to the world's labour force")
@@ -900,7 +936,8 @@ def productivity(F, Y, Q):
     told("ch40_solow", "$n$越高，每年要给更多新来的工人配上资本，人均资本被摊得越薄，稳态的人均产出就越低。")
     say("\\chref{ch:solow}讲过，$n$越高，每年要给更多新来的工人配上资本，人均资本被摊得越薄，稳态的人均产出就越低。")
     has("gp_agnostic", "agnostic view")
-    say("古德哈特与 Pradhan 同意人口会压低潜在增长，对技术则不置可否")
+    has("gp_expect", "We fully expect technology to have a significant impact", "agnostic view")
+    say("古德哈特与 Pradhan 同意人口会压低潜在增长", "他们完全预期技术会显著影响生产率与实际利率，只是宁可不置可否")
 
 
 def measure(F, Y, Q):
@@ -960,9 +997,17 @@ def ai(F, Y, Q):
     has("ac_066", "no more than a 0.66% increase in total factor productivity (TFP) over 10 years", "nontrivial but modest")
     has("ac_hard", "easy-to-learn tasks", "hard-to-learn tasks")
     f = F["ac_053"]
-    said("所以未来 10 年的增益更小，不到 0.53\\%", f[0], f[1])
+    h9 = F["ac_hard090"]
+    assert (h9[0], h9[1]) == (f[0], f[1])                          # the same 10 years and 0.53% as the abstract
+    said("所以未来 10 年全要素生产率与 GDP 的增益更小，上限分别是 0.53\\% 与 0.90\\%", h9[0], h9[1], h9[2])
+    has("ac_hard090", "upper bounded by 0.53% and 0.90%, respectively")
+    assert h9[2] < F["ac_gdp"][0]                                  # the hard-task GDP bound lies below the 0.93-1.16%
+    has("ac_053", "predicted TFP gains over the next 10 years")
     gd = F["ac_gdp"]
     said("算上投资的增加，10 年里 GDP 约增长 0.9\\% 到 1.2\\%", gd[2], gd[0], gd[1])
+    # Acemoglu's 0.93-1.16% goes with the 0.66% of TFP; after the hard tasks his GDP bound is lower (0.90%)
+    t_ = tex_text()
+    assert t_.index("至多提高 0.66\\%") < t_.index("算上投资的增加") < t_.index("容易学的任务")
     has("ac_gdp", "investment effects incorporated"), has("ac_capital", "widen the gap between capital and labor income")
     b = F["ab_date"]
     said("2024 年 6 月，阿吉翁（Philippe Aghion，1956 年生）与 Bunel 在旧金山联储的网站上发表了一篇短文", b[0],
@@ -978,8 +1023,23 @@ def ai(F, Y, Q):
     has("ab_elec", "electricity wave of the 1920s in Europe"), has("ab_ict", "late 1990s and early 2000s in the United States")
     has("ab_transitory", "transitory")
     bb = F["ab_bryn"]
-    said("比如一项研究发现，用上 AI 助手的员工，生产率第一个月提高 14\\%，三个月后稳定在约 25\\%", bb[0], bb[1])
+    say("他们在短文开头先举了一项研究")
+    assert note("ab_bryn").startswith("introduction")
+    said("用上 AI 助手的员工，生产率第一个月提高 14\\%，三个月后稳定在约 25\\%", bb[0], bb[1])
+    t_ = tex_text()
+    assert t_.index("用上 AI 助手的员工") < t_.index("他们也用 Acemoglu 的任务框架")
     has("ab_bryn", "first month of use", "after three months")
+    has("ab_scope", "a particular type of job within a particular firm")
+    assert note("ab_scope").startswith("footnote")
+    say("他们在注里说，这个结果只适用于一家企业里的一种工作")
+    has("ab_delay", "reorganization of work within firms", "additional investment")
+    say("他们说，AI 的作用也会有时滞，因为企业要重组工作，还要追加投资")
+    said("电力带来的生产率收益，要到发明后约 30 年才出现", word("ab_thirty", "thirty"))
+    has("ab_thirty", "did not materialize until about thirty years after the invention")
+    has("ab_lag30", "thirty-year lag", "likely to be felt in the next few years")
+    assert word("ab_lag30", "thirty") == word("ab_thirty", "thirty")
+    said("机器学习 1990 年代兴起，照电力的先例，AI 对生产率的作用很可能在今后几年显现", F["ab_ml"][0])
+    has("ab_ml", "machine learning, has gained prominence since the 1990s")
     assert word("ab_bryn", "three") == 3
     r = F["ab_range"]
     said("这样得到的增长，每年多出的幅度相差很大，中位数约 0.7 个百分点", r[2])
@@ -988,6 +1048,8 @@ def ai(F, Y, Q):
     assert r[0] == F["ab_acem007"][1]
     has("ab_ideas", "production of ideas")
     said("Acemoglu 不算 AI 对科学过程的改变，因为这类大进展看来不会在 10 年内发生", F["ac_science"][0])
+    has("ac_science", "many current discussions focus on automation and task complementarities")
+    say("眼下的讨论也多集中在 AI 替代人或辅助人完成任务上")
     say("按式~\\eqref{eq:endogenous-jones}，研究的投入增长得快，长期增长才快（本书的解读）")
 
 
@@ -998,7 +1060,9 @@ def debate(F, Y, Q):
     assert "Juselius and Takats (2016)" in note("gp_jt")
     said("按这项研究，美国 1975 年以来通胀的下降，有 6.5\\% 可以归于年龄结构", j[4], j[3])
     has("gp_jt", "disinflation in the US from 1975")
-    say("Mian、Straub 与 Sufi 说，婴儿潮一代退休了，中性利率还在降")
+    said("Mian、Straub 与 Sufi 说，到 2019 年样本结束时，婴儿潮一代正进入退休期，中性利率却还在降", F["mss_scf"][1])
+    has("mss_boomers", "is entering the low saving rate retirement years at the end of the sample", "continue to decline")
+    say("他们讲的是过去几十年的下降，不是对今后的预测（本书的解读）")
     said("古德哈特与 Pradhan 已经说，日本的人口在 1970 年代初就转向了，那时全球的人口压力还很温和", F["gp_japan_turned"][0])
     has("gp_japan_turned", "early 1970s", "still benign")
     has("gp_offshore", "offshore production and keep wages from rising", "exactly what they did")
@@ -1010,6 +1074,9 @@ def debate(F, Y, Q):
     has("gp_two", "derail our hypothesis? Two things.")
     has("gp_renege", "possible though highly unlikely", "renege on their commitments")
     has("gp_derail", "far more likely", "unprecedented increase in leverage globally")
+    dl = F["gp_delever"]
+    said("他们又说，实际利率的下降缓慢而无可避免地结束，会迫使今后 5—10 年去杠杆，此后人口又会主导全球经济", *dl)
+    has("gp_delever", "slow but inexorable end of the decline in real interest rates", "demography will dominate")
     has("amm_debt", "mitigate or even undo"), has("amm_tfp", "difficult for us to quantify")
     has("amm_notrule", "should not be interpreted as ruling them out")
     has("mss_channels", "likely more important"), has("mss_precise", "testable implications")
@@ -1019,14 +1086,23 @@ def debate(F, Y, Q):
     d = tfp_mean(1996, 2004) - tfp_mean(2005, 2019)
     said("Fernald 序列里 1996—2004 年与 2005—2019 年之差约 1.3 个百分点（本书的计算）", 1996, 2004, 2005, 2019, d)
     assert round(d, 1) == F["ab_parallel"][1]
-    said("他们估计的上限 1.3，与那次放缓的幅度相当（本书的解读）", F["ab_parallel"][1])
+    say("每年多 0.8 到 1.3 个百分点，他们说这种提高是暂时的")
+    has("ab_parallel", "aggregate productivity growth")
+    said("他们估计的上限 1.3，与那次放缓的幅度相当；不过他们说的是总生产率，与全要素生产率的口径未必相同（本书的解读）",
+         F["ab_parallel"][1])
     say("Acemoglu 说，宏观效应不可忽略，但温和")
     assert years()["ac_date"] == 2024 and month("ac_date", "May") < month("ab_date", "June")     # before Aghion and Bunel
     said("Acemoglu 已经说，加上 Peng 等人更大的增益，或者 GPU 的成本进一步下降，这个数也只在 0.9\\% 左右", F["ac_09"][0])
     assert "Peng et al." in note("ac_09")
     has("ab_barriers", "lack of competition in the upstream segments")
-    said("电力带来的生产率收益，要到发明后约 30 年才出现", word("ab_thirty", "thirty"))
-    has("ab_thirty", "did not materialize until about thirty years after the invention")
+    md, a7 = F["ab_median"][0], F["ab_acem007"][1]
+    said("阿吉翁与 Bunel 用同一个任务框架换用别的参数，中位数约是每年 0.7 个百分点，是 Acemoglu 的十倍左右（本书的计算）", md)
+    assert 9 < md / a7 < 11 and 9 < md / F["ac_annual"][1] < 11                  # 十倍左右 against 0.07 and 0.064
+    say("他们在同一篇短文里也说，他们没有考虑增长的障碍，特别是 AI 价值链上游缺乏竞争")
+    # electricity's thirty-year lag is told in the section on AI with its direction: Aghion and Bunel use it to argue that
+    # AI's effect, dated from machine learning in the 1990s, is near (PDF p. 4); it is not a concession in the debate
+    t_ = tex_text()
+    assert t_.count("30 年才出现") == 1 and t_.index("30 年才出现") < t_.index("\\section{争论}")
     say("Byrne 等人的研究提醒，数字技术的好处有许多在 GDP 之外（本书的解读）")
 
 
@@ -1079,6 +1155,7 @@ def legacy(F, Y, Q):
     assert word("cook_above", "five") == 5
     has("cook_above", "AI-driven investment")
     has("cook_inputs", "construction labor and energy", "broadly used in many sectors")
+    has("cook_spread", "could introduce price pressure to those other sectors"), say("压力可能因此扩散")
     has("cook_horizons", "In the short term", "postponing inflation's return")
     has("cook_modest", "modest disinflation within the next few years")
     has("cook_uncertain", "very uncertain as to the breadth and timing")
@@ -1096,8 +1173,10 @@ def takeaways(F, Y, Q):
          2024, peak("日本"), peak("韩国"), peak("中国"), 2023, col("韩国", "tfr")[2023])
     say("养老金靠加税平衡时，财富收入比升得少，靠削减养老金时升得多（本书的计算）")
     say("他们承认养老承诺的大改动会严重挑战这个论点")
-    said("Auclert 等人说，构成效应使财富与 GDP 之比上升，回报率下降，中心估计是本世纪降 123 个基点；他们说政府债务上升可以减轻甚至抵消这个作用",
+    said("Auclert 等人说，构成效应使财富与 GDP 之比上升，回报率下降，中心估计是本世纪降 123 个基点；他们说政府债务上升可以减轻甚至抵消人口对利率的作用",
          -F["amm_central"][0])
+    said("\\item Byrne、Fernald 与 Reinsdorf 没有找到多少证据，说明 2004 年以后的放缓出自量不准；智能手机、谷歌搜索与脸书的好处许多属于非市场生产，"
+         "在 GDP 之外。", F["bfr_slow"][0])
     said("\\item Acemoglu 估计 10 年里全要素生产率至多提高 0.66\\%；阿吉翁与 Bunel 估计每年多 0.8 到 1.3 个百分点，他们说这种提高是暂时的",
          F["ac_066"][1], F["ac_066"][0], *F["ab_parallel"])
 
@@ -1132,7 +1211,10 @@ CLAUSES = (("si_rstar", "it is possible"), ("si_debatable", "remains debatable")
            ("ac_066", "nontrivial but modest"), ("ac_053", "even more modest"), ("ab_transitory", "would be transitory"),
            ("ab_barriers", "does not take into account"), ("cook_uncertain", "very uncertain"),
            ("cook_horizons", "appears to be"), ("cook_infl", "an estimated"), ("ac_science", "do not seem likely"),
-           ("amm_50", "expected to rise"), ("ac_chatgpt", "an estimated"), ("bfr_pace", "or so"))
+           ("amm_50", "expected to rise"), ("ac_chatgpt", "an estimated"), ("bfr_pace", "or so"),
+           ("gp_kl", "is likely to"), ("sh_perm", "could undermine"), ("ab_transitory", "would be transitory"),
+           ("ab_lag30", "is likely to be felt"), ("sh_supply", "would offset"), ("gp_delever", "we argue"),
+           ("cook_spread", "could introduce"))
 
 
 def clauses(F, Y, Q):
@@ -1222,7 +1304,8 @@ EVENTS = [(GUIDE, "ch78_fragmentation", GUIDE),
 # the chapters this chapter names, with their files
 LATER = {"ch:endogenous": "ch56_endogenous", "ch:stagnation": "ch70_stagnation", "ch:divergence": "ch21_divergence",
          "ch:development": "ch41_development", "ch:consumption": "ch39_consumption", "ch:eastasia": "ch42_eastasia",
-         "ch:medieval": "ch11_medieval", "ch:solow": "ch40_solow", "ch:fiscaldominance": "ch75_fiscaldominance"}
+         "ch:medieval": "ch11_medieval", "ch:solow": "ch40_solow", "ch:fiscaldominance": "ch75_fiscaldominance",
+         "ch:abenomics": "ch67_abenomics"}
 # the chapters that point here
 POINTERS = ("ch11_medieval", "ch21_divergence", "ch39_consumption", "ch40_solow", "ch41_development", "ch42_eastasia",
             "ch56_endogenous", "ch70_stagnation", "ch78_fragmentation", "ch84_outlook", "parts")
@@ -1403,7 +1486,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 79")
 
 
-MARKERS = {"本书的解读": 36, "本书的计算": 40, "本书的概括": 15, "本书的设定": 6, "本书的核对": 7, "本书的推导": 9}
+MARKERS = {"本书的解读": 39, "本书的计算": 40, "本书的概括": 15, "本书的设定": 7, "本书的核对": 7, "本书的推导": 9}
 KEY_TERMS = (("总和生育率", "total fertility rate"), ("总抚养比", "total dependency ratio"), ("现收现付", "pay-as-you-go"),
              ("构成效应", "compositional effect"), ("人口红利", "population dividend"))
 

@@ -213,3 +213,8 @@ Notes for the later chapters:
 - A key term whose first occurrence sits in a quotation of a speaker (人口红利) is still bold at that first
   occurrence; the definition follows in the speaker's words.
 - A parenthetical remark of a speaker is told as 她在括号里说; 注说 and the like are on the forbidden list.
+- From the review: read a source's direction before calling a sentence a concession (Aghion and Bunel use the
+  thirty-year lag of electricity to argue that AI's effect is near, not far). Keep a source's scope: a compositional
+  effect is not the general-equilibrium one; a range of GDP goes with the TFP number it was computed from; a study's
+  footnoted scope (one job in one firm) stays with it. Keep the comparator of a finding (within a birth cohort; the
+  view the speaker answers).
