@@ -1318,6 +1318,8 @@ def case(F, Y, Q):
     assert "Austria, October 1921–August 1922" in Q["fsv_seven"]
     assert "Hungary I, March 1923–February 1924" in Q["fsv_seven"]
     said("它的恶性通胀从 1921 年 10 月到 1922 年 8 月", g[0], 10, g[1], 8)
+    # the title: from Austria's hyperinflation (October 1921) to Hungary's loan (July 1924)
+    said("\\begin{case}{奥地利与匈牙利 · 1921—1924 · 借来的稳定}", g[0], F["s_hungary"][1])
     assert "Vienna" in column("note")["tr_vienna"] and "second bock" in Q["tr_vienna"]
     said("1922 年 8 月下旬，国际联盟理事会答应认真谈判", F["s_ausaug"][0], 8)
     assert "late August 1922" in Q["s_ausaug"] and "League of Nations" in Q["s_ausaug"]

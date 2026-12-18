@@ -1121,7 +1121,8 @@ def gold(F, Y, Q):
     pct("    the European reserves, four-tenths foreign exchange in 1928 (四成)", F["nu_12_42"][7] / 100,
         told("欧洲各国的储备四成是外汇", "储备", "是外汇"), 1)
     say("欧洲各国的储备四成是外汇，收支出了缺口，可以先动用外汇，不必运出黄金")
-    # the case box
+    # the case box; its title spans the floating franc of 1926 to the law of 1928
+    said("\\begin{case}{法国 · 1926—1928 · 低估的法郎}", Y["br_243"], F["br_655"][1])
     fr, cents, d = F["br_243"]
     said("1926 年 7 月，法郎还在往下掉。7 月 21 日，一英镑要 243 法郎，一法郎只值 2.05 美分", Y["br_243"], 7, 7, d, fr, cents)
     assert "on July 21" in Q["br_243"]

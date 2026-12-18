@@ -893,7 +893,7 @@ def carry(F, Y, Q):
 
 
 def case_carry(F, Y, Q):
-    said("\\begin{case}{新兴市场的套息交易 · 2024}", 2024)
+    said("\\begin{case}{新兴市场 · 2024 · 套息交易}", 2024)
     w = "2024 年 7 月 31 日，日本银行以 7 比 2 把短期利率的目标提到 0.25\\% 左右"
     said(w, *told("ch67_abenomics", w))
     d = F["bis_date"]
