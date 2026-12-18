@@ -10,6 +10,8 @@ Inputs:
                    portal and its Phase V page with the notice to users; Kotz, Levermann and Wenz (Nature 2024), their
                    retraction note and the two Matters Arising. data/fetch/outlook84.py fetches the documents and
                    checks each quotation (a PDF's on its page)
+  PENDING          rows of outlook84_facts the review of 2026-12-18 needs and the snapshot does not hold yet (the
+                   editor moves them into the snapshot); they are read like the snapshot's rows
   outlook84_wpp    the United Nations' World Population Prospects 2024: China, India and Sub-Saharan Africa, the
                    population and the total fertility rate of the medium variant and of the other variants
   zh/...           the statements of other chapters that this chapter repeats (told(), EVENTS); the chapters that
@@ -50,12 +52,12 @@ from common import ROOT, anchors, load_snapshot, quoted
 TEX = Path(os.environ.get("CH84_TEX", ROOT / "zh" / "ch84_outlook.tex"))   # a scratch copy for mutation tests
 GUIDE = "站在 2026 年，我们已经能看到哪些裂缝？什么样的证据会告诉我们哪条裂缝真的在扩大？"   # Chapter 83's last words
 TITLE = "\\chapter{展望：下一场“解释不了的危机”会从哪里来}\\label{ch:outlook}"
-LAST = "伯南克 2007 年说，影响看来可能被控制住。下一次听到这样的话，可以先问一句：说话的人看的是哪几个数，什么样的数会让他改口？"
+LAST = "伯南克 2007 年说，影响看来很可能被控制住。下一次听到这样的话，可以先问一句：说话的人看的是哪几个数，什么样的数会让他改口？"
 FETCH = "data/fetch/outlook84.py"
 SNAP, WPP = "outlook84_facts", "outlook84_wpp"
 RETRIEVED = "2026-12-18"
 # the numbers some quotations write in words
-WORDS = {"three": 3, "sixty": 60}
+WORDS = {"one": 1, "two": 2, "three": 3, "sixty": 60}
 SSA, CHN, IND = "Sub-Saharan Africa", "China", "India"
 YI = 1e5                                    # thousands per 亿
 EDITION = 2024                              # World Population Prospects 2024 (asserted in wpp())
@@ -70,18 +72,38 @@ def num(s: str) -> float:
     return float(Fraction(s)) if "/" in s else float(s)
 
 
+# Rows the review of 2026-12-18 needs and the snapshot does not hold yet. Each quotation was copied from the cached
+# document and found on the PDF page its juan gives (pdftotext with and without -layout, normalized as
+# data/fetch/verify_web_quotes.py does) or on the web page; the reviewer could not edit the snapshot. The editor moves
+# them into outlook84_facts.csv (dynasty 世界, the year of the document), runs data/fetch/outlook84.py, brings the
+# bibliography's page lists up to date (page_list() then sees them: Borio and Drehmann p. 43, Rose and Spiegel p. 2),
+# empties this table and sets N_QUOTED to 48 (bd_twenty has values). A row that is in both stops the check (the ids
+# must be unique).
+PENDING: dict[str, dict[str, str]] = {}
+
+
 @lru_cache(maxsize=None)
-def _rows() -> pd.DataFrame:
-    """The rows of outlook84_facts."""
+def _snapshot() -> pd.DataFrame:
+    """The rows of outlook84_facts as the snapshot holds them."""
     df, m = load_snapshot(SNAP, dtype=str, keep_default_na=False)
     assert m["used_in"] == [84] and m["fetch"] == FETCH and m["retrieved"] == RETRIEVED
-    out = df.assign(snapshot=SNAP)
+    return df.assign(snapshot=SNAP)
+
+
+@lru_cache(maxsize=None)
+def _rows() -> pd.DataFrame:
+    """The rows of outlook84_facts and the rows PENDING."""
+    df = _snapshot()
+    extra = pd.DataFrame([{c: "" for c in df.columns} | {"id": k, "dynasty": "世界", "snapshot": "PENDING"} | r
+                          for k, r in PENDING.items()], columns=df.columns)
+    out = pd.concat([df, extra], ignore_index=True)
     assert out["id"].is_unique, out["id"][out["id"].duplicated()].tolist()
     return out
 
 
 def _own() -> pd.DataFrame:
-    return _rows()
+    """The rows the bibliography's page lists follow: the snapshot's."""
+    return _snapshot()
 
 
 @lru_cache(maxsize=None)
@@ -188,6 +210,24 @@ def variants() -> dict:
     return out
 
 
+@lru_cache(maxsize=None)
+def CONSTANT_YEAR() -> int:
+    """The year whose total fertility rate the constant-fertility variant holds: for China and India the one rate of
+    the variant is the medium variant's rate of that year (the first of the snapshot's medium series), as the
+    snapshot's notes say."""
+    found = set()
+    for loc in (CHN, IND):
+        rates = set(series(loc, "Constant fertility", "tfr"))
+        assert len(rates) == 1, loc
+        med = series(loc, "Medium", "tfr")
+        found |= {int(y) for y, v in med.items() if v == next(iter(rates))}
+    assert len(found) == 1, found
+    y = found.pop()
+    assert y == int(series(CHN, "Medium").index.min())
+    assert f"each country's total fertility rate held at its level of {y}" in load_snapshot(WPP)[1]["series"]
+    return y
+
+
 def width(loc: str, y: int = 2100) -> float:
     return pop(loc, "Upper 95 PI", y) - pop(loc, "Lower 95 PI", y)
 
@@ -228,13 +268,14 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     "bd_three": [("the |three", "word")],
     "bd_false": [("|three", "word")],
     "rs_sixty": [("over |sixty", "word")],
+    "bd_twenty": [("every |20", "num"), ("between |one", "word"), ("and |three", "word")],
 }
 
 
 @lru_cache(maxsize=None)
 def ALL() -> tuple[str, ...]:
     """The rows that read every figure they print: the rows with values and quotations that READINGS does not name."""
-    return tuple(r.id for r in _own().itertuples() if r.value and r.quote and r.id not in READINGS)
+    return tuple(r.id for r in _rows().itertuples() if r.value and r.quote and r.id not in READINGS)
 
 
 def read_rule(rid: str, text: str) -> list[float]:
@@ -256,7 +297,7 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 47
+N_QUOTED = 49 + sum(1 for r in PENDING.values() if r["value"])
 # printed page = PDF page + offset
 OFFSETS = {"bd09_84": 28, "rs09_84": -2, "ht17_84": -1, "grs05_84": -2, "mmw21_84": 75, "ngfsov_84": 0}
 WEB = ("bern07_84", "ngfsportal_84", "ngfsv_84", "kotz24_84", "kotzret_84", "bhh25_84", "schotz25_84")
@@ -324,6 +365,8 @@ def check_readings(df: pd.DataFrame) -> None:
                        ("schotz25_84", "Nature 644 (2025), E27")):
         assert words in version(key), (key, words)
     print(f"ok {len(df)} rows; {len(READINGS)} read by rules, {len(ALL())} read whole")
+    if PENDING:
+        print(f"    PENDING ({len(PENDING)} rows the editor is to add to {SNAP}): " + ", ".join(PENDING))
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -469,14 +512,14 @@ def opening(F, Y, Q):
     say("伯南克说，给次级借款人的浮动利率贷款，略少于全部未偿住房抵押贷款的一成")
     has("be_climbed", "climbed sharply in recent months")
     say("这类贷款的拖欠率，最近几个月急升")
-    has("be_flat", "flattening in home prices", "little home equity")
-    say("房价走平，房屋净值少的借款人更难再融资，拖欠也就多了")
+    has("be_flat", "flattening in home prices", "little home equity", "has contributed to the increase")
+    say("房价走平，房屋净值少的借款人更难再融资，这是拖欠增加的一个原因")
     has("be_contained", "seems likely to be contained"), has("be_juncture", "At this juncture")
-    say("他的判断是，就目前看，次级市场的问题对整个经济与金融市场的影响，看来可能被控制住")
+    say("他的判断是，就目前看，次级市场的问题对整个经济与金融市场的影响，看来很可能被控制住")
     has("be_prime", "prime borrowers", "fixed-rate mortgages to all classes of borrowers", "continue to perform well")
     say("给优质借款人的贷款，以及各类借款人的固定利率贷款，表现仍然良好")
-    has("be_risks", "a number of risks")
-    say("他也说，这个展望面临若干风险")
+    has("be_risks", "This forecast", "a number of risks")
+    say("他也说，他对经济的展望面临若干风险")
     has("be_downside", "To the downside", "more severe than we currently expect", "perhaps exacerbated")
     say("往坏处看，住房的调整可能比预想的更严重，次级市场的问题也许会让它雪上加霜")
     say("后来的事，是\\chref{ch:gfc}的题目。")
@@ -509,7 +552,8 @@ def forecast(F, Y, Q):
     assert same <= 0.0011                                                       # within one person (thousands)
     rel = "就是" if same <= 0.0011 else "不同于"                                  # generated from the data
     say(f"中位方案{rel}这个区间的中位数（本书的核对）")
-    said("2100 年，撒哈拉以南非洲人口的 95\\% 区间是 27.3 亿到 44.9 亿", 2100, 95, pop(SSA, "Lower 95 PI", 2100),
+    said("实际值按模型有 95\\% 的可能落在其中（本书的解释）。中位方案就是这个区间的中位数（本书的核对）\\cite{unwpp2024}。"
+         "2100 年，撒哈拉以南非洲人口的这个区间是 27.3 亿到 44.9 亿", 95, 2100, pop(SSA, "Lower 95 PI", 2100),
          pop(SSA, "Upper 95 PI", 2100))
     said("。中位数是 33.5 亿", pop(SSA, "Median PI", 2100))
     say("\\textbf{情景}（scenario）不说哪条路更可能，只说假定成立时会怎样（本书的概括）")
@@ -531,10 +575,9 @@ def forecast(F, Y, Q):
     h, up = pop(SSA, "High", 2100), pop(SSA, "Upper 95 PI", 2100)
     side = "之上" if h > up else "之下"
     said(f"2100 年，撒哈拉以南非洲的高方案是 46.1 亿，在 95\\% 区间的上限{side}（本书的计算）", 2100, h, 95)
-    for loc in (CHN, IND):                                                      # 'today': each country's rate of 2023
-        assert set(series(loc, "Constant fertility", "tfr")) == {tfr(loc, "Medium", 2023)}
+    held = CONSTANT_YEAR()
     cf = pop(SSA, "Constant fertility", 2100)
-    said("若各国的生育率一直停在今天的水平，它会有 93.4 亿人", cf)
+    said("若各国的生育率一直停在 2023 年的水平，它会有 93.4 亿人", held, cf)
     far = "远在" if cf > 1.5 * up else "?"
     say(f"这{far}区间之外。情景问的是若这样会怎样，不是最可能怎样（本书的解读）。\\figref{{fig:outlook_wpp}}把两种东西画在一起。")
     said("\\fig{outlook_wpp}{预测与情景：联合国对人口的展望，2024—2100 年，亿人。(a) 撒哈拉以南非洲。(b) 中国。"
@@ -581,9 +624,12 @@ def failures(F, Y, Q):
          *told("ch70_stagnation", "1938 年 12 月 28 日")[:1])
     said("\\cmprow{大缓和}{产出增长的标准差降了一半}{2007—2008 年的金融危机}", 2007, 2008)
     assert "2007—2008 年" in chapter("ch64_gfc")
-    said("\\cmprow{伯南克，2007 年}{次级市场的问题看来可能被控制住", F["be_date"][1])
+    said("\\cmprow{伯南克，2007 年}{次级市场的问题看来很可能被控制住", F["be_date"][1])
     said("}{2008 年 9 月雷曼兄弟破产}", *told("ch64_gfc", "2008 年 9 月 15 日")[:2])
-    said("\\cmprow{2021 年}{多数经济学家没有预见到通胀猛涨}{疫情以后的通胀猛涨}", 2021)
+    fomc = "通胀上升了，主要反映暂时的因素"                                      # Chapter 74's words, retold
+    told("ch74_inflation21", "FOMC 在声明里说，" + fomc)
+    assert "2021 年 4 月 28 日，FOMC 在声明里说" in chapter("ch74_inflation21")
+    said(f"\\cmprow{{2021 年}}{{美联储说，{fomc}}}{{疫情以后的通胀猛涨}}", 2021)
     say("\\cmpsum{结构不变时，外推最准；最需要预测的，恰恰是结构在变的时候（本书的解读）。}")
 
 
@@ -617,7 +663,8 @@ def cracks(F, Y, Q):
     # the international monetary system
     tell("ch76_hierarchy", "按 Bertaut 等人的统计，美元在储备里的份额 2022 年以后大体没变", "\\textbf{国际货币体系。}\\chref{ch:hierarchy}讲过，")
     tell("ch76_hierarchy", "2025 年 4 月，美元仍出现在 89.1\\% 的外汇成交里", "那一章也讲过，")
-    say("若储备的冻结让各国换掉美元，这两个数会先动（本书的解读）。要看的信号是美元在储备与成交里的份额（本书的设定）。")
+    tell("ch76_hierarchy", "2022 年俄罗斯中央银行的资产被冻结", "若各国因 ", "而换掉美元，这两个数会先动（本书的解读）。")
+    say("要看的信号是美元在储备与成交里的份额（本书的设定）。")
     # population
     tell("ch79_demography", "日本的人口 2009 年最多，韩国是 2020 年，中国是 2021 年（本书的计算）",
          "\\textbf{人口。}\\chref{ch:demography}讲过，按联合国 2024 年版，", pre=(EDITION,))
@@ -626,6 +673,9 @@ def cracks(F, Y, Q):
     tell("ch79_demography", "储蓄会比投资降得多，实际利率上升，通胀与工资都会加快",
          "那一章也讲过，古德哈特（Charles Goodhart，1936 年生）与 Pradhan 说，", "。",
          pre=tuple(told("ch79_demography", "古德哈特（Charles Goodhart，1936 年生）")))
+    told("ch79_demography", "另一方说会压低（本书的概括）。Auclert 等人说")
+    tell("ch79_demography", "Auclert 等人说，财富与 GDP 之比上升，回报率下降，不会有人口大逆转", "通胀与工资都会加快。",
+         "。人口老化推高还是压低利率")
     say("人口老化推高还是压低利率，两种情景要靠实际利率与储蓄率来分（本书的解读）。")
 
 
@@ -638,7 +688,7 @@ def case(F, Y, Q):
     said("95\\% 区间是 4.0 亿到 8.9 亿", 95, pop(CHN, "Lower 95 PI", 2100), pop(CHN, "Upper 95 PI", 2100))
     cf = pop(CHN, "Constant fertility", 2100)
     less = "还少" if cf < pop(CHN, "Medium", 2100) else "还多"
-    said(f"若生育率一直停在今天的水平，是 5.3 亿，比中位方案{less}（本书的计算）", cf)
+    said(f"若生育率一直停在 2023 年的水平，是 5.3 亿，比中位方案{less}（本书的计算）", CONSTANT_YEAR(), cf)
     said("中国 2023 年的总和生育率是 1.0，中位方案里 2100 年回升到 1.35（本书的计算）", 2023, tfr(CHN, "Medium", 2023), 2100,
          tfr(CHN, "Medium", 2100))
     assert tfr(CHN, "Medium", 2100) > tfr(CHN, "Medium", 2023)                   # 回升
@@ -664,6 +714,9 @@ def ai(F, Y, Q):
          "那一章也讲过，阿吉翁（Philippe Aghion，1956 年生）与 Bunel ",
          pre=tuple(told("ch79_demography", "阿吉翁（Philippe Aghion，1956 年生）")))
     tell("ch79_demography", "他们说，这种提高是暂时的")
+    ac = told("ch79_demography", "Acemoglu 估计 10 年里全要素生产率至多提高 0.66\\%")        # 10 years, cumulative
+    assert "总生产率每年多增长" in chapter("ch79_demography")
+    said("两个估计的口径不同，前者是全要素生产率 10 年里的累计，后者是总生产率每年的增长（本书的解读）", ac[0])
     say("要看的信号是生产率的增长（本书的设定）。")
     tell("ch56_endogenous", "按 Fernald 的序列，美国 2020—2025 年全要素生产率的增长平均每年 1.1\\%，仍低于 1950 年代", "\\chref{ch:endogenous}讲过，")
 
@@ -679,17 +732,30 @@ def climate(F, Y, Q):
     assert "Nature" in version("kotz24_84")
     L = F["ng_loss"]
     has("ng_loss", "for Phase IV scenarios"), has("ng_phasevloss", "in Phase V")
-    said("按 NGFS，第四版里 2050 年全球 GDP 的损失在 2\\% 到 5\\% 之间", L[1], L[0], L[2])
+    has("ng_chronic", "(chronic) physical risk", "significantly increased")
+    say("按 NGFS，新函数让慢性物理风险造成的产出损失大大增加")
+    say("物理风险是气候变化本身带来的风险，慢性的指气温、降水这类逐渐的变化（本书的解释）。")
+    # the two ends of Phase IV are two scenarios, as the footnote names them (the portal's names)
+    has("ng_loss", f"{L[0]:g}% (Net Zero 2050)", f"{L[2]:g}% (Current Policies)")
+    assert Q["ng_nz"] == "Net Zero 2050" and Q["ng_cp"] == "Current Policies"
+    said(f"第四版里，2050 年全球 GDP 的损失从净零 2050 情景的 {L[0]:g}\\% 到现行政策情景的 {L[2]:g}\\%", L[1],
+         F["ng_nz"][0], L[0], L[2])
     said("第五版升到 7\\% 到 15\\%", L[4], L[5])
+    has("ng_wide", "wide confidence interval", "high uncertainty")
+    say("NGFS 也说，损失的预测有很宽的置信区间，不确定性很高")
+    assert L[4] > L[0] and L[5] > L[2]                                          # 升到
     assert L[1] == L[3] == F["ng_phasevloss"][0] == 2050
+    has("ng_baseline", "interpreted against a baseline without climate change")
+    has("ng_growth", "all scenarios foresee growth compared to current levels")
+    say("NGFS 说，这些损失要对照没有气候变化的基准来读，各情景都预计全球产出比现在的水平有增长")
     say("损失函数后来出了问题。")
     has("ma_bhh_pub", "August"), has("ma_sc_pub", "August")
     said("2025 年 8 月，《自然》登了两篇商榷", F["ma_bhh_pub"][1], 8)
     assert F["ma_bhh_pub"][1] == F["ma_sc_pub"][1] == 2025
-    has("ma_uzbek", "Uzbekistan", "substantially bias")
-    say("Bearpark、Hogan 与 Hsiang 说，原文数据里乌兹别克斯坦一国的异常，在很大程度上扭曲了预测的影响")
+    has("ma_uzbek", "Uzbekistan", "substantially bias", "underlying GDP dataset", "predicted impacts of climate change")
+    say("Bearpark、Hogan 与 Hsiang 说，原文所用的 GDP 数据里乌兹别克斯坦一国的异常，在很大程度上扭曲了原文预测的气候变化影响")
     has("ma_spatial", "underestimates uncertainty", "spatial correlations on the subnational level")
-    say("Schötz 说，原文没有算进地区之间的空间相关，低估了不确定性")
+    say("Schötz 说，原文没有算进各国国内地区之间的空间相关，低估了不确定性")
     has("ma_insig", "statistically insignificant when properly corrected")
     say("他说，正确修正以后，结果在统计上不显著")
     k = F["kl_retracted"]
@@ -707,17 +773,25 @@ def climate(F, Y, Q):
     say(f"改正以后，到本世纪中叶的损失估计有了出入，不确定范围{wider}")
     said("原来的范围是 11\\%—29\\%", r[0], r[1])
     said("改正后是 6\\%—31\\%", r[2], r[3])
+    dv = F["kr_diverge"]
+    has("kr_diverge", "a lower probability", "diverging across emission scenarios")
+    fell = "降到" if dv[2] < dv[1] else "升到"
+    said(f"到 2050 年各排放情景的损失彼此分开的概率，也从 99\\% {fell} 90\\%", dv[0], dv[1], dv[2])
     has("kr_substantial", "too substantial for a correction"), has("kr_resubmit", "revised version", "peer review")
     say("作者说，这些改动太大，不是一次更正能处理的，所以撤稿", "他们打算把修改后的论文再投去同行评审")
     has("nv_retracted", "has now been retracted"), has("nv_aware", "Users should be aware")
     say("NGFS 随后在网页上提醒用户，解读第五版时要注意这次撤稿")
     has("nv_tipping", "It cannot be excluded", "tipping points")
     say("它也说，不能排除气候变化的经济影响比情景里更严重，比如到了某些临界点")
-    has("nv_next", "next release of long-term scenarios", "end of")
-    said("新方法要用在 2026 年底发布的下一版里", F["nv_next"][0])
+    has("nv_next", "next release of long-term scenarios", "to be published end of", "updated methodology will be used")
+    said("它还说，下一版长期情景定在 2026 年底发布，要用更新的方法", F["nv_next"][0])
     say("要看的信号，首先是损失函数本身的证据（本书的解读）。")
-    tell("ch78_fragmentation", "按关税收入除以进口额，2025 年是 8.0\\%，2024 年是 2.6\\%（本书的计算）", "\\textbf{碎片化。}\\chref{ch:fragmentation}讲过，")
-    tell("ch78_fragmentation", "按 Gopinath 与 Neiman，关税对美国进口价格的传递率 2018—2019 年是 80\\%，2025 年是 94\\%", "那一章也讲过，")
+    tell("ch78_fragmentation", "把世界贸易体系分裂成几个互相隔开的贸易集团，叫", "\\textbf{碎片化。}\\chref{ch:fragmentation}讲过，",
+         "碎片化。那一章也讲过美国的实际关税率。")
+    assert "\\textbf{碎片化}（fragmentation" in chapter("ch78_fragmentation") and "实际关税率 2024 年是 2.6" in chapter("ch78_fragmentation")
+    tell("ch78_fragmentation", "按关税收入除以进口额，2025 年是 8.0\\%，2024 年是 2.6\\%（本书的计算）", "那一章也讲过美国的实际关税率。")
+    tell("ch78_fragmentation", "按 Gopinath 与 Neiman，关税对美国进口价格的传递率 2018—2019 年是 80\\%，2025 年是 94\\%。"
+         "后者较高很可能是因为能研究的时间较短。", "那一章还讲过，")
     say("要看的信号是实际关税率与进口价格（本书的设定）。")
 
 
@@ -732,8 +806,9 @@ def table(F, Y, Q):
     say("人口 & 日本、韩国、中国的人口已过高点 & 储蓄比投资降得多，实际利率上升 & 实际利率，储蓄率 \\\\")
     for y in told("ch79_demography", "日本的人口 2009 年最多，韩国是 2020 年，中国是 2021 年"):
         assert y < 2026                                                         # 已过高点
-    said("AI & 估计从至多 0.66\\% 到每年多 0.8 至 1.3 个百分点 & 生产率的增长一时加快 & 全要素生产率的增长 \\\\",
-         *told("ch79_demography", "至多提高 0.66\\%"), *told("ch79_demography", "每年多增长 0.8 到 1.3 个百分点"))
+    said("AI & Acemoglu 估计 10 年里至多 0.66\\%；阿吉翁与 Bunel 估计每年多 0.8 至 1.3 个百分点 & 生产率的增长一时加快 & 全要素生产率的增长 \\\\",
+         *told("ch79_demography", "Acemoglu 估计 10 年里全要素生产率至多提高 0.66\\%"),
+         *told("ch79_demography", "每年多增长 0.8 到 1.3 个百分点"))
     say("气候 & NGFS 第五版的损失函数来自已撤稿的论文 & 有序、无序、温室世界、太少太迟 & 损失函数的证据 \\\\")
     said("碎片化 & 美国实际关税率 2025 年是 8.0\\% & 关税的传递推高进口价格 & 实际关税率，进口价格 \\\\",
          *told("ch78_fragmentation", "2025 年是 8.0\\%"))
@@ -763,14 +838,16 @@ def methods(F, Y, Q):
     has("ht_endog", "arise endogenously")
     say("房价的周期在模型里内生地出现")
     has("ht_15", "no more than 15% of new mortgages", "loan-to-income"), has("ht_dampen", "dampen boom and bust cycles")
-    said("按他们的例子，规定新发放的抵押贷款里，贷款收入比达到某个倍数的不超过 15\\%，就能平抑房价的大起大落", F["ht_15"][0])
+    said("按他们的例子，在模型里规定新发放的抵押贷款中，贷款收入比达到某个倍数的不超过 15\\%，能平抑房价的大起大落", F["ht_15"][0])
     say("\\textbf{实时预测}（nowcasting）问的是当下：本季度的 GDP 还没公布，能不能先估出来（本书的解释）。")
     has("gr_feds", "Finance and Economics Discussion Series"), has("gr_formal", "formalizes the process of updating")
     said("Giannone、Reichlin 与 Small 2005 年在美联储的工作论文里，把新数据公布时怎样更新估计写成了公式", F["gr_2005"][0])
     has("gr_news", "the change that the release of block j induces in the current estimates")
-    say("每公布一组数据，当前的估计就跟着变；变动的幅度，他们叫作新闻")
+    say("每公布一组数据，当前的估计就跟着变，这个变动他们叫作新闻")
     has("gr_philly", "Philadelphia surveys have a large marginal impact", "larger than that of the Employment Report")
     say("他们发现，费城联储的调查对产出与通胀的实时预测影响很大，比就业报告还大")
+    has("gr_timely", "control for timeliness of the releases", "hard data", "sizeable")
+    say("他们也说，扣除公布早晚的影响以后，硬数据的作用变得相当大", "硬数据指生产、就业这类统计，与问卷调查相对（本书的解释）。")
     has("mm_regression", "nonlinear regression"), has("mm_sgd", "stochastic gradient descent", "simulated data")
     said("\\textbf{深度学习}（deep learning）也进了求解（本书的概括）。Maliar、Maliar 与 Winant 2021 年把动态经济模型改写成非线性回归，用随机梯度下降，在模拟的数据上估出决策函数",
          2021)
@@ -800,13 +877,17 @@ def debate(F, Y, Q):
     said("他们用 18 个工业国 1980—2003 年的数据定门槛，再看 2004—2008 年", F["bd_18"][0], *F["bd_1980"], *F["bd_2004"])
     has("bd_insample", "of the crises are predicted")
     said("在样本内，三年之内，69\\% 到 77\\% 的危机被提前预示", *F["bd_insample"])
+    has("bd_twenty", "for every 20 signals issued", "incorrectly point to a crisis")
+    said("这时每发出 20 个信号，有 1 到 3 个错报了危机", *F["bd_twenty"])
     has("bd_def1", "inject capital in more than one large bank", "more than one large bank failed")
     say("银行危机有两种定义：第一种要政府给不止一家大银行注资，或有不止一家大银行倒闭")
     has("bd_def2full", "at least two of the following policy operations", "wholesale guarantees", "buy assets",
         "inject capital")
-    say("第二种只要政府采取了担保、购买资产与注资里的两项")
+    say("第二种只要政府在担保、购买资产与注资里至少做了两项")
     has("bd_broad", "may be too narrow", "too broad")
     say("他们说，第一种也许太窄，第二种也许太宽")
+    has("bd_broadwhy", "only announced as a precaution", "in response to policies adopted in other countries")
+    say("第二种可能把只是预防性宣布、或是跟着别国政策采取的措施也算进去")
     has("bd_equityfail", "exclusively on credit and equity prices fail to issue warning signals")
     say("在样本外，只用信贷与股价的指标没有发出警告")
     has("bd_property", "incorporates property prices", "several countries, including the United States")
@@ -817,6 +898,8 @@ def debate(F, Y, Q):
     said("房地产价格缺口的门槛取最低的 15\\% 时，表现最好", F["bd_lowest"][0])
     has("bd_half", "lower bound predicts over 50% of the crises, regardless of the definition")
     say("这时不论用哪种定义，它都预示了一半以上的危机")
+    has("bd_noise", "Inevitably", "small sample", "noise-to-signal ratios increase substantially", "in-sample estimates")
+    say("他们也说，样本外错报与报对之比，比样本内高了许多，这在所难免，样本小是原因之一")
     say("另一方说，看不出来（本书的概括）。")
     has("rs_wp", "Working Paper"), has("rs_july", "July")
     has("rs_107", "107 countries"), has("rs_sixty", "potential causes")
@@ -824,10 +907,16 @@ def debate(F, Y, Q):
          F["rs_july"][0], 7, F["rs_107"][0], word("rs_sixty", "sixty"))
     has("rs_unable", "unable to link most of the commonly-cited causes")
     say("他们说，常被提到的原因，多数与危机在各国的轻重联系不上")
+    has("rs_onlyone", "only one variable", "equity market run-up prior to the crisis", "robust predictor of crisis severity")
+    say("他们发现，稳健地预示危机轻重的，只有危机前股市的涨幅")
+    has("rs_realestate", "surprising", "equally plausible variables", "fail to perform well", "real estate price appreciation")
+    say("同样说得通的其他变量，比如房地产价格涨了多少，却表现不好，这让他们意外")
     has("rs_negative", "negative finding in the cross-section"), has("rs_skeptical", "skeptical of the accuracy")
     has("rs_timing", "must also predict their timing")
     say("横截面上的这个否定结果，让他们怀疑预警系统的准确，何况预警系统还得预测危机的时间")
     has("rs_warning", "our paper provides an early warning", "unlikely to predict future crises accurately")
+    has("rs_caveat", "only early evidence")
+    say("他们说明，所用的数据只是这场危机表现的早期证据", "带着这个限定，他们的结论是")
     say("他们的结论是，这篇论文本身就是一个预警：靠模型的预警系统，不大可能准确预测将来的危机")
     say("两方各有回应。Borio 与 Drehmann 在同一篇文章里也说，样本外的表现并非完全成功")
     has("bd_unqualified", "not an unqualified success")
@@ -837,10 +926,20 @@ def debate(F, Y, Q):
     say("门槛取最低一档时，两种定义下都漏掉了德国与荷兰，第二种定义下还漏掉了瑞士与加拿大")
     has("bd_international", "losses on their international"), has("bd_noimbalance", "in the absence of clear signs")
     say("那里的银行亏在国外的资产上，国内没有明显的失衡")
+    has("bd_addressed", "BIS international banking statistics", "can be addressed, although not fully resolved")
+    say("他们用国际清算银行的国际银行统计，说明这个局限可以处理，但不能完全解决")
+    has("bd_crossrisk", "failed to predict crises", "considerably higher than that of their domestic ones",
+        "partly helps to explain")
+    say("按他们的计算，漏报的那几个银行体系，在国外的债权风险比国内的高得多，这能部分解释那里的困境")
     has("bd_def2", "Using definition 2"), has("bd_false", "false positive signals", "Finland, Norway and New Zealand")
     say("按第二种定义，指标也错报了芬兰、挪威与新西兰")
+    q = Q["bd_false"]                                                          # the latter two: Norway, New Zealand
+    assert q.index("Norway") < q.index("New Zealand") and q.endswith("Norway and New Zealand")
+    has("bd_latter", "The latter two countries", "already taken extra policy measures", "enhance financial stability",
+        "without meeting the criteria of our definitions")
+    say("他们说，后两国已采取了额外的政策措施来加强金融稳定，只是没有达到他们定义的标准")
     has("bd_judgment", "critical role of judgment"), has("bd_uncomfortable", "uncomfortably large")
-    say("他们说，判断的作用很关键，对有些人来说也许大得令人不安")
+    say("他们也说，判断的作用很关键，对有些人来说也许大得令人不安")
     has("rs_spring", "early Spring of 2009", "may not adequately capture")
     said("Rose 与 Spiegel 在同一篇论文里也说，他们关于危机表现的数据是 2009 年早春收集的，可能没有充分反映危机的全貌",
          F["rs_spring"][0])
@@ -873,8 +972,10 @@ def sources_box(F, Y, Q):
     said("NGFS 的数，本章取自 2024 年 11 月的概览与网站上的提醒，提醒页注明 2026 年 9 月 24 日更新", F["ng_nov"][0], 11, u[1], 9, u[0])
     has("ma_62", "roughly 62%", "central estimate"), has("ma_rcp", "Representative Concentration Pathway 8.5")
     has("ma_3x", "roughly 3 times larger")
-    said("Bearpark 等人说，按原文，2100 年全球 GDP 在高排放的 RCP8.5 情景下约低 62\\%，约是此前类似估计的 3 倍", F["ma_62"][1],
-         F["ma_rcp"][0], F["ma_62"][0], F["ma_3x"][0])
+    has("ma_hold", "if historical relationships continue to hold"), has("ma_62", "(central estimate)")
+    said("按 Bearpark 等人的转述，原文的中心估计是，若历史上的关系继续成立，2100 年全球 GDP 在高排放的 RCP8.5 情景下约低 62\\%",
+         F["ma_62"][1], F["ma_rcp"][0], F["ma_62"][0])
+    said("他们说，这约是此前类似估计的 3 倍", F["ma_3x"][0])
     L = F["ng_loss"]
     said("这与 NGFS 2050 年的 7\\% 到 15\\% 口径不同，本章不比较两者（本书的解读）", L[3], L[4], L[5])
     said("Rose 与 Spiegel 的那篇，本章用的是旧金山联储 2009 年 7 月的工作论文", F["rs_july"][0], 7)
@@ -889,20 +990,24 @@ def legacy(F, Y, Q):
     said("\\textbf{开头的问题。}伯南克 2007 年的判断错了，可他在同一次作证里列出的下行风险，后来正是发生的事（本书的解读）",
          F["be_date"][1])
     say("一个有用的展望，不在于押对一条路，而在于写下几条路，并说清什么信号会把它们分开（本书的概括）")
-    say("\\textbf{一份清单。}\\tabref{tab:outlook-watch}的六行，每一行都有一个能查到的数（本书的设定）。数会变，清单要定期更新（本书的解读）。",
+    say("\\textbf{一份清单。}\\tabref{tab:outlook-watch}的六行，每一行都写了要看的信号（本书的设定）。数会变，清单要定期更新（本书的解读）。",
         "$r-g$的符号、美元的份额、实际利率、生产率、损失函数的证据与实际关税率，就是要跟踪的东西。")
-    say("\\textbf{争论也还在。}危机能不能事先看出来，两方各有证据，至今没有定论（本书的概括）。气候损失有多大，第五版的情景因撤稿要重新做（本书的解读）。")
+    say("\\textbf{争论也还在。}危机能不能事先看出来，两方各有证据，至今没有定论（本书的概括）。气候损失有多大，也还要等新的证据（本书的解读）。"
+        "第五版所用的论文已经撤稿，NGFS 的下一版要换用新的方法。")
+    signals = re.findall(r"& ([^&]*) \\\\$", tex_text()[tex_text().index("\\midrule"):tex_text().index("\\bottomrule")],
+                         re.MULTILINE)
+    assert len(signals) == 6 and all(signals), signals                          # every row names its signal
 
 
 def takeaways(F, Y, Q):
     say("\\item 预测给出最可能的路径与误差范围，情景只说假定成立时会怎样；NGFS 说，情景既不是预言，也不是预测。")
-    said("\\item 联合国 2024 年版里，2100 年撒哈拉以南非洲人口的 95\\% 区间是 27.3 亿到 44.9 亿；生育率不变的方案是 93.4 亿，远在区间之外（本书的计算）。",
+    said("\\item 联合国 2024 年版里，撒哈拉以南非洲 2100 年人口的 95\\% 区间是 27.3 亿到 44.9 亿。生育率不变的方案是 93.4 亿，远在区间之外（本书的计算）。",
          2024, 2100, 95, pop(SSA, "Lower 95 PI", 2100), pop(SSA, "Upper 95 PI", 2100), pop(SSA, "Constant fertility", 2100))
     say("\\item 外推在结构变化时失败：汉森没有料到战后的繁荣，大缓和之后是金融危机，多数经济学家没有预见到 2021 年的通胀猛涨。")
     COVERED.append("多数经济学家没有预见到 2021 年的通胀猛涨")
     k = F["kl_retracted"]
     said("\\item NGFS 第五版的气候损失来自 Kotz 等人的论文，它在 2025 年 12 月 3 日撤稿；去掉乌兹别克斯坦一个国家，结果就会变。", k[1], 12, k[0])
-    say("\\item Borio 与 Drehmann 说信贷与资产价格的缺口能预示银行危机，Rose 与 Spiegel 怀疑预警系统的准确；至今没有定论。")
+    say("\\item Borio 与 Drehmann 说信贷与资产价格的缺口能预示银行危机，但远非完美。Rose 与 Spiegel 怀疑预警系统的准确。至今没有定论。")
 
 
 def selfcheck(F, Y, Q):
@@ -961,7 +1066,9 @@ def wordnums(F, Y, Q):
             ("比中位方案多约", "半个", "孩子", round(half, 2)),
             ("《自然》登了", "两", "篇商榷", len(arising)),
             ("在样本内，", "三", "年之内", word("bd_three", "three")),
-            ("银行危机有", "两", "种定义", definitions)):
+            ("银行危机有", "两", "种定义", definitions),
+            ("里至少做了", "两", "项", word("bd_def2full", "two")),
+            ("他们说，后", "两", "国已采取", word("bd_latter", "two"))):
         say(before + w + after)
         assert abs(CN[w] - v) < 1e-9, (w, CN[w], v)
     false = countries("bd_false")                                              # the false positives, from the quotation
@@ -970,13 +1077,15 @@ def wordnums(F, Y, Q):
 
 
 # the hedges of the sources, kept in every sentence of the text that carries the anchor: (row, English, Chinese, anchor)
-HEDGES = (("be_contained", "seems likely", "看来可能", "次级市场的问题对整个经济"),
+HEDGES = (("be_contained", "seems likely", "看来很可能", "被控制住"),
           ("be_downside", "could", "可能", "往坏处看"), ("be_downside", "perhaps", "也许", "往坏处看"),
-          ("bd_precede", "have tended to", "常在", "异常强劲的上涨"), ("bd_broad", "may be", "也许", "太窄"),
+          ("bd_precede", "have tended to", "常在", "异常强劲的上涨"), ("bd_broad", "may be", "也许", "太窄"), ("bd_broadwhy", "may include", "可能", "预防性宣布"),
+          ("ng_wide", "wide", "很宽", "置信区间"), ("rs_caveat", "only early", "只是", "早期证据"),
           ("bd_uncomfortable", "may be", "也许", "大得令人不安"), ("rs_spring", "may not adequately", "可能没有充分", "早春收集"),
           ("rs_measure", "seems", "看来", "解释 2008 年的危机"), ("rs_unrelated", "seems", "看来", "基本面无关"),
           ("rs_warning", "unlikely", "不大可能", "靠模型的预警系统"), ("nv_tipping", "cannot be excluded", "不能排除", "临界点"),
-          ("ma_62", "roughly", "约低", "高排放"), ("ma_3x", "roughly", "约是此前", "高排放"),
+          ("ma_62", "roughly", "约低", "高排放"), ("ma_3x", "roughly", "约是此前", "此前类似估计"),
+          ("ma_hold", "if historical relationships continue to hold", "若历史上的关系继续成立", "高排放"),
           ("be_10", "a bit less than", "略少于", "全部未偿住房抵押贷款"))
 
 
@@ -1002,7 +1111,28 @@ KEPT = (("be_juncture", "At this juncture", "就目前看", "次级市场的问�
         ("kr_substantial", "too substantial", "改动太大", "一次更正"), ("kr_spatial", "also", "也考虑了", "作者改正了"), ("ng_neither", "neither", "既不是预言", "按它的说法"),
         ("ng_neither", "nor forecasts", "也不是预测", "按它的说法"), ("nv_aware", "aware", "要注意", "解读第五版"),
         ("nv_tipping", "more severe", "更严重", "临界点"), ("mm_ks", "tractable", "可行", "大规模问题"),
-        ("ht_dampen", "dampen", "平抑", "贷款收入比"))
+        ("ht_dampen", "dampen", "平抑", "贷款收入比"),
+        # added in the review of 2026-12-18
+        ("be_flat", "contributed to", "一个原因", "更难再融资"),
+        ("bd_twenty", "incorrectly", "错报了危机", "每发出"), ("bd_def2full", "at least two", "至少", "购买资产与注资"),
+        ("bd_noise", "increase substantially", "高了许多", "错报与报对之比"), ("bd_noise", "small sample", "样本小", "错报与报对之比"),
+        ("bd_noise", "Inevitably", "在所难免", "错报与报对之比"), ("rs_onlyone", "only one", "只有", "股市的涨幅"),
+        ("rs_onlyone", "robust", "稳健", "股市的涨幅"), ("rs_realestate", "surprising", "意外", "房地产价格涨了多少"),
+        ("rs_realestate", "fail to perform well", "表现不好", "房地产价格涨了多少"),
+        ("bd_addressed", "not fully resolved", "不能完全解决", "国际银行统计"),
+        ("bd_crossrisk", "considerably higher", "高得多", "债权风险"), ("bd_crossrisk", "partly", "部分解释", "债权风险"),
+        ("bd_crossrisk", "failed to predict", "漏报的", "债权风险"),
+        ("bd_latter", "already taken", "已采取了", "国已采取"), ("bd_latter", "without meeting", "没有达到", "国已采取"),
+        ("gr_timely", "control for timeliness", "扣除公布早晚", "硬数据的作用"), ("gr_timely", "sizeable", "相当大", "硬数据的作用"),
+        ("ng_chronic", "(chronic) physical risk", "慢性物理风险", "新函数让"), ("ng_chronic", "significantly increased", "大大增加", "新函数让"),
+        ("ng_baseline", "without climate change", "没有气候变化的基准", "这些损失要对照"),
+        ("ng_growth", "all scenarios", "各情景都", "比现在的水平"), ("ng_growth", "foresee growth", "有增长", "比现在的水平"),
+        ("ng_loss", "Net Zero 2050", "净零 2050", "第四版里"), ("ng_loss", "Current Policies", "现行政策", "第四版里"),
+        ("ma_62", "central estimate", "中心估计", "高排放"), ("ht_housing", "model", "在模型里", "贷款收入比"),
+        ("nv_next", "to be published", "定在", "下一版长期情景"),
+        ("bd_far", "far from perfect", "远非完美", "缺口能预示银行危机"),
+        ("ma_uzbek", "predicted impacts of climate change", "原文预测的气候变化影响", "乌兹别克斯坦一国"),
+        ("ma_spatial", "subnational", "国内地区之间", "低估了不确定性"))
 
 
 def hedges(F, Y, Q):
@@ -1097,7 +1227,7 @@ def book(F, Q):
     for name in ("Borio", "Drehmann", "Rose", "Spiegel", "Haldane", "Turrell", "Giannone", "Reichlin", "Small", "Maliar",
                  "Winant", "Kotz", "Levermann", "Wenz", "Bearpark", "Hogan", "Hsiang", "Schötz", "Acemoglu", "Bunel",
                  "Pradhan", "Bertaut", "Gopinath", "Neiman", "Kaplan", "Moll", "Violante", "Fernald", "Stock", "Watson",
-                 "Simon", "Krusell", "Smith"):
+                 "Simon", "Krusell", "Smith", "Auclert"):
         assert name in t, name
         assert not re.search(re.escape(name) + r"（[^）]*(?:年生|\d{4}—\d{4}|生卒年)", t), name
     print(f"ok {len(EVENTS)} statements of other chapters, {len(LATER)} other chapters named, {len(POINTERS)} chapters "
@@ -1240,7 +1370,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 84")
 
 
-MARKERS = {"本书的解读": 22, "本书的计算": 16, "本书的概括": 12, "本书的解释": 6, "本书的设定": 7, "本书的核对": 4,
+MARKERS = {"本书的解读": 23, "本书的计算": 16, "本书的概括": 12, "本书的解释": 8, "本书的设定": 7, "本书的核对": 4,
            "本书的整理": 1, "本书的推导": 2, "本书的教学输入": 1}
 KEY_TERMS = (("预测", "forecast"), ("预测区间", "prediction interval"), ("情景", "scenario"), ("损失函数", "damage function"),
              ("基于主体的模型", "agent-based model"), ("实时预测", "nowcasting"), ("深度学习", "deep learning"))
@@ -1329,7 +1459,9 @@ def counts() -> None:
     # institutions and terms explained at their first use
     for unit, words in (("NGFS", "是各国央行与监管者为气候风险组成的网络"), ("$r-g$", "$r-g$是利率减去增长率"),
                         ("损失函数", "即气候变化与 GDP 损失之间的关系"), ("基于主体的模型", "不解出均衡"),
-                        ("实时预测", "本季度的 GDP 还没公布"), ("预测区间", "实际值按模型有 95")):
+                        ("实时预测", "本季度的 GDP 还没公布"), ("预测区间", "实际值按模型有 95"),
+                        ("物理风险", "物理风险是气候变化本身带来的风险"), ("硬数据", "硬数据指生产、就业这类统计"),
+                        ("碎片化", "把世界贸易体系分裂成几个互相隔开的贸易集团"), ("实际关税率", "按关税收入除以进口额")):
         assert words in body and body.index(words) <= body.index(unit) + 300, unit      # the guide only names them
     print("ok " + "，".join(f"{w_} {t.count(w_)}" for w_ in MARKERS))
 

@@ -60,3 +60,14 @@ PLAN rule 9: this chapter is to be revised from time to time. Each revision is l
   with told().
 - The number words (一成, 四类, 七个, 六条, 半个, 两篇, 三年, 两种, 三年后) are generated in the check from rows, counts
   and data.
+
+## 5. Review and the editor's round (2026-12-18)
+
+- The reviewer read every source in the cache offline and recommended 12 rows, which the editor added to the
+  snapshot; the editor added 4 more (bd_broadwhy, rs_caveat, ng_wide, kr_diverge). See `docs/STATUS.md`.
+- Each side of the debate now carries its own caveats next to its claims: Borio and Drehmann's false signals and
+  out-of-sample noise, their answer on the missed countries; Rose and Spiegel's one robust predictor and the
+  caveat on early evidence attached to their conclusion.
+- NGFS's losses keep their scope (chronic physical risk, two named scenarios, a baseline without climate change, a
+  wide confidence interval); the retraction note's second change (99% to 90%) is told with the first.
+

@@ -339,4 +339,12 @@ Notes for the later chapters:
   the list changes when those chapters are revised.
 - The bibliography block names each PDF's unnumbered pages separately (不编页码的 PDF 第 N 页与…), as the snapshot's
   juan column has them.
+- From the review: a source's numbers that name scenarios (NGFS's 2% for Net Zero 2050 and 5% for Current Policies)
+  are not a range; a loss figure keeps its scope (chronic physical risk, against a baseline without climate change);
+  two estimates of different measures (cumulative TFP over ten years, yearly total productivity) are not set as one
+  range in a table; a source's "contributed to" is one cause (一个原因), not the cause; "seems likely" keeps 很可能.
+- From the editor's round: a conclusion that its authors qualify (Rose and Spiegel's "with the caveat that the data …
+  represent only early evidence") carries the qualification in the same place; a compare-box cell that retells an
+  earlier chapter is built in the check from that chapter's words, or a change to the cell and the script together
+  passes.
 

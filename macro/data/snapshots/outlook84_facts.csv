@@ -118,3 +118,19 @@ ma_bhh_pub,世界,2025,,06;2025,,,bhh25_84,web page,Published: 06 August 2025,th
 ma_spatial,世界,2025,,,,,schotz25_84,web page,"underestimates uncertainty owing to large, unaccounted-for spatial correlations on the subnational level",Schötz
 ma_insig,世界,2025,,,,,schotz25_84,web page,rendering their results statistically insignificant when properly corrected,Schötz
 ma_sc_pub,世界,2025,,13;2025,,,schotz25_84,web page,Published: 13 August 2025,the date
+bd_twenty,世界,2009,,20;one;three,,,bd09_84,p. 36 (PDF p. 8),"This means that, for every 20 signals issued, between one and three incorrectly point to a crisis","in sample, the false signals"
+bd_noise,世界,2009,,,,,bd09_84,p. 40 (PDF p. 12),"Inevitably, not least given the small sample, the noise-to-signal ratios increase substantially compared with the in-sample estimates","out of sample, the noise"
+bd_addressed,世界,2009,,,,,bd09_84,p. 30 (PDF p. 2),"Drawing on the BIS international banking statistics, we show how these limitations can be addressed, although not fully resolved",the cross-border exposures
+bd_crossrisk,世界,2009,,,,,bd09_84,p. 43 (PDF p. 15),the riskiness of the cross-border exposures of the banking systems for which the indicator failed to predict crises in the previous analysis is considerably higher than that of their domestic ones. This partly helps to explain the financial strains incurred in those systems,"the countries missed, their foreign exposures"
+bd_latter,世界,2009,,,,,bd09_84,p. 41 (PDF p. 13),"The latter two countries have already taken extra policy measures to enhance financial stability, but without meeting the criteria of our definitions",the false positives (Norway and New Zealand)
+rs_onlyone,世界,2009,,,,,rs09_84,p. 2 (PDF p. 4),we find that only one variable – the size of the equity market run-up prior to the crisis – is a robust predictor of crisis severity,the exception
+rs_realestate,世界,2009,,,,,rs09_84,p. 2 (PDF p. 4),we find it surprising that other equally plausible variables fail to perform well (such as the magnitude of real estate price appreciation,real estate prices
+gr_timely,世界,2005,,,,,grs05_84,unnumbered (PDF p. 2),"When we control for timeliness of the releases, the effect of hard data becomes sizeable",the abstract (the next sentence)
+ng_chronic,世界,2024,,,,,ngfsov_84,p. 3 (PDF p. 3),"Consequently, output losses driven by (chronic) physical risk have significantly increased",what the losses are
+ng_baseline,世界,2024,,,,,ngfsov_84,p. 3 (PDF p. 3),Damage projections should be interpreted against a baseline without climate change,how to read them
+ng_growth,世界,2024,,,,,ngfsov_84,p. 3 (PDF p. 3),all scenarios foresee growth compared to current levels of global economic output,how to read them (continued)
+ma_hold,世界,2025,,,,,bhh25_84,web page,They reported that if historical relationships continue to hold,the condition of KLW's 62%
+bd_broadwhy,世界,2009,,,,,bd09_84,p. 39 (PDF p. 11),too broad as it may include cases where measures are only announced as a precaution or in response to policies adopted in other countries,why definition 2 may be too broad
+rs_caveat,世界,2009,,,,,rs09_84,p. 30 (PDF p. 32),represent only early evidence concerning the manifestations of the global financial crisis,the caveat of the conclusion
+ng_wide,世界,2024,,,,,ngfsov_84,p. 3 (PDF p. 3),Loss projections come with a wide confidence interval leading to high uncertainty level,the uncertainty of the losses
+kr_diverge,世界,2025,,2050;99;90,,,kotzret_84,web page,a lower probability of damages diverging across emission scenarios by 2050 (from 99% to 90%),the retraction note
