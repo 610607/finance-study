@@ -1,0 +1,120 @@
+{
+ "title": "Forecasts, scenarios and the warnings of crises: quotations of Bernanke's testimony of 28 March 2007; Borio and Drehmann, 'Assessing the risk of banking crises - revisited' (BIS Quarterly Review, March 2009); Rose and Spiegel, 'Cross-Country Causes and Consequences of the 2008 Crisis: Early Warning' (FRBSF Working Paper 2009-17); Haldane and Turrell, 'An interdisciplinary model for macroeconomics' (Bank of England Staff Working Paper 696, 2017); Giannone, Reichlin and Small, 'Nowcasting GDP and Inflation' (FEDS 2005-42); Maliar, Maliar and Winant, 'Deep learning for solving dynamic economic models' (JME 2021); the NGFS's overview of its Phase V scenarios (November 2024), its scenarios portal and its Phase V page with the notice to users (updated 24 September 2026); Kotz, Levermann and Wenz (Nature 2024), their retraction note (2025) and the Matters Arising of Bearpark, Hogan and Hsiang and of Schötz (2025)",
+ "source": "www.federalreserve.gov; www.bis.org; www.frbsf.org; www.bankofengland.co.uk; web.stanford.edu; www.ngfs.net; www.nature.com",
+ "url": "https://www.federalreserve.gov/newsevents/testimony/bernanke20070328a.htm",
+ "series": "id, dynasty (世界 for every row), year (of the document, or of the fact it states), year_note, value (the numbers the quotation prints, ';'-separated, numbers in words included, read by checks/check_ch84.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs: 'p. N (PDF p. M)', 'unnumbered (PDF p. N)' for an unnumbered page; 'web page' for the pages), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-18",
+ "license": "Quotations for criticism, scholarship and teaching, each with its source; no full original is redistributed and the copies read are not committed. The Federal Reserve Board's testimony page and the FEDS paper: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts). The BIS's article: 'Brief excerpts may be reproduced or translated provided the source is stated' (the BIS's publications, row bb_excerpts of digitalmoney77_facts). The Federal Reserve Bank of San Francisco's working paper and the Bank of England's Staff Working Paper ('© Bank of England 2017'): short phrases in Chinese translation, the pages cited. Maliar, Maliar and Winant: '© 2021 Elsevier B.V. All rights reserved.', read in the copy the author hosts: short phrases only, otherwise paraphrased. The NGFS's overview, portal and page ('© NGFS', '©2026 Banque de France'): short phrases, otherwise paraphrased; no figure, table or number series of the scenarios is reproduced. Kotz, Levermann and Wenz (2024) and their retraction note: open access under a Creative Commons Attribution 4.0 International License. The two Matters Arising ('© 2026 Springer Nature Limited'): short phrases, otherwise paraphrased. No figure, chart or table of any source is reproduced: the chapter's figure is drawn from the United Nations' data (outlook84_wpp). No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact, acknowledgement or dedication line: the authors' notes and thanks of Rose and Spiegel, Borio and Drehmann, Giannone, Reichlin and Small and Haldane and Turrell, and the affiliations of every paper, are left out.",
+ "used_in": [
+  84
+ ],
+ "fetch": "data/fetch/outlook84.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 84 (references_zh.tex): bernanke2007jec, bd2009, rs2009, ht2017, grs2005, mmw2021, ngfs2024 (the overview), ngfs2026 (the portal and the Phase V page), klw2024, klw2025, bhh2025, schotz2025.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, ligatures and Unicode compatibility forms normalized, words hyphenated at a line end joined), and each PDF quotation was found on the one PDF page its juan column gives. Printed pages: Borio and Drehmann print the pages of the Quarterly Review (printed page = PDF page + 28); Rose and Spiegel and Giannone, Reichlin and Small leave the cover and the abstract page unnumbered, then printed page = PDF page - 2; Haldane and Turrell leave the cover unnumbered and print 'N/28' (printed page = PDF page - 1); Maliar, Maliar and Winant print the journal's pages (printed page = PDF page + 75); the NGFS's overview leaves its cover unnumbered and prints its pages as PDF pages. A row whose quotation is the running head names the first page it stands on. Readings of the numbers (checks/check_ch84.py): every figure a quotation prints, in order, unless READINGS names its figures; numbers in words count (WORDS); dates count as figures.",
+ "sources": {
+  "bern07_84": {
+   "url": "https://www.federalreserve.gov/newsevents/testimony/bernanke20070328a.htm",
+   "format": "html",
+   "sha256": "403e2e19dd0964fc405fdc9ae5769721f7ad13b7b1260a01cec8320801a60560",
+   "version": "Chairman Ben S. Bernanke, 'The economic outlook', testimony before the Joint Economic Committee, U.S. Congress, March 28, 2007 (the Federal Reserve Board's web page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bd09_84": {
+   "url": "https://www.bis.org/publications/assessing-risk-banking-crises-revisited_1.pdf",
+   "format": "pdf",
+   "sha256": "b61e3f3577db978daa2a6fa328a3ef3432fe32d60ddbf2818d1b69834df41590",
+   "version": "Claudio Borio and Mathias Drehmann, 'Assessing the risk of banking crises – revisited', BIS Quarterly Review, March 2009, pp. 29-46 (the BIS's PDF, linked from https://www.bis.org/publ/qtrpdf/r_qt0903e.htm; printed page = PDF page + 28)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "rs09_84": {
+   "url": "https://www.frbsf.org/papers/2009/wp09-17bk.pdf",
+   "format": "pdf",
+   "sha256": "3eec2073da38ccf240f900bd7ea174df26aa9f54b8f9e0ed0fc679552a7512d0",
+   "version": "Andrew K. Rose and Mark M. Spiegel, 'Cross-Country Causes and Consequences of the 2008 Crisis: Early Warning', Federal Reserve Bank of San Francisco Working Paper 2009-17, July 2009 (revised as of July 1, 2009; the bank's PDF; the cover and the abstract page unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "ht17_84": {
+   "url": "https://www.bankofengland.co.uk/-/media/boe/files/working-paper/2017/an-interdisciplinary-model-for-macroeconomics.pdf",
+   "format": "pdf",
+   "sha256": "5ca2fcf28cbd120a29da8cb42757d746e1b2657d3f4f19ab59cd7d13eec311d2",
+   "version": "Andrew G Haldane and Arthur E Turrell, 'An interdisciplinary model for macroeconomics', Bank of England Staff Working Paper No. 696, November 2017 (the Bank's PDF; pages printed 'N/28' = PDF page - 1)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "grs05_84": {
+   "url": "https://www.federalreserve.gov/pubs/feds/2005/200542/200542pap.pdf",
+   "format": "pdf",
+   "sha256": "715f1a1a49ca5c9ad28d2613b6e8de57fd68262106a83a160d67afdecd57de81",
+   "version": "Domenico Giannone, Lucrezia Reichlin and David Small, 'Nowcasting GDP and Inflation: The Real-Time Informational Content of Macroeconomic Data Releases', Finance and Economics Discussion Series 2005-42, Federal Reserve Board, September 2005 (the Board's PDF; the cover and the abstract page unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "mmw21_84": {
+   "url": "https://web.stanford.edu/~maliars/Files/JME2021.pdf",
+   "format": "pdf",
+   "sha256": "990511ebc9477e439e298a096e2674af1b148a5d0138ed37430ac33961a44a5e",
+   "version": "Lilia Maliar, Serguei Maliar and Pablo Winant, 'Deep learning for solving dynamic economic models', Journal of Monetary Economics 122 (2021), 76-101, doi:10.1016/j.jmoneco.2021.07.004 (the published version on the author's Stanford page; printed page = PDF page + 75)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "ngfsov_84": {
+   "url": "https://www.ngfs.net/system/files/import/ngfs/media/2024/11/05/ngfs_scenarios_high-level_overview.pdf",
+   "format": "pdf",
+   "sha256": "18f3802266d3a7ab9c8521ab84e2d801b17e8f1bdb4fdcface6ffb2c55256a5f",
+   "version": "Network for Greening the Financial System (NGFS), 'NGFS long-term climate scenarios – Phase V: High-level overview', November 2024 (5 pages; the cover unnumbered, then printed page = PDF page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "ngfsportal_84": {
+   "url": "https://www.ngfs.net/ngfs-scenarios-portal/",
+   "format": "html",
+   "sha256": "bc31758d3adc5f15117e73242ac15540e904b8718788a10dc88f872c88ec7cd7",
+   "version": "NGFS Scenarios Portal (web page): the long-term scenarios, the glossary entry 'Scenario' and the scenario framework",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "ngfsv_84": {
+   "url": "https://www.ngfs.net/en/publications-and-statistics/publications/ngfs-climate-scenarios-central-banks-and-supervisors-phase-v",
+   "format": "html",
+   "sha256": "82b0f8c810a6f4ad699b36e613a01914a0690342d303e329d30abb92bfdd5f17",
+   "version": "NGFS, 'NGFS Climate Scenarios for central banks and supervisors - Phase V' (web page with the 'Notice to users of NGFS long-term climate scenarios'; updated on the 24th of September 2026)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "kotz24_84": {
+   "url": "https://www.nature.com/articles/s41586-024-07219-0",
+   "format": "html",
+   "sha256": "5121cbf2b5994530c1babd9d45ff61e2f6cbed2427e70ec36abe13ad7541fd3d",
+   "version": "Maximilian Kotz, Anders Levermann and Leonie Wenz, 'The economic commitment of climate change', Nature 628 (2024), 551-557, doi:10.1038/s41586-024-07219-0, published 17 April 2024, retracted 3 December 2025 (the article page; open access, Creative Commons Attribution 4.0)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "kotzret_84": {
+   "url": "https://www.nature.com/articles/s41586-025-09726-0",
+   "format": "html",
+   "sha256": "2bd2eb2b7687a937998792c4082fa1d6922be4d13f0ee374f3dc5e6331348ad5",
+   "version": "Kotz, Levermann and Wenz, 'Retraction Note: The economic commitment of climate change', Nature 648 (2025), 764, doi:10.1038/s41586-025-09726-0, published 3 December 2025 (open access, Creative Commons Attribution 4.0)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bhh25_84": {
+   "url": "https://www.nature.com/articles/s41586-025-09320-4",
+   "format": "html",
+   "sha256": "a24c2892c40bca49afdb23bf2b11532bcf32949dc53c03e7e29ccae35845ce51",
+   "version": "Tom Bearpark, Dylan Hogan and Solomon Hsiang, 'Data anomalies and the economic commitment of climate change', Nature 644 (2025), E7, doi:10.1038/s41586-025-09320-4, Matters Arising, published 6 August 2025 (the article page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "schotz25_84": {
+   "url": "https://www.nature.com/articles/s41586-025-09206-5",
+   "format": "html",
+   "sha256": "d9f369fd9df202ef8167c0ab1f70c4410a4fbc3622b80c3b9aea98ca1121cd32",
+   "version": "Christof Schötz, 'Spatial correlation in economic analysis of climate change', Nature 644 (2025), E27, doi:10.1038/s41586-025-09206-5, Matters Arising, published 13 August 2025 (the article page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

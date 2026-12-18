@@ -1,0 +1,32 @@
+{
+ "title": "China, India and Sub-Saharan Africa: population and total fertility rate by variant, World Population Prospects 2024 (the medium variant 2023-2100; the median and the 80 and 95 per cent bounds of the probabilistic projection, the high, low and constant-fertility variants 2024-2100), for Chapter 84",
+ "source": "United Nations, Department of Economic and Social Affairs, Population Division (2024), World Population Prospects 2024, the CSV files of the standard indicators: Demographic Indicators (medium variant) and Demographic Indicators (other variants)",
+ "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_OtherVariants.csv.gz",
+ "series": "location (as the files name them: China, India, Sub-Saharan Africa); variant (as the files name them: Medium; Median PI, Lower 80 PI, Upper 80 PI, Lower 95 PI, Upper 95 PI: the median and the bounds of the 80 and 95 per cent prediction intervals; Low, High: the total fertility rate half a child below or above the medium variant from 2034, a quarter in 2024-2028 and 0.4 in 2029-2033; Constant fertility: each country's total fertility rate held at its level of 2023, so that the rate of a region, a sum of countries, still moves); year; pop (TPopulation1July: the total population on 1 July, thousands, as the file prints it); tfr (TFR: live births per woman, as the file prints it)",
+ "retrieved": "2026-12-18",
+ "license": "The United Nations' World Population Prospects 2024, attributed as demography79_wpp attributes it: the book names the Population Division, the edition, the two files and the variants, and says which numbers are its own calculation (the differences between variants, the widths of the intervals, the peaks). The snapshot keeps two columns of 27 of the files' rows of each year: China, India and Sub-Saharan Africa, nine variants.",
+ "used_in": [
+  84
+ ],
+ "fetch": "data/fetch/outlook84.py",
+ "citation": "unwpp2024",
+ "notes": "data/fetch/outlook84.py rebuilds this file from the two cached data files and stops if they differ (--write rewrites it). The medium variant of the edition covers 1950-2100 and the other variants 2024-2100; the snapshot keeps the medium variant from 2023, the year whose total fertility rate the constant-fertility variant holds. Sub-Saharan Africa is the region of the files (the United Nations' SDG grouping). The variants are described in the Population Division's methodology of the edition; the book's reading of them (the high and low variants half a child above and below the medium from 2034, a quarter in 2024-2028 and 0.4 in 2029-2033, to the printed digits for China and India, within 0.001 in 2024-2033 and 0.01 from 2034 for Sub-Saharan Africa, a region; the constant-fertility variant holding China's and India's rates of 2023 in every year; the medium variant within one person of the median of the probabilistic projection) is checked against the numbers by checks/check_ch84.py. checks/check_ch84.py takes the numbers of the text and figsrc/fig_ch84.py draws fig:outlook_wpp.",
+ "documents": {
+  "wppmed84": {
+   "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz",
+   "format": "csv.gz",
+   "sha256": "286ac36bb1415e2e1ade03acfef0a29f0e4c087e2f78e38c48f50c5df89082bc",
+   "version": "World Population Prospects 2024, WPP2024_Demographic_Indicators_Medium.csv.gz (gzipped CSV, the medium variant), retrieved 2026-12-17 (the copy Chapter 79 read, key wppdi79)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "wppov84": {
+   "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_OtherVariants.csv.gz",
+   "format": "csv.gz",
+   "sha256": "a860504df54877e4c19788bf6e16920d6017d021b4c149eaf8b5662674180a54",
+   "version": "World Population Prospects 2024, WPP2024_Demographic_Indicators_OtherVariants.csv.gz (gzipped CSV, the other variants of the standard files, 2024-2100: among them Median PI, Lower 80 PI, Upper 80 PI, Lower 95 PI, Upper 95 PI, Low, High and Constant fertility), retrieved 2026-12-18",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

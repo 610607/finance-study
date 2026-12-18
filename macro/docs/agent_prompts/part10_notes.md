@@ -324,3 +324,27 @@ Notes for the later chapters:
 - From the editor's round: a government's account of its own success (the Ministry's “gracias a las políticas…”) is
   told as its own account, and a cost the chapter cannot source (recession, poverty) is said to be left out in the
   史料说明 rather than passed over; an estimate its author calls an upper bound keeps the word (上限).
+
+## Chapter 84 (展望：下一场“解释不了的危机”会从哪里来)
+
+- An outlook chapter separates forecasts (a most likely path with a stated error: the SEP's 70%, the United Nations'
+  95% interval) from scenarios (no probability: the NGFS says its scenarios are neither predictions nor forecasts, and
+  the United Nations' high, low and constant-fertility variants). The check asserts what each variant is from the
+  data (the medium equals the median; the high and low variants' fertility; the constant variant holds each country's
+  rate of 2023), and the text says only what the data show.
+- A source that was retracted (Kotz et al., used by NGFS Phase V) is told with the critics' Matters Arising, the
+  authors' own retraction note (what they corrected, the wider range, “too substantial for a correction”, their
+  intended resubmission) and the user's notice: the authors' account sits next to the critics'.
+- A watch list is a table of numbers other chapters already state; each cell is told() in that chapter's words, so
+  the list changes when those chapters are revised.
+- The bibliography block names each PDF's unnumbered pages separately (不编页码的 PDF 第 N 页与…), as the snapshot's
+  juan column has them.
+- From the review: a source's numbers that name scenarios (NGFS's 2% for Net Zero 2050 and 5% for Current Policies)
+  are not a range; a loss figure keeps its scope (chronic physical risk, against a baseline without climate change);
+  two estimates of different measures (cumulative TFP over ten years, yearly total productivity) are not set as one
+  range in a table; a source's "contributed to" is one cause (一个原因), not the cause; "seems likely" keeps 很可能.
+- From the editor's round: a conclusion that its authors qualify (Rose and Spiegel's "with the caveat that the data …
+  represent only early evidence") carries the qualification in the same place; a compare-box cell that retells an
+  earlier chapter is built in the check from that chapter's words, or a change to the cell and the script together
+  passes.
+
