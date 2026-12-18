@@ -403,7 +403,15 @@ class Converter:
 
     # -- the whole file -----------------------------------------------------
     def convert(self, text: str) -> str:
+        # a file with several chapters (zh/appendices.tex holds Appendices A and B): one chapter at a time,
+        # so that each takes its own sections from the table of contents
         s = strip_comments(text)
+        chunks = re.split(r"(?=\\chapter\*?\s*\{)", s)
+        if sum(c.startswith("\\chapter") for c in chunks) > 1:
+            return "".join(self.convert_one(c) for c in chunks)
+        return self.convert_one(s)
+
+    def convert_one(self, s: str) -> str:
         while "\\ZE" in s:
             s = sub_cmd(s, "ZE", 2, lambda o, zh, en: zh)
         for cmd, n in (("markboth", 2), ("addcontentsline", 3), ("Needspace", 1), ("needspace", 1),
