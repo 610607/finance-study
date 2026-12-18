@@ -1,0 +1,152 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+ta_saying,世界,2018,,four,,,taylor18_83,p. 1 (PDF p. 1),"only four kinds of economies in the world: advanced, developing, Japan, and Argentina",the saying
+ta_apocryphal,世界,2018,,,,,taylor18_83,p. 1 (PDF p. 1),"There is an old saying among economists, possibly apocryphal, and of unclear",Taylor's caveat
+ta_japan,世界,2018,,,,,taylor18_83,p. 2 (PDF p. 2),"The set of once-poor countries that are now rich include Japan, where the",poor to rich (continues: Korea and Taiwan)
+ta_korea,世界,2018,,,,,taylor18_83,p. 2 (PDF p. 2),such as Korea and Taiwan,the other East Asian countries
+ta_onlyone,世界,2018,,one,,,taylor18_83,p. 2 (PDF p. 2),there is only one notable case of a country that started life relatively rich and ended up comparatively poor,rich to poor
+ta_1913,阿根廷,1913,,1913;70;80,,,taylor18_83,p. 10 (PDF p. 10),"And even in 1913, at its relative peak, Argentina's income was at most 70–80% of US or UK levels",his estimate of 1913
+ta_gap,阿根廷,2018,,1.000,,,taylor18_83,p. 4 (PDF p. 4),in log terms we seek to explain a change in relative income of just under 1.000 log,the gap to explain
+ta_twofifths,阿根廷,2018,,,,,taylor18_83,p. 4 (PDF p. 4),is about two-fifths of that in the rich world Western Europe,the comparator: rich Western Europe
+ta_trade80,阿根廷,1914,,80,,,taylor18_83,p. 4 (PDF p. 4),From a high of 80% or more on the eve of,the trade share before 1914
+ta_trade20,阿根廷,1920,,20;1920;1930,,,taylor18_83,p. 4 (PDF p. 4),this ratio fell to levels below 20% in the 1920s and 1930s and has,the trade share after
+ta_hazard,阿根廷,2018,,,,,taylor18_83,p. 6 (PDF p. 6),cannot hazard a precise answer but we can use some simple impacts based on either,his caveat
+ta_taxes,阿根廷,2018,,0.200,,,taylor18_83,p. 6 (PDF p. 6),we could conclude that the trade taxes would lower GDP by roughly 0.200,the first account (Estevadeordal and Taylor 2013 model)
+ta_costs,阿根廷,2018,,,,,taylor18_83,p. 6 (PDF p. 6),"First, higher trade costs raise the costs of imported capital goods and intermediate",the channel
+ta_assume50,阿根廷,2018,,50,,,taylor18_83,p. 6 (PDF p. 6),"Suppose, as noted above, trade costs increase by 50% due to",his assumption
+ta_tech,阿根廷,2018,,5;0.050,,,taylor18_83,p. 7 (PDF p. 7),for an overall income effect of 5% or just 0.050 log points,technology transfer
+ta_hj,世界,2018,,1999,,,taylor18_83,p. 8 (PDF p. 8),"hence, these deviations can be written, following Hall and Jones (1999) as:",the decomposition
+ta_alpha,世界,2018,,1;3,,,taylor18_83,p. 7 (PDF p. 7),a capital share of a = 1/3 is the typical exponent used in,the capital share (alpha printed as a)
+ta_hj5,阿根廷,1988,,5,,,taylor18_83,p. 8 (PDF p. 8),explained about 5% of the income difference between Argentina the United States,Hall and Jones's own result for 1988
+ta_mpk50,阿根廷,2018,,50,,,taylor18_83,p. 9 (PDF p. 9),the Argentine MPK level appears to be on average 50%,MPK above the US
+ta_wedge,阿根廷,2018,,,,,taylor18_83,p. 9 (PDF p. 9),"higher than the US level, a considerable wedge",his word
+ta_log,阿根廷,2018,,50;0.500,,,taylor18_83,p. 9 (PDF p. 9),"is, on average, 50% or 0.500 log points above the US level",50% taken as 0.500 log points
+ta_025,阿根廷,2018,,25;0.250,,,taylor18_83,p. 10 (PDF p. 10),accumulation friction or wedge explains 25% or 0.250 log points of the overall,the second account
+ta_half,阿根廷,2018,,1.000,,,taylor18_83,p. 10 (PDF p. 10),we have explained one half of the 1.000 log point income difference,the two accounts together
+ta_round,阿根廷,2018,,0.250,,,taylor18_83,p. 10 (PDF p. 10),"If capital price distortions (e.g., trade policy) explain 0.250 log points of income",the first account rounded up
+ta_rare,世界,2018,,,,,taylor18_83,p. 10 (PDF p. 10),"First, there is the problem of risk due to macroeconomic rare events.",a source of the wedge
+ta_rietz,世界,2018,,1988;2005,,,taylor18_83,p. 10 (PDF p. 10),(Rietz 1988; Barro 2005),whom he cites
+ta_maywell,世界,2018,,,,,taylor18_83,p. 10 (PDF p. 10),may well be sufficient to resolve this puzzle,his hedge
+ta_default,阿根廷,2018,,,,,taylor18_83,p. 10 (PDF p. 10),"Second, there is the problem of default risk and property rights.",another source
+ta_deep,世界,2018,,,,,taylor18_83,p. 3 (PDF p. 3),the origins of its legal system,"deep determinants: geography, colonial experience, legal origin"
+ta_poorly,世界,2018,,,,,taylor18_83,p. 13 (PDF p. 13),some of these theories may be poorly,they fit Argentina poorly
+ta_school,阿根廷,1900,,1900,,,taylor18_83,p. 13 (PDF p. 13),by 1900 this,continues: was a rich country ... a decent schooling system
+ta_decent,阿根廷,1900,,,,,taylor18_83,p. 13 (PDF p. 13),"importantly an economy equipped with a decent schooling system and, for its time,",schooling
+ta_canada,阿根廷,1900,,1900,,,taylor18_83,p. 13 (PDF p. 13),Argentina resembled Canada more than Cameroon in 1900.,his comparison
+ta_llach,阿根廷,2018,,,,,taylor18_83,p. 2 (PDF p. 2),"schooling and health, Argentina lagged its rich country rivals","Llach, as Taylor reports"
+ta_exog,阿根廷,2018,,,,,taylor18_83,p. 14 (PDF p. 14),one important exogenous factor that is likely to have affected the path of,the global environment
+ta_autarky,阿根廷,1914,,,,,taylor18_83,p. 15 (PDF p. 15),Given the advent of the worldwide retreat to,after 1914 (continues: autarky that started then)
+ta_imposed,阿根廷,1920,,1920;1930,,,taylor18_83,p. 15 (PDF p. 15),imposed from abroad in the 1920s and 1930s,imposed from abroad
+ta_reinforced,阿根廷,1940,,,,,taylor18_83,p. 15 (PDF p. 15),reinforced by autarkic domestic,continues: policies which emerged in the 1940s and 1950s
+ta_1940s,阿根廷,1940,,1940;1950,,,taylor18_83,p. 15 (PDF p. 15),policies which emerged in the 1940s and 1950s,domestic policies
+ta_maddison,阿根廷,2007,,2007,,,taylor18_83,p. 2 (PDF p. 2),Source: Maddison (2007),the data of his Fig. 1
+cg_19th,阿根廷,2018,,nineteenth,,,cg18_83,p. 1 (PDF p. 1),Buenos Aires and Chicago grew during the nineteenth century for,the abstract: both cities grew in the nineteenth century
+cg_similar,阿根廷,2018,,,,,cg18_83,p. 1 (PDF p. 1),Both cities were conduits for moving meat and grain,the abstract
+cg_hinterland,阿根廷,2018,,,,,cg18_83,p. 1 (PDF p. 1),from fertile hinterlands to eastern markets,the abstract
+cg_1910,阿根廷,1910,,1910,,,cg18_83,p. 2 (PDF p. 2),"By 1910, the income gap between the two cities had closed to the point where real",the wage gap closed
+cg_wage70,阿根廷,1910,,70,,,cg18_83,p. 2 (PDF p. 2),"wages were about 70% higher in Chicago, which is substantially less than the gap",the wage gap
+cg_educated,阿根廷,1910,,,,,cg18_83,p. 2 (PDF p. 2),adults coming into Buenos Aires seem to have been much less educated than those,the education gap
+cg_enrol,阿根廷,1884,,1884,,,cg18_83,p. 2 (PDF p. 2),which seem broadly similar after 1884 Argentine education reform,enrollments similar
+cg_migrants,阿根廷,2018,,,,,cg18_83,p. 2 (PDF p. 2),"migrants in the U.S. were much better educated, reflecting the strength of the",the main reason
+cg_german,阿根廷,2018,,,,,cg18_83,p. 2 (PDF p. 2),"had more German immigrants, who were relatively well educated, while Buenos",immigrants
+cg_spain,阿根廷,2018,,,,,cg18_83,p. 2 (PDF p. 2),of Spain and Italy.,continues the sentence
+cg_04,阿根廷,1900,,0.4,,,cg18_83,p. 24 (PDF p. 24),then initial income levels would only predict a 0.4 log point,income of 1900
+cg_fifth,阿根廷,2018,,,,,cg18_83,p. 24 (PDF p. 24),one-fifth of the total difference in incomes between Argentina and the U.S.,one fifth
+cg_range,阿根廷,1900,,7.5;14.5,,,cg18_83,p. 28 (PDF p. 28),The coefficient on schooling ranges from 7.5 to 14.5.,the range
+cg_more,阿根廷,2018,,14.5,,,cg18_83,p. 28 (PDF p. 28),if the schooling coefficient is 14.5 it can more than,more than all
+cg_75,阿根廷,2018,,7.5;75,,,cg18_83,p. 28 (PDF p. 28),"If the coefficient is 7.5, then the schooling difference can explain 75% of the",75 percent
+cg_lion,阿根廷,1900,,1900,,,cg18_83,p. 28 (PDF p. 28),human capital in 1900 seems to predict the,continues: lion's share
+cg_proxy,阿根廷,2018,,,,,cg18_83,p. 27 (PDF p. 27),fact tells us nothing about whether schooling is actually determining the gap or,their caveat
+cg_proxy2,阿根廷,2018,,,,,cg18_83,p. 27 (PDF p. 27),whether it is just proxying for something else,"their caveat, continued"
+cg_third,阿根廷,2018,,,,,cg18_83,p. 29 (PDF p. 29),education levels in the U.S. can explain less than one-third of the difference in,the individual-level estimates
+cg_ifthat,阿根廷,2018,,,,,cg18_83,p. 29 (PDF p. 29),If that lower range of,the condition
+cg_manuf,阿根廷,1913,,,,,cg18_83,p. 27 (PDF p. 27),than a quarter of the current difference between the U.S. and Argentina,manufacturing around 1913
+cg_manuf13,阿根廷,1913,,1913,,,cg18_83,p. 27 (PDF p. 27),share of manufacturing in output around 1913,the variable
+cg_controls,阿根廷,2018,,,,,cg18_83,p. 28 (PDF p. 28),"for schooling, the coefficient on manufacturing is very small, and just borderline",manufacturing with schooling
+cg_politics,阿根廷,2018,,,,,cg18_83,p. 28 (PDF p. 28),"In this case, politics becomes insignificant, and the coefficient on schooling is",politics
+cg_politics07,阿根廷,2018,,0.7,,,cg18_83,p. 27 (PDF p. 27),"predict a 0.7 log point difference in incomes today, which is more than half of the","politics alone, univariate"
+cg_stage,阿根廷,1930,,1930,,,cg18_83,p. 23 (PDF p. 23),"set the stage for the declines of the 1930s, when the price of",their concession
+cg_natres,阿根廷,2018,,,,,cg18_83,p. 23 (PDF p. 23),and far more dependent on,continues: natural resources
+cg_abstract,阿根廷,2018,,2.25,,,cg18_83,p. 1 (PDF p. 1),"Chicago was more industrially developed, with about 2.25 times more capital per",the abstract
+cg_244,阿根廷,1914,,2.44;1914,,,cg18_83,p. 2 (PDF p. 2),been about 2.44 times higher in Chicago than in Buenos Aires in 1914. Value added,capital per worker in the text
+cg_va,阿根廷,1914,,2.25,,,cg18_83,p. 2 (PDF p. 2),per worker appears to have been 2.25 times higher in Chicago,value added per worker in the text
+cg_maddison,阿根廷,2008,,2008,,,cg18_83,p. 23 (PDF p. 23),calculated using purchasing power parity and taken from the Maddison (2008) data,the data of their regressions
+gd_four,阿根廷,2018,,four,,,gdl18_83,p. 2 (PDF p. 2),four basic hypotheses present in the literature on,the four hypotheses
+gd_three,阿根廷,2018,,three,,,gdl18_83,p. 2 (PDF p. 2),The other three hypotheses,"continues: bad institutions, bad policies, bad luck"
+gd_order,阿根廷,2018,,,,,gdl18_83,p. 2 (PDF p. 2),this classification is only an attempt to order the discussion,their caveat
+gd_complement,阿根廷,2018,,,,,gdl18_83,p. 2 (PDF p. 2),often complement one another,"their caveat, continued"
+gd_default,阿根廷,1890,,1890;1982,,,gdl18_83,p. 11 (PDF p. 11),"debt in 1890 (with a constitutional government), 1982 (military government), and",the defaults
+gd_regimes,阿根廷,2001,,2001,,,gdl18_83,p. 11 (PDF p. 11),2001 (democracy),the third default
+gd_independent,阿根廷,2018,,,,,gdl18_83,p. 11 (PDF p. 11),have been independent of the political regime in place,their reading (seems)
+gd_seems,阿根廷,2018,,,,,gdl18_83,p. 11 (PDF p. 11),"That breach of the rule of (economic) law, however, seems to",their hedge
+gd_deposits,阿根廷,1990,,1990;2001,,,gdl18_83,p. 11 (PDF p. 11),Banking depositors had their terms forcefully changed in 1990 and 2001 by,deposits
+gd_coups,阿根廷,1930,,53;1930,,,gdl18_83,p. 11 (PDF p. 11),"All told, Argentina had 53 years of military coups and instability from 1930 to",coups
+gd_1983,阿根廷,1983,,1983,,,gdl18_83,p. 11 (PDF p. 11),"1983. Yet, since then, Argentina has functioned as a democracy",since 1983
+gd_inflation,阿根廷,1975,,1975;1990;100,,,gdl18_83,p. 16 (PDF p. 16),"Inflation remained stubbornly high during 1975–1990, often above 100% per year,",inflation
+gd_fastest,阿根廷,2018,,,,,gdl18_83,p. 16 (PDF p. 16),coinciding with the fastest relative decline of Argentina,the fastest decline
+gd_controversy,阿根廷,2018,,,,,gdl18_83,p. 2 (PDF p. 2),There is some controversy regarding whether,continues: Argentina was really wealthier than Western Europe
+gd_westeurope,阿根廷,2018,,,,,gdl18_83,p. 2 (PDF p. 2),"Argentina was really wealthier than Western Europe, but there is little doubt that",the controversy
+gd_prosperous,阿根廷,2018,,,,,gdl18_83,p. 2 (PDF p. 2),"Argentina was, in fact, quite prosperous by world standards",little doubt
+gd_vulnerable,阿根廷,2018,,,,,gdl18_83,p. 3 (PDF p. 3),factors made Argentina particularly vulnerable to economic shocks and that,their synthesis
+gd_less,阿根廷,2018,,,,,gdl18_83,p. 3 (PDF p. 3),"less education, technology, and probably also weaker political institutions",their synthesis (probably)
+gd_notinexplicable,阿根廷,2018,,20,,,gdl18_83,p. 3 (PDF p. 3),"Argentina's bad 20th century is surprising, but it is not",continues: inexplicable
+gd_outcome,阿根廷,2018,,,,,gdl18_83,p. 3 (PDF p. 3),"It is the outcome of adverse shocks, and policies that responded to",their conclusion
+gd_natres,阿根廷,2018,,,,,gdl18_83,p. 3 (PDF p. 3),"those shocks, impacting a country that had only natural-resource-driven prosperity","their conclusion, continued"
+gd_seven,阿根廷,2018,,seven,,,gdl18_83,p. 2 (PDF p. 2),This introductory essay reviews the seven papers included in this special,the collection
+gd_collection,阿根廷,2018,,,,,gdl18_83,p. 2 (PDF p. 2),collection dedicated to exploring the puzzle of Argentina's economic performance,what the collection is about
+gd_richer,阿根廷,1913,,1913,,,gdl18_83,p. 2 (PDF p. 2),"1913, it was richer than France or Germany, almost twice as prosperous as Spain,",Argentina in 1913
+gd_riche,阿根廷,1930,,,,,gdl18_83,p. 2 (PDF p. 2),to describe the foolishly rich,the French phrase 'riche comme un Argentin' (continues the sentence that begins 'Until the 1930s')
+gd_until30,阿根廷,1930,,1930,,,gdl18_83,p. 2 (PDF p. 2),"Until the 1930s, the","the French phrase, until the 1930s"
+ta_imports40,阿根廷,2018,,40,,,taylor18_83,p. 6 (PDF p. 6),suppose that imports in the initially open economy would be 40% of GDP,his second assumption
+ta_burden,阿根廷,1950,,1950,,,taylor18_83,p. 6 (PDF p. 6),trade barriers (the rough magnitude of the trade tax burden since 1950),why 50%
+ta_1910,阿根廷,1910,,1910,,,taylor18_83,p. 6 (PDF p. 6),figure last seen in Argentina circa 1910,why 40%
+ta_berlinski,阿根廷,2003,,2003,,,taylor18_83,p. 6 (PDF p. 6),in decades of historical data in Argentina (Berlinski 2003).,whom he cites for the shares of imports
+ta_et2013,世界,2013,,2013,,,taylor18_83,p. 6 (PDF p. 6),Using the Estevadeordal and Taylor (2013) standard open-economy neoclassical,the model of the first account
+ta_hj1988,阿根廷,1988,,1988,,,taylor18_83,p. 8 (PDF p. 8),Hall and Jones used 1988 data to compute that the MPK term above,Hall and Jones's year
+ta_unusual,阿根廷,1988,,1988,,,taylor18_83,p. 8 (PDF p. 8),that 1988 was quite an unusual year,Taylor on Hall and Jones's year
+ta_slump,阿根廷,1988,,1988;90,,,taylor18_83,p. 8 (PDF p. 8),in 1988–90 output was depressed as the economy slumped into recession and,why 1988 was unusual (continues on p. 9)
+ta_underused,阿根廷,1988,,,,,taylor18_83,p. 9 (PDF p. 9),"hyperinflation, with installed capital suffering heavy underutilization",why 1988 was unusual (continued)
+ta_1960,阿根廷,1960,,1960,,,taylor18_83,p. 9 (PDF p. 9),Using data back to 1960 and the Hall–Jones PIM standardized,his data
+ta_excessive,世界,2018,,,,,taylor18_83,p. 10 (PDF p. 10),returns to risky investments often appear excessive given what seem like,the puzzle
+ta_mp85,世界,1985,,1985,,,taylor18_83,p. 10 (PDF p. 10),plausible models of risk aversion (Mehra and Prescott 1985),whom he cites for the puzzle
+ta_crashes,阿根廷,2018,,,,,taylor18_83,p. 10 (PDF p. 10),"undoubtedly, Argentine history is filled with many",Argentina's crashes
+ta_demand,阿根廷,2018,,,,,taylor18_83,p. 10 (PDF p. 10),investment returns are more crash prone in Argentina then investors may demand a,the channel (continues)
+ta_compensation,阿根廷,2018,,,,,taylor18_83,p. 10 (PDF p. 10),"higher return as compensation for volatility and/or skew, implying a",the channel (continued)
+ta_mpkeq,阿根廷,2018,,,,,taylor18_83,p. 10 (PDF p. 10),higher equilibrium MPK in aggregate,the channel (end)
+gd_start,阿根廷,1900,,20,,,gdl18_83,p. 3 (PDF p. 3),Argentina was different at the start of the 20th century,their synthesis
+gd_dire,阿根廷,2018,,,,,gdl18_83,p. 3 (PDF p. 3),vulnerability led to dire political consequences,their synthesis (continued)
+gd_notprotect,阿根廷,2018,,,,,gdl18_83,p. 11 (PDF p. 11),Democratic stability has not necessarily meant legal protection for investors.,before the deposits
+gd_democratic,阿根廷,2018,,,,,gdl18_83,p. 11 (PDF p. 11),democratic governments. Waves of explicit expropriations also occurred during,who changed the deposits (continues gd_deposits)
+hc_date,阿根廷,2025,,17;2025,,,hac2024_83,web page,17 de enero de 2025,the date of the page
+hc_first,阿根廷,2024,,2010,,,hac2024_83,web page,El Sector Público Nacional registró superávit financiero anual por primera vez desde el 2010,the title: the first annual surplus since 2010
+hc_spn,阿根廷,2024,,,,,hac2024_83,web page,el Sector Público Nacional (SPN) registró,the national public sector
+hc_surplus,阿根廷,2024,,2024;0.3,,,hac2024_83,web page,"superávit financiero para el año 2024 de $ 1.764.786 millones (0,3% del PBI)","the overall surplus of 2024, percent of GDP"
+hc_primary,阿根廷,2024,,1.8,,,hac2024_83,web page,"uno primario de $ 10.405.810 millones (1,8% del PBI)","the primary surplus, percent of GDP"
+hc_anchor,阿根廷,2024,,,,,hac2024_83,web page,"Así, se consolida el ancla fiscal del programa de gobierno",the fiscal anchor
+ar_licence,阿根廷,2025,,4.0,,,hac2024_83,web page,Los contenidos de Argentina.gob.ar están licenciados bajo Creative Commons Atribución 4.0 Internacional,the page footer (the same on the page of 14 April 2025)
+cp_date,阿根廷,2025,,14;2025,,,cepo25_83,web page,14 de abril de 2025,the date of the page
+cp_monday,阿根廷,2025,,,,,cepo25_83,web page,aseguró este lunes,the page speaks of Monday 14 April
+cp_friday,阿根廷,2025,,,,,cepo25_83,web page,el viernes el Gobierno dio a conocer el fin del cepo cambiario para la compra de dólares por parte de individuos,"the end of the controls on individuals' purchases of dollars, announced on the Friday before"
+cp_inflation,阿根廷,2025,,25.5;2023;2.2;2025,,,cepo25_83,web page,"la inflación mensual se redujo del 25,5% en diciembre de 2023 al 2,2% en enero de 2025",monthly inflation
+cp_gap,阿根廷,2023,,170,,,cepo25_83,web page,una brecha cambiaria superior al 170%,the exchange-rate gap in December 2023
+cp_dec2023,阿根廷,2023,,2023,,,cepo25_83,web page,Esta restricción se había implementado en diciembre de 2023 en un contexto de fuerte inestabilidad económica,the exporters' regime of December 2023 and its context
+cp_imf,阿根廷,2025,,,,,cepo25_83,web page,se firmó un acuerdo con el Fondo Monetario Internacional que fortalecerá las reservas internacionales,the agreement with the IMF
+bc_series,阿根廷,2026,,3500,,,bcrapage_83,web page,Tipo de Cambio Mayorista ($ por USD) Comunicación A 3500 - Referencia,"the series: the wholesale reference rate of Communication A 3500, pesos per US dollar"
+bc_rights,阿根廷,2025,,,,,bcrapage_83,web page,Todos los derechos reservados,the page footer
+bc_1212,阿根廷,2023,,366.5,,,bcra3500_83,"sheet 'TCR diario y TCNPM', row of 2023-12-12",,12 December 2023 (no quotation: the value of the workbook)
+bc_1213,阿根廷,2023,,799.975,,,bcra3500_83,"sheet 'TCR diario y TCNPM', row of 2023-12-13",,13 December 2023 (no quotation: the value of the workbook)
+bc_0411,阿根廷,2025,,1078.375,,,bcra3500_83,"sheet 'TCR diario y TCNPM', row of 2025-04-11",,"11 April 2025, a Friday (no quotation: the value of the workbook)"
+bc_0414,阿根廷,2025,,1182.4167,,,bcra3500_83,"sheet 'TCR diario y TCNPM', row of 2025-04-14",,"14 April 2025, a Monday (no quotation: the value of the workbook)"
+bc_1217,阿根廷,2026,,1617.6793,,,bcra3500_83,"sheet 'TCR diario y TCNPM', row of 2026-12-17",,"17 December 2026, the last day of the workbook (no quotation: the value of the workbook)"
+in_licence,阿根廷,2018,,,,,indecpol_83,unnumbered (PDF p. 2),Esta publicación utiliza una licencia Creative Commons.,the legal page
+in_repro,阿根廷,2018,,,,,indecpol_83,unnumbered (PDF p. 2),Se permite su reproducción con atribución de la fuente.,the legal page
+in_site,阿根廷,2018,,,,,indecpol_83,p. 17 (PDF p. 17),INDEC posee la licencia Creative Commons (CC),the material of INDEC's web site
+in_changes,阿根廷,2018,,,,,indecpol_83,p. 17 (PDF p. 17),se cite la fuente primaria y se especifiquen cambios si los,the conditions (continues: hubiere)
+ta_upper,阿根廷,2018,,,,,taylor18_83,p. 7 (PDF p. 7),allow ourselves to compute an upper bound for this effect,technology transfer: an upper bound
+ta_omitted,世界,2018,,,,,taylor18_83,p. 8 (PDF p. 8),additional human capital terms are omitted for simplicity,the decomposition
+ta_cannot,阿根廷,2018,,,,,taylor18_83,p. 10 (PDF p. 10),I cannot quantify every possible channel,the sources of the wedge
+ta_scrutiny,阿根廷,2018,,,,,taylor18_83,p. 10 (PDF p. 10),and all may warrant further scrutiny,the sources of the wedge (his candidate explanations)
+cg_49,阿根廷,2018,,49,,,cg18_83,p. 24 (PDF p. 24),This translates into a difference of about 49%,the 0.4 log point in per cent
+cg_channel,阿根廷,2018,,,,,cg18_83,p. 1 (PDF p. 1),both because of its direct effect and because of the connection between education and political instability,the abstract: the channels of human capital
+cp_credit,阿根廷,2025,,,,,cepo25_83,web page,la situación económica mejoró notablemente gracias a las políticas de ajuste fiscal y estabilización monetaria aplicadas por el Gobierno nacional,to what the page credits the improvement
+cp_exporters,阿根廷,2023,,80;20,,,cepo25_83,web page,permitiéndoles ingresar el 80% de sus divisas por el mercado oficial y el 20% restante mediante operaciones con bonos,the exporters' regime of Decree 28/2023
+cp_dnu,阿根廷,2025,,269;2025;28;2023,,,cepo25_83,web page,"A través del DNU 269/2025, publicado hoy en el Boletín Oficial, el Gobierno Nacional derogó el Decreto 28/2023",its repeal on 14 April 2025

@@ -300,3 +300,27 @@ Notes for the later chapters:
   row's note what the printed symbol stands for.
 - A model's reading that rests on an assumption keeps the assumption next to the prediction (Barro: "My assumption is
   that ... this type of war raised p and q"; then the model predicts lower bill rates).
+
+## Chapter 83 (综合复盘：三条长弧)
+
+- A synthesis chapter tells most of its facts from earlier chapters: each is told() in the earlier chapter's words
+  (高桥's sentence of Chapter 30, the 46.70% of Chapter 1, the 《兑换法》 of Chapter 52), and a fact the earlier chapter
+  did not state needs its own source and row (按市值计 175.6%).
+- A source in Spanish prints a decimal comma (25,5%): the check reads such quoted numbers with a reading `es`, and
+  the fetch script converts INDEC's csv (commas, 'NA') to points when it rebuilds the snapshot, as its notes say.
+- A data source that reserves all rights (the BCRA's workbook) gives rows with a value and no quotation: the fetch
+  script reads the value from the workbook and the check asserts it; the workbook is not committed, and its metadata
+  (a person's name) and the page's telephone number are not copied.
+- A claim of duration or rank from a series (“只维持了三年”, “最高的”, “越落越远”, “没有降下来”) is generated in the
+  check from the data, not typed in the phrase: the first draft's “1896 年的高点只有一年” was false (1894–1896 were
+  the top three years), and the mutation test caught such words only once they were generated.
+- A paraphrase anchor narrows to the sentence it supports: an anchor row whose words also appear in a neighbouring
+  sentence (ta_demand, cg_educated) let a dropped hedge pass until the anchor phrase was narrowed.
+- A date a source gives relative to its own (“el viernes” in an announcement of Monday 14 April 2025) is the book's
+  inference (本书的推算), with the weekday asserted in the check.
+- From the review: a heading must hold over its whole span (日本：借本币的一百五十年 was false, Japan borrowed in
+  sterling from 1899); a crisis that earlier chapters read two ways (2001: fiscal in Chapter 52, dollar liabilities
+  in Chapter 61) gets both readings wherever the synthesis names its cause, in the text, the boxes and the table.
+- From the editor's round: a government's account of its own success (the Ministry's “gracias a las políticas…”) is
+  told as its own account, and a cost the chapter cannot source (recession, poverty) is said to be left out in the
+  史料说明 rather than passed over; an estimate its author calls an upper bound keeps the word (上限).

@@ -1,0 +1,38 @@
+{
+ "title": "GDP per head of Japan, Argentina, China and the United States, 1870-2022 (Maddison Project Database 2023)",
+ "source": "Maddison Project Database, version 2023 (J. Bolt and J. L. van Zanden), workbook 'mpd2023_web.xlsx', sheet 'Full data', DataverseNL, doi:10.34894/INZBF2",
+ "url": "https://dataverse.nl/api/access/datafile/421302",
+ "series": "country (ISO code), year, gdppc_2011usd ('gdppc': real GDP per head in 2011 international dollars, rounded to three decimals). Only the years in which the workbook gives a GDP per head: the United States has every year; Argentina lacks 1871-1874, Japan 1871-1873 and 1875-1884, China every year before 1950 but 1870, 1887, 1890, 1900, 1911, 1913 and 1929-1938",
+ "retrieved": "2026-12-18",
+ "license": "CC BY 4.0 (DataverseNL). The workbook's 'Notes' sheet sets a citation policy: 'CONDITIONS UNDER WHICH ALL ORIGINAL PAPERS MUST BE CITED: a) If the data is shown in any graphical form b) If subsets of the full dataset that include less than a dozen (12) countries are used for statistical analysis or any other purposes'. Chapter 83 shows the data in a figure of three economies relative to the United States and cites the original sources listed in 'sources_by_country' (copied from the sheets 'Sources' and 'Maddison original sources', the rows whose period touches 1870-2022) and the general source of the sheet 'Sources' ('sources_all'), in the bibliography item mpd83src.",
+ "used_in": [
+  83
+ ],
+ "fetch": "data/fetch/maddison2023_longarcs83.py",
+ "notes": "Workbook SHA-256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6 (the copy of Chapter 21). The sheets 'Sources' and 'Maddison original sources' list, for each economy, the sources whose period touches 1870-2022 ('sources_by_country', as the fetch script prints them); for 2008-2022 the workbook names a general source ('sources_all'). The bibliography item mpd83src of Chapter 83 lists them. For China after 1952 the source is Wu (2014), as Chapter 81 says. checks/check_ch83.py divides each economy's GDP per head by that of the United States in the same year and takes the years the text names; figsrc/fig_ch83.py draws fig:longarcs_rel.",
+ "citation": "Bolt, J. and J. L. van Zanden (2024), 'Maddison style estimates of the evolution of the world economy: A new 2023 update', Journal of Economic Surveys, doi:10.1111/joes.12618",
+ "sources_all": [
+  "Sources: GDP pc: 2008 - 2022: Total Economy Database the Conference Board for all countries included in TED. Otherwise UN national accounts statistics"
+ ],
+ "sources_by_country": {
+  "JPN": [
+   "Sources, 724-1874: Bassino, Jean-Pascal & Broadberry, Stephen & Fukao, Kyoji & Gupta, Bishnupriya & Takashima, Masanori, (2018). \"Japan and the Great Divergence, 730-1874,\" CEI Working Paper Series 2018-13, Center for Economic Institutions, Institute of Economic Research, Hitotsubashi University",
+   "Sources, 1874-1940: Fukao, K., Bassino, J.-P., Makino, T., Paprzycki, R., Settsu, T., Takashima, M., and Tokui, J. (2015) Regional Inequality and Industrial Structure in Japan: 1874-2008, Tokyo: Maruzen Publishing."
+  ],
+  "ARG": [
+   "Sources, 1800 - 1870: Prados de la Escosura, L. (2009). “Lost Decades? Economic Performance in Post-Independence Latin America,” Journal of Latin America Studies 41: 279–307 (updated data)",
+   "Sources, 1870 - 1900: Bertola, L and Ocampo, J.A. (2012) The Economic Development of Latin America since Independence. Oxford, Oxford U.P",
+   "Maddison original sources, 1900-1913: Unpublished annual estimates supplied by ECLA/CONADE. and quinquennial averages published in El Desarrollo Económico de la Argentina, ECLA, Mexico, 1959, p. 15;",
+   "Maddison original sources, 1913-1950: IEERAL, \"Estadísticas de la evolución económica de Argentina, 1913-84\", Estudios, Buenos Aires, July-September, 1986."
+  ],
+  "CHN": [
+   "Sources, 1661–1933: Broadberry, S.N., Guan, Hanhui and David Daokui Li (2018), “China, Europe and the Great Divergence: a Study in Historical National Accounting, 980-1850”, Journal of Economic History, 78, 4, 955-1000",
+   "Sources, 1661–1933: Xu, Y. Z. Shi, B. van Leeuwen, Y Ni, Z Zhang, and Y Ma, (2016) 'Chinese National Income, ca. 1661-1933', Australian Economic History Review 57(3), 368–393",
+   "Sources, 1952–2008: Wu, Harry X. (2014), “China’s growth and productivity performance debate revisited – Accounting for China’s sources of growth with a new data set” The Conference Board Economics Program Working Paper Series EWP#14-01."
+  ],
+  "USA": [
+   "Sources, 1790 - 1870: Sutch, R. (2006). National Income and Product. Historical Statistics of the United States: Earliest Time to the Present, in S. B. Carter, S. S. Gartner, M. R. Haineset al. New York, Cambridge University Press III-23-25.",
+   "Maddison original sources, 1820-1950: GDP movement from Maddison (1995a), amended for 1820–70 to include income of the indigenous population (taken to be $400 per capita in 1820 and 1870)."
+  ]
+ }
+}
