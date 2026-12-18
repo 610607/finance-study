@@ -273,3 +273,19 @@ Notes for the later chapters:
   found (Wu's lower growth), not left as a hypothetical.
 - An earlier chapter's pointer to this chapter that the chapter does not take up is removed in the earlier chapter, the
   check's POINTERS list and FORWARD_REFS together.
+
+## Chapter 82 (从宏观到资产价格)
+
+- A model's published output (the ACM term premium, the Cleveland Fed's expected inflation) is data, not an estimate of
+  the book: the snapshot keeps the columns as published, the check asserts their identities (y = TP + RNY), and the
+  史料说明 says the models are re-estimated, so later downloads may differ.
+- A word of the book's calculation that states a direction or a share (涨/降, 从负变正, 全来自, 大半, 高出, a caption's
+  在零上下) is generated in the check from the data, not typed in the script's phrase: a mutation that changes it in
+  both the text and the script is then caught.
+- A told() sentence that is too long with this chapter's key term is split: tell the earlier chapter's words up to the
+  comma, then a new sentence with the bold term (Rebelo's sentence of Chapter 53 and 股权溢价之谜).
+- A compare box's row of the book's calculation names its data (H.15's monthly average, the model's real rate), and the
+  史料说明 says when the two sides are of different frequency (Chapter 3's daily breakeven against a monthly model).
+- A reused snapshot of an earlier chapter gets the new chapter in its `used_in`; if the earlier check asserts `used_in`
+  exactly, it is changed there to allow it (fiscal75_jgb in check_ch75.py).
+

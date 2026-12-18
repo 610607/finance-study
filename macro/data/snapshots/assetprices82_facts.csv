@@ -1,0 +1,168 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+b_date,美国,2013,,22;2013,,,bern13_82,web page,"May 22, 2013",the date of the testimony
+b_jec,美国,2013,,,,,bern13_82,web page,Joint Economic Committee,before whom
+b_pace,美国,2013,,45;40,,,bern13_82,web page,the FOMC has been buying longer-term Treasury securities at a pace of $45 billion per month and agency MBS at a pace of $40 billion per month,the pace of the purchases
+b_downward,美国,2013,,,,,bern13_82,web page,"These purchases put downward pressure on longer-term interest rates, including mortgage rates.",what the purchases do
+b_increase_reduce,美国,2013,,,,,bern13_82,web page,it is prepared to increase or reduce the pace of its asset purchases,the FOMC's statement
+b_premature,美国,2013,,,,,bern13_82,web page,A premature tightening of monetary policy could lead interest rates to rise temporarily but would also carry a substantial risk of slowing or ending the economic recovery,his warning
+pc_date,美国,2013,,19;2013,,,presconf13_82,p. 1 (PDF p. 1),"Transcript of Chairman Bernanke’s Press Conference June 19, 2013",the title page
+pc_moderate,美国,2013,,,,,presconf13_82,p. 5 (PDF p. 5),moderate the monthly pace of purchases later this year,"the FOMC's anticipation, if the data are consistent with its forecast"
+pc_consistent,美国,2013,,,,,presconf13_82,p. 5 (PDF p. 5),If the incoming data are broadly consistent with this forecast,the condition
+pc_midyear,美国,2014,,,,,presconf13_82,p. 5 (PDF p. 5),"through the first half of next year, ending purchases around midyear",the purchases end around mid-2014
+pc_7,美国,2013,,7,,,presconf13_82,p. 5 (PDF p. 5),rate would likely be in the vicinity of 7 percent,unemployment when purchases end
+pc_81,美国,2013,,8.1,,,presconf13_82,p. 5 (PDF p. 5),a substantial improvement from the 8.1 percent unemployment rate that prevailed,when the programme was announced (September 2012)
+pc_notpre,美国,2013,,,,,presconf13_82,p. 5 (PDF p. 5),our policy is in no way predetermined,the caveat
+pc_2015,美国,2015,,14;19;2015,,,presconf13_82,p. 3 (PDF p. 3),14 of 19 FOMC participants indicated that they expect the first increase in the target for the federal funds rate to occur in 2015,the participants' projections for the June meeting
+pc_stock,美国,2013,,,,,presconf13_82,p. 22 (PDF p. 22),the primary effect of our purchases is through the stock that we hold,Bernanke's view of how the purchases work
+pc_debate,美国,2013,,,,,presconf13_82,p. 22 (PDF p. 22),there’s room for debate,his own hedge in the same sentence
+pc_yields,美国,2013,,,,,presconf13_82,p. 22 (PDF p. 22),"the prices go up, the yields go down",the stock effect
+pc_tighten,美国,2013,,,,,presconf13_82,p. 21 (PDF p. 21),And why isn’t tapering a tightening?,a reporter's question
+acm_title,美国,2013,,,,,acm13_82,unnumbered (PDF p. 1),Pricing the Term Structure with Linear Regressions,the title
+acm_sr,美国,2013,,340,,,acm13_82,unnumbered (PDF p. 1),Staff Report No. 340,the series
+acm_rev,美国,2013,,2013,,,acm13_82,unnumbered (PDF p. 1),Revised April 2013,the version
+acm_three,美国,2013,,three,,,acm13_82,unnumbered (PDF p. 2),using a three-step linear regression approach,the method
+acm_five,美国,2013,,five,,,acm13_82,unnumbered (PDF p. 2),favoring a model using five principal components of yields as factors,the factors
+acm_def,美国,2013,,,,,acm13_82,p. 10 (PDF p. 12),the term premium can be calculated as the difference between the risk neutral yield and model-implied fitted yield,the definition
+acm_avg,美国,2013,,,,,acm13_82,p. 10 (PDF p. 12),equals the time t expectation of average future short rates over the next n periods,the risk-neutral yield
+acm_move,美国,2013,,,,,acm13_82,p. 39 (PDF p. 41),our term premium estimate reflects the risk of holding,the interpretation (MOVE index)
+acm_options,美国,2013,,,,,acm13_82,p. 39 (PDF p. 41),This is striking because the model is estimated without using any option data.,why the correlation is striking
+mp_title,美国,1985,,,,,mp85_82,p. 145 (PDF p. 1),THE EQUITY PREMIUM A Puzzle,the title
+mp_seven,美国,1978,,1889;1978;seven;one,,,mp85_82,p. 145 (PDF p. 1),"Over the ninety-year period 1889-1978 the average real annual yield on the Standard and Poor 500 Index was seven percent, while the average yield on short-term debt was less than one percent.",the opening fact
+mp_question,美国,1985,,,,,mp85_82,p. 145 (PDF p. 1),"whether this large differential in average yields can be accounted for by models that abstract from transactions costs, liquidity constraints and other frictions",the question
+mp_cons2,美国,1985,,two,,,mp85_82,p. 146 (PDF p. 2),With real per capita consumption growing at nearly two percent per year on average,the intuition
+mp_far,美国,1985,,,,,mp85_82,p. 146 (PDF p. 2),also yield real rates of return far in excess of those observed,"the intuition, continued"
+mp_698,美国,1978,,6.98;6.18;1.76,,,mp85_82,p. 156 (PDF p. 12),over the ninety years considered was 6.98 percent per annum. This leads to an average equity premium of 6.18 percent (standard error 1.76 percent).,the S&P index and the premium
+mp_080,美国,1978,,1889;1978;0.80,,,mp85_82,p. 155 (PDF p. 11),"The average real return on relatively riskless, short-term securities over the 1889-1978 period was 0.80 percent.",the riskless return
+mp_035,美国,1985,,0.35,,,mp85_82,p. 156 (PDF p. 12),"The largest premium obtainable with the model is 0.35 percent, which is not close to the observed value.",the model's bound
+mp_range,美国,1985,,0;10,,,mp85_82,p. 156 (PDF p. 12),between zero and ten,the curvature parameter's range
+mp_robust,美国,1985,,,,,mp85_82,p. 145 (PDF p. 1),This result is robust to model specification and measurement problems.,the abstract
+mp88_title,美国,1988,,,,,mp88_82,p. 133 (PDF p. 1),PREMIUM: A SOLUTION?,"the end of the title, THE EQUITY RISK PREMIUM: A SOLUTION? (the scan garbles RISK); a reply to Rietz 1988"
+mp88_25,美国,1988,,25;98,,,mp88_82,p. 134 (PDF p. 2),"In Rietz's examples, the smallest annual decline in consumption is 25 percent and the largest over 98 percent.",Rietz's disasters
+mp88_notus,美国,1988,,,,,mp88_82,p. 134 (PDF p. 2),Declines of this magnitude have not been experienced in the United States.,the objection
+mp88_four,美国,1988,,5,,,mp88_82,p. 134 (PDF p. 2),consumption has fallen more than 5 percent in a year,continues: only four times in 100 years
+mp88_ten,美国,1988,,10,,,mp88_82,p. 135 (PDF p. 3),the required risk aversion parameter is 10,Rietz's 1-in-100 chance of a 25 percent decline
+mp88_extreme,美国,1988,,,,,mp88_82,p. 136 (PDF p. 4),They are undoubtedly extreme.,their conclusion on the disaster scenarios
+mp88_unsolved,美国,1988,,,,,mp88_82,p. 136 (PDF p. 4),standard theory still faces an unsolved puzzle,their conclusion
+mp03_title,美国,2003,,,,,mp03_82,p. 889 (PDF p. 1),THE EQUITY PREMIUM IN RETROSPECT,the title
+mp03_t1,美国,2000,,1889;2000;8.06;1.14;6.92,,,mp03_82,p. 894 (PDF p. 6),1889–2000 (Mehra–Prescott) 8.06 1.14 6.92,"table 1: real return on the market index, on a relatively riskless security, the equity premium (means, %)"
+mp03_siegel,美国,1998,,1802;1998;7.0;2.9;4.1,,,mp03_82,p. 894 (PDF p. 6),1802–1998 (Siegel) 7.0 2.9 4.1,"table 1, Siegel's data"
+mp03_rietz,美国,2003,,1;100;25;10,,,mp03_82,p. 920 (PDF p. 32),This model requires a 1-in-100 chance of a 25% decline in consumption to reconcile the equity premium with a risk aversion parameter of 10.,their summary of Rietz
+mp03_didnot,美国,2003,,,,,mp03_82,p. 920 (PDF p. 32),"If real interest rates had moved as predicted, that would support Rietz’s disaster scenario. But they did not.",their conclusion in 2003
+ba_explains,美国,2006,,,,,barro06_82,p. 823 (PDF p. 2),The potential for rare economic disasters explains a lot of asset-pricing puzzles.,the first sentence
+ba_skeptic,美国,2006,,,,,barro06_82,p. 823 (PDF p. 2),I think the major reason for skepticism about Rietz’s argument is the belief that it depends on counterfactually high probabilities and sizes of economic disasters.,the objection he answers
+ba_prob,美国,2006,,1.5;2;15;64,,,barro06_82,p. 823 (PDF p. 2),a disaster probability of 1.5–2 percent per year with a distribution of declines in per capita GDP ranging between 15 percent and 64 percent,his calibration
+ba_three,美国,2006,,,,,barro06_82,p. 823 (PDF p. 2),"The three principal events are World War I, the Great Depression, and World War II",the events
+ba_ballpark,美国,2006,,,,,barro06_82,p. 824 (PDF p. 3),gets into the right ballpark for explaining the equity-premium,"his claim, hedged"
+ba_wars,美国,2006,,,,,barro06_82,p. 824 (PDF p. 3),"Another mystery that may be resolved is why expected real interest rates were low in the United States during major wars, such as World War II.",the abstract: a mystery his model may resolve
+ba_quotes,美国,2006,,1988;135;1988,,,barro06_82,p. 854 (PDF p. 33),"Mehra and Prescott [1988, p. 135] criticized the analogous prediction from Rietz’s [1988] analysis",he quotes Mehra and Prescott's objection
+ba_lowwar,美国,2006,,,,,barro06_82,p. 857 (PDF p. 36),"One striking observation from Figure III is that the expected real interest rate tended to be low during wars— especially the Civil War, World War I, and World War II.",his answer
+ba_vietnam,美国,2006,,,,,barro06_82,p. 857 (PDF p. 36),The main exception is the Vietnam War.,the exception
+ba_concl,美国,2006,,1988,,,barro06_82,p. 864 (PDF p. 43),"The allowance for low-probability disasters, suggested by Rietz [1988], explains a lot of puzzles about asset returns.",the conclusion
+ba_next,美国,2006,,,,,barro06_82,p. 864 (PDF p. 43),"A natural next step is to extend the model to incorporate stochastic, persisting variations in the disaster probability",what is left
+co_title,美国,2011,,,,,coch11_82,p. 1047 (PDF p. 2),Presidential Address: Discount Rates,the title
+co_central,美国,2011,,,,,coch11_82,p. 1047 (PDF p. 2),Discount-rate variation is the central organizing question of current asset-pricing research.,the first sentence of the abstract
+co_prev,美国,2011,,,,,coch11_82,p. 1047 (PDF p. 2),"Previously, we thought returns were unpredictable, with variation in price-dividend ratios due to variation in expected cashflows.",the old view
+co_now,美国,2011,,,,,coch11_82,p. 1047 (PDF p. 2),Now it seems all price-dividend variation corresponds to discount-rate variation.,"the new view, hedged (seems)"
+co_equal,美国,2011,,,,,coch11_82,p. 1047 (PDF p. 2),ASSET PRICES SHOULD EQUAL expected discounted cashflows.,the first sentence of the address
+co_same,美国,2011,,,,,coch11_82,p. 1047 (PDF p. 2),are all the same thing here,"discount rate, risk premium and expected return"
+co_table,美国,2009,,1947;2009,,,coch11_82,p. 1048 (PDF p. 3),"Data are annual, 1947–2009.",table I
+co_four,美国,2011,,one;four,,,coch11_82,p. 1048 (PDF p. 3),A one percentage point increase in dividend yield forecasts a nearly four percentage point higher return.,"the one-year regression, coefficient 3.8"
+co_b38,美国,2009,,1;3.8;2.6;0.09,,,coch11_82,p. 1048 (PDF p. 3),1 year 3.8 (2.6) 0.09,"table I, one-year horizon: b, t(b), R2"
+co_r2,美国,2011,,9;2,,,coch11_82,p. 1047 (PDF p. 2),The 9% R2 is not impressive.,his own caveat ('R2' printed with a superscript)
+co_none,美国,2011,,,,,coch11_82,p. 1050 (PDF p. 5),None corresponds to variation in expected dividend growth,table II
+co_70s,美国,2011,,1970,,,coch11_82,p. 1050 (PDF p. 5),"In the 1970s, we would have guessed exactly the opposite pattern.",the contrast
+co_half,美国,2011,,,,,coch11_82,p. 1051 (PDF p. 6),as much as half of the variance of price changes,his qualification: current dividends
+fr_title,美国,2014,,,,,frankel14_82,unnumbered (PDF p. 1),Effects of Speculation and Interest Rates in a “Carry Trade” Model of Commodity Prices,the title
+fr_rwp,美国,2014,,13;22,,,frankel14_82,unnumbered (PDF p. 1),RWP13-022,the series number
+fr_carry,美国,2014,,,,,frankel14_82,unnumbered (PDF p. 2),a model that can be characterized as reflecting the carry trade,the model
+fr_found,美国,2014,,,,,frankel14_82,unnumbered (PDF p. 2),Some evidence is found of a negative effect of interest rates on the demand for inventories and thereby on commodity prices,"the finding, hedged (some evidence)"
+fr_1980s,美国,1980,,1980,,,frankel14_82,p. 3 (PDF p. 5),"a substantial increase in real interest rates drove commodity prices down in the early 1980s, especially in the United States",the early 1980s
+fr_cost,美国,2014,,,,,frankel14_82,p. 3 (PDF p. 5),High real interest rates raise the cost of holding inventories.,the mechanism
+fr_2000,美国,2001,,2001;2004;2008;2011,,,frankel14_82,p. 3 (PDF p. 5),"The Federal Reserve cut real interest rates sharply in 2001-2004, and again in 2008-2011.",after 2000
+fr_analogy,美国,2014,,,,,frankel14_82,p. 3 (PDF p. 5),"low interest rates send investors far afield in their search for yield, whether it is into commodities or foreign assets",the analogy with the currency carry trade
+fr_spikes,美国,2011,,1970;2008;2011,,,frankel14_82,p. 3 (PDF p. 5),"Commodity price spikes in the 1970s, 2008 and 2011 coincide with real interest rates that are zero or even negative.",figure 1a
+fr_one,美国,2008,,2008;one,,,frankel14_82,p. 5 (PDF p. 7),Of course the 2008 spike represents just one data point.,his own caveat
+bj_title,日本,2024,,,,,bojrev24_82,unnumbered (PDF p. 1),Review of Monetary Policy from a Broad Perspective,the title
+bj_stock,日本,2024,,,,,bojrev24_82,p. 44 (PDF p. 51),exerted downward pressure on nominal interest rates mainly through the stock effect,"large-scale monetary easing, (1)"
+bj_ycc,日本,2024,,,,,bojrev24_82,p. 44 (PDF p. 51),Bank's setting of the YCC range had the effect of,"(2), continuing 'restraining nominal interest rate increases during the period of rising long-term interest rates from 2022 to 2023'"
+bj_2223,日本,2023,,,,,bojrev24_82,p. 44 (PDF p. 51),the period of rising long-term interest rates from,2022 to 2023
+bj_1pp,日本,2024,,1,,,bojrev24_82,p. 44 (PDF p. 51),pushed down long-term interest rates by about 1,"the sentence begins 'On average, JGB purchases have' and ends 'percentage point.' (the PDF's text layer puts a chart's axis label between)"
+bj_onavg,日本,2024,,,,,bojrev24_82,p. 44 (PDF p. 51),"On average, JGB purchases have",the beginning of the sentence
+bj_2021,日本,2021,,one,,,bojrev24_82,p. 129 (PDF p. 136),"the JGB purchases had a statistically significant effect on long-term interest rates, pushing the rates down by about one percentage point on average","the Assessment of March 2021, with a somewhat different model"
+bj_longer,日本,2024,,,,,bojrev24_82,p. 45 (PDF p. 52),the effect tends to be larger for longer maturities,"negative interest rates, Japan and the euro area"
+bj_searchpos,日本,2024,,,,,bojrev24_82,p. 131 (PDF p. 138),search for positive yield,the term (appendix 8)
+bj_superlong,日本,2024,,,,,bojrev24_82,p. 131 (PDF p. 138),"This shift, particularly for long-term and super-long-term government bonds, pushes their yields down further.",the mechanism
+bis_date,美国,2024,,2024;16;2024,,,bisqr24_82,web page,"BIS Quarterly Review, September 2024 16 September 2024 Carry off, carry on",the chapter
+bis_trigger,美国,2024,,,,,bisqr24_82,web page,markets overreacted to a disappointing US labour market release,the trigger
+bis_friday,美国,2024,,2,,,bisqr24_82,web page,the equity market correction began in the United States on Friday 2 August,the date
+bis_hawkish,美国,2024,,,,,bisqr24_82,web page,following Federal Reserve and Bank of Japan policy meetings perceived as somewhat hawkish,the background
+bis_unwind,美国,2024,,,,,bisqr24_82,web page,"the unwinding caused a sharp, if short-lived, appreciation of the funding currencies, predominantly the yen, and a depreciation of the investment currencies, such as the Mexican peso and other emerging market economy (EME) currencies",what moved
+bis_notoutsize,美国,2024,,,,,bisqr24_82,web page,These fluctuations were large but not outsize compared with past carry trade crashes,the comparison
+bis_withstood,美国,2024,,,,,bisqr24_82,web page,they withstood the bouts of volatility quite well,the EMEs
+bis_topix,美国,2024,,one;40,,,bisqr24_82,web page,the TOPIX banks index suffering the worst one-day loss in its 40-year history,Monday 5 August
+bis_vix,美国,2024,,60;40,,,bisqr24_82,web page,which briefly exceeded 60 in pre-market trading before closing under 40,the VIX
+bis_def,美国,2024,,,,,bisqr24_82,web page,A carry trade is a leveraged cross-currency position designed to take advantage of interest rate differentials and low volatility.,the definition (box D)
+bis_funding,美国,2024,,,,,bisqr24_82,web page,the yen a funding currency of choice,box D
+bis_difficult,美国,2024,,,,,bisqr24_82,web page,Tracking the size of carry trades and the entities involved is notoriously difficult.,box D
+bis_loans,美国,2024,,228;25;2;2021;271;41;1;2024,,,bisqr24_82,web page,Outstanding amounts rose from $228 billion (¥25 trillion) in Q2 2021 to $271 billion ( ¥41 trillion ) in the most recent data for Q1 2024.,banks' yen loans to non-banks outside Japan (box D)
+bis_maynot,美国,2024,,,,,bisqr24_82,web page,an increase that may – but need not – be linked to carry trades,box D's hedge
+bis_brl,美国,2024,,,,,bisqr24_82,web page,"Investment currencies popular with carry traders, such as the Mexican peso and Brazilian real, underwent bouts of depreciation",Latin America
+bis_appeal,美国,2024,,,,,bisqr24_82,web page,"On a risk-adjusted basis, with a narrowing interest rate differential and a rise in volatility, Latin American currencies largely lost their appeal to currency speculators",carry-to-risk ratios
+bb_40,美国,2024,,40;250,,,bisbull90_82,web page,"a rough middle ballpark of ¥40 trillion ($250 billion) going into the event, which, if anything, is biased down due to data gaps",the size before the event
+bb_procyc,美国,2024,,,,,bisbull90_82,web page,The event was yet another example of volatility exacerbated by procyclical deleveraging and margin increases.,the lesson
+bb_date,美国,2024,,27;2024,,,bisbull90_82,web page,27 August 2024,the date of the bulletin
+bu_title,美国,2011,,,,,burnside11_82,unnumbered (PDF p. 1),The Forward Premium is Still a Puzzle,the title
+bu_march,美国,2011,,2011,,,burnside11_82,unnumbered (PDF p. 1),March 2011,the version
+bu_lvclaim,美国,2011,,,,,burnside11_82,unnumbered (PDF p. 1),compensate US investors for taking on more US consumption growth risk,Lustig and Verdelhan's claim as he quotes it
+bu_none,美国,2011,,,,,burnside11_82,p. 1 (PDF p. 2),I argue that consumption risk explains none of the cross-sectional variation in the expected returns of their portfolios.,his conclusion
+bu_uncorr,美国,2011,,,,,burnside11_82,unnumbered (PDF p. 1),the stochastic discount factor corresponding to their benchmark model is approximately uncorrelated with the returns they study,his point
+cl_latest,美国,2026,,10;2.7,,,cleve26_82,web page,10-year expected inflation: 2.7%,the latest number on the page
+cl_updated,美国,2026,,10;2026,,,cleve26_82,web page,"Last updated December 10, 2026",the update
+cl_desc,美国,2026,,30,,,cleve26_82,web page,"We report estimates of the expected rate of inflation over the next 30 years along with the inflation risk premium, the real risk premium, and the real interest rate.",what the model reports
+cl_inputs,美国,2026,,,,,cleve26_82,web page,"Our estimates are calculated with a model that uses Treasury yields, inflation data, inflation swaps, and survey-based measures of inflation expectations.",the inputs
+cl_irp,美国,2026,,,,,cleve26_82,web page,The inflation risk premium is a measure of the premium investors require for the possibility that inflation may rise or fall more than they expect over the period in which they hold a bond.,the definition
+cl_rrp,美国,2026,,,,,cleve26_82,web page,"the real risk premium is a measure of the compensation investors require for holding real (inflation-protected) bonds over some period, given the fact that future short-term rates might be different from what they expect",the definition
+cl_tipsnot,美国,2026,,,,,cleve26_82,web page,"As TIPS are not used in the model, it also serves as a simple out-of-sample test for the model.",TIPS
+cl_factors,美国,2026,,,,,cleve26_82,web page,"the importance of factors not in the model (taxes, liquidity, the embedded option) for the TIPS market",why TIPS yields differ
+cl_licence,美国,2026,,4.0,,,cleve26_82,web page,This work by Federal Reserve Bank of Cleveland is licensed under Creative Commons Attribution-ShareAlike 4.0 International,the licence
+cl_annual,美国,2026,,1.5;10;1.5;10,,,cleve26_82,web page,1.5 percent for the 10-year inflation expectation means that inflation is expected to average 1.5 percent per year over the next 10 years,how to read the numbers
+ny_share,美国,2023,,,,,nyfedterms_82,web page,"In general, the New York Fed intends for Website visitors to have permission to use and share Content.",the terms
+ny_format,美国,2023,,,,,nyfedterms_82,web page,Content from the New York Fed subject to the Terms of Use at newyorkfed.org.,the attribution format
+ny_label,美国,2023,,,,,nyfedterms_82,web page,"If you modify any of the Content, you must clearly label the modified Content",modifications
+pc_robb,美国,2013,,,,,presconf13_82,p. 20 (PDF p. 20),"GREG ROBB. Thank you, Mr. Chairman.",the reporter who asks the tapering question (the transcript names his outlet; not copied)
+pc_holdings,美国,2013,,,,,presconf13_82,p. 22 (PDF p. 22),"long as we’re buying assets, we are adding to our holdings",Bernanke's answer
+pc_withdrawn,美国,2013,,,,,presconf13_82,p. 22 (PDF p. 22),because that stock has been withdrawn from markets,"the stock effect, continued"
+pc_worse,美国,2013,,,,,presconf13_82,p. 21 (PDF p. 21),"If things are worse, we would do more. If things are better, we will do less.","his answer, first part"
+acm_moveidx,美国,2013,,,,,acm13_82,p. 39 (PDF p. 41),The latter is a measure of implied volatilities from options on Treasury futures.,the MOVE index
+acm_corr,美国,2013,,,,,acm13_82,p. 39 (PDF p. 41),our term premium estimate and the MOVE index exhibit a strong correlation,figure 10
+acm_interp,美国,2013,,,,,acm13_82,p. 39 (PDF p. 41),We interpret the correlation between the two time series as evidence that our term premium estimate reflects the risk of holding Treasury securities.,their reading
+bu_null,美国,2011,,,,,burnside11_82,unnumbered (PDF p. 1),one cannot reject the null hypothesis that their model explains none of the cross-sectional variation of the expected returns,the abstract
+bu_lv,美国,2007,,,,,burnside11_82,p. 1 (PDF p. 2),claim that aggregate consumption growth risk explains the excess returns to borrowing U.S. dollars to,"Lustig and Verdelhan (2007), as Burnside states their claim; continues 'finance lending in other currencies'"
+bu_portfolios,美国,2007,,,,,burnside11_82,p. 1 (PDF p. 2),portfolios of short-term foreign-currency denominated money market securities sorted according to their interest,the data of Lustig and Verdelhan
+bu_theory,美国,2011,,,,,burnside11_82,p. 1 (PDF p. 2),Standard theory predicts that the expected excess return of an asset,"continues: is given by minus cov(R, m), m some proposed stochastic discount factor (SDF)"
+bu_cov,美国,2011,,,,,burnside11_82,p. 1 (PDF p. 2),in the covariance between the returns and the SDF,any risk-based explanation relies on a spread across portfolios
+ba_rietz,美国,2006,,,,,barro06_82,p. 823 (PDF p. 2),"I think that Rietz’s basic reasoning is correct, but the profession seems to think differently",his view of Rietz 1988
+ba_puzzles,美国,2006,,,,,barro06_82,p. 823 (PDF p. 2),"The puzzles that can be explained include the high equity premium, low risk-free rate, and volatile stock returns.",the abstract
+ba_mechanism,美国,2006,,,,,barro06_82,p. 835 (PDF p. 14),The most common mechanism for partial default was depreciation of the real value of nominal debt through high inflation,partial default on government bills
+ba_q,美国,2006,,25;60;42;0.4,,,barro06_82,p. 837 (PDF p. 16),"25 of the 60 events (42 percent) shown in Table I featured partial default on bills. Thus, a reasonable number for q, the conditional default probability on bills, is 0.4.",the default probability in a disaster
+ba_skeptical,美国,2006,,,,,barro06_82,p. 854 (PDF p. 33),"The general point about the probability of depression makes sense, but I am skeptical that the end of World War II raised this probability.",his reply to Mehra and Prescott (1988)
+ba_confuse,美国,2006,,,,,barro06_82,p. 854 (PDF p. 33),"The observations about the probability of nuclear war confuse, in my terminology, the disaster probability, p, and the conditional expected probability of default, q.","his reply, continued"
+ba_ambiguous,美国,2006,,,,,barro06_82,p. 855 (PDF p. 34),"for an event such as the Cuban missile crisis, the predicted effect on the expected bill rate is ambiguous","his reply, continued"
+mp88_during,美国,1988,,100;5,,,mp88_82,p. 134 (PDF p. 2),"During the last 100 years, a period that includes the Great Depression, consumption has fallen more than 5 percent in a year",the United States
+mp88_largest,美国,1988,,four;four;8.8,,,mp88_82,p. 134 (PDF p. 2),four times. And the largest of those four declines was only 8.8,preceded by 'only' (the scan garbles it)
+mp88_notchallenge,美国,1988,,,,,mp88_82,p. 134 (PDF p. 2),We do not challenge this fact.,Rietz's finding that a risk-free bill then yields much less
+mp88_expropriate,美国,1988,,,,,mp88_82,p. 134 (PDF p. 2),governments have expropriated much of the real value of nominal debt by the mechanisms of unanticipated inflation,their first objection: a nominal bill is not a real bill
+mp88_depression,美国,1988,,,,,mp88_82,p. 135 (PDF p. 3),the perceived probability of a recurrence of a depression was probably high just after World War II and then declined,"their test, the example"
+mp88_cuba,美国,1988,,,,,mp88_82,p. 135 (PDF p. 3),And it must have been higher before the Cuban Missile Crisis than after it.,nuclear war
+mp88_large,美国,1988,,,,,mp88_82,p. 135 (PDF p. 3),"This is a large value, far larger than that used in virtually all applied general",risk aversion of 10
+bis_monday,美国,2024,,,,,bisqr24_82,web page,"On the following Monday, the epicentre of the turbulence shifted to Japan, with the yen appreciating further and the TOPIX index posting double-digit losses.",5 August
+bj_assess2021,日本,2021,,2021;2024,,,bojrev24_82,p. 129 (PDF p. 136),"The Assessment for Further Effective and Sustainable Monetary Easing in March 2021 also examined the effect of the Bank's JGB purchases, suggesting that, with a somewhat different model from Nakazawa and Osada (2024)",the earlier assessment
+bb_authors,美国,2024,,,,,bisbull90_82,web page,"By Matteo Aquilina , Marco Jacopo Lombardi , Andreas Schrimpf and Vladyslav Sushko",the authors of the bulletin
+mp88_equating,美国,1988,,,,,mp88_82,p. 134 (PDF p. 2),Is equating the real return on a nominal Treasury bill with that on a real bill reasonable?,their first objection
+mp88_didnot,美国,1988,,,,,mp88_82,p. 135 (PDF p. 3),"If real interest rates rose significantly as the war years receded, that would support the Rietz hypothesis. But they did not.",their test and its result
+cl_compare,美国,2026,,10,,,cleve26_82,web page,This chart compares the model’s estimate of 10-year real interest rates against TIPS yields.,chart 2
+cl_interpret,美国,2026,,,,,cleve26_82,web page,The comparison can be interpreted as illustrating the importance of factors not in the model,chart 2
+mp88_accord,美国,1988,,,,,mp88_82,p. 135 (PDF p. 3),"While they were lower before the Treasury Accord than after it, this is surely related to the Fed's actions to support the price of government debt as it had said it would.",their concession on the test
+mp88_nuclear,美国,1988,,100,,,mp88_82,p. 135 (PDF p. 3),the perceived probability of such an event surely has varied in the last 100 years,if the disaster were a nuclear war
+mp88_again,美国,1988,,,,,mp88_82,p. 135 (PDF p. 3),"But again, they did not.",the nuclear-war test
+mp88_onlyif,美国,1988,,,,,mp88_82,p. 134 (PDF p. 2),It is only if unanticipated inflation is small.,their answer to their first objection

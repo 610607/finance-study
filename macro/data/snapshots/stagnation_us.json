@@ -8,7 +8,8 @@
  "used_in": [
   70,
   74,
-  75
+  75,
+  82
  ],
  "fetch": "data/fetch/stagnation70.py",
  "citation": "h15data",

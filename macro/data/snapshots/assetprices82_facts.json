@@ -1,0 +1,136 @@
+{
+ "title": "From macroeconomics to asset prices: quotations of Bernanke's testimony of 22 May 2013 and press conference of 19 June 2013; Adrian, Crump and Moench (Federal Reserve Bank of New York Staff Report 340); Mehra and Prescott (Journal of Monetary Economics 1985 and 1988; Handbook of the Economics of Finance 2003); Barro (Quarterly Journal of Economics 2006); Burnside's comment on Lustig and Verdelhan (March 2011); Cochrane's presidential address (Journal of Finance 2011); Frankel (Harvard Kennedy School RWP13-022, 2014); the BIS Quarterly Review of September 2024 and BIS Bulletin 90; the Bank of Japan's review of December 2024; the Federal Reserve Bank of Cleveland's page on inflation expectations; the New York Fed's Terms of Use",
+ "source": "www.federalreserve.gov; www.newyorkfed.org; www.academicwebpages.com (Mehra's web page); dash.harvard.edu; people.duke.edu; www.johnhcochrane.com; research.hks.harvard.edu; www.bis.org; www.boj.or.jp; www.clevelandfed.org",
+ "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20130619.pdf",
+ "series": "id, dynasty (the country: 美国, 日本, 世界), year (of the document, or of the fact it states), year_note, value (the numbers the quotation prints, ';'-separated, numbers in words included, read by checks/check_ch82.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs and the scans: 'p. N (PDF p. M)', 'unnumbered (PDF p. N)' for an unnumbered page; 'web page' for the pages), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-18",
+ "license": "Official publications of the Federal Reserve: the Board's testimony page and the transcript of the press conference (the Board's site: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.', row frb_public of latamdebt_facts); the Federal Reserve Bank of New York's staff report and its Terms of Use (rows ny_share, ny_format, ny_label); the Federal Reserve Bank of Cleveland's page, licensed under Creative Commons Attribution-ShareAlike 4.0 International (row cl_licence). The Bank of Japan's review (the copy Chapter 67 read): the Bank's terms allow its material to be copied with the Bank credited as the source (row bjcr of alternatives_facts). The BIS pages: the BIS's terms allow a limited extract with the BIS cited as the source, and ask a translation to say that it is not an official BIS translation and that the original content can be found at a link (rows bis_reuse, bis_translation, bis_original of brettonwoods_facts); the bibliography items bis2024qr and bis2024bull carry the statement and the links. Papers and articles in copyright, read in the copies their authors or institutions host: Mehra and Prescott's articles (scans of the journal pages on Mehra's web page) and their handbook chapter, Barro's article (Harvard's DASH repository), Burnside's comment (his Duke web page), Cochrane's address (his web page), Frankel's working paper (the Harvard Kennedy School's site), Adrian, Crump and Moench's staff report: short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. The copies read are not committed. No figure, chart or table of any source is reproduced: the figures fig:ap_taper and fig:ap_acm draw the New York Fed's data (assetprices82_acmd, assetprices82_acm). No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact, acknowledgement or dedication line: the authors' e-mail addresses, acknowledgements and affiliations, the transcript's naming of the reporters' outlets and the contact lines of the pages are left out.",
+ "used_in": [
+  82
+ ],
+ "fetch": "data/fetch/assetprices82.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 82 (references_zh.tex): bernanke2013jec, bernanke2013pc, acm2013, mehra1985, mehra1988, mehra2003, barro2006, burnside2011, cochrane2011, frankel2014, bis2024qr, bis2024bull, cleveland2026, acm2026 (the Terms of Use); the Bank of Japan's review (bojrev24_82) is the item boj2024c of Chapter 67.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, ligatures and Unicode compatibility forms normalized, words hyphenated at a line end joined), and each PDF quotation was found on the one PDF page its juan column gives. The two scans of Mehra and Prescott (format image) have a text layer that runs letters apart or misreads some: their quotations are typed as printed and found on their page once spaces and hyphens are removed from both. Printed pages: Adrian, Crump and Moench, the cover and the abstract page unnumbered, then PDF page - 2; the press conference, 'N of 28' = PDF page; Mehra and Prescott 1985, PDF page + 144; 1988, PDF page + 132; 2003, PDF page + 888; Barro, PDF page + 821 (a cover page added); Burnside, the title page unnumbered, then PDF page - 1; Cochrane, PDF page + 1045; Frankel, the cover and the abstract page unnumbered, then PDF page - 2; the Bank of Japan's review, the cover unnumbered, then PDF page - 7. A row of Mehra and Prescott's table 1 (2003) is its label and its three figures (the real return on the market index, on a relatively riskless security, the premium, percent). Readings of the numbers (checks/check_ch82.py): every figure a quotation prints, in order, unless READINGS names its figures; numbers in words count (WORDS); dates count as figures.",
+ "sources": {
+  "acm13_82": {
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr340.pdf",
+   "format": "pdf",
+   "sha256": "dc2bd05335637a66f0e7e3c6196963bafaa366a86fd7964ad5d8a7609c22f927",
+   "version": "Tobias Adrian, Richard K. Crump and Emanuel Moench, 'Pricing the Term Structure with Linear Regressions', Federal Reserve Bank of New York Staff Reports No. 340, August 2008, revised April 2013 (published in the Journal of Financial Economics 110(1), 2013, pp. 110-138); the cover and the abstract page unnumbered, then printed page = PDF page - 2",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "presconf13_82": {
+   "url": "https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20130619.pdf",
+   "format": "pdf",
+   "sha256": "aabfc3847b11a58cef09f1b8ba6593307fc8e15c870d86f3eb4ea7b868369cb2",
+   "version": "Transcript of Chairman Bernanke's Press Conference, June 19, 2013 (Board of Governors of the Federal Reserve System; pages numbered 'N of 28' = PDF page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bern13_82": {
+   "url": "https://www.federalreserve.gov/newsevents/testimony/bernanke20130522a.htm",
+   "format": "html",
+   "sha256": "ca060a1215bef8004b37b849bef326e0715f1c6da840d45f62995d89f6812dc9",
+   "version": "Ben S. Bernanke, 'The Economic Outlook', testimony before the Joint Economic Committee, U.S. Congress, May 22, 2013 (web page of the Board of Governors)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "mp85_82": {
+   "url": "https://www.academicwebpages.com/preview/mehra/pdf/The%20Equity%20Premium%20A%20Puzzle.pdf",
+   "format": "image",
+   "sha256": "e6bf90481b9a05c91caa1f465038dfbb014ab392715562e7a3a35fd6fb25890b",
+   "version": "Rajnish Mehra and Edward C. Prescott, 'The Equity Premium: A Puzzle', Journal of Monetary Economics 15 (1985), pp. 145-161 (a scan of the journal pages on Mehra's web page; the text layer spaces the letters, so a quotation is found on its page once spaces and hyphens are removed; printed page = PDF page + 144)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "mp88_82": {
+   "url": "https://www.academicwebpages.com/preview/mehra/pdf/EP%20Solution.pdf",
+   "format": "image",
+   "sha256": "c5bba749d785c452c0f20c5d31c3b0697a46703b08082839233e5998dda05894",
+   "version": "Rajnish Mehra and Edward C. Prescott, 'The Equity Risk Premium: A Solution?', Journal of Monetary Economics 22 (1988), pp. 133-136 (a scan of the journal pages on Mehra's web page; found once spaces and hyphens are removed; printed page = PDF page + 132)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "mp03_82": {
+   "url": "https://www.academicwebpages.com/preview/mehra/pdf/epp_retrospect.pdf",
+   "format": "pdf",
+   "sha256": "1c285820cfc0157228a99da1afd6effc87482140def0019f2fa514fb23abcad8",
+   "version": "Rajnish Mehra and Edward C. Prescott, 'The Equity Premium in Retrospect', in G. M. Constantinides, M. Harris and R. M. Stulz (eds), Handbook of the Economics of Finance, vol. 1B, Elsevier, 2003, chapter 14, pp. 889-938 (PDF on Mehra's web page; printed page = PDF page + 888)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "barro06_82": {
+   "url": "https://dash.harvard.edu/bitstream/handle/1/3208215/Barro_RareDisasters.pdf",
+   "format": "pdf",
+   "sha256": "094b3a11ddd2bf45bd62bcfc3b5385a881ac6455e759f0422e5add5e9ce222a5",
+   "version": "Robert J. Barro, 'Rare Disasters and Asset Markets in the Twentieth Century', Quarterly Journal of Economics 121(3), 2006, pp. 823-866 (the published pages in Harvard University's DASH repository, terms 'Other Posted Material (LAA)'; a cover page added, then printed page = PDF page + 821)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "burnside11_82": {
+   "url": "https://people.duke.edu/~acb8/lvcomment7.pdf",
+   "format": "pdf",
+   "sha256": "3080728c837dd16e446f42e154d7960de931249f8fd1c03dba9368046f28dd8f",
+   "version": "Craig Burnside, 'The Forward Premium is Still a Puzzle: a comment on “The Cross-Section of Foreign Currency Risk Premia and Consumption Growth Risk”', March 2011 (the author's PDF on his Duke web page; published in the American Economic Review 101(7), 2011, pp. 3456-3476; the title page unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bisqr24_82": {
+   "url": "https://www.bis.org/publications/qr-202409/carry-off-carry-on",
+   "format": "html",
+   "sha256": "c6415a55372fa2fb22c3532858f043fc6d348621a7e5274f05cb5cfe55245f78",
+   "version": "Bank for International Settlements, 'Carry off, carry on', BIS Quarterly Review, September 2024, 16 September 2024 (web page of the chapter, with its boxes)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bisbull90_82": {
+   "url": "https://www.bis.org/publications/bulletin-90-market-turbulence-and-carry-trade-unwind-august-2024",
+   "format": "html",
+   "sha256": "2506c04a81e289ee38c92c00f75d9f593d7ed90cba23abd51155264d93568598",
+   "version": "Matteo Aquilina, Marco Lombardi, Andreas Schrimpf and Vladyslav Sushko, 'The market turbulence and carry trade unwind of August 2024', BIS Bulletin No 90, 27 August 2024 (web page with the key takeaways)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bojrev24_82": {
+   "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2024/k241219b.pdf",
+   "format": "pdf",
+   "sha256": "17bcf918f5ff16975c56e4bb13ee4eb035a5d648dbc900fd1456222707126d53",
+   "version": "Bank of Japan, 'Review of Monetary Policy from a Broad Perspective', December 2024 (English translation; the copy Chapter 67 read, bibliography item boj2024c; the cover unnumbered, then printed page = PDF page - 7)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "frankel14_82": {
+   "url": "https://research.hks.harvard.edu/publications/getFile.aspx?Id=1016",
+   "format": "pdf",
+   "sha256": "4855108cb969c3cbe2dffd3425def283a14502b76c6c29cfd11d7044aceedec3",
+   "version": "Jeffrey A. Frankel, 'Effects of Speculation and Interest Rates in a “Carry Trade” Model of Commodity Prices', Harvard Kennedy School Faculty Research Working Paper RWP13-022, January 2014 (revised from June and November 2013; forthcoming in the Journal of International Money and Finance 42, 2014, pp. 88-112; the cover and the abstract page unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "coch11_82": {
+   "url": "https://www.johnhcochrane.com/s/discount_rates_jf-wp3y.pdf",
+   "format": "pdf",
+   "sha256": "5c1196dcf366518c6860db5f8d79b80c9c5e9d7cebce46b61183ba4007238a3a",
+   "version": "John H. Cochrane, 'Presidential Address: Discount Rates', Journal of Finance 66(4), August 2011, pp. 1047-1108 (the journal pages on Cochrane's web page; printed page = PDF page + 1045)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "cleve26_82": {
+   "url": "https://www.clevelandfed.org/indicators-and-data/inflation-expectations",
+   "format": "html",
+   "sha256": "a6a7535670a6a5c73f2ef62a3cc56ece9fc4c4cc0aea8a0248c691b308157bac",
+   "version": "Federal Reserve Bank of Cleveland, 'Inflation Expectations' (web page, last updated December 10, 2026; licensed under Creative Commons Attribution-ShareAlike 4.0 International)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "nyfedterms_82": {
+   "url": "https://www.newyorkfed.org/privacy/termsofuse",
+   "format": "html",
+   "sha256": "0fda5bedb293a2a2c82ac0b24a982057ad1b112fa9efbc631416aeb1f3ce38c2",
+   "version": "Federal Reserve Bank of New York, Terms of Use (web page, last updated 6/9/2023)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

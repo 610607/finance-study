@@ -142,7 +142,8 @@ def told(ch: str, words: str) -> list[float]:
 # The data: gilts, JGBs and AMECO (this chapter's); H.15 (Chapter 70); the BIS (Chapter 74)
 def _data(name: str) -> tuple[pd.DataFrame, dict]:
     df, m = load_snapshot(name)
-    assert m["used_in"] == [75] and m["fetch"] == FETCH and m["retrieved"] == "2026-12-17", name
+    assert m["used_in"] == ([75, 82] if name == "fiscal75_jgb" else [75]), name    # Chapter 82 retells two days
+    assert m["fetch"] == FETCH and m["retrieved"] == "2026-12-17", name
     assert "@" not in str(m)
     return df, m
 

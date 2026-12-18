@@ -6,7 +6,8 @@
  "retrieved": "2026-12-17",
  "license": "Public Data License (Version 1.0; PDL 1.0), as the Ministry's notice states (quoted in the license of mof_jgb_curves, read 2026-10-14). PDL 1.0 allows reuse with a source citation and a statement of any editing.",
  "used_in": [
-  75
+  75,
+  82
  ],
  "fetch": "data/fetch/fiscal75.py",
  "citation": "Source: Ministry of Finance, Japan, 'Interest Rate' (jgbcme_all.csv); rows and columns selected by this project (bibitem mof2026jgb of Chapter 75)",
