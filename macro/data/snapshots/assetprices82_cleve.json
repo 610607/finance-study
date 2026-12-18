@@ -1,0 +1,24 @@
+{
+ "title": "The Federal Reserve Bank of Cleveland's 10-year expected inflation, real risk premium, inflation risk premium and real interest rate, monthly, January 1982 to December 2026 (Chapter 82)",
+ "source": "Federal Reserve Bank of Cleveland, 'Inflation Expectations', inflation-expectations.xlsx",
+ "url": "https://www.clevelandfed.org/-/media/files/webcharts/inflationexpectations/inflation-expectations.xlsx?sc_lang=en",
+ "series": "date (ISO, the first day of the month, as the workbook's column 'Model Output Date' stores it); ei10: '10 year Expected Inflation'; rrp10: 'Real Risk Premium'; irp10: 'Inflation Risk Premium' (the sheet 'Ten-year Expected Chart', percent); rr10: 'Real Rate 10-year' of the sheet 'Real Interest Rate' (a fraction, as the workbook stores it: 0.022671 is 2.2671 percent); the floats as stored, written by repr",
+ "retrieved": "2026-12-18",
+ "license": "Creative Commons Attribution-ShareAlike 4.0 International: 'This work by Federal Reserve Bank of Cleveland is licensed under Creative Commons Attribution-ShareAlike 4.0 International' (row cl_licence of assetprices82_facts). The book credits the Bank (bibitem cleveland2026), says what it changed (four columns of two sheets, the dates in ISO form) and keeps this snapshot under the same licence.",
+ "used_in": [
+  82
+ ],
+ "fetch": "data/fetch/assetprices82.py",
+ "citation": "cleveland2026",
+ "notes": "Modified (CC BY-SA 4.0): four columns of two sheets of the workbook; dates written in ISO form; the rows of January 1982 to December 2026. The model's inputs are Treasury yields, inflation data, inflation swaps and survey-based measures of inflation expectations (row cl_inputs); TIPS yields are not among them (row cl_tipsnot). checks/check_ch82.py takes the months the text names, the mean and the extremes of irp10 and compares rr10 with the monthly 10-year TIPS yield of stagnation_us (H.15).",
+ "documents": {
+  "cleve_xlsx82": {
+   "url": "https://www.clevelandfed.org/-/media/files/webcharts/inflationexpectations/inflation-expectations.xlsx?sc_lang=en",
+   "format": "xlsx",
+   "sha256": "7ede302fe74cd1f595a406e9aa2a134775cb186eeb4c193ea9afa442ac5ea167",
+   "version": "Federal Reserve Bank of Cleveland, inflation-expectations.xlsx (188,083 bytes), the workbook of the page 'Inflation Expectations' last updated December 10, 2026: monthly model output from January 1982 to December 2026",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "title": "The New York Fed's ACM decomposition of the 10-year Treasury yield, every business day from 1 May to 30 September 2013 (Chapter 82)",
+ "source": "Federal Reserve Bank of New York, 'Treasury Term Premia' (the ACM model of Adrian, Crump and Moench), ACMTermPremium.xls",
+ "url": "https://www.newyorkfed.org/medialibrary/media/research/data_indicators/ACMTermPremium.xls",
+ "series": "date (ISO; the workbook prints 01-May-2013); y10: ACMY10, the fitted 10-year zero-coupon yield; tp10: ACMTP10, the 10-year term premium; rny10: ACMRNY10, the 10-year risk-neutral yield (percent, the floats as the workbook stores them, written by repr); y10 = tp10 + rny10 to 1e-6",
+ "retrieved": "2026-12-18",
+ "license": "The Federal Reserve Bank of New York's Terms of Use (row ny_share of assetprices82_facts): 'In general, the New York Fed intends for Website visitors to have permission to use and share Content.' The attribution format (row ny_format): '© [year] Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org.'; modified content must be labelled (row ny_label). The book's bibliography item acm2026 gives the attribution and says what the book changed: three columns of the workbook, the dates written in ISO form, the rows of the span kept.",
+ "used_in": [
+  82
+ ],
+ "fetch": "data/fetch/assetprices82.py",
+ "citation": "acm2026",
+ "notes": "Modified (the New York Fed's Terms of Use): three columns of the sheet 'ACM Daily' and the business days from 2013-05-01 to 2013-09-30; dates written in ISO form. The same workbook as assetprices82_acm (see its notes on re-estimation). checks/check_ch82.py takes the days the text names (21 May, 5 September) and the changes between them; figsrc/fig_ch82.py draws fig:ap_taper.",
+ "documents": {
+  "acm_xls82": {
+   "url": "https://www.newyorkfed.org/medialibrary/media/research/data_indicators/ACMTermPremium.xls",
+   "format": "xls",
+   "sha256": "726f633a54664b4aa4e46961420ff209c69d4a0cadda68fa174ac735cb3f6464",
+   "version": "Federal Reserve Bank of New York, ACMTermPremium.xls (10,186,240 bytes): the sheets 'ACM Monthly' (June 1961 to November 2026) and 'ACM Daily' (14 June 1961 to 16 December 2026), with the fitted yields (ACMYnn), the term premiums (ACMTPnn) and the risk-neutral yields (ACMRNYnn) for maturities of 1 to 10 years",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
