@@ -274,7 +274,7 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 72
+N_QUOTED = 75
 # printed page = PDF page + offset
 OFFSETS = {"taylor18_83": 0, "cg18_83": 0, "gdl18_83": 0, "indecpol_83": 0}
 WEB = ("hac2024_83", "cepo25_83", "bcrapage_83")
@@ -567,7 +567,12 @@ def arcs(F, Y, Q):
     fall = "越落越远" if r_("CHN", 1870) > r_("CHN", 1913) > r_("CHN", 1950) else "?"
     say(f"中国的起点{low}，而且{fall}")
     said("1961 年是最低的 4.8\\%（本书的计算）", int(c.idxmin()), c.min())
-    said("此后它开始追赶，2022 年是美国的 32.9\\%，是 1870 年以来最高的（本书的计算）", 2022, r_("CHN", 2022), 1870)
+    flat = c.loc[1961:1978]
+    still = "变化不大" if flat.max() - flat.min() < 1.5 and flat.notna().all() else "?"
+    years_ = {1: "十", 2: "十几"}[1 + (1978 - 1961 > 10)]
+    said(f"此后{years_}年{still}，1978 年也只有 6.0\\%（本书的计算）", 1978, r_("CHN", 1978))
+    assert 10 < 1978 - 1961 < 20 and r_("CHN", 2000) > 1.5 * r_("CHN", 1978)       # 再往后才追了上来
+    said("再往后它才追了上来，2022 年是美国的 32.9\\%，是 1870 年以来最高的（本书的计算）", 2022, r_("CHN", 2022), 1870)
     assert c.idxmax() == 2022
     tell("ch81_datareliability", "Bolt 与 van Zanden 2020 年按 Wu（2014）的估计更新了中国的序列", "\\chref{ch:datareliability}讲过，")
     tell("ch81_datareliability", "1952—2011 年中国的平均增长低于此前的官方数", "按这些估计，")
@@ -576,6 +581,7 @@ def arcs(F, Y, Q):
 
 def japan(F, Y, Q):
     tell("ch24_periphery", "日本 1882 年设日本银行，1897 年用甲午赔款换来的英镑改用金本位", "\\chref{ch:periphery}讲过，")
+    tell("ch24_periphery", "日本 1899 年改用英镑发债", "那一章也讲过，", "。")      # Japan once borrowed in sterling
     tell("ch30_alternatives", "日本 1931 年 12 月禁止黄金出口，日元一年里对美元贬值约六成", "\\chref{ch:alternatives}讲过，")
     tell("ch30_alternatives", "高桥是清（1854—1936）第五次出任大藏大臣", "那一章也讲过，那个月")
     assert "1931 年 12 月 13 日" in chapter("ch30_alternatives")                  # 那个月
@@ -593,21 +599,21 @@ def japan(F, Y, Q):
     tell("ch67_abenomics", "通胀一度回升，但 2022 年以前，涨幅只在加税那一年到过 2\\%", "那一章也讲过，")
     tell("ch01_intro", "2026 年第一季度，日本一般政府发行的债券面值 1,267 万亿日元，其中以外币计价的只有 1.0 万亿日元，占 0.08\\%。",
          "第一层是恒等式。\\chref{ch:intro}讲过，")
-    say("付不出外币的危机，不在日本的选项里（本书的解读）。第二层是行为，债主多在国内。")
+    say("付不出外币的危机，不在今天日本的选项里（本书的解读）。第二层是行为，债主多在国内。")
     tell("ch01_intro", "2026 年 6 月末，中央政府债券（含财投债）有 46.70\\% 在日本银行手里", "那一章也讲过，")
     assert "财投债，那也是日本政府发行的债券" in chapter("ch01_intro")
     say("财投债也是日本政府发行的债券。")
     tell("ch01_intro", "除日本银行以外，国内的机构与家庭合计 45.36\\%；海外持有 7.94\\%，不到一成")
     tell("ch01_intro", "货币主导还是财政主导，仍有争议", "第三层是闭合，即谁让步。\\chref{ch:intro}的说法是，")
-    w = told("ch35_reconstruction", "批发物价涨到 55.1 倍")[0]
-    assert 20 <= w < 100                                                          # 几十倍
-    said("日本两种情形都有过：1930 年代由日本银行承购国债，战后物价涨了几十倍；道奇计划又用预算的盈余把通胀压了下去（本书的解读）", 1930)
+    tell("ch30_alternatives", "日本银行的承购成了战时通胀的通道", "日本两种情形都有过：\\chref{ch:alternatives}讲过，",
+         "；道奇计划又用预算的盈余把通胀压了下去（本书的解读）。")
+    assert "1949 年道奇计划带来预算的盈余" in chapter("ch35_reconstruction")
     tell("ch01_intro", "按国际清算银行（BIS）的统计", "第四层是数据。\\chref{ch:intro}讲过，")
     tell("ch01_intro", "日本一般政府的债务按面值计，2020 年末是 GDP 的 220.3\\%，2026 年第一季度是 193.6\\%",
          "按国际清算银行（BIS）的统计，")
     said("同一季度按市值计是 175.6\\%", told("ch01_intro", "按市值计是 175.6\\%")[0])
     say("借本币，危机就换了样子（本书的解读）。付不出外币的违约不在选项里，剩下的风险是通胀与利率（本书的解读）。")
-    said("日本两样都经历过，战后是通胀，1990 年代以后是零利率与通缩（本书的概括）", 1990)
+    said("日本战后经历过通胀；1990 年代以后却是零利率与通缩，利率的风险到近年才露头（本书的概括）", 1990)
     tell("ch75_fiscaldominance", "2026 年，日本的十年期收益率一度升到 3\\% 以上", "\\chref{ch:fiscaldominance}讲过，")
 
 
@@ -644,7 +650,7 @@ def argentina(F, Y, Q):
     say("《兑换法》下的阿根廷就是一种货币局（本书的解释）。")
     tell("ch61_emcrises", "阿根廷 2002 年，货币局掩盖的美元负债让退出的代价极高", "那一章也讲过，")
     tell("ch61_emcrises", "比索跌去七成以上，每 1 美元负债按市场汇率折成比索多 2.3 倍以上，银行与企业的资产负债表随之崩溃", "那一章还讲过，")
-    say("Glaeser、Di Tella 与 Llach 数过这些违约。")
+    say("Glaeser、Di Tella 与 Llach 举过阿根廷的三次违约。")
     has("gd_default", "debt in 1890 (with a constitutional government), 1982 (military government)")
     has("gd_regimes", "2001 (democracy)")
     said("他们说，阿根廷在 1890 年、1982 年与 2001 年都对公债违约过", *F["gd_default"], F["gd_regimes"][0])
@@ -665,6 +671,10 @@ def argentina(F, Y, Q):
     say("他们说，这也是阿根廷相对下降最快的时期")
     say("用四层来读（本书的解读）。第一层，借的是黄金与美元，付不出外币就在选项里。第二层，人们一次次学会保护自己，抢先涨价、换成美元。")
     tell("ch52_hyperinflation", "阿根廷的《兑换法》用法律管住了中央银行，十年后的崩溃出在财政上", "第三层，\\chref{ch:hyperinflation}的解读是，")
+    # the other reading of 2001 that Chapter 61 tells (the BIS's reasons)
+    tell("ch61_emcrises", "国际清算银行列了几条原因", "这次崩溃，\\chref{ch:emcrises}讲过另一种读法：", "。")
+    tell("ch61_emcrises", "一是阿根廷很封闭，负债又重", "", "。")
+    tell("ch61_emcrises", "二是公私部门都有大量美元负债，挣美元的资产却很少", "", "。第四层是数据")
     say("第四层是数据，阿根廷当年到底有多富，说法不一。")
     has("ta_1913", "at its relative peak", "at most 70–80% of US or UK levels")
     said("Taylor 说，即使在 1913 年这个相对的高点，阿根廷的收入至多是美国或英国的 70\\%—80\\%", *F["ta_1913"])
@@ -691,14 +701,19 @@ def case_arg(F, Y, Q):
     said("阿根廷放松管制与国家转型部 2025 年 4 月 14 日发了一份公告", d[1], 4, d[0])
     has("cp_dec2023", "diciembre de 2023", "fuerte inestabilidad económica"), has("cp_gap", "brecha cambiaria superior al")
     said("按这份公告，2023 年 12 月经济很不稳定，官方汇率与平行市场汇率之差超过 170\\%", F["cp_dec2023"][0], 12, F["cp_gap"][0])
+    said("也就是说，平行市场上一美元的比索价格，是官方的 2.7 倍以上（本书的计算）", 1 + F["cp_gap"][0] / 100)
     say("官方汇率一次调整，缩小了与平行市场的差（本书的解读）。")
+    assert fx("2023-12-13") / fx("2023-12-12") < 1 + F["cp_gap"][0] / 100       # 缩小了，没有抹平
     k = cpi()
     say("阿根廷国家统计与普查局（INDEC）编的全国消费物价")
     said("2023 年 12 月一个月涨了 25.5\\%", 2023, 12, k.loc["2023-12", "mom"])
     assert k["mom"].idxmax() == "2023-12"
-    said("年涨幅 2024 年 4 月最高，是 289.4\\%", 2024, 4, k["yoy"].max())
+    said("这一轮的年涨幅 2024 年 4 月最高，是 289.4\\%", 2024, 4, k["yoy"].max())
     assert k["yoy"].idxmax() == "2024-04"
     said("2025 年 1 月，月涨幅降到 2.2\\%", 2025, 1, k.loc["2025-01", "mom"])
+    has("cp_credit", "mejoró notablemente", "ajuste fiscal y estabilización monetaria", "Gobierno nacional")
+    who = "政府" if "Ministerio de Desregulación y Transformación del Estado" in version("cepo25_83") else "?"   # a ministry speaks
+    say("放松管制与国家转型部说，经济明显好转，靠的是政府的财政调整与货币稳定政策", f"这是{who}自己的说法（本书的解读）。")
     said("\\figref{fig:longarcs_arg}画出了 2017 年以来的年涨幅与月涨幅", int(k["mom"].first_valid_index()[:4]))
     ci = F["cp_inflation"]                                                     # the Ministry's page gives the same two
     assert (ci[0], ci[2]) == (k.loc["2023-12", "mom"], k.loc["2025-01", "mom"]) and (ci[1], ci[3]) == (2023, 2025)
@@ -716,7 +731,16 @@ def case_arg(F, Y, Q):
     has("cp_monday", "este lunes")
     say("管制后放。按同一份公告，政府在前一个星期五宣布，取消个人买美元的管制")
     has("cp_imf", "acuerdo con el Fondo Monetario Internacional", "fortalecerá las reservas")
-    say("公告也提到，政府与国际货币基金组织签了协议，以加强储备")
+    d = F["cp_dnu"]
+    has("cp_dnu", "publicado hoy", "derogó"), has("cp_exporters", "mercado oficial", "operaciones con bonos")
+    assert F["cp_date"][0] == 14                                                 # hoy: the page's date
+    said(f"14 日，政府又用第 {d[0]:.0f}/{d[1]:.0f} 号必要与紧急法令，废除了 2023 年的第 {d[2]:.0f}/{d[3]:.0f} 号法令", F["cp_date"][0],
+         d[0], d[1], d[3], d[2], d[3])
+    say("必要与紧急法令是阿根廷总统发布、有法律效力的法令（本书的解释）。")
+    said(f"第 {d[2]:.0f}/{d[3]:.0f} 号法令给出口商定了特别制度：外汇的 80\\% 走官方市场，其余 20\\% 通过债券交易换汇", d[2], d[3],
+         *F["cp_exporters"])
+    assert sum(F["cp_exporters"]) == 100
+    say("放松管制与国家转型部在公告里还提到，政府与国际货币基金组织签了协议，以加强储备")
     said("批发参考汇率从 4 月 11 日的 1,078.375 比索升到 14 日的 1,182.4167 比索，涨了 9.6\\%（本书的计算）", 4, 11, fx("2025-04-11"),
          14, fx("2025-04-14"), p["apr"])
     still = "没有降下来" if k.loc["2026-11", "yoy"] >= k.loc["2025-12", "yoy"] else "?"
@@ -726,6 +750,9 @@ def case_arg(F, Y, Q):
     said("2023 年 12 月到 2026 年 11 月，消费物价涨到原来的 3.67 倍（本书的计算）", 2023, 12, 2026, 11, p["cpi3"])
     said("一美元的比索价格，从 2023 年 12 月 13 日到 2026 年 12 月 17 日只涨到约 2.02 倍，最后一天是 1,617.6793 比索（本书的计算）",
          2023, 12, 13, 2026, 12, 17, p["fx3"], fx("2026-12-17"))
+    more = "多" if p["cpi3"] > p["fx3"] else "少"
+    real = "升值" if p["cpi3"] > p["fx3"] else "贬值"
+    say(f"物价涨得比汇率{more}，比索实际{real}了，这还没有扣除美国自己的通胀（本书的解读）。")
     tell("ch48_ratex", "阿根廷 1978—1981 年预先公布汇率，通胀降得比贬值慢，比索实际升值，储备流失")
     say("这一次会不会重演，写作时还看不出来（本书的解读）。")
 
@@ -752,10 +779,12 @@ def compare_arg(F, Y, Q):
          k.loc["2023-12", "mom"])
     said("\\cmprow{汇率}{钉住美元，十年后比索跌去七成以上}{先贬值过半，2025 年 4 月取消个人购汇管制", 2025, 4)
     assert 2002 - 1991 >= 10                                                     # 十年后
-    said("\\cmprow{后来}{十年后的崩溃出在财政上}{2026 年 11 月，年涨幅仍有 31.9\\%", 2026, 11, k.loc["2026-11", "yoy"])
+    told("ch52_hyperinflation", "十年后的崩溃出在财政上"), told("ch61_emcrises", "公私部门都有大量美元负债")   # 两种读法
+    said("\\cmprow{后来}{十年后崩溃，原因有财政与美元负债两种读法}{2026 年 11 月，年涨幅仍有 31.9\\%", 2026, 11,
+         k.loc["2026-11", "yoy"])
     assert k.loc["2026-11", "yoy"] < k["yoy"].max() / 5                           # 降了一大截
     still = "没有降下来" if k.loc["2026-11", "yoy"] >= k.loc["2025-12", "yoy"] else "?"
-    said(f"\\cmpsum{{1991 年靠法律钉住汇率，财政没有跟上；2023 年以后先调财政，通胀降了一大截，最后一段还{still}（本书的概括）。}}",
+    said(f"\\cmpsum{{1991 年靠法律钉住汇率，十年后崩溃；2023 年以后先调财政，通胀降了一大截，最后一段还{still}（本书的概括）。}}",
          1991, 2023)
 
 
@@ -769,6 +798,10 @@ def china(F, Y, Q):
     tell("ch72_chinacredit", "每样都管住一部分：汇率有管理地浮动，资本项目按自己的日程表开放，利率由国内定",
          "此后的办法，按\\chref{ch:chinacredit}的概括，是")
     tell("ch72_chinacredit", "到 2015 年 8 月，一年里少了 3000 多亿美元", "管不住的部分变成了储备的增减：")
+    # the qualification Chapter 72 gives next to the fall, with its speaker
+    assert "一年里少了 3000 多亿美元，易纲说其中一块只是估值的变化" in chapter("ch72_chinacredit")
+    assert "出席的有副行长、国家外汇管理局局长易纲（1958 年生）" in chapter("ch72_chinacredit")
+    said("当时的人民银行副行长易纲（1958 年生）说，其中一块只是估值的变化", *told("ch72_chinacredit", "易纲（1958 年生）"))
     tell("ch72_chinacredit", "中国非金融部门的债务 2008 年第四季度是 GDP 的 133.0\\%", "按国际清算银行的数据，")
     tell("ch72_chinacredit", "2026 年第二季度，这个比率是 303.8\\%")
     say("用四层来读（本书的解读）。第一层，债主要在国内，管住资本以后，外部的挤兑先打在储备上。",
@@ -790,15 +823,16 @@ def compare_section(F, Y, Q):
     said("恒等式 & 外币债只占政府债券的 0.08\\% & 黄金（1890 年）与美元（1980 年代、2001 年）的债 & 债主要在国内", share, 1890, 1980,
          F["gd_regimes"][0])
     said("行为 & 日本银行持有 46.70\\% & 人们学会了抢先涨价 & 地方与企业的预算约束软", hold)
-    say("闭合 & 货币主导还是财政主导，仍有争议 & 十年后的崩溃出在财政上 & 管住资本，利率由国内定")
-    said("数据 & 面值 193.6\\%，市值 175.6\\%（GDP 的百分比） & 1913 年到底多富，说法不一 & 增长每年高估 0.6 到 1.8 个百分点", face, mkt,
+    say("闭合 & 货币主导还是财政主导，仍有争议 & 十年后崩溃，一种读法是出在财政上 & 管住资本，利率由国内定")
+    said("数据 & 面值 193.6\\%，市值 175.6\\%（GDP 的百分比） & 1913 年到底多富，说法不一 & 增长可能每年高估 0.6 到 1.8 个百分点", face, mkt,
          1913, lo, hi)
     said("\\datasource{本章与第 1、52、61、72 章所引的史料与数据，包括国际清算银行与日本银行的统计、Taylor（2018）以及 Glaeser、Di Tella 与 Llach（2018）。各格的出处见正文。}",
          1, 52, 61, 72, 2018, 2018)
     say("\\begin{compare}{借本币与借外币}{日本}{阿根廷}")
     said("\\cmprow{主要的债}{外币债只占政府债券的 0.08\\%}{1890 年是黄金，1980 年代与 2001 年是美元}", share, 1890, 1980, 2001)
-    said("\\cmprow{本币贬值时}{1931 年 12 月以后，日元一年里对美元贬值约六成}{2002 年，比索跌去七成以上}",
-         *told("ch30_alternatives", "1931 年 12 月禁止黄金出口，日元一年里对美元贬值约六成"), 2002)
+    said("\\cmprow{本币贬值时}{2013 年日元对美元贬值 21\\%}{2002 年，比索跌去七成以上，每 1 美元负债按市场汇率折成比索多 2.3 倍以上}",
+         *told("ch67_abenomics", "2013 年日元对美元贬值 21\\%"), 2002,
+         *told("ch61_emcrises", "比索跌去七成以上，每 1 美元负债按市场汇率折成比索多 2.3 倍以上"))
     said("\\cmprow{最坏的时候}{1944—1948 年批发物价涨到 55.1 倍", *told("ch35_reconstruction", "1944—1948 年，日本银行券的平均发行额增加到 20 倍，批发物价涨到 55.1 倍")[:2],
          told("ch35_reconstruction", "批发物价涨到 55.1 倍")[0])
     said("{1890 年、1982 年与 2001 年对公债违约", *F["gd_default"], F["gd_regimes"][0])
@@ -812,8 +846,8 @@ def theories(F, Y, Q):
     said("阿根廷 1991 年选了固定汇率与资本流动（本书的解读）", 1991)
     tell("ch61_emcrises", "钉住别国货币的经济，货币条件由别人决定", "\\chref{ch:emcrises}讲过，")
     say("中国选了管住资本，日本选了浮动（本书的概括）")
-    tell("ch51_latamdebt", "阿根廷用纸比索的收入还黄金的债", "\\textbf{货币错配也到处成立。}\\chref{ch:latamdebt}讲过，", "，比索一贬值，债务就变重")
-    say("日本几乎没有外币债，这一条在日本没有用武之地（本书的解读）")
+    tell("ch24_periphery", "阿根廷用纸比索的收入还黄金的债，比索一贬值，债务就变重", "\\textbf{货币错配也到处成立。}\\chref{ch:periphery}讲过，")
+    say("今天的日本几乎没有外币债，这一条在今天的日本没有用武之地（本书的解读）")
     said("\\textbf{印钱必然通胀，只在特定制度下成立。}阿根廷 1989 年与日本战后，印钱都带来了高通胀（本书的概括）", 1989)
     said("日本 2013 年以后基础货币翻番，涨幅只在加税那一年到过 2\\%（\\chref{ch:abenomics}）",
          told("ch67_abenomics", "2013 年，政府与日本银行一起宣布了体制转变")[0], told("ch67_abenomics", "涨幅只在加税那一年到过 2\\%")[0])
@@ -838,10 +872,10 @@ def example(F, Y, Q):
     assert abs(hold + dom + abroad - 100) < 0.02
     said("第二层：日本国债有 46.70\\% 在日本银行，国内其他持有者 45.36\\%，海外 7.94\\%，债主很少会一起跑出国去（本书的解读）",
          hold, dom, abroad)
-    say("第三层：货币主导还是财政主导，仍有争议（\\chref{ch:fiscaldominance}）；阿根廷十年后的崩溃出在财政上，日本的问题也在财政，不在汇率（本书的解读）")
+    say("第三层：货币主导还是财政主导，仍有争议（\\chref{ch:fiscaldominance}）；阿根廷十年后的崩溃，一种读法是出在财政上，日本的问题也在财政，不在汇率（本书的解读）")
     face, mkt = told("ch01_intro", "按面值计是 GDP 的 193.6\\%，按市值计是 175.6\\%")
     said("第四层：面值 193.6\\%，市值 175.6\\%，同一笔债，量法不同就差 18.0 个百分点（本书的计算）", face, mkt, face - mkt)
-    say("结论：变成阿根廷，在第一层就不成立；靠通胀还债会不会发生，在第三层仍不确定（本书的解读）")
+    say("结论：像阿根廷那样付不出外币，在第一层就不成立；靠通胀还债会不会发生，在第三层仍不确定（本书的解读）")
     said("最大的不确定是利率：2026 年，十年期收益率一度升到 3\\% 以上，旧债换新债时利息会增加（本书的解读）",
          *told("ch75_fiscaldominance", "2026 年，日本的十年期收益率一度升到 3\\% 以上"))
     assert "\\label{ch:fiscaldominance}" in (ROOT / "zh" / "ch75_fiscaldominance.tex").read_text(encoding="utf-8")
@@ -861,17 +895,25 @@ def debate(F, Y, Q):
     has("cg_1910", "By 1910"), has("cg_wage70", "about 70% higher in Chicago", "substantially less than the gap")
     said("到 1910 年，芝加哥的实际工资约高 70\\%，比 1890 年或今天的差距小得多", F["cg_1910"][0], F["cg_wage70"][0], 1890)
     has("cg_enrol", "broadly similar after 1884 Argentine education reform")
-    said("两座城市的入学率在 1884 年阿根廷的教育改革以后大体相近", F["cg_enrol"][0])
+    said("两座城市的入学率在 1884 年阿根廷的教育改革以后看来大体相近", F["cg_enrol"][0])
     has("cg_educated", "seem to have been much less educated")
     say("可是进入布宜诺斯艾利斯的成年人，受的教育看来少得多")
     has("cg_migrants", "much better educated")
     say("他们说，主要原因是美国从乡村进城的人受的教育好得多")
     has("cg_german", "German immigrants, who were relatively well educated"), has("cg_spain", "Spain and Italy")
-    say("芝加哥还有较多受过教育的德国移民，布宜诺斯艾利斯的移民多来自教育较差的西班牙与意大利")
+    say("芝加哥还有较多教育较好的德国移民，布宜诺斯艾利斯的移民多来自教育较差的西班牙与意大利")
     said("两个数取自然对数以后的差，叫\\textbf{对数点}（log points）；差 1 个对数点，约是 2.7 倍（本书的计算）", 1, math.e)
     say("Campante 与 Glaeser 用跨国的回归来估")
     has("cg_04", "initial income levels would only predict a 0.4 log point"), has("cg_fifth", "one-fifth of the total difference")
-    said("按 1900 年的收入，阿根廷今天只该比美国低约 0.4 个对数点，约为实际差距的五分之一", 1900, F["cg_04"][0])
+    has("cg_49", "about 49%")
+    said("按 1900 年的收入，阿根廷今天只该比美国低约 0.4 个对数点，也就是美国高出约 49\\%", 1900, F["cg_04"][0], F["cg_49"][0])
+    assert abs((math.exp(F["cg_04"][0]) - 1) * 100 - F["cg_49"][0]) < 0.5         # e^0.4 - 1
+    # their fifth: 49% against the gap in per cent (PDF p. 24). Their "today" is GDP of 2000 (PDF p. 24); with Maddison 2023
+    # for 2000 the fifth holds in per cent (49% of a gap of ~219%), not in log points (0.4 of ~1.16 is about a third).
+    a = r_("ARG", 2000) / 100
+    by_pct, by_log = (math.exp(F["cg_04"][0]) - 1) / (1 / a - 1), F["cg_04"][0] / -math.log(a)
+    assert abs(by_pct - 0.2) < 0.05 and abs(by_log - 0.2) > 0.1
+    say(f"这约为实际差距的五分之一，比的是{'百分比' if abs(by_pct - 0.2) < abs(by_log - 0.2) else '对数点'}")
     has("cg_range", "ranges from 7.5 to 14.5")
     said("1900 年入学率的系数在 7.5 到 14.5 之间", 1900, *F["cg_range"])
     has("cg_75", "can explain 75% of the"), has("cg_more", "more than")
@@ -881,8 +923,8 @@ def debate(F, Y, Q):
     has("cg_proxy", "tells us nothing about whether schooling is actually determining the gap"),
     has("cg_proxy2", "just proxying for something else")
     say("他们也承认，这个关系本身说明不了，是教育在决定差距，还是教育只代表了别的东西")
-    has("cg_ifthat", "If that lower range of"), has("cg_third", "less than one-third of the difference")
-    say("若按个人层面的估计，教育能解释的不到三分之一")
+    has("cg_ifthat", "If that lower range of"), has("cg_third", "education levels in the U.S.", "less than one-third of the difference")
+    say("若按个人层面研究的估计，美国较高的教育水平能解释的不到三分之一")
     say("另一方主张，差在后来的政策与冲击（本书的概括）")
     has("ta_twofifths", "about two-fifths of that in the rich world Western Europe")
     say("Taylor 拿今天的阿根廷与富裕的西欧比，阿根廷的人均收入约是西欧的五分之二")
@@ -904,13 +946,16 @@ def debate(F, Y, Q):
     said("按 Estevadeordal 与 Taylor（2013）的开放经济模型，贸易税长期使 GDP 降低约 0.2 个对数点", F["ta_et2013"][0],
          F["ta_taxes"][0])
     has("ta_tech", "5% or just 0.050 log points")
-    said("技术引进变慢，再加约 5\\%", F["ta_tech"][0])
+    has("ta_upper", "upper bound")
+    said("技术引进变慢，他算的是上限，也只再加约 5\\%", F["ta_tech"][0])
     has("ta_hazard", "cannot hazard a precise answer")
     say("他说，精确的答案给不出来，只能借模型与计量的估计")
     say("第二笔账是投资。他用 Hall 与 Jones 的办法，把收入的差距拆开")
     has("ta_hj", "following Hall and Jones (1999)")
     say("\\frac{y}{y_0}=\\frac{A}{A_0}\\left(\\frac{\\mathit{MPK}_0}{\\mathit{MPK}}\\right)^{\\alpha/(1-\\alpha)}")
     said("$y$ 是每个劳动者的产出，$A$ 是全要素生产率，$\\mathit{MPK}$ 是资本的边际产品，下标 0 是参照国", 0)
+    has("ta_omitted", "human capital terms are omitted for simplicity")
+    say("他说，为了简单，式里略去了人力资本的项")          # 'additional human capital terms are omitted for simplicity' (PDF p. 8)
     has("ta_alpha", "a = 1/3")
     said("资本份额 $\\alpha$ 取 1/3", *F["ta_alpha"])
     said("这样，指数是 1/2（本书的计算）", wedge()["exp"].numerator, wedge()["exp"].denominator)
@@ -932,7 +977,9 @@ def debate(F, Y, Q):
     say("他把贸易那笔账算作四分之一，两笔账合起来，就解释了差距的一半")
     assert abs(F["ta_taxes"][0] + F["ta_tech"][1] - F["ta_round"][0]) < 1e-9       # 0.200 + 0.050 = 0.250
     has("ta_rare", "macroeconomic rare events"), has("ta_default", "default risk and property rights")
-    say("楔子从哪里来？他举的第一条是宏观上罕见的崩溃，第二条是违约与产权")
+    has("ta_cannot", "cannot quantify every possible channel"), has("ta_scrutiny", "may warrant further scrutiny")
+    say("楔子从哪里来？他说，每一条可能的渠道他都量化不了，只提出几条候选的解释，都值得进一步检验",
+        "他举的第一条是宏观上罕见的崩溃，第二条是违约与产权")
     has("ta_excessive", "often appear excessive given what seem like")
     say("他说，按看来合理的风险厌恶模型，有风险的投资的回报往往显得过高")
     has("ta_mp85", "(Mehra and Prescott 1985)")
@@ -952,10 +999,13 @@ def debate(F, Y, Q):
     say("只看政治的不稳定，它能预测一半以上的差距")
     has("cg_controls", "the coefficient on manufacturing is very small"), has("cg_politics", "politics becomes insignificant")
     say("可是控制了入学率以后，制造业的系数很小，政治变量也不显著")
+    has("cg_channel", "its direct effect", "the connection between education and political instability")
+    both = "既有" if "both because of its direct effect" in quotes()["cg_channel"] else "?"
+    say(f"他们说，人力资本起作用，{both}直接的效果，也通过教育与政治不稳定之间的联系")
     has("cg_natres", "far more dependent on"), has("cg_stage", "set the stage for the declines of the 1930s")
-    said("他们也承认，布宜诺斯艾利斯更依赖自然资源，为 1930 年代资源价格暴跌时的衰退埋下了伏笔", F["cg_stage"][0])
+    said("他们还说，布宜诺斯艾利斯更依赖自然资源，为 1930 年代资源价格暴跌时的衰退埋下了伏笔", F["cg_stage"][0])
     has("ta_deep", "the origins of its legal system"), has("ta_poorly", "may be poorly")
-    say("Taylor 在同一篇论文里也说，地理、殖民经历与法律起源这些\\textbf{深层决定因素}（deep determinants），放在阿根廷也许都不大合适")
+    say("Taylor 在同一篇论文里也说，地理、殖民经历与法律起源这些\\textbf{深层决定因素}（deep determinants），有些放在阿根廷也许不大合适")
     has("ta_school", "by 1900 this"), has("ta_decent", "a decent schooling system")
     said("到 1900 年，阿根廷已是富国，有像样的学校，人力资本在当时也说得过去", F["ta_school"][0])
     has("ta_canada", "Argentina resembled Canada more than Cameroon in 1900.")
@@ -978,12 +1028,12 @@ def debate(F, Y, Q):
     said("他们说，阿根廷 20 世纪的表现令人意外，却不是无法解释的", F["gd_notinexplicable"][0])
     has("gd_outcome", "adverse shocks, and policies that responded to"), has("gd_natres", "only natural-resource-driven prosperity")
     say("那是不利的冲击与应对冲击的政策，打在一个只靠自然资源致富的国家身上的结果")
-    say("Glaeser 是两篇文章的作者之一。至今没有定论。")
+    say("Glaeser 既是导言的作者之一，也是人力资本一方那篇论文的作者之一。至今没有定论。")
 
 
 def sources_box(F, Y, Q):
     has("ta_maddison", "Source: Maddison (2007)"), has("cg_maddison", "Maddison (2008)")
-    said("Taylor 的图用的是 Maddison（2007），Campante 与 Glaeser 用的是 Maddison（2008），本章的图用的是 2023 年版",
+    said("Taylor 画图用的是 Maddison（2007），Campante 与 Glaeser 用的是 Maddison（2008），本章的图用的是 2023 年版",
          F["ta_maddison"][0], F["cg_maddison"][0], 2023)
     said("按 2023 年版，阿根廷 1913 年是美国的 59.9\\%，1896 年一度到 83.0\\%（本书的计算）", 2023, 1913, r_("ARG", 1913), 1896,
          r_("ARG", 1896))
@@ -993,11 +1043,14 @@ def sources_box(F, Y, Q):
     said("Taylor 把 $\\mathit{MPK}$ 高出 50\\% 当作 0.500 个对数点", *F["ta_log"])
     w = wedge()
     said("严格地算，高出 50\\% 是 0.405 个对数点，乘以 1/2 是 0.203（本书的计算）", F["ta_mpk50"][0], w["log50"], 1, 2, w["exact"])
+    said("本章不用这两个数。他们的五分之一按百分比比，入学的 75\\% 按对数点比，两者不能直接相比（本书的解读）", F["cg_75"][1])
+    # 75% is in log points: a coefficient of 7.5 explains 75%, so 10 explains all of it, and 14.5 more than all (rows)
+    assert abs(F["cg_75"][0] / (F["cg_75"][1] / 100) - 10) < 1e-9 and F["cg_more"][0] > 10
     has("cg_abstract", "about 2.25 times more capital per")
     said("Campante 与 Glaeser 在摘要里说，芝加哥每个劳动者的资本约是 2.25 倍", F["cg_abstract"][0])
     has("cg_244", "2.44 times higher in Chicago than in Buenos Aires in 1914")
     has("cg_va", "2.25 times higher in Chicago")
-    said("正文里，1914 年每个劳动者的资本是 2.44 倍、增加值是 2.25 倍", F["cg_244"][1], F["cg_244"][0], F["cg_va"][0])
+    said("正文里，1914 年每个劳动者的资本约是 2.44 倍、增加值看来是 2.25 倍", F["cg_244"][1], F["cg_244"][0], F["cg_va"][0])
     say("本章不用这两个数。")
     said("Llach 的那一篇、Hall 与 Jones（1999）、Berlinski（2003）与 Estevadeordal 与 Taylor（2013）的模型，本书没有读，据 Taylor 的转述",
          F["ta_hj"][0], F["ta_berlinski"][0], F["ta_et2013"][0])
@@ -1005,14 +1058,16 @@ def sources_box(F, Y, Q):
     said("本章用的阿根廷国家统计与普查局的全国消费物价，从 2016 年 12 月开始，以那个月为 100", 2016, 12, k.loc["2016-12", "index"])
     has("in_licence", "licencia Creative Commons"), has("in_repro", "Se permite su reproducción con atribución de la fuente.")
     has("in_site", "INDEC posee la licencia Creative Commons"), has("in_changes", "se cite la fuente primaria y se especifiquen cambios")
-    say("它的许可是知识共享署名，可以复制，要注明出处与改动")
+    say("它用的是知识共享许可，可以复制，要注明出处与改动")
     has("bc_rights", "Todos los derechos reservados")
     say("阿根廷中央银行的网站保留一切权利，本章只用了它的汇率里的五个数")
     assert sum(_rows()["file"] == XLS) == 5
     has("ar_licence", "Creative Commons Atribución 4.0 Internacional")
     said("经济部与放松管制与国家转型部的两份公告，按阿根廷政府网站的知识共享署名 4.0 许可使用", F["ar_licence"][0])
     has("cp_monday", "este lunes"), has("cp_friday", "el viernes")
-    said("取消购汇管制的日期，公告只说前一个星期五，即 2025 年 4 月 11 日（本书的推算）", 2025, 4, 11)
+    said("取消购汇管制的日期，放松管制与国家转型部只说是前一个星期五，即 2025 年 4 月 11 日（本书的推算）", 2025, 4, 11)
+    read = "没有" if not any(w in q for q in quotes().values() for w in ("pobreza", "poverty", "jubilaci", "recesi")) else "?"
+    say(f"这一轮调整的代价，比如衰退、贫困与退休金的实际购买力，本章{read}读到一手的数据，没有写。")   # no row on them
 
 
 def legacy(F, Y, Q):
@@ -1032,8 +1087,8 @@ def takeaways(F, Y, Q):
     said("\\item 按 Maddison 项目，日本 1966 年、中国 2020 年先后超过阿根廷（本书的计算）。阿根廷 1913 年是美国的 59.9\\%，日本 1991 年最高到 84.6\\%。",
          passed("JPN", "ARG"), passed("CHN", "ARG"), 1913, r_("ARG", 1913), int(j.idxmax()), j.max())
     share = told("ch01_intro", "占 0.08\\%")[0]
-    said("\\item 日本借本币，外币债只占政府债券的 0.08\\%；它经历过战后的高通胀，也经历过零利率，2026 年十年期收益率一度升到 3\\% 以上。",
-         share, 2026, 3)
+    said("\\item 日本今天借本币，外币债只占政府债券的 0.08\\%；它经历过战后的高通胀，也经历过零利率，2026 年十年期收益率一度升到 3\\% 以上。",
+         share, *told("ch75_fiscaldominance", "2026 年，日本的十年期收益率一度升到 3\\% 以上"))
     k = cpi()
     said("\\item 阿根廷借黄金与美元，1890 年、1982 年与 2001 年对公债违约；2023 年 12 月一个月物价涨 25.5\\%，2026 年 11 月年涨幅仍有 31.9\\%。",
          *F["gd_default"], F["gd_regimes"][0], 2023, 12, k.loc["2023-12", "mom"], 2026, 11, k.loc["2026-11", "yoy"])
@@ -1044,7 +1099,7 @@ def takeaways(F, Y, Q):
 
 
 def selfcheck(F, Y, Q):
-    say("\\item 按 Maddison 项目，哪一年日本的人均 GDP 超过了阿根廷？", "\\item 为什么说付不出外币的危机不在日本的选项里？")
+    say("\\item 按 Maddison 项目，哪一年日本的人均 GDP 超过了阿根廷？", "\\item 为什么说付不出外币的危机不在今天日本的选项里？")
     said("\\item 2023 年 12 月 13 日，一美元的比索价格涨了多少？", 2023, 12, 13)
     said("\\item 按式~\\eqref{eq:longarcs-wedge}，资本份额取 1/3，$\\mathit{MPK}$ 高出 0.5 个对数点，收入低多少？", *F["ta_alpha"],
          F["ta_log"][1])
@@ -1086,13 +1141,14 @@ def wordnums(F, Y, Q):
             ("为这组", "七", "篇论文", word("gd_seven", "seven")),
             ("几乎是西班牙的", "两倍", "", 2),
             ("", "三", "次分别发生在", len(F["gd_default"]) + len(F["gd_regimes"])),
+            ("举过阿根廷的", "三", "次违约", len(F["gd_default"]) + len(F["gd_regimes"])),
             ("海外持有 7.94\\%，不到", "一成", "", 0.1),
-            ("战后物价涨了", "几十", "倍", 10),
             ("把各种解释归成", "四", "类", word("gd_four", "four")),
             ("其余", "三", "类", word("gd_three", "three")),
             ("下面是专刊里的", "两", "种说法", 2),
             ("约为实际差距的", "五分之一", "", 0.2),
-            ("教育能解释的不到", "三分之一", "", 1 / 3),
+            ("美国较高的教育水平能解释的不到", "三分之一", "", 1 / 3),
+            ("他们的", "五分之一", "按百分比比", 0.2),
             ("阿根廷的人均收入约是西欧的", "五分之二", "", 0.4),
             ("它又解释了差距的", "四分之一", "", wedge()["share"]),
             ("他把贸易那笔账算作", "四分之一", "", F["ta_round"][0] / F["ta_gap"][0]),
@@ -1120,7 +1176,13 @@ HEDGES = (("ta_apocryphal", "possibly", "也许", "它也许是杜撰的"), ("gd
           ("ta_hj5", "about 5%", "约 5", "Hall 与 Jones 用 1988 年"), ("ta_gap", "just under", "将近", "要解释的差距"),
           ("ta_twofifths", "about two-fifths", "约是", "西欧的五分之二"), ("cg_abstract", "about 2.25", "约是", "在摘要里说"),
           ("ta_burden", "rough magnitude", "大致", "1950 年以来"), ("ta_1910", "circa", "前后", "上一次有这个比例"),
-          ("ta_1913", "at most", "至多", "这个相对的高点"), ("gd_inflation", "often", "常常", "通胀居高不下"))
+          ("ta_1913", "at most", "至多", "这个相对的高点"), ("gd_inflation", "often", "常常", "通胀居高不下"),
+          ("cg_enrol", "seem", "看来", "两座城市的入学率"), ("ta_tech", "just", "只", "技术引进变慢"), ("ta_upper", "upper bound", "上限", "技术引进变慢"),
+          ("ta_scrutiny", "may warrant", "值得进一步检验", "候选的解释"),
+          ("ta_cannot", "cannot quantify", "量化不了", "候选的解释"), ("cp_credit", "notablemente", "明显", "货币稳定政策"),
+          ("cg_channel", "political instability", "政治不稳定之间的联系", "人力资本起作用"),
+
+          ("cg_244", "about 2.44", "约是 2.44", "1914 年每个劳动者的资本"), ("cg_va", "appears", "看来", "增加值看来"))
 
 
 # words of the sources the text keeps (a sentence with the anchor keeps the Chinese words): negations, signs, terms
@@ -1130,7 +1192,7 @@ KEPT = (("ta_onlyone", "only one", "只有一个", "反方向的显著例子"), 
         ("gd_westeurope", "little doubt", "少有疑问", "按世界的标准"), ("gd_controversy", "controversy", "有争议", "是否真比西欧富"),
         ("gd_notinexplicable", "not", "不是无法解释的", "令人意外"), ("gd_vulnerable", "particularly", "特别", "经不起经济冲击"),
         ("cg_wage70", "substantially less", "小得多", "芝加哥的实际工资"), ("cg_educated", "much less", "少得多", "进入布宜诺斯艾利斯的成年人"),
-        ("cg_migrants", "much better", "好得多", "从乡村进城"), ("cg_more", "more than", "多于全部", "取 14.5"),
+        ("cg_migrants", "much better", "好得多", "从乡村进城"), ("cg_german", "relatively well educated", "教育较好", "德国移民"), ("cg_more", "more than", "多于全部", "取 14.5"),
         ("cg_proxy", "nothing", "说明不了", "这个关系本身"), ("cg_third", "less than one-third", "不到三分之一", "个人层面"),
         ("cg_manuf", "than a quarter", "至多", "制造业的比重"), ("cg_politics07", "more than half", "一半以上", "政治的不稳定"),
         ("cg_controls", "very small", "很小", "控制了入学率以后"), ("cg_politics", "insignificant", "不显著", "控制了入学率以后"),
@@ -1143,7 +1205,8 @@ KEPT = (("ta_onlyone", "only one", "只有一个", "反方向的显著例子"), 
         ("ta_decent", "decent", "像样", "有像样的学校"), ("gd_complement", "complement", "互相补充", "四类常常"),
         ("gd_order", "only an attempt", "只是为了", "这种分类"), ("hc_first", "por primera vez", "第一次", "2010 年以来"),
         ("cp_gap", "superior al", "超过", "平行市场汇率之差"), ("ta_trade80", "or more", "以上", "进出口加起来"),
-        ("ta_trade20", "below", "以下", "降到 20"), ("gd_prosperous", "quite prosperous", "相当富裕", "按世界的标准"))
+        ("ta_trade20", "below", "以下", "降到 20"), ("gd_prosperous", "quite prosperous", "相当富裕", "按世界的标准"),
+        ("ta_poorly", "some of these theories", "有些", "深层决定因素"), ("cp_gap", "superior al", "以上", "是官方的"))
 
 
 def hedges(F, Y, Q):
@@ -1162,11 +1225,12 @@ def hedges(F, Y, Q):
 
 
 def headings(F, Y, Q):
-    for s in ("三条长弧", "日本：借本币的一百五十年", "阿根廷：借外币的两百年", "中国：管住资本的七十年", "三国放在一起",
+    for s in ("三条长弧", "日本：从英镑债到本币债", "阿根廷：借外币的两百年", "中国：管住资本的七十年", "三国放在一起",
               "哪些道理站得住", "争论：阿根廷为什么掉队", "今天还剩什么"):
         say(f"\\section{{{s}}}")
     # the spans the headings name (本书的概括)
-    assert 2026 - 1868 > 150 and 2026 - 1816 > 200 and 70 <= 2026 - 1949 < 80
+    assert 2026 - 1816 > 200 and 70 <= 2026 - 1949 < 80
+    assert "日本 1899 年改用英镑发债" in chapter("ch24_periphery")                  # 英镑债
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1201,6 +1265,7 @@ def figures_data() -> None:
 EVENTS = [(GUIDE, "ch82_assetprices", GUIDE),
           ("高桥是清（1854—1936）", "ch30_alternatives", "高桥是清（1854—1936）"),
           ("毛泽东（1893—1976）", "ch43_planned", "毛泽东（1893—1976）"),
+          ("易纲（1958 年生）", "ch72_chinacredit", "易纲（1958 年生）"),
           ("股权溢价之谜", "ch82_assetprices", "\\textbf{股权溢价之谜}（equity premium puzzle）"),
           ("货币局是最硬的一种钉住", "ch61_emcrises", "货币局是最硬的一种钉住"),
           (NEXT, "ch84_outlook", "\\guidequestion{" + NEXT)]
@@ -1216,7 +1281,7 @@ LATER = {"ch:japanbubble": "ch58_japanbubble", "ch:hyperinflation": "ch52_hyperi
 # the chapters that point here
 POINTERS = ("ch01_intro", "ch72_chinacredit", "parts")
 # the persons of this chapter with their dates: their first mention (as a person) gives them
-PERSONS = (("高桥是清", "高桥是清（1854—1936）"), ("毛泽东", "毛泽东（1893—1976）"))
+PERSONS = (("高桥是清", "高桥是清（1854—1936）"), ("毛泽东", "毛泽东（1893—1976）"), ("易纲", "易纲（1958 年生）"))
 
 
 def book(F, Q):
@@ -1386,7 +1451,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 83")
 
 
-MARKERS = {"本书的解读": 22, "本书的计算": 31, "本书的概括": 17, "本书的解释": 3, "本书的设定": 1, "本书的推算": 1}
+MARKERS = {"本书的解读": 25, "本书的计算": 33, "本书的概括": 17, "本书的解释": 4, "本书的设定": 1, "本书的推算": 1}
 KEY_TERMS = (("对数点", "log points"), ("投资楔子", "investment wedge"), ("深层决定因素", "deep determinants"))
 
 
@@ -1421,7 +1486,7 @@ def counts() -> None:
                 "检讨说", "问答说", "图注说", "回应说", "评论说明", "表里说", "记者会说", "模型显示", "博客说",
                 "工作簿给", "论文估计", "图显示", "统计量表明", "公告说", "文件说", "解读说", "附注说", "报道说",
                 "摘要显示", "报告显示", "框架说", "回顾说", "意见说", "结论说", "页面说", "简报说", "附件说",
-                "前言说", "短文说", "序列显示", "预测显示", "研究显示", "研究表明", "模型表明", "模型证实", "回归显示",
+                "前言说", "短文说", "序列显示", "公告也提到", "公告只说", "的图用的是 Maddison", "预测显示", "研究显示", "研究表明", "模型表明", "模型证实", "回归显示",
                 "结果显示", "文章的结论是", "档案显示", "简报的教训", "季度评论说", "附录说", "导言说", "专刊说"):
         assert bad not in t, bad
     for bad in ("的一方可以说", "一方可以回应", "可以这样回应"):

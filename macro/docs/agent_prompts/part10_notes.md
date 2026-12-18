@@ -318,3 +318,9 @@ Notes for the later chapters:
   sentence (ta_demand, cg_educated) let a dropped hedge pass until the anchor phrase was narrowed.
 - A date a source gives relative to its own (“el viernes” in an announcement of Monday 14 April 2025) is the book's
   inference (本书的推算), with the weekday asserted in the check.
+- From the review: a heading must hold over its whole span (日本：借本币的一百五十年 was false, Japan borrowed in
+  sterling from 1899); a crisis that earlier chapters read two ways (2001: fiscal in Chapter 52, dollar liabilities
+  in Chapter 61) gets both readings wherever the synthesis names its cause, in the text, the boxes and the table.
+- From the editor's round: a government's account of its own success (the Ministry's “gracias a las políticas…”) is
+  told as its own account, and a cost the chapter cannot source (recession, poverty) is said to be left out in the
+  史料说明 rather than passed over; an estimate its author calls an upper bound keeps the word (上限).
