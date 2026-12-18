@@ -1,0 +1,112 @@
+{
+ "title": "How reliable are macroeconomic data: quotations of Harrison on the Soviet defence budget (Hoover Digest 2009 No. 1; Warwick Economic Research Paper 662, 2003) and on plan fraud (Journal of Comparative Economics 2011, the author's postprint); Bolt and van Zanden (Maddison-Project Working Paper WP-15, 2020); Bolt, Inklaar, de Jong and van Zanden (GGDC Research Memorandum 174, 2018); Martinez (Becker Friedman Institute Working Paper 2021-78); Fixler, de Francisco and Schaaf (Survey of Current Business, August 2024); the European Commission's report on Greek government deficit and debt statistics (January 2010); the National Bureau of Statistics of China on the revision of 2023 GDP (27 December 2024); two Library of Congress authority records",
+ "source": "www.hoover.org; wrap.warwick.ac.uk; warwick.ac.uk; www.rug.nl; bfi.uchicago.edu; apps.bea.gov; ec.europa.eu; www.stats.gov.cn; id.loc.gov",
+ "url": "https://www.hoover.org/research/no-longer-useful-lie",
+ "series": "id, dynasty (the country: 苏联, 世界, 中国, 美国, 希腊), year (of the document, or of the fact it states), year_note, value (the numbers the quotation prints, ';'-separated, numbers in words included, read by checks/check_ch81.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs: 'p. N (PDF p. M)', 'unnumbered (PDF p. N)' for an unnumbered page; 'web page' for the pages, 'authority record' for the records), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-18",
+ "license": "Official publications: the Survey of Current Business of the U.S. Bureau of Economic Analysis, a work of the United States government in the public domain (17 U.S.C. § 105); the European Commission's report on Greek statistics, the Commission's legal notice, content owned by the EU licensed under CC BY 4.0 (row am_license of budget_facts; the copy Chapter 69 read); the announcement and the interview of China's National Bureau of Statistics (at most a few words quoted, the numbers used, the rest paraphrased, with the source stated). Papers and articles in copyright, read in the copies their authors or institutions host: Harrison's essay in the Hoover Digest (the page prints '© 2026 by the Board of Trustees of Leland Stanford Junior University.'), his Warwick working paper (the University of Warwick's repository WRAP) and the postprint of his article of 2011 (his page at Warwick), Bolt and van Zanden's working paper and Bolt, Inklaar, de Jong and van Zanden's research memorandum (the Groningen Growth and Development Centre's site) and Martinez's working paper (the Becker Friedman Institute's site): short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. The copies read are not committed. No figure, chart or table of any source is reproduced: fig:dr_soviet draws as bars of the book's own design the nine numbers of the last column of Harrison's table 1, and fig:dr_greece the numbers of the Commission's table 1 and summary. No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact, acknowledgement or dedication line: the e-mail addresses and acknowledgements of Martinez's paper, of Harrison's papers and of Bolt and others' papers, the BEA article's acknowledgements and the contact lines of the pages are left out. The Library of Congress's authority records are facts of the records.",
+ "used_in": [
+  81
+ ],
+ "fetch": "data/fetch/datareliability81.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 81 (references_zh.tex): harrison2009hoover, harrison2003, harrison2011, boltvanzanden2020, bolt2018, martinez2021, fixler2024, nbs2024rev, nbs2024qa, loc81; the Commission's report (com2010_81) is the item com2010 of Chapter 69.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; the values of the JSON records; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, ligatures and Unicode compatibility forms normalized, words hyphenated at a line end joined), and each PDF quotation was found on the one PDF page its juan column gives. Printed pages: Harrison (2003), the cover and the abstract unnumbered, then PDF page - 2; Harrison (2011), the title page unnumbered, then PDF page - 1; Bolt and van Zanden (2020) and Bolt and others (2018), the cover unnumbered, then PDF page - 1; Martinez, the cover and the title page unnumbered, then PDF page - 2; the BEA article and the Commission's report, printed page = PDF page. Table rows are quoted as the text layer runs them: a row of Harrison's table 1 is its last label word or words and its four figures (billion rubles; percent of total budget outlays, of NMP, of GNP); a row of the Commission's table 1 is its label and its figures for 2000-2003 (the deficit rows negative, percent of GDP; the components in points of GDP, a component with only one figure is of 2003). Readings of the numbers (checks/check_ch81.py): every figure a quotation prints, in order, unless READINGS names its figures; numbers in words count (WORDS); dates count as figures.",
+ "sources": {
+  "hoover09_81": {
+   "url": "https://www.hoover.org/research/no-longer-useful-lie",
+   "format": "html",
+   "sha256": "e0b5e541f8b9069ebba6dd617d58bfeadca32900bfa25664cf67d1bfb626bec9",
+   "version": "Mark Harrison, 'A No-Longer-Useful Lie', Hoover Digest 2009 No. 1, web page of the Hoover Institution dated Wednesday, January 21, 2009",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "harrison03_81": {
+   "url": "https://wrap.warwick.ac.uk/1527/1/WRAP_Harrison_twerp662.pdf",
+   "format": "pdf",
+   "sha256": "5496e53162390ebf8ece5058f43bada8ad623f332b880abfe5ca0631591801f1",
+   "version": "Mark Harrison, 'How Much Did the Soviets Really Spend on Defence? New Evidence from the Close of the Brezhnev Era', Warwick Economic Research Papers No. 662, version of 3 January 2003 (PDF in the University of Warwick's repository WRAP; the cover and the abstract page unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "harrison11_81": {
+   "url": "https://warwick.ac.uk/markharrison/public/jce2011postprint.pdf",
+   "format": "pdf",
+   "sha256": "2e4b2b90d3cf7a18dfe39d24f64945105730bc4abf723c3623b95a27bd0b7d4c",
+   "version": "Mark Harrison, 'Forging Success: Soviet Managers and Accounting Fraud, 1943 to 1962', Journal of Comparative Economics 39(1), 2011, pp. 43-64: the author's postprint, version of November 8, 2010 (PDF on Harrison's page at the University of Warwick; the title page unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bvz20_81": {
+   "url": "https://www.rug.nl/ggdc/historicaldevelopment/maddison/publications/wp15.pdf",
+   "format": "pdf",
+   "sha256": "cf0bc7d171db79ed74624684b6f501f9f9fc1e4f43fe951cb5ed283511b586b7",
+   "version": "Jutta Bolt and Jan Luiten van Zanden, 'Maddison style estimates of the evolution of the world economy. A new 2020 update', Maddison-Project Working Paper WP-15, October 2020 (PDF on the Groningen Growth and Development Centre's site; the cover unnumbered, then printed page = PDF page - 1)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bijz18_81": {
+   "url": "https://www.rug.nl/ggdc/html_publications/memorandum/gd174.pdf",
+   "format": "pdf",
+   "sha256": "f560d7a213348dcb4f598246e35c460af56fd4b6e2a76fe54278e53948b4d13e",
+   "version": "Jutta Bolt, Robert Inklaar, Herman de Jong and Jan Luiten van Zanden, 'Rebasing ‘Maddison’: new income comparisons and the shape of long-run economic development', GGDC Research Memorandum 174 (Maddison Project Working Paper 10), January 2018 (PDF on the Groningen Growth and Development Centre's site)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "martinez21_81": {
+   "url": "https://bfi.uchicago.edu/wp-content/uploads/2021/07/BFI_WP_2021-78.pdf",
+   "format": "pdf",
+   "sha256": "4a5ce86103911ccfee685a76c9930caa6a72496eb69b6c0b43d8935b04fc22b7",
+   "version": "Luis R. Martinez, 'How Much Should We Trust the Dictator's GDP Growth Estimates?', Becker Friedman Institute Working Paper No. 2021-78, July 2021 (this version June 2021; first version December 2017; PDF on the institute's site; the cover and the title page unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bea24_81": {
+   "url": "https://apps.bea.gov/scb/issues/2024/08-august/pdf/0824-revisions-to-gdp-gdi.pdf",
+   "format": "pdf",
+   "sha256": "b4dfc24b2b2ff2bc889415e2619e74838d458aeda14ac7e62a0e3ec980f67542",
+   "version": "Dennis J. Fixler, Eva de Francisco and Ian Schaaf, 'Revisions to Gross Domestic Product, Gross Domestic Income, and Their Major Components', Survey of Current Business, August 27, 2024 (PDF of the U.S. Bureau of Economic Analysis; pages numbered 'Page N of 43' = PDF page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "com2010_81": {
+   "url": "https://ec.europa.eu/eurostat/documents/4187653/6404656/COM_2010_report_greek.pdf/c8523cfa-d3c1-4954-8ea1-64bb11e59b3a?t=1418918108000",
+   "format": "pdf",
+   "sha256": "5395196979fcf5d8ec547ff3156f09f66290b4f1fca9f73fffe74fb45d3c7fde",
+   "version": "European Commission, 'Report on Greek Government Deficit and Debt Statistics', COM(2010) 1 final, Brussels, 8 January 2010 (PDF on Eurostat's site; the copy Chapter 69 read, key esgr10_69; printed page = PDF page)",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbs23rev_81": {
+   "url": "https://www.stats.gov.cn/sj/zxfb/202412/t20241227_1957915.html",
+   "format": "html",
+   "sha256": "f9c4156adf85665740265522b87ef7d7e82010751355743f14834db6082af1ce",
+   "version": "国家统计局《国家统计局关于修订2023年国内生产总值数据的公告》，2024 年 12 月 27 日（web page）",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "nbs23qa_81": {
+   "url": "https://www.stats.gov.cn/sj/sjjd/202412/t20241227_1957914.html",
+   "format": "html",
+   "sha256": "5163b3936ec13af2b0929edff174990df8e7d04be60b0b5b339e8b57a844d1a1",
+   "version": "国家统计局《国家统计局核算司负责人就2023年GDP数据修订问题答记者问》，2024 年 12 月 27 日（web page）",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_gorbachev81": {
+   "url": "https://id.loc.gov/authorities/names/n85050740.madsrdf.json",
+   "format": "json",
+   "sha256": "7579d9fe931892af76dac5c94781145a179a5618ced54173f641b6518e95d63f",
+   "version": "Library of Congress Name Authority File, 'Gorbachev, Mikhail Sergeevich, 1931-2022' (n85050740)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "loc_akhromeev81": {
+   "url": "https://id.loc.gov/authorities/names/n86118922.madsrdf.json",
+   "format": "json",
+   "sha256": "79bc3c8b6405f4bbaab08c6914b275743ef4e81aaaf83e3e0e5ad949b5af9769",
+   "version": "Library of Congress Name Authority File, 'Akhromeev, Sergeĭ Fëdorovich, 1923-1991' (n86118922)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

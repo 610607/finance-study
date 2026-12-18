@@ -250,3 +250,19 @@ Notes for the later chapters:
 - A mutation that changes a sign or a negation in both the text and the script's say() phrase is missed unless a
   separate assertion ties the Chinese words to the source's words: KEPT lists (row, English words, Chinese words,
   anchor), checked like the hedges.
+
+## Chapter 81 (宏观数据的可靠性)
+
+- A table read from a PDF's text layer: quote each row as the layer runs it (the last word or words of the label and
+  the figures), say in the snapshot's notes what the columns are, and let the check assert what the table's own
+  structure implies (Harrison's table 1: every row shares one NMP and one GNP, printed from the largest; the
+  Commission's table 1: the components add up to the revision within rounding).
+- A component computed by the book (September less March less military) is drawn as its own segment and the caption
+  says it is the book's calculation; the figure's colours follow the caption (grey for what was corrected, amber
+  hatched for the one item singled out, green for what stood).
+- A told() sentence that does not match the earlier chapter word for word is rewritten to the earlier chapter's
+  wording (帝国银行的账上没有单列 MEFO 票据 is not Chapter 30's sentence; the new one is), and the subject the earlier
+  chapter gives (日本一般政府的债务, 第一次全国经济普查) is kept.
+- An institution first named in a figure's labels (the DIA, William T. Lee) is named in the text before the figure.
+- Phrases a document's author asks not to cite (“preliminary draft, please do not cite”) are not used at all, even
+  as background.

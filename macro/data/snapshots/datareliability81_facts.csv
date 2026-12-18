@@ -1,0 +1,225 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+hv_date,苏联,2009,,21;2009,,,hoover09_81,web page,"Wednesday, January 21, 2009",the date of the web page
+hv_issue,苏联,2009,,2009;1,,,hoover09_81,web page,Hoover Digest 2009 No. 1,the issue
+hv_secret,苏联,1989,,1989,,,hoover09_81,web page,"In 1989, Soviet leaders finally let go of one of their most valued secrets",the first sentence of the essay
+hv_budget,苏联,1989,,,,,hoover09_81,web page,The secret was the size of the USSR's military budget.,the secret
+hv_rarely,苏联,1989,,,,,hoover09_81,web page,Soviet leaders rarely published figures that they knew to be false.,Harrison's general statement
+hv_twosets,苏联,1989,,,,,hoover09_81,web page,The Russian archives show that there were generally not two sets of numbers: a false set for publication and a true set for internal use.,no double bookkeeping in general
+hv_half,苏联,1989,,,,,hoover09_81,web page,"When the Kremlin wanted to conceal, rather than invent an outright lie, it preferred to mislead by giving out half or a quarter of the truth or say nothing.",half-truths
+hv_lies,苏联,1932,,1932;1937,,,hoover09_81,web page,"Outright lies were rare but did happen. Among them were the Soviet harvest in 1932 (disastrous), the size of the Soviet population in 1937 (decimated by famine and terror), and demographic losses in World War II (catastrophic). And there was military spending.","the outright lies; 'World War II' is a name, not a figure"
+hv_1980,苏联,1980,,1980;3,,,hoover09_81,web page,"The official budgetary allocation in 1980, for example, was less than 3 percent of the Soviet gross domestic product.",the official defence budget in 1980
+hv_sweets,苏联,1980,,,,,hoover09_81,web page,less than what the Soviet population spent on sugar and sweets in government stores,Harrison's comparison
+hv_us6,美国,1980,,6,,,hoover09_81,web page,spending 6 percent of its much larger GDP on national defense in the same year,the United States in 1980
+hv_why,苏联,1930,,1930,,,hoover09_81,web page,"According to former Soviet officials, the same reason as in 1930: to influence the climate of arms control and armament negotiations.",the motive of the deception
+hv_chaos,苏联,1980,,,,,hoover09_81,web page,"There was no consensus; rather, there was statistical chaos.",the Western estimates
+hv_sipri,苏联,1980,,1980;48.7;three;17.1,,,hoover09_81,web page,"Take 1980: the lowest Western estimate, 48.7 billion rubles (from the Stockholm International Peace Research Institute [SIPRI]), was nearly three times the published figure, 17.1 billion.",the lowest Western estimate for 1980
+hv_dia,苏联,1980,,107,,,hoover09_81,web page,"The highest bid (from the DIA) more than doubled the SIPRI figure, estimating the budget to be 107 billion.",the highest estimate (the Defense Intelligence Agency)
+hv_impermissible,苏联,1987,,1987,,,hoover09_81,web page,"In April 1987, Beliakov reported a problem: Gosplan considered it ""impermissible"" to publish the true defense budget.","Oleg Beliakov, the central committee secretary for the defense industry"
+hv_secretary,苏联,1986,,,,,hoover09_81,web page,"Oleg Beliakov, the central committee secretary for the defense industry",who Beliakov was
+hv_artificial,苏联,1987,,,,,hoover09_81,web page,to proceed by way of artificial formulation of a figure,Beliakov's proposal
+hv_include20,苏联,1987,,20,,,hoover09_81,web page,should include the known outlays on defense—20 billion rubles,Beliakov's first criterion
+hv_notworse,苏联,1987,,,,,hoover09_81,web page,not worse than the developed capitalist countries,Beliakov's second criterion
+hv_akhromeev,苏联,1987,,,,,hoover09_81,web page,Akhromeev feared that honesty would do more damage to Soviet credibility than continuing to lie. A truthful figure would come out too low.,"Marshal Sergei Akhromeev, chief of the general staff, as Kataev relates his objections"
+hv_marshal,苏联,1986,,,,,hoover09_81,web page,"Marshal Sergei Akhromeev, chief of the general staff",who Akhromeev was
+hv_hanged,苏联,1991,,,,,hoover09_81,web page,he refused to join the plot but hanged himself when it failed,Akhromeev in August 1991 (the second fact matching the LoC record's date of death)
+hv_773,苏联,1989,,77.3;1989;71,,,hoover09_81,web page,"At last, a new figure began to appear in the documents: 77.3 billion rubles for defense in the 1989 budget, falling to 71 billion rubles in the following year.",the new figure
+hv_202,苏联,1989,,20.2,,,hoover09_81,web page,"The original 20.2 billion rubles was there, listed as maintenance, construction, and pensions.",the published figure inside the new one
+hv_budgetshare,苏联,1989,,15.7;27.2,,,hoover09_81,web page,Share of state or federal budget 15.7% 27.2%,"the table of the documents: USSR, USA"
+hv_gdpshare,苏联,1989,,8.4;5.9,,,hoover09_81,web page,Share of gross domestic product 8.4% 5.9%,"the table of the documents: USSR, USA"
+hv_may30,苏联,1989,,30;1989,,,hoover09_81,web page,"Gorbachev released the new figures in a speech to the Supreme Soviet on May 30, 1989.",the disclosure
+hv_skeptics,苏联,1989,,,,,hoover09_81,web page,"Skeptics asked, Was this really the full defense budget or were some items still hidden under civilian budget headings?",the questions after the disclosure
+hv_cia,苏联,1989,,1989;130;160,,,hoover09_81,web page,CIA analysts concluded that the true figure for 1989 could be as high as 130–160 billion rubles.,the CIA's estimate for 1989
+hv_davies,苏联,1932,,1932;two;thirds;7,,,hoover09_81,web page,"by 1932, two-thirds of defense outlays were hidden under civilian items, amounting to 7 percent of the state budget","R. W. Davies's finding, as Harrison reports it"
+hv_1935,苏联,1935,,1935,,,hoover09_81,web page,"By 1935, disarmament hopes had collapsed and war was threatening, and there was nothing to lose from resuming truthful publication of the rapidly rising total.",the end of the first lie
+hv_quarter,苏联,1980,,quarter,,,hoover09_81,web page,Its official statistics had lied for at least a quarter of a century about the true size of the Soviet military budget,the second lie
+hv_four,苏联,1986,,four,,,hoover09_81,web page,"According to senior Russian military sources, the answer was four: the party general secretary, the prime minister, the defense minister, and the chief of the general staff.",who knew the true figure
+hv_twothree,苏联,1986,,Two;three,,,hoover09_81,web page,"The last Soviet leader, Mikhail Gorbachev, recalled, ""Two or three.""",Gorbachev's recollection
+hv_zero,苏联,1986,,zero,,,hoover09_81,web page,Some Western observers speculated that the real answer was zero,the Western speculation
+hv_kataev,苏联,1986,,,,,hoover09_81,web page,"The Hoover Archives holds the papers of the late Vitalii Kataev, a senior Soviet defense industry manager and arms control negotiator.",the source of the documents
+hv_nov86,苏联,1986,,21;1986,,,hoover09_81,web page,"On November 21, 1986, the party central committee approved a resolution titled ""On Increasing the Openness of the Military Activity of the USSR.""",the resolution
+hv_relate,苏联,1987,,,,,hoover09_81,web page,"In his view, Marshal Akhromeev was the chief opponent of disclosure. Kataev related his objections as follows.",Kataev's personal note
+hv_believe,苏联,1987,,,,,hoover09_81,web page,Who would believe that the USSR had such a small military budget?,"Akhromeev's objection, as Kataev relates it"
+hv_seven,苏联,1987,,15;17,,,hoover09_81,web page,They cited the CIA's much higher estimates of the time-15 to 17 percent of Soviet GNP.,"the memorandum of the seven, summer 1987 (the dash normalized)"
+hv_aug87,苏联,1987,,6;1987;two;three,,,hoover09_81,web page,"On August 6, 1987, the Central Committee resolved that defense outlays would be declassified within the next two to three years.",the delay
+hv_dollars,苏联,1989,,77.3;308.9,,,hoover09_81,web page,"Defense outlays, in billions of rubles or dollars R77.3 $308.9","the table of the documents: USSR, USA"
+hv_criteria,苏联,1989,,two,,,hoover09_81,web page,These numbers clearly met Beliakov's two criteria for disclosure,Harrison's reading of the new figures
+hv_steinberg,苏联,1989,,133,,,hoover09_81,web page,The late Dmitri Steinberg put his own upper limit at 133 billion rubles.,Steinberg's upper limit
+hv_steinberg15,苏联,1989,,15,,,hoover09_81,web page,Such a figure would make the true burden of defense just over 15 percent of the Soviet gross domestic product,Steinberg's upper limit as a share of GDP
+hv_bestEffort,苏联,1989,,77.3,,,hoover09_81,web page,"Describing the 77.3 billion ruble figure as ""a best effort for the present,""",the CIA analysts
+hv_threefifths,苏联,1989,,three;fifths,,,hoover09_81,web page,"In short, the new figure was not the whole truth, but it was no longer an outright lie, and probably better than half the truth—a three-fifths truth, say.",Harrison's verdict
+h3_date,苏联,2003,,3;2003,,,harrison03_81,unnumbered (PDF p. 2),This version 3 January 2003,the version
+h3_1718,苏联,1980,,1970;1980;17;18,,,harrison03_81,p. 6 (PDF p. 8),In the 1970s and early 1980s the State Budget adopted each year by the USSR Supreme Soviet assigned to defence a sum of never less than 17 or more than 18 billion rubles annually.,the official defence budget
+h3_38,苏联,1980,,1980;3.8;2.8,,,harrison03_81,p. 6 (PDF p. 8),"In 1980, for example, it was no more than 3.8 per cent of the net material product, or 2.8 per cent when the Soviet national income was recalculated on a western goods–and–services or GNP basis.",the official military burden in 1980
+h3_lie,苏联,1980,,,,,harrison03_81,p. 6 (PDF p. 8),On both counts it was a transparent lie.,trivial and falling
+h3_1931,苏联,1931,,1931;1933,,,harrison03_81,p. 6 (PDF p. 8),published military budgets were directly falsified and understated in the period from 1931 to 1933 in order to influence the Geneva disarmament negotiations,the archives' one exception in the 1920s and 1930s
+h3_twoacc,苏联,1931,,,,,harrison03_81,p. 6 (PDF p. 8),Thus for several years there were two sets of defense accounts,1931-1935
+h3_1960s,苏联,1960,,1960,,,harrison03_81,p. 6 (PDF p. 8),But by the 1960s official releases and the truth had parted company again,the postwar divorce
+h3_mg,苏联,1989,,1989;77294.2;16.1,,,harrison03_81,p. 7 (PDF p. 9),In 1989 it amounted to 77 294.2 million rubles (16.1 per cent of the overall budget of the country).,"Masliukov and Glubokov, as Harrison quotes them"
+h3_table,苏联,1980,,1;1980,,,harrison03_81,p. 12 (PDF p. 14),"Table 1. Soviet Military Spending in Rubles and Current Prices, 1980: Alternative",the title of table 1
+t_diahi,苏联,1980,,107;36.3;23.6;17.3,,,harrison03_81,p. 12 (PDF p. 14),Agency (high) 107 36.3 23.6 17.3,"row 1, US Defense Intelligence Agency (high): billion rubles; percent of total budget outlays, of NMP, of GNP"
+t_leehi,苏联,1980,,106;36.0;23.3;17.1,,,harrison03_81,p. 12 (PDF p. 14),William T. Lee (high) 106 36.0 23.3 17.1,row 2
+t_dialo,苏联,1980,,96;32.6;21.1;15.5,,,harrison03_81,p. 12 (PDF p. 14),Agency (low) 96 32.6 21.1 15.5,"row 3, US Defense Intelligence Agency (low)"
+t_cia,苏联,1980,,94;31.9;20.7;15.2,,,harrison03_81,p. 12 (PDF p. 14),Agency 94 31.9 20.7 15.2,"row 4, US Central Intelligence Agency"
+t_leelo,苏联,1980,,93;31.6;20.5;15.0,,,harrison03_81,p. 12 (PDF p. 14),William T. Lee (low) 93 31.6 20.5 15.0,row 5
+t_stein,苏联,1980,,81.2;27.6;17.9;13.1,,,harrison03_81,p. 12 (PDF p. 14),Dmitri Steinberg 81.2 27.6 17.9 13.1,row 6
+t_b1989,苏联,1980,,48.9;16.6;10.8;7.9,,,harrison03_81,p. 12 (PDF p. 14),basis 48.9 16.6 10.8 7.9,"row 7, USSR State Budget, 1989 basis"
+t_sipri,苏联,1980,,48.7;16.5;10.7;7.9,,,harrison03_81,p. 12 (PDF p. 14),Peace Research Institute 48.7 16.5 10.7 7.9,"row 8, Stockholm International Peace Research Institute"
+t_contemp,苏联,1980,,17.1;5.8;3.8;2.8,,,harrison03_81,p. 12 (PDF p. 14),contemporary basis 17.1 5.8 3.8 2.8,"row 9, USSR State Budget, contemporary basis"
+h3_groups,苏联,1980,,1;three,,,harrison03_81,p. 11 (PDF p. 13),The estimates in table 1 fall clearly into three groups.,Harrison's reading of table 1
+h3_1317,苏联,1980,,13;17,,,harrison03_81,p. 11 (PDF p. 13),"At between 13 and 17 per cent of Soviet GNP are those of Michaud, Lee, Steinberg, Rosefielde (not shown but listed in a note to the table), and the CIA.",the first group
+h3_8,苏联,1980,,8,,,harrison03_81,p. 11 (PDF p. 13),At about 8 per cent of GNP the figures estimated by SIPRI coincide almost exactly with those revealed since the fall of communism.,the second group
+h3_3,苏联,1980,,3,,,harrison03_81,p. 11 (PDF p. 13),In a class of its own remains the 3 per cent admitted and advertised under Brezhnev.,the third group
+h3_1982,苏联,1982,,1982,,,harrison03_81,unnumbered (PDF p. 2),A new documentary source from 1982 that appears authoritative suggests much higher figures than anything proposed or revealed so far,the abstract
+h3_authentic,苏联,1982,,,,,harrison03_81,unnumbered (PDF p. 2),the authenticity of the document itself cannot be fully assured,the abstract
+p_version,苏联,2010,,8;2010,,,harrison11_81,unnumbered (PDF p. 1),"This version: November 8, 2010.",the postprint's version
+p_system,苏联,1989,,,,,harrison11_81,p. 1 (PDF p. 2),I just wanted to say that pripiski are a system.,"a Soviet statistical official, interviewed in 1989 (the epigraph)"
+p_official,苏联,1989,,1989,,,harrison11_81,p. 1 (PDF p. 2),"A Soviet statistical official, interviewed in 1989",the epigraph's speaker
+p_def,苏联,1950,,,,,harrison11_81,p. 1 (PDF p. 2),"Everyone understood the verb pripisyvat', literally ""to add on"" fictional goods to the report of plan fulfillment.",the word
+p_lies,苏联,1950,,,,,harrison11_81,p. 1 (PDF p. 2),"They entailed straightforward lies, punishable in court.",pripiski
+p_bonus,苏联,1957,,20;50;200;1957;30;32,,,harrison11_81,p. 2 (PDF p. 3),"For monthly output to fall short by a single percentage point meant loss of a bonus ranging from 20 to 50 (and in individual cases up to 200) percent of the factory director's basic salary (Berliner, 1957: 30-32).","Berliner, as Harrison reports him"
+p_255a,苏联,1943,,31;1943;255;100;205;1943;15,,,harrison11_81,p. 12 (PDF p. 13),"On August 31, 1943, tank factory no. 255 reported from Cheliabinsk to Moscow that the August plan was 100% fulfilled (Case 205, 1943). In truth, the August plan was completed only on September 15.",the 'work-in-progress' scam
+p_255b,苏联,1943,,2;100.3;15,,,harrison11_81,p. 12 (PDF p. 13),"On October 2, the factory reported 100.3% fulfillment for September to Moscow. But the September quota was actually filled on October 15.",the second month
+p_prize,苏联,1943,,6;255,,,harrison11_81,p. 12 (PDF p. 13),"On October 6, the minister of the tank industry congratulated the director of factory no. 255 on winning third prize in a nationwide inter-factory",the prize
+p_grumble,苏联,1943,,,,,harrison11_81,p. 12 (PDF p. 13),"the workers started grumbling when they heard about the prize, because they knew it was unmerited",the probable cause of the unraveling
+p_mean,苏联,1950,,25;22,,,harrison11_81,p. 8 (PDF p. 9),"The mean fraud before the courts amounted to 25 percent of the plan (over various production profiles and periods of time), and that under party control to 22 percent.",the size of the frauds in the two datasets
+p_nove,苏联,1956,,1956,,,harrison11_81,p. 3 (PDF p. 4),"Alec Nove (1956) famously proposed his law of ""equal cheating.""","Nove, as Harrison reports him"
+p_nove2,苏联,1956,,,,,harrison11_81,p. 3 (PDF p. 4),"Over the economy as a whole, there is no reason to suppose that Soviet managers and their accountants falsify more in one year than in another, and so the rate of growth is unlikely to be exaggerated on that account.","Nove (1956), as Harrison quotes him"
+p_untested,苏联,1956,,,,,harrison11_81,p. 3 (PDF p. 4),"This law was never tested against hard evidence, however.",Harrison
+p_lowlevel,苏联,1962,,,,,harrison11_81,p. 28 (PDF p. 29),the data are suggestive of a background of undetected plan fraud that was pervasive but low-level,the second finding
+p_toleration,苏联,1962,,,,,harrison11_81,p. 28 (PDF p. 29),"Toleration was the norm: Most offenses that were detected were treated as disciplinary violations, and were punished lightly and unsystematically.",the third finding
+p_verdict,苏联,1962,,,,,harrison11_81,p. 27 (PDF p. 28),"plan fraud is an unlikely source of bias in long run growth rates but particular years, including the year-on-year variation that is important for dynamic testing, may have been unpredictably affected by uncertain amounts",the good and the bad news together
+p_never,苏联,1962,,,,,harrison11_81,p. 27 (PDF p. 28),"Worse, once published, Soviet data were never revised.",the bad news
+m_date,世界,2020,,15,,,bvz20_81,unnumbered (PDF p. 1),Maddison-Project Working Paper WP-15,the series and number
+m_month,世界,2020,,2020,,,bvz20_81,p. 1 (PDF p. 2),October 2020,the date
+m_sparked,世界,2018,,2018,,,bvz20_81,p. 1 (PDF p. 2),"Bolt et al. 2018, which sparked a debate which eventually led to this new version",footnote 1
+m_project,世界,2020,,1990;2000,,,bvz20_81,p. 2 (PDF p. 3),in the tradition of the syntheses of long term economic growth produced by Angus Maddison in the 1990s and early 2000s,the Maddison project
+m_extrap,世界,2020,,1990,,,bvz20_81,p. 4 (PDF p. 5),GDP or GDP per capita levels from the benchmark year 1990 are extrapolated to earlier and later years using growth rates from country National Accounts (or other growth estimates).,the extrapolation (or projection) method
+m_assume,世界,2020,,,,,bvz20_81,p. 4 (PDF p. 5),This method implicitly assumes that changes in PPPs over time are well-approximated by relative inflation rates.,its assumption
+m_unreliable,世界,2020,,,,,bvz20_81,p. 5 (PDF p. 6),over time it may lead to unreliable results due to shifting economic structures and relative prices,its weakness
+m_subs,世界,1990,,1990;350;400;2003,,,bvz20_81,p. 19 (PDF p. 20),"With the 1990 price levels, subsistence level income was between 350 and 400 international dollars per year (Maddison, 2003).",the subsistence test
+m_184,世界,2020,,184;400;17872;1,,,bvz20_81,p. 20 (PDF p. 21),"the original Maddison project dataset includes 184 observations below the subsistence income level of 400 dollars per year (on a total of 17,872 that is 1%)",the 1990 benchmark
+m_312,世界,2020,,694;2011;312;1.8,,,bvz20_81,p. 20 (PDF p. 21),"the poverty line becomes 694 dollars (using 2011 prices), and the number of below subsistence observations increase to 312 (1.8%).",the 2011 benchmark
+m_386,世界,2020,,386;2.6;19;1820,,,bvz20_81,p. 20 (PDF p. 21),"Using the Multiple Benchmark Method, the number of observations below subsistence increase even more to 386 (2.6%), and this includes various surprising countries: Peru during substantial parts of the 19th century, Egypt and Chile in 1820, or Korea during most of the period.",the multiple benchmark method
+m_distance,世界,2020,,,,,bvz20_81,p. 26 (PDF p. 27),"by accepting one point of reference, the distortions and ambiguities in intertemporal comparisons increase the further one moves away from the reference year",one disadvantage of the extrapolation method
+m_nobetter,世界,2020,,1990;2011,,,bvz20_81,p. 27 (PDF p. 28),simply moving from the 1990 to the 2011 benchmark is not improving estimates for the historical period,the conclusion of section 5
+m_both,世界,2020,,2011,,,bvz20_81,p. 27 (PDF p. 28),"both a 'perfect' but 'distant' benchmark such as 2011, and the 'less than perfect' but 'early' benchmarks used by MBM, have sizeable biases.",the conclusion of section 5
+m_compromise,世界,2020,,1990,,,bvz20_81,p. 27 (PDF p. 28),It follows that the 1990 benchmark created by Maddison may well be the best compromise solution.,the conclusion of section 5
+m_stick,世界,2020,,1990,,,bvz20_81,p. 27 (PDF p. 28),the best way forward is to stick to the 1990 benchmark for the overall architecture of the dataset,the decision
+m_2011better,世界,2020,,2011;1990,,,bvz20_81,p. 27 (PDF p. 28),"There is, to begin with, no doubt that the 2011 PPPs and the related estimates of GDP per capita reflect the relative levels of GDP per capita in the world economy better than the combination of the 1990 benchmark and growth rates of GDP according to the national accounts.",the departure from Maddison's approach
+r_date,世界,2018,,174,,,bijz18_81,unnumbered (PDF p. 1),GGDC RESEARCH MEMORANDUM 174,the cover
+r_month,世界,2018,,2018,,,bijz18_81,unnumbered (PDF p. 1),January 2018,the cover
+r_criticism,世界,2018,,,,,bijz18_81,p. 1 (PDF p. 2),Yet his method for comparing income levels across countries and over time has come under increasing criticism.,the abstract (Maddison's method)
+r_single,世界,1990,,1990,,,bijz18_81,p. 2 (PDF p. 3),"The latest series developed by Maddison were based on a single modern-day cross-country comparison of relative income levels, for the year 1990, projected forwards and backwards using data on growth of GDP per capita.",the introduction
+r_diverge,世界,2018,,,,,bijz18_81,p. 2 (PDF p. 3),these projections diverged substantially from independent 'benchmark' comparisons of relative income or living standards for early periods,the introduction
+r_growthunrel,世界,2018,,,,,bijz18_81,p. 2 (PDF p. 3),"But especially over longer time scales, growth figures also turn unreliable, especially when covering periods of war, rapid inflation",the introduction
+r_sensitive,世界,2018,,,,,bijz18_81,p. 2 (PDF p. 3),A consequence is that research results can be sensitive to the version of a database that is used in a study.,the introduction
+r_pwt,世界,2018,,8;9,,,bijz18_81,p. 2 (PDF p. 3),versions 8 and 9 of the Penn World Table (PWT) introduced real GDP series that rely on multiple benchmark comparisons of prices and income,the introduction
+r_36,世界,1950,,36;77;1950,,,bijz18_81,p. 3 (PDF p. 4),we incorporate relative income levels for 36 out of the 77 countries for which there are income estimates available prior to 1950,the historical benchmarks
+r_rewrite,世界,2018,,,,,bijz18_81,p. 3 (PDF p. 4),without these new numbers rewriting history; only new historical research can rewrite (or affirm) current estimates,the benefit of the multiple benchmark approach
+r_notsame,世界,2018,,,,,bijz18_81,p. 3 (PDF p. 4),"While GDP per capita relates to the standard of living in a country or the broader wellbeing of its population, it is certainly not the same concept",the measurement goal
+r_judgement,世界,2018,,,,,bijz18_81,p. 12 (PDF p. 13),income levels can drop below subsistence for sustained periods of time,case b) of the judgmental adjustments
+r_adjust,世界,2018,,,,,bijz18_81,p. 12 (PDF p. 13),"These observations result in a list of judgmental adjustments, by, for instance, excluding specific ICP PPP benchmarks or cutting short time series",the judgmental adjustments
+r_china40,中国,2005,,2005;40,,,bijz18_81,p. 25 (PDF p. 26),"When the 2005 PPPs were released, the prices for China had increased so much relative to the US, that total GDP per capita came out around 40% lower than China's relative income based on earlier price estimates",section 5.4
+r_china23,中国,2011,,2011;1990;2011;23,,,bijz18_81,p. 25 (PDF p. 26),relative prices for China relative to the US were substantially higher in 2011 compared to 1990 which lowers China's PPP adjusted income per capita in 2011 by 23%.,section 5.4
+r_china1950,中国,1950,,1950,,,bijz18_81,p. 25 (PDF p. 26),the original estimates were already very close to subsistence around 1950,section 5.4
+mz_wp,世界,2021,,2021;78,,,martinez21_81,unnumbered (PDF p. 1),WORKING PAPER · NO. 2021-78,the cover
+mz_version,世界,2021,,2021,,,martinez21_81,unnumbered (PDF p. 2),This version: June 2021,the title page
+mz_first,世界,2017,,2017,,,martinez21_81,unnumbered (PDF p. 2),First version: December 2017,the title page
+mz_temptation,世界,2021,,,,,martinez21_81,p. 1 (PDF p. 3),"Since governments themselves usually produce these estimates, they face a recurring temptation to exaggerate just how well the economy is doing.",the introduction
+mz_democracy,世界,2021,,,,,martinez21_81,p. 1 (PDF p. 3),"A strong democracy guarantees that opposition parties, the media, the judiciary and the public at large can freely scrutinize government figures.",the introduction
+mz_census,苏联,1937,,1937;1996,,,martinez21_81,p. 1 (PDF p. 3),"The execution of the civil servants in charge of the 1937 population census of the USSR due to its unsatisfactory findings serves as an extreme example (Merridale, 1996).","Merridale (1996), as Martinez reports it"
+mz_ntl,世界,2021,,,,,martinez21_81,p. 1 (PDF p. 3),"while GDP is self-reported by governments and prone to manipulation, NTL are recorded by satellites from outer space and are much less vulnerable",the strategy (NTL = night time lights)
+mz_184,世界,2021,,184,,,martinez21_81,p. 1 (PDF p. 3),"Using panel data for 184 countries, I examine whether the elasticity of GDP with respect to NTL differs between democracies and autocracies.",the design
+mz_sample,世界,2013,,1992;2013,,,martinez21_81,p. 1 (PDF p. 3),"This dataset is available from 1992 to 2013, which constitutes my main sample period.",the DMSP-OLS lights
+mz_larger,世界,2021,,,,,martinez21_81,p. 2 (PDF p. 4),I find that the NTL elasticity of GDP is systematically larger in more autocratic regimes.,the finding
+mz_35,世界,2021,,35;2;2.7,,,martinez21_81,p. 2 (PDF p. 4),"My main estimates suggest that autocracies overstate yearly GDP growth by approximately 35% (i.e., a true growth rate of 2% is reported as 2.7%).",the main estimate
+mz_assume,世界,2021,,,,,martinez21_81,p. 2 (PDF p. 4),Underlying the baseline analysis is the assumption that the mapping of changes in NTL to changes in GDP should not be affected by a country's political regime in the absence of manipulation of the official statistics.,the identifying assumption
+mz_components,世界,2021,,,,,martinez21_81,p. 2 (PDF p. 4),"this gradient is only present for GDP sub-components that are highly reliant on government-provided information, such as investment and government spending",the first additional piece of evidence
+mz_sigma,世界,2021,,0.35;2.7;2,,,martinez21_81,p. 9 (PDF p. 11),"For instance, σ equal to 0.35 implies that autocracies report a GDP growth rate of 2.7% when the true growth rate is 2%.",equation 3: reported growth = (1 + sigma a) times true growth
+mz_unadj,世界,2013,,85;76;61,,,martinez21_81,p. 3 (PDF p. 5),"According to the unadjusted GDP data, the average aggregate growth rates for countries deemed as not free, partially free and free by Freedom House were 85%, 76%, and 61% respectively.",aggregate growth 1992-2013
+mz_adj,世界,2013,,55;57;56,,,martinez21_81,p. 3 (PDF p. 5),"Once I adjust for manipulation, the respective average growth rates for countries in these categories become 55%, 57% and 56%.","aggregate growth 1992-2013, adjusted"
+mz_period,世界,2013,,1992;2013,,,martinez21_81,p. 3 (PDF p. 5),aggregate GDP growth between 1992 and 2013 based on its average FiW index over this period,the adjustment
+b_date,美国,2024,,27;2024,,,bea24_81,p. 1 (PDF p. 1),"By Dennis J. Fixler, Eva de Francisco, and Ian Schaaf | August 27, 2024",the byline
+b_advance,美国,2024,,1,,,bea24_81,p. 2 (PDF p. 2),The advance estimates for a quarter are released about 1 month after the quarter ends.,the box on vintages
+b_partial,美国,2024,,,,,bea24_81,p. 3 (PDF p. 3),the earliest GDP and GDI estimates are based on partial and preliminary data and on trend projections when data are not available,the first of three facts
+b_mardef,美国,2024,,,,,bea24_81,p. 4 (PDF p. 4),"the mean absolute revision (MAR), which is the average of the absolute value of the revisions",the box
+b_reliable,美国,2024,,,,,bea24_81,p. 5 (PDF p. 5),both the pattern and the magnitude of the revisions indicate that the early estimates are reliable,BEA's verdict
+b_small,美国,2024,,,,,bea24_81,p. 5 (PDF p. 5),"the revisions are numerically small and do not significantly change BEA's measures of long-term growth, the picture of business cycles, and the trends in major components of GDP or GDI",BEA's verdict
+b_sign,美国,2022,,97,,,bea24_81,p. 5 (PDF p. 5),"For GDP, the signs between the advance and the latest estimate match 97 percent of the time","directional reliability, nominal GDP"
+b_vintages,美国,2024,,1;2;3,,,bea24_81,p. 5 (PDF p. 5),"the advance estimate, released 1 month after the quarter ends; the second estimate, released 2 months after the quarter ends; and the third estimate, released 3 months after the quarter ends",the three current quarterly vintages
+b_comprehensive,美国,2024,,5,,,bea24_81,p. 5 (PDF p. 5),"generally not revised again until the next comprehensive revision, which occurs about every 5 years",the annual and comprehensive revisions
+b_nominal,美国,2024,,two,,,bea24_81,p. 5 (PDF p. 5),the qualitative measures address two questions about nominal GDP and GDI,the qualitative measures are about nominal growth
+b_meansd,美国,2022,,1999;2022;4.62;5.92,,,bea24_81,p. 5 (PDF p. 5),"For 1999–2022, the latest estimates of GDP had a mean of 4.62 percent and a standard deviation of 5.92","nominal GDP growth, annualized"
+b_mar,美国,2022,,1999;2022;1.20;1.18;1.29,,,bea24_81,p. 9 (PDF p. 9),"For all three current quarterly vintages for 1999–2022, the MARs for both real and nominal GDP are somewhat larger than 1.20 percentage points, ranging from 1.18 percentage points to 1.29 percentage points.",table 1
+b_adv,美国,2022,,1.29;1.21;0.18;0.00;1.65;1.56,,,bea24_81,p. 9 (PDF p. 9),GDP Advance 1.29 1.21 0.18 0.00 1.65 1.56,"table 1, GDP, advance: MAR nominal, real; mean revision nominal, real; standard deviation nominal, real"
+g_date,希腊,2010,,8;1;2010,,,com2010_81,p. 1 (PDF p. 1),"Brussels, 8.1.2010",the cover
+g_twice,希腊,2009,,2;21;2009;two,,,com2010_81,p. 3 (PDF p. 3),"On 2 and 21 October 2009, the Greek authorities transmitted two different sets of complete Excessive Deficit Procedure (EDP) notification tables to Eurostat",the summary
+g_77,希腊,2008,,2008;5.0;2009;7.7,,,com2010_81,p. 3 (PDF p. 3),"the Greek government deficit for 2008 was revised from 5.0% of GDP (the ratio reported by Greece, and published and validated by Eurostat in April 2009) to 7.7% of GDP",the summary
+g_125,希腊,2009,,2009;3.7;12.5,,,com2010_81,p. 3 (PDF p. 3),the Greek authorities also revised the planned deficit ratio for 2009 from 3.7% of GDP (the figure reported in spring) to 12.5% of GDP,the summary
+g_rare,希腊,2010,,,,,com2010_81,p. 3 (PDF p. 3),"Revisions of this magnitude in the estimated past government deficit ratios have been extremely rare in other EU Member States, but have taken place for Greece on several occasions.",the summary
+g_visits,希腊,2010,,10;5,,,com2010_81,p. 3 (PDF p. 3),including 10 EDP visits and 5 reservations on the notified data,Eurostat's scrutiny since 2004
+g_two,希腊,2010,,,,,com2010_81,p. 4 (PDF p. 4),problems related to statistical weaknesses and problems related to failures of the relevant Greek institutions in a broad sense,the two sets of problems
+g_pressure,希腊,2010,,,,,com2010_81,p. 4 (PDF p. 4),which leave the quality of fiscal statistics subject to political pressures and electoral cycles,the second set of problems
+g_indep,希腊,2010,,,,,com2010_81,p. 4 (PDF p. 4),lack of independence of the NSSG and the GAO from the Ministry of Finance,the evidence found
+g_phone,希腊,2010,,,,,com2010_81,p. 4 (PDF p. 4),"absence of written documentation or certification in some cases, exchange of data by phone",the evidence found
+g_2003,希腊,2004,,2003;2004;2004;three;seven,,,com2010_81,p. 12 (PDF p. 12),the revision of the data notified for the year 2003 between the March 2004 and September 2004 notifications reached almost three percentage points of GDP for the deficit and more than seven percentage points of GDP for the debt,section 3.1.1
+g_200002,希腊,2004,,2000;2001;2002;two,,,com2010_81,p. 12 (PDF p. 12),"The deficits notified for the years 2000, 2001 and 2002 were also revised upwards by more than two percentage points of GDP.",section 3.1.1
+g_military,希腊,2004,,2000;2003,,,com2010_81,p. 12 (PDF p. 12),Under-recording of military expenditures between 2000 and 2003,"footnote 14, one of the causes of the revision"
+g_t_march,希腊,2004,,2004;-2.0;-1.4;-1.4;-1.7,,,com2010_81,p. 13 (PDF p. 13),March 2004 -2.0 -1.4 -1.4 -1.7,"table 1, deficit as notified in March 2004, 2000-2003, % of GDP"
+g_t_mil,希腊,2004,,1.9;1.2;1.7;0.7,,,com2010_81,p. 13 (PDF p. 13),Military expenditure 1.9 1.2 1.7 0.7,"table 1, the revision from military expenditure, 2000-2003, points of GDP"
+g_t_sept,希腊,2004,,2004;-4.1;-3.7;-3.7;-4.6,,,com2010_81,p. 13 (PDF p. 13),September2004 -4.1 -3.7 -3.7 -4.6,"table 1, deficit as notified in September 2004 (the table prints no space after 'September')"
+g_eleven,希腊,2004,,eleven,,,com2010_81,p. 13 (PDF p. 13),The misreporting involved no less than eleven separate issues.,"section 3.1.2, Eurostat's report of 22 November 2004"
+n_date,中国,2024,,2024;12;27,,,nbs23rev_81,web page,国家统计局 2024 年 12 月 27 日,the signature of the announcement
+n_total,中国,2023,,2023;1294272;33690;2.7,,,nbs23rev_81,web page,修订后， 2023 年国内生产总值为 1294272 亿元，比初步核算数增加 33690 亿元，增幅为 2.7%,the revision
+n_census,中国,2023,,20257;1.6,,,nbs23rev_81,web page,根据第五次全国经济普查数据修订，国内生产总值比初步核算数增加 20257 亿元，增幅为 1.6%,the census part ('第五次' is the census's number)
+n_rent,中国,2023,,13433;1.1,,,nbs23rev_81,web page,实施城镇居民自有住房服务核算方法改革，国内生产总值增加 13433 亿元，增幅为 1.1%,the part of the reform of owner-occupied housing
+n_twice,中国,2024,,,,,nbs23qa_81,web page,我国年度 GDP 要进行两次核算,the answer to the first question
+n_costrent,中国,2024,,,,,nbs23qa_81,web page,将城镇居民自有住房服务核算方法由成本法改为租金法,the answer to the first question
+n_tertiary,中国,2023,,56.3;1.7,,,nbs23qa_81,web page,第三产业增加值比重为 56.3% ，比初步核算数提高 1.7 个百分点,the answer to the third question
+n_growth,中国,2024,,,,,nbs23qa_81,web page,对当年 GDP 数据的修订会影响下一年 GDP 总量，但基本不影响其增速,the answer to the fourth question
+n_four,中国,2024,,,,,nbs23qa_81,web page,从过去四次经济普查的情况来看，数据修订对随后年份的 GDP 增速都没有产生明显影响,the answer to the fourth question ('四次' in words)
+loc_gorbachev,苏联,1931,,,,,loc_gorbachev81,authority record,"Gorbachev, Mikhail Sergeevich,",the heading (its dates follow as a subfield)
+loc_gorbachev_d,苏联,1931,,1931;2022,,,loc_gorbachev81,authority record,1931-2022,the heading's dates
+loc_akhromeev,苏联,1923,,1923;1991,,,loc_akhromeev81,authority record,"Akhromeev, Sergeĭ Fëdorovich, 1923-1991",a variant heading with dates
+loc_akhromeev_d,苏联,1991,,24;1991,,,loc_akhromeev81,authority record,"d. Aug. 24, 1991","a source note: the date of death, matching Harrison's August 1991"
+hv_geneva,苏联,1930,,1930,,,hoover09_81,web page,In 1930 the Soviet government joined the League of Nations disarmament negotiations in Geneva.,the first lie
+hv_stalin,苏联,1930,,,,,hoover09_81,web page,R. W. Davies has shown that Stalin's Politburo decided to lie about the Soviet military budget.,"the first lie, after Davies"
+hv_1936,苏联,1936,,,,,hoover09_81,web page,This was done the following year.,truthful publication resumed (in 1936)
+hv_threat,苏联,1986,,1986,,,hoover09_81,web page,"in 1986 Gorbachev, a new leader, was trying to convince the West that the Soviet Union, although a strategic equal, was not a threat",Gorbachev's aim
+hv_undermined,苏联,1986,,,,,hoover09_81,web page,"His credibility, however, was continually undermined by the unconvincing budgetary lie.",the cost of the lie
+h3_truthful,苏联,1930,,1920;1930,,,harrison03_81,p. 6 (PDF p. 8),In the 1920s and 1930s Soviet figures for defence spending were mostly truthful.,before the 1960s
+h3_1934,苏联,1934,,1934;1935;1936,,,harrison03_81,p. 6 (PDF p. 8),the deceit was carried on in 1934 and 1935 so as to smooth the transition back to relatively truthful accounts in 1936,the end of the first lie
+h3_trivial,苏联,1980,,,,,harrison03_81,p. 6 (PDF p. 8),the officially admitted military burden was not only trivial but also falling,the two counts
+p_44,苏联,1943,,44,,,harrison11_81,p. 12 (PDF p. 13),"on the last day of September, 44% of the monthly plan was still outstanding",tank factory no. 255
+p_party,苏联,1943,,,,,harrison11_81,p. 12 (PDF p. 13),"During September the Cheliabinsk party stepped in, not to expose the shortfall but to encourage the factory to make it up quietly.",the collusion of the regional authorities
+p_zero,苏联,1943,,two;zero,,,harrison11_81,p. 12 (PDF p. 13),the factory’s output as reported to Moscow in those first two weeks of October was zero,the cost of the scam
+p_probable,苏联,1943,,,,,harrison11_81,p. 12 (PDF p. 13),This was a probable cause of the conspiracy’s unraveling,Harrison's hedge
+p_commissioner,苏联,1943,,,,,harrison11_81,p. 12 (PDF p. 13),The party control commissioner reported that the workers started grumbling,who reported it
+g_scrutiny,希腊,2004,,2004,,,com2010_81,p. 3 (PDF p. 3),the intense scrutiny of the Greek fiscal data by Eurostat since 2004,the summary
+g_nov2004,希腊,2004,,22;2004,,,com2010_81,p. 13 (PDF p. 13),"On 22 November 2004, Eurostat published a comprehensive report on the revision of the Greek government deficit and debt figures.",section 3.1.2
+hv_six,苏联,1987,,Six,,,hoover09_81,web page,Six months passed without progress.,after the resolution of November 1986
+hv_criteria2,苏联,1989,,,,,hoover09_81,web page,"they incorporated previously published figures as a component part, and they showed the Soviet Union, with fewer national resources than its superpower rival, to be bearing a heavier military burden relative to its GDP",Beliakov's two criteria met
+g_t_tax,希腊,2004,,0.9,,,com2010_81,p. 13 (PDF p. 13),Tax revenue 0.9,"table 1, the revision from tax revenue, 2003 only"
+g_t_ss,希腊,2004,,0.0;1.0;0.4;0.6,,,com2010_81,p. 13 (PDF p. 13),Surplus of Social Security Funds 0.0 1.0 0.4 0.6,"table 1, the revision from the surplus of social security funds, 2000-2003"
+g_t_int,希腊,2004,,0.3;0.1;0.1;0.1,,,com2010_81,p. 13 (PDF p. 13),Under recording of interest 0.3 0.1 0.1 0.1,"table 1, the revision from interest, 2000-2003"
+g_t_eu,希腊,2004,,0.3,,,com2010_81,p. 13 (PDF p. 13),Payments from the EU 0.3,"table 1, 2003 only"
+g_t_postal,希腊,2004,,0.2,,,com2010_81,p. 13 (PDF p. 13),the Postal Bank 0.2,"table 1, reclassification of payments from the Postal Bank, 2003 only"
+hv_summer,苏联,1987,,1987,,,hoover09_81,web page,The Kataev collection includes a memorandum from the summer of 1987,the memorandum of the seven
+hv_theseven,苏联,1987,,seven;20,,,hoover09_81,web page,The seven accepted that the published figure of 20 billion rubles lacked credibility.,"the seven officials of the memorandum (prime minister, defense minister, foreign minister, a former ambassador, two central committee secretaries, the first deputy head of the KGB)"
+hv_rising,苏联,1935,,,,,hoover09_81,web page,there was nothing to lose from resuming truthful publication of the rapidly rising total,1935
+b_annualized,美国,2022,,1,,,bea24_81,p. 9 (PDF p. 9),Table 1 presents revisions for real and nominal annualized quarterly growth for GDP and its components.,"the table of the revisions, 1999-2022"
+b_heads,美国,2022,,,,,bea24_81,p. 9 (PDF p. 9),Mean absolute revisions Mean revisions Standard deviations,the heads of the three pairs of columns of table 1
+b_cols,美国,2022,,,,,bea24_81,p. 9 (PDF p. 9),Nominal Real Nominal Real Nominal Real,"each pair: nominal, then real"
+hv_parliament,苏联,1989,,,,,hoover09_81,web page,oversight of the military budget was being delegated to a parliamentary committee of the Supreme Soviet,1989: the Supreme Soviet as parliament
+hv_cia_office,苏联,1980,,,,,hoover09_81,web page,The U.S. Central Intelligence Agency maintained an Office of Soviet Analysis charged with evaluating the military activities and overall economic potential of the Soviet Union.,the CIA's office
+hv_essential,苏联,1980,,,,,hoover09_81,web page,Working out the likely Soviet military budget was an essential part of this work.,the CIA's office
+hv_dia_who,苏联,1980,,,,,hoover09_81,web page,Doubts about CIA estimates prompted the Pentagon to join in through its Defense Intelligence Agency (DIA).,the DIA
+hv_gosplan,苏联,1986,,two,,,hoover09_81,web page,two deputy heads of Gosplan (the planning board),the group of four the Politburo commissioned
+mz_fiw,世界,2021,,,,,martinez21_81,p. 6 (PDF p. 8),My preferred measure of democracy is the Freedom in the World (FiW) index produced by Freedom House,"section 3, data"
+mz_fiwexperts,世界,2021,,,,,martinez21_81,p. 6 (PDF p. 8),Freedom House constructs the index based on the inputs from a team of analysts and country experts.,"section 3, data"
+mz_fiwrange,世界,2021,,0;6,,,martinez21_81,p. 6 (PDF p. 8),"The FiW index ranges from 0 to 6, with lower values corresponding to a greater enjoyment of political rights and civil liberties","section 3, data"
+m_icp,世界,2020,,,,,bvz20_81,p. 4 (PDF p. 5),"their compilation has evolved over time from academic research into a global statistical program, called the International Comparisons Project (ICP)",footnote 2: purchasing power parities
+m_icp2011,世界,2011,,2011;180,,,bvz20_81,p. 4 (PDF p. 5),"The latest ICP round, with 2011 as the benchmark year and comprehensive coverage for 180 countries, was coordinated by the World Bank",footnote 2
+h3_exception,苏联,1931,,,,,harrison03_81,p. 6 (PDF p. 8),The archives have revealed one exception,after: mostly truthful in the 1920s and 1930s
+h3_politburo,苏联,1931,,,,,harrison03_81,p. 6 (PDF p. 8),"one for consumption by both the public and the broad mass of less privileged officials, and another for the Politburo alone which showed the true state of affairs",the two sets of defence accounts
+h3_1950s,苏联,1950,,1950,,,harrison03_81,p. 6 (PDF p. 8),The published Soviet budget continued to tell the truth after the war and into the 1950s.,before the 1960s
