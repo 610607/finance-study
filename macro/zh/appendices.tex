@@ -13,17 +13,17 @@
 T_2=\frac{\ln 2}{\ln(1+g)}\approx\frac{0.693}{g} .
 \end{gathered}\label{eq:math-logs}
 \end{keyeq}
-乘积的增长率约等于各因子的增长率之和，商的增长率约等于分子与分母的增长率之差。按对数差算，这两条都是精确的，$\Delta\ln Z=\Delta\ln X+\Delta\ln Y$。$T_2$ 是一个量每期增长 $g$、翻一番要多少期（本书的推导）。画在对数刻度上，斜率相同的两段，增长率也相同。
+乘积的增长率约等于各因子的增长率之和，商的增长率约等于分子与分母的增长率之差。按对数差算，这两条都是精确的，$\Delta\ln(XY)=\Delta\ln X+\Delta\ln Y$，$\Delta\ln(X/Y)=\Delta\ln X-\Delta\ln Y$。$T_2$ 是一个量每期增长 $g$、翻一番要多少期（本书的推导）。画在对数刻度上，斜率相同的两段，增长率也相同。
 
-正文最早的例子是\chref{ch:accounts}的式~\eqref{eq:accounts-deflator}，它是名义增长率、实际增长率与通胀之间的精确关系。费雪方程的近似 $i_t\approx r_t+\E_t\pi_{t+1}$ 见\chref{ch:prices}的式~\eqref{eq:prices-fisher}。相对购买力平价见\chref{ch:external}的式~\eqref{eq:external-ppp}，数量方程的增长率形式见\chref{ch:silver}的式~\eqref{eq:silver-qty}，用的都是这几条近似。翻一番的期数最早出现在\chref{ch:mesopotamia}的式~\eqref{eq:meso-debt}。几年的平均增长率要取几何平均，见\chref{ch:songming}的式~\eqref{eq:songming-avg}。
+正文最早的例子是\chref{ch:accounts}的式~\eqref{eq:accounts-deflator}，它是名义增长率、实际增长率与通胀之间的精确关系。\chref{ch:prices}的式~\eqref{eq:prices-fisher}是费雪关系，它的近似式是 $i_t\approx r_t+\E_t\pi_{t+1}$。\chref{ch:external}的式~\eqref{eq:external-ppp}是相对购买力平价，\chref{ch:silver}的式~\eqref{eq:silver-qty}是数量方程的增长率形式，用的都是这几条近似。翻一番的期数最早出现在\chref{ch:mesopotamia}的式~\eqref{eq:meso-debt}。几年的平均增长率要按复利算，即把各年的 $1+g$ 取几何平均再减 1，这是\chref{ch:songming}的式~\eqref{eq:songming-avg}。
 
 \begin{pitfall}[增长率怎么大都可以直接相加减]
 近似只在增长率小的时候才好。恶性通胀与高利率的年代（\chref{ch:weimar}、\chref{ch:hyperinflation}），要用精确的式子，或者直接用对数差（\exref{ex:math-logs}）。
 \end{pitfall}
 
 \begin{example}{近似什么时候不能用}\label{ex:math-logs}
-（1）名义利率 5\%、通胀 3\%，按费雪方程的近似式与精确式，实际利率各是多少？（2）名义利率 60\%、通胀 50\% 呢？（3）每年增长 3\%，按 $T_2$ 的精确式与近似式，各要多少年翻一番？
-\solution （1）近似是 $5\%-3\%=2\%$，精确是 $1.05/1.03-1=1.94\%$，差得很少。（2）近似是 10\%，精确是 $1.6/1.5-1=6.67\%$，近似多算了一半。（3）精确是 $\ln2/\ln1.03=23.4$ 年，近似是 $0.693/0.03=23.1$ 年。
+下面的利率、通胀与增长率都是教学假设。（1）名义利率 5\%、通胀 3\%，按费雪关系的近似式与精确式，实际利率各是多少？（2）名义利率 60\%、通胀 50\% 呢？（3）每年增长 3\%，按 $T_2$ 的精确式与近似式，各要多少年翻一番？
+\solution （1）近似是 $5\%-3\%=2\%$，精确是 $1.05/1.03-1=1.94\%$，差得很少。（2）近似是 10\%，精确是 $1.6/1.5-1=6.67\%$，近似多算了一半。（3）精确是 $\ln2/\ln1.03=23.4$ 年，近似是 $0.693/0.03=23.1$ 年（本书的计算）。
 \end{example}
 
 \section{差分方程与稳定性}\label{sec:math-difference}
@@ -32,17 +32,19 @@ T_2=\frac{\ln 2}{\ln(1+g)}\approx\frac{0.693}{g} .
 \begin{keyeq}
 x_{t+1}=a\,x_t+c,\qquad \bar x=\frac{c}{1-a}\quad(a\ne1),\qquad x_t-\bar x=a^{t}\,(x_0-\bar x) .\label{eq:math-difference}
 \end{keyeq}
-$\bar x$ 叫\textbf{不动点}（fixed point），从它出发，就一直停在那里。第三个式子说，与不动点的距离每期乘以 $a$（本书的推导）。$|a|<1$ 时距离越来越小，不动点是稳定的；$|a|>1$ 时距离越来越大，不动点不稳定。$a$ 是负数时，距离正负交替。距离缩小一半要 $\ln2/(-\ln|a|)$ 期，这就是半衰期。
+$\bar x$ 叫\textbf{不动点}（fixed point），从它出发，就一直停在那里。第三个式子说，与不动点的距离每期乘以 $a$（本书的推导）。$|a|<1$ 时距离越来越小，不动点是稳定的；$|a|>1$ 时距离越来越大，不动点不稳定。$a$ 是负数时，距离正负交替。$0<|a|<1$ 时，距离缩小一半要 $\ln2/(-\ln|a|)$ 期，这就是半衰期（本书的推导）。
 
-书里不少式子就是它。最早的是\chref{ch:accounts}的式~\eqref{eq:accounts-capital}，资本存量逐期累积，$a=1$，没有不动点。最早有不动点的是\chref{ch:mesopotamia}的式~\eqref{eq:meso-debt}，那里 $a=1+i$，大于 1，界线 $\bar D$ 是一个不稳定的不动点。债低于它就能还清，高于它就越滚越大。\chref{ch:africa}的式~\eqref{eq:africa-store}是库存，$a=1-\delta$，小于 1，库存趋向 $S^{*}$。\chref{ch:bullion}的式~\eqref{eq:bullion-hume}是休谟机制，属于 $c=0$ 的情形。\chref{ch:wicksell}讲过，利差满足 $g_{t+1}=(1-\beta\kappa)\,g_t$，这也是 $c=0$ 的情形。
+书里不少式子就是它。最早写成这个样子的，是\chref{ch:accounts}的式~\eqref{eq:accounts-capital}，资本存量逐期累积，$a=1$，净投资不为零就没有不动点。\chref{ch:intro}的式~\eqref{eq:intro-budget}更早，只是写成了变化量 $\Delta B_t$。移项以后，本币债务也是这样逐期滚动的，$a=1+i_{t-1}$（本书的推导）。最早有不动点的是\chref{ch:mesopotamia}的式~\eqref{eq:meso-debt}，那里 $a=1+i$，大于 1，界线 $\bar D$ 是一个不稳定的不动点。债低于它就能还清，高于它就越滚越大。
 
-债务率也是这样。\chref{ch:budget}的式~\eqref{eq:budget-dynamics}里 $a=(1+r)/(1+g)$，$r<g$ 时稳定，$r>g$ 时不稳定。\chref{ch:silver}的式~\eqref{eq:silver-debt}是同一个式子。
+\chref{ch:africa}的式~\eqref{eq:africa-store}是库存，$\delta$ 是每年损耗的比例，$a=1-\delta$，小于 1，库存趋向 $S^{*}$。\chref{ch:bullion}的式~\eqref{eq:bullion-hume}是休谟机制，属于 $c=0$ 的情形，那一章也算了半衰期，是 $\ln2/[-\ln(1-\kappa)]$。\chref{ch:wicksell}讲过，利差 $g_t=r^{n}-i_t$ 满足 $g_{t+1}=(1-\beta\kappa)\,g_t$，这也是 $c=0$ 的情形。债务率也是这样。\chref{ch:budget}的式~\eqref{eq:budget-dynamics}里 $a=(1+r)/(1+g)$，$r<g$ 时稳定，$r>g$ 时不稳定。\chref{ch:silver}的式~\eqref{eq:silver-debt}是同一个式子，只是分母是王室的收入。
 
-非线性的 $x_{t+1}=f(x_t)$，在不动点附近近似是线性的，$a$ 换成导数 $f'(\bar x)$（本书的推导）。\chref{ch:medieval}的式~\eqref{eq:medieval-dynamics}是马尔萨斯模型，取对数以后正好是线性的，$a=1-\alpha$。\chref{ch:solow}讲过，在稳态附近把索洛模型线性化，差距每年缩小约 $\lambda$，这是式~\eqref{eq:solow-speed}，半衰期是 $\ln 2/\lambda$。几个变量一起动时，要看系数矩阵的特征值，\secref{sec:math-re}再讲。
+非线性的 $x_{t+1}=f(x_t)$，在不动点附近近似是线性的，$a$ 换成导数 $f'(\bar x)$（本书的推导）。\chref{ch:medieval}的式~\eqref{eq:medieval-dynamics}是马尔萨斯模型，取对数以后正好是线性的，$a=1-\alpha$。模型的不动点也叫稳态。\chref{ch:solow}讲过，在稳态附近把索洛模型线性化，差距每年缩小约 $\lambda$，这是式~\eqref{eq:solow-speed}，半衰期是 $\ln 2/\lambda$。这相当于 $a=1-\lambda$，$\lambda$ 小时 $-\ln(1-\lambda)\approx\lambda$，与上面的半衰期一致（本书的推导）。
+
+几个变量一起动时，$x_t$ 换成一列变量 $X_t$，$a$ 换成系数矩阵 $A$。若 $Av=\omega v$，沿方向 $v$ 乘以 $A$ 就只是乘以一个数 $\omega$，$\omega$ 叫 $A$ 的\textbf{特征值}（eigenvalue）。从这个方向出发，变量就照 $a=\omega$ 的一阶方程走（本书的推导）。特征值可能是复数，它的绝对值叫模。模小于 1，就是落在复平面上半径为 1 的单位圆内。特征值都在单位圆内，不动点才稳定。有预期的情形，\secref{sec:math-re}再讲。
 
 \begin{example}{债务率停在哪里}\label{ex:math-difference}
 政府每年的基本赤字是 GDP 的 2\%，即式~\eqref{eq:budget-dynamics}里 $s_t=-2\%$。债务率从 60\% 起步（教学假设）。（1）实际利率 1\%、增长率 3\%，债务率趋向多少？差距缩小一半要多少年？（2）利率与增长率对调，30 年后债务率是多少？（3）在（2）的情形下，要把债务率稳在 60\%，基本盈余要多大？
-\solution （1）$a=1.01/1.03$，小于 1。不动点是 $\bar b=0.02/(1-a)=103\%$。半衰期是 $\ln2/\ln(1.03/1.01)=35.3$ 年，35 年后债务率约是 81\%，差不多走完一半的路。（2）$a=1.03/1.01$，大于 1，不动点是 $-101\%$，不稳定。债务率离它越来越远，30 年后约是 189\%。（3）按式~\eqref{eq:budget-dynamics}的第二式，$s^{*}=(0.03-0.01)/1.01\times60\%=1.19\%$。从 2\% 的赤字变成 1.19\% 的盈余，要收紧 3.19 个百分点。
+\solution （1）$a=1.01/1.03$，小于 1。不动点是 $\bar b=0.02/(1-a)=103\%$。半衰期是 $\ln2/\ln(1.03/1.01)=35.3$ 年，35 年后债务率约是 81\%，差不多走完一半的路。（2）$a=1.03/1.01$，大于 1，不动点是 $-101\%$，不稳定。债务率离它越来越远，30 年后约是 189\%。（3）按式~\eqref{eq:budget-dynamics}的第二式，$s^{*}=(0.03-0.01)/1.01\times60\%=1.19\%$。从 2\% 的赤字变成 1.19\% 的盈余，要收紧 3.19 个百分点（本书的计算）。
 \end{example}
 
 \section{跨期最优化与欧拉方程}\label{sec:math-euler}
@@ -51,20 +53,20 @@ $\bar x$ 叫\textbf{不动点}（fixed point），从它出发，就一直停在
 \begin{keyeq}
 \max_{c_1,c_2}\ u(c_1)+\frac{u(c_2)}{1+\delta}\quad\text{使得}\quad c_1+\frac{c_2}{1+r}=W\qquad\Longrightarrow\qquad u'(c_1)=\frac{1+r}{1+\delta}\,u'(c_2) .\label{eq:math-euler}
 \end{keyeq}
-带约束的最大化可以用\textbf{拉格朗日乘子}（Lagrange multiplier）。写出 $\mathcal L=u(c_1)+u(c_2)/(1+\delta)+\mu\,[W-c_1-c_2/(1+r)]$，对 $c_1$ 与 $c_2$ 求导，令导数为零，得 $u'(c_1)=\mu$ 与 $u'(c_2)/(1+\delta)=\mu/(1+r)$。两式相除，$\mu$ 消掉，就是右边的\textbf{欧拉方程}（Euler equation）。$\mu$ 是财富多一单位时效用增加多少（本书的推导）。
+带约束的最大化可以用\textbf{拉格朗日乘子}（Lagrange multiplier）。写出 $\mathcal L=u(c_1)+u(c_2)/(1+\delta)+\mu\,[W-c_1-c_2/(1+r)]$，对 $c_1$ 与 $c_2$ 求导，令导数为零，得 $u'(c_1)=\mu$ 与 $u'(c_2)/(1+\delta)=\mu/(1+r)$。两式相除，$\mu$ 消掉，就是右边的\textbf{欧拉方程}（Euler equation）。$u'(c)$ 是边际效用，即多消费一单位增加的效用。$\mu$ 是财富多一单位时效用增加多少（本书的推导）。
 
-它的意思是，今天少吃一单位，存起来，明天多得 $1+r$ 单位。最优的时候，这样挪动不增也不减效用（本书的解读）。正文最早用到它，是\chref{ch:consumption}的式~\eqref{eq:consumption-euler}，那里明天的边际效用取期望，等于今天的乘以 $(1+\delta)/(1+r)$。\chref{ch:rbc}的式~\eqref{eq:rbc-foc}里，回报 $1+r-\delta$ 由资本的边际产品决定，$\delta$ 是折旧率，时间偏好由 $\beta$ 表示。\chref{ch:budget}的式~\eqref{eq:budget-ricardo}是同一个预算约束，只是收入里扣掉了税。\chref{ch:endogenous}的 $g=\dot C/C=(r-\rho)/\sigma$ 是它在连续时间里的样子\cite{promer1990}。
+它的意思是，今天少吃一单位，存起来，明天多得 $1+r$ 单位。最优的时候，这样挪动不增也不减效用（本书的解读）。正文最早用到它，是\chref{ch:consumption}的式~\eqref{eq:consumption-euler}，那里明天的边际效用取期望，等于今天的乘以 $(1+\delta)/(1+r)$。\chref{ch:rbc}的式~\eqref{eq:rbc-foc}里，回报 $1+r-\delta$ 由资本的边际产品决定，$\delta$ 是折旧率，时间偏好由 $\beta$ 表示。\chref{ch:budget}的式~\eqref{eq:budget-ricardo}是同一个预算约束，只是收入里扣掉了税，税的现值又换成了政府支出的现值。\chref{ch:endogenous}的 $g=\dot C/C=(r-\rho)/\sigma$ 取自罗默 1990 年的模型\cite{promer1990}，$\rho$ 是时间偏好率。那一章讲过，它就是这个欧拉方程在连续时间里的样子。
 
-常用的效用函数是 $u(c)=c^{1-\sigma}/(1-\sigma)$，$\sigma=1$ 时就是 $\ln c$。这时 $u'(c)=c^{-\sigma}$，欧拉方程给出 $c_2/c_1=[(1+r)/(1+\delta)]^{1/\sigma}$。取对数，消费的增长率约是 $(r-\delta)/\sigma$（本书的推导）。$1/\sigma$ 叫\textbf{跨期替代弹性}（elasticity of intertemporal substitution）。注意\chref{ch:consensus}的 $\sigma$ 直接就是这个弹性\cite{cgg1999}，与这里的 $\sigma$ 互为倒数。
+常用的效用函数是 $u(c)=c^{1-\sigma}/(1-\sigma)$，$\sigma>0$，它的边际效用是 $u'(c)=c^{-\sigma}$。$\sigma=1$ 时这个式子没有定义，改用 $\ln c$，它的边际效用 $1/c$ 正是 $\sigma=1$ 时的 $c^{-\sigma}$（本书的推导）。欧拉方程给出 $c_2/c_1=[(1+r)/(1+\delta)]^{1/\sigma}$。取对数，消费的增长率约是 $(r-\delta)/\sigma$（本书的推导）。$1/\sigma$ 叫\textbf{跨期替代弹性}（elasticity of intertemporal substitution），利率每高 1 个百分点，消费的增长率约高 $1/\sigma$ 个百分点。注意\chref{ch:consensus}的 $\sigma$ 直接就是这个弹性\cite{cgg1999}，与这里的 $\sigma$ 互为倒数。
 
 \begin{example}{两期怎样分}\label{ex:math-euler}
 $W=100$，$r=5\%$，$\delta=1\%$（教学假设）。（1）$\sigma=2$ 时，$c_2/c_1$、$c_1$ 与 $c_2$ 各是多少？（2）对数效用（$\sigma=1$）呢？
-\solution （1）$c_2/c_1=(1.05/1.01)^{1/2}=1.0196$，增长约 2\%，与 $(r-\delta)/\sigma$ 相近。代入约束，$c_1=100/(1+1.0196/1.05)=50.73$，$c_2=51.73$。（2）$c_2/c_1=1.05/1.01=1.0396$，$c_1=50.25$，$c_2=52.24$。替代弹性越大，消费越往后挪。
+\solution （1）$c_2/c_1=(1.05/1.01)^{1/2}=1.0196$，增长约 2\%，与 $(r-\delta)/\sigma$ 相近。代入约束，$c_1=100/(1+1.0196/1.05)=50.73$，$c_2=51.73$。（2）$c_2/c_1=1.05/1.01=1.0396$，$c_1=50.25$，$c_2=52.24$。这里 $r$ 大于 $\delta$，替代弹性越大，消费越往后挪；$r$ 小于 $\delta$ 时方向相反（本书的计算）。
 \end{example}
 
 \section{对数线性化}\label{sec:math-loglin}
 
-动态模型的方程多是非线性的，难以直接求解。常用的办法是在稳态附近只保留一阶项，叫\textbf{对数线性化}（log-linearization）。先把每个变量写成它对稳态的对数偏离：
+动态模型的方程多是非线性的，难以直接求解。常用的办法是在稳态附近只保留一阶项，叫\textbf{对数线性化}（log-linearization）。一阶项是与偏离本身成正比的项，偏离的平方与更高次的项都略去。先把每个变量写成它对稳态的对数偏离：
 \begin{keyeq}
 \begin{gathered}
 \hat x_t=\ln\frac{X_t}{\bar X}\approx\frac{X_t-\bar X}{\bar X},\qquad Z=X^{a}Y^{b}\ \Rightarrow\ \hat z_t=a\,\hat x_t+b\,\hat y_t,\\
@@ -73,7 +75,7 @@ Z=X+Y\ \Rightarrow\ \hat z_t\approx\frac{\bar X}{\bar Z}\,\hat x_t+\frac{\bar Y}
 \end{keyeq}
 $\hat x_t$ 约是 $X_t$ 高出稳态的百分比。乘积与幂取对数以后是精确的；和要按稳态时的比重加权，这一步才是近似（本书的推导）。利率这样本来就是百分比的量，直接用它与稳态的差。
 
-举消费的欧拉方程为例。对数效用下，它的多期形式是 $C_{t+1}/C_t=\beta(1+r_{t+1})$，稳态时 $\beta(1+\bar r)=1$。两边取对数，用 $\ln(1+r)\approx r$，得 $\hat c_{t+1}-\hat c_t\approx r_{t+1}-\bar r$（本书的推导）。一般的 $\sigma$ 下，右边再除以 $\sigma$。没有投资时消费就是产出。把实际利率写成 $i_t-\E_t\pi_{t+1}$，加上期望，得 $\hat y_t=\E_t\hat y_{t+1}-(i_t-\E_t\pi_{t+1}-\bar r)/\sigma$。这就是\chref{ch:consensus}的 IS 曲线的样子，只是那里的 $\sigma$ 是这里的 $1/\sigma$（本书的推导）。
+举消费的欧拉方程为例。对数效用下，它的多期形式是 $C_{t+1}/C_t=\beta(1+r_{t+1})$，$\beta=1/(1+\delta)$ 是贴现因子，稳态时 $\beta(1+\bar r)=1$。两边取对数，用 $\ln(1+r)\approx r$，得 $\hat c_{t+1}-\hat c_t\approx r_{t+1}-\bar r$（本书的推导）。一般的 $\sigma$ 下，右边再除以 $\sigma$。没有投资时消费就是产出。把实际利率写成 $i_t-\E_t\pi_{t+1}$，加上期望，得 $\hat y_t=\E_t\hat y_{t+1}-(i_t-\E_t\pi_{t+1}-\bar r)/\sigma$。这就是\chref{ch:consensus}的 IS 曲线的样子，只是那里的 $\sigma$ 是这里的 $1/\sigma$（本书的推导）。
 
 正文第一次线性化，是\chref{ch:solow}的式~\eqref{eq:solow-speed}。\chref{ch:rbc}讲过，模型按变量的对数写出，解出的是对数偏离稳态的线性规则。\chref{ch:newkeynesian}的 King 的设定也是各变量都取对数\cite{king2000}。\chref{ch:consensus}讲过，式~\eqref{eq:consensus-is}由家庭储蓄决策的消费欧拉方程对数线性化而来\cite{cgg1999}。
 
@@ -81,7 +83,7 @@ $\hat x_t$ 约是 $X_t$ 高出稳态的百分比。乘积与幂取对数以后�
 
 \begin{example}{近似有多准}\label{ex:math-loglin}
 稳态时消费占产出的 75\%，投资占 25\%（教学假设）。（1）消费比稳态高 10\%，投资高 20\%，按式~\eqref{eq:math-loglin}，产出的 $\hat y$ 是多少？精确的呢？（2）偏离都小十倍，消费高 1\%、投资高 2\% 呢？
-\solution （1）近似是 $0.75\ln1.1+0.25\ln1.2=0.1171$。精确是 $\ln(0.75\times1.1+0.25\times1.2)=\ln1.125=0.1178$。（2）近似是 0.012413，精确是 0.012423。偏离小了十倍，误差小了约 80 倍：一阶近似的误差大致与偏离的平方成比例。
+\solution （1）近似是 $0.75\ln1.1+0.25\ln1.2=0.1171$。精确是 $\ln(0.75\times1.1+0.25\times1.2)=\ln1.125=0.1178$。（2）近似是 0.012413，精确是 0.012423。偏离小了十倍，误差小了约 80 倍。消费与投资偏离得一样多时，近似是精确的；误差大致与两者对数偏离之差的平方成比例（本书的推导）。这个差小了约九倍，九的平方约是 80（本书的计算）。
 \end{example}
 
 \section{理性预期模型的解}\label{sec:math-re}
@@ -90,20 +92,24 @@ $\hat x_t$ 约是 $X_t$ 高出稳态的百分比。乘积与幂取对数以后�
 \begin{keyeq}
 x_t=a\,\E_t x_{t+1}+b\,z_t\quad(|a|<1)\qquad\Longrightarrow\qquad x_t=b\sum_{j=0}^{\infty}a^{j}\,\E_t z_{t+j} .\label{eq:math-forward}
 \end{keyeq}
-把方程往后推一期，代回自己，一直代下去，就得到右边的和（本书的推导）。这一步还要假定 $a^{T}\E_t x_{t+T}$ 随 $T$ 变大趋于零，也就是排除泡沫。右边是一个现值。正文最早的现值是\chref{ch:prices}的式~\eqref{eq:prices-bond}，债券的价格。\chref{ch:budget}的式~\eqref{eq:budget-dynamics}的第三式说，债务等于未来基本盈余的现值。\chref{ch:fiscaldominance}的式~\eqref{eq:fiscaldominance-valuation}是政府债务的估值，\chref{ch:assetprices}的式~\eqref{eq:assetprices-pv}是股价，也都是现值。股利按固定的速度增长，这个和就成了戈登公式，\chref{ch:mercantilism}的式~\eqref{eq:merc-gordon}与\chref{ch:assetprices}的式~\eqref{eq:assetprices-gordon}都是它。
+把方程里的 $t$ 换成 $t+1$，取第 $t$ 期的期望，代回原式，一直代下去，就得到右边的和（本书的推导）。这一步还要假定 $a^{T}\E_t x_{t+T}$ 随 $T$ 变大趋于零，也就是排除泡沫。右边是一个现值，将来各期的 $z$ 每远一期多乘一次 $a$，折算到今天再相加。正文最早的现值是\chref{ch:prices}的式~\eqref{eq:prices-bond}，债券的价格。\chref{ch:budget}的式~\eqref{eq:budget-dynamics}的第三式说，债务等于未来基本盈余的现值。\chref{ch:fiscaldominance}的式~\eqref{eq:fiscaldominance-valuation}是政府债务的估值，\chref{ch:assetprices}的式~\eqref{eq:assetprices-pv}是股价，也都是现值。股利按固定的速度增长、增长率又低于贴现率时，这个和就成了戈登公式，\chref{ch:mercantilism}的式~\eqref{eq:merc-gordon}与\chref{ch:assetprices}的式~\eqref{eq:assetprices-gordon}都是它。
 
-冲击若按 $z_{t+1}=\rho z_t+\varepsilon_{t+1}$ 变动，$\E_t z_{t+j}=\rho^{j}z_t$，和就是 $x_t=b\,z_t/(1-a\rho)$。也可以先猜解的形式 $x_t=\psi z_t$，代回方程，得 $\psi=a\psi\rho+b$，解出同一个 $\psi$。这叫\textbf{待定系数法}（method of undetermined coefficients）（本书的推导）。解的系数要与它自己带来的预期一致，这正是理性预期的意思。\chref{ch:ratex}的式~\eqref{eq:ratex-psi}里，$\psi$ 出现在等号两边，也是这个道理（本书的解读）。
+冲击若按 $z_{t+1}=\rho z_t+\varepsilon_{t+1}$ 变动，$|\rho|<1$，$\varepsilon_{t+1}$ 在第 $t$ 期预测不到，那么 $\E_t z_{t+j}=\rho^{j}z_t$，和就是 $x_t=b\,z_t/(1-a\rho)$。也可以先猜解的形式 $x_t=\psi z_t$，代回方程，得 $\psi=a\psi\rho+b$，解出同一个 $\psi$。这叫\textbf{待定系数法}（method of undetermined coefficients）（本书的推导）。解的系数要与它自己带来的预期一致，这正是理性预期的意思。\chref{ch:ratex}的式~\eqref{eq:ratex-psi}里，$\psi$ 出现在等号两边，也是这个道理（本书的解读）。
 
 变量多了，就把模型写成矩阵的形式 $\E_t X_{t+1}=A\,X_t$，再加上冲击，$X_t$ 是几个变量排成的一列。变量分两类。\textbf{前定变量}（predetermined variable）今天的值由过去定下，比如资本存量。\textbf{非前定变量}（non-predetermined variable）可以随新的消息跳动，比如消费、通胀与资产价格（本书的解读）。
 
-按 Cochrane，离散时间线性模型的标准解法是 Blanchard 与 Kahn 1980 年提出的\cite{cochrane2023,blanchardkahn1980}。做法是把矩阵 $A$ 按特征值分解，不稳定的特征值向前解，稳定的向后解\cite{cochrane2023}。他说，向前看的特征值与预期误差一样多，解就是唯一的\cite{cochrane2023}。每个非前定变量带一个预期误差（本书的解读）。
+按 Cochrane，离散时间线性模型的标准解法是 Blanchard 与 Kahn 1980 年提出的\cite{cochrane2023,blanchardkahn1980}。做法是把矩阵 $A$ 按特征值分解，不稳定的特征值向前解，稳定的向后解\cite{cochrane2023}。他说，向前看的特征值与预期误差一样多，解就是唯一的\cite{cochrane2023}。
 % 据: co_standard, co_method, co_unique
 
-正文最早数特征值，是在核对\chref{ch:consensus}的式~\eqref{eq:consensus-principle}的时候，那是泰勒原则的条件。那一章讲过，线性模型的稳定解要唯一，模不小于 1 的广义特征值就要与非前定的变量一样多。少了，稳定的解不止一个，只凭预期本身，通胀与产出就可能波动起来。多了，就没有稳定的解（本书的解读）。\chref{ch:fiscaldominance}讲过 Leeper 的四个区域\cite{leeper1991}。区域 III 两家都被动，物价水平不确定，是少了的例子；区域 IV 两家都主动，结果是两个不稳定的根，是多了的例子（本书的解读）。本书用的 linearsolve 按 Klein（2000）的方法求解，先核对单位圆内的特征值是不是正好与前定变量一样多\cite{linearsolve,klein2000}。
+向前解，就是像式~\eqref{eq:math-forward}那样，用将来的预期表示今天。设某个方向上 $\E_t x_{t+1}=\omega x_t+z_t$，$\omega$ 在单位圆外。倒过来写成 $x_t=\E_t x_{t+1}/\omega-z_t/\omega$，$a=1/\omega$ 就在单位圆内，向前的和才收敛（本书的推导）。向前看的特征值就是这些要向前解的。预期误差是实现的值减去上一期对它的预期，如 $\pi_{t+1}-\E_t\pi_{t+1}$，每个非前定变量带一个（本书的解读）。
+
+正文最早数特征值，是在核对\chref{ch:consensus}的式~\eqref{eq:consensus-principle}的时候，那是泰勒原则的条件。那一章讲过，规则若满足泰勒原则，通胀持续上升 $k$ 个百分点时，名义利率最终提高得多于 $k$ 个百分点\cite{woodford2001}。那一章也讲过，线性模型的稳定解要唯一，模不小于 1 的广义特征值就要与非前定的变量一样多。模型写成 $F\,\E_tX_{t+1}=G\,X_t$ 时，满足 $Gv=\omega Fv$ 的 $\omega$ 叫广义特征值，$F$ 不能求逆时也有定义（本书的概括）。少了，稳定的解不止一个，只凭预期本身，通胀与产出就可能波动起来。多了，就没有稳定的解（本书的解读）。
+
+\chref{ch:fiscaldominance}讲过 Leeper 的四个区域\cite{leeper1991}。那一章还讲过，唯一的鞍点路径均衡的一个充分条件，是一个根在单位圆内、一个在单位圆外\cite{leeper1991}。鞍点路径就是那条不发散的路径，按这个条件，那里的非前定变量只有一个（本书的解读）。区域 III 货币与财政两家都被动，物价水平不确定，是少了的例子；区域 IV 两家都主动，结果是两个不稳定的根，是多了的例子（本书的解读）。本书用的 linearsolve 按 Klein（2000）的方法求解，它把单位圆内的特征值排在前面，与前定变量对应，并核对两者是不是一样多\cite{linearsolve,klein2000}。
 
 \begin{example}{最简单的泰勒原则}\label{ex:math-re}
-费雪方程 $i_t=\bar r+\E_t\pi_{t+1}$，利率规则 $i_t=\bar r+\phi\,\pi_t+v_t$，规则的冲击 $v_{t+1}=0.5\,v_t+\varepsilon_{t+1}$（教学模型）。两式相减，$\E_t\pi_{t+1}=\phi\,\pi_t+v_t$。（1）$\phi=1.5$ 时，用待定系数法求通胀对 $v_t$ 的反应。（2）为什么解是唯一的？（3）$\phi=0.8$ 呢？
-\solution （1）设 $\pi_t=\psi v_t$，代入得 $0.5\,\psi=1.5\,\psi+1$，$\psi=-1$。规则的冲击 $v_t$ 每高 1 个百分点，通胀就低 1 个百分点。linearsolve 也给出这个解（本书的核对）。（2）$\pi$ 是非前定变量，方程的特征值是 1.5，在单位圆外，一个对一个。另加一个 $w_t$，只要 $\E_t w_{t+1}=1.5\,w_t$，方程也满足；可它会越滚越大，所以稳定的解只有（1）这一个。（3）特征值 0.8 在单位圆内，模不小于 1 的一个也没有。$w_{t+1}=0.8\,w_t+\eta_{t+1}$ 对任何不可预测的 $\eta$ 都不发散，稳定的解有无穷多，linearsolve 拒绝求解（本书的核对）。在这个只有通胀的模型里，\chref{ch:consensus}的泰勒原则就是 $\phi>1$。
+费雪关系 $i_t=\bar r+\E_t\pi_{t+1}$，利率规则 $i_t=\bar r+\phi\,\pi_t+v_t$，规则的冲击 $v_{t+1}=0.5\,v_t+\varepsilon_{t+1}$（教学模型）。两式相减，$\E_t\pi_{t+1}=\phi\,\pi_t+v_t$。（1）$\phi=1.5$ 时，用待定系数法求通胀对 $v_t$ 的反应。（2）为什么解是唯一的？（3）$\phi=0.8$ 呢？
+\solution （1）设 $\pi_t=\psi v_t$，代入得 $0.5\,\psi=1.5\,\psi+1$，$\psi=-1$。规则的冲击 $v_t$ 每高 1 个百分点，通胀就低 1 个百分点。linearsolve 也给出这个解（本书的核对）。（2）$v$ 是前定变量，它带来的特征值 0.5 在单位圆内。另一个特征值是 1.5，在单位圆外，与非前定变量 $\pi$ 一个对一个。把方程写成 $\pi_t=\E_t\pi_{t+1}/1.5-v_t/1.5$，就是式~\eqref{eq:math-forward}，$a=1/1.5$ 在单位圆内，向前解出的正是（1）的解。在（1）的解上另加一个 $w_t$，只要 $\E_t w_{t+1}=1.5\,w_t$，方程也满足；可它的预期越滚越大，所以稳定的解只有（1）这一个。（3）另一个特征值成了 0.8，也在单位圆内，模不小于 1 的一个也没有。$w_{t+1}=0.8\,w_t+\eta_{t+1}$ 对任何不可预测的 $\eta$ 都不发散，稳定的解有无穷多，linearsolve 在这里退出，不给出解（本书的核对）。在这个只有通胀的模型里，\chref{ch:consensus}的泰勒原则就是 $\phi>1$。
 \end{example}
 
 \section{向量自回归入门}\label{sec:math-var}
@@ -112,15 +118,17 @@ x_t=a\,\E_t x_{t+1}+b\,z_t\quad(|a|<1)\qquad\Longrightarrow\qquad x_t=b\sum_{j=0
 \begin{keyeq}
 X_t=c+A_1X_{t-1}+\cdots+A_pX_{t-p}+u_t,\qquad u_t=B\,\varepsilon_t,\qquad \Psi_h=A_1^{\,h}B\quad(p=1) .\label{eq:math-var}
 \end{keyeq}
-$X_t$ 是 $n$ 个变量排成的一列，$A_j$ 是 $n\times n$ 的系数矩阵，$p$ 是滞后的期数。各个方程右边的变量都一样，可以一个一个地用最小二乘估计。$u_t$ 是一期的预测误差，各变量的误差通常相关（本书的概括）。
+$X_t$ 是 $n$ 个变量排成的一列，$c$ 是常数项，$A_j$ 是 $n\times n$ 的系数矩阵，$p$ 是滞后的期数。各个方程右边的变量都一样，可以一个一个地用最小二乘估计。$u_t$ 是一期的预测误差，各变量的误差通常相关（本书的概括）。
 
-误差相关，就分不清一个意外是哪个冲击引起的。设 $u_t=B\,\varepsilon_t$，$\varepsilon_t$ 是互不相关、方差为 1 的结构冲击。数据只给出 $u_t$ 的协方差矩阵 $BB'$，它有 $n(n+1)/2$ 个不同的元素，$B$ 却有 $n^{2}$ 个，还差 $n(n-1)/2$ 条假定（本书的推导）。最常用的是按时间先后排序，$B$ 取下三角，排在前面的变量当期不对后面变量的冲击作出反应。\chref{ch:evidence}讲过，Sims 1986 年假定，利率只能滞后地影响私人投资\cite{sims2011}。那一章也讲过，Ramey 说，这种按时间先后排序的假定，不像乍看那样无害\cite{ramey2016}。
+误差相关，就分不清一个意外是哪个冲击引起的。设 $u_t=B\,\varepsilon_t$，$\varepsilon_t$ 是互不相关、方差为 1 的结构冲击。数据只给出 $u_t$ 的协方差矩阵 $BB'$，$B'$ 是 $B$ 的转置。这个矩阵是对称的，对角线上是各个误差的方差，其余是两两的协方差。它有 $n(n+1)/2$ 个不同的元素，$B$ 却有 $n^{2}$ 个，还差 $n(n-1)/2$ 条假定（本书的推导）。一类常见的假定，是规定某个变量当期不受另一个变量或冲击的影响（本书的概括）。\chref{ch:evidence}讲过，Sims 1986 年假定，利率只能滞后地影响私人投资\cite{sims2011}。
 
-$\Psi_h$ 的第 $j$ 列，是第 $j$ 个结构冲击 $h$ 期以后各变量的反应，就是\chref{ch:evidence}的脉冲响应（本书的推导）。\chref{ch:oil}讲过，Hutchison 用向量自回归分解制造业增长的波动\cite{hutchison1990}。这种读法把几期以后预测误差的方差分到各个冲击上（本书的解读）。向量自回归最早出现在 Meese 与 Rogoff 对汇率预测的比较里（\chref{ch:floating}），它也没有胜过随机游走\cite{meeserogoff1983}。\chref{ch:evidence}讲过它的来历。
+把所有变量排成一个次序，排在前面的变量当期不对后面变量的冲击作出反应，这就是按时间先后排序。这时 $B$ 是下三角的，对角线以上全是零，零的个数正好是 $n(n-1)/2$（本书的推导）。\chref{ch:evidence}讲过，Ramey 说，这种按时间先后排序的假定，不像乍看那样无害\cite{ramey2016}。
+
+$\Psi_h$ 的第 $j$ 列，是第 $j$ 个结构冲击 $h$ 期以后各变量的反应，就是\chref{ch:evidence}的脉冲响应（本书的推导）。\chref{ch:oil}讲过，Hutchison 用向量自回归分解制造业增长的波动\cite{hutchison1990}。这种读法把几期以后预测误差的方差分到各个冲击上（本书的解读）。正文最早提到向量自回归，是在 Meese 与 Rogoff 对汇率预测的比较里（\chref{ch:floating}），它也没有胜过随机游走\cite{meeserogoff1983}。\chref{ch:evidence}讲过，Sims 1980 年把这样的模型写成向量自回归\cite{sims2011}。
 
 \begin{example}{排序能把结论翻过来}\label{ex:math-var}
-产出缺口 $y$ 与政策利率 $i$ 按一阶向量自回归变动，$A_1=\begin{pmatrix}0.8&-0.2\\0.4&0.6\end{pmatrix}$。预测误差的方差是 1 与 0.25，协方差是 0.2（教学假设）。$A_1$ 的特征值的模是 0.75，小于 1，这个体系是稳定的。（1）把 $y$ 排在前面，利率冲击使 $i$ 当期升 1 个百分点，此后几期 $y$ 怎样变？（2）把 $i$ 排在前面呢？
-\solution （1）$y$ 当期不动。下一期产出缺口降 0.2，第二期与第三期降 0.28，以后逐渐回到零。（2）误差的相关全算到利率冲击头上，当期 $y$ 升 $0.2/0.25=0.8$。下一期仍高 0.44，第二期高 0.17，第三期才转为负。同一组数据，排序不同，利率冲击对产出的作用连方向都变了。这些数用 statsmodels 算出（本书的计算）。
+产出缺口 $y$ 与政策利率 $i$ 按一阶向量自回归变动，$A_1=\begin{pmatrix}0.8&-0.2\\0.4&0.6\end{pmatrix}$。预测误差的方差是 1 与 0.25，协方差是 0.2（教学假设）。$A_1$ 的两个特征值是一对复数，模都是 0.75，小于 1，这个体系是稳定的。（1）把 $y$ 排在前面，利率冲击使 $i$ 当期升 1 个百分点，此后几期 $y$ 怎样变？（2）把 $i$ 排在前面呢？
+\solution （1）$y$ 当期不动。下一期产出缺口降 0.2，第二期与第三期降 0.28，以后逐渐回到零。特征值是复数，反应一边衰减一边摆动，第九期起 $y$ 略为转正，最多约 0.02。（2）误差的相关全算到利率冲击头上，当期 $y$ 升 $0.2/0.25=0.8$。下一期仍高 0.44，第二期高 0.17，第三期才转为负。同一组数据，排序不同，利率冲击在头几期对产出的作用连方向都变了。这些数用 statsmodels 算出（本书的计算）。
 \end{example}
 
 \chapter{符号与数据来源}\label{app:symbols}
