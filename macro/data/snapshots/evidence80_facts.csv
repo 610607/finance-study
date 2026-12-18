@@ -230,3 +230,15 @@ r4_records,美国,2004,,,,,rr04_80,p. 1055 (PDF p. 1),Quantitative and narrative
 n21_ideal,美国,2021,,,,,nobel21_80,p. 8 (PDF p. 10),"The ideal experiment, therefore, has a strong claim for internal validity",internal validity
 rt_bill,美国,2017,,3,,,rt17_80,p. 18 (PDF p. 20),"In the case of the unemployment rate and the 3-month Treasury bill rate, predictive accuracy deteriorates steadily with the length of the forecast horizon",unemployment and the bill rate
 sl_useless,美国,2011,,1970,,,simslec_80,p. 13 (PDF p. 13),was at best useless and at worst might have been the source of the US inflation of the 1970s,"the story, as Sims tells it"
+n21_neumark,美国,2000,,1994;2000,,,nobel21_80,p. 15 (PDF p. 17),The quality of the data in Card and Krueger (1994) was criticized by Neumark and Wascher (2000).,footnote 16
+n21_redid,美国,2000,,2000,,,nobel21_80,p. 15 (PDF p. 17),Card and Krueger (2000) thus redid the analysis using administrative data from the Bureau of Labor Statistics.,footnote 16
+n21_notsig,美国,2000,,,,,nobel21_80,p. 15 (PDF p. 17),"They found a positive estimate on an indicator for New Jersey, but it was not statistically significant.",footnote 16
+r4_ppi,美国,2004,,,,,rr04_80,p. 1081 (PDF p. 27),Our finding of larger price effects than earlier studies appears to be due partly to our focus on the PPI for finished goods.,footnote 28
+r4_under3,美国,2004,,four;3,,,rr04_80,p. 1081 (PDF p. 27),"the effect after four years is slightly under 3 percent, which is still substantially larger than previous work has found","footnote 28, with the alternative price series"
+sl_asset,美国,1989,,,,,simslec_80,p. 12 (PDF p. 12),would tend to imply that any asset price from a smoothly functioning market “causes” movements in any other publicly observable variable,"the kind of test of 1972, as Sims describes it"
+sl_conv,美国,1989,,,,,simslec_80,p. 12 (PDF p. 12),"(Fischer Black, in particular, in conversation with me)",where Black said it
+sl_notstrong,美国,1989,,,,,simslec_80,p. 12 (PDF p. 12),that the result was therefore not strong support for the monetarist causal interpretations,Black's conclusion
+sl_misspec,美国,1978,,,,,simslec_80,p. 11 (PDF p. 11),it seemed likely that the empirical money demand equations were mis-specified,why Mehra checked
+sl_mehraref,美国,1978,,1978,,,simslec_80,p. 20 (PDF p. 20),"Mehra, Y. P. (1978), “Is Money Exogenous in Money-Demand Equations,”",the references of the lecture
+ns_911why,美国,2018,,,,,ns18_80,slide 52 (PDF p. 57),which affected Fed’s assessment of future output growth and inflation,"9/11, why the Fed cut"
+ns_obviously,美国,2018,,,,,ns18_80,slide 52 (PDF p. 57),In reality: Obviously not!,9/11: was the cut an exogenous shock?

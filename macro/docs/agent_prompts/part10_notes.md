@@ -242,3 +242,11 @@ Notes for the later chapters:
   the new sentence to match it (Lucas's 1976 claim after Chapter 48) rather than paraphrasing again.
 - Forbidden subject frames found in this chapter: 在演讲的结论里说 (now 在演讲末尾总结说) and X 的模型证实了 (now X 建了一个
   模型，证实了).
+- After the review (2026-12-18): a debate side is stated with the source's own strength ("more than a fifth", "a major
+  source"), not as yes or no; a concession stays attached to the claim it qualifies (Sims's "no doubt still somewhat
+  controversial" is about the no-empirical-support argument, not the destructive one).
+- A footnote that qualifies a headline number belongs next to it: the 6% of Romer and Romer is the PPI for finished
+  goods, and Card and Krueger's result was disputed (footnote 16 of the 2021 background).
+- A mutation that changes a sign or a negation in both the text and the script's say() phrase is missed unless a
+  separate assertion ties the Chinese words to the source's words: KEPT lists (row, English words, Chinese words,
+  anchor), checked like the hedges.

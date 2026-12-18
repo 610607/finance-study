@@ -261,6 +261,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     "r4_five": [("fall |five", "word"), ("roughly |two", "word")],
     "r4_one": [("A |one", "word")],
     "r4_lag": [("within |six", "word"), ("as much as |22", "num")],
+    "r4_under3": [("after |four", "word"), ("under |3", "num")],
     "ra_seven": [("the |three", "word"), ("the |three", "word")],
     "ra_sample": [("|1954", "num"), ("–|2005", "num")],
     "rt_cpi": [("roughly |1", "num"), ("than |four", "word")],
@@ -293,7 +294,7 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 77
+N_QUOTED = 81
 # printed page = PDF page + offset
 OFFSETS = {"simslec_80": 0, "rr89_80": 120, "rr04_80": 1054, "ramey16_80": 70, "nobel21_80": -2, "rt17_80": -2,
            "adv2011_80": -2}
@@ -535,7 +536,9 @@ def opening(F, Y, Q):
     has("pr_twoway", "two-way relationships"), has("pr_expect", "primary aspects of this interplay")
     say("按科学院的新闻稿，政策影响经济，经济也影响政策，对未来的预期是这种相互作用的主要方面")
     has("pr_sargent", "permanent changes"), has("pr_sims", "vector autoregression", "temporary changes")
-    say("萨金特研究政策的永久改变，Sims 用向量自回归研究暂时的改变")
+    say("萨金特研究政策的永久改变，Sims 用\\chref{ch:multipliers}讲过的向量自回归研究暂时的改变")
+    has("pr_twoway", "usually")
+    say("难处在于因果往往是双向的（本书的概括）")
     has("pr_complement", "independently", "complementary in several ways")
     d = F["sl_date"]
     weekday(d, month("sl_date", "December"), 3)                                        # a Thursday
@@ -551,7 +554,7 @@ def opening(F, Y, Q):
 def world(F, Y, Q):
     tin = "1936 年 9 月的牛津会议上，丁伯根（Jan Tinbergen，1903—1994）介绍了他用约 12 个方程描述一战以后美国经济周期的尝试"
     said("\\chref{ch:phillips}讲过，" + tin, *told("ch38_phillips", tin))
-    said("按 Sims，丁伯根 1939 年的书，大概是第一个用统计方法估计的多方程经济时间序列模型", F["sl_tinbergen"][0])
+    said("按 Sims，丁伯根 1939 年的书提出的，大概是第一个用统计方法估计的多方程经济时间序列模型", F["sl_tinbergen"][0])
     has("sl_tinbergen", "probably the first multiple-equation, statistically estimated")
     said("凯恩斯（John Maynard Keynes，1883—1946）写书评否定了它", *told("ch32_generaltheory", "凯恩斯（John Maynard Keynes，1883—1946）"))
     has("sl_keynes", "dismissed it"), has("sl_keynes2", "could ever be a framework for testing a theory")
@@ -575,11 +578,14 @@ def world(F, Y, Q):
     say("他们在书里论证，许多时候货币先动，收入随后", "货币主义者由此认为，货币政策是经济周期的主要推动力")
     said("托宾（James Tobin，1918—2002）1970 年说明", *told("ch39_consumption", "托宾（James Tobin，1918—2002）"),
          F["sl_tobin"][0])
-    has("sl_tobin", "erratic monetary policy was not a source of fluctuations"), has("sl_tobindet", "deterministic model")
+    has("sl_tobin", "erratic monetary policy was not a source of fluctuations", "could arise in a model")
+    has("sl_tobindet", "deterministic model")
+    say("即使货币政策的忽松忽紧不是波动的来源，模型里也可能出现高相关与先后次序")
     said("Sims 自己 1972 年指出，货币是否外生，可以检验", F["sl_1972"][0])
     has("sl_feedback", "future money stock would help explain income", "It turned out it did not")
     say("他说，相关若来自收入对货币的反馈，未来的货币也会帮助解释收入；结果没有，证实了货币主义者的统计设定")
-    has("sl_incorrect", "essentially incorrect", "stabilizing money growth would stabilize the economy")
+    has("sl_incorrect", "essentially incorrect", "a major source", "stabilizing money growth would stabilize the economy")
+    say("他们认为货币政策的忽松忽紧是波动的主要来源之一，稳住货币增长就能稳住经济")
     has("sl_noframe", "could not even be used to frame the question")
     say("凯恩斯主义的大模型里没有政策行为，连这个问题都提不出来")
 
@@ -598,9 +604,12 @@ def identification(F, Y, Q):
     has("ns_2008", "lowered rates aggressively"), has("ns_reason", "housing collapse and financial crisis")
     has("ns_ols", "OLS regression of output on interest rates does not capture"), has("ns_combined", "combined effects")
     # the model and the key equation
-    said("设产出缺口$y$受利率$i$与别的冲击$u$影响，$y=-bi+u$，$b>0$是加息的作用", 0)
+    said("设产出缺口$y$受利率$i$与别的冲击$u$影响，$y=-bi+u$，$b>0$，加息的作用是$-b$", 0)
     say("央行看到$u$就逆风而行，$i=au+e$，$a$是反应的强度，$e$是与$u$无关的政策意外",
         "\\hat\\beta=\\frac{\\operatorname{cov}(y,i)}{\\operatorname{var}(i)}=-b+\\frac{a\\sigma_u^2}{a^2\\sigma_u^2+\\sigma_e^2}.")
+    # the step to the key equation: u and e are unrelated, so var(i) and cov(y, i) follow from i = a u + e
+    say("两者无关，所以$\\operatorname{var}(i)=a^2\\sigma_u^2+\\sigma_e^2$，$\\operatorname{cov}(y,i)=-b\\operatorname{var}(i)+a\\sigma_u^2$",
+        "用$y$对$i$回归，样本很大时斜率是这个协方差与方差之比（本书的推导）")
     e = example()
     said("央行逆风而行时$a>0$，偏差为正，回归低估了加息的作用（本书的推导）", 0)
     said("政策意外的方差越大，偏差越小；没有意外时，斜率是$-b+1/a$，与$b$无从分开（本书的推导）", 1)
@@ -627,22 +636,34 @@ def identification(F, Y, Q):
     assert abs(p["slope_i"]) < 0.1 and abs(p["slope_e"] + B) < 0.1
     say("本书用 NumPy 的 \\texttt{random.default\\_rng} 抽样，用 SciPy 的 \\texttt{stats.linregress} 拟合（本书的计算）\\cite{scipy}")
     # Romer and Romer, Ramey
-    said("Romer 与 Romer 1989 年说，美联储若主动用货币政策抵消别的因素对产出的作用", Y["rr_kareken"])
+    said("Romer 与 Romer 1989 年引了 Kareken 与 Solow 的论点", Y["rr_kareken"])
+    say("按这个论点，美联储若主动用货币政策抵消别的因素对产出的作用")
     has("rr_kareken", "no discernible relation between money and output even though money had large real effects")
     assert "Kareken and Solow" in note("rr_kareken")
     said("Ramey 2016 年举了财政的例子", Y["ra_nocorr"])
     has("ra_nocorr", "no correlation between GDP and government spending"), has("ra_opposite", "with opposite signs")
     has("sl_black", "for the same reason that stock prices would"), has("sl_ordering", "negligible effects")
-    say("Sims 说，Fischer Black 从一开始就认为，货币在货币主义者的回归里看似单向影响收入，原因与股价一样")
+    has("sl_asset", "would tend to imply that any asset price from a smoothly functioning market", "causes")
+    say("Sims 说，他用在货币与收入回归上的那种检验，往往会把运转顺畅的市场上的任何资产价格，判为别的公开可观测变量变动的原因")
+    say("资产价格反映对未来的预期，所以总是先动（本书的解读）")
+    has("sl_conv", "Fischer Black", "in conversation with me")
+    say("Fischer Black 在与 Sims 的交谈里从一开始就认为，货币在货币主义者的回归里看似单向影响收入，原因与股价一样")
+    has("sl_notstrong", "not strong support for the monetarist causal interpretations")
+    say("所以这个结果并不有力地支持货币主义者的因果解释")
     said("Sims 1989 年建了一个模型，证实了这个直觉", F["sl_1989"][0])
     said("上一节的问题有了答案：1972 年的检验通过了，并不说明货币是波动的原因（本书的解读）", F["sl_1972"][0])
 
 
 def var_section(F, Y, Q):
-    said("Mehra 1978 年想查货币需求方程是否设定错了", F["sl_mehra"][0])
+    say("货币需求方程用收入与利率解释货币存量（本书的解读）")
+    has("sl_misspec", "money demand equations were mis-specified")
+    said("Sims 说，货币若像他 1972 年的论文所说，在收入对货币的回归里表现得像正当的解释变量，经验的货币需求方程看来就很可能设定错了",
+         F["sl_1972"][0])
+    said("Mehra 1978 年去查是否如此", F["sl_mehra"][0])
     has("sl_mehra2", "surprisingly", "income and interest rates were explaining money causally")
     has("sl_together", "The only way to reconcile these results")
-    said("Sims 1980 年把这样的模型写成\\chref{ch:multipliers}讲过的向量自回归", F["sl_1980"][0])
+    said("Sims 1980 年把这样的模型写成向量自回归", F["sl_1980"][0])
+    say("Ramey 说，Sims 引入向量自回归，彻底改变了对随机冲击驱动的系统的研究")
     has("sl_1980", "as a vector autoregression, or VAR"), has("ra_rev", "revolutionized")
     has("sl_rate", "much of the variation in money stock is predictable"), has("sl_postwar", "particularly so after World War II")
     has("sl_ip", "considerable part of the postwar variation in the interest rate")
@@ -664,7 +685,10 @@ def var_section(F, Y, Q):
     has("ns_described", "minimal identifying assumptions"), has("ns_minimal", "strong identifying assumptions")
     has("ns_iterate", "iterating forward entire"), has("ns_whole", "Entire system must be correct")
     said("他们举了 2001 年的例子（本书的概括）", F["ns_911"][0])
-    said("美联储 2001 年 9 月因恐怖袭击降息", F["ns_911"][0], month("ns_911", "Sept"))
+    said("美联储 2001 年 9 月因恐怖袭击降息，袭击改变了它对未来产出增长与通胀的判断", F["ns_911"][0], month("ns_911", "Sept"))
+    has("ns_911why", "assessment of future output growth and inflation")
+    has("ns_obviously", "Obviously not")
+    say("他们说，实际上这次降息显然不是外生的")
     has("ns_911", "terrorist attack"), has("ns_controls", "Nothing had yet happened to controls in VAR")
     has("ns_unexpl", "therefore an exogenous shock"), has("ns_perverse", "perversely, attributed to exogenous easing")
 
@@ -681,7 +705,7 @@ def narrative(F, Y, Q):
     has("rr_retro", "biased by a knowledge of the subsequent behavior")
     assert word("rr_six", "six") == 6 == len(F["rr_dates"])
     has("rr_six", "to attempt to induce a recession to reduce inflation")
-    say("按这些记录，二战以后，美联储有六次为降低通胀而有意引发衰退")
+    say("按这些记录，二战以后，美联储有六次为降低通胀而试图引发衰退")
     d = F["rr_dates"]
     mo = [month("rr_dates", m_) for m_ in ("October", "September", "December", "April", "August")] + [month("rr_dates", "October")]
     has("rr_dates", "October 1947", "September 1955", "December 1968", "April 1974", "August 1978", "October 1979")
@@ -691,6 +715,8 @@ def narrative(F, Y, Q):
     s = unemp()
     said("美国的年平均失业率（绿色实线），1947—1999 年，\\%（16 岁及以上的平民）", s.index.min(), s.index.max(), 16)
     said("灰色竖线是 Romer 与 Romer 1989 年找出的六个日期", Y["rr_dates"])
+    assert s.idxmax() == 1982 and (s == s.max()).sum() == 1
+    said("失业率最高的是 1982 年，9.7\\%", 1982, s[1982])
     said("本书的作图。数据：《总统经济报告》2000 年版表 B-33", 2000, 33)
     # the results
     has("rr_history", "considerably lower than would be predicted")
@@ -726,7 +752,7 @@ def narrative(F, Y, Q):
     p = F["r4_period"]
     said("他们用美联储的数量与叙事记录，推出 1969—1996 年每次会议前后有意的联邦基金利率变动", p[0], p[1])
     has("r4_records", "Quantitative and narrative records", "around FOMC meetings")
-    say("会议指美联储制定货币政策的联邦公开市场委员会的会议（本书的解读）")
+    say("会议指美联储制定货币政策的联邦公开市场委员会（FOMC）的会议（本书的解读）")
     told("ch74_inflation21", "美联储制定货币政策的联邦公开市场委员会（FOMC）")
     has("r4_regress", "internal forecasts", "free of systematic responses to information about future developments")
     has("r4_green", "prepared by the Federal Reserve staff before each meeting", "play a key role in policy deliberations")
@@ -736,7 +762,15 @@ def narrative(F, Y, Q):
     assert f5[1] == 2
     said("最低时降 4.3\\%", F["r4_43"][0])
     said("物价头 22 个月几乎不变，48 个月后低 6\\%", F["r4_22"][0], F["r4_48"][0], F["r4_48"][1])
-    said("改用实际的联邦基金利率，加息以后的物价在 48 个月里都是上升的，即所谓价格之谜", F["r4_puzzle"][0])
+    has("r4_ppi", "PPI for finished goods", "due partly to")
+    say("这里的物价是最终产品的生产者价格指数", "他们说，物价的作用比以前的研究大，部分是因为用了这个指数")
+    said("改用别的价格序列，四年后的作用略低于 3\\%，仍比以前的研究大得多", F["r4_under3"][1])
+    assert F["r4_under3"][0] * 12 == F["r4_48"][0]                                  # four years = 48 months
+    has("r4_under3", "slightly under", "substantially larger than previous work")
+    has("r4_lag", "in some specifications", "within six months")
+    said("他们也说，物价的时滞随设定而变，有的设定里 6 个月内就开始下降", F["r4_lag"][0])
+    said("改用实际的联邦基金利率，估计出的加息对物价的作用在 48 个月里都是正的", F["r4_puzzle"][0])
+    say("加息像是推高了物价，这就是所谓价格之谜")
     assert "price puzzle" in note("r4_puzzle")
     has("r4_under", "underestimate the negative impact of increases in interest rates")
     say("这正是式~\\eqref{eq:evidence-ols}的偏差方向（本书的解读）")
@@ -744,12 +778,13 @@ def narrative(F, Y, Q):
     has("ns_dice", "Fed does not roll dice."), has("ns_response", "is a response to something")
     has("ns_some", "directly affects outcome variable of interest"), has("ns_endo", "These are endogenous")
     has("ns_prefs", "preferences"), has("ns_beliefs", "beliefs about how economy works")
+    say("能当作货币冲击的，是后一类（本书的解读）")
 
 
 def natural(F, Y, Q):
     said("按 2021 年诺奖的科学背景，自然实验是一种研究设计", F["n21_title"][0])
     has("n21_natexp", "as good as random variation caused by nature, institutions, or policy changes")
-    said("最有名的例子是 Card 与 Krueger 1994 年的研究", F["n21_ck94"][0])
+    said("例子之一是 Card 与 Krueger 1994 年的研究", F["n21_ck94"][0])
     c = F["n21_ck"]
     said("1992 年 4 月，新泽西州把最低工资从每小时 4.25 美元提到 5.05 美元", c[2], month("n21_ck", "April"), c[0], c[1])
     said("他们调查了新泽西与宾夕法尼亚东部的 410 家快餐店，宾夕法尼亚的最低工资没有变", F["n21_410"][0])
@@ -757,15 +792,20 @@ def natural(F, Y, Q):
     has("n21_pa", "remained at $4.25")
     said("新泽西的起薪平均比宾夕法尼亚多涨 11\\%，就业却没有下降的证据", F["n21_11"][0])
     has("n21_noemp", "no evidence of a decline in employment")
+    said("按科学背景的脚注 16，Neumark 与 Wascher 2000 年批评了这项研究的数据质量", 16, F["n21_neumark"][1])
+    assert "footnote 16" in note("n21_neumark") and F["n21_neumark"][0] == F["n21_ck94"][0]
+    has("n21_redid", "administrative data from the Bureau of Labor Statistics"), has("n21_notsig", "not statistically significant")
+    said("Card 与 Krueger 2000 年改用劳工统计局的行政数据重做，新泽西的估计为正，但统计上不显著", F["n21_redid"][0])
     has("n21_ideal", "strong claim for internal validity"), has("n21_internal", "population and context studied")
     has("n21_external", "generalized to other populations and other settings")
     has("n21_assume", "unrelated to the treatment status of all other individuals"), has("n21_ge", "general equilibrium effects")
     assert "footnote 42" in note("n21_ge")
-    say("按科学背景的脚注，它讲解时假定，一个人的结果与别人是否受处理无关", "这条假定排除了比如一般均衡效应",
+    say("按科学背景的一条脚注，经济学奖委员会讲解时假定，一个人的结果与别人是否受处理无关", "这条假定排除了比如一般均衡效应",
         "可宏观问题正在一般均衡里（本书的解读）")
     has("n21_macro", "arguably particularly difficult", "fully convincing instruments")
-    say("可以说尤其难找到完全令人信服的工具变量，理论模型因此历来作用更大")
-    said("按科学背景，2011 年的奖给了宏观经济学家萨金特与 Sims，奖的是相关的贡献", F["n21_2011"][0])
+    say("\\textbf{工具变量}（instrumental variable）是只经由所研究的原因影响结果的变量（本书的解读）",
+        "按这份科学背景，在宏观经济学里，可以说尤其难找到完全令人信服的工具变量，理论模型因此历来作用更大")
+    said("按科学背景，2011 年授给宏观经济学家萨金特与 Sims 的奖，奖励的是与此有关的贡献", F["n21_2011"][0])
     has("n21_2011", "rewarded related contributions"), has("ns_few", "few and far between"), has("ns_extval", "Rarely see exactly")
     loc = "估计看来正渐渐集中在 1.5 附近，只是很不精确"
     said("\\chref{ch:multipliers}讲过，地区乘数的" + loc, *told("ch68_multipliers", loc))
@@ -776,12 +816,13 @@ def natural(F, Y, Q):
     said("按他们的讲稿，Barro 与 Redlick 用战争估计，政府购买乘数是 0.6—0.7", *F["ns_barro"])
     assert "wars" in note("ns_barro") and "SVAR" in note("ns_bp")
     bp = F["ns_bp"]
-    said("布兰查德（Olivier Blanchard，1948 年生）与 Perotti 用结构向量自回归，产出 15 个季度后最多升 1.3，标准误很大",
+    said("布兰查德（Olivier Blanchard，1948 年生）与 Perotti 用结构向量自回归，产出的反应 15 个季度后最大，乘数为 1.3，标准误很大",
          *told("ch57_labor", "布兰查德（Olivier Blanchard，1948 年生）"), bp[1], bp[0])
     has("ns_bpse", "Very large standard errors")
     has("ns_notsame", "not the same as aggregate multiplier"), has("ns_finance", "financed federally")
     has("ns_spill", "Spillovers"), has("ns_mp", "doesn’t respond in cross-section"), has("ns_relative", "Perhaps relative multiplier")
-    say("可他们认为，相对的乘数也许正好能区分相互竞争的模型")
+    has("ns_relative", "powerful statistic")
+    say("可他们认为，要区分相互竞争的模型，相对的乘数也许是很有力的统计量")
 
 
 def compare_box(F, Y, Q):
@@ -835,6 +876,9 @@ def forecast(F, Y, Q):
     for w in ("科学院说，校准显然是一种简单的估计，只是它用的是微观数据与长期的宏观数据", "模型对答案已知的问题，也应当给出大致正确的答案"):
         told("ch53_rbc", w)
         say(w)
+    cal = "的分别在于用哪部分数据定参数，又留哪部分数据检验模型（本书的概括）"
+    told("ch53_rbc", "两者" + cal)
+    say("校准与估计" + cal)
     said("Sims 说，Christiano、Eichenbaum 与 Evans 2005 年建成一个完整的动态随机一般均衡模型", F["sl_cee"][0])
     has("sl_cee", "complete dynamic, stochastic general equilibrium model"), has("sl_reproduce", "reproduce the pattern of responses")
     has("sl_sw", "formal Bayesian inference"), has("sl_delivered", "finally delivered on Haavelmo’s project")
@@ -851,8 +895,9 @@ def forecast(F, Y, Q):
     w = "时间序列模型与向量自回归也没有更好，远期汇率的预测也不比随机游走强"
     told("ch46_floating", w)
     say("即用估计时没有用过的数据检验预测。" + w)
-    told("ch74_inflation21", "汇总成《经济预测摘要》")
-    say("\\chref{ch:inflation21}讲过《经济预测摘要》。")
+    sep = "FOMC 的与会者每季度写下自己对经济与利率的预测，汇总成《经济预测摘要》（本书的解读）"
+    told("ch74_inflation21", sep)
+    say("\\chref{ch:inflation21}讲过，" + sep + "。")
     said("Reifschneider 与 Tulip 2017 年在美联储的讨论稿里，用历史的预测误差衡量不确定性", F["rt_date"][1])
     told("ch46_floating", "均方根误差是预测误差平方的平均再开方")
     say("\\textbf{均方根误差}（root mean squared error）是预测误差平方的平均再开方（本书的解读）")
@@ -884,8 +929,10 @@ def practice(F, Y, Q):
     rx = "回归线在样本期里很好用，政策一变就失效了"
     told("ch48_ratex", rx)
     say("\\chref{ch:ratex}讲过，" + rx + "。")
-    told("ch53_rbc", "Galí 1999 年用结构向量自回归检验这一点")
-    say("\\chref{ch:rbc}讲过 Galí 用结构向量自回归检验技术冲击的结果。")
+    told("ch53_rbc", "据 Rebelo 的综述，Galí 1999 年用结构向量自回归检验这一点")
+    hours = "正的技术冲击以后，工时在短期内反而下降"
+    told("ch53_rbc", "他发现，" + hours)
+    say("\\chref{ch:rbc}讲过，据 Rebelo 的综述，Galí 用结构向量自回归发现，" + hours + "。")
     gali = "科学院说，这类方法的结果对设定的细节敏感，却也让人怀疑基德兰德与普雷斯科特原来的发现能否推广"
     told("ch53_rbc", gali)
     say(gali)
@@ -896,25 +943,31 @@ def debate(F, Y, Q):
     said("Romer 与 Romer 1989 年说，他们定义极窄的货币冲击，能解释战后去趋势失业率变动的五分之一以上", Y["rr_fifth"])
     has("rr_fifth", "more than a fifth of the variation in detrended")
     has("rr_small", "almost surely captures only a small fraction"), has("rr_primary", "strongly suggest", "a primary source")
-    say("所以结果强烈地表明，需求扰动是战后波动的主要来源之一")
+    say("一方说，货币冲击的分量不小（本书的概括）", "所以结果强烈地表明，需求扰动是战后波动的主要来源之一")
     has("sl_erratic", "are not the main source of cyclical variation")
     assert "conclusion" in note("sl_erratic")
-    say("Sims 在演讲末尾总结说，货币政策的忽松忽紧不是周期波动的主要来源")
+    say("另一方说，它不是波动的主要来源（本书的概括）", "Sims 在演讲末尾总结说，货币政策的忽松忽紧不是周期波动的主要来源")
     f = F["ra_ffr"]
     said("Ramey 2016 年说，若把联邦基金利率的新息当作货币冲击，它最多解释产出方差的 8\\% 与工时方差的 18\\%", Y["ra_ffr"], f[0], f[1])
     has("ra_ffr", "If we associate the innovations", "up to 8%")
     said("她的样本是 1954—2005 年", *F["ra_sample"])
     assert "Table 13" in note("ra_sample") and "Table 13" in note("ra_ffr")
+    has("ns_fewpts", "Few data points"), has("ns_oil", "high correlation with oil shocks")
+    hp = re.search(r"Hoover-Perez (\d\d) point out", quotes()["ns_oil"])                # 'Hoover-Perez 94'
+    said("按 Nakamura 与 Steinsson 的讲稿，Romer 与 Romer 1989 年的日期只有几个", Y["rr_name"])
+    said("Hoover 与 Perez 1994 年还指出，这些日期与石油冲击高度相关", 1900 + int(hp.group(1)))
     say("两方量的东西不同，一边是失业率的变动，一边是预测误差的方差（本书的解读）")
     said("两方各有回应。Romer 与 Romer 2004 年已经说，用不合适的测度，可能掩盖本来存在的关系", Y["r4_obscure"])
     assert Y["r4_obscure"] < Y["sl_erratic"] < Y["ra_ffr"]                       # before Sims's and Ramey's claims
     has("r4_obscure", "may obscure a relationship"), has("r4_stronger", "substantially stronger and quicker")
     said("他们 1989 年也已经承认，事后凭判断挑冲击，可能有不自觉的偏差", Y["rr_bias"])
     has("rr_bias", "may be an unconscious bias")
-    said("Sims 在同一次演讲里也说，他 1986 年的反应看来合理，本身就是识别策略的一部分", F["sl_1986"][0])
+    said("Sims 在同一次演讲里也说，他 1986 年估出的脉冲响应看来合理，这本身就是识别策略的一部分", F["sl_1986"][0])
     has("sl_reasonable", "part of the identification strategy")
     has("ra_best", "the best evidence still remains the historical case studies", "Friedman and Schwarz")
-    say("Ramey 在同一章里也说，货币冲击的产出作用，最好的证据仍是弗里德曼与施瓦茨那样的历史案例")
+    has("ra_best", "I would argue")
+    say("Ramey 在同一章里也说，货币冲击的产出作用，她认为最好的证据仍是弗里德曼与施瓦茨那样的历史案例，"
+        "以及用不含最近几十年的样本估计的时间序列模型")
     has("ra_scope", "exclude recent decades"), has("ra_rare", "true monetary policy shocks are now rare")
     has("ra_goodnews", "bad news for econometric identification", "good news for economic policy")
     has("ra_nolonger", "it is likely that monetary shocks are no longer an important source")
@@ -929,7 +982,9 @@ def debate(F, Y, Q):
     told("ch48_ratex", rule)
     say(rule)
     useless = F["sl_useless"]
-    said("按 Sims 的转述，这个故事是，决策者用计量模型按政策变量的路径推算经济，至多无用，最坏可能就是 1970 年代美国通胀的来源",
+    say("一方说，用当时的办法不能（本书的概括）", "另一方说能（本书的概括）")
+    has("sl_useless", "at best useless")
+    said("按 Sims 的转述，理性预期一派讲的故事是，决策者用计量模型按政策变量的路径推算经济，至多无用，最坏可能就是 1970 年代美国通胀的来源",
          useless[0])
     has("sl_useless", "at best useless and at worst might have been the source")
     has("sl_shutdown", "widely believed", "nearly complete shutdown"), has("sl_nosupport", "no empirical support")
@@ -944,7 +999,9 @@ def debate(F, Y, Q):
     say("萨金特一方也找到了用数据的办法（本书的概括）", "按科学院的新闻稿，萨金特说明了怎样用结构宏观计量分析政策的永久改变")
     has("sl_valuable", "modeling policy behavior was valuable"), has("sl_destructive", "more destructive than constructive")
     has("sl_controv", "no doubt still somewhat controversial")
-    say("Sims 在同一次演讲里也说，这一派强调为政策行为建模，是有价值的", "可他也说，自己的这个论点无疑仍有些争议")
+    say("Sims 在同一次演讲里也说，这一派强调为政策行为建模，是有价值的",
+        "可他认为，理性预期的批判对政策建模的影响，几十年里破坏多于建设",
+        "他也承认，说那个故事没有经验上的支持，无疑仍有些争议")
 
 
 def sources_box(F, Y, Q):
@@ -952,8 +1009,14 @@ def sources_box(F, Y, Q):
     say("它的文字层把词连在一起，引文按印刷的写法录入，去掉空格与连字符以后在所在页找到")
     said("Nakamura 与 Steinsson 2018 年在《经济展望杂志》上的论文，本书没有取得，用的是他们同年 2 月的讲稿", F["ns_date"][0],
          month("ns_date", "February"))
-    said("Sims 1972、1980、1986 与 1989 年的论文", F["sl_1972"][0], F["sl_1980"][0], F["sl_1986"][0], F["sl_1989"][0])
-    said("Card 与 Krueger 的研究据 2021 年诺奖的科学背景", F["n21_title"][0])
+    said("Sims 1972、1980、1986 与 1989 年的论文，Mehra 与托宾的文章，Haavelmo、丁伯根与凯恩斯的原作，本书都没有读",
+         F["sl_1972"][0], F["sl_1980"][0], F["sl_1986"][0], F["sl_1989"][0])
+    say("对它们的介绍与 Fischer Black 的看法，都据 Sims 的演讲")
+    said("Kareken 与 Solow 的论点据 Romer 与 Romer 1989 年的论文", Y["rr_kareken"])
+    assert "Kareken and Solow" in note("rr_kareken")
+    said("Card 与 Krueger 的两项研究与 Neumark 和 Wascher 的批评，据 2021 年诺奖的科学背景", F["n21_title"][0])
+    has("sl_mehraref", "Mehra, Y. P. (1978)")
+    say("Sims 的参考文献把 Mehra 列作 Y. P. Mehra")
     said("Cochrane 1994 年的话据 Ramey 的综述", F["ra_cochrane"][0])
     said("失业率的年平均据《总统经济报告》2000 年版的表 B-33；1947 年有两行，本书用 16 岁及以上的那一行", 2000, 33, 1947, 16)
     say("《经济预测摘要》用的是美联储网站的无障碍版网页")
@@ -966,7 +1029,8 @@ def legacy(F, Y, Q):
     has("ra_cochrane", "we will forever remain ignorant of the fundamental causes")
     say("他提出，我们也许永远不知道波动的根本原因")
     said("Ramey 2016 年再问这个问题，她的回答是否", Y["ra_no"])
-    has("ra_no", "I would argue “no.”"), has("ra_far", "far to go, substantial progress")
+    has("ra_no", "I would argue “no.”"), has("ra_far", "far to go, substantial progress", "since Cochrane")
+    say("她说，虽然还有很长的路，自 Cochrane 以来的进步已经不小")
     s = F["ra_6379"]
     assert word("ra_seven", "three") == 3
     has("ra_seven", "three fiscal shocks", "three technology shocks", "federal funds rate")
@@ -995,6 +1059,7 @@ def legacy(F, Y, Q):
     g = F["sep_gdp"]
     said("2027 年实际 GDP 增长的中位预测是 2.5\\%，误差是正负 1.8 个百分点", 2027, g[cols[2027]], err[cols[2027]])
     has("sep_differ", "may differ from those that prevailed")
+    said("不过按摘要的说明，眼下的情况可能与过去 20 年的平均情况不同", F["sep_differ"][0])
     # the weather
     has("ns_rain", "prayed to the rain gods"), has("ns_weather", "watch the weather channel")
     has("ns_ideol", "highly ideological"), has("ns_future", "Future (hopefully)")
@@ -1008,9 +1073,9 @@ def takeaways(F, Y, Q):
     said("\\item Romer 与 Romer 1989 年按美联储当时的记录找出六次有意的紧缩，此后工业生产平均最终下降 12\\%", Y["rr_dates"],
          F["rr_12"][0])
     say("他们承认事后挑日期可能有不自觉的偏差")
-    say("\\item 自然实验的内部有效性强；宏观里令人信服的自然实验很少，地区乘数也不等于总量乘数。")
+    say("\\item 变动近乎随机的自然实验，内部有效性强，却未必能推广；宏观里令人信服的自然实验很少，地区乘数也不等于总量乘数。")
     band = F["sep_band"]
-    said("按美联储的预测误差，2029 年失业率的 70\\% 区间是 2.2\\% 到 6.2\\%", 2029, F["sep_70"][0], band[13], band[4])
+    said("按美联储的预测误差，2029 年失业率约 70\\% 的区间是 2.2\\% 到 6.2\\%", 2029, F["sep_70"][0], band[13], band[4])
 
 
 def selfcheck(F, Y, Q):
@@ -1047,7 +1112,9 @@ CLAUSES = (("sl_tinbergen", "probably"), ("rr_kareken", "might be no discernible
            ("sl_controv", "no doubt still somewhat controversial"), ("sep_70", "under certain assumptions"),
            ("sep_70", "about a 70 percent"), ("rt_cpi", "roughly"), ("rt_gdp", "about"), ("pr_lag", "usually"),
            ("rr_unemp", "typically"), ("sl_useless", "might have been"), ("ra_innoc", "not as innocuous as they might seem"),
-           ("sl_44", "about 44"), ("sl_1965", "approximately"), ("sl_1950", "around 1950"), ("rt_little", "little if any"))
+           ("sl_44", "about 44"), ("sl_1965", "approximately"), ("sl_1950", "around 1950"), ("rt_little", "little if any"),
+           ("pr_twoway", "usually"), ("sl_tobin", "could arise"), ("sep_differ", "may differ"), ("ra_best", "I would argue"),
+           ("r4_lag", "in some specifications"), ("sl_incorrect", "a major source"), ("rr_six", "to attempt to induce"))
 
 
 def clauses(F, Y, Q):
@@ -1057,10 +1124,12 @@ def clauses(F, Y, Q):
         "看不到 GDP 与政府支出的相关，可能是两者没有关系", "却只占产出总波动的一小部分", "货币政策若部分是有规律、可预测的",
         "决策者若有前瞻，或者掌握更好的信息，假定就可能不成立", "在他们看来却是很强的假定", "研究者可能有不自觉的偏差",
         "他们的测度几乎肯定只抓到需求波动的一小部分", "可能让研究者低估加息的负作用", "可能掩盖本来存在的关系",
-        "可以说尤其难找到完全令人信服的工具变量", "相对的乘数也许正好能区分相互竞争的模型", "若把联邦基金利率的新息当作货币冲击，它最多解释",
+        "可以说尤其难找到完全令人信服的工具变量", "相对的乘数也许是很有力的统计量", "若把联邦基金利率的新息当作货币冲击，它最多解释",
         "但货币冲击很可能已不是宏观不稳定的重要来源", "他提出，我们也许永远不知道波动的根本原因", "还要做多得多的工作",
-        "自己的这个论点无疑仍有些争议", "在一定的假定下，实际结果落在这样的区间里的概率约是", "失业率两年后通常比预测高",
-        "最坏可能就是 1970 年代美国通胀的来源", "通胀通常一两年后才下降", "更长期的预测，几乎解释不了历史数据的变动")
+        "说那个故事没有经验上的支持，无疑仍有些争议", "在一定的假定下，实际结果落在这样的区间里的概率约是", "失业率两年后通常比预测高",
+        "最坏可能就是 1970 年代美国通胀的来源", "通胀通常一两年后才下降", "更长期的预测，几乎解释不了历史数据的变动",
+        "因果往往是双向的", "模型里也可能出现高相关与先后次序", "眼下的情况可能与过去 20 年的平均情况不同", "她认为最好的证据仍是",
+        "有的设定里 6 个月内就开始下降", "这样的偏差可能让人把冲击归错类", "是波动的主要来源之一", "试图引发衰退")
 
 
 # the numbers the text writes in Chinese words: (before, words, after) with the value, kept apart from said()'s phrases
@@ -1101,7 +1170,9 @@ def wordnums(F, Y, Q):
 
 
 # the hedges of the sources, kept in every sentence of the text that carries the anchor: (row, English, Chinese, anchor)
-HEDGES = (("n21_macro", "arguably", "可以说", "尤其难找到"), ("ns_relative", "Perhaps", "也许", "相对的乘数"),
+HEDGES = (("n21_macro", "arguably", "可以说", "尤其难找到"), ("r4_ppi", "due partly to", "部分是因为", "用了这个指数"),
+          ("sl_asset", "would tend to", "往往", "运转顺畅的市场"), ("n21_notsig", "not statistically significant", "不显著", "行政数据重做"),
+          ("ns_relative", "Perhaps", "也许", "相对的乘数"),
           ("ra_nolonger", "it is likely", "很可能", "宏观不稳定的重要来源"),
           ("ra_cochrane", "forever remain ignorant", "也许", "永远不知道波动的根本原因"),
           ("sl_controv", "no doubt", "无疑", "仍有些争议"), ("sl_tinbergen", "probably", "大概", "第一个用统计方法估计的多方程"),
@@ -1120,18 +1191,30 @@ HEDGES = (("n21_macro", "arguably", "可以说", "尤其难找到"), ("ns_relati
           ("rt_little", "little if any", "几乎", "解释不了历史数据的变动"),
           ("ra_more", "much more work", "多得多的工作", "检验识别假定是否可信"), ("rr_25", "roughly", "约", "两年半以后"),
           ("rt_cpi", "roughly", "约", "消费物价通胀的均方根误差稳定在"), ("sl_44", "about", "约", "可用的数据只有"),
-          ("sl_1965", "approximately", "约", "个方程\\cite{sims2011}"), ("sl_1950", "around", "约", "年以来，人们对货币政策"))
+          ("sl_1965", "approximately", "约", "个方程\\cite{sims2011}"), ("sl_1950", "around", "约", "年以来，人们对货币政策"),
+          ("pr_twoway", "usually", "往往", "是双向的"), ("sl_tobin", "could arise", "可能", "高相关与先后次序"),
+          ("rr_misclass", "could cause", "可能", "把冲击归错类"), ("sep_differ", "may differ", "可能", "过去 20 年的平均情况"),
+          ("ra_best", "I would argue", "她认为", "最好的证据仍是"), ("sl_incorrect", "a major source", "之一", "稳住货币增长"),
+          ("rr_six", "to attempt to induce", "试图", "引发衰退"), ("r4_lag", "in some specifications", "有的设定里", "个月内就开始下降"))
+
+
+# words of the sources the text keeps (a sentence with the anchor keeps the Chinese words): negations, signs, terms
+KEPT = (("ns_obviously", "Obviously not", "显然不是", "实际上这次降息"), ("r4_under3", "after four years", "四年后", "别的价格序列"),
+        ("n21_notsig", "positive estimate", "为正", "行政数据重做"), ("sl_notstrong", "not strong support", "并不有力", "因果解释"),
+        ("sl_mehraref", "Mehra, Y. P.", "Y. P. Mehra", "Sims 的参考文献"),
+        ("r4_ppi", "PPI for finished goods", "最终产品的生产者价格指数", "这里的物价是"))
 
 
 def hedges(F, Y, Q):
     sentences = re.split(r"(?<=[。？！])|\n", tex_text())
-    for rid, en, zh, anchor in HEDGES:
+    has("n21_notsig", "a positive estimate on an indicator for New Jersey")
+    for rid, en, zh, anchor in HEDGES + KEPT:
         has(rid, en)
         hits = [s for s in sentences if anchor in s]
         assert hits, (rid, anchor)
         for s in hits:
             assert zh in s, (rid, zh, s)
-    print(f"ok {len(HEDGES)} hedges of the sources kept")
+    print(f"ok {len(HEDGES)} hedges and {len(KEPT)} other words of the sources kept")
 
 
 def headings(F, Y, Q):
@@ -1193,11 +1276,12 @@ EVENTS = [(GUIDE, "ch79_demography", GUIDE),
           ("托宾（James Tobin，1918—2002）", "ch39_consumption", "托宾（James Tobin，1918—2002）"),
           ("估计以前要先问能不能识别，即数据能不能把一个方程与其他方程的组合区分开", "ch38_phillips",
            "估计以前要先问能不能识别，即数据能不能把一个方程与其他方程的组合区分开"),
-          ("写成\\chref{ch:multipliers}讲过的向量自回归", "ch68_multipliers", "\\textbf{向量自回归}（vector autoregression）是另一条路"),
+          ("Sims 用\\chref{ch:multipliers}讲过的向量自回归研究暂时的改变", "ch68_multipliers",
+           "\\textbf{向量自回归}（vector autoregression）是另一条路"),
           ("后来叫结构向量自回归\\cite{sims2011}。\\chref{ch:rbc}讲过它的做法", "ch53_rbc",
            "这种方法把产出、劳动生产率等几个序列放进一组联立的自回归，再用一条假定把冲击分开"),
           ("加税 GDP 的 1\\%，以后三年产出下降近 3\\%", "ch68_multipliers", "加税 GDP 的 1\\%，以后三年产出下降近 3\\%"),
-          ("会议指美联储制定货币政策的联邦公开市场委员会的会议", "ch74_inflation21", "美联储制定货币政策的联邦公开市场委员会（FOMC）"),
+          ("美联储制定货币政策的联邦公开市场委员会（FOMC）", "ch74_inflation21", "美联储制定货币政策的联邦公开市场委员会（FOMC）"),
           ("估计看来正渐渐集中在 1.5 附近，只是很不精确", "ch68_multipliers", "估计看来正渐渐集中在 1.5 附近，只是很不精确"),
           ("布兰查德（Olivier Blanchard，1948 年生）", "ch57_labor", "布兰查德（Olivier Blanchard，1948 年生）"),
           ("核心是大砍预算，目标是让赤字比 1984/85 财年少 15 亿美元", "ch52_hyperinflation", "核心是大砍预算，目标是让赤字比 1984/85 财年少 15 亿美元"),
@@ -1221,13 +1305,17 @@ EVENTS = [(GUIDE, "ch79_demography", GUIDE),
           ("Meese 与 Rogoff 1983 年比较了各种汇率模型的样本外预测", "ch46_floating", "Meese 与 Rogoff 1983 年比较了各种汇率模型的样本外预测"),
           ("时间序列模型与向量自回归也没有更好，远期汇率的预测也不比随机游走强", "ch46_floating",
            "时间序列模型与向量自回归也没有更好，远期汇率的预测也不比随机游走强"),
-          ("\\chref{ch:inflation21}讲过《经济预测摘要》", "ch74_inflation21", "汇总成《经济预测摘要》"),
+          ("FOMC 的与会者每季度写下自己对经济与利率的预测，汇总成《经济预测摘要》（本书的解读）", "ch74_inflation21",
+           "FOMC 的与会者每季度写下自己对经济与利率的预测，汇总成《经济预测摘要》（本书的解读）"),
           ("是预测误差平方的平均再开方", "ch46_floating", "均方根误差是预测误差平方的平均再开方"),
           ("为削减继承下来的赤字而加税，对产出的作用看来比为长期原因而加税小得多", "ch68_multipliers",
            "为削减继承下来的赤字而加税，对产出的作用看来比为长期原因而加税小得多"),
           ("两场争论都只能拿同一段历史作证", "ch79_demography", "两场争论都只能拿同一段历史作证"),
           ("回归线在样本期里很好用，政策一变就失效了", "ch48_ratex", "回归线在样本期里很好用，政策一变就失效了"),
-          ("\\chref{ch:rbc}讲过 Galí 用结构向量自回归检验技术冲击的结果", "ch53_rbc", "Galí 1999 年用结构向量自回归检验这一点"),
+          ("据 Rebelo 的综述，Galí 用结构向量自回归发现，正的技术冲击以后，工时在短期内反而下降", "ch53_rbc",
+           "他发现，正的技术冲击以后，工时在短期内反而下降"),
+          ("校准与估计的分别在于用哪部分数据定参数，又留哪部分数据检验模型", "ch53_rbc",
+           "两者的分别在于用哪部分数据定参数，又留哪部分数据检验模型"),
           ("科学院说，这类方法的结果对设定的细节敏感，却也让人怀疑基德兰德与普雷斯科特原来的发现能否推广", "ch53_rbc",
            "科学院说，这类方法的结果对设定的细节敏感，却也让人怀疑基德兰德与普雷斯科特原来的发现能否推广"),
           ("卢卡斯（Robert E. Lucas Jr.，1937—2023）", "ch48_ratex", "卢卡斯（Robert E. Lucas Jr.，1937—2023）"),
@@ -1276,7 +1364,8 @@ def book(F, Q):
     # the Latin-script authors carry no dates
     for name in ("Sims", "Haavelmo", "Mehra", "Fischer Black", "Romer", "Ramey", "Nakamura", "Steinsson", "Card", "Krueger",
                  "Barro", "Redlick", "Perotti", "Christiano", "Eichenbaum", "Evans", "Smets", "Wouters", "Meese", "Rogoff",
-                 "Reifschneider", "Tulip", "Kiguel", "Liviatan", "Cochrane", "Galí", "Hoover", "Perez"):
+                 "Reifschneider", "Tulip", "Kiguel", "Liviatan", "Cochrane", "Galí", "Hoover", "Perez", "Kareken", "Solow",
+                 "Rebelo", "Neumark", "Wascher"):
         assert name in t, name
         assert not re.search(name + r"（[^）]*(?:年生|\d{4}—\d{4}|生卒年)", t), name
     print(f"ok {len(EVENTS)} statements of other chapters, {len(LATER)} other chapters named, {len(POINTERS)} chapters "
@@ -1395,6 +1484,7 @@ def witnesses(F, Q):
     for key in ("romer1989", "romer2004", "ramey2016", "ns2018"):
         assert "只短引，其余转述" in items[key] and "不引" in items[key], key
     assert "扫描本" in items["romer1989"] and "更正" in items["ramey2016"] and "讲稿" in items["ns2018"]
+    assert allitems["nobel2021adv"].startswith(" The Committee for the Prize in Economic Sciences")   # 经济学奖委员会
     assert "1943" in items["nobel2011pr"] and "联系" in items["nobel2011pr"]
     # every document is named by its URL and SHA-256
     for key, s in m["sources"].items():
@@ -1428,9 +1518,9 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 80")
 
 
-MARKERS = {"本书的解读": 24, "本书的计算": 9, "本书的概括": 28, "本书的设定": 6, "本书的核对": 4, "本书的推导": 6}
+MARKERS = {"本书的解读": 28, "本书的计算": 9, "本书的概括": 29, "本书的设定": 6, "本书的核对": 4, "本书的推导": 6}
 KEY_TERMS = (("识别", "identification"), ("脉冲响应", "impulse response"), ("内部有效性", "internal validity"),
-             ("外部有效性", "external validity"), ("均方根误差", "root mean squared error"))
+             ("外部有效性", "external validity"), ("工具变量", "instrumental variable"), ("均方根误差", "root mean squared error"))
 
 
 def counts() -> None:
