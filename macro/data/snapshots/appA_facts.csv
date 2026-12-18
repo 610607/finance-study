@@ -1,0 +1,10 @@
+id,file,juan,quote,note
+co_p579,cochrane23_75,p. 579 (PDF p. 255),ALGEBRA AND EXTENSIONS 579,the running head of the page
+co_standard,cochrane23_75,p. 579 (PDF p. 255),"the standard solution method for the discrete time linear models, introduced by Blanchard and Kahn (1980)","section A1.5.2, Matrix solution method"
+co_method,cochrane23_75,p. 579 (PDF p. 255),"eigenvalue-decompose the matrix A, solve unstable eigenvalues forward and stable eigenvalues backward",the method in one sentence
+co_unique,cochrane23_75,p. 579 (PDF p. 255),With as many forward-looking eigenvalues as there are expectational errors,the condition (the text layer drops the Greek letter that follows)
+co_unique2,cochrane23_75,p. 579 (PDF p. 255),we obtain a unique solution,the end of the same sentence
+es_title,es_bk80_appA,web page,Notes and Comments: The Solution of Linear Difference Models under Rational Expectations,the title as the page gives it
+es_issue,es_bk80_appA,web page,"Econometrica: Jul, 1980, Volume 48 , Issue 5",the issue
+es_pages,es_bk80_appA,web page,p. 1305-1312,the pages
+es_authors,es_bk80_appA,web page,"Charles M. Kahn, Olivier Jean Blanchard","the authors, in the page's order"

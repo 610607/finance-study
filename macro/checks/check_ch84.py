@@ -1295,7 +1295,7 @@ def block() -> tuple[str, dict[str, str], dict[str, str]]:
     """The bibliography block of Chapter 84, its items and all items of the bibliography."""
     bib = BIB.read_text(encoding="utf-8")
     start = bib.index("% ---- 第 84 章")
-    following = re.search(r"^% ---- 第 \d+ 章", bib[start + 1:], re.MULTILINE)
+    following = re.search(r"^% ---- (?:第 \d+ 章|附录)", bib[start + 1:], re.MULTILINE)
     end = start + 1 + following.start() if following else bib.index("\\end{thebibliography}")
     text = bib[start:end]
     assert bib.index("% ---- 第 83 章") < start

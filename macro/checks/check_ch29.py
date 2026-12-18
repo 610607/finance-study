@@ -1286,7 +1286,7 @@ def ex_silver(F, Y, Q):
 def casebox(F, Y, Q):
     C = china()
     ym_ = yuan_monthly()
-    said("\\begin{case}{中国 · 白银 · 1934—1935}", 1934, 1935)
+    said("\\begin{case}{中国 · 1934—1935 · 白银}", 1934, 1935)
     said("1934 年 10 月，它动用三家大银行的资源", F["bs_oct1934"][0], 10)
     assert "three major banks" in Q["bs_oct1934"]
     chk("    three banks (三家)", 3, told("它动用三家大银行的资源", "动用", "家"))
