@@ -1,0 +1,25 @@
+{
+ "title": "Argentina's national consumer price index (December 2016 = 100) with its monthly and twelve-month changes, December 2016 to November 2026 (INDEC; Chapter 83)",
+ "source": "Instituto Nacional de Estadística y Censos (INDEC), Índice de precios al consumidor, serie_ipc_divisiones.csv",
+ "url": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv",
+ "series": "month (YYYY-MM; INDEC's Periodo 202312 written 2023-12); index: Indice_IPC, the national general level (December 2016 = 100); mom: v_m_IPC, the change from the previous month, percent; yoy: v_i_a_IPC, the change from the same month a year earlier, percent (as INDEC prints them, one decimal; empty where INDEC prints NA)",
+ "retrieved": "2026-12-18",
+ "license": "INDEC's dissemination policy (2018; rows in_licence, in_repro, in_site and in_changes of longarcs83_facts): 'Esta publicación utiliza una licencia Creative Commons. Se permite su reproducción con atribución de la fuente.'; the material of INDEC's web site has a Creative Commons licence, and users may copy and redistribute it provided that the work is credited, the primary source cited and any changes stated. The book cites INDEC (bibitem indec2026) and states its changes: four columns of the national rows of the general level, the period written YYYY-MM, the decimal comma written as a point, 'NA' left empty.",
+ "used_in": [
+  83
+ ],
+ "fetch": "data/fetch/longarcs83.py",
+ "citation": "indec2026",
+ "notes": "Modified (INDEC's licence asks that changes be stated): the rows with Codigo 0 (NIVEL GENERAL) and Region 'Nacional' of the file, four of its eight columns, the period written YYYY-MM and the decimal comma written as a point. data/fetch/longarcs83.py rebuilds this file from the cached copy and stops if they differ (--write rewrites it). checks/check_ch83.py takes the months the text names, the peak of the twelve-month change and the ratio of the index between two months; figsrc/fig_ch83.py draws fig:longarcs_arg.",
+ "documents": {
+  "indec_csv83": {
+   "url": "https://www.indec.gob.ar/ftp/cuadros/economia/serie_ipc_divisiones.csv",
+   "format": "csv",
+   "encoding": "latin-1",
+   "sha256": "8fdf71435a53c4f0cc62a70287ba3a67c7e7f2adbfa9d4bfcc2fc3c059dc5a6a",
+   "version": "INDEC, serie_ipc_divisiones.csv: the consumer price index (IPC) by region and by COICOP division, December 2016 = 100, monthly from December 2016 to November 2026, with the monthly (v_m_IPC) and twelve-month (v_i_a_IPC) changes in percent; ';'-separated, Latin-1, decimal comma, 'NA' where a change is not defined",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

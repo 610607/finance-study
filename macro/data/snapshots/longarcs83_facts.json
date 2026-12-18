@@ -1,0 +1,80 @@
+{
+ "title": "Three long arcs (Japan, Argentina, China): quotations of Taylor, 'The Argentina Paradox' (2018), Campante and Glaeser, 'Yet another tale of two cities' (2018) and Glaeser, Di Tella and Llach, 'Introduction to Argentine exceptionalism' (2018), all in the Latin American Economic Review 27; the pages of Argentina's Ministry of Economy (17 January 2025) and Ministry of Deregulation (14 April 2025); the Central Bank of Argentina's statistics page and five values of its exchange-rate workbook; INDEC's dissemination policy",
+ "source": "link.springer.com (Latin American Economic Review); www.argentina.gob.ar; www.bcra.gob.ar; www.indec.gob.ar",
+ "url": "https://link.springer.com/content/pdf/10.1007/s40503-017-0051-8.pdf",
+ "series": "id, dynasty (the country: 阿根廷, 世界), year (of the document, or of the fact it states), year_note, value (the numbers the quotation prints, ';'-separated, numbers in words included, read by checks/check_ch83.py; for the five rows of the workbook com3500.xls, the value of the day the juan column names), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs: 'p. N (PDF p. M)', 'unnumbered (PDF p. N)' for an unnumbered page; 'web page' for the pages; the sheet and the day for the workbook), quote (verbatim from the text of the page or the text layer of the PDF; empty for the workbook), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-18",
+ "license": "The three articles of the Latin American Economic Review are open access under the Creative Commons Attribution 4.0 International licence (the publisher's PDFs); the book quotes short phrases in Chinese translation and paraphrases, with the pages cited. The two pages of argentina.gob.ar: 'Los contenidos de Argentina.gob.ar están licenciados bajo Creative Commons Atribución 4.0 Internacional' (row ar_licence). INDEC's policy: a Creative Commons licence, reproduction allowed with attribution (rows in_licence, in_repro, in_site, in_changes). The Central Bank of Argentina's site: 'Copyright © 2006-2025 | Banco Central de la República Argentina | Todos los derechos reservados' (row bc_rights): its statistics page is quoted only for the name of the series and the footer, and of its workbook com3500.xls only five daily values are kept, in rows without a quotation; the workbook is not committed and no series of it is reproduced. No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact, acknowledgement or dedication line; the workbook's document properties (which name a person) are not read or copied.",
+ "used_in": [
+  83
+ ],
+ "fetch": "data/fetch/longarcs83.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 83 (references_zh.tex): taylor2018, cg2018, gdl2018, arghac2025, argcepo2025, bcra2026 (the statistics page and the workbook), indec2026 (the dissemination policy and the CPI file).",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, ligatures and Unicode compatibility forms normalized, words hyphenated at a line end joined), and each PDF quotation was found on the one PDF page its juan column gives. Printed pages: the three articles number their pages 'Page N of 17/33/22' = PDF page; INDEC's policy prints its page numbers from the third page (PDF page 17 prints 17), the legal page (PDF page 2) is unnumbered. The Spanish pages print decimal commas (0,3 is 0.3) and thousands points: the value column writes the decimal with a point. The five exchange rates of com3500.xls (sheet 'TCR diario y TCNPM', pesos per US dollar) are checked against the workbook by data/fetch/longarcs83.py. Readings of the numbers (checks/check_ch83.py): every figure a quotation prints, in order, unless READINGS names its figures; numbers in words count (WORDS); dates count as figures.",
+ "sources": {
+  "taylor18_83": {
+   "url": "https://link.springer.com/content/pdf/10.1007/s40503-017-0051-8.pdf",
+   "format": "pdf",
+   "sha256": "f5f3de0753e56fd63a3bb07c0e39bd8fb1d94e202ce08f971c5df9f3cb3c9328",
+   "version": "Alan M. Taylor, 'The Argentina Paradox: microexplanations and macropuzzles', Latin American Economic Review 27:3 (2018), 17 pages, doi:10.1007/s40503-017-0051-8 (open access, Creative Commons Attribution 4.0; the publisher's PDF; pages numbered 'Page N of 17' = PDF page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "cg18_83": {
+   "url": "https://link.springer.com/content/pdf/10.1007/s40503-017-0052-7.pdf",
+   "format": "pdf",
+   "sha256": "5169c3dd8a9f2a106f52ea8e8ed96f5bde22b839cff433415a8ec402e50edb75",
+   "version": "Filipe Campante and Edward L. Glaeser, 'Yet another tale of two cities: Buenos Aires and Chicago', Latin American Economic Review 27:2 (2018), 33 pages, doi:10.1007/s40503-017-0052-7 (open access, Creative Commons Attribution 4.0; the publisher's PDF; pages numbered 'Page N of 33' = PDF page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "gdl18_83": {
+   "url": "https://link.springer.com/content/pdf/10.1007/s40503-017-0055-4.pdf",
+   "format": "pdf",
+   "sha256": "bea1bf1cba21125cf7e728a77491036fd9329467b75c404eef3953a2730c9aa6",
+   "version": "Edward L. Glaeser, Rafael Di Tella and Lucas Llach, 'Introduction to Argentine exceptionalism', Latin American Economic Review 27:1 (2018), 22 pages, doi:10.1007/s40503-017-0055-4 (open access, Creative Commons Attribution 4.0; the publisher's PDF; pages numbered 'Page N of 22' = PDF page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "hac2024_83": {
+   "url": "https://www.argentina.gob.ar/noticias/el-sector-publico-nacional-registro-superavit-financiero-anual-por-primera-vez-desde-el",
+   "format": "html",
+   "sha256": "230d812e40adc1e4f1d25b94b889012e488aca55740bceccdf785a533ad0c4e8",
+   "version": "Argentina, Ministerio de Economía, Hacienda, 'El Sector Público Nacional registró superávit financiero anual por primera vez desde el 2010. El resultado fiscal del 2024 fue de $ 1.764.786 millones (0,3% del PBI)', 17 de enero de 2025 (web page on argentina.gob.ar; Creative Commons Attribution 4.0)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "cepo25_83": {
+   "url": "https://www.argentina.gob.ar/noticias/el-ministro-sturzenegger-celebro-el-levantamiento-del-cepo-cambiario",
+   "format": "html",
+   "sha256": "3897376953529b321c97f5c9297d939475218f2c0ea938b84c3e4fb31a9bcbc2",
+   "version": "Argentina, Ministerio de Desregulación y Transformación del Estado, 'El Ministro Sturzenegger celebró el levantamiento del cepo cambiario', 14 de abril de 2025 (web page on argentina.gob.ar; Creative Commons Attribution 4.0)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bcrapage_83": {
+   "url": "https://www.bcra.gob.ar/estadisticas-indicadores/",
+   "format": "html",
+   "sha256": "e10b9a1a8708a94fcecaa4d1deb5cbe7c8377c0ded3e660f65dcaaa778e59c62",
+   "version": "Banco Central de la República Argentina, 'Estadísticas e Indicadores' (web page; the address https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp redirects to it), with the series 'Tipo de Cambio Mayorista ($ por USD) Comunicación A 3500 - Referencia' and the page footer",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "bcra3500_83": {
+   "url": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/com3500.xls",
+   "format": "xls",
+   "sha256": "cae4f33caf903bc2466c2dac49549e5f24bf0f83cedd044eacee1b1715573011",
+   "version": "Banco Central de la República Argentina, com3500.xls, the wholesale reference exchange rate of Communication A 3500, pesos per US dollar, every business day from 4 March 2002 to 17 December 2026 (sheet 'TCR diario y TCNPM'; the address https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/com3500.xls redirects to it). All rights reserved: only the values of five days are used, in rows without a quotation (the value and the date in the row; data/fetch/longarcs83.py reads them from the workbook)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "indecpol_83": {
+   "url": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/politica_difusion_indec.pdf",
+   "format": "pdf",
+   "sha256": "d5b4c9febe3e663eda93e6c5c1fd0c326108b37fca66e73bdfe46c063de7fede",
+   "version": "Instituto Nacional de Estadística y Censos (INDEC), 'Políticas de difusión estadística', 1st edition, 2018, ISBN 978-950-896-527-1 (PDF, 20 pages; printed page numbers checked against the PDF pages in the rows)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
