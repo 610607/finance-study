@@ -43,11 +43,11 @@ mp88_four,美国,1988,,5,,,mp88_82,p. 134 (PDF p. 2),consumption has fallen more
 mp88_ten,美国,1988,,10,,,mp88_82,p. 135 (PDF p. 3),the required risk aversion parameter is 10,Rietz's 1-in-100 chance of a 25 percent decline
 mp88_extreme,美国,1988,,,,,mp88_82,p. 136 (PDF p. 4),They are undoubtedly extreme.,their conclusion on the disaster scenarios
 mp88_unsolved,美国,1988,,,,,mp88_82,p. 136 (PDF p. 4),standard theory still faces an unsolved puzzle,their conclusion
-mp03_title,美国,2003,,,,,mp03_82,p. 889 (PDF p. 1),THE EQUITY PREMIUM IN RETROSPECT,the title
-mp03_t1,美国,2000,,1889;2000;8.06;1.14;6.92,,,mp03_82,p. 894 (PDF p. 6),1889–2000 (Mehra–Prescott) 8.06 1.14 6.92,"table 1: real return on the market index, on a relatively riskless security, the equity premium (means, %)"
-mp03_siegel,美国,1998,,1802;1998;7.0;2.9;4.1,,,mp03_82,p. 894 (PDF p. 6),1802–1998 (Siegel) 7.0 2.9 4.1,"table 1, Siegel's data"
-mp03_rietz,美国,2003,,1;100;25;10,,,mp03_82,p. 920 (PDF p. 32),This model requires a 1-in-100 chance of a 25% decline in consumption to reconcile the equity premium with a risk aversion parameter of 10.,their summary of Rietz
-mp03_didnot,美国,2003,,,,,mp03_82,p. 920 (PDF p. 32),"If real interest rates had moved as predicted, that would support Rietz’s disaster scenario. But they did not.",their conclusion in 2003
+mp03_title,美国,2003,,,,,mp03_82,unnumbered (PDF p. 1),THE EQUITY PREMIUM IN RETROSPECT,the title
+mp03_t1,美国,2000,,1889;2000;8.06;1.14;6.92,,,mp03_82,p. 892 (PDF p. 6),1889–2000 (Mehra–Prescott) 8.06 1.14 6.92,"table 1: real return on the market index, on a relatively riskless security, the equity premium (means, %)"
+mp03_siegel,美国,1998,,1802;1998;7.0;2.9;4.1,,,mp03_82,p. 892 (PDF p. 6),1802–1998 (Siegel) 7.0 2.9 4.1,"table 1, Siegel's data"
+mp03_rietz,美国,2003,,1;100;25;10,,,mp03_82,p. 918 (PDF p. 32),This model requires a 1-in-100 chance of a 25% decline in consumption to reconcile the equity premium with a risk aversion parameter of 10.,their summary of Rietz
+mp03_didnot,美国,2003,,,,,mp03_82,p. 918 (PDF p. 32),"If real interest rates had moved as predicted, that would support Rietz’s disaster scenario. But they did not.",their conclusion in 2003
 ba_explains,美国,2006,,,,,barro06_82,p. 823 (PDF p. 2),The potential for rare economic disasters explains a lot of asset-pricing puzzles.,the first sentence
 ba_skeptic,美国,2006,,,,,barro06_82,p. 823 (PDF p. 2),I think the major reason for skepticism about Rietz’s argument is the belief that it depends on counterfactually high probabilities and sizes of economic disasters.,the objection he answers
 ba_prob,美国,2006,,1.5;2;15;64,,,barro06_82,p. 823 (PDF p. 2),a disaster probability of 1.5–2 percent per year with a distribution of declines in per capita GDP ranging between 15 percent and 64 percent,his calibration
@@ -166,3 +166,30 @@ mp88_accord,美国,1988,,,,,mp88_82,p. 135 (PDF p. 3),"While they were lower bef
 mp88_nuclear,美国,1988,,100,,,mp88_82,p. 135 (PDF p. 3),the perceived probability of such an event surely has varied in the last 100 years,if the disaster were a nuclear war
 mp88_again,美国,1988,,,,,mp88_82,p. 135 (PDF p. 3),"But again, they did not.",the nuclear-war test
 mp88_onlyif,美国,1988,,,,,mp88_82,p. 134 (PDF p. 2),It is only if unanticipated inflation is small.,their answer to their first objection
+bu_reply4,美国,2011,,,,,burnside11_82,p. 2 (PDF p. 3),"on four main grounds. First, they discard most of my comment as an obscure discussion of sampling uncertainty as opposed to point estimates.","Lustig and Verdelhan's reply as Burnside reports it: the first ground (the text layer prints the fi ligature as an ellipsis, so the quotation starts after 'findings')"
+bu_concede,美国,2011,,,,,burnside11_82,p. 2 (PDF p. 3),It is true that I do not dispute their point estimates,his concession
+bu_robust,美国,2011,,,,,burnside11_82,p. 3 (PDF p. 4),"Second, they appeal to a robustness check, described in their article, in which additional tests assets (six equity portfolios and",the second ground (continues: five bond portfolios)
+bu_little,美国,2011,,,,,burnside11_82,p. 3 (PDF p. 4),"The inclusion of these test assets, however, has little",his answer to the robustness check (continues: effect on my conclusions; the text layer prints the ff ligature as a currency sign)
+bu_crisis,美国,2011,,,,,burnside11_82,p. 3 (PDF p. 4),"Finally, LV bring to bear additional evidence based on the recent",the last ground: the financial crisis (continues with a ligature)
+bu_single,美国,2011,,2008,,,burnside11_82,p. 3 (PDF p. 4),"is a single observation that suits their hypothesis. Consumption growth fell, and currency returns were negative, in late 2008.",Burnside's answer
+bu_25years,美国,2011,,25,,,burnside11_82,p. 4 (PDF p. 5),"In their reply, LV conclude by arguing that had the researchers of 25 years ago been confronted with their results, there would never have been a",their conclusion (continues: 'forward premium puzzle')
+bu_still,美国,2011,,,,,burnside11_82,p. 4 (PDF p. 5),"I am alive now, and I have read their article. The forward premium is still a puzzle.",his answer
+ba_usual,美国,2006,,2;5,,,barro06_82,p. 841 (PDF p. 20),is in the range of something like 2 to 5,the usual view in the finance literature of the coefficient of relative risk aversion (the text layer prints theta as U+242A)
+ba_rra,美国,2006,,,,,barro06_82,p. 841 (PDF p. 20),The coefficient of relative risk aversion,the parameter
+ba_use34,美国,2006,,,,,barro06_82,p. 841 (PDF p. 20),"In the calibrations, I use",continues: theta equal to 3 or 4
+ba_34,美国,2006,,3;4,,,barro06_82,p. 841 (PDF p. 20),equal to 3 or 4,his calibrations
+ba_needed,美国,2006,,0.07,,,barro06_82,p. 850 (PDF p. 29),needed to generate a levered equity premium of 0.07 when the disaster probability is set at its baseline value of p,the value of theta needed
+ba_43,美国,2006,,4.3,,,barro06_82,p. 850 (PDF p. 29),4.3 for the historical distribution (middle curve),theta for the historical distribution of contractions
+ba_100,美国,2006,,10.0,,,barro06_82,p. 850 (PDF p. 29),10.0 when b,theta when every contraction b is 0.25
+ba_025,美国,2006,,0.25,,,barro06_82,p. 850 (PDF p. 29),0.25.,"b, the size of every contraction, in 'theta = 10.0 when b = 0.25.' (the text layer prints = as U+2AFD, so only the number is quoted)"
+ba_nuclear_p,美国,2006,,,,,barro06_82,p. 854 (PDF p. 33),A heightened chance of nuclear war likely raises p but also substantially increases q,his step on nuclear war
+ba_opposite,美国,2006,,,,,barro06_82,p. 855 (PDF p. 34),"Although an increase in p lowers the expected bill rate in (12), a rise in q has the opposite effect.",the two effects
+ba_assume,美国,2006,,,,,barro06_82,p. 855 (PDF p. 34),"My assumption is that the occurrence of this type of war raised p and q, that is, increased the perceived probabilities of future disasters and of future defaults on bills.",his assumption about wars
+ba_predicts,美国,2006,,,,,barro06_82,p. 855 (PDF p. 34),"In that case, the model predicts that the occurrence of war reduces the expected bill rate in (12) and the face bill rate in (11).",the prediction
+co_huge,美国,2011,,,,,coch11_82,p. 1048 (PDF p. 3),"In fact, this regression has huge economic significance.",his answer to the R2 caveat
+co_poor,美国,2011,,2,,,coch11_82,p. 1048 (PDF p. 3),"By contrast, R2 is a poor measure of economic significance in this context.",'R2' printed with a superscript
+mp_six,美国,1985,,six,,,mp85_82,p. 146 (PDF p. 2),sufficiently small to yield the six percent average equity premium,the intuition: the elasticities of substitution small enough to yield the premium
+mp88_finds,美国,1988,,,,,mp88_82,p. 134 (PDF p. 2),"He finds that if the probability of a very large drop in consumption is small and if the intertemporal elasticity of substitution of consumption is low, then a risk-free real bill will have a much lower average yield than a security that has dividends proportional to consumption.","Rietz's finding, the fact they do not challenge"
+bj_nakazawa,日本,2024,,2024,,,bojrev24_82,p. 44 (PDF p. 51),See Nakazawa and Osada (2024) for details of the estimation.,the note to Chart 1-3-9: the review's own estimate
+fr_critics,美国,2008,,2008,,,frankel14_82,p. 5 (PDF p. 7),"have pointed out that it implies that inventory levels should have been high and have argued that they were not (e.g., Kohn, 2008).",the critics of the interest-rate theory (oil and other commodities over the last decade)
+fr_most,美国,2014,,,,,frankel14_82,p. 5 (PDF p. 7),"For that matter, the missing inventories link objection can be applied to most theories.",his answer

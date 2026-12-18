@@ -61,7 +61,7 @@ RETRIEVED = "2026-12-18"
 MONTHS = {"January": 1, "February": 2, "March": 3, "April": 4, "May": 5, "June": 6, "July": 7, "August": 8,
           "September": 9, "October": 10, "November": 11, "December": 12}
 # the numbers some quotations write in words
-WORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "seven": 7, "ten": 10}
+WORDS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "ten": 10}
 BILLION = 10                                 # 亿 per billion
 TRILLION = 1                                 # 万亿 per trillion
 BP = 100                                     # basis points per percentage point
@@ -257,6 +257,13 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     "b_pace": [("$|45", "num"), ("$|40", "num")],
     "mp_seven": [("period |1889", "num"), ("-|1978", "num"), ("was |seven", "word"), ("than |one", "word")],
     "mp_cons2": [("nearly |two", "word")],
+    "mp_six": [("the |six", "word")],
+    "co_poor": [("R|2", "num")],
+    "bu_single": [("in late |2008", "num")],
+    "bu_25years": [("of |25", "num")],
+    "ba_usual": [("like |2", "num"), ("to |5", "num")],
+    "ba_34": [("to |3", "num"), ("or |4", "num")],
+    "fr_critics": [("Kohn, |2008", "num")],
     "mp_range": [("between |zero", "word"), ("and |ten", "word")],
     "mp_080": [("the |1889", "num"), ("-|1978", "num"), ("was |0.80", "num")],
     "mp03_t1": [("|1889", "num"), ("–|2000", "num"), (") |8.06", "num"), (" |1.14", "num"), (" |6.92", "num")],
@@ -304,14 +311,14 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 56
+N_QUOTED = 68
 # printed page = PDF page + offset
-OFFSETS = {"acm13_82": -2, "presconf13_82": 0, "mp85_82": 144, "mp88_82": 132, "mp03_82": 888, "barro06_82": 821,
+OFFSETS = {"acm13_82": -2, "presconf13_82": 0, "mp85_82": 144, "mp88_82": 132, "mp03_82": 886, "barro06_82": 821,
            "burnside11_82": -1, "coch11_82": 1045, "frankel14_82": -2, "bojrev24_82": -7}
 SCANS = ("mp85_82", "mp88_82")
 WEB = ("bern13_82", "bisqr24_82", "bisbull90_82", "cleve26_82", "nyfedterms_82")
 # the covers, title and abstract pages
-UNNUMBERED = {("acm13_82", 1), ("acm13_82", 2), ("burnside11_82", 1), ("frankel14_82", 1), ("frankel14_82", 2),
+UNNUMBERED = {("acm13_82", 1), ("acm13_82", 2), ("burnside11_82", 1), ("mp03_82", 1), ("frankel14_82", 1), ("frankel14_82", 2),
               ("bojrev24_82", 1)}
 
 
@@ -371,7 +378,7 @@ def check_readings(df: pd.DataFrame) -> None:
                        ("mp85_82", "printed page = PDF page + 144"), ("mp88_82", "printed page = PDF page + 132"),
                        ("mp88_82", "Journal of Monetary Economics 22 (1988), pp. 133-136"),
                        ("mp03_82", "Handbook of the Economics of Finance, vol. 1B, Elsevier, 2003"),
-                       ("mp03_82", "printed page = PDF page + 888"),
+                       ("mp03_82", "Crossref gives pp. 889-938, but the running heads print PDF page + 886"),
                        ("barro06_82", "Quarterly Journal of Economics 121(3), 2006, pp. 823-866"),
                        ("barro06_82", "Twentieth Century"), ("barro06_82", "printed page = PDF page + 821"),
                        ("burnside11_82", "March 2011"),
@@ -391,7 +398,7 @@ def check_readings(df: pd.DataFrame) -> None:
 
 
 # rows without values whose quotations print figures that are not numbers of the story (none are read)
-NO_VALUES: tuple[str, ...] = ()
+NO_VALUES: tuple[str, ...] = ("ba_opposite", "ba_predicts")              # the numbers of Barro's equations
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -567,7 +574,7 @@ def opening(F, Y, Q):
     assert "\\textbf{缩减购债}（taper）" in chapter("ch74_inflation21")
     say("放慢购买，就是\\chref{ch:inflation21}的" + t21 + "。")
     has("pc_robb", "GREG ROBB"), has("pc_tighten", "why isn’t tapering a tightening?")
-    say("记者 Greg Robb 问，缩减购债为什么不算紧缩")
+    say("记者 Greg Robb（生卒年未详）问，缩减购债为什么不算紧缩")
     has("pc_worse", "If things are worse, we would do more. If things are better, we will do less.")
     say("伯南克答，经济坏一些就多买，好一些就少买")
     has("pc_holdings", "as we’re buying assets, we are adding to our holdings")
@@ -581,13 +588,13 @@ def opening(F, Y, Q):
     has("pc_2015", "first increase in the target for the federal funds rate")
     tp = taper()
     a, b_, ch = tp["a"], tp["b"], tp["ch"]
-    say("长期利率却" + rise(taper()["ch"]["y10"]) + "了（本书的概括）。纽约联储公布 Adrian、Crump 与 Moench 模型对美国国债收益率的拆分，下称 ACM 模型，有日度与月度的数据")
+    say("长期利率却" + rise(taper()["ch"]["y10"]) + "了（本书的概括）。纽约联邦储备银行（下称纽约联储）公布 Adrian、Crump 与 Moench 模型对美国国债收益率的拆分，下称 ACM 模型，有日度与月度的数据")
     said("按它的日度数据，5 月 21 日，即伯南克作证的前一天，10 年期收益率是 2.0\\%（本书的计算）", 5, 21, 10, a["y10"])
     said("9 月 5 日，它升到 3.1\\%（本书的计算）", 9, 5, b_["y10"])
     said("涨的 117 个基点里，93 个来自期限溢价，24 个来自对将来短期利率的预期", ch["y10"], ch["tp10"], ch["rny10"])
     say("模型把这份预期叫作\\textbf{风险中性收益率}（risk-neutral yield）。一个基点是百分点的百分之一。")
-    assert ch["tp10"] > 3 * ch["rny10"]
-    say("加息的预期变得不多，涨的主要是持有长期债券要的补偿（本书的解读）")
+    assert ch["tp10"] > 3 * ch["rny10"] > 0                                   # the expected rates rose a little
+    say(f"加息的预期只{'升' if ch['rny10'] > 0 else '降'}了一点，涨的主要是持有长期债券要的补偿（本书的解读）")
 
 
 def taper_figure(F, Y, Q):
@@ -663,9 +670,9 @@ def curve(F, Y, Q):
     said("那时 10 年期收益率只有 0.5\\%（本书的计算）", 10, lo[2])
     say("这时，长期债券的收益率低于对将来短期利率的预期的平均（本书的解读）")
     # the autumn of 2023
-    said("2023 年秋天又有一次（本书的概括）", 2023)
     d = acm()
     a, b = d.loc["2023-08-31"], d.loc["2023-10-31"]
+    said(f"2023 年秋天，长期利率又{rise(b['y10'] - a['y10'])}了一次（本书的概括）", 2023)
     said("8 月底，10 年期收益率是 4.1\\%（本书的计算）", 8, 10, a["y10"])
     said("10 月底，它升到 5.0\\%，涨了 86 个基点（本书的计算）", 10, b["y10"], bp(b["y10"] - a["y10"]))
     sign = "从负变正" if a["tp10"] < 0 < b["tp10"] else "从正变负" if b["tp10"] < 0 < a["tp10"] else "符号不变"
@@ -677,7 +684,8 @@ def curve(F, Y, Q):
     w = "人们对财政前景的怀疑若加深，国债的期限溢价还可能再升"
     told("ch75_fiscaldominance", w)
     told("ch75_fiscaldominance", "施纳贝尔（Isabel Schnabel，生卒年未详）")
-    say("\\chref{ch:fiscaldominance}讲过施纳贝尔（Isabel Schnabel，生卒年未详）的提醒。" + w)
+    assert "施纳贝尔（Isabel Schnabel，生卒年未详）是欧洲央行执行委员会的委员" in chapter("ch75_fiscaldominance")
+    say("\\chref{ch:fiscaldominance}讲过欧洲央行执行委员会委员施纳贝尔（Isabel Schnabel，生卒年未详）的提醒。" + w)
 
 
 def acm_figure(F, Y, Q):
@@ -686,10 +694,13 @@ def acm_figure(F, Y, Q):
     tp = acm()["tp10"]
     late = tp[tp.index >= "2015"]
     around = "在零上下" if late.min() < 0 < late.max() else "都是正的" if late.min() > 0 else "都是负的"
-    said(f"(b) 看两者之差，即期限溢价：它在 1980 年代最高，2015 年以后{around}，有几段是负的。数据：纽约联储的 ACM 期限溢价数据"
+    share = (late < 0).mean()                                                  # 98 of 143 months negative
+    most = "多数月份是负的" if share > 0.5 else "少数月份是负的"
+    said(f"(b) 看两者之差，即期限溢价：它在 1980 年代最高，2015 年以后{around}，{most}。数据：纽约联储的 ACM 期限溢价数据"
          "（2026 年 12 月 18 日下载）。}", 1980, 2015, 2026, 12, 18)
     say("(a) 看两条线之间的距离：蓝色实线是 ACM 模型拟合的收益率，琥珀色虚线是风险中性收益率。")
     assert (late.abs() < 1.5).all() and abs(late.mean()) < 0.5 and late.min() < 0 < late.max()   # around zero
+    assert 0.5 < share < 0.9                                                   # most months, not all
     neg = (late < 0).astype(int)
     assert int((neg.diff() == 1).sum() + neg.iloc[0]) >= 3                        # several negative spells
     assert m["mean"] > m["mean2000"]
@@ -725,18 +736,24 @@ def case_japan(F, Y, Q):
     has("bj_onavg", "On average, JGB purchases have"), has("bj_1pp", "pushed down long-term interest rates by about 1")
     said("平均来说，购买国债把长期利率压低了约 1 个百分点", F["bj_1pp"][0])
     a = F["bj_assess2021"]
-    said("2021 年 3 月的评估用了与 Nakazawa 和 Osada 稍有不同的模型", a[0], month("bj_assess2021", "March"))
+    said("按评估附录的一条脚注，2021 年 3 月的评估用的模型，与这次评估所据的 Nakazawa 和 Osada 的模型稍有不同", a[0],
+         month("bj_assess2021", "March"))
     has("bj_assess2021", "somewhat different model from Nakazawa and Osada")
+    # footnote 94 of Appendix 8 (PDF p. 136); the review's own estimate is Nakazawa and Osada's (the note to chart 1-3-9)
+    assert _rows().set_index("id").loc["bj_2021", "juan"] == "p. 129 (PDF p. 136)"
     has("bj_2021", "statistically significant effect", "about one percentage point on average")
     say("按它的结果，购买国债对长期利率的作用在统计上显著，平均也压低约一个百分点")
     has("bj_longer", "tends to be larger for longer maturities")
-    say("期限越长，压得越多（本书的概括）。评估说，负利率对期限溢价的作用，期限越长往往越大")
+    say("期限越长，压得越多（本书的概括）。评估说，负利率压低利率的作用，期限越长往往越大")
     has("bj_searchpos", "search for positive yield"), has("bj_superlong", "long-term and super-long-term government bonds")
     say("它的附录还讲了一种寻找正收益的行为，投资者转向长期与超长期的国债，把它们的收益率压得更低")
     for w in ("十年期国债收益率 2024 年 1 月 4 日是 0.65\\%", "2026 年 10 月 7 日升到 3.11\\%，11 月 30 日回到 2.71\\%",
               "三十年期 2026 年 10 月 6 日最高，是 4.17\\%"):
         said(w, *told("ch75_fiscaldominance", w))
-    say("控制结束以后，压低的部分开始退去（本书的解读）。\\chref{ch:fiscaldominance}讲过，十年期国债收益率 2024 年 1 月 4 日")
+    w = "2024 年 3 月退出"                                                    # Chapter 67's takeaway: the exit from YCC
+    said("\\chref{ch:abenomics}讲过，日本银行 2024 年 3 月退出了收益率曲线控制", *told("ch67_abenomics", w))
+    assert "\\item 2022 年以后，国债市场的运转恶化，上限一再放宽；2024 年 3 月退出" in chapter("ch67_abenomics")
+    say("此后，压低的部分开始退去（本书的解读）。\\chref{ch:fiscaldominance}讲过，十年期国债收益率 2024 年 1 月 4 日")
     k = jgb_2026()
     said("30 年期减 10 年期，控制开始那一天是 0.54 个百分点（本书的计算）", 30, 10, j["30Y"] - j["10Y"])
     said("2026 年 11 月 30 日，是 1.23 个百分点（本书的计算）", 2026, 11, 30, k["jgb30"] - k["jgb10"])
@@ -754,7 +771,7 @@ def real(F, Y, Q):
     told("ch03_prices", w)
     say(w + "。")
     has("cl_inputs", "Treasury yields, inflation data, inflation swaps, and survey-based measures of inflation expectations")
-    say("克利夫兰联储用一个模型把它们拆开（本书的概括）。模型用国债收益率、通胀数据、通胀互换与调查得来的通胀预期")
+    say("克利夫兰联邦储备银行（下称克利夫兰联储）用一个模型把它们拆开（本书的概括）。模型用国债收益率、通胀数据、通胀互换与调查得来的通胀预期")
     said("它估计此后 30 年的预期通胀，以及通胀风险溢价、\\textbf{实际风险溢价}（real risk premium）与实际利率", F["cl_desc"][0])
     has("cl_irp", "rise or fall more than they expect")
     say("按它的定义，通胀风险溢价是投资者为通胀可能比预期涨得更多或更少而要的溢价")
@@ -798,16 +815,19 @@ def real(F, Y, Q):
     tips08, rr08 = h.loc["2008-11", "tips10"], nov["rr10"] * 100
     share = "大半" if tips08 - rr08 > gap / 2 else "小半"
     say(f"按式~\\eqref{{eq:prices-breakeven}}，差的那两个百分点，{share}出在 TIPS 的一边（本书的解读）")
-    said("按美联储 H.15 的月平均，2008 年 11 月 10 年期 TIPS 的收益率是 2.9\\%（本书的计算）", 15, 2008, 11, 10, tips08)
+    said("按联邦储备委员会的利率统计 H.15，2008 年 11 月 10 年期 TIPS 收益率的月平均是 2.9\\%（本书的计算）", 15, 2008, 11, 10,
+         tips08)
+    assert "按联邦储备委员会的利率统计 H.15" in chapter("ch70_stagnation")                # the name Chapter 70 gives it
     said("同月，模型估出的 10 年期实际利率只有 1.6\\%（本书的计算）", 10, rr08)
     said(f"TIPS {'高出' if tips08 > rr08 else '低了'} 1.3 个百分点，里面有流动性溢价，也有模型的误差（本书的解读）", abs(tips08 - rr08))
     w = "十年期 TIPS 的收益率 2021 年 8 月最低，为$-1.1\\%$，2026 年 11 月是 2.8\\%"
     said("\\chref{ch:stagnation}讲过，" + w, *told("ch70_stagnation", w))
     tips26, rr26 = h.loc["2026-11", "tips10"], c.loc["2026-11", "rr10"] * 100
     assert round(tips26, 1) == 2.8
-    said("同月，模型的实际利率是 2.3\\%，两者只差约半个百分点（本书的计算）", rr26)
+    said("同月，模型的实际利率是 2.3\\%，两者只差约半个百分点，不到 2008 年 11 月差距的一半（本书的计算）", rr26, 2008, 11)
     assert abs(tips26 - rr26 - 0.5) < 0.05
-    say("市场平静时，两者就接近（本书的解读）")
+    assert 0 < tips26 - rr26 < 0.5 * (tips08 - rr08)                              # less than half the gap of 2008
+    # (the gap is no rule of calm markets: from 2003 it ran from about -1.2 to +1.3 points, below zero in 2012-2022)
 
 
 def compare_real(F, Y, Q):
@@ -828,12 +848,15 @@ def carry(F, Y, Q):
     said(w, *told("ch05_external", w))
     w2 = "斜率为负，意思是利率高的货币平均来说不但没有贬值到抵消利差，反而还在升值"
     told("ch05_external", w2)
-    say("\\chref{ch:external}讲过非抛补利率平价。" + w + "。" + w2 + "。于是有了\\textbf{套息交易}（carry trade）。")
+    w0 = "它说，利率高的货币，预期会贬值，贬值的幅度恰好抵消利差。检验的办法是把汇率的变化对利差回归。"
+    for s in w0.split("。")[:2]:                                                # Chapter 5's two sentences, as written
+        told("ch05_external", s + "。")
+    say("\\chref{ch:external}讲过非抛补利率平价。" + w0 + w + "。" + w2 + "。于是有了\\textbf{套息交易}（carry trade）。")
     w3 = "按 Engel 的说法，这是一种投资规则，投资者只管做多利率较高的货币，也就是买进并持有它"
     told("ch05_external", w3)
     say(w3)
     has("bis_def", "leveraged cross-currency position", "interest rate differentials and low volatility")
-    say("国际清算银行（BIS）给它的定义是，借低利率的货币，投到高利率的货币上，利用利差与低波动赚钱的加杠杆的跨货币头寸")
+    say("国际清算银行（BIS）把它定义为加杠杆的跨货币头寸，借低利率的货币，投到高利率的货币上，利用利差与低波动赚钱")
     has("bu_lv", "aggregate consumption growth risk explains the excess returns to borrowing U.S. dollars")
     said("它赚的是什么风险的报酬（本书的概括）？Burnside 转述，Lustig 与 Verdelhan 2007 年认为，总消费增长的风险解释了借美元、贷出别的货币的超额回报",
          Y["bu_lv"])
@@ -849,6 +872,24 @@ def carry(F, Y, Q):
     say("他的结论是，消费风险解释不了这些组合预期回报的差别")
     has("bu_title", "The Forward Premium is Still a Puzzle")
     say("论文的题目就是《远期升水仍然是个谜》")
+    # their reply, as Burnside reports it, and his answers
+    say("Burnside 也转述了他们的回应")
+    has("bu_reply4", "discard most of my comment as an obscure discussion of sampling uncertainty as opposed to point estimates")
+    say("Lustig 与 Verdelhan 说，他的评论大多在讲抽样的不确定，不是点估计")
+    has("bu_concede", "I do not dispute their point estimates")
+    say("Burnside 承认，他并不质疑他们的点估计")
+    has("bu_robust", "robustness check", "six equity portfolios")
+    say("他们还举出加进股票与债券组合以后的稳健性检验")
+    has("bu_little", "The inclusion of these test assets, however, has little")
+    say("Burnside 说，加进这些组合，对他的结论影响不大")
+    has("bu_crisis", "additional evidence based on the recent")
+    has("bu_single", "single observation that suits their hypothesis", "Consumption growth fell, and currency returns were negative")
+    said("他们又拿最近的金融危机作证据：2008 年末，消费增长下降，货币的回报也是负的", F["bu_single"][0])
+    say("Burnside 说，这只是一个与他们的假说相符的观测")
+    has("bu_25years", "had the researchers of 25 years ago been confronted with their results")
+    said("他们最后说，25 年前的研究者若见到他们的结果，就不会有远期升水之谜", F["bu_25years"][0])
+    has("bu_still", "The forward premium is still a puzzle.")
+    say("Burnside 答，远期升水仍然是个谜")
 
 
 def case_carry(F, Y, Q):
@@ -880,7 +921,8 @@ def case_carry(F, Y, Q):
     has("bis_withstood", "withstood the bouts of volatility quite well")
     say("新兴市场相当好地经受住了这几轮波动")
     has("bis_difficult", "notoriously difficult"), has("bis_funding", "funding currency of choice")
-    say("套息交易有多大？BIS 说，跟踪它的规模与参与者是出了名的难", "日元一直是首选的融资货币")
+    say("套息交易有多大？BIS 说，跟踪它的规模与参与者是出了名的难", "日元是首选的融资货币之一")
+    has("bis_funding", "a funding currency")                                    # one of them ('a'), not 'always'
     lo = F["bis_loans"]
     said("银行对日本以外非银行机构的日元贷款，2021 年第二季度是 2280 亿美元", lo[3], lo[0] * BILLION)
     assert lo[2] == 2 and lo[6] == 1                                                    # Q2 2021, Q1 2024
@@ -893,11 +935,12 @@ def case_carry(F, Y, Q):
          month("bb_date", "August"), b[0])
     has("bb_authors", "Matteo Aquilina", "Marco Jacopo Lombardi", "Andreas Schrimpf", "Vladyslav Sushko")
     c = F["bb_40"]
-    said("事件以前，日元的套息交易约 40 万亿日元，合 2500 亿美元", c[0] * TRILLION, c[1] * BILLION)
+    said("事件以前，外汇套息交易的规模约 40 万亿日元，合 2500 亿美元", c[0] * TRILLION, c[1] * BILLION)
+    # the bulletin's key takeaways speak of 'FX carry trades ... Their overall size', not of the yen's alone
     has("bb_40", "rough middle ballpark", "going into the event", "if anything, is biased down due to data gaps")
     say("他们说，因为数据有缺口，这个数要偏也是偏低")
     has("bb_procyc", "procyclical deleveraging and margin increases")
-    say("他们从中得出的教训是，这又是一次被顺周期的去杠杆与保证金上调放大的波动")
+    say("他们还说，这又是一次被顺周期的去杠杆与保证金上调放大的波动")
     has("bis_brl", "Mexican peso and Brazilian real, underwent bouts of depreciation")
     say("拉丁美洲的货币，墨西哥比索与巴西雷亚尔，经历了几轮贬值", "雷亚尔是巴西的货币。")
     has("bis_appeal", "risk-adjusted basis", "narrowing interest rate differential and a rise in volatility",
@@ -930,11 +973,15 @@ def equity(F, Y, Q):
     say("红利收益率高一个百分点，此后一年的回报预计高将近四个百分点")
     said("他自己也说，9\\% 的 $R^{2}$ 并不惊人", F["co_r2"][0])
     has("co_r2", "is not impressive")
+    has("co_poor", "poor measure of economic significance"), has("co_huge", "huge economic significance")
+    say("他接着说，在这里 $R^{2}$ 不是衡量经济意义的好尺子，这个回归的经济意义其实很大")
+    assert F["co_poor"] == [2]
     b = F["co_b38"]
     said("按他的表，回归系数是 3.8，$t$ 值是 2.6", b[1], b[2])
     assert abs(b[3] - F["co_r2"][0] / 100) < 1e-12 and b[0] == 1                       # the one-year row, R2 0.09
     has("co_none", "None corresponds to variation in expected dividend growth")
-    say("没有一部分对应预期的红利增长")
+    say("按他的长期回归，价格与红利之比的变化，没有一部分对应预期的红利增长")    # table II, the long-run coefficients
+    assert "table II" in _rows().set_index("id").loc["co_none", "note"]
     said("他说，1970 年代的人会猜正好相反", F["co_70s"][0])
     has("co_70s", "exactly the opposite pattern")
     has("co_half", "as much as half of the variance of price changes")
@@ -958,8 +1005,11 @@ def equity(F, Y, Q):
     has("mp_698", "average equity premium of 6.18 percent")
     has("mp_question", "transactions costs, liquidity constraints and other frictions")
     say("他们问，不考虑交易成本、流动性约束与别的摩擦的模型，能不能解释这么大的差距")
-    said("人均实际消费平均每年增长将近 2\\%，按他们的直觉，这样的经济，实际回报会远高于观察到的", F["mp_cons2"][0])
+    said("按他们的直觉，人均实际消费平均每年增长将近 2\\%，在这样的经济里，风险厌恶若大到能产生这么大的溢价，实际利率也会远高于观察到的",
+         F["mp_cons2"][0])
     has("mp_far", "far in excess of those observed")
+    # the condition (the preferences that yield the premium) is the source's: '... sufficiently small to yield the six
+    # percent average equity premium also yield real rates of return far in excess of those observed' (p. 146)
     r = F["mp_range"]
     said("风险厌恶的参数取 0 到 10 之间，模型最多给出 0.35\\% 的溢价，离观察到的差得远", r[0], r[1], F["mp_035"][0])
     has("mp_035", "largest premium obtainable", "not close to the observed value")
@@ -989,6 +1039,10 @@ def commodities(F, Y, Q):
     said("1970 年代、2008 年与 2011 年大宗商品价格的飙升，都碰上了为零甚至为负的实际利率", *s)
     has("fr_spikes", "zero or even negative")
     said("他自己说，2008 年的飙升只是一个数据点", F["fr_one"][0])
+    has("fr_critics", "inventory levels should have been high and have argued that they were not")
+    say("批评者说，照这个理论，存货本该很高，他们认为并不高")
+    has("fr_most", "the missing inventories link objection can be applied to most theories")
+    say("Frankel 答，存货这一环缺失的反对，对多数理论都适用")
     has("fr_found", "Some evidence is found", "demand for inventories")
     say("他的发现也说得有分寸：有一些证据表明，利率通过存货的需求压低大宗商品的价格")
 
@@ -1017,7 +1071,11 @@ def debate(F, Y, Q):
     say("另一方主张，灾难解释不了（本书的概括）")
     said("Mehra 与 Prescott 1988 年回应 Rietz", Y["mp88_title"])
     has("mp88_notchallenge", "We do not challenge this fact.")
-    say("他们不反对 Rietz 的发现，即有了灾难，无风险债券的收益会低得多", "他们反对的是，这样就解开了谜")
+    say("他们不反对 Rietz 的发现，即在他的设定下，无风险的实际债券的平均收益，会比红利与消费成比例的证券低得多",
+        "他们反对的是，这样就解开了谜")
+    # the finding they do not challenge (p. 134): 'a risk-free real bill will have a much lower average yield than a
+    # security that has dividends proportional to consumption', if a very large drop is improbable and the
+    # intertemporal elasticity of substitution low
     c = F["mp88_25"]
     said("在 Rietz 的例子里，消费一年最少降 25\\%，最多降 98\\% 以上", c[0], c[1])
     has("mp88_25", "the smallest annual decline", "the largest over 98 percent"), has("mp88_notus", "not been experienced")
@@ -1043,6 +1101,23 @@ def debate(F, Y, Q):
     has("mp88_expropriate", "expropriated much of the real value of nominal debt", "unanticipated inflation")
     say("他们说，比 Rietz 设想的轻得多的情形下，政府就用意料之外的通胀，夺走了名义债务的大部分实际价值")
     say("Barro 在同一篇论文里让国库券在灾难里部分违约")
+    # his answer on the coefficient of relative risk aversion (pp. 841, 850)
+    said("风险厌恶的参数，Barro 2006 年也有回答", Y["ba_rra"])
+    has("ba_rra", "coefficient of relative risk aversion"), has("ba_usual", "something like 2 to 5")
+    u = F["ba_usual"]
+    said("他说，金融学通常认为相对风险厌恶系数大约在 2 到 5 之间", u[0], u[1])
+    has("ba_use34", "In the calibrations, I use"), has("ba_34", "3 or 4")
+    c = F["ba_34"]
+    said("他的校准取 3 或 4", c[0], c[1])
+    has("ba_needed", "levered equity premium of 0.07", "baseline value of p"), has("ba_43", "historical distribution")
+    said("灾难的概率取基准值，要让有杠杆的股票得到 7\\% 的溢价，按历史上灾难大小的分布，系数要 4.3",
+         F["ba_needed"][0] * 100, F["ba_43"][0])
+    has("ba_100", "10.0 when b")
+    said("灾难若每次只让产出下降 25\\%，系数就要 10.0", F["ba_025"][0] * 100, F["ba_100"][0])
+    r = F["mp03_rietz"]
+    assert F["ba_025"][0] * 100 == r[2]
+    near = "相近" if abs(F["ba_100"][0] - F["mp88_ten"][0]) < 0.5 else "不同"
+    said(f"这与 Mehra 与 Prescott 按下降 25\\% 算出的 10 {near}（本书的解读）", r[2], F["mp88_ten"][0])
     has("ba_mechanism", "most common mechanism for partial default", "through high inflation")
     say("他说，历史上部分违约最常见的办法，是用高通胀让名义债务的实际价值缩水")
     q = F["ba_q"]
@@ -1073,15 +1148,22 @@ def debate(F, Y, Q):
     say("他说，大萧条概率的一般看法讲得通，可他怀疑二战结束提高了这个概率")
     has("ba_confuse", "confuse", "the disaster probability, p, and the conditional expected probability of default, q")
     say("核战争的例子，混淆了灾难的概率与国库券违约的概率")
+    has("ba_nuclear_p", "likely raises p but also substantially increases q")
+    has("ba_opposite", "an increase in p lowers the expected bill rate", "a rise in q has the opposite effect")
+    say("核战争的可能升高，大概会提高灾难的概率，也会大大提高国库券违约的概率", "前一个压低国库券的预期收益，后一个则抬高它")
     has("ba_ambiguous", "Cuban missile crisis", "is ambiguous")
     say("所以，古巴导弹危机这样的事件对国库券利率的影响，方向不定")
+    has("ba_assume", "this type of war raised p and q", "perceived probabilities of future disasters and of future defaults on bills")
+    say("他假定，大战同时提高了人们感到的灾难概率与国库券违约的概率")
+    has("ba_predicts", "the model predicts that the occurrence of war reduces the expected bill rate")
+    say("在这个假定下，模型预测战争会压低国库券的预期利率")
     has("ba_lowwar", "tended to be low during wars", "Civil War, World War I, and World War II"),
     has("ba_vietnam", "The main exception is the Vietnam War.")
-    say("他还说，预期的实际利率在战争期间偏低，尤其是内战、一战与二战", "主要的例外是越南战争")
+    say("他还说，在美国，预期的实际利率在战争期间偏低，尤其是内战、一战与二战", "主要的例外是越南战争")
     has("ba_wars", "Another mystery that may be resolved", "during major wars")
     say("他在论文的摘要里说，他的模型也许还能解开另一个谜，即美国在大战期间预期的实际利率为什么低")
     has("ba_next", "stochastic, persisting variations in the disaster probability")
-    say("Barro 也承认，下一步自然是让灾难的概率随时间变化，并且持续")
+    say("Barro 在同一篇论文里也承认，下一步自然是让灾难的概率随时间变化，并且持续")         # 2006, after the test of 1988
 
 
 def sources_box(F, Y, Q):
@@ -1109,9 +1191,16 @@ def legacy(F, Y, Q):
     d = acm().loc["2026-11-30"]
     said("\\textbf{期限溢价回来了。}按 ACM 模型，2026 年 11 月底，美国 10 年期收益率是 5.0\\%（本书的计算）", 2026, 11, 10, d["y10"])
     said("其中期限溢价是 0.6 个百分点，风险中性收益率是 4.3\\%（本书的计算）", d["tp10"], d["rny10"])
+    tp = acm()["tp10"]
+    assert d["tp10"] > 0 > tp["2020-01-31":"2020-12-31"].max() and (tp[tp.index >= "2025"] > 0).all()   # 回来了
     said("克利夫兰联储 12 月的 10 年期预期通胀是 2.7\\%", 12, F["cl_latest"][0], F["cl_latest"][1])
     said("日本的十年期国债收益率，2026 年 11 月底是 2.7\\%（本书的计算）", 2026, 11, jgb_2026()["jgb10"])
     say("这些溢价从哪里来、怎样定价，留给本丛书的资产定价卷（本书的解读）")
+    say("\\textbf{别的溢价。}盈亏平衡通胀率要扣掉通胀风险溢价与 TIPS 的流动性溢价，才接近预期通胀（本书的概括）")
+    said("套息交易赚的是不是风险的补偿，Burnside 与 Lustig、Verdelhan 各执一词；2024 年 8 月的平仓说明，它会突然反转（本书的概括）",
+         2024, 8)
+    say("利率压低大宗商品的价格，证据只有一些，存货这一环也还有争议（本书的概括）",
+        "股权溢价之谜能不能用灾难解释，也还没有定论（本书的概括）")
 
 
 def takeaways(F, Y, Q):
@@ -1121,7 +1210,9 @@ def takeaways(F, Y, Q):
          ch["y10"])
     said("按 ACM 模型，其中 93 个来自期限溢价（本书的计算）。", ch["tp10"])
     assert cleve().loc["2008-11", "ei10"] > 0.04                                  # the breakeven rate lies below: 低
-    said("2008 年 11 月，它比克利夫兰联储模型的预期通胀低约两个百分点（本书的计算）。", 2008, 11)
+    said("2008 年 11 月最低的一天，它比克利夫兰联储模型当月的预期通胀低约两个百分点（本书的计算）。", 2008, 11)
+    h = h15().loc["2008-11"]
+    assert cleve().loc["2008-11", "ei10"] - (h["gs10"] - h["tips10"]) < 1.5          # the month's average: not two points
     say("\\item 盈亏平衡通胀率不等于预期通胀，里面有通胀风险溢价与 TIPS 的流动性溢价。")
     said("\\item 套息交易平均赚钱，赚的是不是消费风险的补偿，有争论；2024 年 8 月的平仓说明它会突然反转。", 2024, 8)
     say("\\item $R-g$ 越小，股票对利率越敏感（本书的推导）。股权溢价之谜能不能用灾难解释，至今没有定论。")
@@ -1148,6 +1239,11 @@ def answers(F, Y, Q):
 
 
 def ending(F, Y, Q):
+    ch = taper()["ch"]
+    assert ch["tp10"] > 0                                                      # the premium rose: 多要了
+    has("pc_tighten", "why isn’t tapering a tightening?"), has("pc_holdings", "adding to our holdings")
+    said(f"2013 年夏天，伯南克说放慢购买不算紧缩，按 ACM 模型，市场却{'多' if ch['tp10'] > 0 else '少'}要了期限溢价（本书的解读）。",
+         2013)
     say("资产价格把宏观的预期折成今天的数，宏观的教训却要从一个国家的长历史里看（本书的解读）。")
 
 
@@ -1200,7 +1296,8 @@ HEDGES = (("ba_ballpark", "ballpark", "大致", "能解释股权溢价的范围"
           ("ba_rietz", "seems", "似乎", "学界"), ("ba_skeptical", "skeptical", "怀疑", "二战结束提高"),
           ("ba_ambiguous", "ambiguous", "方向不定", "古巴导弹危机这样的事件"), ("ba_q", "reasonable", "合理", "违约的概率取"),
           ("co_four", "nearly four", "将近四", "此后一年的回报"), ("co_half", "as much as half", "多达一半", "价格变化的方差"),
-          ("co_r2", "not impressive", "并不惊人", "R^{2}"), ("fr_found", "Some evidence", "有一些证据", "存货的需求"),
+          ("co_r2", "not impressive", "并不惊人", "9\\% 的 $R^{2}$"), ("co_poor", "poor measure", "不是衡量经济意义的好尺子", "这个回归的经济意义"),
+          ("co_huge", "huge economic significance", "其实很大", "这个回归的经济意义"), ("ba_usual", "something like", "大约", "相对风险厌恶系数"), ("fr_found", "Some evidence", "有一些证据", "存货的需求"),
           ("fr_one", "just one", "只是一个", "2008 年的飙升"), ("bis_maynot", "may", "可能", "这一增加"),
           ("bis_maynot", "need not", "也可能无关", "这一增加"), ("bb_40", "rough", "粗略", "中间估计"),
           ("bb_40", "if anything", "要偏也是偏低", "数据有缺口"), ("bis_notoutsize", "not outsize", "不算异常", "以往套息交易的崩盘"),
@@ -1242,7 +1339,13 @@ KEPT = (("pc_notpre", "in no way", "绝不是", "预先定好的"), ("mp88_notch
         ("fr_2000", "cut real interest rates sharply", "大幅降低实际利率", "2001—2004 年"),
         ("co_now", "all price-dividend variation", "全都对应折现率", "现在看来"),
         ("co_prev", "unpredictable", "不可预测", "从前大家以为"),
-        ("bj_stock", "mainly through the stock effect", "主要通过存量效应", "大规模宽松"), ("bis_trigger", "overreacted", "反应过度", "劳动市场数据"))
+        ("bj_stock", "mainly through the stock effect", "主要通过存量效应", "大规模宽松"), ("bis_trigger", "overreacted", "反应过度", "劳动市场数据"),
+        ("bu_concede", "do not dispute", "并不质疑", "他们的点估计"), ("bu_little", "little", "影响不大", "加进这些组合"),
+        ("bu_single", "a single observation", "只是一个", "与他们的假说相符的观测"), ("bu_single", "fell", "下降", "2008 年末"),
+        ("bu_single", "negative", "也是负的", "2008 年末"), ("bu_still", "still a puzzle", "仍然是个谜", "Burnside 答"),
+        ("bu_25years", "never", "不会有", "25 年前的研究者"), ("ba_assume", "raised p and q", "同时提高了", "他假定"),
+        ("ba_predicts", "reduces", "压低", "模型预测战争"), ("fr_critics", "they were not", "并不高", "存货本该很高"),
+        ("fr_most", "most theories", "多数理论", "存货这一环缺失"))
 
 
 def hedges(F, Y, Q):
@@ -1304,7 +1407,8 @@ LATER = {"ch:prices": "ch03_prices", "ch:external": "ch05_external", "ch:consens
 # the chapters that point here
 POINTERS = ("ch03_prices", "ch05_external", "ch53_rbc", "parts")
 # the persons of this chapter with their dates: their first mention (as a person) gives them
-PERSONS = (("伯南克", "伯南克（Ben Bernanke，1953— ）"), ("施纳贝尔", "施纳贝尔（Isabel Schnabel，生卒年未详）"))
+PERSONS = (("伯南克", "伯南克（Ben Bernanke，1953— ）"), ("施纳贝尔", "施纳贝尔（Isabel Schnabel，生卒年未详）"),
+           ("Greg Robb", "Greg Robb（生卒年未详）"))
 
 
 def book(F, Q):
@@ -1329,7 +1433,7 @@ def book(F, Q):
         assert body.index(name) == body.index(words), name             # the first mention gives the dates
     # the Latin-script authors carry no dates
     for name in ("Cochrane", "Burnside", "Adrian", "Crump", "Moench", "Mehra", "Prescott", "Rietz", "Barro", "Siegel",
-                 "Frankel", "Lustig", "Verdelhan", "Engel", "Shiller", "Rebelo", "Greg Robb", "Aquilina", "Lombardi",
+                 "Frankel", "Lustig", "Verdelhan", "Engel", "Shiller", "Rebelo", "Aquilina", "Lombardi",
                  "Schrimpf", "Sushko", "Nakazawa", "Osada"):
         assert name in t, name
         assert not re.search(re.escape(name) + r"（[^）]*(?:年生|\d{4}—\d{4}|生卒年)", t), name
@@ -1476,7 +1580,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 82")
 
 
-MARKERS = {"本书的解读": 21, "本书的计算": 42, "本书的概括": 23, "本书的推导": 3, "本书的写法": 1, "本书取一位小数": 1,
+MARKERS = {"本书的解读": 22, "本书的计算": 42, "本书的概括": 27, "本书的推导": 3, "本书的写法": 1, "本书取一位小数": 1,
            "教学输入": 1}
 KEY_TERMS = (("存量效应", "stock effect，本书的概括"), ("风险中性收益率", "risk-neutral yield"),
              ("随机折现因子", "stochastic discount factor"), ("主成分", "principal components"),

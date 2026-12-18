@@ -56,7 +56,7 @@
    "url": "https://www.academicwebpages.com/preview/mehra/pdf/epp_retrospect.pdf",
    "format": "pdf",
    "sha256": "1c285820cfc0157228a99da1afd6effc87482140def0019f2fa514fb23abcad8",
-   "version": "Rajnish Mehra and Edward C. Prescott, 'The Equity Premium in Retrospect', in G. M. Constantinides, M. Harris and R. M. Stulz (eds), Handbook of the Economics of Finance, vol. 1B, Elsevier, 2003, chapter 14, pp. 889-938 (PDF on Mehra's web page; printed page = PDF page + 888)",
+   "version": "Rajnish Mehra and Edward C. Prescott, 'The Equity Premium in Retrospect', in G. M. Constantinides, M. Harris and R. M. Stulz (eds), Handbook of the Economics of Finance, vol. 1B, Elsevier, 2003, chapter 14 (PDF on Mehra's web page; Crossref gives pp. 889-938, but the running heads print PDF page + 886: 888 on PDF page 2, 889 on PDF page 3; the first PDF page, the title page with the contents, is unnumbered)",
    "retrieved": "2026-12-18",
    "user_agent": "curl/8.5.0"
   },

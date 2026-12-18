@@ -289,3 +289,14 @@ Notes for the later chapters:
 - A reused snapshot of an earlier chapter gets the new chapter in its `used_in`; if the earlier check asserts `used_in`
   exactly, it is changed there to allow it (fiscal75_jgb in check_ch75.py).
 
+- From the review: a debate's reply that the book could not read is told as the critic reports it, with the critic's
+  answer next to each point (Lustig and Verdelhan's four grounds after Burnside, his concession on the point
+  estimates); a side's answer to the obvious objection (Barro's coefficient of relative risk aversion, 3 or 4 against
+  the 10 of Mehra and Prescott) belongs in the debate, not left to the reader.
+- A chapter in a handbook can carry page numbers that differ from Crossref's (Mehra and Prescott 2003: Crossref
+  889-938, the running heads PDF page + 886); the bibliography gives both, and OFFSETS follows the running heads.
+- A text layer that prints θ, = or a ligature as another character (Barro's U+242A and U+2AFD, Burnside's ff as a
+  currency sign) is not quoted across those characters: quote the words before, or the number alone, and say in the
+  row's note what the printed symbol stands for.
+- A model's reading that rests on an assumption keeps the assumption next to the prediction (Barro: "My assumption is
+  that ... this type of war raised p and q"; then the model predicts lower bill rates).
