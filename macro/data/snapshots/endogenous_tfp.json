@@ -6,7 +6,8 @@
  "retrieved": "2026-12-14",
  "license": "The Federal Reserve Bank of San Francisco's site policies: 'reproduction of any Federal Reserve Bank of San Francisco Information contained herein may be made without limitation as to number, provided however, that it is not distributed for the purpose of private gain and it is appropriately credited to the Federal Reserve Bank of San Francisco' (row sff_policy of rbc_facts). The snapshot keeps one column of 1950-2025 for the book's calculations, table and figure; the book credits the bank and Fernald.",
  "used_in": [
-  56
+  56,
+  79
  ],
  "fetch": "data/fetch/endogenous56.py",
  "citation": "fernald2014",
@@ -15,7 +16,7 @@
  "definitions": {
   "dtfp": "= dY - alpha *dk - (1-alpha)*(dhours+dLQ), i.e., output growth less the contribution of capital and labor"
  },
- "notes": "The workbook's sheet 'readme' gives the vintage, warns that the data and estimates are subject to revision, and defines dtfp (checked by data/fetch/endogenous56.py). checks/check_ch56.py averages the annual values by decade (1950-1959, ..., 2010-2019) and over 2020-2025. Bloom, Jones, Van Reenen and Webb (2020) take their TFP growth since 1950 from the BLS's private business sector series with the contributions of R&D and intellectual property added back; the BLS site refused the book's requests, and Fernald's series is the business sector's TFP without that adjustment.",
+ "notes": "The workbook's sheet 'readme' gives the vintage, warns that the data and estimates are subject to revision, and defines dtfp (checked by data/fetch/endogenous56.py). checks/check_ch56.py averages the annual values by decade (1950-1959, ..., 2010-2019) and over 2020-2025. Chapter 79 averages them over 1950-1973, 1974-1995, 1996-2004, 2005-2015 and 2005-2019 (checks/check_ch79.py). Bloom, Jones, Van Reenen and Webb (2020) take their TFP growth since 1950 from the BLS's private business sector series with the contributions of R&D and intellectual property added back; the BLS site refused the book's requests, and Fernald's series is the business sector's TFP without that adjustment.",
  "documents": {
   "fernaldtfp_56": {
    "url": "https://www.frbsf.org/wp-content/uploads/quarterly_tfp.xlsx",
