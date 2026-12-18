@@ -69,6 +69,8 @@
     "euro_fx",
     "euro_model",
     "euro_yields",
+    "ev_romer",
+    "ev_sim",
     "ext_bop",
     "ext_china",
     "ext_ppp",

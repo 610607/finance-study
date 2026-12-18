@@ -218,3 +218,35 @@ Notes for the later chapters:
   effect is not the general-equilibrium one; a range of GDP goes with the TFP number it was computed from; a study's
   footnoted scope (one job in one firm) stays with it. Keep the comparator of a finding (within a birth cohort; the
   view the speaker answers).
+
+## Chapter 80 (怎样判断一个宏观理论是对的)
+
+- A mutation that changes the text and the script's phrase together (mode B) is caught only by what the script reads
+  from the source, not from the text: numbers in words (五分之一, 十分之四, 两年半) need their own check against the
+  quotation, and so do the hedges (几乎肯定, 可能, 看来, 约). The check lists each hedge with its row, the English word
+  and an anchor of the Chinese sentence, and every sentence that carries the anchor must keep the hedge. Make the
+  anchor specific: a generic one (a year, a common word) matches sentences that tell something else.
+- A scan whose text layer runs words together is of format `image`: type each quotation with the printed spacing and
+  find it on its page once spaces and hyphens are removed from both; say so in the snapshot's notes and in the
+  史料说明.
+- Slides that build one slide over several PDF pages are cited by the PDF page (the slide number repeats); the
+  snapshot's page column gives both.
+- A model the book sets up to show a bias (a regression on an endogenous regressor) is checked three ways: the closed
+  form, a large-sample regression with a library (SciPy's `linregress` on draws of NumPy's `default_rng`), and an
+  optimizer for the claim about its maximum (`minimize_scalar`). The figure's slopes are asserted from the same draws
+  and printed in the panel titles.
+- A figure drawn from another series than the paper's (the ERP's annual unemployment under Romer and Romer's dates)
+  is the book's own figure: say so in the caption, say what it cannot show, and assert in the check the one reading
+  the text draws from it.
+- Restating an earlier chapter (told()) is word for word: when the earlier chapter's sentence does not fit, rewrite
+  the new sentence to match it (Lucas's 1976 claim after Chapter 48) rather than paraphrasing again.
+- Forbidden subject frames found in this chapter: 在演讲的结论里说 (now 在演讲末尾总结说) and X 的模型证实了 (now X 建了一个
+  模型，证实了).
+- After the review (2026-12-18): a debate side is stated with the source's own strength ("more than a fifth", "a major
+  source"), not as yes or no; a concession stays attached to the claim it qualifies (Sims's "no doubt still somewhat
+  controversial" is about the no-empirical-support argument, not the destructive one).
+- A footnote that qualifies a headline number belongs next to it: the 6% of Romer and Romer is the PPI for finished
+  goods, and Card and Krueger's result was disputed (footnote 16 of the 2021 background).
+- A mutation that changes a sign or a negation in both the text and the script's say() phrase is missed unless a
+  separate assertion ties the Chinese words to the source's words: KEPT lists (row, English words, Chinese words,
+  anchor), checked like the hedges.
