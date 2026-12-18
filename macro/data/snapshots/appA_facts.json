@@ -1,0 +1,32 @@
+{
+ "title": "Appendix A (mathematical tools): Cochrane's account of the Blanchard-Kahn solution method (The Fiscal Theory of the Price Level, the author's shortened manuscript, p. 579) and the Econometric Society's page of Blanchard and Kahn (1980)",
+ "source": "static1.squarespace.com (John H. Cochrane's website); www.econometricsociety.org",
+ "url": "https://static1.squarespace.com/static/5e6033a4ea02d801f37e15bb/t/63cc7978b155d84db08b065c/1674344828516/fiscal_theory_short_website.pdf",
+ "series": "id, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDF: 'p. N (PDF p. M)'; 'web page' for the page), quote (verbatim from the text layer of the PDF or the text of the page), note (where the row stands in its document)",
+ "retrieved": "2026-12-18",
+ "license": "Quotations for criticism, scholarship and teaching, each with its source; no full original is redistributed and the copies read are not committed. Cochrane's manuscript is in copyright: short phrases in Chinese translation only, otherwise paraphrased (as in Chapter 75). The Econometric Society's page ('Copyright © The Econometric Society 2026'): only the bibliographic data of the article are taken. No figure, chart or table of any source is reproduced. No row quotes an e-mail address, a telephone number or an affiliation, contact, acknowledgement or dedication line.",
+ "used_in": [
+  "A"
+ ],
+ "fetch": "data/fetch/appendixA.py",
+ "citation": "Each row is cited to its document in references_zh.tex: cochrane2023 (Chapter 75's item, which names the page Appendix A uses) and blanchardkahn1980.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML page; pdftotext with and without -layout for the PDF; whitespace, quotes, dashes, ligatures and Unicode compatibility forms normalized, words hyphenated at a line end joined), and each PDF quotation was found on the one PDF page its juan column gives. Cochrane's shortened manuscript leaves out chapters, so its printed pages are not a fixed offset from the PDF pages; the running head of PDF p. 255 prints 579. The text layer drops the Greek letter of the expectational errors after 'expectational errors', so the sentence is quoted in two rows. The Econometric Society's page lists the authors as 'Charles M. Kahn, Olivier Jean Blanchard'; Cochrane cites the paper as Blanchard and Kahn (1980), and the book does the same. The article itself (JSTOR) is not read: its method is told as Cochrane gives it.",
+ "sources": {
+  "cochrane23_75": {
+   "url": "https://static1.squarespace.com/static/5e6033a4ea02d801f37e15bb/t/63cc7978b155d84db08b065c/1674344828516/fiscal_theory_short_website.pdf",
+   "format": "pdf",
+   "sha256": "7ed6a31893ffe2ba1f7b8d3266de9ece0f35ba73f0307cb02bca2927a5dc3ebc",
+   "version": "John H. Cochrane, The Fiscal Theory of the Price Level, the shortened manuscript on his website (copyright 2021, preface of December 2021, posted 21 January 2023; Princeton University Press published the book in 2023), PDF, 327 pages; it leaves out chapters, so its printed pages are not a fixed offset from the PDF pages: each row gives both",
+   "retrieved": "2026-12-17",
+   "user_agent": "curl/8.5.0"
+  },
+  "es_bk80_appA": {
+   "url": "https://www.econometricsociety.org/publications/econometrica/1980/07/01/notes-and-comments-solution-linear-difference-models-under",
+   "format": "html",
+   "sha256": "15c533b08ee0b08cc1d42c847472bbab2c0cebb111d30751129633ddfe48cb9f",
+   "version": "The Econometric Society's page of the article in Econometrica 48(5), July 1980: title, issue, pages and authors (the article itself is not read)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

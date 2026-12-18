@@ -1426,7 +1426,7 @@
 ---------------------------------------------------------------------------------------------------
 ## 6. 附录
 
-- **A `app:math` 数学工具**（`zh/appendices.tex`）：差分方程与稳定性；对数与增长率的近似；拉格朗日乘子与跨期最优化（欧拉方程）；对数线性化；理性预期模型的求解与 Blanchard–Kahn 条件；向量自回归入门。各条注明在哪一章首次使用。
+- **A `app:math` 数学工具**（`zh/appendices.tex`）：差分方程与稳定性；对数与增长率的近似；拉格朗日乘子与跨期最优化（欧拉方程）；对数线性化；理性预期模型的求解与 Blanchard–Kahn 条件；向量自回归入门。各条注明在哪一章首次使用。**已写成（2026-12）**：六节，依次为对数与增长率（式 `eq:math-logs`，例 `ex:math-logs`：两种近似的误差与翻倍时间）、差分方程与不动点（`eq:math-difference`，例 `ex:math-difference`：赤字 2\%、债务率 60\% 在 $r<g$ 与 $r>g$ 两种情形下的路径、半衰期与稳住债务所需的基本盈余）、拉格朗日乘子与欧拉方程（`eq:math-euler`，例 `ex:math-euler`：两期 CRRA 消费，$\sigma=2$ 与 $\sigma=1$）、对数线性化（`eq:math-loglin`，欧拉方程化成第 55 章的 IS 形式；例 `ex:math-loglin`：一阶与二阶近似的误差）、理性预期模型的解（`eq:math-forward`，现值、待定系数法、前定与非前定变量、Blanchard–Kahn 条件，据 Cochrane 2023 第 579 页与 Blanchard–Kahn 1980；Leeper 的区域；例 `ex:math-re`：费雪方程加利率规则，$\phi=1.5$ 与 $0.8$，linearsolve 3.6.3 求解与拒解，特征值用第 55 章的做法数）、向量自回归（`eq:math-var`，识别所需的约束数；例 `ex:math-var`：两变量 VAR(1) 的正交化脉冲响应，两种排序，statsmodels 0.14.5 算出）。每节注明正文最早在哪一章、哪个式子用到，并照原话重述前章的说法。校验 `checks/check_appA.py`；快照 `appA_facts`（Cochrane 2023 的 5 句与计量经济学会页面的 4 项书目信息，取数脚本 `data/fetch/appendixA.py`）；新增参考文献 `blanchardkahn1980`（正文未取得，书目信息据计量经济学会的页面）。
 - **B `app:symbols` 符号与数据来源**（`zh/appendices.tex`）：全书符号表（如 $Y$ 产出、$\pi$ 通胀、$i$ 名义利率、$r$ 实际利率、$g$ 增长率、$b$ 债务率、$s$ 基本盈余率、$e$ 汇率及其方向约定）；数据来源总表（与 `data/SOURCES.md` 一致）。
 - **C `app:index` 对照与案例索引**（`zh/app_index.tex`）：自动列出全书的对照框与案例框。
 - **D `app:timeline` 分地区大事年表**（`zh/app_timeline.tex`）：按地区（中东与地中海、欧洲、中国与东亚、南亚、非洲、美洲）分栏的大事与思想年表，每条注明对应章节。
@@ -1553,5 +1553,6 @@ sec:rbc-world sec:rbc-model eq:rbc-foc sec:rbc-calibration ex:rbc-calibration se
 sec:nk-world sec:nk-staggered eq:nk-nkpc sec:nk-menu sec:nk-solve ex:nk-calvo tab:nk-theta sec:nk-test sec:nk-debate sec:nk-legacy
 sec:consensus-world sec:consensus-taylor eq:consensus-taylor ex:consensus-taylor sec:consensus-model eq:consensus-is eq:consensus-pc tab:consensus-irf sec:consensus-principle eq:consensus-principle tab:consensus-cgg sec:consensus-design sec:consensus-test sec:consensus-debate sec:consensus-legacy
 sec:endogenous-world sec:endogenous-ak eq:endogenous-ak ex:endogenous-ak sec:endogenous-romer eq:endogenous-romer ex:endogenous-romer sec:endogenous-ah eq:endogenous-ah sec:endogenous-test eq:endogenous-jones ex:endogenous-jones tab:endogenous-ideas sec:endogenous-debate sec:endogenous-legacy
+eq:songming-avg eq:fiscaldominance-valuation eq:assetprices-pv eq:assetprices-gordon
 nav:contents nav:compare
 ```
