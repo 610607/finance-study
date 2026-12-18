@@ -1,0 +1,120 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+be_date,世界,2007,,28;2007,,,bern07_84,web page,"March 28, 2007",the date of the testimony
+be_jec,世界,2007,,,,,bern07_84,web page,"Before the Joint Economic Committee, U.S. Congress",where
+be_chair,世界,2007,,,,,bern07_84,web page,Chairman Ben S. Bernanke,who
+be_delinq,世界,2007,,,,,bern07_84,web page,Delinquency rates on variable-interest-rate loans to subprime borrowers,the loans
+be_10,世界,2007,,10,,,bern07_84,web page,which account for a bit less than 10 percent of all mortgages outstanding,their share
+be_climbed,世界,2007,,,,,bern07_84,web page,have climbed sharply in recent months,the delinquencies
+be_flat,世界,2007,,,,,bern07_84,web page,The flattening in home prices has contributed to the increase in delinquencies by making refinancing more difficult for borrowers with little home equity,why
+be_contained,世界,2007,,,,,bern07_84,web page,the impact on the broader economy and financial markets of the problems in the subprime market seems likely to be contained,"his judgement ('At this juncture, however, ...')"
+be_juncture,世界,2007,,,,,bern07_84,web page,"At this juncture, however,",the qualifier before the judgement
+be_prime,世界,2007,,,,,bern07_84,web page,mortgages to prime borrowers and fixed-rate mortgages to all classes of borrowers continue to perform well,the other loans
+be_risks,世界,2007,,,,,bern07_84,web page,This forecast is subject to a number of risks.,the risks
+be_downside,世界,2007,,,,,bern07_84,web page,"To the downside, the correction in the housing market could turn out to be more severe than we currently expect, perhaps exacerbated by problems in the subprime sector",the downside risk
+bd_qr,世界,2009,,2009,,,bd09_84,p. 29 (PDF p. 1),"BIS Quarterly Review, March 2009",the venue and date (also in the running head of the later pages)
+bd_precede,世界,2009,,,,,bd09_84,p. 29 (PDF p. 1),"Historically, unusually strong increases in credit and asset prices have tended to precede banking crises",the abstract
+bd_timing,世界,2009,,,,,bd09_84,p. 30 (PDF p. 2),The precise timing of the unwinding is impossible to predict,their view of the timing
+bd_trends,世界,2009,,,,,bd09_84,p. 31 (PDF p. 3),Both of these are measured based on deviations of variables from their trends,the gaps
+bd_credit,世界,2009,,,,,bd09_84,p. 31 (PDF p. 3),in terms of the ratio of private sector debt to GDP,the credit gap
+bd_onesided,世界,2009,,,,,bd09_84,p. 31 (PDF p. 3),The gaps are calculated so as to incorporate only information that is available at the time the assessments are made,one-sided trends
+bd_signal,世界,2009,,,,,bd09_84,p. 31 (PDF p. 3),Signals of future crises are issued when these gaps exceed certain thresholds,the signal
+bd_both,世界,2009,,,,,bd09_84,p. 32 (PDF p. 4),both critical thresholds have to be breached,two indicators: both thresholds
+bd_18,世界,2009,,18,,,bd09_84,p. 34 (PDF p. 6),the sample covers only 18 industrial countries,the sample
+bd_1980,世界,2009,,1980;2003,,,bd09_84,p. 34 (PDF p. 6),"We first calibrate them in sample, from 1980 to 2003",in sample
+bd_2004,世界,2009,,2004;2008,,,bd09_84,p. 34 (PDF p. 6),perform an out-of-sample exercise for the years 2004 to 2008,out of sample
+bd_insample,世界,2009,,69;77,,,bd09_84,p. 36 (PDF p. 8),between 69 and 77% of the crises are predicted,in-sample performance
+bd_three,世界,2009,,three,,,bd09_84,p. 36 (PDF p. 8),At the three-year (cumulative) horizon,the horizon
+bd_equityfail,世界,2009,,,,,bd09_84,p. 40 (PDF p. 12),the indicators based exclusively on credit and equity prices fail to issue warning signals,"out of sample, credit and equity"
+bd_property,世界,2009,,,,,bd09_84,p. 30 (PDF p. 2),"while the one that incorporates property prices does so for several countries, including the United States",with property prices
+bd_half,世界,2009,,50,,,bd09_84,p. 40 (PDF p. 12),"The lower bound predicts over 50% of the crises, regardless of the definition",the lower threshold
+bd_unqualified,世界,2009,,,,,bd09_84,p. 44 (PDF p. 16),The out-of-sample performance is not an unqualified success,their caveat
+bd_missed,世界,2009,,1;2,,,bd09_84,p. 41 (PDF p. 13),are Germany and the Netherlands (definitions 1 and 2),the countries missed
+bd_international,世界,2009,,,,,bd09_84,p. 41 (PDF p. 13),banks have run into trouble as a result of losses on their international,why missed
+bd_noimbalance,世界,2009,,,,,bd09_84,p. 41 (PDF p. 13),in the absence of clear signs of financial imbalances in the domestic,why missed (continued)
+bd_false,世界,2009,,three,,,bd09_84,p. 40 (PDF p. 12),"three false positive signals are issued: for Finland, Norway and New Zealand",false positives under definition 2
+bd_def2,世界,2009,,2,,,bd09_84,p. 40 (PDF p. 12),"Using definition 2,",the definition of the false positives
+bd_broad,世界,2009,,1;2,,,bd09_84,p. 39 (PDF p. 11),"Definition 1 may be too narrow, and definition 2 too broad",their view of the two definitions
+bd_def1,世界,2009,,1,,,bd09_84,p. 39 (PDF p. 11),Definition 1: Countries where the government had to inject capital in more than one large bank and/or more than one large bank failed,the narrow definition
+bd_def2full,世界,2009,,2,,,bd09_84,p. 39 (PDF p. 11),Definition 2: Countries that undertook at least two of the following policy operations: issue wholesale guarantees; buy assets; inject capital into at least one large bank or announce a large-scale recapitalisation programme,the broad definition
+bd_longer,世界,2009,,,,,bd09_84,p. 30 (PDF p. 2),"but the longer the imbalance persists, the higher the likelihood of the reversal",their view of the timing (continued)
+bd_far,世界,2009,,,,,bd09_84,p. 40 (PDF p. 12),"the performance of the indicator that includes also the property price gap is encouraging, although far from perfect","out of sample, with property prices"
+bd_lowest,世界,2009,,15,,,bd09_84,p. 40 (PDF p. 12),The variant of the indicator based on the lowest threshold for property prices (15%) performs best,the lowest threshold
+bd_swiss,世界,2009,,2,,,bd09_84,p. 41 (PDF p. 13),as well as Switzerland and Canada (definition 2),the countries missed (continued)
+rs_negative,世界,2009,,,,,rs09_84,unnumbered (PDF p. 2),This negative finding in the cross-section makes us skeptical,the abstract
+rs_measure,世界,2008,,2008,,,rs09_84,p. 29 (PDF p. 31),"our problem seems to be explaining the crisis of 2008, not measuring it",their answer to the caveat
+bd_judgment,世界,2009,,,,,bd09_84,p. 44 (PDF p. 16),the analysis confirms the critical role of judgment,their caveat
+bd_uncomfortable,世界,2009,,,,,bd09_84,p. 44 (PDF p. 16),"And for some, this role may be uncomfortably large",their caveat (continued)
+rs_wp,世界,2009,,2009;17,,,rs09_84,unnumbered (PDF p. 1),Working Paper 2009-17,the series
+rs_july,世界,2009,,2009,,,rs09_84,unnumbered (PDF p. 1),July 2009,the date on the cover
+rs_107,世界,2009,,107,,,rs09_84,unnumbered (PDF p. 2),Our analysis is conducted on a cross-section of 107 countries,the sample
+rs_sixty,世界,2009,,sixty,,,rs09_84,unnumbered (PDF p. 2),We include over sixty potential causes of the crisis,the causes tried
+rs_unable,世界,2009,,,,,rs09_84,unnumbered (PDF p. 2),we are unable to link most of the commonly-cited causes of the crisis to its incidence across countries,the finding
+rs_skeptical,世界,2009,,,,,rs09_84,unnumbered (PDF p. 2),makes us skeptical of the accuracy of,their conclusion
+rs_timing,世界,2009,,,,,rs09_84,unnumbered (PDF p. 2),"systems of potential crises, which must also predict their timing",why
+rs_severity,世界,2009,,,,,rs09_84,p. 28 (PDF p. 30),they simply do not account for the incidence of the crisis across countries,the severity across countries
+rs_warning,世界,2009,,,,,rs09_84,p. 30 (PDF p. 32),we conclude that our paper provides an early warning that model-based early warning systems are unlikely to predict future crises accurately,the last sentence
+rs_spring,世界,2009,,2009,,,rs09_84,p. 29 (PDF p. 31),"Our data on crisis manifestations were collected in the early Spring of 2009, and may not adequately capture the full extent of the financial crisis",their caveat
+rs_contagion,世界,2009,,,,,rs09_84,p. 29 (PDF p. 31),"This is inappropriate if the fundamental causes of the crisis are international in nature, for instance because the crisis spreads contagiously or is the result of a common shock",their caveat
+rs_unrelated,世界,2009,,,,,rs09_84,p. 29 (PDF p. 31),its incidence seems unrelated to national fundamentals,their answer to it
+ht_swp,世界,2017,,696,,,ht17_84,unnumbered (PDF p. 1),Staff Working Paper No. 696,the series (also in the running head of the later pages)
+ht_nov,世界,2017,,2017,,,ht17_84,unnumbered (PDF p. 1),November 2017,the date (also in the running head of the later pages)
+ht_complement,世界,2017,,,,,ht17_84,p. 1 (PDF p. 2),Agent-based models are complementary to existing approaches,the abstract
+ht_suited,世界,2017,,,,,ht17_84,p. 1 (PDF p. 2),"are suited to answering macroeconomic questions where complexity, heterogeneity, networks, and heuristics play an important role",the abstract
+ht_housing,世界,2017,,,,,ht17_84,p. 19 (PDF p. 20),A UK housing market model developed at the Bank of England,their example
+ht_agents,世界,2017,,,,,ht17_84,p. 19 (PDF p. 20),"renters, first-time buyers, owner-occupiers, sellers, and buy-to-let landlords",the agents
+ht_bank,世界,2017,,,,,ht17_84,p. 19 (PDF p. 20),Additionally there is a banking sector (a mortgage lender) and a central bank,the bank and the central bank
+ht_endog,世界,2017,,,,,ht17_84,p. 19 (PDF p. 20),These arise endogenously in the model.,the cycles
+ht_15,世界,2017,,15,,,ht17_84,p. 19 (PDF p. 20),such as no more than 15% of new mortgages being at loan-to-income ratios at or greater than a given multiple,the policy
+ht_dampen,世界,2017,,,,,ht17_84,p. 19 (PDF p. 20),serves to dampen boom and bust cycles in house prices at the aggregate level,its effect
+gr_feds,世界,2005,,,,,grs05_84,unnumbered (PDF p. 1),Finance and Economics Discussion Series,the series
+gr_2005,世界,2005,,2005,,,grs05_84,unnumbered (PDF p. 2),This version: September 2005,the date
+gr_formal,世界,2005,,,,,grs05_84,unnumbered (PDF p. 2),This paper formalizes the process of updating the nowcast and forecast on output and inflation as new releases of data become available,the abstract
+gr_news,世界,2005,,,,,grs05_84,p. 4 (PDF p. 6),we can compute the news in block j as the change that the release of block j induces in the current estimates of the variable of interest,the news
+gr_philly,世界,2005,,,,,grs05_84,unnumbered (PDF p. 2),Federal Reserve Bank of Philadelphia surveys have a large marginal impact on the nowcast of both inflation variables and real variables and this effect is larger than that of the Employment Report,the finding
+mm_regression,世界,2021,,,,,mmw21_84,p. 76 (PDF p. 1),solves dynamic economic models by casting them into nonlinear regression equations,the abstract
+mm_sgd,世界,2021,,,,,mmw21_84,p. 76 (PDF p. 1),We estimate the decision functions on simulated data using a stochastic gradient descent method,the abstract
+mm_ks,世界,2021,,1998,,,mmw21_84,p. 76 (PDF p. 1),"Our deep learning method is tractable in large-scale problems, e.g., Krusell and Smith (1998)",the abstract
+mm_tf,世界,2021,,,,,mmw21_84,p. 76 (PDF p. 1),We provide a TensorFlow code that accommodates a variety of applications,the abstract
+ng_overview,世界,2024,,,,,ngfsov_84,unnumbered (PDF p. 1),High-level overview,the title
+ng_nov,世界,2024,,2024,,,ngfsov_84,unnumbered (PDF p. 1),November 2024,the date
+ng_phasev,世界,2024,,,,,ngfsov_84,p. 2 (PDF p. 2),Phase V of NGFS long-term climate,the scenarios (also on PDF p. 4)
+ng_newdf,世界,2024,,,,,ngfsov_84,p. 3 (PDF p. 3),A new damage function was introduced in Phase V of NGFS,the damage function
+ng_kotz,世界,2024,,2024,,,ngfsov_84,p. 3 (PDF p. 3),The new damage function proposed by Kotz et al. (2024),its source
+ng_loss,世界,2050,,2;2050;5;2050;7;15,,,ngfsov_84,p. 2 (PDF p. 2),Global GDP losses rise from in between 2% (Net Zero 2050) and 5% (Current Policies) in 2050 for Phase IV scenarios to in between 7% and 15%,footnote 2
+ng_phasevloss,世界,2050,,2050,,,ngfsov_84,p. 2 (PDF p. 2),in 2050 in Phase V,footnote 2 (continued)
+ng_neither,世界,2026,,,,,ngfsportal_84,web page,Note that scenarios are neither predictions nor forecasts,the glossary entry 'Scenario'
+ng_network,世界,2026,,,,,ngfsportal_84,web page,The Network for Greening the Financial System,the name
+ng_orderly,世界,2026,,,,,ngfsportal_84,web page,Orderly scenarios assume climate policies are introduced early,a category
+ng_disorderly,世界,2026,,,,,ngfsportal_84,web page,Disorderly scenarios explore higher transition risk,a category
+ng_hothouse,世界,2026,,,,,ngfsportal_84,web page,Hot house world scenarios assume,a category
+ng_toolate,世界,2026,,,,,ngfsportal_84,web page,"Too little, too late scenarios assume",a category
+ng_nz,世界,2026,,2050,,,ngfsportal_84,web page,Net Zero 2050,a scenario
+ng_ld,世界,2026,,,,,ngfsportal_84,web page,Low Demand,a scenario
+ng_dt,世界,2026,,,,,ngfsportal_84,web page,Delayed Transition,a scenario
+ng_b2,世界,2026,,2,,,ngfsportal_84,web page,Below 2°C,a scenario
+ng_ndc,世界,2026,,,,,ngfsportal_84,web page,NDCs,a scenario
+ng_fw,世界,2026,,,,,ngfsportal_84,web page,Fragmented World,a scenario
+ng_cp,世界,2026,,,,,ngfsportal_84,web page,Current Policies,a scenario
+nv_retracted,世界,2026,,,,,ngfsv_84,web page,The paper has now been retracted from the journal,the notice
+nv_aware,世界,2026,,2024,,,ngfsv_84,web page,Users should be aware of the retraction of the Kotz et al. (2024) paper when interpreting and applying Phase V results,the notice
+nv_tipping,世界,2026,,,,,ngfsv_84,web page,"It cannot be excluded that the economic effects of climate change might turn out to be more severe than anticipated in the NGFS scenarios, for instance, if certain tipping points are reached",the notice
+nv_next,世界,2026,,2026,,,ngfsv_84,web page,"an updated methodology will be used for the next release of long-term scenarios, to be published end of 2026",the notice
+nv_updated,世界,2026,,24;2026,,,ngfsv_84,web page,Updated on the 24th of September 2026,the page's date
+kl_published,世界,2024,,17;2024,,,kotz24_84,web page,Published: 17 April 2024,the article
+kl_retracted,世界,2025,,03;2025,,,kotz24_84,web page,This article was retracted on 03 December 2025,the article page
+kr_uzbek,世界,2025,,,,,kotzret_84,web page,"the results were found to be sensitive to the removal of one country, Uzbekistan",the retraction note
+kr_1995,世界,2025,,1995;1999,,,kotzret_84,web page,where inaccuracies were noted in the underlying economic data for the period 1995–1999,the retraction note
+kr_range,世界,2025,,11;29;6;31,,,kotzret_84,web page,"discrepancies in the estimates for climate damages by mid-century, with an increased uncertainty range (from 11–29% to 6–31%)",the retraction note
+kr_retracted,世界,2025,,,,,kotzret_84,web page,The authors have retracted this paper,the retraction note
+kr_corrected,世界,2025,,1995;1999,,,kotzret_84,web page,The authors corrected the data from Uzbekistan for 1995–1999,the retraction note
+kr_spatial,世界,2025,,,,,kotzret_84,web page,They also accounted for spatial auto-correlation,the retraction note
+kr_substantial,世界,2025,,,,,kotzret_84,web page,these changes are too substantial for a correction,the retraction note
+kr_resubmit,世界,2025,,,,,kotzret_84,web page,The authors intend to submit a revised version of the paper for peer review,the retraction note
+ma_uzbek,世界,2025,,,,,bhh25_84,web page,"data anomalies arising from one country in KLW’s underlying GDP dataset, Uzbekistan, substantially bias their predicted impacts of climate change","Bearpark, Hogan and Hsiang"
+ma_62,世界,2100,,62;2100,,,bhh25_84,web page,global GDP would be lowered by roughly 62% (central estimate) in 2100,their account of KLW
+ma_rcp,世界,2100,,8.5,,,bhh25_84,web page,under the Representative Concentration Pathway 8.5,the scenario
+ma_3x,世界,2025,,3,,,bhh25_84,web page,an impact roughly 3 times larger than similar previous estimates,their account of KLW
+ma_bhh_pub,世界,2025,,06;2025,,,bhh25_84,web page,Published: 06 August 2025,the date
+ma_spatial,世界,2025,,,,,schotz25_84,web page,"underestimates uncertainty owing to large, unaccounted-for spatial correlations on the subnational level",Schötz
+ma_insig,世界,2025,,,,,schotz25_84,web page,rendering their results statistically insignificant when properly corrected,Schötz
+ma_sc_pub,世界,2025,,13;2025,,,schotz25_84,web page,Published: 13 August 2025,the date
