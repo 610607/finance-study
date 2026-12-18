@@ -1,0 +1,24 @@
+{
+ "title": "United States: the civilian unemployment rate, annual averages, 1947-1999 (persons 16 years of age and over)",
+ "source": "Council of Economic Advisers, Economic Report of the President, February 2000, Table B-33, Civilian population and labor force, 1929-99 (GovInfo's PDF of the table), the last column, 'Unemployment rate, civilian workers'",
+ "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table33.pdf",
+ "series": "year; rate (the civilian unemployment rate, percent, as the table prints it)",
+ "retrieved": "2026-12-18",
+ "license": "A work of the United States government, in the public domain (17 U.S.C. § 105).",
+ "used_in": [
+  80
+ ],
+ "fetch": "data/fetch/evidence80.py",
+ "citation": "erp2000",
+ "notes": "The table prints 1947 twice: first for persons 14 years of age and over (with 1929-1946), then for persons 16 years of age and over (with 1948-1999). The snapshot takes the second row of 1947 and the 16-and-over rows after it, the annual rows only (the monthly rows of 1998 and 1999 that follow are left out). Footnote markers after a year (1953 5, 1960 5, ...) mark breaks in the series that the table explains; the rates are taken as printed.",
+ "documents": {
+  "erpb33_80": {
+   "url": "https://www.govinfo.gov/content/pkg/ERP-2000/pdf/ERP-2000-table33.pdf",
+   "format": "pdf",
+   "sha256": "1b4a20a5a387b7b4bad9e7e91c2543c192a2b531f499888ffbb8f806640142df",
+   "version": "Economic Report of the President, February 2000, Table B-33 (GovInfo's PDF of the table, 2 pages)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}

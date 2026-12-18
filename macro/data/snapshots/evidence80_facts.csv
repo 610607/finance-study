@@ -1,0 +1,232 @@
+id,dynasty,year,year_note,value,unit,numeral,file,juan,quote,note
+pr_date,美国,2011,,10;2011,,,nobel11pr_80,web page,10 October 2011 The Royal Swedish Academy of Sciences has decided to award,the date of the press release
+pr_motiv,美国,2011,,,,,nobel11pr_80,web page,for their empirical research on cause and effect in the macroeconomy,the motivation
+pr_q1,美国,2011,,,,,nobel11pr_80,web page,How are GDP and inflation affected by a temporary increase in the interest rate or a tax cut?,the first question of the press release
+pr_q2,美国,2011,,,,,nobel11pr_80,web page,What happens if a central bank makes a permanent change in its inflation target or a government modifies its objective for budgetary balance?,the second question
+pr_twoway,美国,2011,,,,,nobel11pr_80,web page,"These occurrences are usually two-way relationships - policy affects the economy, but the economy also affects policy.",policy and the economy affect each other
+pr_expect,美国,2011,,,,,nobel11pr_80,web page,Expectations regarding the future are primary aspects of this interplay.,expectations
+pr_sargent,美国,2011,,,,,nobel11pr_80,web page,Thomas Sargent has shown how structural macroeconometrics can be used to analyze permanent changes in economic policy.,Sargent: permanent changes of policy
+pr_postwar,美国,2011,,,,,nobel11pr_80,web page,"Sargent has examined, for instance, the post-World War II era, when many countries initially tended to implement a high-inflation policy, but eventually introduced systematic changes in economic policy and reverted to a lower inflation rate.",Sargent's example
+pr_sims,美国,2011,,,,,nobel11pr_80,web page,Christopher Sims has developed a method based on so-called vector autoregression to analyze how the economy is affected by temporary changes in economic policy and other factors.,Sims: temporary changes
+pr_lag,美国,2011,,one;two,,,nobel11pr_80,web page,"It usually takes one or two years for the inflation rate to decrease, whereas economic growth declines gradually already in the short run and does not revert to its normal development until after a couple of years.","the effects of a rise of the central bank's rate, by Sims's method and others'"
+pr_complement,美国,2011,,,,,nobel11pr_80,web page,"Although Sargent and Sims carried out their research independently, their contributions are complementary in several ways.",independent and complementary
+pr_born,美国,2011,,1943,,,nobel11pr_80,web page,"Thomas J. Sargent , U.S. citizen. Born 1943",Sargent's birth year (nothing else of the paragraph is used)
+sl_date,美国,2011,,8;2011,,,simslec_80,p. 1 (PDF p. 1),"Prize Lecture, December 8, 2011",the date of the lecture
+sl_disagree,美国,2011,,,,,simslec_80,p. 1 (PDF p. 1),it is easy to find economists of high reputation who disagree strongly with one another on issues of wide public interest,economists disagree
+sl_tension,美国,2011,,,,,simslec_80,p. 1 (PDF p. 1),The science of economics has some constraints and tensions that set it apart from other sciences.,the opening sentence
+sl_replaced,美国,2011,,,,,simslec_80,p. 1 (PDF p. 1),there are examples where disputes of earlier decades have been not so much resolved as replaced by new disputes,disputes replaced rather than resolved
+sl_1950,美国,2011,,1950,,,simslec_80,p. 1 (PDF p. 1),the evolution since around 1950 of our understanding of how monetary policy is determined and what its effects are,the example of progress the lecture describes
+sl_shaky,美国,2011,,,,,simslec_80,p. 1 (PDF p. 1),"It describes an ascent to higher ground, but the ground is still shaky.",higher but shaky ground
+sl_skeptic,美国,2011,,,,,simslec_80,p. 1 (PDF p. 1),This should encourage continuing skepticism of consensus views,skepticism of consensus
+sl_tinbergen,美国,1939,,1939,,,simslec_80,p. 2 (PDF p. 2),"Jan Tinbergen’s (1939) seminal book, which presented probably the first multiple-equation, statistically estimated economic time series model",Tinbergen's book
+sl_keynes,美国,1939,,1939,,,simslec_80,p. 2 (PDF p. 2),"Keynes (1939), in a famous review of Tinbergen’s book, dismissed it.",Keynes's review
+sl_keynes2,美国,1939,,,,,simslec_80,p. 2 (PDF p. 2),most centrally he questioned whether a statistical model like this could ever be a framework for testing a theory,Keynes's central doubt
+sl_haavelmo,美国,1943,,,,,simslec_80,p. 2 (PDF p. 2),"Haavelmo argued that we can test and compare models, but that to do so we must insist that they include a characterization of the nature of their errors.",Haavelmo's main point
+sl_prob,美国,1943,,,,,simslec_80,p. 2 (PDF p. 2),"That is, they must be in the form of probability distributions for the observed data.",probability models
+sl_1965,美国,1965,,25;1965;776;150,,,simslec_80,p. 4 (PDF p. 4),"reported in a volume with 25 contributors (Duesenberry, Fromm, Klein, and Kuh, 1965), 776 pages, approximately 150 estimated equations",the first large Keynesian model
+sl_nopolicy65,美国,1965,,,,,simslec_80,p. 4 (PDF p. 4),there was no notion that policy itself was part of the stochastic structure to be estimated,policy outside the model
+sl_44,美国,1965,,44,,,simslec_80,p. 4 (PDF p. 4),There were about 44 quarters of data available,the data the 1965 model had
+sl_mps,美国,1969,,,,,simslec_80,p. 4 (PDF p. 4),model that became the main working model used in the US Federal Reserve’s policy process,the MIT-Penn-SSRC (MPS) model
+sl_fs,美国,1963,,,,,simslec_80,p. 4 (PDF p. 4),They pointed out the high correlation between money growth and both prices and real activity,Friedman and Schwartz
+sl_fsbook,美国,1963,,1963,,,simslec_80,p. 5 (PDF p. 5),"Their book (1963a) argued that from the detailed historical record one could see that in many instances money stock had moved first, and income had followed.",A Monetary History
+sl_mainforce,美国,1963,,,,,simslec_80,p. 5 (PDF p. 5),"monetary policy had powerful effects on the economic system, and indeed that it was the main driving force behind business cycles",the monetarist view
+sl_tobin,美国,1970,,1970,,,simslec_80,p. 5 (PDF p. 5),"Tobin (1970) explained that not only the high correlations, but also the timing patterns observed by the monetarists could arise in a model where erratic monetary policy was not a source of fluctuations",Tobin's answer
+sl_tobindet,美国,1970,,,,,simslec_80,p. 5 (PDF p. 5),"but he did so in a deterministic model, not in a probability model that could be confronted with data",Tobin's model deterministic
+sl_1972,美国,1972,,1972,,,simslec_80,p. 5 (PDF p. 5),I contributed to this debate (1972) by pointing out that the assumption that money stock was exogenous,Sims 1972
+sl_feedback,美国,1972,,,,,simslec_80,p. 6 (PDF p. 6),"If the high correlations reflected feedback from income to money, future money stock would help explain income as well. It turned out it did not, confirming the monetarists’ statistical specification.",the test and its result
+sl_incorrect,美国,2011,,,,,simslec_80,p. 6 (PDF p. 6),"The monetarists’ views, that erratic monetary policy was a major source of fluctuations and that stabilizing money growth would stabilize the economy, were nonetheless essentially incorrect.",Sims's verdict on monetarism
+sl_noframe,美国,2011,,,,,simslec_80,p. 6 (PDF p. 6),"because they did not contain models of policy behavior, they could not even be used to frame the question",the Keynesian models had no policy behavior
+sl_mehra,美国,1978,,1978,,,simslec_80,p. 11 (PDF p. 11),So Mehra (1978) set out to check whether that was so.,Mehra's test
+sl_mehra2,美国,1978,,,,,simslec_80,p. 11 (PDF p. 11),"He found, surprisingly, that that equation also passed tests of necessary conditions that income and interest rates were explaining money causally.",Mehra's result
+sl_1980,美国,1980,,1980,,,simslec_80,p. 11 (PDF p. 11),"In my 1980a paper I estimated such a model, as a vector autoregression, or VAR",Sims 1980a
+sl_rate,美国,1980,,,,,simslec_80,p. 11 (PDF p. 11),much of the variation in money stock is predictable from past values of the,money from past interest rates
+sl_ip,美国,1980,,,,,simslec_80,p. 12 (PDF p. 12),a considerable part of the postwar variation in the interest rate was in turn predictable based on past values of industrial production,the interest rate from past production
+sl_systematic,美国,1980,,,,,simslec_80,p. 12 (PDF p. 12),"If monetary policy was in part systematic and predictable historically, it was no longer clear that shutting down its variation would reduce business cycle fluctuations.",what the VAR implied
+sl_black,美国,1989,,,,,simslec_80,p. 12 (PDF p. 12),thought from the start that money appeared to have a unidirectional causal impact on income in the monetarist regressions for the same reason that stock prices would,"Fischer Black's view, told by Sims"
+sl_1989,美国,1989,,1989,,,simslec_80,p. 12 (PDF p. 12),arrived later in my 1989 paper,Sims 1989
+sl_ordering,美国,1989,,,,,simslec_80,p. 12 (PDF p. 12),"would lead to an apparent causal ordering from money to income, even in a model with negligible effects of monetary policy on real variables",the result of Sims 1989
+sl_valuable,美国,2011,,,,,simslec_80,p. 12 (PDF p. 12),While the emphasis from this viewpoint on modeling policy behavior was valuable,Sims's concession
+sl_destructive,美国,2011,,,,,simslec_80,p. 12 (PDF p. 12),was for a few decades more destructive than constructive,the effect of the rational expectations critique
+sl_shutdown,美国,2011,,,,,simslec_80,p. 13 (PDF p. 13),"This story was widely believed, and it supported a nearly complete shutdown in academic economists’ interest in econometric policy modeling.",the story's effect
+sl_nosupport,美国,2011,,,,,simslec_80,p. 13 (PDF p. 13),There was in fact no empirical support for this story.,Sims's claim
+sl_reflected,美国,2011,,,,,simslec_80,p. 13 (PDF p. 13),but this quickly was reflected in Keynesian empirical policy models,the vanishing Phillips curve and the Keynesian models
+sl_notclimb,美国,2011,,,,,simslec_80,p. 13 (PDF p. 13),Rising inflation was not a deliberate attempt to climb up a stable Phillips curve.,Sims's reading
+sl_controv,美国,2011,,,,,simslec_80,p. 13 (PDF p. 13),which is no doubt still somewhat controversial,Sims's hedge
+sl_random,美国,2011,,,,,simslec_80,p. 13 (PDF p. 13),policy changes should be thought of as realizations of random variables,Sims's view of policy changes
+sl_svar,美国,1986,,,,,simslec_80,p. 14 (PDF p. 14),"came to be known as structural vector autoregressions, or SVAR’s",the name SVAR
+sl_1986,美国,1986,,1986,,,simslec_80,p. 15 (PDF p. 15),"In my 1986 paper, I attempted this untangling by a combination of strategies.",Sims 1986
+sl_delay,美国,1986,,,,,simslec_80,p. 15 (PDF p. 15),"I postulated that interest rate changes could affect private sector investment decisions only with a delay, and also that the Federal Reserve could not, because of delays in data availability, respond within the quarter to changes in output or the general level of prices.",the timing assumptions
+sl_plausible,美国,1986,,,,,simslec_80,p. 15 (PDF p. 15),"a monetary contraction raised interest rates, reduced output and investment, reduced the money stock, and slowly decreased prices",the responses
+sl_modest,美国,1986,,,,,simslec_80,p. 15 (PDF p. 15),"The effects on output of unpredictable disturbances to monetary policy were non-trivial, but accounted for only a modest fraction of overall variability in output.",the share of policy disturbances
+sl_reasonable,美国,1986,,,,,simslec_80,p. 15 (PDF p. 15),That the responses emerged as “reasonable” was in fact part of the identification strategy.,Sims's concession on his identification
+sl_accepted,美国,1996,,,,,simslec_80,p. 15 (PDF p. 15),It was widely accepted as a reasonable quantitative assessment of how monetary policy changes affect the economy.,the pattern of results
+sl_cee,美国,2005,,2005,,,simslec_80,p. 15 (PDF p. 15),"Christiano, Eichenbaum, and Evans (2005) developed a complete dynamic, stochastic general equilibrium model (DSGE)",CEE
+sl_delivered,美国,2007,,,,,simslec_80,p. 15 (PDF p. 15),They thus finally delivered on Haavelmo’s project,Smets and Wouters
+sl_crash,美国,2011,,,,,simslec_80,p. 16 (PDF p. 16),The recent financial crash and recession was not predicted by the DSGE models.,the crisis
+sl_never,美国,2011,,,,,simslec_80,p. 16 (PDF p. 16),were of a size that the models’ probability structures implied should almost never occur,the size of the errors
+sl_37,美国,2007,,seven;37,,,simslec_80,p. 17 (PDF p. 17),uses data on seven variables and has 37 free parameters,the Smets and Wouters US model (2007)
+sl_bvar,美国,2007,,,,,simslec_80,p. 17 (PDF p. 17),"The result is that Bayesian VAR’s fit better than the DSGE’s, by a substantial margin.",the fit
+sl_resolved,美国,2011,,,,,simslec_80,p. 18 (PDF p. 18),is at least for the time being largely resolved,the Keynesian and Quantity Theory controversy
+sl_substantial,美国,2011,,,,,simslec_80,p. 18 (PDF p. 18),"Interest rate changes engineered by open market operations do have substantial effects on the economy, both on real output and inflation.",conclusion 1
+sl_erratic,美国,2011,,,,,simslec_80,p. 18 (PDF p. 18),Erratic shifts in monetary policy are not the main source of cyclical variation in the economy.,conclusion 2
+sl_quick,美国,2011,,,,,simslec_80,p. 18 (PDF p. 18),Effects of monetary policy on output are fairly quick; effects on inflation take longer to play out.,conclusion 4
+sl_gaps,美国,2011,,,,,simslec_80,p. 18 (PDF p. 18),"Nonetheless, there remain uncertainties even about the new consensus view, and the models now at the frontier still contain major gaps.",the remaining uncertainty
+sl_remains,美国,2011,,,,,simslec_80,p. 18 (PDF p. 18),Much remains to be done.,the last sentence
+rr_kareken,美国,1989,,,,,rr89_80,p. 122 (PDF p. 2),"if the Federal Reserve were actively using monetary policy to offset the effects of other factors acting to change output, there might be no discernible relation between money and output even though money had large real effects",the case of Kareken and Solow (1963)
+rr_name,美国,1989,,,,,rr89_80,p. 122 (PDF p. 2),We call it the narrative approach because its central element is the identification of,the name
+rr_method,美国,1989,,,,,rr89_80,p. 122 (PDF p. 2),to identify episodes when there were large shifts in monetary policy or in the behavior of the monetary sector that were not driven by developments on the real side of the economy,the method
+rr_test,美国,1989,,,,,rr89_80,p. 122 (PDF p. 2),The test of whether monetary disturbances matter is then simply to see whether output is unusually low following negative shocks of this type and unusually high following positive shocks.,the test
+rr_volcker,美国,1989,,1979,,,rr89_80,p. 122 (PDF p. 2),the commitment by the Federal Reserve in 1979 to a highly contractionary monetary policy to reduce inflation was followed by the most severe recession in postwar U.S. history,the casual argument of the Volcker deflation
+rr_reverse,美国,1989,,,,,rr89_80,p. 122 (PDF p. 2),the isolation of shocks from the historical record can overcome the reverse causation problem that plagues any regression of output on money,why narrative evidence persuades
+rr_bias,美国,1989,,,,,rr89_80,p. 123 (PDF p. 3),The fact that the selection of disturbances is judgmental and retrospective introduces the possibility that there may be an unconscious bias,the first danger
+rr_misclass,美国,1989,,,,,rr89_80,p. 123 (PDF p. 3),Such a bias could cause one to misclassify shocks and to conclude that monetary disturbances had real consequences when they had none.,what the bias could do
+rr_careful,美国,1989,,,,,rr89_80,p. 123 (PDF p. 3),"the narrative approach should be used, but that it should be used carefully and systematically",their conclusion on the method
+rr_negonly,美国,1989,,,,,rr89_80,p. 135 (PDF p. 15),because shifts to expansionary monetary policy in the postwar era almost always stem from a desire to halt declines in real output,why expansions are left out
+rr_negonly2,美国,1989,,,,,rr89_80,p. 135 (PDF p. 15),It is for exactly this reason that we focus only on negative shocks.,negative shocks only
+rr_records,美国,1989,,,,,rr89_80,p. 135 (PDF p. 15),we rely entirely on contemporary Federal Reserve records,the records
+rr_retro,美国,1989,,,,,rr89_80,p. 135 (PDF p. 15),We do not consider retrospective discussions of intent because such descriptions could be biased by a knowledge of the subsequent behavior of real activity.,no retrospective accounts
+rr_six,美国,1989,,six,,,rr89_80,p. 135 (PDF p. 15),we identify six times since World War II when the Federal Reserve moved to attempt to induce a recession to reduce inflation,the six dates
+rr_dates,美国,1989,,1947;1955;1968;1974;1978;1979,,,rr89_80,p. 135 (PDF p. 15),"They are October 1947, September 1955, December 1968, April 1974, August 1978, and October 1979.",the six dates
+rr_14,美国,1989,,three;-14,,,rr89_80,p. 146 (PDF p. 26),The average maximum departure of industrial production from its forecasted path over the three-year horizon considered in the figure is -14%.,industrial production
+rr_8_21,美国,1989,,-8;1978;-21;1979,,,rr89_80,p. 146 (PDF p. 26),The smallest maximum forecast error is -8% (for the August 1978 shock); the largest is -21% (for the October 1979 shock).,the smallest and largest
+rr_unemp,美国,1989,,two;1.5;2.5,,,rr89_80,p. 146 (PDF p. 26),The unemployment rate two years after a monetary shock is typically 1.5 to 2.5 percentage points higher than the value predicted from the univariate forecasting regression.,unemployment
+rr_1968,美国,1989,,1968,,,rr89_80,p. 146 (PDF p. 26),The exception is the behavior of unemployment following the policy shift of December 1968.,the exception
+rr_12,美国,1989,,12;two,,,rr89_80,p. 168 (PDF p. 48),"A shift to anti-inflationary monetary policy led, on average, to an ultimate reduction in industrial production of 12% and an ultimate rise in the unemployment rate of two percentage points.",the first conclusion
+rr_decisive,美国,1989,,,,,rr89_80,p. 168 (PDF p. 48),Economic developments following these shifts in Federal Reserve policy provide decisive evidence of the importance of monetary policy.,their verdict
+rr_25,美国,1989,,,,,rr89_80,p. 168 (PDF p. 48),occurs after roughly two and one half years,the second conclusion: the maximum effect
+rr_fifth,美国,1989,,,,,rr89_80,p. 168 (PDF p. 48),"our dummy variable for negative shifts in policy accounts for more than a fifth of the variation in detrended, deseasonalized unemployment in the postwar period",the third conclusion
+rr_small,美国,1989,,,,,rr89_80,p. 168 (PDF p. 48),our simple measure of monetary shocks almost surely captures only a small fraction of demand fluctuations,the measure is narrow
+rr_primary,美国,1989,,,,,rr89_80,p. 168 (PDF p. 48),our results strongly suggest that demand disturbances are a primary source of postwar economic fluctuations,the conclusion on fluctuations
+r4_period,美国,2004,,1969;1996,,,rr04_80,p. 1055 (PDF p. 1),This paper develops a measure of U.S. monetary policy shocks for the period 1969 –1996,the period
+r4_regress,美国,2004,,,,,rr04_80,p. 1055 (PDF p. 1),This series is regressed on the Federal Reserve’s internal forecasts to derive a measure free of systematic responses to information about future developments.,the method
+r4_stronger,美国,2004,,,,,rr04_80,p. 1055 (PDF p. 1),The effects are substantially stronger and quicker than those obtained using conventional indicators.,the result
+r4_obscure,美国,2004,,,,,rr04_80,p. 1055 (PDF p. 1),Use of an inappropriate measure may obscure a relationship between monetary policy and other economic variables that actually exists,why the measure matters
+r4_under,美国,2004,,,,,rr04_80,p. 1055 (PDF p. 1),the tendency of the funds rate to rise endogenously with economic activity may cause researchers to underestimate the negative impact of increases in interest rates,the direction of the bias
+r4_green,美国,2004,,,,,rr04_80,p. 1056 (PDF p. 2),are prepared by the Federal Reserve staff before each meeting of the FOMC and play a key role in policy deliberations,the Greenbook forecasts
+r4_five,美国,2004,,five;two,,,rr04_80,p. 1056 (PDF p. 2),Industrial production begins to fall five months after a contractionary shock and reaches its minimum after roughly two years.,output
+r4_43,美国,2004,,4.3,,,rr04_80,p. 1056 (PDF p. 2),is associated with a reduction in industrial production of 4.3 percent,"the size, for a one-point shock"
+r4_one,美国,2004,,one,,,rr04_80,p. 1056 (PDF p. 2),"A one-percentage-point realization of our series (which is a substantial, but not exceptionally large movement)",the size of the shock
+r4_22,美国,2004,,22,,,rr04_80,p. 1056 (PDF p. 2),is virtually unchanged for the first 22 months,prices
+r4_48,美国,2004,,48;6,,,rr04_80,p. 1056 (PDF p. 2),After 48 months the price level is 6 percent lower.,prices after four years
+r4_puzzle,美国,2004,,48,,,rr04_80,p. 1056 (PDF p. 2),the estimated impact of a rise in the funds rate on the price level is positive for all 48 months that we consider,the price puzzle with the actual funds rate
+r4_random,美国,2004,,,,,rr04_80,p. 1081 (PDF p. 27),monetary policy is not conducted as a randomized experiment,the conclusion opens
+r4_infl,美国,2004,,2;3,,,rr04_80,p. 1081 (PDF p. 27),then lowers the inflation rate by 2 to 3 percentage points,inflation
+r4_lag,美国,2004,,six;22,,,rr04_80,p. 1081 (PDF p. 27),"in some specifications, the price level begins falling within six months after the policy shock, while in others it is unchanged for as much as 22 months",the main uncertainty
+ra_rev,美国,1980,,,,,ramey16_80,p. 73 (PDF p. 3),revolutionized the study of systems driven by random impulses by introducing vector autoregressions (VARs),Sims (1980a)
+ra_irf,美国,2016,,,,,ramey16_80,p. 73 (PDF p. 3),"it became easier to talk about identification assumptions, to estimate impulse response functions",what VARs made easier
+ra_cochrane,美国,1994,,1994,,,ramey16_80,p. 73 (PDF p. 3),"we will forever remain ignorant of the fundamental causes of economic fluctuations” (Cochrane, 1994, abstract)",Cochrane's possibility
+ra_none,美国,1994,,,,,ramey16_80,p. 73 (PDF p. 3),"Surprisingly, he found that none of the popular candidates could account for the bulk of economic fluctuations.",Cochrane's finding
+ra_nocorr,美国,2016,,,,,ramey16_80,p. 76 (PDF p. 6),"we might observe no correlation between GDP and government spending, but this correlation is consistent both with no structural relationship between GDP and government spending",the static example
+ra_opposite,美国,2016,,,,,ramey16_80,p. 76 (PDF p. 6),"with opposite signs. Without further assumptions or data, we cannot identify either the parameters or the shocks.","the static example, continued"
+ra_innoc,美国,2016,,,,,ramey16_80,p. 78 (PDF p. 8),these timing assumptions are not as innocuous as they might seem at first glance,the Cholesky timing assumptions
+ra_foresight,美国,2016,,,,,ramey16_80,p. 78 (PDF p. 8),forward-looking behavior or superior information on the part of policymakers may invalidate these restrictions,why
+ra_doesnot,美国,2016,,,,,ramey16_80,p. 79 (PDF p. 9),Some of the follow-up research has operated on the principle that the narrative alone provides exogeneity. It does not.,Ramey's caution on narrative series
+ra_consol,美国,2016,,,,,ramey16_80,p. 79 (PDF p. 9),"If the series includes fiscal consolidations adopted in response to bad news about the future growth of the economy, the series cannot be used to establish a causal effect of the fiscal consolidation on future output.",the fiscal example
+ra_rare,美国,2016,,,,,ramey16_80,p. 111 (PDF p. 41),"Monetary policy is being conducted more systematically, so true monetary policy shocks are now rare.",Ramey's reading
+ra_goodnews,美国,2016,,,,,ramey16_80,p. 111 (PDF p. 41),"While this is bad news for econometric identification, it is good news for economic policy.",bad and good news
+ra_best,美国,2016,,,,,ramey16_80,p. 111 (PDF p. 41),"I would argue that the best evidence still remains the historical case studies, such as Friedman and Schwarz",the best evidence on monetary shocks
+ra_nolonger,美国,2016,,,,,ramey16_80,p. 111 (PDF p. 41),"Monetary policy can have big effects, but it is likely that monetary shocks are no longer an important source of macro instability.",Ramey's conclusion on monetary shocks
+ra_hard,美国,2016,,,,,ramey16_80,p. 152 (PDF p. 82),"Identification is particularly challenging in macroeconomics because researchers ask questions for which dynamics are all important, general equilibrium effects are crucial, and expectations have powerful effects.",why macro identification is hard
+ra_no,美国,2016,,,,,ramey16_80,p. 152 (PDF p. 82),Are we destined to remain forever ignorant of the fundamental causes of economic fluctuations? I would argue “no.”,Ramey's answer
+ra_far,美国,2016,,,,,ramey16_80,p. 152 (PDF p. 82),"Although we still have far to go, substantial progress has been made since Cochrane",progress
+ra_ffr,美国,2016,,8;18,,,ramey16_80,p. 153 (PDF p. 83),"If we associate the innovations to the federal funds rate with monetary policy shocks, then monetary policy shocks contribute up to 8% of the variance of output, but up to 18% of the variance in hours.",the decomposition (Table 13)
+ra_sample,美国,2016,,1954;2005,,,ramey16_80,p. 153 (PDF p. 83),1954q3–2005q4,the sample of Table 13
+ra_6379,美国,2016,,63;79;4;20,,,ramey16_80,p. 154 (PDF p. 84),contribute 63–79% of the variances of output and hours at horizons of 4–20 quarters,all the shocks together
+ra_more,美国,2016,,,,,ramey16_80,p. 154 (PDF p. 84),While much more work should be done exploring the plausibility of the identifying assumptions,Ramey's hedge
+ns_date,美国,2018,,2018,,,ns18_80,slide 1 (PDF p. 1),February 2018,the date on the slides
+ns_80y,美国,2018,,80,,,ns18_80,slide 3 (PDF p. 3),Key empirical questions same as 80 years ago,the state of empirical macro
+ns_hard,美国,2018,,,,,ns18_80,slide 3 (PDF p. 3),Crucial reason: Identification in macro is hard,why
+ns_endog,美国,2018,,,,,ns18_80,slide 4 (PDF p. 4),Fed employs hundreds of PhD economists to make policy,policy is endogenous
+ns_2008,美国,2018,,2008,,,ns18_80,slide 4 (PDF p. 4),Fed lowered rates aggressively in 2008,the example
+ns_ols,美国,2018,,,,,ns18_80,slide 4 (PDF p. 4),OLS regression of output on interest rates does not capture,what a regression captures
+ns_combined,美国,2018,,,,,ns18_80,slide 4 (PDF p. 4),It captures combined effects of monetary policy,combined effects
+ns_few,美国,2018,,,,,ns18_80,slide 6 (PDF p. 6),Convincing natural experiments few and far between,the first challenge
+ns_extval,美国,2018,,,,,ns18_80,slide 6 (PDF p. 6),Rarely see exactly the experiment we want (external validity),the second challenge
+ns_barro,美国,2018,,0.6;0.7,,,ns18_80,slide 25 (PDF p. 28),Government purchases multiplier of 0.6-0.7,Barro and Redlick (wars)
+ns_bp,美国,2018,,1.3;15,,,ns18_80,slide 25 (PDF p. 28),Peak output response of 1.3 after 15 quarters,Blanchard and Perotti (SVAR)
+ns_bpse,美国,2018,,,,,ns18_80,slide 25 (PDF p. 28),Very large standard errors,Blanchard and Perotti
+ns_local,美国,2018,,1.5;2.0,,,ns18_80,slide 27 (PDF p. 30),Estimates of local fiscal multiplier cluster at 1.5-2.0,the cross-section
+ns_143,美国,2018,,1.43;1.85,,,ns18_80,slide 30 (PDF p. 33),Prime Military 1.43 1.85,their Table I: state and region
+ns_notsame,美国,2018,,,,,ns18_80,slide 31 (PDF p. 36),Local multiplier not the same as aggregate multiplier,the caveat
+ns_finance,美国,2018,,,,,ns18_80,slide 31 (PDF p. 36),States don’t have to pay for spending (financed federally),reason 1
+ns_spill,美国,2018,,,,,ns18_80,slide 31 (PDF p. 36),Spillovers to other states,reason 2
+ns_mp,美国,2018,,,,,ns18_80,slide 31 (PDF p. 36),Monetary policy doesn’t respond in cross-section,reason 3
+ns_relative,美国,2018,,,,,ns18_80,slide 31 (PDF p. 36),Perhaps relative multiplier is a powerful statistic in distinguishing between competing models,their reaction
+ns_opacity,美国,2018,,,,,ns18_80,slide 48 (PDF p. 53),Inherent opacity of the process of selecting the shock dates,"critique of RR89, 1"
+ns_fewpts,美国,2018,,,,,ns18_80,slide 48 (PDF p. 53),Few data points,critique 2
+ns_oil,美国,2018,,,,,ns18_80,slide 48 (PDF p. 53),Hoover-Perez 94 point out high correlation with oil shocks,"critique 2, oil"
+ns_predict,美国,2018,,,,,ns18_80,slide 48 (PDF p. 53),Shocks predictable suggesting endogeneity,critique 3
+ns_minimal,美国,2018,,,,,ns18_80,slide 49 (PDF p. 54),"In our view, these are strong identifying assumptions",on minimal identifying assumptions
+ns_911,美国,2018,,2001,,,ns18_80,slide 52 (PDF p. 57),Fed dropped rates in Sept 2001 in response to terrorist attack,9/11
+ns_911var,美国,2018,,,,,ns18_80,slide 52 (PDF p. 57),According to structural VARs: Yes!?!,the SVAR reading
+ns_dice,美国,2018,,,,,ns18_80,slide 56 (PDF p. 61),Fed does not roll dice.,on Romer and Romer 2004
+ns_response,美国,2018,,,,,ns18_80,slide 56 (PDF p. 61),Every movement in intended fed funds rate is a response to something,ditto
+ns_whole,美国,2018,,,,,ns18_80,slide 58 (PDF p. 63),Entire system must be correct representation of dynamics of,VAR impulse responses
+ns_rain,美国,2018,,,,,ns18_80,slide 65 (PDF p. 70),Olden days: People prayed to the rain gods,meteorology
+ns_weather,美国,2018,,,,,ns18_80,slide 65 (PDF p. 70),Today: People watch the weather channel,meteorology today
+ns_ideol,美国,2018,,,,,ns18_80,slide 65 (PDF p. 70),Today: Policy discussions highly ideological since,macroeconomics today
+ns_future,美国,2018,,,,,ns18_80,slide 65 (PDF p. 70),Future (hopefully): Solid empirical knowledge will lead policy discussions,the hope
+n21_title,美国,2021,,2021,,,nobel21_80,unnumbered (PDF p. 1),Scientific Background on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2021,the title page
+n21_ident,美国,2021,,,,,nobel21_80,p. 1 (PDF p. 3),"But with observational data, a fundamental identification problem arises: the underlying cause of any correlation remains unclear.",the identification problem
+n21_natexp,美国,2021,,,,,nobel21_80,p. 1 (PDF p. 3),"a study design in which the units of analysis are exposed to as good as random variation caused by nature, institutions, or policy changes",natural experiments
+n21_2011,美国,2021,,2011,,,nobel21_80,p. 6 (PDF p. 8),in 2011 to the macroeconomists Thomas Sargent and Christopher Sims rewarded related contributions,the 2011 prize
+n21_macro,美国,2021,,,,,nobel21_80,p. 6 (PDF p. 8),"in macroeconomics, it is arguably particularly difficult to find fully convincing instruments, and hence theoretical models have historically played a larger role in this field",macro instruments
+n21_internal,美国,2021,,,,,nobel21_80,p. 8 (PDF p. 10),it answers the question at hand for the population and context studied in the experiment,internal validity
+n21_external,美国,2021,,,,,nobel21_80,p. 8 (PDF p. 10),"Further trials are required to determine whether the results can be generalized to other populations and other settings, i.e., whether the estimate is externally valid.",external validity
+n21_ck,美国,2021,,4.25;5.05;1992,,,nobel21_80,p. 15 (PDF p. 17),"from $4.25 to $5.05 per hour, in April 1992",New Jersey's minimum wage
+n21_ck94,美国,2021,,1994,,,nobel21_80,p. 15 (PDF p. 17),Card and Krueger (1994) studied the impact of the New Jersey increase in the state minimum wage,Card and Krueger
+n21_410,美国,2021,,410,,,nobel21_80,p. 15 (PDF p. 17),they surveyed 410 fast-food restaurants in New Jersey and eastern Pennsylvania,the survey
+n21_11,美国,2021,,11,,,nobel21_80,p. 15 (PDF p. 17),"On average, starting wages increased 11 percent more in New Jersey than in Pennsylvania.",wages
+n21_noemp,美国,2021,,,,,nobel21_80,p. 15 (PDF p. 17),There is thus no evidence of a decline in employment as a result of the minimum wage increase.,employment
+n21_ge,美国,2021,,,,,nobel21_80,p. 28 (PDF p. 30),"This assumption precludes general equilibrium effects, for example.","footnote 42, on the assumption that one's outcome is unrelated to the treatment of others"
+rt_date,美国,2017,,24;2017,,,rt17_80,unnumbered (PDF p. 2),"February 24, 2017",the date under the title
+rt_20,美国,2017,,20,,,rt17_80,p. 1 (PDF p. 3),the SEP reports the root mean squared errors (RMSEs) of real-time forecasts over the past 20 years made by a group of leading private and public sector forecasters,what the projections report
+rt_70,美国,2017,,70,,,rt17_80,p. 2 (PDF p. 4),intervals equal to the median forecasts plus or minus historical RMSEs at different horizons cover approximately 70 percent of possible outcomes,the fan charts
+rt_power,美国,2017,,,,,rt17_80,p. 2 (PDF p. 4),the power of our statistical tests for assessing the consistency of these three assumptions with the historical data is probably not great,their hedge
+rt_cpi,美国,2017,,1;four,,,rt17_80,p. 18 (PDF p. 20),benchmark RMSEs level out at roughly 1 percentage point for forecast horizons of more than four quarters,CPI inflation
+rt_gdp,美国,2017,,2,,,rt17_80,p. 18 (PDF p. 20),level out over the forecast horizon at about 2 percentage points,real GDP
+rt_ur,美国,2017,,2;2.75,,,rt17_80,p. 18 (PDF p. 20),"with RMSEs eventually reaching 2 percentage points and 2¾ percentage points, respectively",unemployment and the bill rate
+rt_5,美国,2017,,5;2,,,rt17_80,p. 18 (PDF p. 20),"the unemployment rate was projected to remain near 5 percent over the next few years, accompanied by 2 percent inflation",their example
+rt_7or3,美国,2017,,7;3,,,rt17_80,p. 18 (PDF p. 20),we should not be surprised to see the unemployment rate climb to 7 percent or fall to 3 percent,unemployment
+rt_3or1,美国,2017,,3;1,,,rt17_80,p. 18 (PDF p. 20),it would not be at all surprising to see inflation as high as 3 percent or as low as 1 percent,inflation
+rt_little,美国,2017,,,,,rt17_80,p. 19 (PDF p. 21),"forecasts do not have predictive power, in the sense that they explain little if any of the variation in the historical data",longer-horizon forecasts
+sep_date,美国,2026,,9;2026,,,sep26_80,web page,"December 9, 2026: FOMC Projections materials",the title of the page
+sep_gdp,美国,2026,,2.9;2.5;2.2;2.3;2.2,,,sep26_80,web page,Change in real GDP 2.9 2.5 2.2 2.3 2.2,"the medians, 2026-2029 and the longer run"
+sep_ur,美国,2026,,4.1;4.2;4.2;4.2;4.2,,,sep26_80,web page,Unemployment rate 4.1 4.2 4.2 4.2 4.2,the medians
+sep_err,美国,2026,,0.9;1.8;2.1;2.3;0.2;1.1;1.6;2.0,,,sep26_80,web page,Change in real GDP ±0.9 ±1.8 ±2.1 ±2.3 Unemployment rate ±0.2 ±1.1 ±1.6 ±2.0,"Table 2, 2026-2029"
+sep_rmse,美国,2026,,2006;2025,,,sep26_80,web page,Error ranges shown are measured as plus or minus the root mean squared error of projections for 2006 through 2025 that were released in the winter by various private and government forecasters.,the note to Table 2
+sep_70,美国,2026,,70,,,sep26_80,web page,"under certain assumptions, there is about a 70 percent probability that actual outcomes",the note to Table 2
+sep_band,美国,2026,,70;4.3;5.3;5.8;6.2;4.1;4.2;4.2;4.2;70;3.9;3.1;2.6;2.2,,,sep26_80,web page,Upper End of 70% Confidence Interval - - - - - 4.3 5.3 5.8 6.2 Median - - - - - 4.1 4.2 4.2 4.2 Lower End of 70% Confidence Interval - - - - - 3.9 3.1 2.6 2.2,"Figure 4.B, the unemployment rate, 2026-2029"
+sep_actual,美国,2026,,4.2;3.6;3.8;4.1;4.5,,,sep26_80,web page,Actual 4.2 3.6 3.8 4.1 4.5,"Figure 4.B, 2021-2025"
+sep_differ,美国,2026,,20,,,sep26_80,web page,"Because current conditions may differ from those that prevailed, on average, over the previous 20 years",the caveat
+adv_four,美国,1983,,1983,,,adv2011_80,p. 9 (PDF p. 11),"This work includes an early paper ""The Ends of Four Big Inflations"" (1983), which analyzes historical hyperinflations in Europe.",Sargent on hyperinflations
+sl_together,美国,1978,,,,,simslec_80,p. 11 (PDF p. 11),The only way to reconcile these results was to put the variables together in a multiple-equation model to study their dynamics.,after Mehra's result
+sl_postwar,美国,1980,,,,,simslec_80,p. 12 (PDF p. 12),"interest rate, particularly so after World War II","money from past interest rates, continued"
+sl_descr,美国,1986,,,,,simslec_80,p. 14 (PDF p. 14),They are statistical descriptions of time series,what VARs are by themselves
+sl_reproduce,美国,2005,,,,,simslec_80,p. 15 (PDF p. 15),yet which also could reproduce the pattern of responses to a monetary policy shock that had emerged from SVAR models,CEE
+sl_sw,美国,2007,,,,,simslec_80,p. 15 (PDF p. 15),that formal Bayesian inference to estimate the parameters and characterize uncertainty about them was possible,Smets and Wouters
+sl_tight,美国,2007,,,,,simslec_80,p. 17 (PDF p. 17),Existing DSGE’s are too tightly parameterized.,Sims's criticism
+sl_notexist,美国,2011,,,,,simslec_80,p. 16 (PDF p. 16),"It is therefore not the existence of the errors, or even their size, that is a problem",what the problem is
+sl_disappear,美国,2011,,1970,,,simslec_80,p. 13 (PDF p. 13),The Phillips curve negative correlation of unemployment with inflation did indeed disappear in the 1970s,Sims's account
+pr_adjust,美国,2011,,,,,nobel11pr_80,web page,This method can be applied to study macroeconomic relationships when households and firms adjust their expectations concurrently with economic developments.,Sargent's method
+ra_seven,美国,2016,,three;three,,,ramey16_80,p. 154 (PDF p. 84),"In sum, the three fiscal shocks, the three technology shocks, and the federal funds rate",the shocks of Table 13
+ra_scope,美国,2016,,,,,ramey16_80,p. 111 (PDF p. 41),and the times series models estimated on samples that exclude recent decades,the second kind of best evidence
+ns_reason,美国,2018,,,,,ns18_80,slide 4 (PDF p. 4),"Did so for a reason! (e.g., housing collapse and financial crisis)",2008
+ns_controls,美国,2018,,,,,ns18_80,slide 52 (PDF p. 57),Nothing had yet happened to controls in VAR,9/11
+ns_unexpl,美国,2018,,,,,ns18_80,slide 52 (PDF p. 57),"Drop in rates cannot be explained, therefore an exogenous shock",9/11
+ns_perverse,美国,2018,,,,,ns18_80,slide 52 (PDF p. 57),"after 9/11, perversely, attributed to exogenous easing of",9/11
+ns_described,美国,2018,,,,,ns18_80,slide 49 (PDF p. 54),Often described as involving “minimal identifying assumptions”,the VAR literature
+ns_iterate,美国,2018,,,,,ns18_80,slide 58 (PDF p. 63),VARs construct impulse response by iterating forward entire,VAR impulse responses
+ns_some,美国,2018,,,,,ns18_80,slide 56 (PDF p. 61),Some are responses to something that directly affects outcome variable of interest,on Romer and Romer 2004
+ns_endo,美国,2018,,,,,ns18_80,slide 56 (PDF p. 61),These are endogenous,ditto
+ns_prefs,美国,2018,,,,,ns18_80,slide 56 (PDF p. 61),Time variation in policy makers’ preferences,other things
+ns_beliefs,美国,2018,,,,,ns18_80,slide 56 (PDF p. 61),Time variation in policy makers’ beliefs about how economy works,other things
+n21_pa,美国,2021,,4.25,,,nobel21_80,p. 15 (PDF p. 17),where the minimum wage remained at $4.25 per hour,eastern Pennsylvania
+n21_assume,美国,2021,,,,,nobel21_80,p. 28 (PDF p. 30),is unrelated to the treatment status of all other individuals,the assumption footnote 42 refers to
+rr_harder,美国,1989,,,,,rr89_80,p. 123 (PDF p. 3),searching harder for negative monetary shocks in periods preceding sharp declines in money and output than in other periods,the example of the bias
+rr_history,美国,1989,,,,,rr89_80,p. 146 (PDF p. 26),industrial production over the next several years was considerably lower than would be predicted on the basis of the past history of the series,the comparison
+r4_resid,美国,2004,,,,,rr04_80,p. 1056 (PDF p. 2),The residuals from this regression show changes in the intended funds rate not taken in response to information about future economic developments.,the shocks
+r4_records,美国,2004,,,,,rr04_80,p. 1055 (PDF p. 1),Quantitative and narrative records are used to infer the Federal Reserve’s intentions for the federal funds rate around FOMC meetings.,the intended funds rate
+n21_ideal,美国,2021,,,,,nobel21_80,p. 8 (PDF p. 10),"The ideal experiment, therefore, has a strong claim for internal validity",internal validity
+rt_bill,美国,2017,,3,,,rt17_80,p. 18 (PDF p. 20),"In the case of the unemployment rate and the 3-month Treasury bill rate, predictive accuracy deteriorates steadily with the length of the forecast horizon",unemployment and the bill rate
+sl_useless,美国,2011,,1970,,,simslec_80,p. 13 (PDF p. 13),was at best useless and at worst might have been the source of the US inflation of the 1970s,"the story, as Sims tells it"

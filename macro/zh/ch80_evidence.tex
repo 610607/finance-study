@@ -1,4 +1,5 @@
-% 第 80 章骨架：导引框已定，正文待写。写作计划见 docs/PLAN.md“第 80 章”，写法见 docs/STYLE.md。
+% 第 80 章。数字与算例：checks/check_ch80.py；图：figsrc/fig_ch80.py。
+% 史料：data/snapshots/evidence80_facts.csv 与 evidence80_unemp.csv（data/fetch/evidence80.py）。
 \chapter{怎样判断一个宏观理论是对的}\label{ch:evidence}
 
 \begin{chapterguide}
@@ -12,4 +13,259 @@
 \guideprereq{\chref{ch:ratex}\enspace\nameref{ch:ratex}；\chref{ch:multipliers}\enspace\nameref{ch:multipliers}}
 \end{chapterguide}
 
-\chapterstub
+2011 年 10 月 10 日是星期一（本书的核对）。这天，瑞典皇家科学院宣布，当年的诺贝尔经济学奖授予萨金特（Thomas J. Sargent，1943 年生）与 Sims\cite{nobel2011pr,loc48}。获奖的理由，是他们对宏观经济中因果关系的实证研究\cite{nobel2011pr}。科学院在新闻稿里先问：利率暂时提高或者减税，GDP 与通胀会怎样\cite{nobel2011pr}？央行永久改变通胀目标，或者政府改变预算平衡的目标，又会怎样\cite{nobel2011pr}？
+% 据: pr_date, pr_born, pr_motiv, pr_q1, pr_q2
+
+难处在于因果是双向的（本书的概括）。按科学院的新闻稿，政策影响经济，经济也影响政策，对未来的预期是这种相互作用的主要方面\cite{nobel2011pr}。萨金特研究政策的永久改变，Sims 用向量自回归研究暂时的改变\cite{nobel2011pr}。科学院说，两人各自独立研究，贡献在几个方面互补\cite{nobel2011pr}。
+% 据: pr_twoway, pr_expect, pr_sargent, pr_sims, pr_complement
+
+2011 年 12 月 8 日是星期四（本书的核对）。这天 Sims 作获奖演讲\cite{sims2011}。他开头说，经济学有一些约束与紧张，让它不同于别的科学\cite{sims2011}。很容易找到名望很高的经济学家，在公众关心的问题上意见尖锐对立\cite{sims2011}。有些争论与其说解决了，不如说被新的争论取代了\cite{sims2011}。
+% 据: sl_date, sl_tension, sl_disagree, sl_replaced
+
+他也说，经济学有真正的科学进步，例子是约 1950 年以来，人们对货币政策怎样决定、有什么作用的认识\cite{sims2011}。他说，这是向更高处的攀登，脚下却仍不稳\cite{sims2011}。本书的许多争论，都以至今没有定论收尾（本书的概括）。宏观经济学只有一个地球、一段历史，怎样判断一个理论是对的？
+% 据: sl_1950, sl_shaky
+
+\section{当时的世界}\label{sec:evidence-world}
+
+用统计模型检验宏观理论，起点在二战以前（本书的概括）。\chref{ch:phillips}讲过，1936 年 9 月的牛津会议上，丁伯根（Jan Tinbergen，1903—1994）介绍了他用约 12 个方程描述一战以后美国经济周期的尝试\cite{loc38}。按 Sims，丁伯根 1939 年的书，大概是第一个用统计方法估计的多方程经济时间序列模型\cite{sims2011}。凯恩斯（John Maynard Keynes，1883—1946）写书评否定了它\cite{sims2011,loc38}。Sims 说，凯恩斯最根本的疑问，是这样的统计模型能不能用来检验理论\cite{sims2011}。
+% 据: sl_tinbergen, sl_keynes, sl_keynes2
+
+Haavelmo 给了另一个回答（本书的概括）。Sims 说，Haavelmo 认为模型可以检验、可以比较，条件是写明误差的性质\cite{sims2011}。也就是说，模型要写成观测数据的概率分布\cite{sims2011}。
+% 据: sl_haavelmo, sl_prob
+
+此后的模型大了许多（本书的概括）。按 Sims，大模型的第一阶段 1965 年成书，有 25 位作者、776 页，估计了约 150 个方程\cite{sims2011}。可用的数据只有约 44 个季度\cite{sims2011}。政策本身不在要估计的随机结构里\cite{sims2011}。这一路后来发展成 MPS 模型，成了美联储政策过程的主要工作模型\cite{sims2011}。
+% 据: sl_1965, sl_44, sl_nopolicy65, sl_mps
+
+另一路是弗里德曼（Milton Friedman，1912—2006）与施瓦茨（Anna J. Schwartz，1915—2012）\cite{loc45}。\chref{ch:depressionus}讲过，他们的办法是找货币政策出于别的原因变动的时候，看产出与物价是否跟着变。按 Sims，他们指出货币增长与物价、实际活动高度相关\cite{sims2011}。他们在书里论证，许多时候货币先动，收入随后\cite{sims2011}。货币主义者由此认为，货币政策是经济周期的主要推动力\cite{sims2011}。
+% 据: sl_fs, sl_fsbook, sl_mainforce
+
+托宾（James Tobin，1918—2002）1970 年说明，即使货币政策的忽松忽紧不是波动的来源，高相关与先后次序也会出现\cite{sims2011,loc39}。Sims 说，他用的却是确定性的模型，不是能拿数据检验的概率模型\cite{sims2011}。Sims 自己 1972 年指出，货币是否外生，可以检验\cite{sims2011}。他说，相关若来自收入对货币的反馈，未来的货币也会帮助解释收入；结果没有，证实了货币主义者的统计设定\cite{sims2011}。
+% 据: sl_tobin, sl_tobindet, sl_1972, sl_feedback
+
+可他在演讲里说，货币主义者的看法实质上是错的\cite{sims2011}。他们认为货币政策的忽松忽紧是波动的主要来源，稳住货币增长就能稳住经济\cite{sims2011}。凯恩斯主义的大模型里没有政策行为，连这个问题都提不出来\cite{sims2011}。检验通过了，结论却错了，问题出在哪里（本书的解读）？
+% 据: sl_incorrect, sl_noframe
+
+\section{相关不是因果}\label{sec:evidence-identification}
+
+按 2021 年诺贝尔经济学奖的科学背景，观测数据有一个根本的\textbf{识别}（identification）问题，任何相关背后的原因都不清楚\cite{nobel2021adv}。本书说的识别，指从数据里分出一个因果作用（本书的解读）。\chref{ch:phillips}讲过，估计以前要先问能不能识别，即数据能不能把一个方程与其他方程的组合区分开。
+% 据: n21_title, n21_ident
+
+宏观的难处，在于政策是内生的，即随经济的状况而变（本书的解读）。Nakamura 与 Steinsson 2018 年 2 月在讲稿里说，美联储雇了数百名经济学博士，好让政策尽可能内生\cite{ns2018}。美联储 2008 年大幅降息，是有原因的，比如房市崩溃与金融危机\cite{ns2018}。他们说，用产出对利率回归，得不到货币政策的作用\cite{ns2018}。得到的是货币政策与促使美联储行动的那些因素的合效应\cite{ns2018}。
+% 据: ns_date, ns_endog, ns_2008, ns_reason, ns_ols, ns_combined
+
+本书用一个最简单的模型说明（本书的设定）。设产出缺口$y$受利率$i$与别的冲击$u$影响，$y=-bi+u$，$b>0$是加息的作用。央行看到$u$就逆风而行，$i=au+e$，$a$是反应的强度，$e$是与$u$无关的政策意外。$u$与$e$的方差是$\sigma_u^2$与$\sigma_e^2$。用$y$对$i$回归，样本很大时斜率是（本书的推导）
+\begin{keyeq}
+\hat\beta=\frac{\operatorname{cov}(y,i)}{\operatorname{var}(i)}=-b+\frac{a\sigma_u^2}{a^2\sigma_u^2+\sigma_e^2}.\label{eq:evidence-ols}
+\end{keyeq}
+
+第二项是偏差（本书的解读）。央行逆风而行时$a>0$，偏差为正，回归低估了加息的作用（本书的推导）。政策意外的方差越大，偏差越小；没有意外时，斜率是$-b+1/a$，与$b$无从分开（本书的推导）。偏差并不随$a$一路变大，$a=\sigma_e/\sigma_u$时最大，为$\sigma_u/(2\sigma_e)$（本书的推导）。
+
+\begin{example}{逆风而行的央行}\label{ex:evidence-ols}
+取$b=0.5$，$\sigma_u=\sigma_e=1$，数字为教学输入。（1）$a=1$时，式~\eqref{eq:evidence-ols}的斜率是多少？（2）$a=2$呢？（3）$a=1$，研究者找到的冲击序列却混进了一半的$u$，即$x=e+0.5u$。用$y$对$x$回归，斜率是多少？
+\solution
+（1）$\hat\beta=-0.5+1/(1+1)=0$（本书的计算）。加息有作用，回归却看不出任何关系（本书的解读）。（2）$\hat\beta=-0.5+2/(4+1)=-0.1$，只有真实作用的五分之一（本书的计算）。$a$更大，偏差反而小了一点（本书的解读）。（3）$\operatorname{cov}(y,x)=-0.5\times(0.5+1)+0.5=-0.25$，$\operatorname{var}(x)=1.25$，斜率是$-0.2$（本书的计算）。这只有$e$的真实作用$-0.5$的十分之四（本书的计算）。
+\end{example}
+
+\fig{ev_sim}{\exref{ex:evidence-ols}的模拟：$b=0.5$，$a=1$，$\sigma_u=\sigma_e=1$，400 个观测（本书的设定）。（a）产出缺口对利率：灰色点是观测，绿色实线是回归线，几乎是平的；琥珀色虚线与方块是加息的真实作用，斜率$-0.5$。（b）产出缺口对政策意外$e$，回归线的斜率接近$-0.5$。本书用 NumPy 的 \texttt{random.default\_rng} 抽样，用 SciPy 的 \texttt{stats.linregress} 拟合（本书的计算）\cite{scipy}。}{fig:ev_sim}
+
+这个道理，前人早就说过（本书的概括）。Romer 与 Romer 1989 年说，美联储若主动用货币政策抵消别的因素对产出的作用，货币与产出之间可能看不出关系，尽管货币有很大的实际作用\cite{romer1989}。Ramey 2016 年举了财政的例子\cite{ramey2016}。看不到 GDP 与政府支出的相关，可能是两者没有关系，也可能是两个方向的作用都很大、符号相反\cite{ramey2016}。
+% 据: rr_kareken, ra_nocorr, ra_opposite
+
+先后次序也会骗人（本书的概括）。Sims 说，Fischer Black 从一开始就认为，货币在货币主义者的回归里看似单向影响收入，原因与股价一样\cite{sims2011}。Sims 1989 年建了一个模型，证实了这个直觉\cite{sims2011}。央行若让利率随货币增长率正向调整，就会出现从货币到收入的表面的因果次序\cite{sims2011}。即使货币政策对实际变量几乎没有作用，也是如此\cite{sims2011}。上一节的问题有了答案：1972 年的检验通过了，并不说明货币是波动的原因（本书的解读）。
+% 据: sl_black, sl_1989, sl_ordering
+
+\section{向量自回归}\label{sec:evidence-var}
+
+Mehra 1978 年想查货币需求方程是否设定错了\cite{sims2011}。Sims 说，他意外地发现，收入与利率对货币的解释也通过了因果检验的必要条件\cite{sims2011}。两个方向都通过，唯一的办法是把变量放进一个多方程的模型，一起研究它们的动态\cite{sims2011}。Sims 1980 年把这样的模型写成\chref{ch:multipliers}讲过的向量自回归\cite{sims2011}。Ramey 说，这篇论文引入向量自回归，彻底改变了对随机冲击驱动的系统的研究\cite{ramey2016}。
+% 据: sl_mehra, sl_mehra2, sl_together, sl_1980, ra_rev
+
+他发现，货币存量的变化大部分能用过去的利率预测，二战以后尤其如此\cite{sims2011}。战后利率的变化，又有相当一部分能用过去的工业生产预测\cite{sims2011}。他说，货币政策若部分是有规律、可预测的，就不清楚把它的变动关掉能否减少周期波动\cite{sims2011}。
+% 据: sl_rate, sl_postwar, sl_ip, sl_systematic
+
+按 Sims，向量自回归本身只是对时间序列的统计描述，要算政策的作用，还得加假定\cite{sims2011}。Sims 1986 年假定，利率只能滞后地影响私人投资\cite{sims2011}。他又假定，美联储因为数据发布的延迟，不能在同一季度里对产出与物价作出反应\cite{sims2011}。这样少量加入理论约束、用来预测政策作用的模型，后来叫结构向量自回归\cite{sims2011}。\chref{ch:rbc}讲过它的做法。
+% 据: sl_descr, sl_1986, sl_delay, sl_svar
+
+政策意外发生以后，各个变量随时间的反应，叫\textbf{脉冲响应}（impulse response）（本书的解读）。Ramey 说，有了向量自回归，谈识别假定、估计脉冲响应都容易了\cite{ramey2016}。按 Sims 1986 年的模型，货币紧缩以后，利率上升，产出与投资下降，货币存量减少，物价缓慢下降\cite{sims2011}。他说，政策意外对产出的作用不小，却只占产出总波动的一小部分\cite{sims2011}。按科学院的新闻稿，Sims 等人用这种方法研究加息的作用：增长短期里就逐渐放慢，几年后才恢复，通胀通常一两年后才下降\cite{nobel2011pr}。
+% 据: ra_irf, sl_plausible, sl_modest, pr_lag
+
+识别假定并不无害（本书的概括）。Ramey 说，这种按时间先后排序的假定，不像乍看那样无害\cite{ramey2016}。决策者若有前瞻，或者掌握更好的信息，假定就可能不成立\cite{ramey2016}。Nakamura 与 Steinsson 说，这类识别常被说成只用最少的假定，在他们看来却是很强的假定\cite{ns2018}。用整个向量自回归往前推算脉冲响应，还要求整个体系的动态都设定正确\cite{ns2018}。
+% 据: ra_innoc, ra_foresight, ns_described, ns_minimal, ns_iterate, ns_whole
+
+他们举了 2001 年的例子（本书的概括）。美联储 2001 年 9 月因恐怖袭击降息\cite{ns2018}。向量自回归里的控制变量那时还没有变化，降息解释不了，就被当成外生的冲击\cite{ns2018}。此后产出若异常疲弱，反倒被算到这次外生的放松上\cite{ns2018}。
+% 据: ns_911, ns_911var, ns_controls, ns_unexpl, ns_perverse
+
+\section{叙事识别}\label{sec:evidence-narrative}
+
+\chref{ch:multipliers}讲过，按 Romer 与 Romer 的叙事法，加税 GDP 的 1\%，以后三年产出下降近 3\%\cite{romer2010}。他们 1989 年先把这个办法用在货币政策上\cite{romer1989}。他们说，核心是用非统计的程序识别货币冲击，即从历史记录里找出货币政策的大变动，这些变动不是实际经济的发展推动的\cite{romer1989}。检验很简单，看负的冲击以后产出是否异常地低\cite{romer1989}。他们说，从历史记录里分离出冲击，能避开反向因果的问题\cite{romer1989}。
+% 据: rr_name, rr_method, rr_test, rr_reverse
+
+他们只看紧缩（本书的概括）。他们说，战后转向扩张，几乎总是为了止住产出的下降，正因为这个原因，只看负的冲击\cite{romer1989}。他们只用美联储当时的记录，不用事后的回顾，因为事后的描述可能受后来经济走势的影响\cite{romer1989}。按这些记录，二战以后，美联储有六次为降低通胀而有意引发衰退\cite{romer1989}。六个日期是 1947 年 10 月、1955 年 9 月、1968 年 12 月、1974 年 4 月、1978 年 8 月与 1979 年 10 月\cite{romer1989}。
+% 据: rr_negonly, rr_negonly2, rr_records, rr_retro, rr_six, rr_dates
+
+\fig{ev_romer}{美国的年平均失业率（绿色实线），1947—1999 年，\%（16 岁及以上的平民）。灰色竖线是 Romer 与 Romer 1989 年找出的六个日期\cite{romer1989}。本书的作图。数据：《总统经济报告》2000 年版表 B-33\cite{erp2000}。}{fig:ev_romer}
+
+结果很一致（本书的概括）。他们说，六次以后，工业生产在随后几年都比按自身历史预测的低得多\cite{romer1989}。三年里低得最多的时候，平均低 14\%\cite{romer1989}。最少的是 1978 年 8 月那一次，低 8\%；最多的是 1979 年 10 月，低 21\%\cite{romer1989}。失业率两年后通常比预测高 1.5—2.5 个百分点，1968 年 12 月那一次是例外\cite{romer1989}。
+% 据: rr_history, rr_14, rr_8_21, rr_unemp, rr_1968
+
+他们的结论是，转向紧缩平均最终让工业生产下降 12\%，失业率上升 2 个百分点\cite{romer1989}。最大的作用在约两年半以后\cite{romer1989}。他们说，紧缩以后的经济为货币政策的重要性提供了决定性的证据\cite{romer1989}。按年平均失业率，每个日期以后三年里，都有一年比当年高（\figref{fig:ev_romer}；本书的计算）\cite{erp2000}。例如 1974 年是 5.6\%，1975 年是 8.5\%\cite{erp2000}。只看这张图，却分不出是紧缩造成了衰退，还是别的原因（本书的解读）。
+% 据: rr_12, rr_25, rr_decisive
+
+他们自己说，叙事法有危险（本书的概括）。冲击是凭判断、事后挑的，研究者可能有不自觉的偏差\cite{romer1989}。比如在货币与产出大跌以前，比在别的时候更用力地找负的冲击\cite{romer1989}。这样的偏差会让人把冲击归错类，误以为货币冲击有实际作用\cite{romer1989}。他们的结论是，叙事法要用，但要用得小心、有系统\cite{romer1989}。
+% 据: rr_bias, rr_harder, rr_misclass, rr_careful
+
+2004 年，他们换了办法（本书的概括）。他们用美联储的数量与叙事记录，推出 1969—1996 年每次会议前后有意的联邦基金利率变动\cite{romer2004}。会议指美联储制定货币政策的联邦公开市场委员会的会议（本书的解读）。再把它对美联储内部的预测回归，去掉对未来发展的系统性反应\cite{romer2004}。这些预测叫绿皮书（Greenbook），由美联储的职员在每次会议以前准备，在决策讨论里很重要\cite{romer2004}。回归的残差，就是不因未来发展的信息而作的利率变动\cite{romer2004}。
+% 据: r4_period, r4_records, r4_regress, r4_green, r4_resid
+
+按这个序列，1 个百分点的冲击以后，工业生产 5 个月后开始下降，约两年后到最低\cite{romer2004}。最低时降 4.3\%\cite{romer2004}。物价头 22 个月几乎不变，48 个月后低 6\%\cite{romer2004}。改用实际的联邦基金利率，加息以后的物价在 48 个月里都是上升的，即所谓价格之谜\cite{romer2004}。他们说，联邦基金利率随经济活动内生上升，可能让研究者低估加息的负作用\cite{romer2004}。这正是式~\eqref{eq:evidence-ols}的偏差方向（本书的解读）。
+% 据: r4_one, r4_five, r4_43, r4_22, r4_48, r4_puzzle, r4_under
+
+叙事本身不保证外生（本书的概括）。Ramey 说，有些后续研究以为叙事本身就提供了外生性，其实不然\cite{ramey2016}。整顿财政的序列，若包括因经济前景的坏消息而作的整顿，就不能用来确立整顿对产出的因果作用\cite{ramey2016}。Nakamura 与 Steinsson 说，美联储不掷骰子，有意的利率变动，每一次都是对某件事的反应\cite{ns2018}。对直接影响所关心的结果的事作的反应，是内生的；有的则针对别的事，比如决策者的偏好与看法的变化\cite{ns2018}。
+% 据: ra_doesnot, ra_consol, ns_dice, ns_response, ns_some, ns_endo, ns_prefs, ns_beliefs
+
+\section{自然实验与地区比较}\label{sec:evidence-natural}
+
+按 2021 年诺奖的科学背景，自然实验是一种研究设计\cite{nobel2021adv}。研究的单位受到大自然、制度或政策变化带来的变动，这些变动近乎随机\cite{nobel2021adv}。最有名的例子是 Card 与 Krueger 1994 年的研究\cite{nobel2021adv}。1992 年 4 月，新泽西州把最低工资从每小时 4.25 美元提到 5.05 美元\cite{nobel2021adv}。他们调查了新泽西与宾夕法尼亚东部的 410 家快餐店，宾夕法尼亚的最低工资没有变\cite{nobel2021adv}。新泽西的起薪平均比宾夕法尼亚多涨 11\%，就业却没有下降的证据\cite{nobel2021adv}。
+% 据: n21_natexp, n21_ck94, n21_ck, n21_410, n21_pa, n21_11, n21_noemp
+
+按同一份科学背景，理想的实验\textbf{内部有效性}（internal validity）强，即它回答了实验所研究的人群与情境里的问题\cite{nobel2021adv}。结果能否推广到别的人群与情境，叫\textbf{外部有效性}（external validity）\cite{nobel2021adv}。按科学背景的脚注，它讲解时假定，一个人的结果与别人是否受处理无关\cite{nobel2021adv}。这条假定排除了比如一般均衡效应\cite{nobel2021adv}。可宏观问题正在一般均衡里（本书的解读）。
+% 据: n21_ideal, n21_internal, n21_external, n21_assume, n21_ge
+
+按这份科学背景，在宏观经济学里，可以说尤其难找到完全令人信服的工具变量，理论模型因此历来作用更大\cite{nobel2021adv}。工具变量是只经由所研究的原因影响结果的变量（本书的解读）。按科学背景，2011 年的奖给了宏观经济学家萨金特与 Sims，奖的是相关的贡献\cite{nobel2021adv}。Nakamura 与 Steinsson 说，宏观里令人信服的自然实验少之又少，又很少正好是我们要的实验\cite{ns2018}。
+% 据: n21_macro, n21_2011, ns_few, ns_extval
+
+地区比较是一种折中（本书的概括）。\chref{ch:multipliers}讲过，地区乘数的估计看来正渐渐集中在 1.5 附近，只是很不精确\cite{delong2012}。按 Nakamura 与 Steinsson 的讲稿，地区财政乘数的估计集中在 1.5—2.0\cite{ns2018}。他们自己用军事采购估计，州一级是 1.43，地区一级是 1.85\cite{ns2018}。
+% 据: ns_local, ns_143
+
+总量的估计相差很大（本书的概括）。按他们的讲稿，Barro 与 Redlick 用战争估计，政府购买乘数是 0.6—0.7\cite{ns2018}。布兰查德（Olivier Blanchard，1948 年生）与 Perotti 用结构向量自回归，产出 15 个季度后最多升 1.3，标准误很大\cite{ns2018,loc57}。
+% 据: ns_barro, ns_bp, ns_bpse
+
+他们说，地区乘数不等于总量乘数\cite{ns2018}。州不用为支出付钱，钱来自联邦\cite{ns2018}。支出会外溢到别的州，货币政策也不对单个地区作反应\cite{ns2018}。可他们认为，相对的乘数也许正好能区分相互竞争的模型\cite{ns2018}。
+% 据: ns_notsame, ns_finance, ns_spill, ns_mp, ns_relative
+
+\begin{compare}{微观识别与宏观识别}{最低工资（Card 与 Krueger）}{货币紧缩（Romer 与 Romer 1989）}
+\cmprow{变动从哪里来}{新泽西州提高最低工资\cite{nobel2021adv}}{美联储为降低通胀而有意紧缩\cite{romer1989}}
+\cmprow{对照}{宾夕法尼亚东部，最低工资没有变\cite{nobel2021adv}}{按失业率与工业生产自身的历史作的预测\cite{romer1989}}
+\cmprow{样本}{410 家快餐店\cite{nobel2021adv}}{二战以后的六个日期\cite{romer1989}}
+\cmprow{最大的疑问}{能否推广到别的人群与情境\cite{nobel2021adv}}{挑日期的偏差，以及与石油冲击等别的冲击相关\cite{romer1989,ns2018}}
+\cmpsum{一边样本多、对照清楚，却难推到整个经济；一边回答的正是总量的问题，样本却只有几个（本书的概括）。}
+\end{compare}
+% 据: n21_ck, n21_pa, n21_410, n21_external, rr_dates, rr_unemp, rr_history, rr_six, rr_bias, ns_oil
+
+\begin{case}{以色列与巴西 · 1985—1994 · 稳定计划能当实验吗}
+\chref{ch:hyperinflation}讲过几个稳定计划（本书的概括）。以色列 1985 年 7 月初开始的计划，核心是大砍预算，目标是让赤字比 1984/85 财年少 15 亿美元\cite{boi1985}。汇率冻结以工资冻结为条件，经济中大部分价格也被冻结\cite{boi1985}。月通胀 1985 年 8—12 月降到 2.7\%，1986 年 1—4 月只有 1.3\%\cite{boi1985}。
+
+巴西 1986 年 2 月底推出克鲁扎多计划，物价暂时冻结\cite{boughton2001}。爬行钉住的汇率停了，财政政策基本没变\cite{boughton2001}。计划失败以后，巴西经过一段不稳的通胀，最后陷进恶性通胀\cite{kiguel1992}。1994 年 2 月 28 日，当局宣布了后来所称的雷亚尔计划\cite{boughton2012}。指数化的办法立即推出，等它年中全面运转，再发行新货币雷亚尔\cite{boughton2012}。月通胀从 1994 年 6 月的 47\% 降到八个月以后的略高于 1\%\cite{boughton2012}。
+
+这些计划都是一揽子方案，财政、汇率、工资与物价同时变（本书的解读）。以色列成功、克鲁扎多失败，最显眼的差别是财政，可两者别的成分也不同（本书的解读）。\chref{ch:hyperinflation}的争论里，Kiguel 与 Liviatan 说，削减赤字对短期乃至中期压低通胀是必要的，却不充分\cite{kiguel1992}。萨金特 1983 年的《四次大通胀的结束》，分析的也是欧洲历史上的几次恶性通胀\cite{nobel2011adv}。几次实验，许多成分同时变，这样的证据只能缩小争论，难以了结争论（本书的解读）。
+% 据: adv_four
+\end{case}
+
+\section{校准、估计与预测}\label{sec:evidence-forecast}
+
+另一条路，是先写出完整的模型，再拿数据来比（本书的概括）。\chref{ch:rbc}讲过，基德兰德（Finn E. Kydland，1943 年生）与普雷斯科特（Edward C. Prescott，1940—2022）用校准定参数\cite{loc49}。科学院说，校准显然是一种简单的估计，只是它用的是微观数据与长期的宏观数据\cite{nobel2004adv}。基德兰德说，模型对答案已知的问题，也应当给出大致正确的答案\cite{kydland2004}。
+
+估计后来也做到了（本书的概括）。Sims 说，Christiano、Eichenbaum 与 Evans 2005 年建成一个完整的动态随机一般均衡模型\cite{sims2011}。它能重现结构向量自回归里货币冲击的反应\cite{sims2011}。Smets 与 Wouters 进一步说明，可以用贝叶斯方法估计它的参数并刻画不确定性\cite{sims2011}。Sims 说，他们终于实现了 Haavelmo 的计划\cite{sims2011}。
+% 据: sl_cee, sl_reproduce, sl_sw, sl_delivered
+
+他也说，现有的这类模型参数太少\cite{sims2011}。Smets 与 Wouters 2007 年的美国模型用 7 个变量，有 37 个自由参数\cite{sims2011}。贝叶斯向量自回归的拟合比它好得多\cite{sims2011}。这些模型没有预测到不久前的金融崩溃与衰退\cite{sims2011}。他说，问题不在有误差，也不在误差的大小，而在误差大到模型认为几乎不会发生\cite{sims2011}。
+% 据: sl_tight, sl_37, sl_bvar, sl_crash, sl_notexist, sl_never
+
+样本里拟合得好，不等于能预测（本书的概括）。\chref{ch:floating}讲过，Meese 与 Rogoff 1983 年比较了各种汇率模型的样本外预测，即用估计时没有用过的数据检验预测。时间序列模型与向量自回归也没有更好，远期汇率的预测也不比随机游走强\cite{meeserogoff1983}。
+
+美联储怎样看自己的预测？\chref{ch:inflation21}讲过《经济预测摘要》。Reifschneider 与 Tulip 2017 年在美联储的讨论稿里，用历史的预测误差衡量不确定性\cite{rt2017}。\textbf{均方根误差}（root mean squared error）是预测误差平方的平均再开方（本书的解读）。他们说，摘要报告的是过去 20 年里一组主要的公私预测者实时预测的均方根误差\cite{rt2017}。
+% 据: rt_date, rt_20
+
+按他们的计算，4 个季度以上的期限，消费物价通胀的均方根误差稳定在约 1 个百分点\cite{rt2017}。实际 GDP 约 2 个百分点\cite{rt2017}。失业率与 3 个月国库券利率的预测，期限越长越不准，均方根误差最后到 2 与 2.75 个百分点\cite{rt2017}。他们举例说，设预测的失业率几年里都在 5\% 附近，通胀是 2\%\cite{rt2017}。按过去误差的大小，失业率升到 7\% 或者降到 3\%，都不该意外\cite{rt2017}。更长期的预测，几乎解释不了历史数据的变动\cite{rt2017}。
+% 据: rt_cpi, rt_gdp, rt_bill, rt_ur, rt_5, rt_7or3, rt_little
+
+\section{练习：评估一项宏观证据}\label{sec:evidence-practice}
+
+读到一项宏观证据，可以问四个问题（本书的概括）。变动从哪里来，是不是对经济状况的反应？对照是什么？样本有几个？结果能推到别的时间与地方吗？本书的几条证据，可以拿来练习（本书的设定）。
+
+第一问，可以用\chref{ch:multipliers}的税收（本书的设定）。\chref{ch:multipliers}讲过，为削减继承下来的赤字而加税，对产出的作用看来比为长期原因而加税小得多。变动的原因不同，作用就不同，所以要先问变动从哪里来（本书的解读）。
+
+第二问与第三问，可以用\chref{ch:demography}的争论（本书的设定）。\chref{ch:demography}讲过，两场争论都只能拿同一段历史作证。日本先老了，可它只是一个国家，对照只能是别的国家的同一段时间（本书的解读）。
+
+第四问，可以用\chref{ch:ratex}的模拟与\chref{ch:rbc}的技术冲击（本书的设定）。\chref{ch:ratex}讲过，回归线在样本期里很好用，政策一变就失效了。\chref{ch:rbc}讲过 Galí 用结构向量自回归检验技术冲击的结果。科学院说，这类方法的结果对设定的细节敏感，却也让人怀疑基德兰德与普雷斯科特原来的发现能否推广\cite{nobel2004adv}。一个设定、一个时期里成立的结果，换了设定或时期未必成立（本书的解读）。
+
+\section{争论}\label{sec:evidence-debate}
+
+\subsubsection{货币政策的意外是不是波动的主要来源}
+
+一方说是（本书的概括）。Romer 与 Romer 1989 年说，他们定义极窄的货币冲击，能解释战后去趋势失业率变动的五分之一以上\cite{romer1989}。他们的测度几乎肯定只抓到需求波动的一小部分，所以结果强烈地表明，需求扰动是战后波动的主要来源之一\cite{romer1989}。
+% 据: rr_fifth, rr_small, rr_primary
+
+另一方说不是（本书的概括）。Sims 在演讲末尾总结说，货币政策的忽松忽紧不是周期波动的主要来源\cite{sims2011}。Ramey 2016 年说，若把联邦基金利率的新息当作货币冲击，它最多解释产出方差的 8\% 与工时方差的 18\%\cite{ramey2016}。她的样本是 1954—2005 年\cite{ramey2016}。两方量的东西不同，一边是失业率的变动，一边是预测误差的方差（本书的解读）。
+% 据: sl_erratic, ra_ffr, ra_sample
+
+两方各有回应。Romer 与 Romer 2004 年已经说，用不合适的测度，可能掩盖本来存在的关系\cite{romer2004}。他们的新序列的作用，比常规指标的大得多，也快得多\cite{romer2004}。他们 1989 年也已经承认，事后凭判断挑冲击，可能有不自觉的偏差\cite{romer1989}。
+% 据: r4_obscure, r4_stronger, rr_bias
+
+Sims 在同一次演讲里也说，他 1986 年的反应看来合理，本身就是识别策略的一部分\cite{sims2011}。Ramey 在同一章里也说，货币冲击的产出作用，最好的证据仍是弗里德曼与施瓦茨那样的历史案例\cite{ramey2016}。另一类是不含最近几十年的样本估计的时间序列模型\cite{ramey2016}。她说，货币政策越来越有系统，真正的货币冲击如今很少；这对计量识别是坏消息，对经济政策是好消息\cite{ramey2016}。她的结论是，货币政策可以有大作用，但货币冲击很可能已不是宏观不稳定的重要来源\cite{ramey2016}。至今没有定论。
+% 据: sl_reasonable, ra_best, ra_scope, ra_rare, ra_goodnews, ra_nolonger
+
+\subsubsection{卢卡斯批判以后，历史数据还能不能评估政策}
+
+一方说不能（本书的概括）。\chref{ch:ratex}讲过，卢卡斯（Robert E. Lucas Jr.，1937—2023）1976 年要论证，用当时的计量模型做的模拟，原则上提供不了政策变化实际后果的任何有用信息\cite{lucas1976,loc48}。他的结论是，能拿来作科学的定量政策评价的，只有不同政策规则的后果之间的比较\cite{lucas1976}。
+
+另一方说能（本书的概括）。按 Sims 的转述，这个故事是，决策者用计量模型按政策变量的路径推算经济，至多无用，最坏可能就是 1970 年代美国通胀的来源\cite{sims2011}。他说，这个故事被广泛相信，几乎让学界对计量政策模型的兴趣完全停掉，可它其实没有经验上的支持\cite{sims2011}。他说，1970 年代菲利普斯曲线的负相关确实消失了，但很快就反映在凯恩斯主义的政策模型里\cite{sims2011}。通胀上升，也不是有意沿着稳定的菲利普斯曲线往上爬\cite{sims2011}。他说，政策的变动应当看作随机变量的实现\cite{sims2011}。
+% 据: sl_useless, sl_shutdown, sl_nosupport, sl_disappear, sl_reflected, sl_notclimb, sl_random
+
+两方各有回应。\chref{ch:ratex}讲过，卢卡斯 1976 年已经说，计量的菲利普斯曲线大致预测了当时这场通胀的初期，却预测不了这场通胀引起的曲线的不利移动\cite{lucas1976}。萨金特一方也找到了用数据的办法（本书的概括）。按科学院的新闻稿，萨金特说明了怎样用结构宏观计量分析政策的永久改变\cite{nobel2011pr}。住户与企业的预期随经济一起调整时，这种方法也能用\cite{nobel2011pr}。
+% 据: pr_sargent, pr_adjust
+
+Sims 在同一次演讲里也说，这一派强调为政策行为建模，是有价值的\cite{sims2011}。他说，理性预期的批判对政策建模的影响，几十年里破坏多于建设\cite{sims2011}。可他也说，自己的这个论点无疑仍有些争议\cite{sims2011}。至今没有定论。
+% 据: sl_valuable, sl_destructive, sl_controv
+
+\begin{deeper}[史料说明]
+Romer 与 Romer 1989 年的论文，本书用的是 Christina Romer 网页上的扫描本\cite{romer1989}。它的文字层把词连在一起，引文按印刷的写法录入，去掉空格与连字符以后在所在页找到。Nakamura 与 Steinsson 2018 年在《经济展望杂志》上的论文，本书没有取得，用的是他们同年 2 月的讲稿\cite{ns2018}。讲稿的一页常分几次显示，本书按 PDF 的页码引。
+% 据: ns_date
+
+Sims 1972、1980、1986 与 1989 年的论文，Mehra 的论文，Haavelmo、丁伯根与凯恩斯的原作，本书都没有读，对它们的介绍据 Sims 的演讲\cite{sims2011}。Card 与 Krueger 的研究据 2021 年诺奖的科学背景\cite{nobel2021adv}。Christiano 等人与 Smets 和 Wouters 的模型据 Sims 的演讲\cite{sims2011}。Barro 与 Redlick、布兰查德与 Perotti、Hoover 与 Perez 的结果，据 Nakamura 与 Steinsson 的讲稿\cite{ns2018}。Cochrane 1994 年的话据 Ramey 的综述\cite{ramey2016}。
+
+Ramey 的综述用的是她网页上的更正版\cite{ramey2016}。失业率的年平均据《总统经济报告》2000 年版的表 B-33；1947 年有两行，本书用 16 岁及以上的那一行\cite{erp2000}。《经济预测摘要》用的是美联储网站的无障碍版网页\cite{sep2026}。英文的史料，正文里的中文是本书的翻译。
+\end{deeper}
+
+\section{今天还剩什么}\label{sec:evidence-legacy}
+
+\textbf{开头的问题。}宏观经济学只有一个地球、一段历史，怎样判断一个理论是对的？只有一段历史，就要找历史里像实验的地方：政策出于别的原因变动的时候，或者地区之间的差别（本书的概括）。找到了，还要问能不能推广（本书的解读）。Cochrane 1994 年发现，流行的候选冲击，没有一个能解释经济波动的大部分\cite{ramey2016}。他提出，我们也许永远不知道波动的根本原因\cite{ramey2016}。Ramey 2016 年再问这个问题，她的回答是否\cite{ramey2016}。她说，虽然还有很长的路，进步是实在的\cite{ramey2016}。
+% 据: ra_none, ra_cochrane, ra_no, ra_far
+
+按她的分解，三种财政冲击、三种技术冲击与联邦基金利率的冲击，合起来解释产出与工时方差的 63\%—79\%\cite{ramey2016}。期限是 4—20 个季度\cite{ramey2016}。她也说，还要做多得多的工作，检验识别假定是否可信\cite{ramey2016}。
+% 据: ra_seven, ra_6379, ra_more
+
+\textbf{预测的误差。}2026 年 12 月 9 日是星期三（本书的核对）。这天美联储的《经济预测摘要》里，2029 年失业率的中位预测是 4.2\%\cite{sep2026}。按 2006—2025 年预测的均方根误差，误差是正负 2.0 个百分点\cite{sep2026}。按摘要的说明，在一定的假定下，实际结果落在这样的区间里的概率约是 70\%\cite{sep2026}。2029 年的区间从 2.2\% 到 6.2\%\cite{sep2026}。误差与 Reifschneider 和 Tulip 算的失业率的 2 个百分点一样（本书的核对）\cite{rt2017}。2027 年实际 GDP 增长的中位预测是 2.5\%，误差是正负 1.8 个百分点\cite{sep2026}。
+% 据: sep_date, sep_ur, sep_rmse, sep_err, sep_70, sep_band, sep_gdp
+
+\textbf{天气预报。}Nakamura 与 Steinsson 拿气象学打比方\cite{ns2018}。从前人们向雨神祈祷，如今人们看天气频道\cite{ns2018}。他们说，今天宏观的政策讨论很意识形态化，因为证据不够有说服力\cite{ns2018}。他们希望将来扎实的经验知识，能让政策讨论基于证据，而不是信念\cite{ns2018}。Sims 说，新的共识也还有不确定性，前沿的模型仍有大缺口\cite{sims2011}。他的演讲以一句话结束：要做的还很多\cite{sims2011}。
+% 据: ns_rain, ns_weather, ns_ideol, ns_future, sl_gaps, sl_remains
+
+\begin{takeaways}
+\begin{itemize}
+\item 政策随经济的状况而变。央行逆风而行时，产出对利率的回归低估加息的作用，甚至看不出关系（本书的推导）。
+\item Sims 1980 年用向量自回归发现，货币存量的变化大部分能用过去的利率预测；结构向量自回归靠时间先后等假定识别，Ramey 说这些假定不像乍看那样无害。
+\item Romer 与 Romer 1989 年按美联储当时的记录找出六次有意的紧缩，此后工业生产平均最终下降 12\%；他们承认事后挑日期可能有不自觉的偏差。
+\item 自然实验的内部有效性强；宏观里令人信服的自然实验很少，地区乘数也不等于总量乘数。
+\item 样本里拟合得好，不等于能预测。按美联储的预测误差，2029 年失业率的 70\% 区间是 2.2\% 到 6.2\%。
+\end{itemize}
+\end{takeaways}
+
+\begin{selfcheck}
+\begin{enumerate}
+\item 按式~\eqref{eq:evidence-ols}，央行不对$u$作反应（$a=0$）时，斜率是多少？
+\item 按\exref{ex:evidence-ols}，$a=1$时为什么回归看不出关系？
+\item 按式~\eqref{eq:evidence-ols}，取$b=0.5$，$\sigma_u=1$，$\sigma_e=2$，$a=1$，斜率是多少？
+\item Romer 与 Romer 1989 年为什么只看紧缩，不看扩张？
+\item 按 2026 年 12 月的《经济预测摘要》，2029 年失业率的中位预测加减均方根误差，区间是多少？
+\end{enumerate}
+\end{selfcheck}
+
+\begin{answers}
+\item $-b$，回归得到真实的作用（本书的推导）。
+\item 央行的反应恰好抵消了加息的作用，偏差$0.5$与$-b=-0.5$相加为零（本书的计算）。
+\item $-0.5+1/(1+4)=-0.3$（本书的计算）。
+\item 战后转向扩张，几乎总是为了止住产出的下降，与产出的走向分不开\cite{romer1989}。
+\item $4.2\pm2.0$，即 2.2\% 到 6.2\%（本书的计算）。
+\end{answers}
+
+本章的每一种方法，都默认数据本身是对的（本书的解读）。可数据也是人编的，有时还为政治服务（本书的解读）。苏联、毛泽东时期和纳粹时期的统计能信多少？前现代的 GDP 怎样重建？

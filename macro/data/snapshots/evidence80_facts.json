@@ -1,0 +1,96 @@
+{
+ "title": "How to tell whether a macro theory is right: quotations of the Royal Swedish Academy of Sciences' press release of 10 October 2011 and its scientific background on the prize of 2011; Sims's Prize Lecture of 8 December 2011; Romer and Romer (NBER Macroeconomics Annual 1989; American Economic Review, September 2004); Ramey (Handbook of Macroeconomics, vol. 2A, 2016); Nakamura and Steinsson's slides 'Identification in Macroeconomics' (February 2018); the prize committee's scientific background of 11 October 2021; Reifschneider and Tulip (FEDS 2017-020); the Federal Reserve's Summary of Economic Projections of 9 December 2026",
+ "source": "www.nobelprize.org; eml.berkeley.edu; econweb.ucsd.edu; www.federalreserve.gov",
+ "url": "https://www.nobelprize.org/prizes/economic-sciences/2011/press-release/",
+ "series": "id, dynasty (美国), year (of the document, or of the fact it states), year_note, value (the numbers the quotation prints, ';'-separated, numbers in words included, read by checks/check_ch80.py), unit, numeral, file (the key of the document in 'sources'), juan (the printed page and the PDF page for the PDFs: 'p. N (PDF p. M)', 'unnumbered (PDF p. N)' for an unnumbered page, 'slide N (PDF p. M)' for Nakamura and Steinsson's slides; 'web page' for the pages), quote (verbatim from the text of the page or the text layer of the PDF), note (where the row stands in its document, who speaks)",
+ "retrieved": "2026-12-18",
+ "license": "The press release and the two scientific backgrounds of NobelPrize.org: https://www.nobelprize.org/; short excerpts in Chinese translation, the source named. Sims's Prize Lecture (NobelPrize.org; Nobel lectures are copyright of the Nobel Foundation): short phrases in Chinese translation only, otherwise paraphrased, the pages cited. The Federal Reserve Board's discussion paper and Summary of Economic Projections, in the public domain (Federal Reserve Board: 'Unless otherwise indicated, information on Board's website is in the public domain and may be copied and distributed without permission. Please cite to the Board as the source of the information.' (row frb_public of latamdebt_facts)). Papers in copyright, read in the copies their authors host: Romer and Romer (1989, the reprint of the NBER Macroeconomics Annual on Christina Romer's page; 2004, the American Economic Review's pages on David Romer's page), Ramey (2016, '© 2016 Elsevier B.V. All rights reserved.', the corrected chapter on her page) and Nakamura and Steinsson's slides on Nakamura's page: short phrases in Chinese translation only, otherwise paraphrased, with the pages cited. The copies read are not committed. No figure, chart or table of any source is reproduced: the figures of Chapter 80 draw the Economic Report of the President (evidence80_unemp, a work of the United States government) and the book's own simulation. No row quotes an e-mail address, a telephone number, a street address or an affiliation, contact, acknowledgement or dedication line: the authors' e-mail addresses of Romer and Romer (2004) and of Reifschneider and Tulip, the acknowledgements of the papers, the affiliation line of the slides, the address and telephone of the Academy, and the press release's contacts, birthplaces and universities are left out (only Sargent's year of birth is used).",
+ "used_in": [
+  80
+ ],
+ "fetch": "data/fetch/evidence80.py",
+ "citation": "Each row is cited to its document in the bibliography block of Chapter 80 (references_zh.tex): nobel2011pr, sims2011, romer1989, romer2004, ramey2016, ns2018, nobel2021adv, rt2017, sep2026; the scientific background of 2011 (adv2011_80) is the item nobel2011adv of Chapter 54's block.",
+ "notes": "Every quotation is copied from the text of its document as data/fetch/verify_web_quotes.py extracts it (tags removed from the HTML pages; pdftotext with and without -layout for the PDFs; whitespace, quotes, dashes, ligatures and Unicode compatibility forms normalized, words hyphenated at a line end joined), and each PDF quotation was found on the one PDF page its juan column gives. Romer and Romer (1989) is a scan whose text layer runs words together (format image): each quotation is typed with the printed spacing and found on its page once spaces and hyphens are removed. Printed pages: Sims's lecture, printed page = PDF page; Romer and Romer (1989), PDF page + 120; Romer and Romer (2004), PDF page + 1054; Ramey (2016), PDF page + 70; the scientific background of 2021, the cover unnumbered and pages of figures unnumbered (PDF 3, 8, 10, 17, 30 are printed 1, 6, 8, 15, 28); the scientific background of 2011, PDF page - 2; Reifschneider and Tulip, two pages unnumbered, then PDF page - 2. Nakamura and Steinsson's slides number 65 slides on 70 PDF pages (a slide built up over several pages appears more than once): the juan column gives the slide and the PDF page. Readings of the numbers (checks/check_ch80.py): every figure a quotation prints, in order, unless READINGS names its figures; numbers in words count (WORDS); dates count as figures.",
+ "sources": {
+  "nobel11pr_80": {
+   "url": "https://www.nobelprize.org/prizes/economic-sciences/2011/press-release/",
+   "format": "html",
+   "sha256": "b7b725d9510ebbac6423807357615b39d4539668235ef0a6543a3e74a01f72e5",
+   "version": "The Royal Swedish Academy of Sciences, press release of 10 October 2011 on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2011 (NobelPrize.org web page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "simslec_80": {
+   "url": "https://www.nobelprize.org/uploads/2018/06/sims_lecture.pdf",
+   "format": "pdf",
+   "sha256": "88cbe371ff869ae9f89ed734d214e1ed800e7369630a9037c12a18af5cfe5ec3",
+   "version": "Christopher A. Sims, 'Statistical Modeling of Monetary Policy and Its Effects', Prize Lecture, December 8, 2011 (PDF on NobelPrize.org; printed page = PDF page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "adv2011_80": {
+   "url": "https://www.nobelprize.org/uploads/2018/06/advanced-economicsciences2011.pdf",
+   "format": "pdf",
+   "sha256": "0a4022b6171ddc32b1203fc61ebd1f9b30848bbf728323adfe2719f15fa4d144",
+   "version": "The Royal Swedish Academy of Sciences, 'Empirical Macroeconomics', scientific background on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2011 (PDF on NobelPrize.org; the copy Chapter 54 read, key adv2011_54)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "rr89_80": {
+   "url": "https://eml.berkeley.edu/~cromer/Reprints/MacroAnnual1989.pdf",
+   "format": "image",
+   "sha256": "4ac4c445c71961495dca8cf6757d758509a524fbd2edeeb55727596be29627cc",
+   "version": "Christina D. Romer and David H. Romer, 'Does Monetary Policy Matter? A New Test in the Spirit of Friedman and Schwartz', NBER Macroeconomics Annual 1989, vol. 4, pp. 121-170 (the reprint on Christina Romer's page at the University of California, Berkeley: a scan whose text layer runs words together; printed page = PDF page + 120; quotations typed with the printed spacing and found in the text layer of their page once spaces and hyphens are removed)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "rr04_80": {
+   "url": "https://eml.berkeley.edu/~dromer/papers/AER_September04.pdf",
+   "format": "pdf",
+   "sha256": "e63e3cfcd8ee34ac0e051e84a1d93bba6844a43a21f301ce0dcc841c4081482e",
+   "version": "Christina D. Romer and David H. Romer, 'A New Measure of Monetary Shocks: Derivation and Implications', American Economic Review 94(4), September 2004, pp. 1055-1084 (the journal's pages on David Romer's page at the University of California, Berkeley; printed page = PDF page + 1054)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "ramey16_80": {
+   "url": "https://econweb.ucsd.edu/~vramey/research/Shocks_HOM_Ramey_published_corrected.pdf",
+   "format": "pdf",
+   "sha256": "2d91610be5d16071b4a59b439cebb8826f4ef5ab37865b42d7addf3f5e4e54e0",
+   "version": "Valerie A. Ramey, 'Macroeconomic Shocks and Their Propagation', chapter 2 of the Handbook of Macroeconomics, vol. 2A, 2016, pp. 71-162 (the published chapter with corrections on Ramey's page at the University of California, San Diego; printed page = PDF page + 70)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "ns18_80": {
+   "url": "https://eml.berkeley.edu/~enakamura/papers/idmacro_slides.pdf",
+   "format": "pdf",
+   "sha256": "6999d94cdcaa399cdb1750da1952d7723b5c02f26ba9ab8cced3e3fc92144b92",
+   "version": "Emi Nakamura and Jón Steinsson, 'Identification in Macroeconomics', slides, February 2018 (PDF on Nakamura's page at the University of California, Berkeley; 65 slides on 70 PDF pages, a slide built up over several pages appearing more than once)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "nobel21_80": {
+   "url": "https://www.nobelprize.org/uploads/2021/10/advanced-economicsciencesprize2021.pdf",
+   "format": "pdf",
+   "sha256": "98dfb747608293cd1abd44e375c6987e862430b7344cc3e1c73e6b041a16a6ca",
+   "version": "The Committee for the Prize in Economic Sciences in Memory of Alfred Nobel, 'Answering Causal Questions Using Observational Data', scientific background on the Sveriges Riksbank Prize in Economic Sciences in Memory of Alfred Nobel 2021, 11 October 2021 (PDF on NobelPrize.org; the cover unnumbered, pages of figures unnumbered)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "rt17_80": {
+   "url": "https://www.federalreserve.gov/econresdata/feds/2017/files/2017020pap.pdf",
+   "format": "pdf",
+   "sha256": "0841fc646269bf7e21f6f18f59816444a1b38f23a122cf96323e8dc799578e39",
+   "version": "David Reifschneider and Peter Tulip, 'Gauging the Uncertainty of the Economic Outlook Using Historical Forecasting Errors: The Federal Reserve's Approach', Finance and Economics Discussion Series 2017-020, Board of Governors of the Federal Reserve System, February 24, 2017 (PDF; two pages unnumbered, then printed page = PDF page - 2)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  },
+  "sep26_80": {
+   "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+   "format": "html",
+   "sha256": "a0e67d40c789fc4d74228b2f8b6871e39071cc4a4e51a6369ed360a223949772",
+   "version": "Board of Governors of the Federal Reserve System, Summary of Economic Projections, December 9, 2026, accessible version (web page)",
+   "retrieved": "2026-12-18",
+   "user_agent": "curl/8.5.0"
+  }
+ }
+}
