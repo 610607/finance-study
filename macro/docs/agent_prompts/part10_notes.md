@@ -266,3 +266,10 @@ Notes for the later chapters:
 - An institution first named in a figure's labels (the DIA, William T. Lee) is named in the text before the figure.
 - Phrases a document's author asks not to cite (“preliminary draft, please do not cite”) are not used at all, even
   as background.
+- From the review: a debate needs each side's main argument, not only its method and the other side's test
+  (Bolt and others' "unmooring" and the price-income relationship; Bolt and van Zanden's two tests). A compare box's
+  rows must put each witness on the side it tests (satellites and partner data check the official numbers).
+- A conditional the source denies (China below subsistence "if growth were unchanged") is followed by what the source
+  found (Wu's lower growth), not left as a hypothetical.
+- An earlier chapter's pointer to this chapter that the chapter does not take up is removed in the earlier chapter, the
+  check's POINTERS list and FORWARD_REFS together.

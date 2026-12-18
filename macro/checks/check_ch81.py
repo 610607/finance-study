@@ -253,6 +253,7 @@ READINGS: dict[str, list[tuple[str, str]]] = {
     "g_2003": [("year |2003", "num"), ("March |2004", "num"), ("September |2004", "num"), ("almost |three", "word"),
                ("than |seven", "word")],
     "g_200002": [("years |2000", "num"), (", |2001", "num"), ("and |2002", "num"), ("than |two", "word")],
+    "m_best": [("the |two", "word")],
     "g_eleven": [("than |eleven", "word")],
     "g_date": [("Brussels, |8", "num"), (".|1", "num"), (".|2010", "num")],
 }
@@ -283,7 +284,7 @@ def read_text(rid: str, text: str) -> list[float]:
             FIGURES.findall(unicodedata.normalize("NFKC", text))]
 
 
-N_QUOTED = 144
+N_QUOTED = 151
 # printed page = PDF page + offset
 OFFSETS = {"harrison03_81": -2, "harrison11_81": -1, "bvz20_81": -1, "bijz18_81": -1, "martinez21_81": -2,
            "bea24_81": 0, "com2010_81": 0}
@@ -603,8 +604,18 @@ def military(F, Y, Q):
     said("战后到 1950 年代，公布的预算仍说真话", F["h3_1950s"][0])
     has("h3_1950s", "after the war and into the 1950s")
     s6 = F["h3_1960s"][0]
-    said("第二次从 1960 年代起。按 Harrison 2003 年的说法，到 1960 年代，官方发布的数与真数又分了家", s6, F["h3_date"][1], s6)
-    has("h3_1960s", "parted company again")
+    # 'by the 1960s': the second lie had begun by then (Harrison 2003 infers that it began some years before 1960)
+    said("第二次到 1960 年代已经开始。按 Harrison 2003 年的说法，到 1960 年代，官方发布的数与真数又分了家", s6, F["h3_date"][1], s6)
+    has("h3_1960s", "But by the 1960s", "parted company again")
+    assert "第二次从 1960 年代起" not in tex_text()
+    g = F["h3_1960gap"]
+    said("苏联官员 Masliukov 与 Glubokov 后来公布，1960 年的国防开支是 153 亿卢布，比当年官方预算的 93 亿多一半以上",
+         g[0], yi(g[1]), yi(g[3]))
+    has("h3_1960gap", "15.3 billion rubles", "more than 50 per cent larger", "9.3 billions")
+    assert g[1] / g[3] - 1 > g[2] / 100                                                     # 15.3 / 9.3 = 1.65
+    has("h3_before1960", "cannot have been created quickly", "some years before 1960")
+    said("差距这样大，不可能很快形成，Harrison 由此推断，欺骗在 1960 年以前几年就开始了", F["h3_before1960"][0])
+    assert F["h3_before1960"][0] == g[0] == s6
     has("hv_why", "According to former Soviet officials", "to influence the climate of arms control and armament negotiations")
     said("为什么又说谎？按前苏联官员的说法，理由与 1930 年相同，为的是影响军控与军备谈判的气氛", F["hv_why"][0])
     assert F["hv_why"][0] == F["hv_geneva"][0]
@@ -615,7 +626,9 @@ def military(F, Y, Q):
     assert e[2] <= F["t_contemp"][0] <= e[3]
     nmp = "只算物质生产部门创造的价值，大部分服务被看作非物质生产，不算在内"
     told("ch02_accounts", nmp)
-    say("物质产品净值是计划经济核算的总产出。\\chref{ch:accounts}讲过，这套核算" + nmp)
+    told("ch02_accounts", "MPS 的“国民收入”只算物质生产部门创造的价值")       # NMP is the MPS's national income
+    has("h3_38", "net material product", "the Soviet national income was recalculated")
+    say("物质产品净值是计划经济核算里的国民收入。\\chref{ch:accounts}讲过，这套核算" + nmp)
     h = F["h3_38"]
     said("以 1980 年为例，国防拨款不过是物质产品净值的 3.8\\%", h[0], h[1])
     said("按西方的货物与服务口径，即国民生产总值重算，是 2.8\\%", h[2])
@@ -646,7 +659,7 @@ def disclosure(F, Y, Q):
          F["hv_impermissible"][0], month("hv_impermissible", "April"))
     has("hv_secretary", "central committee secretary for the defense industry"), has("hv_impermissible", "Beliakov reported a problem", "impermissible")
     has("hv_gosplan", "Gosplan (the planning board)")
-    say("国家计委即计划委员会")
+    say("国家计委即国家计划委员会")
     has("hv_artificial", "artificial formulation of a figure")
     say("他提议不公布实际的开支，而是人为地拟一个数")
     said("这个数要满足两条：包括已知的 200 亿卢布国防开支，占 GDP 的比例不比发达资本主义国家差", yi(F["hv_include20"][0]))
@@ -711,7 +724,7 @@ def outside(F, Y, Q):
     say("他也说，这份文件本身的真伪不能完全确定")
     said("已故的 Steinberg 给 1989 年定的上限是 1330 亿卢布", F["hv_may30"][1], yi(F["hv_steinberg"][0]))
     has("hv_steinberg", "The late Dmitri Steinberg", "upper limit")
-    said("按这个上限，国防的真实负担略高于苏联 GDP 的 15\\%", F["hv_steinberg15"][0])
+    said("Harrison 说，按这个上限，国防的真实负担略高于苏联 GDP 的 15\\%", F["hv_steinberg15"][0])
     has("hv_steinberg15", "just over 15 percent")
 
 
@@ -752,12 +765,14 @@ def fraud(F, Y, Q):
     say("Harrison 说，这很可能是事情败露的一个原因")
     has("p_mean", "before the courts", "under party control")
     say("Harrison 用了两组案件，一组是法院审理的，一组是党的监察查处的")
-    said("虚报的数量平均是计划的 25\\% 与 22\\%", *F["p_mean"])
+    said("查出来的案件里，虚报的数量平均是计划的 25\\% 与 22\\%", *F["p_mean"])
     has("p_lowlevel", "pervasive but low-level"), has("p_toleration", "Toleration was the norm", "punished lightly and unsystematically")
-    say("他认为，这些数据表明，未被发现的虚报普遍存在，但程度不高", "宽容是常态，查出的多数案件按违纪处理，罚得轻，也没有章法")
+    say("他认为，这些数据提示，未被发现的虚报普遍存在，但程度不高", "宽容是常态，查出的多数案件按违纪处理，罚得轻，也没有章法")
     said("按 Harrison 的转述，Nove 1956 年提出了同等作弊的定律", F["p_nove"][0])
     has("p_nove", "law of \"equal cheating.\""), has("p_nove2", "falsify more in one year than in another")
-    say("就整个经济而言，没有理由认为经理与会计某一年比另一年作假更多，增长率因此不大会被夸大")
+    has("p_level", "surely lead to overstatement of the level of Soviet output")
+    say("未被发现的虚报一定会让苏联产出的水平偏高",
+        "可是 Nove 说，就整个经济而言，没有理由认为经理与会计某一年比另一年作假更多，增长率因此不大会被夸大")
     has("p_untested", "never tested against hard evidence")
     say("Harrison 说，这条定律从没拿硬证据检验过")
     has("p_verdict", "unlikely source of bias in long run growth rates", "year-on-year variation")
@@ -788,10 +803,12 @@ def growth(F, Y, Q):
     told("ch43_planned", "据他们所知，修正的具体做法没有文字记录")
     say("据 Meng 等人所知，修正的具体做法没有文字记录")
     told("ch43_planned", "决议没有公布死亡人数，学者的估计相差一倍以上")
-    say("饥荒死了多少人，决议没有公布死亡人数，学者的估计相差一倍以上")
+    rs = "中共中央 1981 年的历史决议"
+    said("饥荒死了多少人？" + rs + "没有公布死亡人数，学者的估计相差一倍以上", *told("ch43_planned", rs))
     say("纳粹德国藏的，是再军备的钱从哪里来（本书的解读）")
     for w in ("纳粹德国用 MEFO 票据在预算以外为再军备筹钱",
               "承接军备订单的厂商开出汇票，由一家叫冶金研究有限公司（Metallurgische Forschungsgesellschaft，简称 MEFO）的公司承兑",
+              "德国的物价是用命令压住的", "东西少了，人就排队，就分配，就到黑市上去买", "物价指数量的是标价，这些它都量不到",
               "它的一大好处是在再军备的头几年可以保密", "账上没有单列 MEFO 票据，按董事们的备忘录，它们在票据这一栏里"):
         told("ch30_alternatives", w)
         say(w)
@@ -800,16 +817,20 @@ def growth(F, Y, Q):
     m = "到 1938 年 4 月 1 日停用时，在外的 MEFO 票据有 120 亿帝国马克"
     said(m, *told("ch30_alternatives", m))
     say("帝国马克是德国的货币单位。")
-    say("苏联、纳粹德国与下面要讲的希腊，藏的都有军费（本书的解读）")
+    say("的公司承兑\\cite{nca1946b}。承兑，就是答应到期付款。")
+    say("物价也量不准（本书的概括）。\\chref{ch:alternatives}讲过，德国的物价是用命令压住的。")
+    say("苏联、纳粹德国与下面要讲的希腊，账上都没有记全军费（本书的解读）")
     gm = F["g_military"]
     said("苏联两次压低军事预算，纳粹德国把再军备的钱放在预算以外，希腊 2000—2003 年少记了军费", *gm)
     has("g_military", "Under-recording of military expenditures")
-    say("军费本来就保密，外人难以核对，最容易藏（本书的解读）")
+    say("军费本来就保密，外人难以核对，最容易少记（本书的解读）")
 
 
 def premodern(F, Y, Q):
-    for w in ("1820 年以前的人均 GDP 都是估计出来的", "国际元是一种为跨国比较设计的记账单位"):
-        said("\\chref{ch:divergence}讲过，" + w, *told("ch21_divergence", w))
+    w = "1820 年以前的人均 GDP 都是估计出来的"
+    said("\\chref{ch:divergence}讲过，" + w, *told("ch21_divergence", w))
+    w = "国际元是一种为跨国比较设计的记账单位"
+    said("那一章也讲过，" + w, *told("ch21_divergence", w))
     say("把各国的估计放在一起比，要一个共同的单位。")
     p = F["m_project"]
     said("Maddison 项目延续的，是 Angus Maddison 在 1990 年代与 2000 年代初对长期增长所作的综合", *p)
@@ -820,7 +841,8 @@ def premodern(F, Y, Q):
          F["m_month"][0], e[0])
     has("m_extrap", "extrapolated to earlier and later years", "growth rates from country National Accounts")
     say("写成式子（本书的设定），")
-    said("$y_{i,1990}$是$i$国 1990 年按购买力平价折算的人均 GDP，$q_{i,t}$是它的人均实际 GDP 的物量指数", e[0])
+    said("$y_{i,1990}$是$i$国 1990 年按购买力平价折算的人均 GDP，$x_{i,t}$是它的人均实际 GDP 的物量指数", e[0])
+    assert "q_{i,t}" not in tex_text()                                                     # q is the real exchange rate (appendix)
     has("m_assume", "changes in PPPs over time are well-approximated by relative inflation rates")
     say("这个办法暗含一个假定：购买力平价随时间的变化，可以用各国通胀率之差来近似")
     rp = "一段时间里汇率的百分比变化，恰好抵消两国在同一时期的通胀率之差"
@@ -838,8 +860,11 @@ def premodern(F, Y, Q):
     said("按 Bolt 等人 2018 年的说法，2005 年的购买力平价公布时，中国相对美国的价格涨了很多，人均 GDP 比按早先的价格估计的低约 40\\%",
          F["r_month"][0], *c)
     has("r_china40", "around 40% lower", "based on earlier price estimates")
+    f5 = F["m_2005"]
+    has("m_2005", "consensus arose about the 2005 shortcomings", "most of which were corrected for in the 2011 ICP round")
+    said("按 Bolt 与 van Zanden 的说法，此后各方逐渐认为 2005 年的数有缺陷，大部分在 2011 年的一轮里改正了", f5[1], f5[2])
     d = F["r_china23"]
-    said("2011 年中国相对美国的价格比 1990 年高得多，按购买力平价调整的人均收入因此低 23\\%", d[0], d[1], d[3])
+    said("可 2011 年中国相对美国的价格比 1990 年高得多，按购买力平价调整的人均收入因此低 23\\%", d[0], d[1], d[3])
     has("r_china23", "substantially higher in 2011 compared to 1990", "by 23%")
     say("外推得太远，怎样发现？一个检验是生存线（本书的概括）")
     s = F["m_subs"]
@@ -851,7 +876,17 @@ def premodern(F, Y, Q):
     assert abs(m[0] / m[2] * 100 - m[3]) < 0.5                                            # 184 / 17,872 = 1.0%
     has("r_china1950", "very close to subsistence around 1950")
     said("按 Bolt 等人 2018 年的说法，中国原来的估计在 1950 年前后已经很接近生存线", F["r_month"][0], F["r_china1950"][0])
-    said("按外推法，2011 年低了 23\\%，1950 年也低 23\\%，就可能落到生存线以下", d[0], d[3], F["r_china1950"][0], d[3])
+    said("若增长率照旧，按外推法，2011 年低了 23\\%，1950 年也低 23\\%，就可能落到生存线以下", d[0], d[3], F["r_china1950"][0], d[3])
+    say("增长率并没有照旧（本书的概括）")
+    wu = F["m_wu"]
+    said("Bolt 与 van Zanden 2020 年按 Wu（2014）的估计更新了中国的序列", F["m_month"][0], wu[0])
+    has("m_wu", "based on Wu (2014)", "on average lower growth between 1952 and 2011 than the previous (official) estimates")
+    said("按这些估计，1952—2011 年中国的平均增长低于此前的官方数", wu[1], wu[2])
+    has("m_plausible", "from the lower 2011 per capita income level", "lower growth rates leads to plausible")
+    said("从较低的 2011 年水平，按较低的增长往回推，得到的历史收入是可信的", F["m_plausible"][0])
+    has("m_never", "never falls substantially below subsistence", "also not for earlier periods")
+    say("中国的收入从来没有明显低于生存线，更早的时期也没有")
+    said("2011 年的水平低了，此前的增长也慢了，往回推的数就没有掉下去（本书的解读）", F["m_plausible"][0])
 
 
 def example_rebase(F, Y, Q):
@@ -960,6 +995,12 @@ def case_box(F, Y, Q):
     gr = greece()
     assert gr["b_before"] == (5.0, 3.7) and gr["b_after"] == (7.7, 12.5)
     said("更早的一次在 2004 年（本书的概括）", F["g_nov2004"][1])
+    has("g_edp", "Excessive Deficit Procedure (EDP) notification tables", "covering the government deficit and debt data")
+    say("成员国按欧盟的过度赤字程序，把赤字与债务的表报给欧盟统计局，这叫通报")
+    rg = F["g_regulation"]
+    has("g_regulation", "provided for EDP notifications before 1 March and 1 September")
+    said("按当时的条例，通报的截止日是 3 月 1 日与 9 月 1 日", month("g_regulation", "March"), rg[2],
+         month("g_regulation", "September"), rg[3])
     g = F["g_2003"]
     said("按委员会的报告，2004 年 3 月与 9 月两次通报之间，2003 年的赤字上调了将近三个百分点", g[1], month("g_2003", "March"),
          month("g_2003", "September"), g[0])
@@ -974,6 +1015,8 @@ def case_box(F, Y, Q):
     mil, rev = sum(gr["mil"]), sum(gr["rev"])
     said("按报告的表 1，四年里军费一项合计 5.5 个百分点，占赤字修订合计 9.6 个百分点的一半以上", 1, mil, rev)
     assert mil / rev > 0.5
+    said("只有 2003 年，最大的一项是税收收入，0.9 个百分点（本书的核对）", 2003, F["g_t_tax"][0])
+    assert gr["largest"][3] == "tax" and F["g_t_tax"][0] == 0.9
     has("g_t_march", "March 2004"), has("g_t_mil", "Military expenditure"), has("g_t_sept", "September2004")
     d = F["g_nov2004"]
     said("2004 年 11 月 22 日，欧盟统计局公布了一份关于修订的详细报告", d[1], month("g_nov2004", "November"), d[0])
@@ -1007,7 +1050,7 @@ def _rare_level() -> None:
 
 
 def lights(F, Y, Q):
-    say("独裁国家的数字有没有系统地高估？Martinez 找了一个外部的证人，卫星拍到的\\textbf{夜间灯光}（night-time lights）")
+    say("专制国家的数字有没有系统地高估？Martinez 找了一个外部的证人，卫星拍到的\\textbf{夜间灯光}（night-time lights）")
     has("mz_ntl", "self-reported by governments and prone to manipulation", "recorded by satellites from outer space",
         "much less vulnerable")
     say("他说，GDP 由政府自报，容易被操纵，夜间灯光由外太空的卫星记录，不容易被操纵")
@@ -1021,7 +1064,8 @@ def lights(F, Y, Q):
     c = F["mz_35"]
     said("他的主要估计是，专制国家把每年的 GDP 增长夸大约 35\\%，真实的 2\\% 被报成 2.7\\%", *c)
     has("mz_35", "overstate yearly GDP growth by approximately 35%")
-    said("按他的式~(3)，$\\sigma=0.35$说的就是这个", 3, F["mz_sigma"][0])
+    say("也就是说，灯光增长一样多，越专制的国家报告的 GDP 增长越多（本书的解读）")
+    said("他的式~(3) 设专制国家报告的增长率是未经操纵的增长率的 $1+\\sigma$ 倍，$\\sigma=0.35$说的就是这个", 3, 1, F["mz_sigma"][0])
     has("mz_sigma", "σ equal to 0.35")
     assert F["mz_sigma"][0] * 100 == c[0]
     has("mz_components", "highly reliant on government-provided information", "investment and government spending")
@@ -1031,12 +1075,12 @@ def lights(F, Y, Q):
     has("mz_fiwexperts", "a team of analysts and country experts")
     has("mz_fiwrange", "lower values corresponding to a greater enjoyment of political rights and civil liberties")
     said("这个指数由一组分析人员与各国专家的评估编成，从 0 到 6，数越小，政治权利与公民自由越多", *F["mz_fiwrange"])
-    say("他按这个指数把国家分成不自由、部分自由与自由三类")
+    say("Freedom House 按这个指数把国家分成不自由、部分自由与自由三类")
     has("mz_unadj", "not free, partially free and free by Freedom House")
     u, a = F["mz_unadj"], F["mz_adj"]
     has("mz_period", "between 1992 and 2013")
     assert F["mz_period"] == s
-    said("按未调整的数据，三类国家这段时间的累计增长平均是 85\\%、76\\% 与 61\\%", *u)
+    said("按未调整的数据，三类国家在样本期里的累计增长平均是 85\\%、76\\% 与 61\\%", *u)
     said("调整操纵以后，分别是 55\\%、57\\% 与 56\\%", *a)
     assert u[0] > u[1] > u[2] and max(a) - min(a) < 3
     has("mz_assume", "should not be affected by a country's political regime")
@@ -1056,7 +1100,7 @@ def example_compound(F, Y, Q):
 
 
 def china(F, Y, Q):
-    say("中国的数字，是\\chref{ch:chinacredit}讨论过的（本书的概括）")
+    say("中国的数字也受到质疑（本书的概括）")
     w = "Chen、Chen、Hsieh 与 Song 2019 年说，地方政府完成增长与投资目标会得到奖励，因此有扭曲地方统计的动机"
     said("\\chref{ch:chinacredit}讲过，" + w, *told("ch72_chinacredit", w))
     told("ch72_chinacredit", "他们用两种办法重估 GDP")
@@ -1075,10 +1119,11 @@ def compare_box(F, Y, Q):
     say("\\begin{compare}{官方统计与重建估计}{官方统计}{重建估计}")
     say("\\cmprow{谁编}{政府的统计机构，用企业与地方的报表\\cite{martinez2021,harrison2011}}{研究者与情报机构，例如和平研究所、"
         "中央情报局、Maddison 项目\\cite{harrison2003,boltvanzanden2020}}")
-    say("\\cmprow{偏差从哪里来}{编者的动机：虚报、压低军费\\cite{harrison2011,harrison2009hoover}}{作者的假定：基准年、相对价格、"
-        "灯光与 GDP 的关系\\cite{boltvanzanden2020,martinez2021}}")
-    say("\\cmprow{能不能核对}{苏联的数据从不修订\\cite{harrison2011}}{各家相差很大，要靠独立的证人，例如卫星与伙伴国的数据"
-        "\\cite{martinez2021,fhs2019}}")
+    say("\\cmprow{偏差从哪里来}{测不准与口径之外，还有编者的动机：虚报、压低军费\\cite{harrison2011,harrison2009hoover}}"
+        "{作者的假定：基准年、相对价格、灯光与 GDP 的关系\\cite{boltvanzanden2020,martinez2021}}")
+    say("\\cmprow{能不能核对}{苏联的数据从不修订；今天可以拿独立的证人对照，例如卫星的灯光与伙伴国的进口"
+        "\\cite{harrison2011,martinez2021,fhs2019}}{各家相差很大，要拿生存线与早期独立的基准检验\\cite{boltvanzanden2020,bolt2018}}")
+    assert "要靠独立的证人，例如卫星与伙伴国的数据" not in tex_text()
     said("\\cmprow{苏联 1980 年的军费}{公布的拨款，占国民生产总值的 2.8\\%\\cite{harrison2003}}{和平研究所 7.9\\%，美国中央情报局 15.2\\%"
          "\\cite{harrison2003}}", 1980, F["t_contemp"][3], F["t_sipri"][3], F["t_cia"][3])
     say("\\cmpsum{官方的数有编者的动机，重建的数有作者的假定，用哪一个都要问清楚（本书的概括）。}")
@@ -1090,7 +1135,7 @@ def practice(F, Y, Q):
     part = t[t.index("\\section{练习：用数据以前问七个问题}"):t.index("\\section{争论")]
     assert part.count("\\item \\textbf{") == 7
     a = F["b_adv"]
-    say("\\item \\textbf{哪一个版本？}美国的预估数，平均要改一个多百分点；苏联的数据从不修订（本章）。")
+    say("\\item \\textbf{哪一个版本？}美国季度增长率的预估数，平均要改一个多百分点；苏联的数据从不修订（本章）。")
     assert 1 < a[1] < a[0] < 2
     h = F["h3_38"]
     said("\\item \\textbf{什么口径？}同一笔债，面值与市值不同（\\chref{ch:intro}）；苏联 1980 年的国防拨款，按物质产品净值是 3.8\\%，"
@@ -1101,7 +1146,10 @@ def practice(F, Y, Q):
     say("\\item \\textbf{谁编的，有什么动机？}厂长的奖金、地方官员的考核、政府的声誉（本章与\\chref{ch:chinacredit}）。")
     w = "两个版本同出一源，对得上并不证明登记完整（本书的解读）"
     told("ch43_planned", w)
-    say("\\item \\textbf{有没有独立的证人？}卫星的灯光、伙伴国的进口、和平研究所的估计。\\chref{ch:planned}讲过，" + w)
+    v = "官方的数字可以拿两个版本对照。"
+    told("ch43_planned", v)
+    say("\\item \\textbf{有没有独立的证人？}卫星的灯光、伙伴国的进口、和平研究所的估计。毛泽东时期的出生率与死亡率，"
+        "\\chref{ch:planned}讲过，" + v + w)
     say("\\item \\textbf{误差有多大？}Broadberry、Guan 与 Li 的 A 到 D 级（\\chref{ch:divergence}）；美国季度增长的平均绝对修订（本章）。")
     w = "官方统计的最后一个通胀数字是 2008 年 7 月的"
     told("ch01_intro", "津巴布韦")
@@ -1122,8 +1170,16 @@ def debate(F, Y, Q):
     r = F["r_36"]
     said("他们把 1950 年以前有收入估计的 77 个国家中 36 个的相对收入水平纳入了基准", r[2], r[1], r[0])
     has("r_36", "36 out of the 77 countries", "prior to 1950")
+    w = "富国价格水平更高"
+    told("ch05_external", w)
+    say("\\chref{ch:external}讲过，" + w + "。")
+    has("r_pricerel", "fairly similar to the modern-day, ICP-based relationship", "extrapolated data differs more notably")
+    say("按他们的比较，历史基准里价格与收入的关系，与今天国际比较项目的相当接近；按外推的数据，就差得较多")
+    has("r_unmoor", "risks ‘unmooring’ the resulting real GDP", "from underlying economic relationships")
+    say("他们说，依赖外推的序列，有让实际 GDP 与背后的经济关系脱钩的风险")
+    has("r_benefit", "An important benefit is that subsequent new")
     has("r_rewrite", "without these new numbers rewriting history", "only new historical research can rewrite (or affirm)")
-    say("他们说，国际比较项目的新数，不该改写历史，只有新的历史研究才能改写或确认现在的估计")
+    say("他们说，这样做的一个重要好处，是国际比较项目的新数并入以后不会改写历史，只有新的历史研究才能改写或确认现在的估计")
     said("另一方主张回到 1990 年（本书的概括）", F["m_stick"][0])
     has("m_sparked", "sparked a debate which eventually led to this new version")
     said("Bolt 与 van Zanden 2020 年说，Bolt 等人 2018 年的版本引起了争论，最终有了这个新版本", F["m_month"][0], F["m_sparked"][0])
@@ -1143,6 +1199,13 @@ def debate(F, Y, Q):
     has("m_both", "'perfect' but 'distant'", "'less than perfect' but 'early'", "sizeable biases")
     said("所以 Maddison 的 1990 年基准可能正是最好的折中", F["m_compromise"][0])
     has("m_compromise", "may well be the best compromise solution")
+    has("m_best", "certainly produces the best results in terms of the two tests", "predicts historical benchmarks rather well",
+        "(almost as good as the PWT approach)", "does not result in a high share of countries")
+    say("他们说，在他们做的两项检验里，它的结果肯定最好")
+    assert word("m_best", "two") == 2
+    has("m_pwt", "from the earliest available benchmark for each country", "using the PWT approach")
+    say("它预测历史基准相当准，几乎与另一种做法一样好，即从每个国家最早的基准往回推",
+        "收入低得不大可信、落在生存线以下的国家，比例也不高")
     said("他们的结论是，数据集的整体架构仍以 1990 年为基准", F["m_stick"][0])
     has("m_stick", "stick to the 1990 benchmark for the overall architecture")
     has("r_judgement", "drop below subsistence for sustained periods"), has("r_adjust", "judgmental adjustments",
@@ -1168,12 +1231,18 @@ def sources_box(F, Y, Q):
     said("Harrison 2003 年引的 Masliukov 与 Glubokov，作 772.942 亿卢布、占全国预算的 16.1\\%", F["h3_date"][1], g[1] / 100, g[2])
     has("h3_mg", "77 294.2 million rubles")
     assert abs(g[1] / 1000 - F["hv_773"][0]) < 0.05                                            # the same 77.3 billion
-    say("两者的分母可能不同，本书没有查清。卡塔耶夫与别利亚科夫的生卒年没有查到。")
+    say("两者的分母可能不同，本书没有查清。")
+    gdp = F["hv_773"][0] / (F["hv_gdpshare"][0] / 100)                                       # 77.3 bn is 8.4% of GDP
+    share = F["hv_steinberg"][0] / gdp * 100                                                  # 133 bn of a GDP of 920 bn
+    assert 14 < share < F["hv_steinberg15"][0], share                                         # 14.5% < 15%
+    said("按开头的 8.4\\% 推算，Steinberg 的上限约合 GDP 的 14.5\\%，略低于 Harrison 说的 15\\%（本书的计算）",
+         F["hv_gdpshare"][0], share, F["hv_steinberg15"][0])
+    say("差别从哪里来，本书也没有查清。卡塔耶夫与别利亚科夫的生卒年没有查到。")
     said("Berliner（1957）、Nove（1956）与 Merridale（1996），本书都没有读，据 Harrison 与 Martinez 的转述",
          F["p_bonus"][3], F["p_nove"][0], F["mz_census"][1])
     say("Davies 的研究据 Harrison 的转述")
     said("Harrison 2011 年的论文用的是他网页上的作者定稿，页码按定稿", 2011)
-    said("Maddison（2003）据 Bolt 与 van Zanden 的转述", F["m_subs"][3])
+    said("Maddison（2003）与 Wu（2014）据 Bolt 与 van Zanden 的转述", F["m_subs"][3], F["m_wu"][0])
     said("欧盟委员会 2010 年的报告，用的是\\chref{ch:eurocrisis}下载的同一份 PDF", F["g_date"][2])
     say("美国经济分析局的符号一致率说的是名义 GDP")
     say("纳粹时期的统计，本书只用了\\chref{ch:alternatives}的史料，重建德国当时国民账户的研究没有取得。")
@@ -1183,8 +1252,8 @@ def sources_box(F, Y, Q):
 
 def legacy(F, Y, Q):
     said("苏联彻底的谎言少，半真半假的多，军费压低过两次，1989 年公开的也只是五分之三的真相（本书的概括）", F["hv_may30"][1])
-    say("企业的虚报普遍，程度不高，个别年份的增长不可信（本书的概括）",
-        "毛泽东时期的虚报规模大，事后的修正没有记录；纳粹德国的军费在预算以外（本书的概括）",
+    say("企业的虚报普遍，程度不高，个别年份的增长可能失真（本书的概括）",
+        "毛泽东时期的虚报规模大，事后的修正没有记录；纳粹德国的军费在预算以外，物价指数量不到短缺与黑市（本书的概括）",
         "前现代的 GDP 靠外推重建，基准年选哪一年，至今没有定论（本书的概括）")
     d = F["n_date"]
     said("\\textbf{最新的一次修订。}2024 年 12 月 27 日，国家统计局修订了 2023 年的 GDP", *d, F["n_total"][0])
@@ -1214,7 +1283,7 @@ def takeaways(F, Y, Q):
     assert len(WESTERN) == 7
     say("\\item 企业的虚报普遍而程度不高。Harrison 认为它不大可能让长期增长率失真，个别年份却可能受影响。",
         "\\item 外推法从一个基准年推出整条序列。换基准年改的是水平，不是增长率（本书的推导）。")
-    said("\\item 美国季度 GDP 的预估数，平均绝对修订一个多百分点，符号 97\\% 的时候与最新估计一致。", F["b_sign"][0])
+    said("\\item 美国季度 GDP 增长的预估数，平均绝对修订一个多百分点；按名义 GDP，符号 97\\% 的时候与最新估计一致。", F["b_sign"][0])
 
 
 def selfcheck(F, Y, Q):
@@ -1250,14 +1319,16 @@ CLAUSES = (("hv_threefifths", "probably"), ("hv_cia", "could be as high as"), ("
            ("m_compromise", "may well be"), ("m_assume", "implicitly assumes"), ("r_china40", "around 40%"),
            ("mz_35", "approximately 35%"), ("mz_temptation", "usually"), ("b_comprehensive", "about every 5 years"),
            ("b_advance", "about 1 month"), ("g_2003", "almost three"), ("g_200002", "more than two"),
-           ("g_eleven", "no less than eleven"), ("r_judgement", "can drop"), ("r_growthunrel", "especially"))
+           ("g_eleven", "no less than eleven"), ("r_judgement", "can drop"), ("r_growthunrel", "especially"),
+           ("h3_before1960", "some years before 1960"), ("p_level", "surely"), ("m_2005", "most of which"),
+           ("m_best", "certainly"), ("m_never", "never falls substantially"), ("r_unmoor", "risks"))
 
 
 def clauses(F, Y, Q):
     for rid, words in CLAUSES:
         has(rid, words)
     say("大概比一半的真相多", "可能高达", "将近公布数", "多一倍以上", "一般并没有两套数", "很少公布", "大多是如实的", "相对如实的账目",
-        "几乎完全一致", "看来有权威性", "不能完全确定", "略高于苏联 GDP 的", "这很可能是事情败露的一个原因", "这些数据表明",
+        "几乎完全一致", "看来有权威性", "不能完全确定", "略高于苏联 GDP 的", "这很可能是事情败露的一个原因", "这些数据提示",
         "不大可能让长期的增长率失真", "没有理由认为", "外推的结果可能不可靠", "可能正是最好的折中", "暗含一个假定", "低约 40",
         "夸大约 35", "通常由政府自己编制", "大约每 5 年", "约 1 个月后", "将近三个百分点", "两个百分点以上", "不下十一个",
         "有时收入会长期落在生存线以下", "尤其是在战争")
@@ -1287,7 +1358,7 @@ def wordnums(F, Y, Q):
             ("不妨说是", "五分之三", "的真相", word("hv_threefifths", "three") / word("hv_threefifths", "fifths")),
             ("数字出错，大致有", "三", "种", 3),
             ("宁可只给出", "一半", "或", 0.5),
-            ("一半或", "四分之一", "的真相", word("hv_quarter", "quarter")),
+            ("一半或", "四分之一", "的真相", word("hv_half", "quarter")),
             ("军费上的谎言说过", "两", "次", 2),
             ("到 1932 年，", "三分之二", "的国防开支", word("hv_davies", "two") / word("hv_davies", "thirds")),
             ("这几年确实有", "两", "套国防账", 2),
@@ -1341,7 +1412,7 @@ HEDGES = (("hv_threefifths", "probably", "大概", "比一半的真相多"), ("h
           ("h3_1934", "relatively truthful", "相对如实", "1936 年"), ("h3_8", "almost exactly", "几乎完全", "共产主义垮台以后"),
           ("h3_1982", "appears", "看来", "1982 年的新文件"), ("h3_authentic", "cannot be fully", "不能完全", "真伪"),
           ("hv_steinberg15", "just over", "略高于", "国防的真实负担"), ("p_probable", "probable", "很可能", "事情败露"),
-          ("p_lowlevel", "suggestive", "表明", "未被发现的虚报"), ("p_verdict", "unlikely", "不大可能", "长期的增长率失真"),
+          ("p_lowlevel", "suggestive", "提示", "未被发现的虚报普遍存在"), ("p_verdict", "unlikely", "不大可能", "长期的增长率失真"),
           ("p_verdict", "may have been unpredictably affected", "可能", "逐年变动"),
           ("m_unreliable", "may lead to", "可能", "外推的结果"), ("m_compromise", "may well be", "可能", "最好的折中"),
           ("m_assume", "implicitly", "暗含", "购买力平价随时间的变化"), ("r_china40", "around", "约", "人均 GDP 比按早先的价格"),
@@ -1350,7 +1421,14 @@ HEDGES = (("hv_threefifths", "probably", "大概", "比一半的真相多"), ("h
           ("g_2003", "almost", "将近", "2003 年的赤字上调"), ("g_200002", "more than", "以上", "也上调了"),
           ("g_eleven", "no less than", "不下", "独立的问题"), ("r_judgement", "can drop", "有时", "长期落在生存线以下"),
           ("r_growthunrel", "especially", "尤其", "统计制度很弱"), ("hv_steinberg", "upper limit", "上限", "1330 亿"),
-          ("n_growth", "基本不影响", "基本不影响", "下一年的 GDP 总量"))
+          ("n_growth", "基本不影响", "基本不影响", "下一年的 GDP 总量"),
+          ("h3_before1960", "some years before", "以前几年", "不可能很快形成"), ("p_level", "surely", "一定", "产出的水平偏高"),
+          ("m_2005", "most of which", "大部分", "2011 年的一轮里改正"), ("m_best", "certainly", "肯定", "两项检验"),
+          ("m_best", "rather well", "相当准", "预测历史基准"), ("m_best", "almost as good as", "几乎", "另一种做法"),
+          ("m_best", "a high share", "比例也不高", "收入低得不大可信"),
+          ("m_never", "never falls substantially", "从来没有明显低于", "更早的时期也没有"),
+          ("r_pricerel", "fairly similar", "相当接近", "价格与收入的关系"), ("r_pricerel", "more notably", "较多", "按外推的数据"),
+          ("r_unmoor", "risks", "风险", "脱钩"), ("h3_1960gap", "more than 50 per cent", "多一半以上", "93 亿"))
 
 
 # words of the sources the text keeps (a sentence with the anchor keeps the Chinese words): negations, signs, terms
@@ -1363,13 +1441,16 @@ KEPT = (("hv_zero", "zero", "一个也没有", "西方有人猜"), ("hv_us6", "m
         ("mz_components", "only present", "只出现在", "高度依赖政府提供的信息"), ("p_grumble", "unmerited", "不该得", "牢骚"),
         ("p_255b", "actually filled on October 15", "其实", "9 月的定额"), ("hv_akhromeev", "too low", "太低", "伤害比继续说谎"),
         ("hv_theseven", "lacked credibility", "不可信", "这七人承认"), ("m_nobetter", "not improving", "并没有改善", "历史时期的估计"),
-        ("r_rewrite", "without these new numbers rewriting history", "不该改写历史", "国际比较项目的新数"),
+        ("r_rewrite", "without these new numbers rewriting history", "不会改写历史", "国际比较项目的新数"),
         ("mz_larger", "larger", "越大", "越专制的政体"), ("mz_ntl", "much less vulnerable", "不容易被操纵", "外太空的卫星"),
         ("b_small", "do not significantly change", "不显著改变", "修订在数量上小"),
         ("b_reliable", "reliable", "可靠的", "早期的估计"), ("g_indep", "lack of independence", "不独立于", "总会计署"),
         ("r_china23", "lowers", "低 23", "按购买力平价调整的人均收入"),
         ("mz_assume", "should not be affected", "不受政体影响", "灯光的变化怎样对应"),
-        ("hv_dollars", "$308.9", "美元", "3089 亿"))
+        ("hv_dollars", "$308.9", "美元", "3089 亿"),
+        ("m_wu", "lower growth", "低于此前的官方数", "1952—2011 年中国的平均增长"),
+        ("mz_ntl", "much less vulnerable", "独立的证人", "例如卫星的灯光与伙伴国的进口"))
+assert "\\chref{ch:datareliability}" not in chapter("ch22_marx")
 
 
 def hedges(F, Y, Q):
@@ -1423,7 +1504,8 @@ LATER = {"ch:accounts": "ch02_accounts", "ch:planned": "ch43_planned", "ch:china
          "ch:soviet": "ch31_soviet", "ch:alternatives": "ch30_alternatives", "ch:divergence": "ch21_divergence",
          "ch:external": "ch05_external", "ch:intro": "ch01_intro", "ch:eurocrisis": "ch69_eurocrisis"}
 # the chapters that point here
-POINTERS = ("ch01_intro", "ch02_accounts", "ch21_divergence", "ch22_marx", "ch31_soviet", "ch43_planned", "ch72_chinacredit",
+# (Chapter 22 pointed here for Clark against Feinstein; the pointer was removed, Chapter 81 does not take it up)
+POINTERS = ("ch01_intro", "ch02_accounts", "ch21_divergence", "ch31_soviet", "ch43_planned", "ch72_chinacredit",
             "parts")
 # the persons of this chapter with their dates: their first mention (as a person) gives them
 PERSONS = (("戈尔巴乔夫", "戈尔巴乔夫（Mikhail Gorbachev，1931—2022）"), ("斯大林", "斯大林（Joseph Stalin，1878—1953）"),
@@ -1591,7 +1673,7 @@ def witnesses(F, Q):
     print(f"ok {len(cited)} works cited, {len(items)} in the bibliography block of Chapter 81")
 
 
-MARKERS = {"本书的解读": 18, "本书的计算": 11, "本书的概括": 21, "本书的设定": 1, "本书的核对": 1, "本书的推导": 6}
+MARKERS = {"本书的解读": 20, "本书的计算": 12, "本书的概括": 23, "本书的设定": 1, "本书的核对": 2, "本书的推导": 6}
 KEY_TERMS = (("虚报", "pripiski"), ("外推法", "extrapolation"), ("平均绝对修订", "mean absolute revision"),
              ("夜间灯光", "night-time lights"))
 
